@@ -1,5 +1,5 @@
 export const modelReleaseDesk = {
-  "generatedAt": "2026-11-29T02:58:31.134Z",
+  "generatedAt": "2026-11-29T03:59:18.897Z",
   "releaseWindowDays": 120,
   "relatedStoryWindowDays": 30,
   "stats": {
@@ -1804,7 +1804,7 @@ export const modelReleaseDesk = {
       "openSourceState": "unreviewed",
       "apiAvailable": true,
       "apiAvailableState": "unreviewed",
-      "modality": "text",
+      "modality": "text,vision",
       "contextWindow": 128000,
       "contextWindowState": "verified",
       "maxOutput": 16384,

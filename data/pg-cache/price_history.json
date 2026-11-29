@@ -407671,6 +407671,17 @@
     "provider_colour": "#f59e0b"
   },
   {
+    "id": 232,
+    "model_id": "kimi-k2.5",
+    "input_price": 0.6,
+    "output_price": 3,
+    "recorded_at": "2026-11-29 03:58:53",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "Kimi K2.5",
+    "provider_name": "Moonshot AI",
+    "provider_colour": "#f59e0b"
+  },
+  {
     "id": 14685,
     "model_id": "kimi-k2.6",
     "input_price": 0.6,
