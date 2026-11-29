@@ -1,17 +1,17 @@
 # Recent Activity Snapshot
 
-Generated: 28 Nov 2026, 23:58 UTC
+Generated: 29 Nov 2026, 00:37 UTC
 
 This is the repo-readable mirror of the latest visible site and data activity.
 
 | Date | Category | Title | Detail | Route / source |
 | --- | --- | --- | --- | --- |
-| 28 Nov 2026, 23:58 UTC | data | Recomputed internal benchmark aggregates | Refreshed the remediation layer; public rankings still require row-level provenance and current dates. | `/leaderboard/` |
-| 28 Nov 2026, 23:58 UTC | data | Updated speed measurements | Refreshed output speed and latency references for tracked models. | `/speed/` |
-| 28 Nov 2026, 23:58 UTC | data | Applied curated catalogue prices | Filled price gaps from the hand-checked model catalogue. No pricing page was fetched; live prices were kept. | `/compare/llm/` |
-| 28 Nov 2026, 23:58 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
+| 29 Nov 2026, 12:00 UTC | jobs | Jobs market snapshot refreshed | 984 open roles across 10 tracked companies. | `/jobs/` |
+| 29 Nov 2026, 00:36 UTC | data | Recomputed internal benchmark aggregates | Refreshed the remediation layer; public rankings still require row-level provenance and current dates. | `/leaderboard/` |
+| 29 Nov 2026, 00:36 UTC | data | Updated speed measurements | Refreshed output speed and latency references for tracked models. | `/speed/` |
+| 29 Nov 2026, 00:36 UTC | data | Applied curated catalogue prices | Filled price gaps from the hand-checked model catalogue. No pricing page was fetched; live prices were kept. | `/compare/llm/` |
+| 29 Nov 2026, 00:36 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
 | 28 Nov 2026, 12:00 UTC | digest | Anthropic denies that Claude is ‘trained to sabotage work’ | TechCrunch featured in the latest daily brief. | [open](https://techcrunch.com/2026/11/28/anthropic-denies-that-claude-is-trained-to-sabotage-work/) |
-| 28 Nov 2026, 12:00 UTC | jobs | Jobs market snapshot refreshed | 984 open roles across 10 tracked companies. | `/jobs/` |
 | 28 Nov 2026, 12:00 UTC | digest | OpenAI’s new countersuit accuses Apple of ‘unlawfully pressuring vendors’ | TechCrunch featured in the latest daily brief. | [open](https://techcrunch.com/2026/11/28/openais-new-countersuit-accuses-apple-of-unlawfully-pressuring-vendors/) |
 | 28 Nov 2026, 12:00 UTC | digest | Published the 2026-11-28 daily digest | 4 stories captured from 2 sources. | `/news/` |
 | 28 Nov 2026, 12:00 UTC | digest | Samsung is testing a feature that changes the angle of photos you’ve already taken | The Verge featured in the latest daily brief. | [open](https://www.theverge.com/tech/1045337/samsung-recompose-ai-camera) |

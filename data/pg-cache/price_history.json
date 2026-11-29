@@ -354816,6 +354816,17 @@
     "provider_colour": "#10a37f"
   },
   {
+    "id": 408,
+    "model_id": "gpt-oss-20b",
+    "input_price": 0.075,
+    "output_price": 0.3,
+    "recorded_at": "2026-11-29 00:36:33",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "gpt-oss-20b",
+    "provider_name": "OpenAI",
+    "provider_colour": "#10a37f"
+  },
+  {
     "id": 3770,
     "model_id": "gpt-oss-safeguard-20b",
     "input_price": 0.075,
@@ -413286,6 +413297,17 @@
     "input_price": 0.24,
     "output_price": 8.152,
     "recorded_at": "2026-11-28 22:00:52",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "Kimi K3.1 Pro",
+    "provider_name": "Moonshot AI",
+    "provider_colour": "#f59e0b"
+  },
+  {
+    "id": 303,
+    "model_id": "kimi-k3.1-pro",
+    "input_price": 0.253,
+    "output_price": 8.8,
+    "recorded_at": "2026-11-29 00:36:33",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "Kimi K3.1 Pro",
     "provider_name": "Moonshot AI",
@@ -521669,6 +521691,17 @@
     "input_price": 0.05,
     "output_price": 0.2,
     "recorded_at": "2026-11-28 01:57:19",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "Nemotron 3.5 Lightning",
+    "provider_name": "NVIDIA",
+    "provider_colour": "#76b900"
+  },
+  {
+    "id": 197,
+    "model_id": "nemotron-3.5-lightning",
+    "input_price": 0.07,
+    "output_price": 0.2,
+    "recorded_at": "2026-11-29 00:36:33",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "Nemotron 3.5 Lightning",
     "provider_name": "NVIDIA",
@@ -661864,6 +661897,17 @@
     "input_price": 0.085,
     "output_price": 0.125,
     "recorded_at": "2026-11-28 23:58:07",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "Qwen3.5-9B",
+    "provider_name": "Alibaba",
+    "provider_colour": "#ff6a00"
+  },
+  {
+    "id": 362,
+    "model_id": "qwen3.5-9b",
+    "input_price": 0.077,
+    "output_price": 0.113,
+    "recorded_at": "2026-11-29 00:36:33",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "Qwen3.5-9B",
     "provider_name": "Alibaba",

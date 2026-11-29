@@ -1,6 +1,6 @@
 # Provider Coverage Snapshot
 
-Generated: 28 Nov 2026, 23:58 UTC
+Generated: 29 Nov 2026, 00:37 UTC
 
 This table shows how much of each provider's public model surface is currently represented in the site cache.
 
@@ -16,7 +16,7 @@ This table shows how much of each provider's public model surface is currently r
 | Black Forest Labs | 4 | 0 | 0 | n/a | n/a | n/a |
 | Stability AI | 4 | 0 | 0 | n/a | n/a | [docs](https://platform.stability.ai/docs) |
 | Alibaba | 3 | 7 | 0 | Qwen 3.6 Plus (2 Apr 2026) | n/a | [docs](https://help.aliyun.com/zh/model-studio/model-pricing) |
-| DeepSeek | 3 | 2 | 0 | DeepSeek V4 Flash 0731 (Unknown) | [status](https://status.deepseek.com) | [docs](https://api-docs.deepseek.com) |
+| DeepSeek | 3 | 2 | 0 | DeepSeek V4.1 Flash (Unknown) | [status](https://status.deepseek.com) | [docs](https://api-docs.deepseek.com) |
 | Deepgram | 3 | 0 | 0 | n/a | [status](https://status.deepgram.com) | [docs](https://developers.deepgram.com) |
 | ElevenLabs | 3 | 0 | 0 | n/a | [status](https://status.elevenlabs.io) | [docs](https://elevenlabs.io/docs) |
 | Runway | 3 | 0 | 0 | n/a | n/a | [docs](https://docs.runwayml.com) |
