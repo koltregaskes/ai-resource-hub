@@ -464750,6 +464750,17 @@
     "provider_colour": "#e040fb"
   },
   {
+    "id": 180,
+    "model_id": "minimax-m3.1-flash",
+    "input_price": 0.15,
+    "output_price": 0.6,
+    "recorded_at": "2026-11-29 01:57:18",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "MiniMax M3.1 Flash",
+    "provider_name": "MiniMax",
+    "provider_colour": "#e040fb"
+  },
+  {
     "id": 3753,
     "model_id": "ministral-14b-2512",
     "input_price": 0.2,
@@ -521699,9 +521710,9 @@
   {
     "id": 197,
     "model_id": "nemotron-3.5-lightning",
-    "input_price": 0.07,
+    "input_price": 0.05,
     "output_price": 0.2,
-    "recorded_at": "2026-11-29 00:36:33",
+    "recorded_at": "2026-11-29 01:57:18",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "Nemotron 3.5 Lightning",
     "provider_name": "NVIDIA",
@@ -661905,9 +661916,9 @@
   {
     "id": 362,
     "model_id": "qwen3.5-9b",
-    "input_price": 0.077,
-    "output_price": 0.113,
-    "recorded_at": "2026-11-29 00:36:33",
+    "input_price": 0.085,
+    "output_price": 0.125,
+    "recorded_at": "2026-11-29 01:57:18",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "Qwen3.5-9B",
     "provider_name": "Alibaba",
