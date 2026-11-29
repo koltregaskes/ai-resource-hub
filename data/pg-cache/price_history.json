@@ -661925,11 +661925,11 @@
     "provider_colour": "#ff6a00"
   },
   {
-    "id": 362,
+    "id": 361,
     "model_id": "qwen3.5-9b",
-    "input_price": 0.085,
-    "output_price": 0.125,
-    "recorded_at": "2026-11-29 01:57:18",
+    "input_price": 0.082,
+    "output_price": 0.121,
+    "recorded_at": "2026-11-29 04:58:23",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "Qwen3.5-9B",
     "provider_name": "Alibaba",
