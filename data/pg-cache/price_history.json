@@ -114576,6 +114576,17 @@
     "provider_colour": "#2563eb"
   },
   {
+    "id": 352,
+    "model_id": "deepseek-v4-pro",
+    "input_price": 0.881,
+    "output_price": 1.507,
+    "recorded_at": "2026-11-29 23:58:35",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "DeepSeek V4 Pro 0423",
+    "provider_name": "DeepSeek",
+    "provider_colour": "#2563eb"
+  },
+  {
     "id": 338,
     "model_id": "deepseek-v4-pro-0813",
     "input_price": 0.435,
