@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-11-29T23:59:07.068Z",
+  "generatedAt": "2026-11-30T00:09:08.214Z",
   "overview": {
-    "generatedForLabel": "Sunday, 29 November 2026",
+    "generatedForLabel": "Monday, 30 November 2026",
     "totalMilestones": 37,
     "verifiedMilestones": 35,
     "trackingMilestones": 2,
@@ -9,14 +9,13 @@
     "exactDateMilestones": 27,
     "homepageEligibleMilestones": 34,
     "nextMilestone": {
-      "id": "alphafold-breakthrough",
-      "title": "AlphaFold breakthrough at CASP14",
-      "nextOccurrenceLabel": "30 Nov 2026",
-      "daysUntil": 1
+      "id": "gemini-1-launch",
+      "title": "Gemini 1 introduced",
+      "nextOccurrenceLabel": "6 Dec 2026",
+      "daysUntil": 6
     }
   },
-  "todayMilestones": [],
-  "upcomingMilestones": [
+  "todayMilestones": [
     {
       "id": "alphafold-breakthrough",
       "slug": "alphafold-breakthrough",
@@ -62,7 +61,7 @@
       "trackingDateLabel": null,
       "href": "/timeline/",
       "sortKey": 1606737600000,
-      "daysUntil": 1,
+      "daysUntil": 0,
       "anniversaryYears": 6,
       "nextOccurrenceIso": "2026-11-30T12:00:00.000Z",
       "nextOccurrenceLabel": "30 Nov 2026"
@@ -113,11 +112,13 @@
       "trackingDateLabel": null,
       "href": "/timeline/",
       "sortKey": 1669809600000,
-      "daysUntil": 1,
+      "daysUntil": 0,
       "anniversaryYears": 4,
       "nextOccurrenceIso": "2026-11-30T12:00:00.000Z",
       "nextOccurrenceLabel": "30 Nov 2026"
-    },
+    }
+  ],
+  "upcomingMilestones": [
     {
       "id": "gemini-1-launch",
       "slug": "gemini-1-launch",
@@ -164,7 +165,7 @@
       "trackingDateLabel": null,
       "href": "/new/",
       "sortKey": 1701864000000,
-      "daysUntil": 7,
+      "daysUntil": 6,
       "anniversaryYears": 3,
       "nextOccurrenceIso": "2026-12-06T12:00:00.000Z",
       "nextOccurrenceLabel": "6 Dec 2026"
@@ -215,7 +216,7 @@
       "trackingDateLabel": null,
       "href": "/new/",
       "sortKey": 1702296000000,
-      "daysUntil": 12,
+      "daysUntil": 11,
       "anniversaryYears": 3,
       "nextOccurrenceIso": "2026-12-11T12:00:00.000Z",
       "nextOccurrenceLabel": "11 Dec 2026"
@@ -265,7 +266,7 @@
       "trackingDateLabel": null,
       "href": "/labs/",
       "sortKey": 1449835200000,
-      "daysUntil": 12,
+      "daysUntil": 11,
       "anniversaryYears": 11,
       "nextOccurrenceIso": "2026-12-11T12:00:00.000Z",
       "nextOccurrenceLabel": "11 Dec 2026"
@@ -316,7 +317,7 @@
       "trackingDateLabel": null,
       "href": "/new/",
       "sortKey": 1735214400000,
-      "daysUntil": 27,
+      "daysUntil": 26,
       "anniversaryYears": 2,
       "nextOccurrenceIso": "2026-12-26T12:00:00.000Z",
       "nextOccurrenceLabel": "26 Dec 2026"
@@ -367,7 +368,7 @@
       "trackingDateLabel": null,
       "href": "/new/",
       "sortKey": 1737374400000,
-      "daysUntil": 52,
+      "daysUntil": 51,
       "anniversaryYears": 2,
       "nextOccurrenceIso": "2027-01-20T12:00:00.000Z",
       "nextOccurrenceLabel": "20 Jan 2027"
@@ -418,10 +419,112 @@
       "trackingDateLabel": null,
       "href": "/timeline/",
       "sortKey": 1550145600000,
-      "daysUntil": 77,
+      "daysUntil": 76,
       "anniversaryYears": 8,
       "nextOccurrenceIso": "2027-02-14T12:00:00.000Z",
       "nextOccurrenceLabel": "14 Feb 2027"
+    },
+    {
+      "id": "gemini-1-5-launch",
+      "slug": "gemini-1-5-launch",
+      "title": "Gemini 1.5 introduced",
+      "summary": "Gemini 1.5 brought long-context performance back to the centre of the frontier model conversation.",
+      "year": 2024,
+      "month": 2,
+      "day": 15,
+      "datePrecision": "day",
+      "category": "model_release",
+      "kind": "launch",
+      "significance": "major",
+      "providerId": "google-deepmind",
+      "modelId": "gemini-1-5",
+      "tags": [
+        "gemini",
+        "long-context",
+        "google"
+      ],
+      "status": "verified",
+      "confidence": "high",
+      "homepageEligible": true,
+      "calendarEligible": true,
+      "exactAnniversaryEligible": true,
+      "sources": [
+        {
+          "label": "Google",
+          "url": "https://blog.google/innovation-and-ai/products/google-gemini-next-generation-model-february-2024/",
+          "sourceType": "official_news",
+          "role": "canonical"
+        }
+      ],
+      "canonicalSource": {
+        "label": "Google",
+        "url": "https://blog.google/innovation-and-ai/products/google-gemini-next-generation-model-february-2024/",
+        "sourceType": "official_news",
+        "role": "canonical"
+      },
+      "categoryLabel": "Model release",
+      "kindLabel": "Launch",
+      "significanceLabel": "Major",
+      "statusLabel": "Verified",
+      "dateLabel": "15 Feb 2024",
+      "trackingDateLabel": null,
+      "href": "/new/",
+      "sortKey": 1707998400000,
+      "daysUntil": 77,
+      "anniversaryYears": 3,
+      "nextOccurrenceIso": "2027-02-15T12:00:00.000Z",
+      "nextOccurrenceLabel": "15 Feb 2027"
+    },
+    {
+      "id": "grok-3-launch",
+      "slug": "grok-3-launch",
+      "title": "Grok 3 announced",
+      "summary": "Grok 3 marked xAI’s move into the reasoning-agent frontier with a much stronger model family.",
+      "year": 2025,
+      "month": 2,
+      "day": 19,
+      "datePrecision": "day",
+      "category": "model_release",
+      "kind": "launch",
+      "significance": "major",
+      "providerId": "xai",
+      "modelId": "grok-3",
+      "tags": [
+        "grok",
+        "xai",
+        "reasoning-agents"
+      ],
+      "status": "verified",
+      "confidence": "high",
+      "homepageEligible": true,
+      "calendarEligible": true,
+      "exactAnniversaryEligible": true,
+      "sources": [
+        {
+          "label": "xAI",
+          "url": "https://x.ai/news/grok-3/",
+          "sourceType": "official_news",
+          "role": "canonical"
+        }
+      ],
+      "canonicalSource": {
+        "label": "xAI",
+        "url": "https://x.ai/news/grok-3/",
+        "sourceType": "official_news",
+        "role": "canonical"
+      },
+      "categoryLabel": "Model release",
+      "kindLabel": "Launch",
+      "significanceLabel": "Major",
+      "statusLabel": "Verified",
+      "dateLabel": "19 Feb 2025",
+      "trackingDateLabel": null,
+      "href": "/new/",
+      "sortKey": 1739966400000,
+      "daysUntil": 81,
+      "anniversaryYears": 2,
+      "nextOccurrenceIso": "2027-02-19T12:00:00.000Z",
+      "nextOccurrenceLabel": "19 Feb 2027"
     }
   ],
   "latestLaunches": [

@@ -1,5 +1,5 @@
 export const modelReleaseDesk = {
-  "generatedAt": "2026-11-29T23:59:07.929Z",
+  "generatedAt": "2026-11-30T00:09:09.385Z",
   "releaseWindowDays": 120,
   "relatedStoryWindowDays": 30,
   "stats": {
@@ -20,7 +20,7 @@ export const modelReleaseDesk = {
       "providerColour": "#0a66ff",
       "releaseDate": "2026-11-09",
       "releaseDateLabel": "9 Nov 2026",
-      "ageDays": 20,
+      "ageDays": 21,
       "status": null,
       "fieldStates": {
         "released": "verified",
@@ -93,7 +93,7 @@ export const modelReleaseDesk = {
       "providerColour": "#0a66ff",
       "releaseDate": "2026-10-12",
       "releaseDateLabel": "12 Oct 2026",
-      "ageDays": 48,
+      "ageDays": 49,
       "status": "preview",
       "fieldStates": {
         "released": "verified",
@@ -167,7 +167,7 @@ export const modelReleaseDesk = {
       "providerColour": "#4285f4",
       "releaseDate": "2026-08-27",
       "releaseDateLabel": "27 Aug 2026",
-      "ageDays": 94,
+      "ageDays": 95,
       "status": "preview",
       "fieldStates": {
         "released": "verified",
@@ -292,7 +292,7 @@ export const modelReleaseDesk = {
       "providerColour": "#d97706",
       "releaseDate": "2026-04-07",
       "releaseDateLabel": "7 Apr 2026",
-      "ageDays": 236,
+      "ageDays": 237,
       "status": "preview",
       "fieldStates": {
         "context_window": "unverified",
@@ -392,7 +392,7 @@ export const modelReleaseDesk = {
       "providerColour": "#4285f4",
       "releaseDate": "2026-11-05",
       "releaseDateLabel": "5 Nov 2026",
-      "ageDays": 24,
+      "ageDays": 25,
       "status": "active",
       "fieldStates": {
         "released": "verified",
@@ -516,7 +516,7 @@ export const modelReleaseDesk = {
       "providerColour": "#e040fb",
       "releaseDate": "2026-10-19",
       "releaseDateLabel": "19 Oct 2026",
-      "ageDays": 41,
+      "ageDays": 42,
       "status": null,
       "fieldStates": {
         "released": "verified",
@@ -592,7 +592,7 @@ export const modelReleaseDesk = {
       "providerColour": "#0a66ff",
       "releaseDate": "2026-10-15",
       "releaseDateLabel": "15 Oct 2026",
-      "ageDays": 45,
+      "ageDays": 46,
       "status": null,
       "fieldStates": {
         "released": "verified",
@@ -668,7 +668,7 @@ export const modelReleaseDesk = {
       "providerColour": "#76b900",
       "releaseDate": "2026-10-15",
       "releaseDateLabel": "15 Oct 2026",
-      "ageDays": 45,
+      "ageDays": 46,
       "status": null,
       "fieldStates": {
         "released": "verified",
@@ -744,7 +744,7 @@ export const modelReleaseDesk = {
       "providerColour": "#0a66ff",
       "releaseDate": "2026-09-02",
       "releaseDateLabel": "2 Sept 2026",
-      "ageDays": 88,
+      "ageDays": 89,
       "status": null,
       "fieldStates": {
         "released": "verified",
@@ -817,7 +817,7 @@ export const modelReleaseDesk = {
       "providerColour": "#76b900",
       "releaseDate": "2026-08-11",
       "releaseDateLabel": "11 Aug 2026",
-      "ageDays": 110,
+      "ageDays": 111,
       "status": null,
       "fieldStates": {
         "released": "verified",
@@ -893,7 +893,7 @@ export const modelReleaseDesk = {
       "providerColour": "#0a66ff",
       "releaseDate": "2026-08-05",
       "releaseDateLabel": "5 Aug 2026",
-      "ageDays": 116,
+      "ageDays": 117,
       "status": null,
       "fieldStates": {
         "released": "verified",
@@ -966,7 +966,7 @@ export const modelReleaseDesk = {
       "providerColour": "#d97706",
       "releaseDate": "2026-07-24",
       "releaseDateLabel": "24 Jul 2026",
-      "ageDays": 128,
+      "ageDays": 129,
       "status": "active",
       "fieldStates": {
         "context_window": "verified",
@@ -1064,7 +1064,7 @@ export const modelReleaseDesk = {
       "providerColour": "#4285f4",
       "releaseDate": "2026-07-21",
       "releaseDateLabel": "21 Jul 2026",
-      "ageDays": 131,
+      "ageDays": 132,
       "status": "active",
       "fieldStates": {
         "context_window": "verified",
@@ -1182,7 +1182,7 @@ export const modelReleaseDesk = {
       "providerColour": "#10a37f",
       "releaseDate": "2026-07-09",
       "releaseDateLabel": "9 Jul 2026",
-      "ageDays": 143,
+      "ageDays": 144,
       "status": "active",
       "fieldStates": {
         "context_window": "verified",
@@ -1282,7 +1282,7 @@ export const modelReleaseDesk = {
       "providerColour": "#d97706",
       "releaseDate": "2026-06-30",
       "releaseDateLabel": "30 Jun 2026",
-      "ageDays": 152,
+      "ageDays": 153,
       "status": "active",
       "fieldStates": {
         "context_window": "verified",
@@ -1380,7 +1380,7 @@ export const modelReleaseDesk = {
       "providerColour": "#d97706",
       "releaseDate": "2026-06-09",
       "releaseDateLabel": "9 Jun 2026",
-      "ageDays": 173,
+      "ageDays": 174,
       "status": "active",
       "fieldStates": {
         "context_window": "verified",
@@ -1478,7 +1478,7 @@ export const modelReleaseDesk = {
       "providerColour": "#4285f4",
       "releaseDate": "2026-04-02",
       "releaseDateLabel": "2 Apr 2026",
-      "ageDays": 241,
+      "ageDays": 242,
       "status": "tracking",
       "fieldStates": {
         "context_window": "verified",
@@ -1599,7 +1599,7 @@ export const modelReleaseDesk = {
       "providerColour": "#ff6a00",
       "releaseDate": "2026-04-02",
       "releaseDateLabel": "2 Apr 2026",
-      "ageDays": 241,
+      "ageDays": 242,
       "status": "tracking",
       "fieldStates": {
         "context_window": "verified",
@@ -1666,7 +1666,7 @@ export const modelReleaseDesk = {
       "providerColour": "#1da1f2",
       "releaseDate": "2026-03-31",
       "releaseDateLabel": "31 Mar 2026",
-      "ageDays": 243,
+      "ageDays": 244,
       "status": "tracking",
       "fieldStates": {
         "context_window": "verified",
@@ -1733,7 +1733,7 @@ export const modelReleaseDesk = {
       "providerColour": "#f59e0b",
       "releaseDate": "2026-03-28",
       "releaseDateLabel": "28 Mar 2026",
-      "ageDays": 246,
+      "ageDays": 247,
       "status": "tracking",
       "fieldStates": {
         "context_window": "verified",
@@ -1800,7 +1800,7 @@ export const modelReleaseDesk = {
       "providerColour": "#e040fb",
       "releaseDate": "2026-03-18",
       "releaseDateLabel": "18 Mar 2026",
-      "ageDays": 256,
+      "ageDays": 257,
       "status": "tracking",
       "fieldStates": {
         "context_window": "verified",
@@ -1867,7 +1867,7 @@ export const modelReleaseDesk = {
       "providerColour": "#00b4d8",
       "releaseDate": "2026-03-15",
       "releaseDateLabel": "15 Mar 2026",
-      "ageDays": 259,
+      "ageDays": 260,
       "status": "tracking",
       "fieldStates": {
         "context_window": "verified",
@@ -1934,7 +1934,7 @@ export const modelReleaseDesk = {
       "providerColour": "#10a37f",
       "releaseDate": "2026-03-05",
       "releaseDateLabel": "5 Mar 2026",
-      "ageDays": 269,
+      "ageDays": 270,
       "status": "active",
       "fieldStates": {
         "context_window": "verified",
@@ -2034,7 +2034,7 @@ export const modelReleaseDesk = {
       "providerColour": "#4285f4",
       "releaseDate": "2026-02-19",
       "releaseDateLabel": "19 Feb 2026",
-      "ageDays": 283,
+      "ageDays": 284,
       "status": "tracking",
       "fieldStates": {
         "context_window": "verified",
@@ -2152,7 +2152,7 @@ export const modelReleaseDesk = {
       "providerColour": "#d97706",
       "releaseDate": "2026-02-17",
       "releaseDateLabel": "17 Feb 2026",
-      "ageDays": 285,
+      "ageDays": 286,
       "status": "active",
       "fieldStates": {
         "context_window": "verified",
@@ -2250,7 +2250,7 @@ export const modelReleaseDesk = {
       "providerColour": "#00b4d8",
       "releaseDate": "2026-02-12",
       "releaseDateLabel": "12 Feb 2026",
-      "ageDays": 290,
+      "ageDays": 291,
       "status": "tracking",
       "fieldStates": {
         "context_window": "verified",
@@ -2317,7 +2317,7 @@ export const modelReleaseDesk = {
       "providerColour": "#d97706",
       "releaseDate": "2026-02-05",
       "releaseDateLabel": "5 Feb 2026",
-      "ageDays": 297,
+      "ageDays": 298,
       "status": "active",
       "fieldStates": {
         "context_window": "verified",
@@ -2421,7 +2421,7 @@ export const modelReleaseDesk = {
     },
     {
       "id": "claude-fable-5.1",
-      "fileSlug": "2026-11-29-claude-fable-5-1-release-brief",
+      "fileSlug": "2026-11-30-claude-fable-5-1-release-brief",
       "modelName": "Claude Fable 5.1",
       "providerId": "anthropic",
       "providerName": "Anthropic",
@@ -2518,14 +2518,14 @@ export const modelReleaseDesk = {
           ]
         }
       ],
-      "draftPath": "editorial/release-drafts/2026-11-29-claude-fable-5-1-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-11-30-claude-fable-5-1-release-brief.md",
       "benchmarkCount": 0,
       "storyCount": 2,
       "sourceCount": 2
     },
     {
       "id": "claude-fable-5.2",
-      "fileSlug": "2026-11-29-claude-fable-5-2-release-brief",
+      "fileSlug": "2026-11-30-claude-fable-5-2-release-brief",
       "modelName": "Claude Fable 5.2",
       "providerId": "anthropic",
       "providerName": "Anthropic",
@@ -2622,14 +2622,14 @@ export const modelReleaseDesk = {
           ]
         }
       ],
-      "draftPath": "editorial/release-drafts/2026-11-29-claude-fable-5-2-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-11-30-claude-fable-5-2-release-brief.md",
       "benchmarkCount": 0,
       "storyCount": 2,
       "sourceCount": 2
     },
     {
       "id": "claude-haiku-5.5",
-      "fileSlug": "2026-11-29-claude-haiku-5-5-release-brief",
+      "fileSlug": "2026-11-30-claude-haiku-5-5-release-brief",
       "modelName": "Claude Haiku 5.5",
       "providerId": "anthropic",
       "providerName": "Anthropic",
@@ -2726,14 +2726,14 @@ export const modelReleaseDesk = {
           ]
         }
       ],
-      "draftPath": "editorial/release-drafts/2026-11-29-claude-haiku-5-5-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-11-30-claude-haiku-5-5-release-brief.md",
       "benchmarkCount": 0,
       "storyCount": 2,
       "sourceCount": 2
     },
     {
       "id": "claude-opus-5.5",
-      "fileSlug": "2026-11-29-claude-opus-5-5-release-brief",
+      "fileSlug": "2026-11-30-claude-opus-5-5-release-brief",
       "modelName": "Claude Opus 5.5",
       "providerId": "anthropic",
       "providerName": "Anthropic",
@@ -2830,14 +2830,14 @@ export const modelReleaseDesk = {
           ]
         }
       ],
-      "draftPath": "editorial/release-drafts/2026-11-29-claude-opus-5-5-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-11-30-claude-opus-5-5-release-brief.md",
       "benchmarkCount": 0,
       "storyCount": 2,
       "sourceCount": 2
     },
     {
       "id": "claude-sonnet-5.5",
-      "fileSlug": "2026-11-29-claude-sonnet-5-5-release-brief",
+      "fileSlug": "2026-11-30-claude-sonnet-5-5-release-brief",
       "modelName": "Claude Sonnet 5.5",
       "providerId": "anthropic",
       "providerName": "Anthropic",
@@ -2934,14 +2934,14 @@ export const modelReleaseDesk = {
           ]
         }
       ],
-      "draftPath": "editorial/release-drafts/2026-11-29-claude-sonnet-5-5-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-11-30-claude-sonnet-5-5-release-brief.md",
       "benchmarkCount": 0,
       "storyCount": 2,
       "sourceCount": 2
     },
     {
       "id": "deepseek-v4.1-flash",
-      "fileSlug": "2026-11-29-deepseek-v4-1-flash-release-brief",
+      "fileSlug": "2026-11-30-deepseek-v4-1-flash-release-brief",
       "modelName": "DeepSeek V4.1 Flash",
       "providerId": "deepseek",
       "providerName": "DeepSeek",
@@ -3007,14 +3007,14 @@ export const modelReleaseDesk = {
       ],
       "benchmarkHighlights": [],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-11-29-deepseek-v4-1-flash-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-11-30-deepseek-v4-1-flash-release-brief.md",
       "benchmarkCount": 0,
       "storyCount": 0,
       "sourceCount": 0
     },
     {
       "id": "deepseek-v4.1-flash-1017",
-      "fileSlug": "2026-11-29-deepseek-v4-1-flash-1017-release-brief",
+      "fileSlug": "2026-11-30-deepseek-v4-1-flash-1017-release-brief",
       "modelName": "DeepSeek V4.1 Flash 1017",
       "providerId": "deepseek",
       "providerName": "DeepSeek",
@@ -3080,14 +3080,14 @@ export const modelReleaseDesk = {
       ],
       "benchmarkHighlights": [],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-11-29-deepseek-v4-1-flash-1017-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-11-30-deepseek-v4-1-flash-1017-release-brief.md",
       "benchmarkCount": 0,
       "storyCount": 0,
       "sourceCount": 0
     },
     {
       "id": "gemini-3.7-flash",
-      "fileSlug": "2026-11-29-gemini-3-7-flash-release-brief",
+      "fileSlug": "2026-11-30-gemini-3-7-flash-release-brief",
       "modelName": "Gemini 3.7 Flash",
       "providerId": "google",
       "providerName": "Google",
@@ -3204,14 +3204,14 @@ export const modelReleaseDesk = {
           ]
         }
       ],
-      "draftPath": "editorial/release-drafts/2026-11-29-gemini-3-7-flash-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-11-30-gemini-3-7-flash-release-brief.md",
       "benchmarkCount": 0,
       "storyCount": 5,
       "sourceCount": 5
     },
     {
       "id": "gemini-3.8-flash",
-      "fileSlug": "2026-11-29-gemini-3-8-flash-release-brief",
+      "fileSlug": "2026-11-30-gemini-3-8-flash-release-brief",
       "modelName": "Gemini 3.8 Flash",
       "providerId": "google",
       "providerName": "Google",
@@ -3328,14 +3328,14 @@ export const modelReleaseDesk = {
           ]
         }
       ],
-      "draftPath": "editorial/release-drafts/2026-11-29-gemini-3-8-flash-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-11-30-gemini-3-8-flash-release-brief.md",
       "benchmarkCount": 0,
       "storyCount": 5,
       "sourceCount": 5
     },
     {
       "id": "gemini-4-carbon",
-      "fileSlug": "2026-11-29-gemini-4-carbon-release-brief",
+      "fileSlug": "2026-11-30-gemini-4-carbon-release-brief",
       "modelName": "Gemini 4 Carbon",
       "providerId": "google",
       "providerName": "Google",
@@ -3452,14 +3452,14 @@ export const modelReleaseDesk = {
           ]
         }
       ],
-      "draftPath": "editorial/release-drafts/2026-11-29-gemini-4-carbon-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-11-30-gemini-4-carbon-release-brief.md",
       "benchmarkCount": 0,
       "storyCount": 5,
       "sourceCount": 5
     },
     {
       "id": "gemini-4-hydrogen",
-      "fileSlug": "2026-11-29-gemini-4-hydrogen-release-brief",
+      "fileSlug": "2026-11-30-gemini-4-hydrogen-release-brief",
       "modelName": "Gemini 4 Hydrogen",
       "providerId": "google",
       "providerName": "Google",
@@ -3586,14 +3586,14 @@ export const modelReleaseDesk = {
           ]
         }
       ],
-      "draftPath": "editorial/release-drafts/2026-11-29-gemini-4-hydrogen-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-11-30-gemini-4-hydrogen-release-brief.md",
       "benchmarkCount": 0,
       "storyCount": 6,
       "sourceCount": 6
     },
     {
       "id": "gemini-4-neon",
-      "fileSlug": "2026-11-29-gemini-4-neon-release-brief",
+      "fileSlug": "2026-11-30-gemini-4-neon-release-brief",
       "modelName": "Gemini 4 Neon",
       "providerId": "google",
       "providerName": "Google",
@@ -3710,14 +3710,14 @@ export const modelReleaseDesk = {
           ]
         }
       ],
-      "draftPath": "editorial/release-drafts/2026-11-29-gemini-4-neon-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-11-30-gemini-4-neon-release-brief.md",
       "benchmarkCount": 0,
       "storyCount": 5,
       "sourceCount": 5
     },
     {
       "id": "glm-5.3",
-      "fileSlug": "2026-11-29-glm-5-3-release-brief",
+      "fileSlug": "2026-11-30-glm-5-3-release-brief",
       "modelName": "GLM 5.3",
       "providerId": "zhipu",
       "providerName": "Zhipu AI",
@@ -3783,14 +3783,14 @@ export const modelReleaseDesk = {
       ],
       "benchmarkHighlights": [],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-11-29-glm-5-3-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-11-30-glm-5-3-release-brief.md",
       "benchmarkCount": 0,
       "storyCount": 0,
       "sourceCount": 0
     },
     {
       "id": "glm-5.3-flash",
-      "fileSlug": "2026-11-29-glm-5-3-flash-release-brief",
+      "fileSlug": "2026-11-30-glm-5-3-flash-release-brief",
       "modelName": "GLM 5.3 Flash",
       "providerId": "zhipu",
       "providerName": "Zhipu AI",
@@ -3856,14 +3856,14 @@ export const modelReleaseDesk = {
       ],
       "benchmarkHighlights": [],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-11-29-glm-5-3-flash-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-11-30-glm-5-3-flash-release-brief.md",
       "benchmarkCount": 0,
       "storyCount": 0,
       "sourceCount": 0
     },
     {
       "id": "glm-5.3-prime",
-      "fileSlug": "2026-11-29-glm-5-3-prime-release-brief",
+      "fileSlug": "2026-11-30-glm-5-3-prime-release-brief",
       "modelName": "GLM 5.3 Prime",
       "providerId": "zhipu",
       "providerName": "Zhipu AI",
@@ -3929,14 +3929,14 @@ export const modelReleaseDesk = {
       ],
       "benchmarkHighlights": [],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-11-29-glm-5-3-prime-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-11-30-glm-5-3-prime-release-brief.md",
       "benchmarkCount": 0,
       "storyCount": 0,
       "sourceCount": 0
     },
     {
       "id": "gpt-6-astra",
-      "fileSlug": "2026-11-29-gpt-6-astra-release-brief",
+      "fileSlug": "2026-11-30-gpt-6-astra-release-brief",
       "modelName": "GPT-6 Astra",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -4055,14 +4055,14 @@ export const modelReleaseDesk = {
           ]
         }
       ],
-      "draftPath": "editorial/release-drafts/2026-11-29-gpt-6-astra-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-11-30-gpt-6-astra-release-brief.md",
       "benchmarkCount": 0,
       "storyCount": 5,
       "sourceCount": 5
     },
     {
       "id": "gpt-6-astra-pro",
-      "fileSlug": "2026-11-29-gpt-6-astra-pro-release-brief",
+      "fileSlug": "2026-11-30-gpt-6-astra-pro-release-brief",
       "modelName": "GPT-6 Astra Pro",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -4161,14 +4161,14 @@ export const modelReleaseDesk = {
           ]
         }
       ],
-      "draftPath": "editorial/release-drafts/2026-11-29-gpt-6-astra-pro-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-11-30-gpt-6-astra-pro-release-brief.md",
       "benchmarkCount": 0,
       "storyCount": 3,
       "sourceCount": 3
     },
     {
       "id": "gpt-6-luna",
-      "fileSlug": "2026-11-29-gpt-6-luna-release-brief",
+      "fileSlug": "2026-11-30-gpt-6-luna-release-brief",
       "modelName": "GPT-6 Luna",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -4277,14 +4277,14 @@ export const modelReleaseDesk = {
           ]
         }
       ],
-      "draftPath": "editorial/release-drafts/2026-11-29-gpt-6-luna-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-11-30-gpt-6-luna-release-brief.md",
       "benchmarkCount": 0,
       "storyCount": 4,
       "sourceCount": 4
     },
     {
       "id": "gpt-6-luna-pro",
-      "fileSlug": "2026-11-29-gpt-6-luna-pro-release-brief",
+      "fileSlug": "2026-11-30-gpt-6-luna-pro-release-brief",
       "modelName": "GPT-6 Luna Pro",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -4383,14 +4383,14 @@ export const modelReleaseDesk = {
           ]
         }
       ],
-      "draftPath": "editorial/release-drafts/2026-11-29-gpt-6-luna-pro-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-11-30-gpt-6-luna-pro-release-brief.md",
       "benchmarkCount": 0,
       "storyCount": 3,
       "sourceCount": 3
     },
     {
       "id": "gpt-6-sol",
-      "fileSlug": "2026-11-29-gpt-6-sol-release-brief",
+      "fileSlug": "2026-11-30-gpt-6-sol-release-brief",
       "modelName": "GPT-6 Sol",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -4489,14 +4489,14 @@ export const modelReleaseDesk = {
           ]
         }
       ],
-      "draftPath": "editorial/release-drafts/2026-11-29-gpt-6-sol-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-11-30-gpt-6-sol-release-brief.md",
       "benchmarkCount": 0,
       "storyCount": 3,
       "sourceCount": 3
     },
     {
       "id": "gpt-6-sol-pro",
-      "fileSlug": "2026-11-29-gpt-6-sol-pro-release-brief",
+      "fileSlug": "2026-11-30-gpt-6-sol-pro-release-brief",
       "modelName": "GPT-6 Sol Pro",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -4595,14 +4595,14 @@ export const modelReleaseDesk = {
           ]
         }
       ],
-      "draftPath": "editorial/release-drafts/2026-11-29-gpt-6-sol-pro-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-11-30-gpt-6-sol-pro-release-brief.md",
       "benchmarkCount": 0,
       "storyCount": 3,
       "sourceCount": 3
     },
     {
       "id": "gpt-6.1-sol",
-      "fileSlug": "2026-11-29-gpt-6-1-sol-release-brief",
+      "fileSlug": "2026-11-30-gpt-6-1-sol-release-brief",
       "modelName": "GPT-6.1 Sol",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -4711,14 +4711,14 @@ export const modelReleaseDesk = {
           ]
         }
       ],
-      "draftPath": "editorial/release-drafts/2026-11-29-gpt-6-1-sol-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-11-30-gpt-6-1-sol-release-brief.md",
       "benchmarkCount": 0,
       "storyCount": 4,
       "sourceCount": 4
     },
     {
       "id": "gpt-6.1-sol-pro",
-      "fileSlug": "2026-11-29-gpt-6-1-sol-pro-release-brief",
+      "fileSlug": "2026-11-30-gpt-6-1-sol-pro-release-brief",
       "modelName": "GPT-6.1 Sol Pro",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -4817,14 +4817,14 @@ export const modelReleaseDesk = {
           ]
         }
       ],
-      "draftPath": "editorial/release-drafts/2026-11-29-gpt-6-1-sol-pro-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-11-30-gpt-6-1-sol-pro-release-brief.md",
       "benchmarkCount": 0,
       "storyCount": 3,
       "sourceCount": 3
     },
     {
       "id": "gpt-6.1-terra",
-      "fileSlug": "2026-11-29-gpt-6-1-terra-release-brief",
+      "fileSlug": "2026-11-30-gpt-6-1-terra-release-brief",
       "modelName": "GPT-6.1 Terra",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -4923,14 +4923,14 @@ export const modelReleaseDesk = {
           ]
         }
       ],
-      "draftPath": "editorial/release-drafts/2026-11-29-gpt-6-1-terra-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-11-30-gpt-6-1-terra-release-brief.md",
       "benchmarkCount": 0,
       "storyCount": 3,
       "sourceCount": 3
     },
     {
       "id": "gpt-6.1-terra-pro",
-      "fileSlug": "2026-11-29-gpt-6-1-terra-pro-release-brief",
+      "fileSlug": "2026-11-30-gpt-6-1-terra-pro-release-brief",
       "modelName": "GPT-6.1 Terra Pro",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -5029,14 +5029,14 @@ export const modelReleaseDesk = {
           ]
         }
       ],
-      "draftPath": "editorial/release-drafts/2026-11-29-gpt-6-1-terra-pro-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-11-30-gpt-6-1-terra-pro-release-brief.md",
       "benchmarkCount": 0,
       "storyCount": 3,
       "sourceCount": 3
     },
     {
       "id": "gpt-6.2-astra",
-      "fileSlug": "2026-11-29-gpt-6-2-astra-release-brief",
+      "fileSlug": "2026-11-30-gpt-6-2-astra-release-brief",
       "modelName": "GPT-6.2 Astra",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -5135,14 +5135,14 @@ export const modelReleaseDesk = {
           ]
         }
       ],
-      "draftPath": "editorial/release-drafts/2026-11-29-gpt-6-2-astra-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-11-30-gpt-6-2-astra-release-brief.md",
       "benchmarkCount": 0,
       "storyCount": 3,
       "sourceCount": 3
     },
     {
       "id": "gpt-6.2-astra-pro",
-      "fileSlug": "2026-11-29-gpt-6-2-astra-pro-release-brief",
+      "fileSlug": "2026-11-30-gpt-6-2-astra-pro-release-brief",
       "modelName": "GPT-6.2 Astra Pro",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -5241,14 +5241,14 @@ export const modelReleaseDesk = {
           ]
         }
       ],
-      "draftPath": "editorial/release-drafts/2026-11-29-gpt-6-2-astra-pro-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-11-30-gpt-6-2-astra-pro-release-brief.md",
       "benchmarkCount": 0,
       "storyCount": 3,
       "sourceCount": 3
     },
     {
       "id": "gpt-6.2-sol",
-      "fileSlug": "2026-11-29-gpt-6-2-sol-release-brief",
+      "fileSlug": "2026-11-30-gpt-6-2-sol-release-brief",
       "modelName": "GPT-6.2 Sol",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -5347,14 +5347,14 @@ export const modelReleaseDesk = {
           ]
         }
       ],
-      "draftPath": "editorial/release-drafts/2026-11-29-gpt-6-2-sol-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-11-30-gpt-6-2-sol-release-brief.md",
       "benchmarkCount": 0,
       "storyCount": 3,
       "sourceCount": 3
     },
     {
       "id": "gpt-6.2-sol-pro",
-      "fileSlug": "2026-11-29-gpt-6-2-sol-pro-release-brief",
+      "fileSlug": "2026-11-30-gpt-6-2-sol-pro-release-brief",
       "modelName": "GPT-6.2 Sol Pro",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -5453,14 +5453,14 @@ export const modelReleaseDesk = {
           ]
         }
       ],
-      "draftPath": "editorial/release-drafts/2026-11-29-gpt-6-2-sol-pro-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-11-30-gpt-6-2-sol-pro-release-brief.md",
       "benchmarkCount": 0,
       "storyCount": 3,
       "sourceCount": 3
     },
     {
       "id": "grok-4.6",
-      "fileSlug": "2026-11-29-grok-4-6-release-brief",
+      "fileSlug": "2026-11-30-grok-4-6-release-brief",
       "modelName": "Grok 4.6",
       "providerId": "xai",
       "providerName": "xAI",
@@ -5526,14 +5526,14 @@ export const modelReleaseDesk = {
       ],
       "benchmarkHighlights": [],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-11-29-grok-4-6-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-11-30-grok-4-6-release-brief.md",
       "benchmarkCount": 0,
       "storyCount": 0,
       "sourceCount": 0
     },
     {
       "id": "grok-4.7",
-      "fileSlug": "2026-11-29-grok-4-7-release-brief",
+      "fileSlug": "2026-11-30-grok-4-7-release-brief",
       "modelName": "Grok 4.7",
       "providerId": "xai",
       "providerName": "xAI",
@@ -5599,14 +5599,14 @@ export const modelReleaseDesk = {
       ],
       "benchmarkHighlights": [],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-11-29-grok-4-7-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-11-30-grok-4-7-release-brief.md",
       "benchmarkCount": 0,
       "storyCount": 0,
       "sourceCount": 0
     },
     {
       "id": "kimi-k3.1-pro",
-      "fileSlug": "2026-11-29-kimi-k3-1-pro-release-brief",
+      "fileSlug": "2026-11-30-kimi-k3-1-pro-release-brief",
       "modelName": "Kimi K3.1 Pro",
       "providerId": "moonshot",
       "providerName": "Moonshot AI",
@@ -5672,14 +5672,14 @@ export const modelReleaseDesk = {
       ],
       "benchmarkHighlights": [],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-11-29-kimi-k3-1-pro-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-11-30-kimi-k3-1-pro-release-brief.md",
       "benchmarkCount": 0,
       "storyCount": 0,
       "sourceCount": 0
     },
     {
       "id": "muse-glimmer-30b",
-      "fileSlug": "2026-11-29-muse-glimmer-30b-release-brief",
+      "fileSlug": "2026-11-30-muse-glimmer-30b-release-brief",
       "modelName": "Muse Glimmer 30B",
       "providerId": "meta",
       "providerName": "Meta",
@@ -5745,14 +5745,14 @@ export const modelReleaseDesk = {
       ],
       "benchmarkHighlights": [],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-11-29-muse-glimmer-30b-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-11-30-muse-glimmer-30b-release-brief.md",
       "benchmarkCount": 0,
       "storyCount": 0,
       "sourceCount": 0
     },
     {
       "id": "pixtral-large-2502",
-      "fileSlug": "2026-11-29-pixtral-large-2502-release-brief",
+      "fileSlug": "2026-11-30-pixtral-large-2502-release-brief",
       "modelName": "Pixtral Large 2502",
       "providerId": "mistral",
       "providerName": "Mistral",
@@ -5818,14 +5818,14 @@ export const modelReleaseDesk = {
       ],
       "benchmarkHighlights": [],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-11-29-pixtral-large-2502-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-11-30-pixtral-large-2502-release-brief.md",
       "benchmarkCount": 0,
       "storyCount": 0,
       "sourceCount": 0
     },
     {
       "id": "qwen3.8-27b",
-      "fileSlug": "2026-11-29-qwen3-8-27b-release-brief",
+      "fileSlug": "2026-11-30-qwen3-8-27b-release-brief",
       "modelName": "Qwen3.8 27B",
       "providerId": "alibaba",
       "providerName": "Alibaba",
@@ -5891,14 +5891,14 @@ export const modelReleaseDesk = {
       ],
       "benchmarkHighlights": [],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-11-29-qwen3-8-27b-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-11-30-qwen3-8-27b-release-brief.md",
       "benchmarkCount": 0,
       "storyCount": 0,
       "sourceCount": 0
     },
     {
       "id": "qwen3.8-max-0902",
-      "fileSlug": "2026-11-29-qwen3-8-max-0902-release-brief",
+      "fileSlug": "2026-11-30-qwen3-8-max-0902-release-brief",
       "modelName": "Qwen3.8 Max (0902)",
       "providerId": "alibaba",
       "providerName": "Alibaba",
@@ -5964,14 +5964,14 @@ export const modelReleaseDesk = {
       ],
       "benchmarkHighlights": [],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-11-29-qwen3-8-max-0902-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-11-30-qwen3-8-max-0902-release-brief.md",
       "benchmarkCount": 0,
       "storyCount": 0,
       "sourceCount": 0
     },
     {
       "id": "qwen3.8-max-prime",
-      "fileSlug": "2026-11-29-qwen3-8-max-prime-release-brief",
+      "fileSlug": "2026-11-30-qwen3-8-max-prime-release-brief",
       "modelName": "Qwen3.8 Max Prime",
       "providerId": "alibaba",
       "providerName": "Alibaba",
@@ -6037,14 +6037,14 @@ export const modelReleaseDesk = {
       ],
       "benchmarkHighlights": [],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-11-29-qwen3-8-max-prime-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-11-30-qwen3-8-max-prime-release-brief.md",
       "benchmarkCount": 0,
       "storyCount": 0,
       "sourceCount": 0
     },
     {
       "id": "qwen4-max",
-      "fileSlug": "2026-11-29-qwen4-max-release-brief",
+      "fileSlug": "2026-11-30-qwen4-max-release-brief",
       "modelName": "Qwen4 Max",
       "providerId": "alibaba",
       "providerName": "Alibaba",
@@ -6110,7 +6110,7 @@ export const modelReleaseDesk = {
       ],
       "benchmarkHighlights": [],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-11-29-qwen4-max-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-11-30-qwen4-max-release-brief.md",
       "benchmarkCount": 0,
       "storyCount": 0,
       "sourceCount": 0

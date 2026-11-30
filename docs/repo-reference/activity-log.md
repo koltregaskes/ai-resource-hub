@@ -1,18 +1,18 @@
 # Recent Activity Snapshot
 
-Generated: 29 Nov 2026, 23:59 UTC
+Generated: 30 Nov 2026, 00:09 UTC
 
 This is the repo-readable mirror of the latest visible site and data activity.
 
 | Date | Category | Title | Detail | Route / source |
 | --- | --- | --- | --- | --- |
-| 29 Nov 2026, 23:58 UTC | data | Recomputed internal benchmark aggregates | Refreshed the remediation layer; public rankings still require row-level provenance and current dates. | `/leaderboard/` |
-| 29 Nov 2026, 23:58 UTC | data | Updated speed measurements | Refreshed output speed and latency references for tracked models. | `/speed/` |
-| 29 Nov 2026, 23:58 UTC | data | Applied curated catalogue prices | Filled price gaps from the hand-checked model catalogue. No pricing page was fetched; live prices were kept. | `/compare/llm/` |
-| 29 Nov 2026, 23:58 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
+| 30 Nov 2026, 12:00 UTC | jobs | Jobs market snapshot refreshed | 984 open roles across 10 tracked companies. | `/jobs/` |
+| 30 Nov 2026, 00:08 UTC | data | Recomputed internal benchmark aggregates | Refreshed the remediation layer; public rankings still require row-level provenance and current dates. | `/leaderboard/` |
+| 30 Nov 2026, 00:08 UTC | data | Updated speed measurements | Refreshed output speed and latency references for tracked models. | `/speed/` |
+| 30 Nov 2026, 00:08 UTC | data | Applied curated catalogue prices | Filled price gaps from the hand-checked model catalogue. No pricing page was fetched; live prices were kept. | `/compare/llm/` |
+| 30 Nov 2026, 00:08 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
 | 29 Nov 2026, 12:00 UTC | digest | From smart contact lenses to smart bandages, tech is getting closer to the human body | TechCrunch featured in the latest daily brief. | [open](https://techcrunch.com/2026/11/29/from-smart-contact-lenses-to-smart-bandages-tech-is-getting-closer-to-the-human-body/) |
 | 29 Nov 2026, 12:00 UTC | digest | Jensen Huang scheduled to testify before Congress this week | The Verge featured in the latest daily brief. | [open](https://www.theverge.com/ai-artificial-intelligence/1046023/jensen-huang-scheduled-to-testify-before-congress-this-week) |
-| 29 Nov 2026, 12:00 UTC | jobs | Jobs market snapshot refreshed | 984 open roles across 10 tracked companies. | `/jobs/` |
 | 29 Nov 2026, 12:00 UTC | digest | Published the 2026-11-29 daily digest | 4 stories captured from 2 sources. | `/news/` |
 | 29 Nov 2026, 12:00 UTC | digest | Whatever you do with AI, don’t use it to secretly record your dates | TechCrunch featured in the latest daily brief. | [open](https://techcrunch.com/2026/11/29/whatever-you-do-with-ai-dont-use-it-to-secretly-record-your-dates/) |
 | 14 Nov 2026, 12:00 UTC | blog | An embedding upgrade is an index migration | Explainer · 5 min read. | `/blog/embedding-upgrade-reindex-plan/` |

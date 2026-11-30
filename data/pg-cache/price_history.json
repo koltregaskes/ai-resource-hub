@@ -219285,6 +219285,17 @@
     "provider_colour": "#00b4d8"
   },
   {
+    "id": 375,
+    "model_id": "glm-4.7",
+    "input_price": 0.4,
+    "output_price": 1.75,
+    "recorded_at": "2026-11-30 00:08:32",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "GLM 4.7",
+    "provider_name": "Zhipu AI",
+    "provider_colour": "#00b4d8"
+  },
+  {
     "id": 3739,
     "model_id": "glm-4.7-flash",
     "input_price": 0.06,
@@ -232094,6 +232105,17 @@
     "input_price": 0.15,
     "output_price": 0.5,
     "recorded_at": "2026-11-26 05:58:58",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "GLM 5.3 Flash",
+    "provider_name": "Zhipu AI",
+    "provider_colour": "#00b4d8"
+  },
+  {
+    "id": 322,
+    "model_id": "glm-5.3-flash",
+    "input_price": 0.105,
+    "output_price": 0.34,
+    "recorded_at": "2026-11-30 00:08:32",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "GLM 5.3 Flash",
     "provider_name": "Zhipu AI",
