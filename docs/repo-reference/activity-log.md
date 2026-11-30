@@ -1,19 +1,19 @@
 # Recent Activity Snapshot
 
-Generated: 30 Nov 2026, 20:58 UTC
+Generated: 30 Nov 2026, 21:24 UTC
 
 This is the repo-readable mirror of the latest visible site and data activity.
 
 | Date | Category | Title | Detail | Route / source |
 | --- | --- | --- | --- | --- |
-| 30 Nov 2026, 20:58 UTC | data | Recomputed internal benchmark aggregates | Refreshed the remediation layer; public rankings still require row-level provenance and current dates. | `/leaderboard/` |
-| 30 Nov 2026, 20:58 UTC | data | Updated speed measurements | Refreshed output speed and latency references for tracked models. | `/speed/` |
-| 30 Nov 2026, 20:58 UTC | data | Applied curated catalogue prices | Filled price gaps from the hand-checked model catalogue. No pricing page was fetched; live prices were kept. | `/compare/llm/` |
-| 30 Nov 2026, 20:58 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
+| 30 Nov 2026, 21:24 UTC | data | Recomputed internal benchmark aggregates | Refreshed the remediation layer; public rankings still require row-level provenance and current dates. | `/leaderboard/` |
+| 30 Nov 2026, 21:24 UTC | data | Updated speed measurements | Refreshed output speed and latency references for tracked models. | `/speed/` |
+| 30 Nov 2026, 21:24 UTC | data | Applied curated catalogue prices | Filled price gaps from the hand-checked model catalogue. No pricing page was fetched; live prices were kept. | `/compare/llm/` |
+| 30 Nov 2026, 21:24 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
 | 30 Nov 2026, 12:00 UTC | digest | Amazon takes another shot at productivity software, this time with AI agents | Ars Technica featured in the latest daily brief. | [open](https://arstechnica.com/information-technology/2026/11/amazon-takes-another-shot-at-productivity-software-this-time-with-ai-agents/) |
 | 30 Nov 2026, 12:00 UTC | jobs | Jobs market snapshot refreshed | 980 open roles across 10 tracked companies. | `/jobs/` |
-| 30 Nov 2026, 12:00 UTC | digest | OpenAI&#8217;s latest model cracked a historical mystery. That&#8217;s a warning for the future. | TechCrunch featured in the latest daily brief. | [open](https://techcrunch.com/2026/11/30/openais-latest-model-cracked-a-historical-mystery-thats-a-warning-for-the-future/) |
-| 30 Nov 2026, 12:00 UTC | digest | Published the 2026-11-30 daily digest | 20 stories captured from 5 sources. | `/news/` |
+| 30 Nov 2026, 12:00 UTC | digest | OpenAI echoes Anthropic&#8217;s call to pace AI, minus the details | TechCrunch featured in the latest daily brief. | [open](https://techcrunch.com/2026/11/30/openai-echoes-anthropics-call-to-pace-ai-minus-the-details/) |
+| 30 Nov 2026, 12:00 UTC | digest | Published the 2026-11-30 daily digest | 20 stories captured from 4 sources. | `/news/` |
 | 30 Nov 2026, 12:00 UTC | digest | The College Board says SAT test taker data was breached with help from AI | The Verge featured in the latest daily brief. | [open](https://www.theverge.com/ai-artificial-intelligence/1047164/sat-ai-data-breach) |
 | 14 Nov 2026, 12:00 UTC | blog | An embedding upgrade is an index migration | Explainer · 5 min read. | `/blog/embedding-upgrade-reindex-plan/` |
 | 14 Nov 2026, 12:00 UTC | blog | Find out whether your RAG system found the answer first | Explainer · 5 min read. | `/blog/rag-retrieval-before-answer-quality/` |
