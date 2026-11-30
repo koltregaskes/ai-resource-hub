@@ -1,5 +1,5 @@
 export const modelReleaseDesk = {
-  "generatedAt": "2026-11-30T19:58:37.162Z",
+  "generatedAt": "2026-11-30T20:58:41.027Z",
   "releaseWindowDays": 120,
   "relatedStoryWindowDays": 30,
   "stats": {
@@ -257,6 +257,16 @@ export const modelReleaseDesk = {
           ]
         },
         {
+          "title": "How agents are reshaping software engineering",
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/",
+          "source": "Google",
+          "date": "2026-11-30",
+          "summary": "Google Antigravity lead Varun Mohan shares how autonomous agents and Gemini 4 are reshaping everyday software engineering.",
+          "routingTags": [
+            "model_release"
+          ]
+        },
+        {
           "title": "We're rolling out a new model training control for Search Services History.",
           "url": "https://blog.google/products-and-platforms/products/search/search-services-history-controls/",
           "source": "Google",
@@ -283,16 +293,6 @@ export const modelReleaseDesk = {
           "source": "Google",
           "date": "2026-11-23",
           "summary": "Get more helpful Search responses by securely opting in to connect Google Wallet, Drive, and the Gemini app to Personal Intelligence in AI Mode.",
-          "routingTags": [
-            "model_release"
-          ]
-        },
-        {
-          "title": "The Gemini app is now available on lower-memory Android devices.",
-          "url": "https://blog.google/innovation-and-ai/products/gemini-app/gemini-lower-memory-devices/",
-          "source": "Google",
-          "date": "2026-11-18",
-          "summary": "The Google Gemini app now supports lower-memory Android devices. Access Gemini Live and custom image creation on your phone. Download the app today.",
           "routingTags": [
             "model_release"
           ]
@@ -515,6 +515,16 @@ export const modelReleaseDesk = {
           ]
         },
         {
+          "title": "How agents are reshaping software engineering",
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/",
+          "source": "Google",
+          "date": "2026-11-30",
+          "summary": "Google Antigravity lead Varun Mohan shares how autonomous agents and Gemini 4 are reshaping everyday software engineering.",
+          "routingTags": [
+            "model_release"
+          ]
+        },
+        {
           "title": "We're rolling out a new model training control for Search Services History.",
           "url": "https://blog.google/products-and-platforms/products/search/search-services-history-controls/",
           "source": "Google",
@@ -541,16 +551,6 @@ export const modelReleaseDesk = {
           "source": "Google",
           "date": "2026-11-23",
           "summary": "Get more helpful Search responses by securely opting in to connect Google Wallet, Drive, and the Gemini app to Personal Intelligence in AI Mode.",
-          "routingTags": [
-            "model_release"
-          ]
-        },
-        {
-          "title": "The Gemini app is now available on lower-memory Android devices.",
-          "url": "https://blog.google/innovation-and-ai/products/gemini-app/gemini-lower-memory-devices/",
-          "source": "Google",
-          "date": "2026-11-18",
-          "summary": "The Google Gemini app now supports lower-memory Android devices. Access Gemini Live and custom image creation on your phone. Download the app today.",
           "routingTags": [
             "model_release"
           ]
@@ -1215,6 +1215,16 @@ export const modelReleaseDesk = {
           ]
         },
         {
+          "title": "How agents are reshaping software engineering",
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/",
+          "source": "Google",
+          "date": "2026-11-30",
+          "summary": "Google Antigravity lead Varun Mohan shares how autonomous agents and Gemini 4 are reshaping everyday software engineering.",
+          "routingTags": [
+            "model_release"
+          ]
+        },
+        {
           "title": "We're rolling out a new model training control for Search Services History.",
           "url": "https://blog.google/products-and-platforms/products/search/search-services-history-controls/",
           "source": "Google",
@@ -1241,16 +1251,6 @@ export const modelReleaseDesk = {
           "source": "Google",
           "date": "2026-11-23",
           "summary": "Get more helpful Search responses by securely opting in to connect Google Wallet, Drive, and the Gemini app to Personal Intelligence in AI Mode.",
-          "routingTags": [
-            "model_release"
-          ]
-        },
-        {
-          "title": "The Gemini app is now available on lower-memory Android devices.",
-          "url": "https://blog.google/innovation-and-ai/products/gemini-app/gemini-lower-memory-devices/",
-          "source": "Google",
-          "date": "2026-11-18",
-          "summary": "The Google Gemini app now supports lower-memory Android devices. Access Gemini Live and custom image creation on your phone. Download the app today.",
           "routingTags": [
             "model_release"
           ]
@@ -1680,6 +1680,16 @@ export const modelReleaseDesk = {
           ]
         },
         {
+          "title": "How agents are reshaping software engineering",
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/",
+          "source": "Google",
+          "date": "2026-11-30",
+          "summary": "Google Antigravity lead Varun Mohan shares how autonomous agents and Gemini 4 are reshaping everyday software engineering.",
+          "routingTags": [
+            "model_release"
+          ]
+        },
+        {
           "title": "We're rolling out a new model training control for Search Services History.",
           "url": "https://blog.google/products-and-platforms/products/search/search-services-history-controls/",
           "source": "Google",
@@ -1706,16 +1716,6 @@ export const modelReleaseDesk = {
           "source": "Google",
           "date": "2026-11-23",
           "summary": "Get more helpful Search responses by securely opting in to connect Google Wallet, Drive, and the Gemini app to Personal Intelligence in AI Mode.",
-          "routingTags": [
-            "model_release"
-          ]
-        },
-        {
-          "title": "The Gemini app is now available on lower-memory Android devices.",
-          "url": "https://blog.google/innovation-and-ai/products/gemini-app/gemini-lower-memory-devices/",
-          "source": "Google",
-          "date": "2026-11-18",
-          "summary": "The Google Gemini app now supports lower-memory Android devices. Access Gemini Live and custom image creation on your phone. Download the app today.",
           "routingTags": [
             "model_release"
           ]
@@ -2253,6 +2253,16 @@ export const modelReleaseDesk = {
           ]
         },
         {
+          "title": "How agents are reshaping software engineering",
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/",
+          "source": "Google",
+          "date": "2026-11-30",
+          "summary": "Google Antigravity lead Varun Mohan shares how autonomous agents and Gemini 4 are reshaping everyday software engineering.",
+          "routingTags": [
+            "model_release"
+          ]
+        },
+        {
           "title": "We're rolling out a new model training control for Search Services History.",
           "url": "https://blog.google/products-and-platforms/products/search/search-services-history-controls/",
           "source": "Google",
@@ -2279,16 +2289,6 @@ export const modelReleaseDesk = {
           "source": "Google",
           "date": "2026-11-23",
           "summary": "Get more helpful Search responses by securely opting in to connect Google Wallet, Drive, and the Gemini app to Personal Intelligence in AI Mode.",
-          "routingTags": [
-            "model_release"
-          ]
-        },
-        {
-          "title": "The Gemini app is now available on lower-memory Android devices.",
-          "url": "https://blog.google/innovation-and-ai/products/gemini-app/gemini-lower-memory-devices/",
-          "source": "Google",
-          "date": "2026-11-18",
-          "summary": "The Google Gemini app now supports lower-memory Android devices. Access Gemini Live and custom image creation on your phone. Download the app today.",
           "routingTags": [
             "model_release"
           ]
@@ -3437,6 +3437,16 @@ export const modelReleaseDesk = {
           ]
         },
         {
+          "title": "How agents are reshaping software engineering",
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/",
+          "source": "Google",
+          "date": "2026-11-30",
+          "summary": "Google Antigravity lead Varun Mohan shares how autonomous agents and Gemini 4 are reshaping everyday software engineering.",
+          "routingTags": [
+            "model_release"
+          ]
+        },
+        {
           "title": "We're rolling out a new model training control for Search Services History.",
           "url": "https://blog.google/products-and-platforms/products/search/search-services-history-controls/",
           "source": "Google",
@@ -3463,16 +3473,6 @@ export const modelReleaseDesk = {
           "source": "Google",
           "date": "2026-11-23",
           "summary": "Get more helpful Search responses by securely opting in to connect Google Wallet, Drive, and the Gemini app to Personal Intelligence in AI Mode.",
-          "routingTags": [
-            "model_release"
-          ]
-        },
-        {
-          "title": "The Gemini app is now available on lower-memory Android devices.",
-          "url": "https://blog.google/innovation-and-ai/products/gemini-app/gemini-lower-memory-devices/",
-          "source": "Google",
-          "date": "2026-11-18",
-          "summary": "The Google Gemini app now supports lower-memory Android devices. Access Gemini Live and custom image creation on your phone. Download the app today.",
           "routingTags": [
             "model_release"
           ]
@@ -3581,6 +3581,16 @@ export const modelReleaseDesk = {
           ]
         },
         {
+          "title": "How agents are reshaping software engineering",
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/",
+          "source": "Google",
+          "date": "2026-11-30",
+          "summary": "Google Antigravity lead Varun Mohan shares how autonomous agents and Gemini 4 are reshaping everyday software engineering.",
+          "routingTags": [
+            "model_release"
+          ]
+        },
+        {
           "title": "We're rolling out a new model training control for Search Services History.",
           "url": "https://blog.google/products-and-platforms/products/search/search-services-history-controls/",
           "source": "Google",
@@ -3607,16 +3617,6 @@ export const modelReleaseDesk = {
           "source": "Google",
           "date": "2026-11-23",
           "summary": "Get more helpful Search responses by securely opting in to connect Google Wallet, Drive, and the Gemini app to Personal Intelligence in AI Mode.",
-          "routingTags": [
-            "model_release"
-          ]
-        },
-        {
-          "title": "The Gemini app is now available on lower-memory Android devices.",
-          "url": "https://blog.google/innovation-and-ai/products/gemini-app/gemini-lower-memory-devices/",
-          "source": "Google",
-          "date": "2026-11-18",
-          "summary": "The Google Gemini app now supports lower-memory Android devices. Access Gemini Live and custom image creation on your phone. Download the app today.",
           "routingTags": [
             "model_release"
           ]
@@ -3725,6 +3725,16 @@ export const modelReleaseDesk = {
           ]
         },
         {
+          "title": "How agents are reshaping software engineering",
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/",
+          "source": "Google",
+          "date": "2026-11-30",
+          "summary": "Google Antigravity lead Varun Mohan shares how autonomous agents and Gemini 4 are reshaping everyday software engineering.",
+          "routingTags": [
+            "model_release"
+          ]
+        },
+        {
           "title": "We're rolling out a new model training control for Search Services History.",
           "url": "https://blog.google/products-and-platforms/products/search/search-services-history-controls/",
           "source": "Google",
@@ -3751,16 +3761,6 @@ export const modelReleaseDesk = {
           "source": "Google",
           "date": "2026-11-23",
           "summary": "Get more helpful Search responses by securely opting in to connect Google Wallet, Drive, and the Gemini app to Personal Intelligence in AI Mode.",
-          "routingTags": [
-            "model_release"
-          ]
-        },
-        {
-          "title": "The Gemini app is now available on lower-memory Android devices.",
-          "url": "https://blog.google/innovation-and-ai/products/gemini-app/gemini-lower-memory-devices/",
-          "source": "Google",
-          "date": "2026-11-18",
-          "summary": "The Google Gemini app now supports lower-memory Android devices. Access Gemini Live and custom image creation on your phone. Download the app today.",
           "routingTags": [
             "model_release"
           ]
@@ -3879,6 +3879,16 @@ export const modelReleaseDesk = {
           ]
         },
         {
+          "title": "How agents are reshaping software engineering",
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/",
+          "source": "Google",
+          "date": "2026-11-30",
+          "summary": "Google Antigravity lead Varun Mohan shares how autonomous agents and Gemini 4 are reshaping everyday software engineering.",
+          "routingTags": [
+            "model_release"
+          ]
+        },
+        {
           "title": "We're rolling out a new model training control for Search Services History.",
           "url": "https://blog.google/products-and-platforms/products/search/search-services-history-controls/",
           "source": "Google",
@@ -3895,16 +3905,6 @@ export const modelReleaseDesk = {
           "source": "Google",
           "date": "2026-11-24",
           "summary": "Google Gemini partners with Golden State to power fan experiences and business operations for the Warriors, Valkyries, and Chase Center. See the news.",
-          "routingTags": [
-            "model_release"
-          ]
-        },
-        {
-          "title": "A more tailored Google Search that’s uniquely yours",
-          "url": "https://blog.google/products-and-platforms/products/search/google-search-personal-intelligence-apps/",
-          "source": "Google",
-          "date": "2026-11-23",
-          "summary": "Get more helpful Search responses by securely opting in to connect Google Wallet, Drive, and the Gemini app to Personal Intelligence in AI Mode.",
           "routingTags": [
             "model_release"
           ]
@@ -4013,6 +4013,16 @@ export const modelReleaseDesk = {
           ]
         },
         {
+          "title": "How agents are reshaping software engineering",
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/",
+          "source": "Google",
+          "date": "2026-11-30",
+          "summary": "Google Antigravity lead Varun Mohan shares how autonomous agents and Gemini 4 are reshaping everyday software engineering.",
+          "routingTags": [
+            "model_release"
+          ]
+        },
+        {
           "title": "We're rolling out a new model training control for Search Services History.",
           "url": "https://blog.google/products-and-platforms/products/search/search-services-history-controls/",
           "source": "Google",
@@ -4039,16 +4049,6 @@ export const modelReleaseDesk = {
           "source": "Google",
           "date": "2026-11-23",
           "summary": "Get more helpful Search responses by securely opting in to connect Google Wallet, Drive, and the Gemini app to Personal Intelligence in AI Mode.",
-          "routingTags": [
-            "model_release"
-          ]
-        },
-        {
-          "title": "The Gemini app is now available on lower-memory Android devices.",
-          "url": "https://blog.google/innovation-and-ai/products/gemini-app/gemini-lower-memory-devices/",
-          "source": "Google",
-          "date": "2026-11-18",
-          "summary": "The Google Gemini app now supports lower-memory Android devices. Access Gemini Live and custom image creation on your phone. Download the app today.",
           "routingTags": [
             "model_release"
           ]

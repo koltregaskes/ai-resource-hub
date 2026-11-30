@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T19:58:30.614Z",
+  "generatedAt": "2026-11-30T20:58:34.357Z",
   "providers": [
     {
       "id": "fireworks",
@@ -12,7 +12,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-11-30T19:58:30.608Z",
+      "lastCheckedAt": "2026-11-30T20:58:34.352Z",
       "overallStatus": "major_outage",
       "overallLabel": "Partial outage",
       "summary": "Official provider status page reports: Partial outage.",
@@ -90,6 +90,103 @@
       ]
     },
     {
+      "id": "openai",
+      "providerId": "openai",
+      "name": "OpenAI",
+      "colour": "#10a37f",
+      "websiteUrl": "https://openai.com",
+      "statusPageUrl": "https://status.openai.com",
+      "sourceKind": "statuspage_json",
+      "sourceLabel": "Official status API",
+      "monitored": true,
+      "fetchState": "live",
+      "lastCheckedAt": "2026-11-30T20:58:32.835Z",
+      "overallStatus": "partial_outage",
+      "overallLabel": "Partial System Outage",
+      "summary": "1 active incident across 25 tracked components.",
+      "notes": null,
+      "components": [
+        {
+          "name": "Conversations",
+          "status": "partial_outage"
+        },
+        {
+          "name": "ChatGPT Work",
+          "status": "partial_outage"
+        },
+        {
+          "name": "Voice mode",
+          "status": "degraded_performance"
+        },
+        {
+          "name": "Chat Completions",
+          "status": "operational"
+        },
+        {
+          "name": "Responses",
+          "status": "operational"
+        },
+        {
+          "name": "Agents",
+          "status": "operational"
+        }
+      ],
+      "activeIncidents": [
+        {
+          "id": "01M8Q3A3E2TK4QGQPWT2TBS7YZ",
+          "title": "Elevated errors in ChatGPT",
+          "status": "investigating",
+          "impact": "major",
+          "startedAt": "2026-11-30T20:45:58.000Z",
+          "updatedAt": "2026-11-30T20:47:49.000Z",
+          "resolvedAt": null,
+          "summary": "We’re investigating a potential issue for the listed services and checking how it affects users. We’ll share an update when we know more."
+        }
+      ],
+      "recentIncidents": [
+        {
+          "id": "01M8Q3A3E2TK4QGQPWT2TBS7YZ",
+          "title": "Elevated errors in ChatGPT",
+          "status": "investigating",
+          "impact": "major",
+          "startedAt": "2026-11-30T20:45:58.000Z",
+          "updatedAt": "2026-11-30T20:47:49.000Z",
+          "resolvedAt": null,
+          "summary": "We’re investigating a potential issue for the listed services and checking how it affects users. We’ll share an update when we know more."
+        },
+        {
+          "id": "01M8PEZ6ST0071XMVZ4067FTR0",
+          "title": "Elevated errors when loading or resuming conversations in ChatGPT Work and Codex",
+          "status": "resolved",
+          "impact": "minor",
+          "startedAt": "2026-11-30T14:50:30.000Z",
+          "updatedAt": "2026-11-30T14:50:30.000Z",
+          "resolvedAt": "2026-11-30T14:07:00.000Z",
+          "summary": "All impacted services have now fully recovered."
+        },
+        {
+          "id": "01M89RGC3STKK2MT53TXHFMY4H",
+          "title": "Elevated errors with Codex GitHub reviews and pull request merges",
+          "status": "resolved",
+          "impact": "minor",
+          "startedAt": "2026-11-25T16:27:02.000Z",
+          "updatedAt": "2026-11-26T14:07:54.000Z",
+          "resolvedAt": "2026-11-26T14:07:54.000Z",
+          "summary": "The GitHub service disruption has been resolved. Codex automated GitHub pull request reviews and merges are operating normally"
+        },
+        {
+          "id": "01M898HVZGXFV2XC4775CG9GF8",
+          "title": "ChatGPT, ChatGPT Work, and Codex Cloud are experiencing elevated conversation errors",
+          "status": "resolved",
+          "impact": "minor",
+          "startedAt": "2026-11-25T11:48:13.000Z",
+          "updatedAt": "2026-11-25T16:12:21.000Z",
+          "resolvedAt": "2026-11-25T16:12:21.000Z",
+          "summary": "All affected services are operating normally again. We’re sorry for the disruption, and we appreciate your patience."
+        }
+      ]
+    },
+    {
       "id": "anthropic",
       "providerId": "anthropic",
       "name": "Anthropic",
@@ -100,15 +197,15 @@
       "sourceLabel": "Official status API",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-11-30T19:58:29.264Z",
-      "overallStatus": "degraded",
-      "overallLabel": "Partially Degraded Service",
-      "summary": "1 active incident across 10 tracked components.",
+      "lastCheckedAt": "2026-11-30T20:58:32.809Z",
+      "overallStatus": "operational",
+      "overallLabel": "All Systems Operational",
+      "summary": "No active incidents across 10 tracked components.",
       "notes": null,
       "components": [
         {
           "name": "claude.ai",
-          "status": "degraded_performance"
+          "status": "operational"
         },
         {
           "name": "Claude Platform on AWS",
@@ -131,20 +228,19 @@
           "status": "operational"
         }
       ],
-      "activeIncidents": [
+      "activeIncidents": [],
+      "recentIncidents": [
         {
           "id": "3vbyqgnswwxq",
           "title": "Claude for Microsoft 365 add-in missing for some users",
-          "status": "monitoring",
+          "status": "resolved",
           "impact": "major",
           "startedAt": "2026-11-24T00:10:40.018Z",
-          "updatedAt": "2026-11-27T19:48:22.177Z",
-          "resolvedAt": null,
+          "updatedAt": "2026-11-30T20:45:25.209Z",
+          "resolvedAt": "2026-11-30T20:45:25.173Z",
           "url": "https://stspg.io/ffdq2qfv8frk",
-          "summary": "Our upstream provider has applied a mitigation for the issue that caused the Claude add-in to disappear from Excel, Word, and PowerPoint on Mac for users signed in to Microsoft Of..."
-        }
-      ],
-      "recentIncidents": [
+          "summary": "The issue that caused the Claude add-in to disappear from Excel, Word, and PowerPoint on Mac for users signed in to Microsoft Office with a personal Microsoft account has been res..."
+        },
         {
           "id": "0x1yvzkfmmxj",
           "title": "Degraded performance for Claude Fable 5.2",
@@ -177,17 +273,6 @@
           "resolvedAt": "2026-11-24T17:50:42.776Z",
           "url": "https://stspg.io/n7769lzz1dvy",
           "summary": "The issue affecting Claude services has been resolved. Impact occurred from 09:09 PT / 17:09 UTC to 09:27 PT / 17:27 UTC."
-        },
-        {
-          "id": "3vbyqgnswwxq",
-          "title": "Claude for Microsoft 365 add-in missing for some users",
-          "status": "monitoring",
-          "impact": "major",
-          "startedAt": "2026-11-24T00:10:40.018Z",
-          "updatedAt": "2026-11-27T19:48:22.177Z",
-          "resolvedAt": null,
-          "url": "https://stspg.io/ffdq2qfv8frk",
-          "summary": "Our upstream provider has applied a mitigation for the issue that caused the Claude add-in to disappear from Excel, Word, and PowerPoint on Mac for users signed in to Microsoft Of..."
         }
       ]
     },
@@ -202,7 +287,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-11-30T19:58:29.982Z",
+      "lastCheckedAt": "2026-11-30T20:58:33.492Z",
       "overallStatus": "operational",
       "overallLabel": "All systems operational",
       "summary": "Official provider status page reports all systems operational.",
@@ -222,7 +307,7 @@
       "sourceLabel": "Official incident feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-11-30T19:58:29.525Z",
+      "lastCheckedAt": "2026-11-30T20:58:32.986Z",
       "overallStatus": "operational",
       "overallLabel": "No active Gemini or Vertex AI incidents",
       "summary": "Filtered from the official Google Cloud public incident feed.",
@@ -255,92 +340,6 @@
       ]
     },
     {
-      "id": "openai",
-      "providerId": "openai",
-      "name": "OpenAI",
-      "colour": "#10a37f",
-      "websiteUrl": "https://openai.com",
-      "statusPageUrl": "https://status.openai.com",
-      "sourceKind": "statuspage_json",
-      "sourceLabel": "Official status API",
-      "monitored": true,
-      "fetchState": "live",
-      "lastCheckedAt": "2026-11-30T19:58:29.259Z",
-      "overallStatus": "operational",
-      "overallLabel": "All Systems Operational",
-      "summary": "No active incidents across 25 tracked components.",
-      "notes": null,
-      "components": [
-        {
-          "name": "Chat Completions",
-          "status": "operational"
-        },
-        {
-          "name": "Responses",
-          "status": "operational"
-        },
-        {
-          "name": "Agents",
-          "status": "operational"
-        },
-        {
-          "name": "Decisions",
-          "status": "operational"
-        },
-        {
-          "name": "Fine-tuning",
-          "status": "operational"
-        },
-        {
-          "name": "Embeddings",
-          "status": "operational"
-        }
-      ],
-      "activeIncidents": [],
-      "recentIncidents": [
-        {
-          "id": "01M8PEZ6ST0071XMVZ4067FTR0",
-          "title": "Elevated errors when loading or resuming conversations in ChatGPT Work and Codex",
-          "status": "resolved",
-          "impact": "minor",
-          "startedAt": "2026-11-30T14:50:30.000Z",
-          "updatedAt": "2026-11-30T14:50:30.000Z",
-          "resolvedAt": "2026-11-30T14:07:00.000Z",
-          "summary": "All impacted services have now fully recovered."
-        },
-        {
-          "id": "01M89RGC3STKK2MT53TXHFMY4H",
-          "title": "Elevated errors with Codex GitHub reviews and pull request merges",
-          "status": "resolved",
-          "impact": "minor",
-          "startedAt": "2026-11-25T16:27:02.000Z",
-          "updatedAt": "2026-11-26T14:07:54.000Z",
-          "resolvedAt": "2026-11-26T14:07:54.000Z",
-          "summary": "The GitHub service disruption has been resolved. Codex automated GitHub pull request reviews and merges are operating normally"
-        },
-        {
-          "id": "01M898HVZGXFV2XC4775CG9GF8",
-          "title": "ChatGPT, ChatGPT Work, and Codex Cloud are experiencing elevated conversation errors",
-          "status": "resolved",
-          "impact": "minor",
-          "startedAt": "2026-11-25T11:48:13.000Z",
-          "updatedAt": "2026-11-25T16:12:21.000Z",
-          "resolvedAt": "2026-11-25T16:12:21.000Z",
-          "summary": "All affected services are operating normally again. We’re sorry for the disruption, and we appreciate your patience."
-        },
-        {
-          "id": "01M84HKHX73RF7HTVZQ2A9GFXP",
-          "title": "Elevated errors with GPT-6 conversations on paid ChatGPT plans",
-          "status": "resolved",
-          "impact": "minor",
-          "startedAt": "2026-11-23T15:50:14.000Z",
-          "updatedAt": "2026-11-23T16:38:46.000Z",
-          "resolvedAt": "2026-11-23T16:38:46.000Z",
-          "summary": "All affected services are operating normally again. We’re sorry for the disruption, and we appreciate your patience."
-        }
-      ]
-    },
-    {
       "id": "together",
       "providerId": null,
       "name": "Together AI",
@@ -351,7 +350,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-11-30T19:58:30.210Z",
+      "lastCheckedAt": "2026-11-30T20:58:33.692Z",
       "overallStatus": "operational",
       "overallLabel": "All systems operational",
       "summary": "Official provider status page reports all systems operational.",
@@ -375,7 +374,7 @@
       "overallStatus": "unknown",
       "overallLabel": "Status unavailable",
       "summary": null,
-      "notes": "HTTP 404 for https://status.deepseek.com/api/v2/summary.json",
+      "notes": "HTTP 404 for https://status.deepseek.com/api/v2/incidents.json",
       "components": [],
       "activeIncidents": [],
       "recentIncidents": []
