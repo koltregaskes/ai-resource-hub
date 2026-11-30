@@ -1,5 +1,5 @@
 export const modelReleaseDesk = {
-  "generatedAt": "2026-11-30T13:58:35.996Z",
+  "generatedAt": "2026-11-30T14:59:36.383Z",
   "releaseWindowDays": 120,
   "relatedStoryWindowDays": 30,
   "stats": {
@@ -228,7 +228,7 @@ export const modelReleaseDesk = {
       "benchmarkHighlights": [],
       "relatedStories": [
         {
-          "title": "Amazon launches AI-native Docs, Sheets and Slides to challenge Microsoft and Google",
+          "title": "Amazon launches AI-native Docs, Sheets, and Slides to challenge Microsoft and Google",
           "url": "https://techcrunch.com/2026/11/30/amazon-launches-ai-native-docs-sheets-and-slides-to-challenge-microsoft-and-google/",
           "source": "TechCrunch",
           "date": "2026-11-30",
@@ -471,7 +471,7 @@ export const modelReleaseDesk = {
       "benchmarkHighlights": [],
       "relatedStories": [
         {
-          "title": "Amazon launches AI-native Docs, Sheets and Slides to challenge Microsoft and Google",
+          "title": "Amazon launches AI-native Docs, Sheets, and Slides to challenge Microsoft and Google",
           "url": "https://techcrunch.com/2026/11/30/amazon-launches-ai-native-docs-sheets-and-slides-to-challenge-microsoft-and-google/",
           "source": "TechCrunch",
           "date": "2026-11-30",
@@ -1156,7 +1156,7 @@ export const modelReleaseDesk = {
       "benchmarkHighlights": [],
       "relatedStories": [
         {
-          "title": "Amazon launches AI-native Docs, Sheets and Slides to challenge Microsoft and Google",
+          "title": "Amazon launches AI-native Docs, Sheets, and Slides to challenge Microsoft and Google",
           "url": "https://techcrunch.com/2026/11/30/amazon-launches-ai-native-docs-sheets-and-slides-to-challenge-microsoft-and-google/",
           "source": "TechCrunch",
           "date": "2026-11-30",
@@ -1592,7 +1592,7 @@ export const modelReleaseDesk = {
       "benchmarkHighlights": [],
       "relatedStories": [
         {
-          "title": "Amazon launches AI-native Docs, Sheets and Slides to challenge Microsoft and Google",
+          "title": "Amazon launches AI-native Docs, Sheets, and Slides to challenge Microsoft and Google",
           "url": "https://techcrunch.com/2026/11/30/amazon-launches-ai-native-docs-sheets-and-slides-to-challenge-microsoft-and-google/",
           "source": "TechCrunch",
           "date": "2026-11-30",
@@ -2164,7 +2164,7 @@ export const modelReleaseDesk = {
       "benchmarkHighlights": [],
       "relatedStories": [
         {
-          "title": "Amazon launches AI-native Docs, Sheets and Slides to challenge Microsoft and Google",
+          "title": "Amazon launches AI-native Docs, Sheets, and Slides to challenge Microsoft and Google",
           "url": "https://techcrunch.com/2026/11/30/amazon-launches-ai-native-docs-sheets-and-slides-to-challenge-microsoft-and-google/",
           "source": "TechCrunch",
           "date": "2026-11-30",
@@ -3249,7 +3249,7 @@ export const modelReleaseDesk = {
       "benchmarkHighlights": [],
       "relatedStories": [
         {
-          "title": "Amazon launches AI-native Docs, Sheets and Slides to challenge Microsoft and Google",
+          "title": "Amazon launches AI-native Docs, Sheets, and Slides to challenge Microsoft and Google",
           "url": "https://techcrunch.com/2026/11/30/amazon-launches-ai-native-docs-sheets-and-slides-to-challenge-microsoft-and-google/",
           "source": "TechCrunch",
           "date": "2026-11-30",
@@ -3392,7 +3392,7 @@ export const modelReleaseDesk = {
       "benchmarkHighlights": [],
       "relatedStories": [
         {
-          "title": "Amazon launches AI-native Docs, Sheets and Slides to challenge Microsoft and Google",
+          "title": "Amazon launches AI-native Docs, Sheets, and Slides to challenge Microsoft and Google",
           "url": "https://techcrunch.com/2026/11/30/amazon-launches-ai-native-docs-sheets-and-slides-to-challenge-microsoft-and-google/",
           "source": "TechCrunch",
           "date": "2026-11-30",
@@ -3535,7 +3535,7 @@ export const modelReleaseDesk = {
       "benchmarkHighlights": [],
       "relatedStories": [
         {
-          "title": "Amazon launches AI-native Docs, Sheets and Slides to challenge Microsoft and Google",
+          "title": "Amazon launches AI-native Docs, Sheets, and Slides to challenge Microsoft and Google",
           "url": "https://techcrunch.com/2026/11/30/amazon-launches-ai-native-docs-sheets-and-slides-to-challenge-microsoft-and-google/",
           "source": "TechCrunch",
           "date": "2026-11-30",
@@ -3688,7 +3688,7 @@ export const modelReleaseDesk = {
           ]
         },
         {
-          "title": "Amazon launches AI-native Docs, Sheets and Slides to challenge Microsoft and Google",
+          "title": "Amazon launches AI-native Docs, Sheets, and Slides to challenge Microsoft and Google",
           "url": "https://techcrunch.com/2026/11/30/amazon-launches-ai-native-docs-sheets-and-slides-to-challenge-microsoft-and-google/",
           "source": "TechCrunch",
           "date": "2026-11-30",
@@ -3821,7 +3821,7 @@ export const modelReleaseDesk = {
       "benchmarkHighlights": [],
       "relatedStories": [
         {
-          "title": "Amazon launches AI-native Docs, Sheets and Slides to challenge Microsoft and Google",
+          "title": "Amazon launches AI-native Docs, Sheets, and Slides to challenge Microsoft and Google",
           "url": "https://techcrunch.com/2026/11/30/amazon-launches-ai-native-docs-sheets-and-slides-to-challenge-microsoft-and-google/",
           "source": "TechCrunch",
           "date": "2026-11-30",
