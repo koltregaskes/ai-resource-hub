@@ -1,6 +1,6 @@
 # Refresh Matrix
 
-Generated: 30 Nov 2026, 12:59 UTC
+Generated: 30 Nov 2026, 13:58 UTC
 
 This mirrors the public updates page in a repo-readable format so contributors can see what is automated, what is mixed, and where manual review still exists.
 
@@ -8,20 +8,20 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 | Category | Cadence | Automation | Last refreshed |
 | --- | --- | --- | --- |
-| AI milestones | Curated updates as research lands | Mixed | 30 Nov 2026, 12:59 UTC |
+| AI milestones | Curated updates as research lands | Mixed | 30 Nov 2026, 13:58 UTC |
 | Regional availability | Manual review with official-source refresh | Mixed | 09 Apr 2026, 20:49 UTC |
-| Models and releases | Hourly automated refresh | Mixed | 30 Nov 2026, 12:59 UTC |
+| Models and releases | Hourly automated refresh | Mixed | 30 Nov 2026, 13:58 UTC |
 | Benchmarks and evals | Hourly collection attempts; measurement dates vary | Automated | 05 Feb 2026, 00:00 UTC |
-| Pricing and value | Hourly automated refresh | Automated | 30 Nov 2026, 12:59 UTC |
-| News and release watch | Hourly automated refresh plus manual newsroom watch | Mixed | 29 Nov 2026, 12:00 UTC |
-| Provider status | Hourly automated refresh | Automated | 30 Nov 2026, 12:59 UTC |
-| Guides and learning | Manual editorial review | Manual | 30 Nov 2026, 12:58 UTC |
+| Pricing and value | Hourly automated refresh | Automated | 30 Nov 2026, 13:58 UTC |
+| News and release watch | Hourly automated refresh plus manual newsroom watch | Mixed | 30 Nov 2026, 12:00 UTC |
+| Provider status | Hourly automated refresh | Automated | 30 Nov 2026, 13:58 UTC |
+| Guides and learning | Manual editorial review | Manual | 30 Nov 2026, 13:57 UTC |
 
 ## AI milestones
 
 - Cadence: Curated updates as research lands
 - Automation: Mixed
-- Last refreshed: 30 Nov 2026, 12:59 UTC
+- Last refreshed: 30 Nov 2026, 13:58 UTC
 - Category route: `/milestones/`
 - Note: Estimated anchors stay in tracking notes, not in the canonical public date fields.
 
@@ -35,7 +35,7 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 - 30 Nov 2026, 12:00 UTC: AlphaFold breakthrough at CASP14 - 6 year anniversary landing on today's date. (`/milestones/`)
 - 06 Dec 2026, 12:00 UTC: Gemini 1 introduced - Next exact anniversary in 6 days. (`/milestones/`)
-- 30 Nov 2026, 12:59 UTC: Moonshot AI founded - Still marked tracking until stronger chronology evidence is sourced. (`/milestones/`)
+- 30 Nov 2026, 13:58 UTC: Moonshot AI founded - Still marked tracking until stronger chronology evidence is sourced. (`/milestones/`)
 
 ## Regional availability
 
@@ -61,7 +61,7 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 - Cadence: Hourly automated refresh
 - Automation: Mixed
-- Last refreshed: 30 Nov 2026, 12:59 UTC
+- Last refreshed: 30 Nov 2026, 13:58 UTC
 - Category route: `/new/`
 - Note: Social posts are a trigger, not the source of truth. We should verify launches against official docs before the public data layer changes.
 
@@ -75,7 +75,7 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 - 09 Nov 2026, 12:00 UTC: Muse Ember - Meta release desk entry is needs research with 0 related stories and 0 benchmark signals attached. (`/new/`)
 - 12 Oct 2026, 12:00 UTC: Muse Wonder - Meta release desk entry is needs research with 0 related stories and 0 benchmark signals attached. (`/new/`)
-- 27 Aug 2026, 12:00 UTC: Gemini Omni 1.1 Flash - Google release desk entry is ready for editor with 5 related stories and 0 benchmark signals attached. (`/new/`)
+- 27 Aug 2026, 12:00 UTC: Gemini Omni 1.1 Flash - Google release desk entry is ready for editor with 6 related stories and 0 benchmark signals attached. (`/new/`)
 
 ## Benchmarks and evals
 
@@ -99,7 +99,7 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 - Cadence: Hourly automated refresh
 - Automation: Automated
-- Last refreshed: 30 Nov 2026, 12:59 UTC
+- Last refreshed: 30 Nov 2026, 13:58 UTC
 - Category route: `/compare/llm/`
 
 
@@ -111,15 +111,15 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 ### Last Visible Updates
 
-- 30 Nov 2026, 12:59 UTC: Curated catalogue prices applied - Filled price gaps from the hand-checked model catalogue. No pricing page was fetched; live prices were kept. (`/compare/llm/`)
-- 30 Nov 2026, 12:58 UTC: OpenRouter pricing refresh - Pulled live routed endpoint pricing and model discovery data. (`/compare/llm/`)
-- 30 Nov 2026, 12:59 UTC: Pricing validator pass - Ran the secondary sanity-check layer over live pricing snapshots. (`/pricing-trends/`)
+- 30 Nov 2026, 13:58 UTC: Curated catalogue prices applied - Filled price gaps from the hand-checked model catalogue. No pricing page was fetched; live prices were kept. (`/compare/llm/`)
+- 30 Nov 2026, 13:58 UTC: OpenRouter pricing refresh - Pulled live routed endpoint pricing and model discovery data. (`/compare/llm/`)
+- 30 Nov 2026, 13:58 UTC: Pricing validator pass - Ran the secondary sanity-check layer over live pricing snapshots. (`/pricing-trends/`)
 
 ## News and release watch
 
 - Cadence: Hourly automated refresh plus manual newsroom watch
 - Automation: Mixed
-- Last refreshed: 29 Nov 2026, 12:00 UTC
+- Last refreshed: 30 Nov 2026, 12:00 UTC
 - Category route: `/news/`
 - Note: X / Twitter should stay manual-review only or official API only. It can tell us when to look, but it should not be an unauthorised automated source.
 
@@ -131,15 +131,15 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 ### Last Visible Updates
 
+- 30 Nov 2026, 13:47 UTC: Amazon launches AI-native Docs, Sheets and Slides to challenge Microsoft and Google - TechCrunch (industry) ([source](https://techcrunch.com/2026/11/30/amazon-launches-ai-native-docs-sheets-and-slides-to-challenge-microsoft-and-google/))
+- 30 Nov 2026, 13:14 UTC: Amazon launches AI office apps to challenge Microsoft and Google - The Verge (industry) ([source](https://www.theverge.com/tech/1046293/amazon-aws-quick-workspace-apps-docs-sheets-slides))
 - 29 Nov 2026, 21:54 UTC: From smart contact lenses to smart bandages, tech is getting closer to the human body - TechCrunch (industry) ([source](https://techcrunch.com/2026/11/29/from-smart-contact-lenses-to-smart-bandages-tech-is-getting-closer-to-the-human-body/))
-- 29 Nov 2026, 21:43 UTC: Jensen Huang scheduled to testify before Congress this week - The Verge (industry) ([source](https://www.theverge.com/ai-artificial-intelligence/1046023/jensen-huang-scheduled-to-testify-before-congress-this-week))
-- 29 Nov 2026, 21:29 UTC: Whatever you do with AI, don’t use it to secretly record your dates - TechCrunch (industry) ([source](https://techcrunch.com/2026/11/29/whatever-you-do-with-ai-dont-use-it-to-secretly-record-your-dates/))
 
 ## Provider status
 
 - Cadence: Hourly automated refresh
 - Automation: Automated
-- Last refreshed: 30 Nov 2026, 12:59 UTC
+- Last refreshed: 30 Nov 2026, 13:58 UTC
 - Category route: `/status/`
 
 
@@ -150,15 +150,15 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 ### Last Visible Updates
 
-- 30 Nov 2026, 12:59 UTC: Fireworks AI - Partial outage ([source](https://status.fireworks.ai))
-- 30 Nov 2026, 12:59 UTC: Anthropic - Partially Degraded Service ([source](https://status.claude.com))
-- 30 Nov 2026, 12:59 UTC: Together AI - Under maintenance ([source](https://status.together.ai))
+- 30 Nov 2026, 13:58 UTC: Fireworks AI - Partial outage ([source](https://status.fireworks.ai))
+- 30 Nov 2026, 13:58 UTC: Anthropic - Partially Degraded Service ([source](https://status.claude.com))
+- 30 Nov 2026, 13:58 UTC: Cohere - All systems operational ([source](https://status.cohere.io))
 
 ## Guides and learning
 
 - Cadence: Manual editorial review
 - Automation: Manual
-- Last refreshed: 30 Nov 2026, 12:58 UTC
+- Last refreshed: 30 Nov 2026, 13:57 UTC
 - Category route: `/guides/`
 - Note: This is the least automated part of the site today, so users should expect an editorial review rhythm rather than a live ticker.
 
@@ -170,6 +170,6 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 ### Last Visible Updates
 
-- 30 Nov 2026, 12:58 UTC: Ai For Research - Guide or learning page updated in the repository. (`/guides/ai-for-research/`)
-- 30 Nov 2026, 12:58 UTC: Ai For Writing - Guide or learning page updated in the repository. (`/guides/ai-for-writing/`)
-- 30 Nov 2026, 12:58 UTC: Choosing An Ai Model - Guide or learning page updated in the repository. (`/guides/choosing-an-ai-model/`)
+- 30 Nov 2026, 13:57 UTC: Advanced Prompting - Guide or learning page updated in the repository. (`/guides/advanced-prompting/`)
+- 30 Nov 2026, 13:57 UTC: Ai For Research - Guide or learning page updated in the repository. (`/guides/ai-for-research/`)
+- 30 Nov 2026, 13:57 UTC: Ai For Writing - Guide or learning page updated in the repository. (`/guides/ai-for-writing/`)
