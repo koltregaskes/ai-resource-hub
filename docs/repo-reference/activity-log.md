@@ -1,20 +1,20 @@
 # Recent Activity Snapshot
 
-Generated: 30 Nov 2026, 14:59 UTC
+Generated: 30 Nov 2026, 15:58 UTC
 
 This is the repo-readable mirror of the latest visible site and data activity.
 
 | Date | Category | Title | Detail | Route / source |
 | --- | --- | --- | --- | --- |
-| 30 Nov 2026, 14:59 UTC | data | Recomputed internal benchmark aggregates | Refreshed the remediation layer; public rankings still require row-level provenance and current dates. | `/leaderboard/` |
-| 30 Nov 2026, 14:59 UTC | data | Updated speed measurements | Refreshed output speed and latency references for tracked models. | `/speed/` |
-| 30 Nov 2026, 14:59 UTC | data | Applied curated catalogue prices | Filled price gaps from the hand-checked model catalogue. No pricing page was fetched; live prices were kept. | `/compare/llm/` |
-| 30 Nov 2026, 14:59 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
-| 30 Nov 2026, 12:00 UTC | digest | Amazon launches AI-native Docs, Sheets, and Slides to challenge Microsoft and Google | TechCrunch featured in the latest daily brief. | [open](https://techcrunch.com/2026/11/30/amazon-launches-ai-native-docs-sheets-and-slides-to-challenge-microsoft-and-google/) |
-| 30 Nov 2026, 12:00 UTC | jobs | Jobs market snapshot refreshed | 977 open roles across 10 tracked companies. | `/jobs/` |
-| 30 Nov 2026, 12:00 UTC | digest | Next-gen CPU startup Nuvacore hits $2.2B valuation | TechCrunch featured in the latest daily brief. | [open](https://techcrunch.com/2026/11/30/next-gen-cpu-startup-nuvacore-hits-2-2b-valuation/) |
-| 30 Nov 2026, 12:00 UTC | digest | Published the 2026-11-30 daily digest | 4 stories captured from 2 sources. | `/news/` |
-| 30 Nov 2026, 12:00 UTC | digest | This startup uses AI to predict building and bridge collapses from space | TechCrunch featured in the latest daily brief. | [open](https://techcrunch.com/2026/11/30/this-startup-uses-ai-to-predict-building-and-bridge-collapses-from-space/) |
+| 30 Nov 2026, 15:58 UTC | data | Recomputed internal benchmark aggregates | Refreshed the remediation layer; public rankings still require row-level provenance and current dates. | `/leaderboard/` |
+| 30 Nov 2026, 15:58 UTC | data | Updated speed measurements | Refreshed output speed and latency references for tracked models. | `/speed/` |
+| 30 Nov 2026, 15:58 UTC | data | Applied curated catalogue prices | Filled price gaps from the hand-checked model catalogue. No pricing page was fetched; live prices were kept. | `/compare/llm/` |
+| 30 Nov 2026, 15:58 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
+| 30 Nov 2026, 12:00 UTC | digest | Anthropic’s CEO is still calling for someone to put the brakes on AI | The Verge featured in the latest daily brief. | [open](https://www.theverge.com/ai-artificial-intelligence/1046511/anthropic-ceo-dario-amodei-ai-slowdown) |
+| 30 Nov 2026, 12:00 UTC | digest | Apple’s improving Siri AI responses through licensing deals with several news publishers | The Verge featured in the latest daily brief. | [open](https://www.theverge.com/tech/1046453/apple-siri-ai-associated-press-cnn-bbc) |
+| 30 Nov 2026, 12:00 UTC | jobs | Jobs market snapshot refreshed | 979 open roles across 10 tracked companies. | `/jobs/` |
+| 30 Nov 2026, 12:00 UTC | digest | Published the 2026-11-30 daily digest | 10 stories captured from 3 sources. | `/news/` |
+| 30 Nov 2026, 12:00 UTC | digest | Taiwan’s Gigabyte says Nvidia server reportedly in China was shipped to Malaysia | TechCrunch featured in the latest daily brief. | [open](https://techcrunch.com/2026/11/30/taiwans-gigabyte-says-nvidia-server-reportedly-in-china-was-shipped-to-malaysia/) |
 | 14 Nov 2026, 12:00 UTC | blog | An embedding upgrade is an index migration | Explainer · 5 min read. | `/blog/embedding-upgrade-reindex-plan/` |
 | 14 Nov 2026, 12:00 UTC | blog | Find out whether your RAG system found the answer first | Explainer · 5 min read. | `/blog/rag-retrieval-before-answer-quality/` |
 | 14 Nov 2026, 12:00 UTC | blog | Overlapping document chunks has a bill you can count | Analysis · 5 min read. | `/blog/rag-chunk-overlap-budget/` |
