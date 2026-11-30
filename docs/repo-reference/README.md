@@ -8,7 +8,7 @@ These files exist for people who prefer reading GitHub directly. They are rebuil
 
 | Metric | Value |
 | --- | --- |
-| Generated | 30 Nov 2026, 09:58 UTC |
+| Generated | 30 Nov 2026, 10:57 UTC |
 | Providers tracked | 40 |
 | Public models | 188 |
 | Active models | 125 |
@@ -19,7 +19,7 @@ These files exist for people who prefer reading GitHub directly. They are rebuil
 | Release-desk entries | 65 |
 | Configured news sources | 14 |
 | Availability rules | 4 |
-| Latest visible refresh | 30 Nov 2026, 09:58 UTC |
+| Latest visible refresh | 30 Nov 2026, 10:57 UTC |
 | Current evaluated composite leader | GPT-5.2 (52.1) |
 | Latest tracked release | Muse Ember (9 Nov 2026) |
 
