@@ -1,5 +1,41 @@
 [
   {
+    "id": "news-92f5c5934749bd981455",
+    "title": "Google backtracks on controversial AI training policy",
+    "url": "https://techcrunch.com/2026/11/30/google-backtracks-on-controversial-ai-training-policy/",
+    "source": "TechCrunch",
+    "summary": "The reversal follows criticism from consumer advocates and a law firm's investigation into Google's AI training practices.",
+    "category": "industry",
+    "tags": "[]",
+    "importance_score": 0.4,
+    "published_at": "2026-11-30T16:44:41.000Z",
+    "discovered_at": "2026-11-30 16:58:21"
+  },
+  {
+    "id": "news-bed6adc593b156df3bda",
+    "title": "Nvidia tightens chip controls with new hires and tracking requirements",
+    "url": "https://techcrunch.com/2026/11/30/nvidia-tightens-chip-controls-with-new-hires-and-tracking-requirements/",
+    "source": "TechCrunch",
+    "summary": "\"We look forward to working with Congress and the Administration to combat smuggling and diversion,\" the company said.",
+    "category": "industry",
+    "tags": "[]",
+    "importance_score": 0.4,
+    "published_at": "2026-11-30T16:15:45.000Z",
+    "discovered_at": "2026-11-30 16:58:21"
+  },
+  {
+    "id": "news-f835f19ea21a5b8812df",
+    "title": "Anthropic delays its next AI model as Amodei calls for laws to slow the frontier",
+    "url": "https://techcrunch.com/2026/11/30/anthropic-delays-its-next-ai-model-as-amodei-calls-for-laws-to-slow-the-frontier/",
+    "source": "TechCrunch",
+    "summary": "Anthropic has delayed pretraining its next model six weeks, but critics say the company's lobbying and leaked draft bill tell a different story.",
+    "category": "industry",
+    "tags": "[]",
+    "importance_score": 0.4,
+    "published_at": "2026-11-30T15:59:45.000Z",
+    "discovered_at": "2026-11-30 16:58:21"
+  },
+  {
     "id": "news-5ef5a78ad390792b5df6",
     "title": "Taiwan’s Gigabyte says Nvidia server reportedly in China was shipped to Malaysia",
     "url": "https://techcrunch.com/2026/11/30/taiwans-gigabyte-says-nvidia-server-reportedly-in-china-was-shipped-to-malaysia/",
@@ -9,7 +45,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-30T15:45:19.000Z",
-    "discovered_at": "2026-11-30 15:58:19"
+    "discovered_at": "2026-11-30 16:58:21"
   },
   {
     "id": "news-82110fbe1c34aaa14568",
@@ -21,7 +57,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-30T15:15:41.000Z",
-    "discovered_at": "2026-11-30 15:58:30"
+    "discovered_at": "2026-11-30 16:58:31"
   },
   {
     "id": "news-bce8acca81d32af26c63",
@@ -33,7 +69,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-30T15:10:04.000Z",
-    "discovered_at": "2026-11-30 15:58:30"
+    "discovered_at": "2026-11-30 16:58:31"
   },
   {
     "id": "news-5f7e63feb7925c0471f7",
@@ -45,7 +81,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-30T15:05:53.000Z",
-    "discovered_at": "2026-11-30 15:58:19"
+    "discovered_at": "2026-11-30 16:58:21"
   },
   {
     "id": "news-5061806588bf27c0309c",
@@ -57,7 +93,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-30T15:03:11.000Z",
-    "discovered_at": "2026-11-30 15:58:30"
+    "discovered_at": "2026-11-30 16:58:31"
   },
   {
     "id": "news-35b69391322d1f0f1a6d",
@@ -69,7 +105,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-30T15:00:00.000Z",
-    "discovered_at": "2026-11-30 15:58:19"
+    "discovered_at": "2026-11-30 16:58:21"
   },
   {
     "id": "news-80ee505f242e9761b3d0",
@@ -81,7 +117,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-30T14:23:06.000Z",
-    "discovered_at": "2026-11-30 15:58:19"
+    "discovered_at": "2026-11-30 16:58:21"
   },
   {
     "id": "news-f29e0c690520ea1174cd",
@@ -93,7 +129,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-30T14:11:43.000Z",
-    "discovered_at": "2026-11-30 15:58:19"
+    "discovered_at": "2026-11-30 16:58:21"
   },
   {
     "id": "news-d65e012765b475f47aaf",
@@ -105,7 +141,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-30T13:47:50.000Z",
-    "discovered_at": "2026-11-30 15:58:19"
+    "discovered_at": "2026-11-30 16:58:21"
   },
   {
     "id": "news-b497ed89e6c3d6e95578",
@@ -117,7 +153,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-30T13:14:30.000Z",
-    "discovered_at": "2026-11-30 15:58:30"
+    "discovered_at": "2026-11-30 16:58:31"
   },
   {
     "id": "news-cc89761acfdce885492e",
@@ -129,7 +165,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-29T21:54:57.000Z",
-    "discovered_at": "2026-11-30 15:58:19"
+    "discovered_at": "2026-11-30 16:58:21"
   },
   {
     "id": "news-5e8e56494bfe8152f7f4",
@@ -141,7 +177,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-29T21:43:48.000Z",
-    "discovered_at": "2026-11-30 15:58:30"
+    "discovered_at": "2026-11-30 16:58:31"
   },
   {
     "id": "news-bffeba8e8f5bd0a8e83f",
@@ -153,7 +189,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-29T21:29:31.000Z",
-    "discovered_at": "2026-11-30 15:58:19"
+    "discovered_at": "2026-11-30 16:58:21"
   },
   {
     "id": "news-ab5e1d380a43a759dfac",
@@ -165,7 +201,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-29T15:36:00.000Z",
-    "discovered_at": "2026-11-30 15:58:19"
+    "discovered_at": "2026-11-30 16:58:21"
   },
   {
     "id": "news-82207b12919d663efb88",
@@ -177,7 +213,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-28T20:45:00.000Z",
-    "discovered_at": "2026-11-30 15:58:19"
+    "discovered_at": "2026-11-30 16:58:21"
   },
   {
     "id": "news-73f44d865de34c8bd5eb",
@@ -189,7 +225,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-28T18:54:58.000Z",
-    "discovered_at": "2026-11-30 15:58:30"
+    "discovered_at": "2026-11-30 16:58:31"
   },
   {
     "id": "news-5abb7c7837008daeead9",
@@ -201,7 +237,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-28T17:46:47.000Z",
-    "discovered_at": "2026-11-30 15:58:19"
+    "discovered_at": "2026-11-30 16:58:21"
   },
   {
     "id": "news-765ab0a36bed52be76d9",
@@ -213,7 +249,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-28T14:00:00.000Z",
-    "discovered_at": "2026-11-30 15:58:19"
+    "discovered_at": "2026-11-30 16:58:21"
   },
   {
     "id": "news-24644713102c0e399715",
@@ -225,7 +261,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-27T14:00:00.000Z",
-    "discovered_at": "2026-11-30 15:58:30"
+    "discovered_at": "2026-11-30 16:58:31"
   },
   {
     "id": "news-94305b427e5aac0a7d6e",
@@ -237,7 +273,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-26T20:03:54.000Z",
-    "discovered_at": "2026-11-30 15:58:19"
+    "discovered_at": "2026-11-30 16:58:21"
   },
   {
     "id": "news-e5c5d8632474a2a0c630",
@@ -249,7 +285,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-26T16:00:00.000Z",
-    "discovered_at": "2026-11-30 15:58:19"
+    "discovered_at": "2026-11-30 16:58:21"
   },
   {
     "id": "news-c0f2de19f05669ce83a2",
@@ -261,7 +297,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-26T09:54:40.000Z",
-    "discovered_at": "2026-11-30 15:58:30"
+    "discovered_at": "2026-11-30 16:58:31"
   },
   {
     "id": "news-707319c903aa5aba2fc9",
@@ -273,7 +309,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-25T22:44:32.000Z",
-    "discovered_at": "2026-11-30 15:58:19"
+    "discovered_at": "2026-11-30 16:58:21"
   },
   {
     "id": "news-ceecf9e348f1c1f1b261",
@@ -285,7 +321,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-25T21:51:26.000Z",
-    "discovered_at": "2026-11-30 15:58:30"
+    "discovered_at": "2026-11-30 16:58:31"
   },
   {
     "id": "news-dc85126b0ac71765a16b",
@@ -297,43 +333,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-25T20:03:27.000Z",
-    "discovered_at": "2026-11-30 15:58:19"
-  },
-  {
-    "id": "news-fb5a7d58c9a946b018dd",
-    "title": "Jensen Huang broke Nvidia&#8217;s code of conduct, and his employees may not forget it",
-    "url": "https://techcrunch.com/2026/11/25/jensen-huang-broke-nvidias-code-of-conduct-and-his-employees-may-not-forget-it/",
-    "source": "TechCrunch",
-    "summary": "Most codes of conduct serve as a reflection of corporate culture. In Nvidia's case, that could have consequences.",
-    "category": "industry",
-    "tags": "[]",
-    "importance_score": 0.4,
-    "published_at": "2026-11-25T19:54:57.000Z",
-    "discovered_at": "2026-11-30 15:58:19"
-  },
-  {
-    "id": "news-00d3c793baf99b8faf3b",
-    "title": "Anthropic’s Dario Amodei calls accusations of surrendering human control to AI ‘absurd’",
-    "url": "https://techcrunch.com/2026/11/25/anthropics-dario-amodei-calls-accusations-of-surrendering-human-control-to-ai-absurd/",
-    "source": "TechCrunch",
-    "summary": "Anthropic CEO Dario Amodei pushes back against rivals’ accusations that he favors surrendering human agency to AI, even as leading AI companies increasingly automate their own research and model development.",
-    "category": "industry",
-    "tags": "[]",
-    "importance_score": 0.4,
-    "published_at": "2026-11-25T19:44:24.000Z",
-    "discovered_at": "2026-11-30 15:58:19"
-  },
-  {
-    "id": "news-4f0b7bfbd5a5d08ec8b3",
-    "title": "Want to buy your kid an AI toy this Christmas? Not in New York",
-    "url": "https://techcrunch.com/2026/11/25/want-to-buy-your-kid-an-ai-toy-this-christmas-not-in-new-york/",
-    "source": "TechCrunch",
-    "summary": "New York has banned AI chatbot toys for five years as new research from Common Sense Media reveals troubling safety failures, including exposure to inappropriate content and risks to emotional development.",
-    "category": "industry",
-    "tags": "[]",
-    "importance_score": 0.4,
-    "published_at": "2026-11-25T18:11:46.000Z",
-    "discovered_at": "2026-11-30 15:58:19"
+    "discovered_at": "2026-11-30 16:58:21"
   },
   {
     "id": "news-6359c2ce0900437371d3",
@@ -345,7 +345,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-25T17:44:51.000Z",
-    "discovered_at": "2026-11-30 15:58:30"
+    "discovered_at": "2026-11-30 16:58:31"
   },
   {
     "id": "news-8d6c7c64bc8598955fbc",
@@ -357,7 +357,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-24T16:00:00.000Z",
-    "discovered_at": "2026-11-30 15:58:19"
+    "discovered_at": "2026-11-30 16:58:21"
   },
   {
     "id": "news-3c6728c1bfd198791155",
@@ -369,7 +369,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-24T13:00:00.000Z",
-    "discovered_at": "2026-11-30 15:58:18"
+    "discovered_at": "2026-11-30 16:58:20"
   },
   {
     "id": "news-21c67f84759f6dc51b11",
@@ -381,7 +381,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-24T12:30:05.000Z",
-    "discovered_at": "2026-11-30 15:58:30"
+    "discovered_at": "2026-11-30 16:58:32"
   },
   {
     "id": "news-f3aa9260f1094b3713b9",
@@ -393,7 +393,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-24T11:00:00.000Z",
-    "discovered_at": "2026-11-30 15:58:18"
+    "discovered_at": "2026-11-30 16:58:20"
   },
   {
     "id": "news-99b93f3e10984935a6ab",
@@ -405,7 +405,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-24T00:00:00.000Z",
-    "discovered_at": "2026-11-30 15:58:18"
+    "discovered_at": "2026-11-30 16:58:20"
   },
   {
     "id": "news-7a6462e387eb267a9c42",
@@ -417,7 +417,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-24T00:00:00.000Z",
-    "discovered_at": "2026-11-30 15:58:18"
+    "discovered_at": "2026-11-30 16:58:20"
   },
   {
     "id": "news-ec442b764e041cd285d6",
@@ -429,7 +429,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-24T00:00:00.000Z",
-    "discovered_at": "2026-11-30 15:58:18"
+    "discovered_at": "2026-11-30 16:58:20"
   },
   {
     "id": "news-1d0c151fefed0deaf7f3",
@@ -441,7 +441,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-23T21:20:00.000Z",
-    "discovered_at": "2026-11-30 15:58:18"
+    "discovered_at": "2026-11-30 16:58:20"
   },
   {
     "id": "news-c5903c8754bbbfd59b55",
@@ -453,7 +453,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-23T17:00:00.000Z",
-    "discovered_at": "2026-11-30 15:58:19"
+    "discovered_at": "2026-11-30 16:58:21"
   },
   {
     "id": "news-680b35173b971311b4b8",
@@ -465,7 +465,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-23T08:00:00.000Z",
-    "discovered_at": "2026-11-30 15:58:18"
+    "discovered_at": "2026-11-30 16:58:20"
   },
   {
     "id": "news-f8a4e02f421246931880",
@@ -477,7 +477,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-23T08:00:00.000Z",
-    "discovered_at": "2026-11-30 15:58:18"
+    "discovered_at": "2026-11-30 16:58:20"
   },
   {
     "id": "news-de5cd1a6d51dc917ab91",
@@ -489,7 +489,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-22T00:00:00.000Z",
-    "discovered_at": "2026-11-30 15:58:18"
+    "discovered_at": "2026-11-30 16:58:20"
   },
   {
     "id": "news-99727b65c29013d05b70",
@@ -501,7 +501,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-20T20:59:08.000Z",
-    "discovered_at": "2026-11-30 15:58:30"
+    "discovered_at": "2026-11-30 16:58:32"
   },
   {
     "id": "news-3ea993db7e3c60d1925e",
@@ -513,7 +513,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-20T10:00:00.000Z",
-    "discovered_at": "2026-11-30 15:58:18"
+    "discovered_at": "2026-11-30 16:58:20"
   },
   {
     "id": "news-f4784c30400364a22881",
@@ -525,7 +525,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-20T00:00:00.000Z",
-    "discovered_at": "2026-11-30 15:58:18"
+    "discovered_at": "2026-11-30 16:58:20"
   },
   {
     "id": "news-d15c45643214b444b1cb",
@@ -537,7 +537,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-20T00:00:00.000Z",
-    "discovered_at": "2026-11-30 15:58:18"
+    "discovered_at": "2026-11-30 16:58:20"
   },
   {
     "id": "news-57728669e04868aebe5c",
@@ -549,7 +549,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-19T18:00:00.000Z",
-    "discovered_at": "2026-11-30 15:58:19"
+    "discovered_at": "2026-11-30 16:58:21"
   },
   {
     "id": "news-c3e7758a237362e25e13",
@@ -561,7 +561,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-19T17:00:00.000Z",
-    "discovered_at": "2026-11-30 15:58:19"
+    "discovered_at": "2026-11-30 16:58:21"
   },
   {
     "id": "news-6687f7be62c34e4af8b1",
@@ -573,7 +573,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-19T08:00:00.000Z",
-    "discovered_at": "2026-11-30 15:58:18"
+    "discovered_at": "2026-11-30 16:58:20"
   },
   {
     "id": "news-a2fb00344062975fa7ac",
@@ -585,7 +585,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-19T00:00:00.000Z",
-    "discovered_at": "2026-11-30 15:58:18"
+    "discovered_at": "2026-11-30 16:58:20"
   },
   {
     "id": "news-e29ac258c013c12c7631",
@@ -597,7 +597,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-19T00:00:00.000Z",
-    "discovered_at": "2026-11-30 15:58:18"
+    "discovered_at": "2026-11-30 16:58:20"
   },
   {
     "id": "news-4b08ec50268e04a4eb3c",
@@ -609,7 +609,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-19T00:00:00.000Z",
-    "discovered_at": "2026-11-30 15:58:18"
+    "discovered_at": "2026-11-30 16:58:20"
   },
   {
     "id": "news-cb99e2baa62e786645f3",
@@ -621,7 +621,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-19T00:00:00.000Z",
-    "discovered_at": "2026-11-30 15:58:18"
+    "discovered_at": "2026-11-30 16:58:20"
   },
   {
     "id": "news-03ca256a4adf40871dcd",
@@ -633,7 +633,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-18T17:00:00.000Z",
-    "discovered_at": "2026-11-30 15:58:19"
+    "discovered_at": "2026-11-30 16:58:21"
   },
   {
     "id": "news-e683d40fba103b5f4ba8",
@@ -645,7 +645,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-18T10:00:00.000Z",
-    "discovered_at": "2026-11-30 15:58:18"
+    "discovered_at": "2026-11-30 16:58:20"
   },
   {
     "id": "news-357d085ae06f4ca28864",
@@ -657,7 +657,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-17T17:00:00.000Z",
-    "discovered_at": "2026-11-30 15:58:19"
+    "discovered_at": "2026-11-30 16:58:21"
   },
   {
     "id": "news-0e789c02d67386aaea91",
@@ -669,7 +669,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-17T14:00:29.000Z",
-    "discovered_at": "2026-11-30 15:58:30"
+    "discovered_at": "2026-11-30 16:58:32"
   },
   {
     "id": "news-84f741940fbdaff2c7e2",
@@ -681,7 +681,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-16T20:37:47.000Z",
-    "discovered_at": "2026-11-30 15:58:30"
+    "discovered_at": "2026-11-30 16:58:32"
   },
   {
     "id": "news-717626b76ea030ce1456",
@@ -693,7 +693,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-16T14:00:00.000Z",
-    "discovered_at": "2026-11-30 15:58:19"
+    "discovered_at": "2026-11-30 16:58:21"
   },
   {
     "id": "news-459a57b4750adf481f4f",
@@ -705,7 +705,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-12T18:00:00.000Z",
-    "discovered_at": "2026-11-30 15:58:19"
+    "discovered_at": "2026-11-30 16:58:21"
   },
   {
     "id": "news-8e4104a923ec61a4f8ae",
@@ -717,7 +717,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-11T18:00:00.000Z",
-    "discovered_at": "2026-11-30 15:58:19"
+    "discovered_at": "2026-11-30 16:58:21"
   },
   {
     "id": "news-97adab01dbf7344a4376",
@@ -729,7 +729,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-11T16:00:00.000Z",
-    "discovered_at": "2026-11-30 15:58:19"
+    "discovered_at": "2026-11-30 16:58:21"
   },
   {
     "id": "news-7e65614cc89aac7b14f8",
@@ -741,7 +741,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-11T09:00:00.000Z",
-    "discovered_at": "2026-11-30 15:58:19"
+    "discovered_at": "2026-11-30 16:58:21"
   },
   {
     "id": "news-b686da68349e5f787ade",
@@ -753,7 +753,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-10T21:12:59.000Z",
-    "discovered_at": "2026-11-30 15:58:30"
+    "discovered_at": "2026-11-30 16:58:32"
   },
   {
     "id": "news-ac5a661efbfd509d2187",
@@ -765,7 +765,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-10T19:00:00.000Z",
-    "discovered_at": "2026-11-30 15:58:19"
+    "discovered_at": "2026-11-30 16:58:21"
   },
   {
     "id": "news-c5fffc8a0cbdc3d45109",
@@ -777,7 +777,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-10T14:00:00.000Z",
-    "discovered_at": "2026-11-30 15:58:19"
+    "discovered_at": "2026-11-30 16:58:21"
   },
   {
     "id": "news-155d33cae72679311e5a",
@@ -789,7 +789,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-10T13:00:00.000Z",
-    "discovered_at": "2026-11-30 15:58:19"
+    "discovered_at": "2026-11-30 16:58:21"
   },
   {
     "id": "news-a5eef3cf57a4e41068d1",
@@ -801,7 +801,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-06T20:56:41.000Z",
-    "discovered_at": "2026-11-30 15:58:30"
+    "discovered_at": "2026-11-30 16:58:32"
   },
   {
     "id": "news-63c3d56bc72bc9e8d1c7",
@@ -813,7 +813,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-05T17:00:00.000Z",
-    "discovered_at": "2026-11-30 15:58:19"
+    "discovered_at": "2026-11-30 16:58:21"
   },
   {
     "id": "news-b810030289ed799f4f42",
@@ -825,6 +825,6 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-02T17:45:00.000Z",
-    "discovered_at": "2026-11-30 15:58:19"
+    "discovered_at": "2026-11-30 16:58:21"
   }
 ]

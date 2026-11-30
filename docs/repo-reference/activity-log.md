@@ -1,20 +1,20 @@
 # Recent Activity Snapshot
 
-Generated: 30 Nov 2026, 15:58 UTC
+Generated: 30 Nov 2026, 16:58 UTC
 
 This is the repo-readable mirror of the latest visible site and data activity.
 
 | Date | Category | Title | Detail | Route / source |
 | --- | --- | --- | --- | --- |
-| 30 Nov 2026, 15:58 UTC | data | Recomputed internal benchmark aggregates | Refreshed the remediation layer; public rankings still require row-level provenance and current dates. | `/leaderboard/` |
-| 30 Nov 2026, 15:58 UTC | data | Updated speed measurements | Refreshed output speed and latency references for tracked models. | `/speed/` |
-| 30 Nov 2026, 15:58 UTC | data | Applied curated catalogue prices | Filled price gaps from the hand-checked model catalogue. No pricing page was fetched; live prices were kept. | `/compare/llm/` |
-| 30 Nov 2026, 15:58 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
-| 30 Nov 2026, 12:00 UTC | digest | Anthropic’s CEO is still calling for someone to put the brakes on AI | The Verge featured in the latest daily brief. | [open](https://www.theverge.com/ai-artificial-intelligence/1046511/anthropic-ceo-dario-amodei-ai-slowdown) |
-| 30 Nov 2026, 12:00 UTC | digest | Apple’s improving Siri AI responses through licensing deals with several news publishers | The Verge featured in the latest daily brief. | [open](https://www.theverge.com/tech/1046453/apple-siri-ai-associated-press-cnn-bbc) |
+| 30 Nov 2026, 16:58 UTC | data | Recomputed internal benchmark aggregates | Refreshed the remediation layer; public rankings still require row-level provenance and current dates. | `/leaderboard/` |
+| 30 Nov 2026, 16:58 UTC | data | Updated speed measurements | Refreshed output speed and latency references for tracked models. | `/speed/` |
+| 30 Nov 2026, 16:58 UTC | data | Applied curated catalogue prices | Filled price gaps from the hand-checked model catalogue. No pricing page was fetched; live prices were kept. | `/compare/llm/` |
+| 30 Nov 2026, 16:58 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
+| 30 Nov 2026, 12:00 UTC | digest | Anthropic delays its next AI model as Amodei calls for laws to slow the frontier | TechCrunch featured in the latest daily brief. | [open](https://techcrunch.com/2026/11/30/anthropic-delays-its-next-ai-model-as-amodei-calls-for-laws-to-slow-the-frontier/) |
+| 30 Nov 2026, 12:00 UTC | digest | Google backtracks on controversial AI training policy | TechCrunch featured in the latest daily brief. | [open](https://techcrunch.com/2026/11/30/google-backtracks-on-controversial-ai-training-policy/) |
 | 30 Nov 2026, 12:00 UTC | jobs | Jobs market snapshot refreshed | 979 open roles across 10 tracked companies. | `/jobs/` |
-| 30 Nov 2026, 12:00 UTC | digest | Published the 2026-11-30 daily digest | 10 stories captured from 3 sources. | `/news/` |
-| 30 Nov 2026, 12:00 UTC | digest | Taiwan’s Gigabyte says Nvidia server reportedly in China was shipped to Malaysia | TechCrunch featured in the latest daily brief. | [open](https://techcrunch.com/2026/11/30/taiwans-gigabyte-says-nvidia-server-reportedly-in-china-was-shipped-to-malaysia/) |
+| 30 Nov 2026, 12:00 UTC | digest | Nvidia tightens chip controls with new hires and tracking requirements | TechCrunch featured in the latest daily brief. | [open](https://techcrunch.com/2026/11/30/nvidia-tightens-chip-controls-with-new-hires-and-tracking-requirements/) |
+| 30 Nov 2026, 12:00 UTC | digest | Published the 2026-11-30 daily digest | 13 stories captured from 3 sources. | `/news/` |
 | 14 Nov 2026, 12:00 UTC | blog | An embedding upgrade is an index migration | Explainer · 5 min read. | `/blog/embedding-upgrade-reindex-plan/` |
 | 14 Nov 2026, 12:00 UTC | blog | Find out whether your RAG system found the answer first | Explainer · 5 min read. | `/blog/rag-retrieval-before-answer-quality/` |
 | 14 Nov 2026, 12:00 UTC | blog | Overlapping document chunks has a bill you can count | Analysis · 5 min read. | `/blog/rag-chunk-overlap-budget/` |
