@@ -1,5 +1,5 @@
 export const modelReleaseDesk = {
-  "generatedAt": "2026-12-01T15:59:33.695Z",
+  "generatedAt": "2026-12-01T16:59:45.247Z",
   "releaseWindowDays": 120,
   "relatedStoryWindowDays": 30,
   "stats": {
@@ -155,6 +155,21 @@ export const modelReleaseDesk = {
       "benchmarkHighlights": [],
       "relatedStories": [
         {
+          "title": "Google expands its tools for publishers as search traffic dries up",
+          "url": "https://techcrunch.com/2026/12/01/google-expands-its-tools-for-publishers-as-search-traffic-dries-up/",
+          "source": "TechCrunch",
+          "date": "2026-12-01",
+          "summary": "Google is expanding its 'Favorites' feature and publisher profiles, while introducing more detailed analytics for AI Search traffic.",
+          "routingTags": [
+            "announcement",
+            "product_launch",
+            "funding",
+            "acquisition",
+            "industry_move",
+            "model_release"
+          ]
+        },
+        {
           "title": "Amazon launches AI-native Docs, Sheets, and Slides to challenge Microsoft and Google",
           "url": "https://techcrunch.com/2026/11/30/amazon-launches-ai-native-docs-sheets-and-slides-to-challenge-microsoft-and-google/",
           "source": "TechCrunch",
@@ -210,16 +225,6 @@ export const modelReleaseDesk = {
           "source": "Google",
           "date": "2026-11-24",
           "summary": "Google Gemini partners with Golden State to power fan experiences and business operations for the Warriors, Valkyries, and Chase Center. See the news.",
-          "routingTags": [
-            "model_release"
-          ]
-        },
-        {
-          "title": "A more tailored Google Search that’s uniquely yours",
-          "url": "https://blog.google/products-and-platforms/products/search/google-search-personal-intelligence-apps/",
-          "source": "Google",
-          "date": "2026-11-23",
-          "summary": "Get more helpful Search responses by securely opting in to connect Google Wallet, Drive, and the Gemini app to Personal Intelligence in AI Mode.",
           "routingTags": [
             "model_release"
           ]
@@ -470,6 +475,21 @@ export const modelReleaseDesk = {
       "benchmarkHighlights": [],
       "relatedStories": [
         {
+          "title": "Google expands its tools for publishers as search traffic dries up",
+          "url": "https://techcrunch.com/2026/12/01/google-expands-its-tools-for-publishers-as-search-traffic-dries-up/",
+          "source": "TechCrunch",
+          "date": "2026-12-01",
+          "summary": "Google is expanding its 'Favorites' feature and publisher profiles, while introducing more detailed analytics for AI Search traffic.",
+          "routingTags": [
+            "announcement",
+            "product_launch",
+            "funding",
+            "acquisition",
+            "industry_move",
+            "model_release"
+          ]
+        },
+        {
           "title": "Amazon launches AI-native Docs, Sheets, and Slides to challenge Microsoft and Google",
           "url": "https://techcrunch.com/2026/11/30/amazon-launches-ai-native-docs-sheets-and-slides-to-challenge-microsoft-and-google/",
           "source": "TechCrunch",
@@ -525,16 +545,6 @@ export const modelReleaseDesk = {
           "source": "Google",
           "date": "2026-11-24",
           "summary": "Google Gemini partners with Golden State to power fan experiences and business operations for the Warriors, Valkyries, and Chase Center. See the news.",
-          "routingTags": [
-            "model_release"
-          ]
-        },
-        {
-          "title": "A more tailored Google Search that’s uniquely yours",
-          "url": "https://blog.google/products-and-platforms/products/search/google-search-personal-intelligence-apps/",
-          "source": "Google",
-          "date": "2026-11-23",
-          "summary": "Get more helpful Search responses by securely opting in to connect Google Wallet, Drive, and the Gemini app to Personal Intelligence in AI Mode.",
           "routingTags": [
             "model_release"
           ]
@@ -1186,6 +1196,21 @@ export const modelReleaseDesk = {
       "benchmarkHighlights": [],
       "relatedStories": [
         {
+          "title": "Google expands its tools for publishers as search traffic dries up",
+          "url": "https://techcrunch.com/2026/12/01/google-expands-its-tools-for-publishers-as-search-traffic-dries-up/",
+          "source": "TechCrunch",
+          "date": "2026-12-01",
+          "summary": "Google is expanding its 'Favorites' feature and publisher profiles, while introducing more detailed analytics for AI Search traffic.",
+          "routingTags": [
+            "announcement",
+            "product_launch",
+            "funding",
+            "acquisition",
+            "industry_move",
+            "model_release"
+          ]
+        },
+        {
           "title": "Amazon launches AI-native Docs, Sheets, and Slides to challenge Microsoft and Google",
           "url": "https://techcrunch.com/2026/11/30/amazon-launches-ai-native-docs-sheets-and-slides-to-challenge-microsoft-and-google/",
           "source": "TechCrunch",
@@ -1241,16 +1266,6 @@ export const modelReleaseDesk = {
           "source": "Google",
           "date": "2026-11-24",
           "summary": "Google Gemini partners with Golden State to power fan experiences and business operations for the Warriors, Valkyries, and Chase Center. See the news.",
-          "routingTags": [
-            "model_release"
-          ]
-        },
-        {
-          "title": "A more tailored Google Search that’s uniquely yours",
-          "url": "https://blog.google/products-and-platforms/products/search/google-search-personal-intelligence-apps/",
-          "source": "Google",
-          "date": "2026-11-23",
-          "summary": "Get more helpful Search responses by securely opting in to connect Google Wallet, Drive, and the Gemini app to Personal Intelligence in AI Mode.",
           "routingTags": [
             "model_release"
           ]
@@ -1619,6 +1634,21 @@ export const modelReleaseDesk = {
       "benchmarkHighlights": [],
       "relatedStories": [
         {
+          "title": "Google expands its tools for publishers as search traffic dries up",
+          "url": "https://techcrunch.com/2026/12/01/google-expands-its-tools-for-publishers-as-search-traffic-dries-up/",
+          "source": "TechCrunch",
+          "date": "2026-12-01",
+          "summary": "Google is expanding its 'Favorites' feature and publisher profiles, while introducing more detailed analytics for AI Search traffic.",
+          "routingTags": [
+            "announcement",
+            "product_launch",
+            "funding",
+            "acquisition",
+            "industry_move",
+            "model_release"
+          ]
+        },
+        {
           "title": "Amazon launches AI-native Docs, Sheets, and Slides to challenge Microsoft and Google",
           "url": "https://techcrunch.com/2026/11/30/amazon-launches-ai-native-docs-sheets-and-slides-to-challenge-microsoft-and-google/",
           "source": "TechCrunch",
@@ -1674,16 +1704,6 @@ export const modelReleaseDesk = {
           "source": "Google",
           "date": "2026-11-24",
           "summary": "Google Gemini partners with Golden State to power fan experiences and business operations for the Warriors, Valkyries, and Chase Center. See the news.",
-          "routingTags": [
-            "model_release"
-          ]
-        },
-        {
-          "title": "A more tailored Google Search that’s uniquely yours",
-          "url": "https://blog.google/products-and-platforms/products/search/google-search-personal-intelligence-apps/",
-          "source": "Google",
-          "date": "2026-11-23",
-          "summary": "Get more helpful Search responses by securely opting in to connect Google Wallet, Drive, and the Gemini app to Personal Intelligence in AI Mode.",
           "routingTags": [
             "model_release"
           ]
@@ -2192,6 +2212,21 @@ export const modelReleaseDesk = {
       "benchmarkHighlights": [],
       "relatedStories": [
         {
+          "title": "Google expands its tools for publishers as search traffic dries up",
+          "url": "https://techcrunch.com/2026/12/01/google-expands-its-tools-for-publishers-as-search-traffic-dries-up/",
+          "source": "TechCrunch",
+          "date": "2026-12-01",
+          "summary": "Google is expanding its 'Favorites' feature and publisher profiles, while introducing more detailed analytics for AI Search traffic.",
+          "routingTags": [
+            "announcement",
+            "product_launch",
+            "funding",
+            "acquisition",
+            "industry_move",
+            "model_release"
+          ]
+        },
+        {
           "title": "Amazon launches AI-native Docs, Sheets, and Slides to challenge Microsoft and Google",
           "url": "https://techcrunch.com/2026/11/30/amazon-launches-ai-native-docs-sheets-and-slides-to-challenge-microsoft-and-google/",
           "source": "TechCrunch",
@@ -2247,16 +2282,6 @@ export const modelReleaseDesk = {
           "source": "Google",
           "date": "2026-11-24",
           "summary": "Google Gemini partners with Golden State to power fan experiences and business operations for the Warriors, Valkyries, and Chase Center. See the news.",
-          "routingTags": [
-            "model_release"
-          ]
-        },
-        {
-          "title": "A more tailored Google Search that’s uniquely yours",
-          "url": "https://blog.google/products-and-platforms/products/search/google-search-personal-intelligence-apps/",
-          "source": "Google",
-          "date": "2026-11-23",
-          "summary": "Get more helpful Search responses by securely opting in to connect Google Wallet, Drive, and the Gemini app to Personal Intelligence in AI Mode.",
           "routingTags": [
             "model_release"
           ]
@@ -3264,6 +3289,21 @@ export const modelReleaseDesk = {
       "benchmarkHighlights": [],
       "relatedStories": [
         {
+          "title": "Google expands its tools for publishers as search traffic dries up",
+          "url": "https://techcrunch.com/2026/12/01/google-expands-its-tools-for-publishers-as-search-traffic-dries-up/",
+          "source": "TechCrunch",
+          "date": "2026-12-01",
+          "summary": "Google is expanding its 'Favorites' feature and publisher profiles, while introducing more detailed analytics for AI Search traffic.",
+          "routingTags": [
+            "announcement",
+            "product_launch",
+            "funding",
+            "acquisition",
+            "industry_move",
+            "model_release"
+          ]
+        },
+        {
           "title": "Amazon launches AI-native Docs, Sheets, and Slides to challenge Microsoft and Google",
           "url": "https://techcrunch.com/2026/11/30/amazon-launches-ai-native-docs-sheets-and-slides-to-challenge-microsoft-and-google/",
           "source": "TechCrunch",
@@ -3319,16 +3359,6 @@ export const modelReleaseDesk = {
           "source": "Google",
           "date": "2026-11-24",
           "summary": "Google Gemini partners with Golden State to power fan experiences and business operations for the Warriors, Valkyries, and Chase Center. See the news.",
-          "routingTags": [
-            "model_release"
-          ]
-        },
-        {
-          "title": "A more tailored Google Search that’s uniquely yours",
-          "url": "https://blog.google/products-and-platforms/products/search/google-search-personal-intelligence-apps/",
-          "source": "Google",
-          "date": "2026-11-23",
-          "summary": "Get more helpful Search responses by securely opting in to connect Google Wallet, Drive, and the Gemini app to Personal Intelligence in AI Mode.",
           "routingTags": [
             "model_release"
           ]
@@ -3408,6 +3438,21 @@ export const modelReleaseDesk = {
       "benchmarkHighlights": [],
       "relatedStories": [
         {
+          "title": "Google expands its tools for publishers as search traffic dries up",
+          "url": "https://techcrunch.com/2026/12/01/google-expands-its-tools-for-publishers-as-search-traffic-dries-up/",
+          "source": "TechCrunch",
+          "date": "2026-12-01",
+          "summary": "Google is expanding its 'Favorites' feature and publisher profiles, while introducing more detailed analytics for AI Search traffic.",
+          "routingTags": [
+            "announcement",
+            "product_launch",
+            "funding",
+            "acquisition",
+            "industry_move",
+            "model_release"
+          ]
+        },
+        {
           "title": "Amazon launches AI-native Docs, Sheets, and Slides to challenge Microsoft and Google",
           "url": "https://techcrunch.com/2026/11/30/amazon-launches-ai-native-docs-sheets-and-slides-to-challenge-microsoft-and-google/",
           "source": "TechCrunch",
@@ -3463,16 +3508,6 @@ export const modelReleaseDesk = {
           "source": "Google",
           "date": "2026-11-24",
           "summary": "Google Gemini partners with Golden State to power fan experiences and business operations for the Warriors, Valkyries, and Chase Center. See the news.",
-          "routingTags": [
-            "model_release"
-          ]
-        },
-        {
-          "title": "A more tailored Google Search that’s uniquely yours",
-          "url": "https://blog.google/products-and-platforms/products/search/google-search-personal-intelligence-apps/",
-          "source": "Google",
-          "date": "2026-11-23",
-          "summary": "Get more helpful Search responses by securely opting in to connect Google Wallet, Drive, and the Gemini app to Personal Intelligence in AI Mode.",
           "routingTags": [
             "model_release"
           ]
@@ -3552,6 +3587,21 @@ export const modelReleaseDesk = {
       "benchmarkHighlights": [],
       "relatedStories": [
         {
+          "title": "Google expands its tools for publishers as search traffic dries up",
+          "url": "https://techcrunch.com/2026/12/01/google-expands-its-tools-for-publishers-as-search-traffic-dries-up/",
+          "source": "TechCrunch",
+          "date": "2026-12-01",
+          "summary": "Google is expanding its 'Favorites' feature and publisher profiles, while introducing more detailed analytics for AI Search traffic.",
+          "routingTags": [
+            "announcement",
+            "product_launch",
+            "funding",
+            "acquisition",
+            "industry_move",
+            "model_release"
+          ]
+        },
+        {
           "title": "Amazon launches AI-native Docs, Sheets, and Slides to challenge Microsoft and Google",
           "url": "https://techcrunch.com/2026/11/30/amazon-launches-ai-native-docs-sheets-and-slides-to-challenge-microsoft-and-google/",
           "source": "TechCrunch",
@@ -3607,16 +3657,6 @@ export const modelReleaseDesk = {
           "source": "Google",
           "date": "2026-11-24",
           "summary": "Google Gemini partners with Golden State to power fan experiences and business operations for the Warriors, Valkyries, and Chase Center. See the news.",
-          "routingTags": [
-            "model_release"
-          ]
-        },
-        {
-          "title": "A more tailored Google Search that’s uniquely yours",
-          "url": "https://blog.google/products-and-platforms/products/search/google-search-personal-intelligence-apps/",
-          "source": "Google",
-          "date": "2026-11-23",
-          "summary": "Get more helpful Search responses by securely opting in to connect Google Wallet, Drive, and the Gemini app to Personal Intelligence in AI Mode.",
           "routingTags": [
             "model_release"
           ]
@@ -3706,6 +3746,21 @@ export const modelReleaseDesk = {
           ]
         },
         {
+          "title": "Google expands its tools for publishers as search traffic dries up",
+          "url": "https://techcrunch.com/2026/12/01/google-expands-its-tools-for-publishers-as-search-traffic-dries-up/",
+          "source": "TechCrunch",
+          "date": "2026-12-01",
+          "summary": "Google is expanding its 'Favorites' feature and publisher profiles, while introducing more detailed analytics for AI Search traffic.",
+          "routingTags": [
+            "announcement",
+            "product_launch",
+            "funding",
+            "acquisition",
+            "industry_move",
+            "model_release"
+          ]
+        },
+        {
           "title": "Amazon launches AI-native Docs, Sheets, and Slides to challenge Microsoft and Google",
           "url": "https://techcrunch.com/2026/11/30/amazon-launches-ai-native-docs-sheets-and-slides-to-challenge-microsoft-and-google/",
           "source": "TechCrunch",
@@ -3753,16 +3808,6 @@ export const modelReleaseDesk = {
           "routingTags": [
             "model_release",
             "training"
-          ]
-        },
-        {
-          "title": "How Gemini is changing the game for Golden State's organization and fans.",
-          "url": "https://blog.google/products-and-platforms/products/gemini/gemini-golden-state/",
-          "source": "Google",
-          "date": "2026-11-24",
-          "summary": "Google Gemini partners with Golden State to power fan experiences and business operations for the Warriors, Valkyries, and Chase Center. See the news.",
-          "routingTags": [
-            "model_release"
           ]
         }
       ],
@@ -3840,6 +3885,21 @@ export const modelReleaseDesk = {
       "benchmarkHighlights": [],
       "relatedStories": [
         {
+          "title": "Google expands its tools for publishers as search traffic dries up",
+          "url": "https://techcrunch.com/2026/12/01/google-expands-its-tools-for-publishers-as-search-traffic-dries-up/",
+          "source": "TechCrunch",
+          "date": "2026-12-01",
+          "summary": "Google is expanding its 'Favorites' feature and publisher profiles, while introducing more detailed analytics for AI Search traffic.",
+          "routingTags": [
+            "announcement",
+            "product_launch",
+            "funding",
+            "acquisition",
+            "industry_move",
+            "model_release"
+          ]
+        },
+        {
           "title": "Amazon launches AI-native Docs, Sheets, and Slides to challenge Microsoft and Google",
           "url": "https://techcrunch.com/2026/11/30/amazon-launches-ai-native-docs-sheets-and-slides-to-challenge-microsoft-and-google/",
           "source": "TechCrunch",
@@ -3895,16 +3955,6 @@ export const modelReleaseDesk = {
           "source": "Google",
           "date": "2026-11-24",
           "summary": "Google Gemini partners with Golden State to power fan experiences and business operations for the Warriors, Valkyries, and Chase Center. See the news.",
-          "routingTags": [
-            "model_release"
-          ]
-        },
-        {
-          "title": "A more tailored Google Search that’s uniquely yours",
-          "url": "https://blog.google/products-and-platforms/products/search/google-search-personal-intelligence-apps/",
-          "source": "Google",
-          "date": "2026-11-23",
-          "summary": "Get more helpful Search responses by securely opting in to connect Google Wallet, Drive, and the Gemini app to Personal Intelligence in AI Mode.",
           "routingTags": [
             "model_release"
           ]
