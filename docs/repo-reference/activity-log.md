@@ -1,15 +1,15 @@
 # Recent Activity Snapshot
 
-Generated: 01 Dec 2026, 17:59 UTC
+Generated: 01 Dec 2026, 18:59 UTC
 
 This is the repo-readable mirror of the latest visible site and data activity.
 
 | Date | Category | Title | Detail | Route / source |
 | --- | --- | --- | --- | --- |
-| 01 Dec 2026, 17:59 UTC | data | Recomputed internal benchmark aggregates | Refreshed the remediation layer; public rankings still require row-level provenance and current dates. | `/leaderboard/` |
-| 01 Dec 2026, 17:59 UTC | data | Updated speed measurements | Refreshed output speed and latency references for tracked models. | `/speed/` |
-| 01 Dec 2026, 17:59 UTC | data | Applied curated catalogue prices | Filled price gaps from the hand-checked model catalogue. No pricing page was fetched; live prices were kept. | `/compare/llm/` |
-| 01 Dec 2026, 17:59 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
+| 01 Dec 2026, 18:58 UTC | data | Recomputed internal benchmark aggregates | Refreshed the remediation layer; public rankings still require row-level provenance and current dates. | `/leaderboard/` |
+| 01 Dec 2026, 18:58 UTC | data | Updated speed measurements | Refreshed output speed and latency references for tracked models. | `/speed/` |
+| 01 Dec 2026, 18:58 UTC | data | Applied curated catalogue prices | Filled price gaps from the hand-checked model catalogue. No pricing page was fetched; live prices were kept. | `/compare/llm/` |
+| 01 Dec 2026, 18:58 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
 | 01 Dec 2026, 12:00 UTC | digest | Amazon releases its first open-weight model, Ergo, to protect enterprise &#8216;exhaust&#8217; | TechCrunch featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/) |
 | 01 Dec 2026, 12:00 UTC | jobs | Jobs market snapshot refreshed | 993 open roles across 10 tracked companies. | `/jobs/` |
 | 01 Dec 2026, 12:00 UTC | digest | Muse Charm launches this week, and it’s going on sale today | The Verge featured in the latest daily brief. | [open](https://www.theverge.com/tech/1037317/meta-muse-charm-ai-agent-gadget-price-release-date) |

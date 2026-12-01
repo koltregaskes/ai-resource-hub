@@ -1,6 +1,6 @@
 # Provider Coverage Snapshot
 
-Generated: 01 Dec 2026, 17:59 UTC
+Generated: 01 Dec 2026, 18:59 UTC
 
 This table shows how much of each provider's public model surface is currently represented in the site cache.
 
@@ -11,7 +11,7 @@ This table shows how much of each provider's public model surface is currently r
 | Anthropic | 12 | 7 | 1 | Claude Opus 5 (24 Jul 2026) | [status](https://status.claude.com) | [docs](https://docs.anthropic.com) |
 | Meta | 6 | 1 | 1 | Muse Ember (9 Nov 2026) | n/a | [docs](https://llama.meta.com/docs) |
 | Mistral | 4 | 5 | 0 | Pixtral Large 2502 (Unknown) | [status](https://status.mistral.ai) | [docs](https://docs.mistral.ai) |
-| Amazon | 4 | 2 | 0 | Ergo 1.0 (Unknown) | [status](https://health.aws.amazon.com) | [docs](https://docs.aws.amazon.com/bedrock) |
+| Amazon | 4 | 2 | 0 | Ergo (Unknown) | [status](https://health.aws.amazon.com) | [docs](https://docs.aws.amazon.com/bedrock) |
 | Cohere | 4 | 1 | 0 | n/a | [status](https://status.cohere.com) | [docs](https://docs.cohere.com) |
 | Black Forest Labs | 4 | 0 | 0 | n/a | n/a | n/a |
 | Stability AI | 4 | 0 | 0 | n/a | n/a | [docs](https://platform.stability.ai/docs) |
