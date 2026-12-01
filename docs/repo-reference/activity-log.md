@@ -1,16 +1,16 @@
 # Recent Activity Snapshot
 
-Generated: 01 Dec 2026, 21:58 UTC
+Generated: 01 Dec 2026, 22:59 UTC
 
 This is the repo-readable mirror of the latest visible site and data activity.
 
 | Date | Category | Title | Detail | Route / source |
 | --- | --- | --- | --- | --- |
-| 01 Dec 2026, 21:57 UTC | data | Recomputed internal benchmark aggregates | Refreshed the remediation layer; public rankings still require row-level provenance and current dates. | `/leaderboard/` |
-| 01 Dec 2026, 21:57 UTC | data | Updated speed measurements | Refreshed output speed and latency references for tracked models. | `/speed/` |
-| 01 Dec 2026, 21:57 UTC | data | Applied curated catalogue prices | Filled price gaps from the hand-checked model catalogue. No pricing page was fetched; live prices were kept. | `/compare/llm/` |
-| 01 Dec 2026, 21:57 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
-| 01 Dec 2026, 12:00 UTC | digest | Anthropic seemed poised to end privacy — then its research dropped | The Verge featured in the latest daily brief. | [open](https://www.theverge.com/ai-artificial-intelligence/1048360/anthropic-seemed-poised-to-end-privacy-then-its-research-dropped) |
+| 01 Dec 2026, 22:59 UTC | data | Recomputed internal benchmark aggregates | Refreshed the remediation layer; public rankings still require row-level provenance and current dates. | `/leaderboard/` |
+| 01 Dec 2026, 22:59 UTC | data | Updated speed measurements | Refreshed output speed and latency references for tracked models. | `/speed/` |
+| 01 Dec 2026, 22:59 UTC | data | Applied curated catalogue prices | Filled price gaps from the hand-checked model catalogue. No pricing page was fetched; live prices were kept. | `/compare/llm/` |
+| 01 Dec 2026, 22:59 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
+| 01 Dec 2026, 12:00 UTC | digest | Google will allow you to opt out of AI training without losing your search history | The Verge featured in the latest daily brief. | [open](https://www.theverge.com/tech/1048416/google-ai-training-settings-search-history) |
 | 01 Dec 2026, 12:00 UTC | jobs | Jobs market snapshot refreshed | 993 open roles across 10 tracked companies. | `/jobs/` |
 | 01 Dec 2026, 12:00 UTC | digest | Once worth over $1B, bankrupt Character.AI is poised to sell user data for $10M to an anonymous bidder | TechCrunch featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/01/once-worth-over-1b-bankrupt-character-ai-is-poised-to-sell-user-data-for-10m-to-an-anonymous-bidder/) |
 | 01 Dec 2026, 12:00 UTC | digest | Published the 2026-12-01 daily digest | 20 stories captured from 4 sources. | `/news/` |
