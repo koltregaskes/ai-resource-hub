@@ -114598,11 +114598,11 @@
     "provider_colour": "#2563eb"
   },
   {
-    "id": 349,
+    "id": 350,
     "model_id": "deepseek-v4-pro",
-    "input_price": 0.888,
-    "output_price": 1.508,
-    "recorded_at": "2026-12-01 16:59:18",
+    "input_price": 0.857,
+    "output_price": 1.523,
+    "recorded_at": "2026-12-01 17:59:20",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "DeepSeek V4 Pro 0423",
     "provider_name": "DeepSeek",
@@ -129402,6 +129402,17 @@
     "model_name": "ElevenLabs Turbo v2.5",
     "provider_name": "ElevenLabs",
     "provider_colour": "#2563eb"
+  },
+  {
+    "id": 288,
+    "model_id": "ergo-1.0",
+    "input_price": 1,
+    "output_price": 3,
+    "recorded_at": "2026-12-01 17:59:20",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "Ergo 1.0",
+    "provider_name": "Amazon",
+    "provider_colour": "#ff9900"
   },
   {
     "id": 80,
@@ -662200,11 +662211,11 @@
     "provider_colour": "#ff6a00"
   },
   {
-    "id": 360,
+    "id": 359,
     "model_id": "qwen3.5-9b",
-    "input_price": 0.085,
-    "output_price": 0.125,
-    "recorded_at": "2026-12-01 10:50:52",
+    "input_price": 0.083,
+    "output_price": 0.122,
+    "recorded_at": "2026-12-01 17:59:20",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "Qwen3.5-9B",
     "provider_name": "Alibaba",

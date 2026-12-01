@@ -1,5 +1,41 @@
 [
   {
+    "id": "news-34c5bbb61c7db5c5d91f",
+    "title": "Amazon releases its first open-weight model, Ergo, to protect enterprise &#8216;exhaust&#8217;",
+    "url": "https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/",
+    "source": "TechCrunch",
+    "summary": "AWS's first internally developed open weight AI model is intended to be a U.S. (not Chinese) model that will protect enterprises from sharing their prompts and data with proprietary model makers.",
+    "category": "industry",
+    "tags": "[]",
+    "importance_score": 0.4,
+    "published_at": "2026-12-01T17:45:00.000Z",
+    "discovered_at": "2026-12-01 17:59:25"
+  },
+  {
+    "id": "news-e1c1b76b659e4fbfcc9d",
+    "title": "Muse Charm launches this week, and it’s going on sale today",
+    "url": "https://www.theverge.com/tech/1037317/meta-muse-charm-ai-agent-gadget-price-release-date",
+    "source": "The Verge",
+    "summary": "Meta has revealed that its Muse Charm AI gadget costs $299 and that you can order one right now by asking your Muse AI agent. It will launch in Meta's stores on Thursday, according to Bloomberg. The Muse Charm is a tiny gadget with a screen that resembles something like an AI-focused Tamagotchi. The idea [&#8230;]",
+    "category": "industry",
+    "tags": "[]",
+    "importance_score": 0.4,
+    "published_at": "2026-12-01T17:34:13.000Z",
+    "discovered_at": "2026-12-01 17:59:35"
+  },
+  {
+    "id": "news-c1c99eba9bea0a0bd304",
+    "title": "US judge admonishes lawyer who &#8216;almost entirely depended&#8217; on real-time AI use in court",
+    "url": "https://techcrunch.com/2026/12/01/us-judge-admonishes-lawyer-who-almost-entirely-depended-on-real-time-ai-use-in-court/",
+    "source": "TechCrunch",
+    "summary": "Even after the judge called him out, the lawyer continued using AI to answer questions for the rest of the hearing.",
+    "category": "industry",
+    "tags": "[]",
+    "importance_score": 0.4,
+    "published_at": "2026-12-01T17:15:52.000Z",
+    "discovered_at": "2026-12-01 17:59:25"
+  },
+  {
     "id": "news-574d73863e278ecf03a8",
     "title": "OpenAI and AWS expand partnership at re:Invent",
     "url": "https://openai.com/index/openai-aws-reinvent-2026",
@@ -9,7 +45,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-12-01T16:30:00.000Z",
-    "discovered_at": "2026-12-01 16:59:23"
+    "discovered_at": "2026-12-01 17:59:25"
   },
   {
     "id": "news-95eb1e4fe5943493fbb4",
@@ -21,7 +57,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-12-01T16:01:24.000Z",
-    "discovered_at": "2026-12-01 16:59:23"
+    "discovered_at": "2026-12-01 17:59:25"
   },
   {
     "id": "news-7407e5910cc4fc2ded82",
@@ -33,7 +69,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-12-01T15:21:28.000Z",
-    "discovered_at": "2026-12-01 16:59:33"
+    "discovered_at": "2026-12-01 17:59:35"
   },
   {
     "id": "news-91808a9b191a5835278b",
@@ -45,7 +81,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-12-01T15:10:22.000Z",
-    "discovered_at": "2026-12-01 16:59:23"
+    "discovered_at": "2026-12-01 17:59:25"
   },
   {
     "id": "news-a628224de142afe19371",
@@ -57,7 +93,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-12-01T14:55:32.000Z",
-    "discovered_at": "2026-12-01 16:59:33"
+    "discovered_at": "2026-12-01 17:59:35"
   },
   {
     "id": "news-4554733ce43384caab1b",
@@ -69,7 +105,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-12-01T14:00:00.000Z",
-    "discovered_at": "2026-12-01 16:59:23"
+    "discovered_at": "2026-12-01 17:59:25"
   },
   {
     "id": "news-17b0270f7c539d6c1a0d",
@@ -81,7 +117,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-12-01T11:48:41.000Z",
-    "discovered_at": "2026-12-01 16:59:33"
+    "discovered_at": "2026-12-01 17:59:35"
   },
   {
     "id": "news-ed7669a97ff74302701b",
@@ -93,11 +129,11 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-12-01T08:30:00.000Z",
-    "discovered_at": "2026-12-01 16:59:23"
+    "discovered_at": "2026-12-01 17:59:25"
   },
   {
     "id": "news-10b1c8b2dabe7d0a8110",
-    "title": "AI rollup startup Aries Global lands $500M in non-dilutive funding from General Catalyst",
+    "title": "AI rollup startup Aries Global lands $500M in nondilutive funding from General Catalyst",
     "url": "https://techcrunch.com/2026/12/01/ai-rollup-startup-aries-global-lands-500m-in-non-dilutive-funding-from-general-catalyst/",
     "source": "TechCrunch",
     "summary": "Aries, which buys established software companies and overhauls them with AI, plans to use the fresh capital to pursue much larger deals.",
@@ -105,7 +141,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-12-01T08:00:00.000Z",
-    "discovered_at": "2026-12-01 16:59:23"
+    "discovered_at": "2026-12-01 17:59:25"
   },
   {
     "id": "news-aee7a0c119df9bdc1356",
@@ -117,7 +153,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-30T23:06:28.000Z",
-    "discovered_at": "2026-12-01 16:59:33"
+    "discovered_at": "2026-12-01 17:59:35"
   },
   {
     "id": "news-2ba6e89eb1d1bac71409",
@@ -129,7 +165,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-30T21:17:40.000Z",
-    "discovered_at": "2026-12-01 16:59:23"
+    "discovered_at": "2026-12-01 17:59:25"
   },
   {
     "id": "news-abd4926eaff0987e7023",
@@ -141,7 +177,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-30T20:32:52.000Z",
-    "discovered_at": "2026-12-01 16:59:33"
+    "discovered_at": "2026-12-01 17:59:35"
   },
   {
     "id": "news-1b819ce6dafb5de975c2",
@@ -153,7 +189,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-30T20:13:36.000Z",
-    "discovered_at": "2026-12-01 16:59:33"
+    "discovered_at": "2026-12-01 17:59:35"
   },
   {
     "id": "news-3eadcaf1eff861a813c0",
@@ -165,7 +201,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-30T20:09:28.000Z",
-    "discovered_at": "2026-12-01 16:59:23"
+    "discovered_at": "2026-12-01 17:59:25"
   },
   {
     "id": "news-374dcb223cd1bb10161e",
@@ -177,7 +213,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-30T19:14:07.000Z",
-    "discovered_at": "2026-12-01 16:59:33"
+    "discovered_at": "2026-12-01 17:59:35"
   },
   {
     "id": "news-f9dae32f42f34ef2c7d0",
@@ -189,7 +225,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-30T17:00:00.000Z",
-    "discovered_at": "2026-12-01 16:59:23"
+    "discovered_at": "2026-12-01 17:59:25"
   },
   {
     "id": "news-8aca65860ea3c35037b2",
@@ -201,7 +237,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-30T17:00:00.000Z",
-    "discovered_at": "2026-12-01 16:59:23"
+    "discovered_at": "2026-12-01 17:59:25"
   },
   {
     "id": "news-92f5c5934749bd981455",
@@ -213,7 +249,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-30T16:44:41.000Z",
-    "discovered_at": "2026-12-01 16:59:23"
+    "discovered_at": "2026-12-01 17:59:25"
   },
   {
     "id": "news-bed6adc593b156df3bda",
@@ -225,7 +261,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-30T16:15:45.000Z",
-    "discovered_at": "2026-12-01 16:59:23"
+    "discovered_at": "2026-12-01 17:59:25"
   },
   {
     "id": "news-f835f19ea21a5b8812df",
@@ -237,7 +273,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-30T15:59:45.000Z",
-    "discovered_at": "2026-12-01 16:59:23"
+    "discovered_at": "2026-12-01 17:59:25"
   },
   {
     "id": "news-5ef5a78ad390792b5df6",
@@ -249,7 +285,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-30T15:45:19.000Z",
-    "discovered_at": "2026-12-01 16:59:23"
+    "discovered_at": "2026-12-01 17:59:25"
   },
   {
     "id": "news-82110fbe1c34aaa14568",
@@ -261,7 +297,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-30T15:15:41.000Z",
-    "discovered_at": "2026-12-01 16:59:33"
+    "discovered_at": "2026-12-01 17:59:35"
   },
   {
     "id": "news-bce8acca81d32af26c63",
@@ -273,7 +309,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-30T15:10:04.000Z",
-    "discovered_at": "2026-12-01 16:59:33"
+    "discovered_at": "2026-12-01 17:59:35"
   },
   {
     "id": "news-5f7e63feb7925c0471f7",
@@ -285,7 +321,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-30T15:05:53.000Z",
-    "discovered_at": "2026-12-01 16:59:23"
+    "discovered_at": "2026-12-01 17:59:25"
   },
   {
     "id": "news-5061806588bf27c0309c",
@@ -297,7 +333,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-30T15:03:11.000Z",
-    "discovered_at": "2026-12-01 16:59:33"
+    "discovered_at": "2026-12-01 17:59:35"
   },
   {
     "id": "news-35b69391322d1f0f1a6d",
@@ -309,7 +345,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-30T15:00:00.000Z",
-    "discovered_at": "2026-12-01 16:59:23"
+    "discovered_at": "2026-12-01 17:59:25"
   },
   {
     "id": "news-80ee505f242e9761b3d0",
@@ -321,7 +357,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-30T14:23:06.000Z",
-    "discovered_at": "2026-12-01 16:59:23"
+    "discovered_at": "2026-12-01 17:59:25"
   },
   {
     "id": "news-f29e0c690520ea1174cd",
@@ -333,7 +369,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-30T14:11:43.000Z",
-    "discovered_at": "2026-12-01 16:59:23"
+    "discovered_at": "2026-12-01 17:59:25"
   },
   {
     "id": "news-d65e012765b475f47aaf",
@@ -345,19 +381,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-30T13:47:50.000Z",
-    "discovered_at": "2026-12-01 16:59:23"
-  },
-  {
-    "id": "news-b497ed89e6c3d6e95578",
-    "title": "Amazon launches AI office apps to challenge Microsoft and Google",
-    "url": "https://www.theverge.com/tech/1046293/amazon-aws-quick-workspace-apps-docs-sheets-slides",
-    "source": "The Verge",
-    "summary": "Amazon has introduced a new suite of office apps for documents, spreadsheets, and slideshows in its latest effort to challenge Microsoft 365 and Google Workspace. The Quick Docs, Quick Sheets, and Quick Slides tools announced by Amazon Web Services (AWS) on Monday are specifically designed to support people and agents…",
-    "category": "industry",
-    "tags": "[]",
-    "importance_score": 0.4,
-    "published_at": "2026-11-30T13:14:30.000Z",
-    "discovered_at": "2026-12-01 16:59:33"
+    "discovered_at": "2026-12-01 17:59:25"
   },
   {
     "id": "news-56ed04547c658dca4b8f",
@@ -369,7 +393,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-30T08:00:00.000Z",
-    "discovered_at": "2026-12-01 16:59:23"
+    "discovered_at": "2026-12-01 17:59:25"
   },
   {
     "id": "news-e1c113cf7eac76ad208c",
@@ -381,7 +405,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-30T00:00:00.000Z",
-    "discovered_at": "2026-12-01 16:59:23"
+    "discovered_at": "2026-12-01 17:59:25"
   },
   {
     "id": "news-42e75c4eeacc3a395544",
@@ -393,31 +417,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-30T00:00:00.000Z",
-    "discovered_at": "2026-12-01 16:59:23"
-  },
-  {
-    "id": "news-cc89761acfdce885492e",
-    "title": "From smart contact lenses to smart bandages, tech is getting closer to the human body",
-    "url": "https://techcrunch.com/2026/11/29/from-smart-contact-lenses-to-smart-bandages-tech-is-getting-closer-to-the-human-body/",
-    "source": "TechCrunch",
-    "summary": "Two startups are exploring the next frontier of wearable technology, bringing electronics directly onto the human eye and skin.",
-    "category": "industry",
-    "tags": "[]",
-    "importance_score": 0.4,
-    "published_at": "2026-11-29T21:54:57.000Z",
-    "discovered_at": "2026-12-01 16:59:23"
-  },
-  {
-    "id": "news-bffeba8e8f5bd0a8e83f",
-    "title": "Whatever you do with AI, don’t use it to secretly record your dates",
-    "url": "https://techcrunch.com/2026/11/29/whatever-you-do-with-ai-dont-use-it-to-secretly-record-your-dates/",
-    "source": "TechCrunch",
-    "summary": "A hedge fund manager was so obsessed with optimizing his pursuit of romance that he secretly recorded his dates.",
-    "category": "industry",
-    "tags": "[]",
-    "importance_score": 0.4,
-    "published_at": "2026-11-29T21:29:31.000Z",
-    "discovered_at": "2026-12-01 16:59:23"
+    "discovered_at": "2026-12-01 17:59:25"
   },
   {
     "id": "news-8d6c7c64bc8598955fbc",
@@ -429,7 +429,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-24T16:00:00.000Z",
-    "discovered_at": "2026-12-01 16:59:23"
+    "discovered_at": "2026-12-01 17:59:25"
   },
   {
     "id": "news-3c6728c1bfd198791155",
@@ -441,7 +441,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-24T13:00:00.000Z",
-    "discovered_at": "2026-12-01 16:59:23"
+    "discovered_at": "2026-12-01 17:59:25"
   },
   {
     "id": "news-21c67f84759f6dc51b11",
@@ -453,7 +453,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-24T12:30:05.000Z",
-    "discovered_at": "2026-12-01 16:59:33"
+    "discovered_at": "2026-12-01 17:59:35"
   },
   {
     "id": "news-f3aa9260f1094b3713b9",
@@ -465,7 +465,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-24T11:00:00.000Z",
-    "discovered_at": "2026-12-01 16:59:23"
+    "discovered_at": "2026-12-01 17:59:25"
   },
   {
     "id": "news-7a6462e387eb267a9c42",
@@ -477,7 +477,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-24T00:00:00.000Z",
-    "discovered_at": "2026-12-01 16:59:23"
+    "discovered_at": "2026-12-01 17:59:25"
   },
   {
     "id": "news-99b93f3e10984935a6ab",
@@ -489,7 +489,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-24T00:00:00.000Z",
-    "discovered_at": "2026-12-01 16:59:23"
+    "discovered_at": "2026-12-01 17:59:25"
   },
   {
     "id": "news-ec442b764e041cd285d6",
@@ -501,7 +501,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-24T00:00:00.000Z",
-    "discovered_at": "2026-12-01 16:59:23"
+    "discovered_at": "2026-12-01 17:59:25"
   },
   {
     "id": "news-1d0c151fefed0deaf7f3",
@@ -513,7 +513,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-23T21:20:00.000Z",
-    "discovered_at": "2026-12-01 16:59:23"
+    "discovered_at": "2026-12-01 17:59:25"
   },
   {
     "id": "news-c5903c8754bbbfd59b55",
@@ -525,7 +525,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-23T17:00:00.000Z",
-    "discovered_at": "2026-12-01 16:59:23"
+    "discovered_at": "2026-12-01 17:59:25"
   },
   {
     "id": "news-680b35173b971311b4b8",
@@ -537,7 +537,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-23T08:00:00.000Z",
-    "discovered_at": "2026-12-01 16:59:23"
+    "discovered_at": "2026-12-01 17:59:25"
   },
   {
     "id": "news-f8a4e02f421246931880",
@@ -549,7 +549,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-23T08:00:00.000Z",
-    "discovered_at": "2026-12-01 16:59:23"
+    "discovered_at": "2026-12-01 17:59:25"
   },
   {
     "id": "news-de5cd1a6d51dc917ab91",
@@ -561,7 +561,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-22T00:00:00.000Z",
-    "discovered_at": "2026-12-01 16:59:23"
+    "discovered_at": "2026-12-01 17:59:25"
   },
   {
     "id": "news-99727b65c29013d05b70",
@@ -573,7 +573,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-20T20:59:08.000Z",
-    "discovered_at": "2026-12-01 16:59:33"
+    "discovered_at": "2026-12-01 17:59:35"
   },
   {
     "id": "news-3ea993db7e3c60d1925e",
@@ -585,7 +585,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-20T10:00:00.000Z",
-    "discovered_at": "2026-12-01 16:59:23"
+    "discovered_at": "2026-12-01 17:59:25"
   },
   {
     "id": "news-f4784c30400364a22881",
@@ -597,7 +597,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-20T00:00:00.000Z",
-    "discovered_at": "2026-12-01 16:59:23"
+    "discovered_at": "2026-12-01 17:59:25"
   },
   {
     "id": "news-d15c45643214b444b1cb",
@@ -609,7 +609,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-20T00:00:00.000Z",
-    "discovered_at": "2026-12-01 16:59:23"
+    "discovered_at": "2026-12-01 17:59:25"
   },
   {
     "id": "news-57728669e04868aebe5c",
@@ -621,7 +621,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-19T18:00:00.000Z",
-    "discovered_at": "2026-12-01 16:59:23"
+    "discovered_at": "2026-12-01 17:59:25"
   },
   {
     "id": "news-c3e7758a237362e25e13",
@@ -633,7 +633,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-19T17:00:00.000Z",
-    "discovered_at": "2026-12-01 16:59:23"
+    "discovered_at": "2026-12-01 17:59:25"
   },
   {
     "id": "news-6687f7be62c34e4af8b1",
@@ -645,7 +645,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-19T08:00:00.000Z",
-    "discovered_at": "2026-12-01 16:59:23"
+    "discovered_at": "2026-12-01 17:59:25"
   },
   {
     "id": "news-4b08ec50268e04a4eb3c",
@@ -657,7 +657,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-19T00:00:00.000Z",
-    "discovered_at": "2026-12-01 16:59:23"
+    "discovered_at": "2026-12-01 17:59:25"
   },
   {
     "id": "news-03ca256a4adf40871dcd",
@@ -669,7 +669,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-18T17:00:00.000Z",
-    "discovered_at": "2026-12-01 16:59:23"
+    "discovered_at": "2026-12-01 17:59:25"
   },
   {
     "id": "news-357d085ae06f4ca28864",
@@ -681,7 +681,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-17T17:00:00.000Z",
-    "discovered_at": "2026-12-01 16:59:23"
+    "discovered_at": "2026-12-01 17:59:25"
   },
   {
     "id": "news-0e789c02d67386aaea91",
@@ -693,7 +693,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-17T14:00:29.000Z",
-    "discovered_at": "2026-12-01 16:59:33"
+    "discovered_at": "2026-12-01 17:59:35"
   },
   {
     "id": "news-84f741940fbdaff2c7e2",
@@ -705,7 +705,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-16T20:37:47.000Z",
-    "discovered_at": "2026-12-01 16:59:33"
+    "discovered_at": "2026-12-01 17:59:35"
   },
   {
     "id": "news-717626b76ea030ce1456",
@@ -717,7 +717,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-16T14:00:00.000Z",
-    "discovered_at": "2026-12-01 16:59:23"
+    "discovered_at": "2026-12-01 17:59:25"
   },
   {
     "id": "news-459a57b4750adf481f4f",
@@ -729,7 +729,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-12T18:00:00.000Z",
-    "discovered_at": "2026-12-01 16:59:23"
+    "discovered_at": "2026-12-01 17:59:25"
   },
   {
     "id": "news-8e4104a923ec61a4f8ae",
@@ -741,7 +741,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-11T18:00:00.000Z",
-    "discovered_at": "2026-12-01 16:59:23"
+    "discovered_at": "2026-12-01 17:59:25"
   },
   {
     "id": "news-97adab01dbf7344a4376",
@@ -753,7 +753,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-11T16:00:00.000Z",
-    "discovered_at": "2026-12-01 16:59:23"
+    "discovered_at": "2026-12-01 17:59:25"
   },
   {
     "id": "news-7e65614cc89aac7b14f8",
@@ -765,7 +765,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-11T09:00:00.000Z",
-    "discovered_at": "2026-12-01 16:59:23"
+    "discovered_at": "2026-12-01 17:59:25"
   },
   {
     "id": "news-b686da68349e5f787ade",
@@ -777,7 +777,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-10T21:12:59.000Z",
-    "discovered_at": "2026-12-01 16:59:33"
+    "discovered_at": "2026-12-01 17:59:35"
   },
   {
     "id": "news-ac5a661efbfd509d2187",
@@ -789,7 +789,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-10T19:00:00.000Z",
-    "discovered_at": "2026-12-01 16:59:23"
+    "discovered_at": "2026-12-01 17:59:25"
   },
   {
     "id": "news-c5fffc8a0cbdc3d45109",
@@ -801,7 +801,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-10T14:00:00.000Z",
-    "discovered_at": "2026-12-01 16:59:23"
+    "discovered_at": "2026-12-01 17:59:25"
   },
   {
     "id": "news-155d33cae72679311e5a",
@@ -813,7 +813,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-10T13:00:00.000Z",
-    "discovered_at": "2026-12-01 16:59:23"
+    "discovered_at": "2026-12-01 17:59:25"
   },
   {
     "id": "news-a5eef3cf57a4e41068d1",
@@ -825,7 +825,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-06T20:56:41.000Z",
-    "discovered_at": "2026-12-01 16:59:33"
+    "discovered_at": "2026-12-01 17:59:35"
   },
   {
     "id": "news-63c3d56bc72bc9e8d1c7",
@@ -837,7 +837,7 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-05T17:00:00.000Z",
-    "discovered_at": "2026-12-01 16:59:23"
+    "discovered_at": "2026-12-01 17:59:25"
   },
   {
     "id": "news-b810030289ed799f4f42",
@@ -849,6 +849,6 @@
     "tags": "[]",
     "importance_score": 0.4,
     "published_at": "2026-11-02T17:45:00.000Z",
-    "discovered_at": "2026-12-01 16:59:23"
+    "discovered_at": "2026-12-01 17:59:25"
   }
 ]

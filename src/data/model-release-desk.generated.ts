@@ -1,13 +1,13 @@
 export const modelReleaseDesk = {
-  "generatedAt": "2026-12-01T16:59:45.247Z",
+  "generatedAt": "2026-12-01T17:59:45.187Z",
   "releaseWindowDays": 120,
   "relatedStoryWindowDays": 30,
   "stats": {
-    "totalReleases": 65,
+    "totalReleases": 66,
     "highPriority": 3,
-    "readyForEditor": 15,
+    "readyForEditor": 20,
     "officiallyVerified": 27,
-    "watchOnly": 38,
+    "watchOnly": 39,
     "openSource": 5
   },
   "releases": [
@@ -37,7 +37,7 @@ export const modelReleaseDesk = {
       },
       "verificationState": "official",
       "priority": "high",
-      "draftStatus": "needs_research",
+      "draftStatus": "ready_for_editor",
       "officialUrl": "https://dev.meta.ai/docs/models",
       "providerStatusUrl": null,
       "providerDocsUrl": "https://llama.meta.com/docs",
@@ -59,11 +59,11 @@ export const modelReleaseDesk = {
       "pricingSource": null,
       "pricingUpdated": null,
       "summary": "Muse Wonder is a preview-stage release from Meta. It is positioned as an API-available model rather than a local-only release. Tracked context window: 1.0M tokens. Vendor field review checked 2026-11-13. See the model page for field sources, pricing scope and unverified values. A model-level official source is attached, so this can enter source-first editorial review.",
-      "dek": "Meta's Muse Wonder is on the release desk with 0 related stories and 0 benchmark signals to review.",
+      "dek": "Meta's Muse Wonder is on the release desk with 1 related story and 0 benchmark signals to review.",
       "whyItMatters": [
         "Preview status means the launch narrative matters before long-run benchmark coverage is complete.",
         "Benchmark coverage is still thin, so the first post should separate launch claims from verified performance.",
-        "This still needs outside coverage gathering, so the editor should expect a source-light draft first."
+        "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
       ],
       "checklist": [
         "Summarise the official launch post and link the primary docs first.",
@@ -75,15 +75,31 @@ export const modelReleaseDesk = {
         "Lead with the hook: what Meta actually launched with Muse Wonder, and why it matters now.",
         "Follow with the official facts only: availability, context window, pricing, access level, and any stated positioning against the previous family.",
         "Be explicit that benchmark and eval coverage is still thin, so the first take should stay launch-first rather than overclaiming performance.",
-        "Flag the missing outside reaction lane so the editor knows to top up community or analyst feedback before publish.",
+        "Close with early outside reaction and what to watch next, using summaries rather than a bare link dump.",
         "Keep the chronology explicit: this release landed on 12 Oct 2026 and should be framed against the models it is replacing or competing with."
       ],
       "benchmarkHighlights": [],
-      "relatedStories": [],
+      "relatedStories": [
+        {
+          "title": "Muse Charm launches this week, and it’s going on sale today",
+          "url": "https://www.theverge.com/tech/1037317/meta-muse-charm-ai-agent-gadget-price-release-date",
+          "source": "The Verge",
+          "date": "2026-12-01",
+          "summary": "Meta has revealed that its Muse Charm AI gadget costs $299 and that you can order one right now by asking your Muse AI agent. It will launch in Meta's stores on Thursday, according to Bloomberg. The Muse Charm is a tiny gadget with a screen that resembles something like an AI-focused Tamagotchi. The idea [&#8230;]",
+          "routingTags": [
+            "announcement",
+            "product_launch",
+            "policy",
+            "industry_move",
+            "model_release",
+            "pricing_change"
+          ]
+        }
+      ],
       "draftPath": "editorial/release-drafts/2026-10-12-muse-wonder-release-brief.md",
       "benchmarkCount": 0,
-      "storyCount": 0,
-      "sourceCount": 1
+      "storyCount": 1,
+      "sourceCount": 2
     },
     {
       "id": "gemini-omni-1.1-flash",
@@ -185,20 +201,6 @@ export const modelReleaseDesk = {
           ]
         },
         {
-          "title": "Amazon launches AI office apps to challenge Microsoft and Google",
-          "url": "https://www.theverge.com/tech/1046293/amazon-aws-quick-workspace-apps-docs-sheets-slides",
-          "source": "The Verge",
-          "date": "2026-11-30",
-          "summary": "Amazon has introduced a new suite of office apps for documents, spreadsheets, and slideshows in its latest effort to challenge Microsoft 365 and Google Workspace. The Quick Docs, Quick Sheets, and Quick Slides tools announced by Amazon Web Services (AWS) on Monday are specifically designed to support people and agents…",
-          "routingTags": [
-            "announcement",
-            "product_launch",
-            "policy",
-            "industry_move",
-            "model_release"
-          ]
-        },
-        {
           "title": "How agents are reshaping software engineering",
           "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/",
           "source": "Google",
@@ -225,6 +227,16 @@ export const modelReleaseDesk = {
           "source": "Google",
           "date": "2026-11-24",
           "summary": "Google Gemini partners with Golden State to power fan experiences and business operations for the Warriors, Valkyries, and Chase Center. See the news.",
+          "routingTags": [
+            "model_release"
+          ]
+        },
+        {
+          "title": "A more tailored Google Search that’s uniquely yours",
+          "url": "https://blog.google/products-and-platforms/products/search/google-search-personal-intelligence-apps/",
+          "source": "Google",
+          "date": "2026-11-23",
+          "summary": "Get more helpful Search responses by securely opting in to connect Google Wallet, Drive, and the Gemini app to Personal Intelligence in AI Mode.",
           "routingTags": [
             "model_release"
           ]
@@ -359,7 +371,7 @@ export const modelReleaseDesk = {
       },
       "verificationState": "official",
       "priority": "watch",
-      "draftStatus": "needs_research",
+      "draftStatus": "ready_for_editor",
       "officialUrl": "https://dev.meta.ai/docs/models",
       "providerStatusUrl": null,
       "providerDocsUrl": "https://llama.meta.com/docs",
@@ -381,10 +393,10 @@ export const modelReleaseDesk = {
       "pricingSource": null,
       "pricingUpdated": null,
       "summary": "Muse Ember is a currently tracked release from Meta. It is positioned as an API-available model rather than a local-only release. Vendor field review checked 2026-11-13. See the model page for field sources, pricing scope and unverified values. A model-level official source is attached, so this can enter source-first editorial review.",
-      "dek": "Meta's Muse Ember is on the release desk with 0 related stories and 0 benchmark signals to review.",
+      "dek": "Meta's Muse Ember is on the release desk with 1 related story and 0 benchmark signals to review.",
       "whyItMatters": [
         "Benchmark coverage is still thin, so the first post should separate launch claims from verified performance.",
-        "This still needs outside coverage gathering, so the editor should expect a source-light draft first."
+        "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
       ],
       "checklist": [
         "Summarise the official launch post and link the primary docs first.",
@@ -396,15 +408,31 @@ export const modelReleaseDesk = {
         "Lead with the hook: what Meta actually launched with Muse Ember, and why it matters now.",
         "Follow with the official facts only: availability, context window, pricing, access level, and any stated positioning against the previous family.",
         "Be explicit that benchmark and eval coverage is still thin, so the first take should stay launch-first rather than overclaiming performance.",
-        "Flag the missing outside reaction lane so the editor knows to top up community or analyst feedback before publish.",
+        "Close with early outside reaction and what to watch next, using summaries rather than a bare link dump.",
         "Keep the chronology explicit: this release landed on 9 Nov 2026 and should be framed against the models it is replacing or competing with."
       ],
       "benchmarkHighlights": [],
-      "relatedStories": [],
+      "relatedStories": [
+        {
+          "title": "Muse Charm launches this week, and it’s going on sale today",
+          "url": "https://www.theverge.com/tech/1037317/meta-muse-charm-ai-agent-gadget-price-release-date",
+          "source": "The Verge",
+          "date": "2026-12-01",
+          "summary": "Meta has revealed that its Muse Charm AI gadget costs $299 and that you can order one right now by asking your Muse AI agent. It will launch in Meta's stores on Thursday, according to Bloomberg. The Muse Charm is a tiny gadget with a screen that resembles something like an AI-focused Tamagotchi. The idea [&#8230;]",
+          "routingTags": [
+            "announcement",
+            "product_launch",
+            "policy",
+            "industry_move",
+            "model_release",
+            "pricing_change"
+          ]
+        }
+      ],
       "draftPath": "editorial/release-drafts/2026-11-09-muse-ember-release-brief.md",
       "benchmarkCount": 0,
-      "storyCount": 0,
-      "sourceCount": 1
+      "storyCount": 1,
+      "sourceCount": 2
     },
     {
       "id": "gemini-omni-1.2-flash",
@@ -505,20 +533,6 @@ export const modelReleaseDesk = {
           ]
         },
         {
-          "title": "Amazon launches AI office apps to challenge Microsoft and Google",
-          "url": "https://www.theverge.com/tech/1046293/amazon-aws-quick-workspace-apps-docs-sheets-slides",
-          "source": "The Verge",
-          "date": "2026-11-30",
-          "summary": "Amazon has introduced a new suite of office apps for documents, spreadsheets, and slideshows in its latest effort to challenge Microsoft 365 and Google Workspace. The Quick Docs, Quick Sheets, and Quick Slides tools announced by Amazon Web Services (AWS) on Monday are specifically designed to support people and agents…",
-          "routingTags": [
-            "announcement",
-            "product_launch",
-            "policy",
-            "industry_move",
-            "model_release"
-          ]
-        },
-        {
           "title": "How agents are reshaping software engineering",
           "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/",
           "source": "Google",
@@ -545,6 +559,16 @@ export const modelReleaseDesk = {
           "source": "Google",
           "date": "2026-11-24",
           "summary": "Google Gemini partners with Golden State to power fan experiences and business operations for the Warriors, Valkyries, and Chase Center. See the news.",
+          "routingTags": [
+            "model_release"
+          ]
+        },
+        {
+          "title": "A more tailored Google Search that’s uniquely yours",
+          "url": "https://blog.google/products-and-platforms/products/search/google-search-personal-intelligence-apps/",
+          "source": "Google",
+          "date": "2026-11-23",
+          "summary": "Get more helpful Search responses by securely opting in to connect Google Wallet, Drive, and the Gemini app to Personal Intelligence in AI Mode.",
           "routingTags": [
             "model_release"
           ]
@@ -657,7 +681,7 @@ export const modelReleaseDesk = {
       },
       "verificationState": "official",
       "priority": "watch",
-      "draftStatus": "needs_research",
+      "draftStatus": "ready_for_editor",
       "officialUrl": "https://dev.meta.ai/docs/muse-spark-open",
       "providerStatusUrl": null,
       "providerDocsUrl": "https://llama.meta.com/docs",
@@ -679,11 +703,11 @@ export const modelReleaseDesk = {
       "pricingSource": null,
       "pricingUpdated": null,
       "summary": "Muse Spark Open is a currently tracked release from Meta. It belongs in the open-weight / local-model conversation. Tracked context window: 1.0M tokens. Vendor field review checked 2026-11-13. See the model page for field sources, pricing scope and unverified values. A model-level official source is attached, so this can enter source-first editorial review.",
-      "dek": "Meta's Muse Spark Open is on the release desk with 0 related stories and 0 benchmark signals to review.",
+      "dek": "Meta's Muse Spark Open is on the release desk with 1 related story and 0 benchmark signals to review.",
       "whyItMatters": [
         "This release matters for open-weight and local-model coverage, not just hosted API buyers.",
         "Benchmark coverage is still thin, so the first post should separate launch claims from verified performance.",
-        "This still needs outside coverage gathering, so the editor should expect a source-light draft first."
+        "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
       ],
       "checklist": [
         "Summarise the official launch post and link the primary docs first.",
@@ -696,16 +720,32 @@ export const modelReleaseDesk = {
         "Lead with the hook: what Meta actually launched with Muse Spark Open, and why it matters now.",
         "Follow with the official facts only: availability, context window, pricing, access level, and any stated positioning against the previous family.",
         "Be explicit that benchmark and eval coverage is still thin, so the first take should stay launch-first rather than overclaiming performance.",
-        "Flag the missing outside reaction lane so the editor knows to top up community or analyst feedback before publish.",
+        "Close with early outside reaction and what to watch next, using summaries rather than a bare link dump.",
         "Include the local-model angle: LM Studio, Ollama, GGUF, MLX, or on-device relevance where appropriate.",
         "Keep the chronology explicit: this release landed on 15 Oct 2026 and should be framed against the models it is replacing or competing with."
       ],
       "benchmarkHighlights": [],
-      "relatedStories": [],
+      "relatedStories": [
+        {
+          "title": "Muse Charm launches this week, and it’s going on sale today",
+          "url": "https://www.theverge.com/tech/1037317/meta-muse-charm-ai-agent-gadget-price-release-date",
+          "source": "The Verge",
+          "date": "2026-12-01",
+          "summary": "Meta has revealed that its Muse Charm AI gadget costs $299 and that you can order one right now by asking your Muse AI agent. It will launch in Meta's stores on Thursday, according to Bloomberg. The Muse Charm is a tiny gadget with a screen that resembles something like an AI-focused Tamagotchi. The idea [&#8230;]",
+          "routingTags": [
+            "announcement",
+            "product_launch",
+            "policy",
+            "industry_move",
+            "model_release",
+            "pricing_change"
+          ]
+        }
+      ],
       "draftPath": "editorial/release-drafts/2026-10-15-muse-spark-open-release-brief.md",
       "benchmarkCount": 0,
-      "storyCount": 0,
-      "sourceCount": 1
+      "storyCount": 1,
+      "sourceCount": 2
     },
     {
       "id": "nemotron-3.5-super-vl",
@@ -825,7 +865,7 @@ export const modelReleaseDesk = {
       },
       "verificationState": "official",
       "priority": "backfill",
-      "draftStatus": "needs_research",
+      "draftStatus": "ready_for_editor",
       "officialUrl": "https://dev.meta.ai/docs/models",
       "providerStatusUrl": null,
       "providerDocsUrl": "https://llama.meta.com/docs",
@@ -847,10 +887,10 @@ export const modelReleaseDesk = {
       "pricingSource": null,
       "pricingUpdated": null,
       "summary": "Muse Spark 1.3 is a currently tracked release from Meta. It is positioned as an API-available model rather than a local-only release. Tracked context window: 1.0M tokens. Vendor field review checked 2026-11-13. See the model page for field sources, pricing scope and unverified values. A model-level official source is attached, so this can enter source-first editorial review.",
-      "dek": "Meta's Muse Spark 1.3 is on the release desk with 0 related stories and 0 benchmark signals to review.",
+      "dek": "Meta's Muse Spark 1.3 is on the release desk with 1 related story and 0 benchmark signals to review.",
       "whyItMatters": [
         "Benchmark coverage is still thin, so the first post should separate launch claims from verified performance.",
-        "This still needs outside coverage gathering, so the editor should expect a source-light draft first."
+        "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
       ],
       "checklist": [
         "Summarise the official launch post and link the primary docs first.",
@@ -862,15 +902,31 @@ export const modelReleaseDesk = {
         "Lead with the hook: what Meta actually launched with Muse Spark 1.3, and why it matters now.",
         "Follow with the official facts only: availability, context window, pricing, access level, and any stated positioning against the previous family.",
         "Be explicit that benchmark and eval coverage is still thin, so the first take should stay launch-first rather than overclaiming performance.",
-        "Flag the missing outside reaction lane so the editor knows to top up community or analyst feedback before publish.",
+        "Close with early outside reaction and what to watch next, using summaries rather than a bare link dump.",
         "Keep the chronology explicit: this release landed on 2 Sept 2026 and should be framed against the models it is replacing or competing with."
       ],
       "benchmarkHighlights": [],
-      "relatedStories": [],
+      "relatedStories": [
+        {
+          "title": "Muse Charm launches this week, and it’s going on sale today",
+          "url": "https://www.theverge.com/tech/1037317/meta-muse-charm-ai-agent-gadget-price-release-date",
+          "source": "The Verge",
+          "date": "2026-12-01",
+          "summary": "Meta has revealed that its Muse Charm AI gadget costs $299 and that you can order one right now by asking your Muse AI agent. It will launch in Meta's stores on Thursday, according to Bloomberg. The Muse Charm is a tiny gadget with a screen that resembles something like an AI-focused Tamagotchi. The idea [&#8230;]",
+          "routingTags": [
+            "announcement",
+            "product_launch",
+            "policy",
+            "industry_move",
+            "model_release",
+            "pricing_change"
+          ]
+        }
+      ],
       "draftPath": "editorial/release-drafts/2026-09-02-muse-spark-1-3-release-brief.md",
       "benchmarkCount": 0,
-      "storyCount": 0,
-      "sourceCount": 1
+      "storyCount": 1,
+      "sourceCount": 2
     },
     {
       "id": "nemotron-3.5-lightning",
@@ -990,7 +1046,7 @@ export const modelReleaseDesk = {
       },
       "verificationState": "official",
       "priority": "backfill",
-      "draftStatus": "needs_research",
+      "draftStatus": "ready_for_editor",
       "officialUrl": "https://dev.meta.ai/docs/models",
       "providerStatusUrl": null,
       "providerDocsUrl": "https://llama.meta.com/docs",
@@ -1012,10 +1068,10 @@ export const modelReleaseDesk = {
       "pricingSource": null,
       "pricingUpdated": null,
       "summary": "Muse Spark 1.2 is a currently tracked release from Meta. It is positioned as an API-available model rather than a local-only release. Tracked context window: 1.0M tokens. Vendor field review checked 2026-11-13. See the model page for field sources, pricing scope and unverified values. A model-level official source is attached, so this can enter source-first editorial review.",
-      "dek": "Meta's Muse Spark 1.2 is on the release desk with 0 related stories and 0 benchmark signals to review.",
+      "dek": "Meta's Muse Spark 1.2 is on the release desk with 1 related story and 0 benchmark signals to review.",
       "whyItMatters": [
         "Benchmark coverage is still thin, so the first post should separate launch claims from verified performance.",
-        "This still needs outside coverage gathering, so the editor should expect a source-light draft first."
+        "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
       ],
       "checklist": [
         "Summarise the official launch post and link the primary docs first.",
@@ -1027,15 +1083,31 @@ export const modelReleaseDesk = {
         "Lead with the hook: what Meta actually launched with Muse Spark 1.2, and why it matters now.",
         "Follow with the official facts only: availability, context window, pricing, access level, and any stated positioning against the previous family.",
         "Be explicit that benchmark and eval coverage is still thin, so the first take should stay launch-first rather than overclaiming performance.",
-        "Flag the missing outside reaction lane so the editor knows to top up community or analyst feedback before publish.",
+        "Close with early outside reaction and what to watch next, using summaries rather than a bare link dump.",
         "Keep the chronology explicit: this release landed on 5 Aug 2026 and should be framed against the models it is replacing or competing with."
       ],
       "benchmarkHighlights": [],
-      "relatedStories": [],
+      "relatedStories": [
+        {
+          "title": "Muse Charm launches this week, and it’s going on sale today",
+          "url": "https://www.theverge.com/tech/1037317/meta-muse-charm-ai-agent-gadget-price-release-date",
+          "source": "The Verge",
+          "date": "2026-12-01",
+          "summary": "Meta has revealed that its Muse Charm AI gadget costs $299 and that you can order one right now by asking your Muse AI agent. It will launch in Meta's stores on Thursday, according to Bloomberg. The Muse Charm is a tiny gadget with a screen that resembles something like an AI-focused Tamagotchi. The idea [&#8230;]",
+          "routingTags": [
+            "announcement",
+            "product_launch",
+            "policy",
+            "industry_move",
+            "model_release",
+            "pricing_change"
+          ]
+        }
+      ],
       "draftPath": "editorial/release-drafts/2026-08-05-muse-spark-1-2-release-brief.md",
       "benchmarkCount": 0,
-      "storyCount": 0,
-      "sourceCount": 1
+      "storyCount": 1,
+      "sourceCount": 2
     },
     {
       "id": "claude-opus-5",
@@ -1226,20 +1298,6 @@ export const modelReleaseDesk = {
           ]
         },
         {
-          "title": "Amazon launches AI office apps to challenge Microsoft and Google",
-          "url": "https://www.theverge.com/tech/1046293/amazon-aws-quick-workspace-apps-docs-sheets-slides",
-          "source": "The Verge",
-          "date": "2026-11-30",
-          "summary": "Amazon has introduced a new suite of office apps for documents, spreadsheets, and slideshows in its latest effort to challenge Microsoft 365 and Google Workspace. The Quick Docs, Quick Sheets, and Quick Slides tools announced by Amazon Web Services (AWS) on Monday are specifically designed to support people and agents…",
-          "routingTags": [
-            "announcement",
-            "product_launch",
-            "policy",
-            "industry_move",
-            "model_release"
-          ]
-        },
-        {
           "title": "How agents are reshaping software engineering",
           "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/",
           "source": "Google",
@@ -1266,6 +1324,16 @@ export const modelReleaseDesk = {
           "source": "Google",
           "date": "2026-11-24",
           "summary": "Google Gemini partners with Golden State to power fan experiences and business operations for the Warriors, Valkyries, and Chase Center. See the news.",
+          "routingTags": [
+            "model_release"
+          ]
+        },
+        {
+          "title": "A more tailored Google Search that’s uniquely yours",
+          "url": "https://blog.google/products-and-platforms/products/search/google-search-personal-intelligence-apps/",
+          "source": "Google",
+          "date": "2026-11-23",
+          "summary": "Get more helpful Search responses by securely opting in to connect Google Wallet, Drive, and the Gemini app to Personal Intelligence in AI Mode.",
           "routingTags": [
             "model_release"
           ]
@@ -1664,20 +1732,6 @@ export const modelReleaseDesk = {
           ]
         },
         {
-          "title": "Amazon launches AI office apps to challenge Microsoft and Google",
-          "url": "https://www.theverge.com/tech/1046293/amazon-aws-quick-workspace-apps-docs-sheets-slides",
-          "source": "The Verge",
-          "date": "2026-11-30",
-          "summary": "Amazon has introduced a new suite of office apps for documents, spreadsheets, and slideshows in its latest effort to challenge Microsoft 365 and Google Workspace. The Quick Docs, Quick Sheets, and Quick Slides tools announced by Amazon Web Services (AWS) on Monday are specifically designed to support people and agents…",
-          "routingTags": [
-            "announcement",
-            "product_launch",
-            "policy",
-            "industry_move",
-            "model_release"
-          ]
-        },
-        {
           "title": "How agents are reshaping software engineering",
           "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/",
           "source": "Google",
@@ -1704,6 +1758,16 @@ export const modelReleaseDesk = {
           "source": "Google",
           "date": "2026-11-24",
           "summary": "Google Gemini partners with Golden State to power fan experiences and business operations for the Warriors, Valkyries, and Chase Center. See the news.",
+          "routingTags": [
+            "model_release"
+          ]
+        },
+        {
+          "title": "A more tailored Google Search that’s uniquely yours",
+          "url": "https://blog.google/products-and-platforms/products/search/google-search-personal-intelligence-apps/",
+          "source": "Google",
+          "date": "2026-11-23",
+          "summary": "Get more helpful Search responses by securely opting in to connect Google Wallet, Drive, and the Gemini app to Personal Intelligence in AI Mode.",
           "routingTags": [
             "model_release"
           ]
@@ -2242,20 +2306,6 @@ export const modelReleaseDesk = {
           ]
         },
         {
-          "title": "Amazon launches AI office apps to challenge Microsoft and Google",
-          "url": "https://www.theverge.com/tech/1046293/amazon-aws-quick-workspace-apps-docs-sheets-slides",
-          "source": "The Verge",
-          "date": "2026-11-30",
-          "summary": "Amazon has introduced a new suite of office apps for documents, spreadsheets, and slideshows in its latest effort to challenge Microsoft 365 and Google Workspace. The Quick Docs, Quick Sheets, and Quick Slides tools announced by Amazon Web Services (AWS) on Monday are specifically designed to support people and agents…",
-          "routingTags": [
-            "announcement",
-            "product_launch",
-            "policy",
-            "industry_move",
-            "model_release"
-          ]
-        },
-        {
           "title": "How agents are reshaping software engineering",
           "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/",
           "source": "Google",
@@ -2282,6 +2332,16 @@ export const modelReleaseDesk = {
           "source": "Google",
           "date": "2026-11-24",
           "summary": "Google Gemini partners with Golden State to power fan experiences and business operations for the Warriors, Valkyries, and Chase Center. See the news.",
+          "routingTags": [
+            "model_release"
+          ]
+        },
+        {
+          "title": "A more tailored Google Search that’s uniquely yours",
+          "url": "https://blog.google/products-and-platforms/products/search/google-search-personal-intelligence-apps/",
+          "source": "Google",
+          "date": "2026-11-23",
+          "summary": "Get more helpful Search responses by securely opting in to connect Google Wallet, Drive, and the Gemini app to Personal Intelligence in AI Mode.",
           "routingTags": [
             "model_release"
           ]
@@ -3221,6 +3281,136 @@ export const modelReleaseDesk = {
       "sourceCount": 0
     },
     {
+      "id": "ergo-1.0",
+      "fileSlug": "2026-12-01-ergo-1-0-release-brief",
+      "modelName": "Ergo 1.0",
+      "providerId": "amazon",
+      "providerName": "Amazon",
+      "providerColour": "#ff9900",
+      "releaseDate": null,
+      "releaseDateLabel": "Unknown",
+      "ageDays": null,
+      "status": null,
+      "fieldStates": {
+        "released": "unverified",
+        "context_window": "unverified",
+        "max_output": "unverified",
+        "open_source": "unverified",
+        "modality": "unverified",
+        "api_available": "unverified",
+        "status": "unverified",
+        "category": "unverified",
+        "input_price": "unverified",
+        "output_price": "unverified",
+        "cached_input_price": "unverified"
+      },
+      "verificationState": "discovery_only",
+      "priority": "backfill",
+      "draftStatus": "watch_only",
+      "officialUrl": null,
+      "providerStatusUrl": "https://health.aws.amazon.com",
+      "providerDocsUrl": "https://docs.aws.amazon.com/bedrock",
+      "openSource": null,
+      "openSourceState": "unverified",
+      "apiAvailable": null,
+      "apiAvailableState": "unverified",
+      "modality": null,
+      "contextWindow": null,
+      "contextWindowState": "unverified",
+      "maxOutput": null,
+      "maxOutputState": "unverified",
+      "qualityScore": null,
+      "qualityScoreState": "suppressed_untraceable",
+      "inputPrice": null,
+      "inputPriceState": "unverified",
+      "outputPrice": null,
+      "outputPriceState": "unverified",
+      "pricingSource": null,
+      "pricingUpdated": null,
+      "summary": "Ergo 1.0 is a currently tracked release from Amazon. Auto-tracked from OpenRouter discovery (amazon/ergo-1.0); awaiting official verification. This is a discovery-only record. It must stay on the watchlist until a model-level primary source confirms it.",
+      "dek": "Amazon's Ergo 1.0 is on the release desk with 4 related stories and 0 benchmark signals to review.",
+      "whyItMatters": [
+        "Benchmark coverage is still thin, so the first post should separate launch claims from verified performance.",
+        "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
+      ],
+      "checklist": [
+        "Confirm the model exists using a model-level provider source before drafting any release claim.",
+        "Summarise the official launch post and link the primary docs first.",
+        "Cross-check any benchmark claims against tracked evals and note gaps clearly.",
+        "Confirm pricing, context window, API availability, and local/open-weight status.",
+        "Pull early external reactions from trusted analysts, benchmark trackers, or engineering write-ups."
+      ],
+      "threadPlan": [
+        "Lead with the hook: what Amazon actually launched with Ergo 1.0, and why it matters now.",
+        "Follow with the official facts only: availability, context window, pricing, access level, and any stated positioning against the previous family.",
+        "Be explicit that benchmark and eval coverage is still thin, so the first take should stay launch-first rather than overclaiming performance.",
+        "Close with early outside reaction and what to watch next, using summaries rather than a bare link dump."
+      ],
+      "benchmarkHighlights": [],
+      "relatedStories": [
+        {
+          "title": "Amazon releases its first open-weight model, Ergo, to protect enterprise &#8216;exhaust&#8217;",
+          "url": "https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/",
+          "source": "TechCrunch",
+          "date": "2026-12-01",
+          "summary": "AWS's first internally developed open weight AI model is intended to be a U.S. (not Chinese) model that will protect enterprises from sharing their prompts and data with proprietary model makers.",
+          "routingTags": [
+            "announcement",
+            "product_launch",
+            "funding",
+            "acquisition",
+            "industry_move",
+            "model_release"
+          ]
+        },
+        {
+          "title": "Amazon launches AI-native Docs, Sheets, and Slides to challenge Microsoft and Google",
+          "url": "https://techcrunch.com/2026/11/30/amazon-launches-ai-native-docs-sheets-and-slides-to-challenge-microsoft-and-google/",
+          "source": "TechCrunch",
+          "date": "2026-11-30",
+          "summary": "AWS says the AI agents within the tools, dubbed Quick, can play an active role in these tools.",
+          "routingTags": [
+            "announcement",
+            "product_launch",
+            "funding",
+            "acquisition",
+            "industry_move",
+            "model_release"
+          ]
+        },
+        {
+          "title": "Amazon takes another shot at productivity software, this time with AI agents",
+          "url": "https://arstechnica.com/information-technology/2026/11/amazon-takes-another-shot-at-productivity-software-this-time-with-ai-agents/",
+          "source": "Ars Technica",
+          "date": "2026-11-30",
+          "summary": "AI agents can make edits, leave comments on documents, spreadsheets, presentations.",
+          "routingTags": [
+            "research_paper",
+            "open_source",
+            "hardware",
+            "policy"
+          ]
+        },
+        {
+          "title": "Amazon says hackers&#039; AI agents found and exploited 0-day with little human input",
+          "url": "https://arstechnica.com/security/2026/11/amazon-says-hackers-ai-agents-found-and-exploited-0-day-with-little-human-input/",
+          "source": "Ars Technica",
+          "date": "2026-11-24",
+          "summary": "The Cairn AI framework is proving to be a boon for defenders and attackers.",
+          "routingTags": [
+            "research_paper",
+            "open_source",
+            "hardware",
+            "policy"
+          ]
+        }
+      ],
+      "draftPath": "editorial/release-drafts/2026-12-01-ergo-1-0-release-brief.md",
+      "benchmarkCount": 0,
+      "storyCount": 4,
+      "sourceCount": 4
+    },
+    {
       "id": "gemini-3.7-flash",
       "fileSlug": "2026-12-01-gemini-3-7-flash-release-brief",
       "modelName": "Gemini 3.7 Flash",
@@ -3319,20 +3509,6 @@ export const modelReleaseDesk = {
           ]
         },
         {
-          "title": "Amazon launches AI office apps to challenge Microsoft and Google",
-          "url": "https://www.theverge.com/tech/1046293/amazon-aws-quick-workspace-apps-docs-sheets-slides",
-          "source": "The Verge",
-          "date": "2026-11-30",
-          "summary": "Amazon has introduced a new suite of office apps for documents, spreadsheets, and slideshows in its latest effort to challenge Microsoft 365 and Google Workspace. The Quick Docs, Quick Sheets, and Quick Slides tools announced by Amazon Web Services (AWS) on Monday are specifically designed to support people and agents…",
-          "routingTags": [
-            "announcement",
-            "product_launch",
-            "policy",
-            "industry_move",
-            "model_release"
-          ]
-        },
-        {
           "title": "How agents are reshaping software engineering",
           "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/",
           "source": "Google",
@@ -3359,6 +3535,16 @@ export const modelReleaseDesk = {
           "source": "Google",
           "date": "2026-11-24",
           "summary": "Google Gemini partners with Golden State to power fan experiences and business operations for the Warriors, Valkyries, and Chase Center. See the news.",
+          "routingTags": [
+            "model_release"
+          ]
+        },
+        {
+          "title": "A more tailored Google Search that’s uniquely yours",
+          "url": "https://blog.google/products-and-platforms/products/search/google-search-personal-intelligence-apps/",
+          "source": "Google",
+          "date": "2026-11-23",
+          "summary": "Get more helpful Search responses by securely opting in to connect Google Wallet, Drive, and the Gemini app to Personal Intelligence in AI Mode.",
           "routingTags": [
             "model_release"
           ]
@@ -3468,20 +3654,6 @@ export const modelReleaseDesk = {
           ]
         },
         {
-          "title": "Amazon launches AI office apps to challenge Microsoft and Google",
-          "url": "https://www.theverge.com/tech/1046293/amazon-aws-quick-workspace-apps-docs-sheets-slides",
-          "source": "The Verge",
-          "date": "2026-11-30",
-          "summary": "Amazon has introduced a new suite of office apps for documents, spreadsheets, and slideshows in its latest effort to challenge Microsoft 365 and Google Workspace. The Quick Docs, Quick Sheets, and Quick Slides tools announced by Amazon Web Services (AWS) on Monday are specifically designed to support people and agents…",
-          "routingTags": [
-            "announcement",
-            "product_launch",
-            "policy",
-            "industry_move",
-            "model_release"
-          ]
-        },
-        {
           "title": "How agents are reshaping software engineering",
           "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/",
           "source": "Google",
@@ -3508,6 +3680,16 @@ export const modelReleaseDesk = {
           "source": "Google",
           "date": "2026-11-24",
           "summary": "Google Gemini partners with Golden State to power fan experiences and business operations for the Warriors, Valkyries, and Chase Center. See the news.",
+          "routingTags": [
+            "model_release"
+          ]
+        },
+        {
+          "title": "A more tailored Google Search that’s uniquely yours",
+          "url": "https://blog.google/products-and-platforms/products/search/google-search-personal-intelligence-apps/",
+          "source": "Google",
+          "date": "2026-11-23",
+          "summary": "Get more helpful Search responses by securely opting in to connect Google Wallet, Drive, and the Gemini app to Personal Intelligence in AI Mode.",
           "routingTags": [
             "model_release"
           ]
@@ -3617,20 +3799,6 @@ export const modelReleaseDesk = {
           ]
         },
         {
-          "title": "Amazon launches AI office apps to challenge Microsoft and Google",
-          "url": "https://www.theverge.com/tech/1046293/amazon-aws-quick-workspace-apps-docs-sheets-slides",
-          "source": "The Verge",
-          "date": "2026-11-30",
-          "summary": "Amazon has introduced a new suite of office apps for documents, spreadsheets, and slideshows in its latest effort to challenge Microsoft 365 and Google Workspace. The Quick Docs, Quick Sheets, and Quick Slides tools announced by Amazon Web Services (AWS) on Monday are specifically designed to support people and agents…",
-          "routingTags": [
-            "announcement",
-            "product_launch",
-            "policy",
-            "industry_move",
-            "model_release"
-          ]
-        },
-        {
           "title": "How agents are reshaping software engineering",
           "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/",
           "source": "Google",
@@ -3657,6 +3825,16 @@ export const modelReleaseDesk = {
           "source": "Google",
           "date": "2026-11-24",
           "summary": "Google Gemini partners with Golden State to power fan experiences and business operations for the Warriors, Valkyries, and Chase Center. See the news.",
+          "routingTags": [
+            "model_release"
+          ]
+        },
+        {
+          "title": "A more tailored Google Search that’s uniquely yours",
+          "url": "https://blog.google/products-and-platforms/products/search/google-search-personal-intelligence-apps/",
+          "source": "Google",
+          "date": "2026-11-23",
+          "summary": "Get more helpful Search responses by securely opting in to connect Google Wallet, Drive, and the Gemini app to Personal Intelligence in AI Mode.",
           "routingTags": [
             "model_release"
           ]
@@ -3776,20 +3954,6 @@ export const modelReleaseDesk = {
           ]
         },
         {
-          "title": "Amazon launches AI office apps to challenge Microsoft and Google",
-          "url": "https://www.theverge.com/tech/1046293/amazon-aws-quick-workspace-apps-docs-sheets-slides",
-          "source": "The Verge",
-          "date": "2026-11-30",
-          "summary": "Amazon has introduced a new suite of office apps for documents, spreadsheets, and slideshows in its latest effort to challenge Microsoft 365 and Google Workspace. The Quick Docs, Quick Sheets, and Quick Slides tools announced by Amazon Web Services (AWS) on Monday are specifically designed to support people and agents…",
-          "routingTags": [
-            "announcement",
-            "product_launch",
-            "policy",
-            "industry_move",
-            "model_release"
-          ]
-        },
-        {
           "title": "How agents are reshaping software engineering",
           "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/",
           "source": "Google",
@@ -3808,6 +3972,16 @@ export const modelReleaseDesk = {
           "routingTags": [
             "model_release",
             "training"
+          ]
+        },
+        {
+          "title": "How Gemini is changing the game for Golden State's organization and fans.",
+          "url": "https://blog.google/products-and-platforms/products/gemini/gemini-golden-state/",
+          "source": "Google",
+          "date": "2026-11-24",
+          "summary": "Google Gemini partners with Golden State to power fan experiences and business operations for the Warriors, Valkyries, and Chase Center. See the news.",
+          "routingTags": [
+            "model_release"
           ]
         }
       ],
@@ -3915,20 +4089,6 @@ export const modelReleaseDesk = {
           ]
         },
         {
-          "title": "Amazon launches AI office apps to challenge Microsoft and Google",
-          "url": "https://www.theverge.com/tech/1046293/amazon-aws-quick-workspace-apps-docs-sheets-slides",
-          "source": "The Verge",
-          "date": "2026-11-30",
-          "summary": "Amazon has introduced a new suite of office apps for documents, spreadsheets, and slideshows in its latest effort to challenge Microsoft 365 and Google Workspace. The Quick Docs, Quick Sheets, and Quick Slides tools announced by Amazon Web Services (AWS) on Monday are specifically designed to support people and agents…",
-          "routingTags": [
-            "announcement",
-            "product_launch",
-            "policy",
-            "industry_move",
-            "model_release"
-          ]
-        },
-        {
           "title": "How agents are reshaping software engineering",
           "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/",
           "source": "Google",
@@ -3955,6 +4115,16 @@ export const modelReleaseDesk = {
           "source": "Google",
           "date": "2026-11-24",
           "summary": "Google Gemini partners with Golden State to power fan experiences and business operations for the Warriors, Valkyries, and Chase Center. See the news.",
+          "routingTags": [
+            "model_release"
+          ]
+        },
+        {
+          "title": "A more tailored Google Search that’s uniquely yours",
+          "url": "https://blog.google/products-and-platforms/products/search/google-search-personal-intelligence-apps/",
+          "source": "Google",
+          "date": "2026-11-23",
+          "summary": "Get more helpful Search responses by securely opting in to connect Google Wallet, Drive, and the Gemini app to Personal Intelligence in AI Mode.",
           "routingTags": [
             "model_release"
           ]
@@ -5975,10 +6145,10 @@ export const modelReleaseDesk = {
       "pricingSource": null,
       "pricingUpdated": null,
       "summary": "Muse Glimmer 30B is a currently tracked release from Meta. Auto-tracked from OpenRouter discovery (meta/muse-glimmer-30b); awaiting official verification. This is a discovery-only record. It must stay on the watchlist until a model-level primary source confirms it.",
-      "dek": "Meta's Muse Glimmer 30B is on the release desk with 0 related stories and 0 benchmark signals to review.",
+      "dek": "Meta's Muse Glimmer 30B is on the release desk with 1 related story and 0 benchmark signals to review.",
       "whyItMatters": [
         "Benchmark coverage is still thin, so the first post should separate launch claims from verified performance.",
-        "This still needs outside coverage gathering, so the editor should expect a source-light draft first."
+        "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
       ],
       "checklist": [
         "Confirm the model exists using a model-level provider source before drafting any release claim.",
@@ -5991,14 +6161,30 @@ export const modelReleaseDesk = {
         "Lead with the hook: what Meta actually launched with Muse Glimmer 30B, and why it matters now.",
         "Follow with the official facts only: availability, context window, pricing, access level, and any stated positioning against the previous family.",
         "Be explicit that benchmark and eval coverage is still thin, so the first take should stay launch-first rather than overclaiming performance.",
-        "Flag the missing outside reaction lane so the editor knows to top up community or analyst feedback before publish."
+        "Close with early outside reaction and what to watch next, using summaries rather than a bare link dump."
       ],
       "benchmarkHighlights": [],
-      "relatedStories": [],
+      "relatedStories": [
+        {
+          "title": "Muse Charm launches this week, and it’s going on sale today",
+          "url": "https://www.theverge.com/tech/1037317/meta-muse-charm-ai-agent-gadget-price-release-date",
+          "source": "The Verge",
+          "date": "2026-12-01",
+          "summary": "Meta has revealed that its Muse Charm AI gadget costs $299 and that you can order one right now by asking your Muse AI agent. It will launch in Meta's stores on Thursday, according to Bloomberg. The Muse Charm is a tiny gadget with a screen that resembles something like an AI-focused Tamagotchi. The idea [&#8230;]",
+          "routingTags": [
+            "announcement",
+            "product_launch",
+            "policy",
+            "industry_move",
+            "model_release",
+            "pricing_change"
+          ]
+        }
+      ],
       "draftPath": "editorial/release-drafts/2026-12-01-muse-glimmer-30b-release-brief.md",
       "benchmarkCount": 0,
-      "storyCount": 0,
-      "sourceCount": 0
+      "storyCount": 1,
+      "sourceCount": 1
     },
     {
       "id": "pixtral-large-2502",
