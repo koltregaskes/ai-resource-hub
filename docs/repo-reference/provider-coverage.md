@@ -1,13 +1,13 @@
 # Provider Coverage Snapshot
 
-Generated: 01 Dec 2026, 12:59 UTC
+Generated: 01 Dec 2026, 13:58 UTC
 
 This table shows how much of each provider's public model surface is currently represented in the site cache.
 
 | Provider | Active | Tracking | Preview | Latest release | Status page | Docs |
 | --- | --- | --- | --- | --- | --- | --- |
 | OpenAI | 31 | 5 | 0 | GPT-5.6 Sol (9 Jul 2026) | [status](https://status.openai.com) | [docs](https://platform.openai.com/docs/models) |
-| Google | 14 | 6 | 1 | Gemini Omni 1.2 Flash (5 Nov 2026) | [status](https://status.cloud.google.com) | [docs](https://ai.google.dev/gemini-api/docs/models) |
+| Google | 13 | 7 | 1 | Gemini Omni 1.2 Flash (5 Nov 2026) | [status](https://status.cloud.google.com) | [docs](https://ai.google.dev/gemini-api/docs/models) |
 | Anthropic | 12 | 7 | 1 | Claude Opus 5 (24 Jul 2026) | [status](https://status.claude.com) | [docs](https://docs.anthropic.com) |
 | Meta | 6 | 1 | 1 | Muse Ember (9 Nov 2026) | n/a | [docs](https://llama.meta.com/docs) |
 | Mistral | 4 | 5 | 0 | Pixtral Large 2502 (Unknown) | [status](https://status.mistral.ai) | [docs](https://docs.mistral.ai) |

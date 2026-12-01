@@ -1,15 +1,15 @@
 # Recent Activity Snapshot
 
-Generated: 01 Dec 2026, 12:59 UTC
+Generated: 01 Dec 2026, 13:58 UTC
 
 This is the repo-readable mirror of the latest visible site and data activity.
 
 | Date | Category | Title | Detail | Route / source |
 | --- | --- | --- | --- | --- |
-| 01 Dec 2026, 12:59 UTC | data | Recomputed internal benchmark aggregates | Refreshed the remediation layer; public rankings still require row-level provenance and current dates. | `/leaderboard/` |
-| 01 Dec 2026, 12:59 UTC | data | Updated speed measurements | Refreshed output speed and latency references for tracked models. | `/speed/` |
-| 01 Dec 2026, 12:59 UTC | data | Applied curated catalogue prices | Filled price gaps from the hand-checked model catalogue. No pricing page was fetched; live prices were kept. | `/compare/llm/` |
-| 01 Dec 2026, 12:59 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
+| 01 Dec 2026, 13:58 UTC | data | Recomputed internal benchmark aggregates | Refreshed the remediation layer; public rankings still require row-level provenance and current dates. | `/leaderboard/` |
+| 01 Dec 2026, 13:58 UTC | data | Updated speed measurements | Refreshed output speed and latency references for tracked models. | `/speed/` |
+| 01 Dec 2026, 13:58 UTC | data | Applied curated catalogue prices | Filled price gaps from the hand-checked model catalogue. No pricing page was fetched; live prices were kept. | `/compare/llm/` |
+| 01 Dec 2026, 13:58 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
 | 01 Dec 2026, 12:00 UTC | digest | AI rollup startup Aries Global lands $500M in non-dilutive funding from General Catalyst | TechCrunch featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/01/ai-rollup-startup-aries-global-lands-500m-in-non-dilutive-funding-from-general-catalyst/) |
 | 01 Dec 2026, 12:00 UTC | digest | India leads Soket&#8217;s $27M round after VCs balked at its AI model ambitions | TechCrunch featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/01/india-leads-sokets-27m-round-after-vcs-doubted-its-ai-model-ambitions/) |
 | 01 Dec 2026, 12:00 UTC | jobs | Jobs market snapshot refreshed | 982 open roles across 10 tracked companies. | `/jobs/` |

@@ -114598,11 +114598,11 @@
     "provider_colour": "#2563eb"
   },
   {
-    "id": 351,
+    "id": 349,
     "model_id": "deepseek-v4-pro",
-    "input_price": 0.867,
+    "input_price": 0.857,
     "output_price": 1.523,
-    "recorded_at": "2026-12-01 12:59:09",
+    "recorded_at": "2026-12-01 13:58:27",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "DeepSeek V4 Pro 0423",
     "provider_name": "DeepSeek",
@@ -150557,6 +150557,17 @@
     "provider_colour": "#4285f4"
   },
   {
+    "id": 27,
+    "model_id": "gemini-2.5-flash",
+    "input_price": 0.15,
+    "output_price": 0.6,
+    "recorded_at": "2026-12-01 13:58:25",
+    "source": "ai.google.dev/pricing",
+    "model_name": "Gemini 2.5 Flash",
+    "provider_name": "Google",
+    "provider_colour": "#4285f4"
+  },
+  {
     "id": 3782,
     "model_id": "gemini-2.5-flash-image",
     "input_price": 0.3,
@@ -182424,6 +182435,17 @@
     "provider_colour": "#4285f4"
   },
   {
+    "id": 183,
+    "model_id": "gemini-4-argon",
+    "input_price": 4,
+    "output_price": 20,
+    "recorded_at": "2026-12-01 13:58:27",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "Gemini 4 Argon",
+    "provider_name": "Google",
+    "provider_colour": "#4285f4"
+  },
+  {
     "id": 345,
     "model_id": "gemini-4-carbon",
     "input_price": 2,
@@ -182517,6 +182539,17 @@
     "input_price": 2,
     "output_price": 10,
     "recorded_at": "2026-11-18 08:58:04",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "Gemini 4 Carbon",
+    "provider_name": "Google",
+    "provider_colour": "#4285f4"
+  },
+  {
+    "id": 296,
+    "model_id": "gemini-4-carbon",
+    "input_price": 4,
+    "output_price": 20,
+    "recorded_at": "2026-12-01 13:58:27",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "Gemini 4 Carbon",
     "provider_name": "Google",
