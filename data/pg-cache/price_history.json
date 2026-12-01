@@ -194854,6 +194854,17 @@
     "provider_colour": "#4285f4"
   },
   {
+    "id": 415,
+    "model_id": "gemma-3-4b-it",
+    "input_price": 0.05,
+    "output_price": 0.1,
+    "recorded_at": "2026-12-01 03:58:06",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "Gemma 3 4B",
+    "provider_name": "Google",
+    "provider_colour": "#4285f4"
+  },
+  {
     "id": 3843,
     "model_id": "gemma-3n-e4b-it",
     "input_price": 0.02,
@@ -662114,9 +662125,9 @@
   {
     "id": 360,
     "model_id": "qwen3.5-9b",
-    "input_price": 0.082,
-    "output_price": 0.121,
-    "recorded_at": "2026-12-01 02:57:24",
+    "input_price": 0.085,
+    "output_price": 0.125,
+    "recorded_at": "2026-12-01 03:58:06",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "Qwen3.5-9B",
     "provider_name": "Alibaba",
