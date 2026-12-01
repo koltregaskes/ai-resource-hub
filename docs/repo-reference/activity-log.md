@@ -1,16 +1,16 @@
 # Recent Activity Snapshot
 
-Generated: 01 Dec 2026, 05:59 UTC
+Generated: 01 Dec 2026, 06:57 UTC
 
 This is the repo-readable mirror of the latest visible site and data activity.
 
 | Date | Category | Title | Detail | Route / source |
 | --- | --- | --- | --- | --- |
 | 01 Dec 2026, 12:00 UTC | jobs | Jobs market snapshot refreshed | 980 open roles across 10 tracked companies. | `/jobs/` |
-| 01 Dec 2026, 05:59 UTC | data | Recomputed internal benchmark aggregates | Refreshed the remediation layer; public rankings still require row-level provenance and current dates. | `/leaderboard/` |
-| 01 Dec 2026, 05:59 UTC | data | Updated speed measurements | Refreshed output speed and latency references for tracked models. | `/speed/` |
-| 01 Dec 2026, 05:59 UTC | data | Applied curated catalogue prices | Filled price gaps from the hand-checked model catalogue. No pricing page was fetched; live prices were kept. | `/compare/llm/` |
-| 01 Dec 2026, 05:59 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
+| 01 Dec 2026, 06:57 UTC | data | Recomputed internal benchmark aggregates | Refreshed the remediation layer; public rankings still require row-level provenance and current dates. | `/leaderboard/` |
+| 01 Dec 2026, 06:57 UTC | data | Updated speed measurements | Refreshed output speed and latency references for tracked models. | `/speed/` |
+| 01 Dec 2026, 06:57 UTC | data | Applied curated catalogue prices | Filled price gaps from the hand-checked model catalogue. No pricing page was fetched; live prices were kept. | `/compare/llm/` |
+| 01 Dec 2026, 06:57 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
 | 30 Nov 2026, 12:00 UTC | digest | Anthropic says its AI hasn’t broken current encryption standards | The Verge featured in the latest daily brief. | [open](https://www.theverge.com/ai-artificial-intelligence/1047388/a-mystery-cybersecurity-paper-is-sowing-panic-in-the-ai-world) |
 | 30 Nov 2026, 12:00 UTC | digest | OpenAI echoes Anthropic&#8217;s call to pace AI, minus the details | TechCrunch featured in the latest daily brief. | [open](https://techcrunch.com/2026/11/30/openai-echoes-anthropics-call-to-pace-ai-minus-the-details/) |
 | 30 Nov 2026, 12:00 UTC | digest | Published the 2026-11-30 daily digest | 20 stories captured from 4 sources. | `/news/` |

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T05:59:23.814Z",
+  "generatedAt": "2026-12-01T06:57:52.171Z",
   "providers": [
     {
       "id": "fireworks",
@@ -12,7 +12,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-01T05:59:23.807Z",
+      "lastCheckedAt": "2026-12-01T06:57:52.167Z",
       "overallStatus": "major_outage",
       "overallLabel": "Partial outage",
       "summary": "Official provider status page reports: Partial outage.",
@@ -20,15 +20,15 @@
       "components": [],
       "activeIncidents": [
         {
-          "id": "fireworks-feed-0-2026-12-01T05:49:29.000Z",
+          "id": "fireworks-feed-0-2026-12-01T06:06:13.000Z",
           "title": "Service Degradation for Kimi K3",
           "status": "reported",
           "impact": "unknown",
-          "startedAt": "2026-12-01T05:49:29.000Z",
-          "updatedAt": "2026-12-01T05:49:29.000Z",
+          "startedAt": "2026-12-01T06:06:13.000Z",
+          "updatedAt": "2026-12-01T06:06:13.000Z",
           "resolvedAt": null,
           "url": "https://status.fireworks.ai//incidents/01M8R2DACHMSWSW6KZBFS76JA9",
-          "summary": "Status: Investigating We are seeing impacted performance for Kimi K3. We are actively investigating. Affected components Kimi K3 (Degraded performance)"
+          "summary": "Status: Resolved We've resolved the incident and the affected service is now operational."
         },
         {
           "id": "fireworks-feed-1-2026-11-29T15:09:05.000Z",
@@ -44,15 +44,15 @@
       ],
       "recentIncidents": [
         {
-          "id": "fireworks-feed-0-2026-12-01T05:49:29.000Z",
+          "id": "fireworks-feed-0-2026-12-01T06:06:13.000Z",
           "title": "Service Degradation for Kimi K3",
           "status": "reported",
           "impact": "unknown",
-          "startedAt": "2026-12-01T05:49:29.000Z",
-          "updatedAt": "2026-12-01T05:49:29.000Z",
+          "startedAt": "2026-12-01T06:06:13.000Z",
+          "updatedAt": "2026-12-01T06:06:13.000Z",
           "resolvedAt": null,
           "url": "https://status.fireworks.ai//incidents/01M8R2DACHMSWSW6KZBFS76JA9",
-          "summary": "Status: Investigating We are seeing impacted performance for Kimi K3. We are actively investigating. Affected components Kimi K3 (Degraded performance)"
+          "summary": "Status: Resolved We've resolved the incident and the affected service is now operational."
         },
         {
           "id": "fireworks-feed-1-2026-11-29T15:09:05.000Z",
@@ -100,7 +100,7 @@
       "sourceLabel": "Official status API",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-01T05:59:22.566Z",
+      "lastCheckedAt": "2026-12-01T06:57:50.638Z",
       "overallStatus": "operational",
       "overallLabel": "All Systems Operational",
       "summary": "No active incidents across 10 tracked components.",
@@ -190,7 +190,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-01T05:59:23.431Z",
+      "lastCheckedAt": "2026-12-01T06:57:51.640Z",
       "overallStatus": "operational",
       "overallLabel": "All systems operational",
       "summary": "Official provider status page reports all systems operational.",
@@ -210,7 +210,7 @@
       "sourceLabel": "Official incident feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-01T05:59:22.851Z",
+      "lastCheckedAt": "2026-12-01T06:57:51.018Z",
       "overallStatus": "operational",
       "overallLabel": "No active Gemini or Vertex AI incidents",
       "summary": "Filtered from the official Google Cloud public incident feed.",
@@ -253,10 +253,10 @@
       "sourceLabel": "Official status API",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-01T05:59:22.599Z",
+      "lastCheckedAt": "2026-12-01T06:57:50.651Z",
       "overallStatus": "operational",
       "overallLabel": "All Systems Operational",
-      "summary": "1 active incident across 25 tracked components.",
+      "summary": "No active incidents across 25 tracked components.",
       "notes": null,
       "components": [
         {
@@ -284,28 +284,17 @@
           "status": "operational"
         }
       ],
-      "activeIncidents": [
-        {
-          "id": "01M8R1HB3Z8JBC95KCZCD4DBJA",
-          "title": "Errors viewing API usage",
-          "status": "investigating",
-          "impact": "none",
-          "startedAt": "2026-12-01T05:34:13.000Z",
-          "updatedAt": "2026-12-01T05:41:11.000Z",
-          "resolvedAt": null,
-          "summary": "We’ve confirmed that some API Platform customers may see errors when viewing the API usage dashboard or retrieving reports through the Organization Usage API for date ranges that..."
-        }
-      ],
+      "activeIncidents": [],
       "recentIncidents": [
         {
           "id": "01M8R1HB3Z8JBC95KCZCD4DBJA",
           "title": "Errors viewing API usage",
-          "status": "investigating",
+          "status": "resolved",
           "impact": "none",
           "startedAt": "2026-12-01T05:34:13.000Z",
-          "updatedAt": "2026-12-01T05:41:11.000Z",
-          "resolvedAt": null,
-          "summary": "We’ve confirmed that some API Platform customers may see errors when viewing the API usage dashboard or retrieving reports through the Organization Usage API for date ranges that..."
+          "updatedAt": "2026-12-01T06:20:11.000Z",
+          "resolvedAt": "2026-12-01T06:20:11.000Z",
+          "summary": "We’ve resolved the errors affecting the API usage dashboard and Organization Usage API for date ranges that include December 1 (UTC). We’re continuing to verify usage data for som..."
         },
         {
           "id": "01M8Q3A3E2TK4QGQPWT2TBS7YZ",
@@ -350,7 +339,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-01T05:59:23.554Z",
+      "lastCheckedAt": "2026-12-01T06:57:51.835Z",
       "overallStatus": "operational",
       "overallLabel": "All systems operational",
       "summary": "Official provider status page reports all systems operational.",
@@ -374,7 +363,7 @@
       "overallStatus": "unknown",
       "overallLabel": "Status unavailable",
       "summary": null,
-      "notes": "HTTP 404 for https://status.deepseek.com/api/v2/incidents.json",
+      "notes": "HTTP 404 for https://status.deepseek.com/api/v2/summary.json",
       "components": [],
       "activeIncidents": [],
       "recentIncidents": []

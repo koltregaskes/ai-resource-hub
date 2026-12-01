@@ -3,11 +3,11 @@
     "status": "verified",
     "reason": "canonical_config_read",
     "routingMode": "configured",
-    "checkedAt": "2026-12-01T05:59:27.743Z",
-    "sourceVerifiedAt": "2026-12-01T05:59:27.743Z",
+    "checkedAt": "2026-12-01T06:57:55.288Z",
+    "sourceVerifiedAt": "2026-12-01T06:57:55.288Z",
     "siteFiltersSha256": "bad10f90faa07d54f4ce690f38214e0e06b7b46dbc1710c466d53bc45e7f5768"
   },
-  "generated_at": "2026-12-01T05:59:29.127Z",
+  "generated_at": "2026-12-01T06:57:56.303Z",
   "source": "local sqlite + shared postgres",
   "sqlite_storage": "local-only",
   "shared_postgres_available": false
