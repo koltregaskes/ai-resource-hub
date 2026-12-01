@@ -1,5 +1,5 @@
 export const modelReleaseDesk = {
-  "generatedAt": "2026-12-01T18:59:01.302Z",
+  "generatedAt": "2026-12-01T19:59:38.028Z",
   "releaseWindowDays": 120,
   "relatedStoryWindowDays": 30,
   "stats": {
@@ -186,21 +186,6 @@ export const modelReleaseDesk = {
           ]
         },
         {
-          "title": "Amazon launches AI-native Docs, Sheets, and Slides to challenge Microsoft and Google",
-          "url": "https://techcrunch.com/2026/11/30/amazon-launches-ai-native-docs-sheets-and-slides-to-challenge-microsoft-and-google/",
-          "source": "TechCrunch",
-          "date": "2026-11-30",
-          "summary": "AWS says the AI agents within the tools, dubbed Quick, can play an active role in these tools.",
-          "routingTags": [
-            "announcement",
-            "product_launch",
-            "funding",
-            "acquisition",
-            "industry_move",
-            "model_release"
-          ]
-        },
-        {
           "title": "How agents are reshaping software engineering",
           "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/",
           "source": "Google",
@@ -237,6 +222,16 @@ export const modelReleaseDesk = {
           "source": "Google",
           "date": "2026-11-23",
           "summary": "Get more helpful Search responses by securely opting in to connect Google Wallet, Drive, and the Gemini app to Personal Intelligence in AI Mode.",
+          "routingTags": [
+            "model_release"
+          ]
+        },
+        {
+          "title": "The Gemini app is now available on lower-memory Android devices.",
+          "url": "https://blog.google/innovation-and-ai/products/gemini-app/gemini-lower-memory-devices/",
+          "source": "Google",
+          "date": "2026-11-18",
+          "summary": "The Google Gemini app now supports lower-memory Android devices. Access Gemini Live and custom image creation on your phone. Download the app today.",
           "routingTags": [
             "model_release"
           ]
@@ -289,7 +284,7 @@ export const modelReleaseDesk = {
       "pricingSource": null,
       "pricingUpdated": null,
       "summary": "Claude Mythos Preview is a preview-stage release from Anthropic. Limited-access Anthropic frontier preview launched with Project Glasswing for defensive cybersecurity work. A model-level official source is attached, so this can enter source-first editorial review.",
-      "dek": "Anthropic's Claude Mythos Preview is on the release desk with 2 related stories and 0 benchmark signals to review.",
+      "dek": "Anthropic's Claude Mythos Preview is on the release desk with 3 related stories and 0 benchmark signals to review.",
       "whyItMatters": [
         "Preview status means the launch narrative matters before long-run benchmark coverage is complete.",
         "Benchmark coverage is still thin, so the first post should separate launch claims from verified performance.",
@@ -326,6 +321,19 @@ export const modelReleaseDesk = {
           ]
         },
         {
+          "title": "Forget the hyperbole. Here&#039;s what Anthropic&#039;s encryption paper really means.",
+          "url": "https://arstechnica.com/security/2026/12/forget-the-hyperbole-heres-what-anthropics-encryption-paper-really-means/",
+          "source": "Ars Technica",
+          "date": "2026-12-01",
+          "summary": "New algorithm is wildly impractical. Here's why it matters anyway.",
+          "routingTags": [
+            "research_paper",
+            "open_source",
+            "hardware",
+            "policy"
+          ]
+        },
+        {
           "title": "Anthropic says its AI hasn’t broken current encryption standards",
           "url": "https://www.theverge.com/ai-artificial-intelligence/1047388/a-mystery-cybersecurity-paper-is-sowing-panic-in-the-ai-world",
           "source": "The Verge",
@@ -342,8 +350,8 @@ export const modelReleaseDesk = {
       ],
       "draftPath": "editorial/release-drafts/2026-04-07-claude-mythos-preview-release-brief.md",
       "benchmarkCount": 0,
-      "storyCount": 2,
-      "sourceCount": 3
+      "storyCount": 3,
+      "sourceCount": 4
     },
     {
       "id": "muse-ember",
@@ -518,21 +526,6 @@ export const modelReleaseDesk = {
           ]
         },
         {
-          "title": "Amazon launches AI-native Docs, Sheets, and Slides to challenge Microsoft and Google",
-          "url": "https://techcrunch.com/2026/11/30/amazon-launches-ai-native-docs-sheets-and-slides-to-challenge-microsoft-and-google/",
-          "source": "TechCrunch",
-          "date": "2026-11-30",
-          "summary": "AWS says the AI agents within the tools, dubbed Quick, can play an active role in these tools.",
-          "routingTags": [
-            "announcement",
-            "product_launch",
-            "funding",
-            "acquisition",
-            "industry_move",
-            "model_release"
-          ]
-        },
-        {
           "title": "How agents are reshaping software engineering",
           "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/",
           "source": "Google",
@@ -569,6 +562,16 @@ export const modelReleaseDesk = {
           "source": "Google",
           "date": "2026-11-23",
           "summary": "Get more helpful Search responses by securely opting in to connect Google Wallet, Drive, and the Gemini app to Personal Intelligence in AI Mode.",
+          "routingTags": [
+            "model_release"
+          ]
+        },
+        {
+          "title": "The Gemini app is now available on lower-memory Android devices.",
+          "url": "https://blog.google/innovation-and-ai/products/gemini-app/gemini-lower-memory-devices/",
+          "source": "Google",
+          "date": "2026-11-18",
+          "summary": "The Google Gemini app now supports lower-memory Android devices. Access Gemini Live and custom image creation on your phone. Download the app today.",
           "routingTags": [
             "model_release"
           ]
@@ -1151,7 +1154,7 @@ export const modelReleaseDesk = {
       "pricingSource": "Anthropic (official)",
       "pricingUpdated": null,
       "summary": "Claude Opus 5 is a currently tracked release from Anthropic. It is positioned as an API-available model rather than a local-only release. Tracked context window: 1M tokens. Current tracked pricing: $5.00 in / $25.00 out per million tokens. Current generally available Opus model. Some safeguarded requests can fall back to Opus 4.8. A model-level official source is attached, so this can enter source-first editorial review.",
-      "dek": "Anthropic's Claude Opus 5 is on the release desk with 2 related stories and 0 benchmark signals to review.",
+      "dek": "Anthropic's Claude Opus 5 is on the release desk with 3 related stories and 0 benchmark signals to review.",
       "whyItMatters": [
         "Benchmark coverage is still thin, so the first post should separate launch claims from verified performance.",
         "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
@@ -1186,6 +1189,19 @@ export const modelReleaseDesk = {
           ]
         },
         {
+          "title": "Forget the hyperbole. Here&#039;s what Anthropic&#039;s encryption paper really means.",
+          "url": "https://arstechnica.com/security/2026/12/forget-the-hyperbole-heres-what-anthropics-encryption-paper-really-means/",
+          "source": "Ars Technica",
+          "date": "2026-12-01",
+          "summary": "New algorithm is wildly impractical. Here's why it matters anyway.",
+          "routingTags": [
+            "research_paper",
+            "open_source",
+            "hardware",
+            "policy"
+          ]
+        },
+        {
           "title": "Anthropic says its AI hasn’t broken current encryption standards",
           "url": "https://www.theverge.com/ai-artificial-intelligence/1047388/a-mystery-cybersecurity-paper-is-sowing-panic-in-the-ai-world",
           "source": "The Verge",
@@ -1202,8 +1218,8 @@ export const modelReleaseDesk = {
       ],
       "draftPath": "editorial/release-drafts/2026-07-24-claude-opus-5-release-brief.md",
       "benchmarkCount": 0,
-      "storyCount": 2,
-      "sourceCount": 3
+      "storyCount": 3,
+      "sourceCount": 4
     },
     {
       "id": "gemini-3.6-flash",
@@ -1283,21 +1299,6 @@ export const modelReleaseDesk = {
           ]
         },
         {
-          "title": "Amazon launches AI-native Docs, Sheets, and Slides to challenge Microsoft and Google",
-          "url": "https://techcrunch.com/2026/11/30/amazon-launches-ai-native-docs-sheets-and-slides-to-challenge-microsoft-and-google/",
-          "source": "TechCrunch",
-          "date": "2026-11-30",
-          "summary": "AWS says the AI agents within the tools, dubbed Quick, can play an active role in these tools.",
-          "routingTags": [
-            "announcement",
-            "product_launch",
-            "funding",
-            "acquisition",
-            "industry_move",
-            "model_release"
-          ]
-        },
-        {
           "title": "How agents are reshaping software engineering",
           "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/",
           "source": "Google",
@@ -1334,6 +1335,16 @@ export const modelReleaseDesk = {
           "source": "Google",
           "date": "2026-11-23",
           "summary": "Get more helpful Search responses by securely opting in to connect Google Wallet, Drive, and the Gemini app to Personal Intelligence in AI Mode.",
+          "routingTags": [
+            "model_release"
+          ]
+        },
+        {
+          "title": "The Gemini app is now available on lower-memory Android devices.",
+          "url": "https://blog.google/innovation-and-ai/products/gemini-app/gemini-lower-memory-devices/",
+          "source": "Google",
+          "date": "2026-11-18",
+          "summary": "The Google Gemini app now supports lower-memory Android devices. Access Gemini Live and custom image creation on your phone. Download the app today.",
           "routingTags": [
             "model_release"
           ]
@@ -1486,7 +1497,7 @@ export const modelReleaseDesk = {
       "pricingSource": "Anthropic (official, introductory through 2026-08-31)",
       "pricingUpdated": null,
       "summary": "Claude Sonnet 5 is a currently tracked release from Anthropic. It is positioned as an API-available model rather than a local-only release. Tracked context window: 1M tokens. Current tracked pricing: $2.00 in / $10.00 out per million tokens. Generally available Sonnet model. Introductory pricing applies through 31 August 2026. A model-level official source is attached, so this can enter source-first editorial review.",
-      "dek": "Anthropic's Claude Sonnet 5 is on the release desk with 2 related stories and 0 benchmark signals to review.",
+      "dek": "Anthropic's Claude Sonnet 5 is on the release desk with 3 related stories and 0 benchmark signals to review.",
       "whyItMatters": [
         "Benchmark coverage is still thin, so the first post should separate launch claims from verified performance.",
         "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
@@ -1521,6 +1532,19 @@ export const modelReleaseDesk = {
           ]
         },
         {
+          "title": "Forget the hyperbole. Here&#039;s what Anthropic&#039;s encryption paper really means.",
+          "url": "https://arstechnica.com/security/2026/12/forget-the-hyperbole-heres-what-anthropics-encryption-paper-really-means/",
+          "source": "Ars Technica",
+          "date": "2026-12-01",
+          "summary": "New algorithm is wildly impractical. Here's why it matters anyway.",
+          "routingTags": [
+            "research_paper",
+            "open_source",
+            "hardware",
+            "policy"
+          ]
+        },
+        {
           "title": "Anthropic says its AI hasn’t broken current encryption standards",
           "url": "https://www.theverge.com/ai-artificial-intelligence/1047388/a-mystery-cybersecurity-paper-is-sowing-panic-in-the-ai-world",
           "source": "The Verge",
@@ -1537,8 +1561,8 @@ export const modelReleaseDesk = {
       ],
       "draftPath": "editorial/release-drafts/2026-06-30-claude-sonnet-5-release-brief.md",
       "benchmarkCount": 0,
-      "storyCount": 2,
-      "sourceCount": 3
+      "storyCount": 3,
+      "sourceCount": 4
     },
     {
       "id": "claude-fable-5",
@@ -1582,7 +1606,7 @@ export const modelReleaseDesk = {
       "pricingSource": "Anthropic (official)",
       "pricingUpdated": null,
       "summary": "Claude Fable 5 is a currently tracked release from Anthropic. It is positioned as an API-available model rather than a local-only release. Tracked context window: 1M tokens. Current tracked pricing: $10.00 in / $50.00 out per million tokens. Generally available Mythos-class model. Safeguarded topics can fall back to Opus 4.8 or Opus 5. A model-level official source is attached, so this can enter source-first editorial review.",
-      "dek": "Anthropic's Claude Fable 5 is on the release desk with 2 related stories and 0 benchmark signals to review.",
+      "dek": "Anthropic's Claude Fable 5 is on the release desk with 3 related stories and 0 benchmark signals to review.",
       "whyItMatters": [
         "Benchmark coverage is still thin, so the first post should separate launch claims from verified performance.",
         "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
@@ -1617,6 +1641,19 @@ export const modelReleaseDesk = {
           ]
         },
         {
+          "title": "Forget the hyperbole. Here&#039;s what Anthropic&#039;s encryption paper really means.",
+          "url": "https://arstechnica.com/security/2026/12/forget-the-hyperbole-heres-what-anthropics-encryption-paper-really-means/",
+          "source": "Ars Technica",
+          "date": "2026-12-01",
+          "summary": "New algorithm is wildly impractical. Here's why it matters anyway.",
+          "routingTags": [
+            "research_paper",
+            "open_source",
+            "hardware",
+            "policy"
+          ]
+        },
+        {
           "title": "Anthropic says its AI hasn’t broken current encryption standards",
           "url": "https://www.theverge.com/ai-artificial-intelligence/1047388/a-mystery-cybersecurity-paper-is-sowing-panic-in-the-ai-world",
           "source": "The Verge",
@@ -1633,8 +1670,8 @@ export const modelReleaseDesk = {
       ],
       "draftPath": "editorial/release-drafts/2026-06-09-claude-fable-5-release-brief.md",
       "benchmarkCount": 0,
-      "storyCount": 2,
-      "sourceCount": 3
+      "storyCount": 3,
+      "sourceCount": 4
     },
     {
       "id": "gemma-4",
@@ -1717,21 +1754,6 @@ export const modelReleaseDesk = {
           ]
         },
         {
-          "title": "Amazon launches AI-native Docs, Sheets, and Slides to challenge Microsoft and Google",
-          "url": "https://techcrunch.com/2026/11/30/amazon-launches-ai-native-docs-sheets-and-slides-to-challenge-microsoft-and-google/",
-          "source": "TechCrunch",
-          "date": "2026-11-30",
-          "summary": "AWS says the AI agents within the tools, dubbed Quick, can play an active role in these tools.",
-          "routingTags": [
-            "announcement",
-            "product_launch",
-            "funding",
-            "acquisition",
-            "industry_move",
-            "model_release"
-          ]
-        },
-        {
           "title": "How agents are reshaping software engineering",
           "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/",
           "source": "Google",
@@ -1768,6 +1790,16 @@ export const modelReleaseDesk = {
           "source": "Google",
           "date": "2026-11-23",
           "summary": "Get more helpful Search responses by securely opting in to connect Google Wallet, Drive, and the Gemini app to Personal Intelligence in AI Mode.",
+          "routingTags": [
+            "model_release"
+          ]
+        },
+        {
+          "title": "The Gemini app is now available on lower-memory Android devices.",
+          "url": "https://blog.google/innovation-and-ai/products/gemini-app/gemini-lower-memory-devices/",
+          "source": "Google",
+          "date": "2026-11-18",
+          "summary": "The Google Gemini app now supports lower-memory Android devices. Access Gemini Live and custom image creation on your phone. Download the app today.",
           "routingTags": [
             "model_release"
           ]
@@ -2291,21 +2323,6 @@ export const modelReleaseDesk = {
           ]
         },
         {
-          "title": "Amazon launches AI-native Docs, Sheets, and Slides to challenge Microsoft and Google",
-          "url": "https://techcrunch.com/2026/11/30/amazon-launches-ai-native-docs-sheets-and-slides-to-challenge-microsoft-and-google/",
-          "source": "TechCrunch",
-          "date": "2026-11-30",
-          "summary": "AWS says the AI agents within the tools, dubbed Quick, can play an active role in these tools.",
-          "routingTags": [
-            "announcement",
-            "product_launch",
-            "funding",
-            "acquisition",
-            "industry_move",
-            "model_release"
-          ]
-        },
-        {
           "title": "How agents are reshaping software engineering",
           "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/",
           "source": "Google",
@@ -2342,6 +2359,16 @@ export const modelReleaseDesk = {
           "source": "Google",
           "date": "2026-11-23",
           "summary": "Get more helpful Search responses by securely opting in to connect Google Wallet, Drive, and the Gemini app to Personal Intelligence in AI Mode.",
+          "routingTags": [
+            "model_release"
+          ]
+        },
+        {
+          "title": "The Gemini app is now available on lower-memory Android devices.",
+          "url": "https://blog.google/innovation-and-ai/products/gemini-app/gemini-lower-memory-devices/",
+          "source": "Google",
+          "date": "2026-11-18",
+          "summary": "The Google Gemini app now supports lower-memory Android devices. Access Gemini Live and custom image creation on your phone. Download the app today.",
           "routingTags": [
             "model_release"
           ]
@@ -2394,7 +2421,7 @@ export const modelReleaseDesk = {
       "pricingSource": "Anthropic (official)",
       "pricingUpdated": null,
       "summary": "Claude Sonnet 4.6 is a currently tracked release from Anthropic. It is positioned as an API-available model rather than a local-only release. Tracked context window: 200K tokens. Current tracked pricing: $3.00 in / $15.00 out per million tokens. Default model; extended thinking Anthropic balanced frontier model. Speed data hidden until it is refreshed from a current live measurement source. A model-level official source is attached, so this can enter source-first editorial review.",
-      "dek": "Anthropic's Claude Sonnet 4.6 is on the release desk with 2 related stories and 0 benchmark signals to review.",
+      "dek": "Anthropic's Claude Sonnet 4.6 is on the release desk with 3 related stories and 0 benchmark signals to review.",
       "whyItMatters": [
         "Benchmark coverage is still thin, so the first post should separate launch claims from verified performance.",
         "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
@@ -2429,6 +2456,19 @@ export const modelReleaseDesk = {
           ]
         },
         {
+          "title": "Forget the hyperbole. Here&#039;s what Anthropic&#039;s encryption paper really means.",
+          "url": "https://arstechnica.com/security/2026/12/forget-the-hyperbole-heres-what-anthropics-encryption-paper-really-means/",
+          "source": "Ars Technica",
+          "date": "2026-12-01",
+          "summary": "New algorithm is wildly impractical. Here's why it matters anyway.",
+          "routingTags": [
+            "research_paper",
+            "open_source",
+            "hardware",
+            "policy"
+          ]
+        },
+        {
           "title": "Anthropic says its AI hasn’t broken current encryption standards",
           "url": "https://www.theverge.com/ai-artificial-intelligence/1047388/a-mystery-cybersecurity-paper-is-sowing-panic-in-the-ai-world",
           "source": "The Verge",
@@ -2445,8 +2485,8 @@ export const modelReleaseDesk = {
       ],
       "draftPath": "editorial/release-drafts/2026-02-17-claude-sonnet-4-6-release-brief.md",
       "benchmarkCount": 0,
-      "storyCount": 2,
-      "sourceCount": 3
+      "storyCount": 3,
+      "sourceCount": 4
     },
     {
       "id": "glm-5",
@@ -2557,7 +2597,7 @@ export const modelReleaseDesk = {
       "pricingSource": "Anthropic (official)",
       "pricingUpdated": null,
       "summary": "Claude Opus 4.6 is a currently tracked release from Anthropic. It is positioned as an API-available model rather than a local-only release. Tracked context window: 1M tokens. Current tracked pricing: $5.00 in / $25.00 out per million tokens. Most capable; 1M context beta; adaptive thinking Official Opus release retained for historical comparisons. Speed data hidden until it is refreshed from a current live measurement source. A model-level official source is attached, so this can enter source-first editorial review.",
-      "dek": "Anthropic's Claude Opus 4.6 is on the release desk with 2 related stories and 1 benchmark signal to review.",
+      "dek": "Anthropic's Claude Opus 4.6 is on the release desk with 3 related stories and 1 benchmark signal to review.",
       "whyItMatters": [
         "There are already 1 benchmark signal(s) attached, so we can compare claims against measured results quickly.",
         "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
@@ -2605,6 +2645,19 @@ export const modelReleaseDesk = {
           ]
         },
         {
+          "title": "Forget the hyperbole. Here&#039;s what Anthropic&#039;s encryption paper really means.",
+          "url": "https://arstechnica.com/security/2026/12/forget-the-hyperbole-heres-what-anthropics-encryption-paper-really-means/",
+          "source": "Ars Technica",
+          "date": "2026-12-01",
+          "summary": "New algorithm is wildly impractical. Here's why it matters anyway.",
+          "routingTags": [
+            "research_paper",
+            "open_source",
+            "hardware",
+            "policy"
+          ]
+        },
+        {
           "title": "Anthropic says its AI hasn’t broken current encryption standards",
           "url": "https://www.theverge.com/ai-artificial-intelligence/1047388/a-mystery-cybersecurity-paper-is-sowing-panic-in-the-ai-world",
           "source": "The Verge",
@@ -2621,7 +2674,122 @@ export const modelReleaseDesk = {
       ],
       "draftPath": "editorial/release-drafts/2026-02-05-claude-opus-4-6-release-brief.md",
       "benchmarkCount": 1,
-      "storyCount": 2,
+      "storyCount": 3,
+      "sourceCount": 4
+    },
+    {
+      "id": "ergo-1.0",
+      "fileSlug": "2026-12-01-amazon-ergo-release-brief",
+      "modelName": "Amazon Ergo",
+      "providerId": "amazon",
+      "providerName": "Amazon",
+      "providerColour": "#ff9900",
+      "releaseDate": null,
+      "releaseDateLabel": "Unknown",
+      "ageDays": null,
+      "status": null,
+      "fieldStates": {
+        "released": "unverified",
+        "context_window": "unverified",
+        "max_output": "unverified",
+        "open_source": "unverified",
+        "modality": "unverified",
+        "api_available": "unverified",
+        "status": "unverified",
+        "category": "unverified",
+        "input_price": "unverified",
+        "output_price": "unverified",
+        "cached_input_price": "unverified"
+      },
+      "verificationState": "discovery_only",
+      "priority": "backfill",
+      "draftStatus": "watch_only",
+      "officialUrl": null,
+      "providerStatusUrl": "https://health.aws.amazon.com",
+      "providerDocsUrl": "https://docs.aws.amazon.com/bedrock",
+      "openSource": null,
+      "openSourceState": "unverified",
+      "apiAvailable": null,
+      "apiAvailableState": "unverified",
+      "modality": null,
+      "contextWindow": null,
+      "contextWindowState": "unverified",
+      "maxOutput": null,
+      "maxOutputState": "unverified",
+      "qualityScore": null,
+      "qualityScoreState": "suppressed_untraceable",
+      "inputPrice": null,
+      "inputPriceState": "unverified",
+      "outputPrice": null,
+      "outputPriceState": "unverified",
+      "pricingSource": null,
+      "pricingUpdated": null,
+      "summary": "Amazon Ergo is a currently tracked release from Amazon. Auto-tracked from OpenRouter discovery (amazon/ergo-1.0); awaiting official verification. This is a discovery-only record. It must stay on the watchlist until a model-level primary source confirms it.",
+      "dek": "Amazon's Amazon Ergo is on the release desk with 3 related stories and 0 benchmark signals to review.",
+      "whyItMatters": [
+        "Benchmark coverage is still thin, so the first post should separate launch claims from verified performance.",
+        "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
+      ],
+      "checklist": [
+        "Confirm the model exists using a model-level provider source before drafting any release claim.",
+        "Summarise the official launch post and link the primary docs first.",
+        "Cross-check any benchmark claims against tracked evals and note gaps clearly.",
+        "Confirm pricing, context window, API availability, and local/open-weight status.",
+        "Pull early external reactions from trusted analysts, benchmark trackers, or engineering write-ups."
+      ],
+      "threadPlan": [
+        "Lead with the hook: what Amazon actually launched with Amazon Ergo, and why it matters now.",
+        "Follow with the official facts only: availability, context window, pricing, access level, and any stated positioning against the previous family.",
+        "Be explicit that benchmark and eval coverage is still thin, so the first take should stay launch-first rather than overclaiming performance.",
+        "Close with early outside reaction and what to watch next, using summaries rather than a bare link dump."
+      ],
+      "benchmarkHighlights": [],
+      "relatedStories": [
+        {
+          "title": "Amazon releases its first open-weight model, Ergo, to protect enterprise &#8216;exhaust&#8217;",
+          "url": "https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/",
+          "source": "TechCrunch",
+          "date": "2026-12-01",
+          "summary": "AWS's first internally developed open weight AI model is intended to be a U.S. (not Chinese) model that will protect enterprises from sharing their prompts and data with proprietary model makers.",
+          "routingTags": [
+            "announcement",
+            "product_launch",
+            "funding",
+            "acquisition",
+            "industry_move",
+            "model_release"
+          ]
+        },
+        {
+          "title": "Amazon takes another shot at productivity software, this time with AI agents",
+          "url": "https://arstechnica.com/information-technology/2026/11/amazon-takes-another-shot-at-productivity-software-this-time-with-ai-agents/",
+          "source": "Ars Technica",
+          "date": "2026-11-30",
+          "summary": "AI agents can make edits, leave comments on documents, spreadsheets, presentations.",
+          "routingTags": [
+            "research_paper",
+            "open_source",
+            "hardware",
+            "policy"
+          ]
+        },
+        {
+          "title": "Amazon says hackers&#039; AI agents found and exploited 0-day with little human input",
+          "url": "https://arstechnica.com/security/2026/11/amazon-says-hackers-ai-agents-found-and-exploited-0-day-with-little-human-input/",
+          "source": "Ars Technica",
+          "date": "2026-11-24",
+          "summary": "The Cairn AI framework is proving to be a boon for defenders and attackers.",
+          "routingTags": [
+            "research_paper",
+            "open_source",
+            "hardware",
+            "policy"
+          ]
+        }
+      ],
+      "draftPath": "editorial/release-drafts/2026-12-01-amazon-ergo-release-brief.md",
+      "benchmarkCount": 0,
+      "storyCount": 3,
       "sourceCount": 3
     },
     {
@@ -2672,7 +2840,7 @@ export const modelReleaseDesk = {
       "pricingSource": null,
       "pricingUpdated": null,
       "summary": "Claude Fable 5.1 is a currently tracked release from Anthropic. Auto-tracked from OpenRouter discovery (anthropic/claude-fable-5.1); awaiting official verification. This is a discovery-only record. It must stay on the watchlist until a model-level primary source confirms it.",
-      "dek": "Anthropic's Claude Fable 5.1 is on the release desk with 2 related stories and 0 benchmark signals to review.",
+      "dek": "Anthropic's Claude Fable 5.1 is on the release desk with 3 related stories and 0 benchmark signals to review.",
       "whyItMatters": [
         "Benchmark coverage is still thin, so the first post should separate launch claims from verified performance.",
         "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
@@ -2707,6 +2875,19 @@ export const modelReleaseDesk = {
           ]
         },
         {
+          "title": "Forget the hyperbole. Here&#039;s what Anthropic&#039;s encryption paper really means.",
+          "url": "https://arstechnica.com/security/2026/12/forget-the-hyperbole-heres-what-anthropics-encryption-paper-really-means/",
+          "source": "Ars Technica",
+          "date": "2026-12-01",
+          "summary": "New algorithm is wildly impractical. Here's why it matters anyway.",
+          "routingTags": [
+            "research_paper",
+            "open_source",
+            "hardware",
+            "policy"
+          ]
+        },
+        {
           "title": "Anthropic says its AI hasn’t broken current encryption standards",
           "url": "https://www.theverge.com/ai-artificial-intelligence/1047388/a-mystery-cybersecurity-paper-is-sowing-panic-in-the-ai-world",
           "source": "The Verge",
@@ -2723,8 +2904,8 @@ export const modelReleaseDesk = {
       ],
       "draftPath": "editorial/release-drafts/2026-12-01-claude-fable-5-1-release-brief.md",
       "benchmarkCount": 0,
-      "storyCount": 2,
-      "sourceCount": 2
+      "storyCount": 3,
+      "sourceCount": 3
     },
     {
       "id": "claude-fable-5.2",
@@ -2774,7 +2955,7 @@ export const modelReleaseDesk = {
       "pricingSource": null,
       "pricingUpdated": null,
       "summary": "Claude Fable 5.2 is a currently tracked release from Anthropic. Auto-tracked from OpenRouter discovery (anthropic/claude-fable-5.2); awaiting official verification. This is a discovery-only record. It must stay on the watchlist until a model-level primary source confirms it.",
-      "dek": "Anthropic's Claude Fable 5.2 is on the release desk with 2 related stories and 0 benchmark signals to review.",
+      "dek": "Anthropic's Claude Fable 5.2 is on the release desk with 3 related stories and 0 benchmark signals to review.",
       "whyItMatters": [
         "Benchmark coverage is still thin, so the first post should separate launch claims from verified performance.",
         "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
@@ -2809,6 +2990,19 @@ export const modelReleaseDesk = {
           ]
         },
         {
+          "title": "Forget the hyperbole. Here&#039;s what Anthropic&#039;s encryption paper really means.",
+          "url": "https://arstechnica.com/security/2026/12/forget-the-hyperbole-heres-what-anthropics-encryption-paper-really-means/",
+          "source": "Ars Technica",
+          "date": "2026-12-01",
+          "summary": "New algorithm is wildly impractical. Here's why it matters anyway.",
+          "routingTags": [
+            "research_paper",
+            "open_source",
+            "hardware",
+            "policy"
+          ]
+        },
+        {
           "title": "Anthropic says its AI hasn’t broken current encryption standards",
           "url": "https://www.theverge.com/ai-artificial-intelligence/1047388/a-mystery-cybersecurity-paper-is-sowing-panic-in-the-ai-world",
           "source": "The Verge",
@@ -2825,8 +3019,8 @@ export const modelReleaseDesk = {
       ],
       "draftPath": "editorial/release-drafts/2026-12-01-claude-fable-5-2-release-brief.md",
       "benchmarkCount": 0,
-      "storyCount": 2,
-      "sourceCount": 2
+      "storyCount": 3,
+      "sourceCount": 3
     },
     {
       "id": "claude-haiku-5.5",
@@ -2876,7 +3070,7 @@ export const modelReleaseDesk = {
       "pricingSource": null,
       "pricingUpdated": null,
       "summary": "Claude Haiku 5.5 is a currently tracked release from Anthropic. Auto-tracked from OpenRouter discovery (anthropic/claude-haiku-5.5); awaiting official verification. This is a discovery-only record. It must stay on the watchlist until a model-level primary source confirms it.",
-      "dek": "Anthropic's Claude Haiku 5.5 is on the release desk with 2 related stories and 0 benchmark signals to review.",
+      "dek": "Anthropic's Claude Haiku 5.5 is on the release desk with 3 related stories and 0 benchmark signals to review.",
       "whyItMatters": [
         "Benchmark coverage is still thin, so the first post should separate launch claims from verified performance.",
         "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
@@ -2911,6 +3105,19 @@ export const modelReleaseDesk = {
           ]
         },
         {
+          "title": "Forget the hyperbole. Here&#039;s what Anthropic&#039;s encryption paper really means.",
+          "url": "https://arstechnica.com/security/2026/12/forget-the-hyperbole-heres-what-anthropics-encryption-paper-really-means/",
+          "source": "Ars Technica",
+          "date": "2026-12-01",
+          "summary": "New algorithm is wildly impractical. Here's why it matters anyway.",
+          "routingTags": [
+            "research_paper",
+            "open_source",
+            "hardware",
+            "policy"
+          ]
+        },
+        {
           "title": "Anthropic says its AI hasn’t broken current encryption standards",
           "url": "https://www.theverge.com/ai-artificial-intelligence/1047388/a-mystery-cybersecurity-paper-is-sowing-panic-in-the-ai-world",
           "source": "The Verge",
@@ -2927,8 +3134,8 @@ export const modelReleaseDesk = {
       ],
       "draftPath": "editorial/release-drafts/2026-12-01-claude-haiku-5-5-release-brief.md",
       "benchmarkCount": 0,
-      "storyCount": 2,
-      "sourceCount": 2
+      "storyCount": 3,
+      "sourceCount": 3
     },
     {
       "id": "claude-opus-5.5",
@@ -2978,7 +3185,7 @@ export const modelReleaseDesk = {
       "pricingSource": null,
       "pricingUpdated": null,
       "summary": "Claude Opus 5.5 is a currently tracked release from Anthropic. Auto-tracked from OpenRouter discovery (anthropic/claude-opus-5.5); awaiting official verification. This is a discovery-only record. It must stay on the watchlist until a model-level primary source confirms it.",
-      "dek": "Anthropic's Claude Opus 5.5 is on the release desk with 2 related stories and 0 benchmark signals to review.",
+      "dek": "Anthropic's Claude Opus 5.5 is on the release desk with 3 related stories and 0 benchmark signals to review.",
       "whyItMatters": [
         "Benchmark coverage is still thin, so the first post should separate launch claims from verified performance.",
         "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
@@ -3013,6 +3220,19 @@ export const modelReleaseDesk = {
           ]
         },
         {
+          "title": "Forget the hyperbole. Here&#039;s what Anthropic&#039;s encryption paper really means.",
+          "url": "https://arstechnica.com/security/2026/12/forget-the-hyperbole-heres-what-anthropics-encryption-paper-really-means/",
+          "source": "Ars Technica",
+          "date": "2026-12-01",
+          "summary": "New algorithm is wildly impractical. Here's why it matters anyway.",
+          "routingTags": [
+            "research_paper",
+            "open_source",
+            "hardware",
+            "policy"
+          ]
+        },
+        {
           "title": "Anthropic says its AI hasn’t broken current encryption standards",
           "url": "https://www.theverge.com/ai-artificial-intelligence/1047388/a-mystery-cybersecurity-paper-is-sowing-panic-in-the-ai-world",
           "source": "The Verge",
@@ -3029,8 +3249,8 @@ export const modelReleaseDesk = {
       ],
       "draftPath": "editorial/release-drafts/2026-12-01-claude-opus-5-5-release-brief.md",
       "benchmarkCount": 0,
-      "storyCount": 2,
-      "sourceCount": 2
+      "storyCount": 3,
+      "sourceCount": 3
     },
     {
       "id": "claude-sonnet-5.5",
@@ -3080,7 +3300,7 @@ export const modelReleaseDesk = {
       "pricingSource": null,
       "pricingUpdated": null,
       "summary": "Claude Sonnet 5.5 is a currently tracked release from Anthropic. Auto-tracked from OpenRouter discovery (anthropic/claude-sonnet-5.5); awaiting official verification. This is a discovery-only record. It must stay on the watchlist until a model-level primary source confirms it.",
-      "dek": "Anthropic's Claude Sonnet 5.5 is on the release desk with 2 related stories and 0 benchmark signals to review.",
+      "dek": "Anthropic's Claude Sonnet 5.5 is on the release desk with 3 related stories and 0 benchmark signals to review.",
       "whyItMatters": [
         "Benchmark coverage is still thin, so the first post should separate launch claims from verified performance.",
         "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
@@ -3115,6 +3335,19 @@ export const modelReleaseDesk = {
           ]
         },
         {
+          "title": "Forget the hyperbole. Here&#039;s what Anthropic&#039;s encryption paper really means.",
+          "url": "https://arstechnica.com/security/2026/12/forget-the-hyperbole-heres-what-anthropics-encryption-paper-really-means/",
+          "source": "Ars Technica",
+          "date": "2026-12-01",
+          "summary": "New algorithm is wildly impractical. Here's why it matters anyway.",
+          "routingTags": [
+            "research_paper",
+            "open_source",
+            "hardware",
+            "policy"
+          ]
+        },
+        {
           "title": "Anthropic says its AI hasn’t broken current encryption standards",
           "url": "https://www.theverge.com/ai-artificial-intelligence/1047388/a-mystery-cybersecurity-paper-is-sowing-panic-in-the-ai-world",
           "source": "The Verge",
@@ -3131,8 +3364,8 @@ export const modelReleaseDesk = {
       ],
       "draftPath": "editorial/release-drafts/2026-12-01-claude-sonnet-5-5-release-brief.md",
       "benchmarkCount": 0,
-      "storyCount": 2,
-      "sourceCount": 2
+      "storyCount": 3,
+      "sourceCount": 3
     },
     {
       "id": "deepseek-v4.1-flash",
@@ -3281,136 +3514,6 @@ export const modelReleaseDesk = {
       "sourceCount": 0
     },
     {
-      "id": "ergo-1.0",
-      "fileSlug": "2026-12-01-ergo-release-brief",
-      "modelName": "Ergo",
-      "providerId": "amazon",
-      "providerName": "Amazon",
-      "providerColour": "#ff9900",
-      "releaseDate": null,
-      "releaseDateLabel": "Unknown",
-      "ageDays": null,
-      "status": null,
-      "fieldStates": {
-        "released": "unverified",
-        "context_window": "unverified",
-        "max_output": "unverified",
-        "open_source": "unverified",
-        "modality": "unverified",
-        "api_available": "unverified",
-        "status": "unverified",
-        "category": "unverified",
-        "input_price": "unverified",
-        "output_price": "unverified",
-        "cached_input_price": "unverified"
-      },
-      "verificationState": "discovery_only",
-      "priority": "backfill",
-      "draftStatus": "watch_only",
-      "officialUrl": null,
-      "providerStatusUrl": "https://health.aws.amazon.com",
-      "providerDocsUrl": "https://docs.aws.amazon.com/bedrock",
-      "openSource": null,
-      "openSourceState": "unverified",
-      "apiAvailable": null,
-      "apiAvailableState": "unverified",
-      "modality": null,
-      "contextWindow": null,
-      "contextWindowState": "unverified",
-      "maxOutput": null,
-      "maxOutputState": "unverified",
-      "qualityScore": null,
-      "qualityScoreState": "suppressed_untraceable",
-      "inputPrice": null,
-      "inputPriceState": "unverified",
-      "outputPrice": null,
-      "outputPriceState": "unverified",
-      "pricingSource": null,
-      "pricingUpdated": null,
-      "summary": "Ergo is a currently tracked release from Amazon. Auto-tracked from OpenRouter discovery (amazon/ergo-1.0); awaiting official verification. This is a discovery-only record. It must stay on the watchlist until a model-level primary source confirms it.",
-      "dek": "Amazon's Ergo is on the release desk with 4 related stories and 0 benchmark signals to review.",
-      "whyItMatters": [
-        "Benchmark coverage is still thin, so the first post should separate launch claims from verified performance.",
-        "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
-      ],
-      "checklist": [
-        "Confirm the model exists using a model-level provider source before drafting any release claim.",
-        "Summarise the official launch post and link the primary docs first.",
-        "Cross-check any benchmark claims against tracked evals and note gaps clearly.",
-        "Confirm pricing, context window, API availability, and local/open-weight status.",
-        "Pull early external reactions from trusted analysts, benchmark trackers, or engineering write-ups."
-      ],
-      "threadPlan": [
-        "Lead with the hook: what Amazon actually launched with Ergo, and why it matters now.",
-        "Follow with the official facts only: availability, context window, pricing, access level, and any stated positioning against the previous family.",
-        "Be explicit that benchmark and eval coverage is still thin, so the first take should stay launch-first rather than overclaiming performance.",
-        "Close with early outside reaction and what to watch next, using summaries rather than a bare link dump."
-      ],
-      "benchmarkHighlights": [],
-      "relatedStories": [
-        {
-          "title": "Amazon releases its first open-weight model, Ergo, to protect enterprise &#8216;exhaust&#8217;",
-          "url": "https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/",
-          "source": "TechCrunch",
-          "date": "2026-12-01",
-          "summary": "AWS's first internally developed open weight AI model is intended to be a U.S. (not Chinese) model that will protect enterprises from sharing their prompts and data with proprietary model makers.",
-          "routingTags": [
-            "announcement",
-            "product_launch",
-            "funding",
-            "acquisition",
-            "industry_move",
-            "model_release"
-          ]
-        },
-        {
-          "title": "Amazon launches AI-native Docs, Sheets, and Slides to challenge Microsoft and Google",
-          "url": "https://techcrunch.com/2026/11/30/amazon-launches-ai-native-docs-sheets-and-slides-to-challenge-microsoft-and-google/",
-          "source": "TechCrunch",
-          "date": "2026-11-30",
-          "summary": "AWS says the AI agents within the tools, dubbed Quick, can play an active role in these tools.",
-          "routingTags": [
-            "announcement",
-            "product_launch",
-            "funding",
-            "acquisition",
-            "industry_move",
-            "model_release"
-          ]
-        },
-        {
-          "title": "Amazon takes another shot at productivity software, this time with AI agents",
-          "url": "https://arstechnica.com/information-technology/2026/11/amazon-takes-another-shot-at-productivity-software-this-time-with-ai-agents/",
-          "source": "Ars Technica",
-          "date": "2026-11-30",
-          "summary": "AI agents can make edits, leave comments on documents, spreadsheets, presentations.",
-          "routingTags": [
-            "research_paper",
-            "open_source",
-            "hardware",
-            "policy"
-          ]
-        },
-        {
-          "title": "Amazon says hackers&#039; AI agents found and exploited 0-day with little human input",
-          "url": "https://arstechnica.com/security/2026/11/amazon-says-hackers-ai-agents-found-and-exploited-0-day-with-little-human-input/",
-          "source": "Ars Technica",
-          "date": "2026-11-24",
-          "summary": "The Cairn AI framework is proving to be a boon for defenders and attackers.",
-          "routingTags": [
-            "research_paper",
-            "open_source",
-            "hardware",
-            "policy"
-          ]
-        }
-      ],
-      "draftPath": "editorial/release-drafts/2026-12-01-ergo-release-brief.md",
-      "benchmarkCount": 0,
-      "storyCount": 4,
-      "sourceCount": 4
-    },
-    {
       "id": "gemini-3.7-flash",
       "fileSlug": "2026-12-01-gemini-3-7-flash-release-brief",
       "modelName": "Gemini 3.7 Flash",
@@ -3494,21 +3597,6 @@ export const modelReleaseDesk = {
           ]
         },
         {
-          "title": "Amazon launches AI-native Docs, Sheets, and Slides to challenge Microsoft and Google",
-          "url": "https://techcrunch.com/2026/11/30/amazon-launches-ai-native-docs-sheets-and-slides-to-challenge-microsoft-and-google/",
-          "source": "TechCrunch",
-          "date": "2026-11-30",
-          "summary": "AWS says the AI agents within the tools, dubbed Quick, can play an active role in these tools.",
-          "routingTags": [
-            "announcement",
-            "product_launch",
-            "funding",
-            "acquisition",
-            "industry_move",
-            "model_release"
-          ]
-        },
-        {
           "title": "How agents are reshaping software engineering",
           "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/",
           "source": "Google",
@@ -3545,6 +3633,16 @@ export const modelReleaseDesk = {
           "source": "Google",
           "date": "2026-11-23",
           "summary": "Get more helpful Search responses by securely opting in to connect Google Wallet, Drive, and the Gemini app to Personal Intelligence in AI Mode.",
+          "routingTags": [
+            "model_release"
+          ]
+        },
+        {
+          "title": "The Gemini app is now available on lower-memory Android devices.",
+          "url": "https://blog.google/innovation-and-ai/products/gemini-app/gemini-lower-memory-devices/",
+          "source": "Google",
+          "date": "2026-11-18",
+          "summary": "The Google Gemini app now supports lower-memory Android devices. Access Gemini Live and custom image creation on your phone. Download the app today.",
           "routingTags": [
             "model_release"
           ]
@@ -3639,21 +3737,6 @@ export const modelReleaseDesk = {
           ]
         },
         {
-          "title": "Amazon launches AI-native Docs, Sheets, and Slides to challenge Microsoft and Google",
-          "url": "https://techcrunch.com/2026/11/30/amazon-launches-ai-native-docs-sheets-and-slides-to-challenge-microsoft-and-google/",
-          "source": "TechCrunch",
-          "date": "2026-11-30",
-          "summary": "AWS says the AI agents within the tools, dubbed Quick, can play an active role in these tools.",
-          "routingTags": [
-            "announcement",
-            "product_launch",
-            "funding",
-            "acquisition",
-            "industry_move",
-            "model_release"
-          ]
-        },
-        {
           "title": "How agents are reshaping software engineering",
           "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/",
           "source": "Google",
@@ -3690,6 +3773,16 @@ export const modelReleaseDesk = {
           "source": "Google",
           "date": "2026-11-23",
           "summary": "Get more helpful Search responses by securely opting in to connect Google Wallet, Drive, and the Gemini app to Personal Intelligence in AI Mode.",
+          "routingTags": [
+            "model_release"
+          ]
+        },
+        {
+          "title": "The Gemini app is now available on lower-memory Android devices.",
+          "url": "https://blog.google/innovation-and-ai/products/gemini-app/gemini-lower-memory-devices/",
+          "source": "Google",
+          "date": "2026-11-18",
+          "summary": "The Google Gemini app now supports lower-memory Android devices. Access Gemini Live and custom image creation on your phone. Download the app today.",
           "routingTags": [
             "model_release"
           ]
@@ -3784,21 +3877,6 @@ export const modelReleaseDesk = {
           ]
         },
         {
-          "title": "Amazon launches AI-native Docs, Sheets, and Slides to challenge Microsoft and Google",
-          "url": "https://techcrunch.com/2026/11/30/amazon-launches-ai-native-docs-sheets-and-slides-to-challenge-microsoft-and-google/",
-          "source": "TechCrunch",
-          "date": "2026-11-30",
-          "summary": "AWS says the AI agents within the tools, dubbed Quick, can play an active role in these tools.",
-          "routingTags": [
-            "announcement",
-            "product_launch",
-            "funding",
-            "acquisition",
-            "industry_move",
-            "model_release"
-          ]
-        },
-        {
           "title": "How agents are reshaping software engineering",
           "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/",
           "source": "Google",
@@ -3835,6 +3913,16 @@ export const modelReleaseDesk = {
           "source": "Google",
           "date": "2026-11-23",
           "summary": "Get more helpful Search responses by securely opting in to connect Google Wallet, Drive, and the Gemini app to Personal Intelligence in AI Mode.",
+          "routingTags": [
+            "model_release"
+          ]
+        },
+        {
+          "title": "The Gemini app is now available on lower-memory Android devices.",
+          "url": "https://blog.google/innovation-and-ai/products/gemini-app/gemini-lower-memory-devices/",
+          "source": "Google",
+          "date": "2026-11-18",
+          "summary": "The Google Gemini app now supports lower-memory Android devices. Access Gemini Live and custom image creation on your phone. Download the app today.",
           "routingTags": [
             "model_release"
           ]
@@ -3939,21 +4027,6 @@ export const modelReleaseDesk = {
           ]
         },
         {
-          "title": "Amazon launches AI-native Docs, Sheets, and Slides to challenge Microsoft and Google",
-          "url": "https://techcrunch.com/2026/11/30/amazon-launches-ai-native-docs-sheets-and-slides-to-challenge-microsoft-and-google/",
-          "source": "TechCrunch",
-          "date": "2026-11-30",
-          "summary": "AWS says the AI agents within the tools, dubbed Quick, can play an active role in these tools.",
-          "routingTags": [
-            "announcement",
-            "product_launch",
-            "funding",
-            "acquisition",
-            "industry_move",
-            "model_release"
-          ]
-        },
-        {
           "title": "How agents are reshaping software engineering",
           "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/",
           "source": "Google",
@@ -3980,6 +4053,16 @@ export const modelReleaseDesk = {
           "source": "Google",
           "date": "2026-11-24",
           "summary": "Google Gemini partners with Golden State to power fan experiences and business operations for the Warriors, Valkyries, and Chase Center. See the news.",
+          "routingTags": [
+            "model_release"
+          ]
+        },
+        {
+          "title": "A more tailored Google Search that’s uniquely yours",
+          "url": "https://blog.google/products-and-platforms/products/search/google-search-personal-intelligence-apps/",
+          "source": "Google",
+          "date": "2026-11-23",
+          "summary": "Get more helpful Search responses by securely opting in to connect Google Wallet, Drive, and the Gemini app to Personal Intelligence in AI Mode.",
           "routingTags": [
             "model_release"
           ]
@@ -4074,21 +4157,6 @@ export const modelReleaseDesk = {
           ]
         },
         {
-          "title": "Amazon launches AI-native Docs, Sheets, and Slides to challenge Microsoft and Google",
-          "url": "https://techcrunch.com/2026/11/30/amazon-launches-ai-native-docs-sheets-and-slides-to-challenge-microsoft-and-google/",
-          "source": "TechCrunch",
-          "date": "2026-11-30",
-          "summary": "AWS says the AI agents within the tools, dubbed Quick, can play an active role in these tools.",
-          "routingTags": [
-            "announcement",
-            "product_launch",
-            "funding",
-            "acquisition",
-            "industry_move",
-            "model_release"
-          ]
-        },
-        {
           "title": "How agents are reshaping software engineering",
           "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/",
           "source": "Google",
@@ -4125,6 +4193,16 @@ export const modelReleaseDesk = {
           "source": "Google",
           "date": "2026-11-23",
           "summary": "Get more helpful Search responses by securely opting in to connect Google Wallet, Drive, and the Gemini app to Personal Intelligence in AI Mode.",
+          "routingTags": [
+            "model_release"
+          ]
+        },
+        {
+          "title": "The Gemini app is now available on lower-memory Android devices.",
+          "url": "https://blog.google/innovation-and-ai/products/gemini-app/gemini-lower-memory-devices/",
+          "source": "Google",
+          "date": "2026-11-18",
+          "summary": "The Google Gemini app now supports lower-memory Android devices. Access Gemini Live and custom image creation on your phone. Download the app today.",
           "routingTags": [
             "model_release"
           ]
