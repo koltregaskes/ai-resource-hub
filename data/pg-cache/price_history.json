@@ -114600,9 +114600,9 @@
   {
     "id": 349,
     "model_id": "deepseek-v4-pro",
-    "input_price": 0.857,
-    "output_price": 1.523,
-    "recorded_at": "2026-12-01 13:58:27",
+    "input_price": 0.837,
+    "output_price": 1.537,
+    "recorded_at": "2026-12-01 14:59:25",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "DeepSeek V4 Pro 0423",
     "provider_name": "DeepSeek",
@@ -331540,6 +331540,17 @@
     "provider_colour": "#10a37f"
   },
   {
+    "id": 206,
+    "model_id": "gpt-5.6-sol",
+    "input_price": 5,
+    "output_price": 30,
+    "recorded_at": "2026-12-01 14:59:25",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "GPT-5.6 Sol",
+    "provider_name": "OpenAI",
+    "provider_colour": "#10a37f"
+  },
+  {
     "id": 253,
     "model_id": "gpt-5.6-sol-pro",
     "input_price": 5,
@@ -332964,6 +332975,17 @@
     "input_price": 4,
     "output_price": 20,
     "recorded_at": "2026-11-18 08:58:04",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "GPT-5.6 Sol Pro",
+    "provider_name": "OpenAI",
+    "provider_colour": "#10a37f"
+  },
+  {
+    "id": 330,
+    "model_id": "gpt-5.6-sol-pro",
+    "input_price": 5,
+    "output_price": 30,
+    "recorded_at": "2026-12-01 14:59:25",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "GPT-5.6 Sol Pro",
     "provider_name": "OpenAI",

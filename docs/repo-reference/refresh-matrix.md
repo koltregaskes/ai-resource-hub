@@ -1,6 +1,6 @@
 # Refresh Matrix
 
-Generated: 01 Dec 2026, 13:58 UTC
+Generated: 01 Dec 2026, 14:59 UTC
 
 This mirrors the public updates page in a repo-readable format so contributors can see what is automated, what is mixed, and where manual review still exists.
 
@@ -8,20 +8,20 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 | Category | Cadence | Automation | Last refreshed |
 | --- | --- | --- | --- |
-| AI milestones | Curated updates as research lands | Mixed | 01 Dec 2026, 13:58 UTC |
+| AI milestones | Curated updates as research lands | Mixed | 01 Dec 2026, 14:59 UTC |
 | Regional availability | Manual review with official-source refresh | Mixed | 09 Apr 2026, 20:49 UTC |
-| Models and releases | Hourly automated refresh | Mixed | 01 Dec 2026, 13:58 UTC |
+| Models and releases | Hourly automated refresh | Mixed | 01 Dec 2026, 14:59 UTC |
 | Benchmarks and evals | Hourly collection attempts; measurement dates vary | Automated | 05 Feb 2026, 00:00 UTC |
-| Pricing and value | Hourly automated refresh | Automated | 01 Dec 2026, 13:58 UTC |
+| Pricing and value | Hourly automated refresh | Automated | 01 Dec 2026, 14:59 UTC |
 | News and release watch | Hourly automated refresh plus manual newsroom watch | Mixed | 01 Dec 2026, 12:00 UTC |
-| Provider status | Hourly automated refresh | Automated | 01 Dec 2026, 13:58 UTC |
-| Guides and learning | Manual editorial review | Manual | 01 Dec 2026, 13:58 UTC |
+| Provider status | Hourly automated refresh | Automated | 01 Dec 2026, 14:59 UTC |
+| Guides and learning | Manual editorial review | Manual | 01 Dec 2026, 14:59 UTC |
 
 ## AI milestones
 
 - Cadence: Curated updates as research lands
 - Automation: Mixed
-- Last refreshed: 01 Dec 2026, 13:58 UTC
+- Last refreshed: 01 Dec 2026, 14:59 UTC
 - Category route: `/milestones/`
 - Note: Estimated anchors stay in tracking notes, not in the canonical public date fields.
 
@@ -34,7 +34,7 @@ This mirrors the public updates page in a repo-readable format so contributors c
 ### Last Visible Updates
 
 - 06 Dec 2026, 12:00 UTC: Gemini 1 introduced - Next exact anniversary in 5 days. (`/milestones/`)
-- 01 Dec 2026, 13:58 UTC: Moonshot AI founded - Still marked tracking until stronger chronology evidence is sourced. (`/milestones/`)
+- 01 Dec 2026, 14:59 UTC: Moonshot AI founded - Still marked tracking until stronger chronology evidence is sourced. (`/milestones/`)
 
 ## Regional availability
 
@@ -60,7 +60,7 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 - Cadence: Hourly automated refresh
 - Automation: Mixed
-- Last refreshed: 01 Dec 2026, 13:58 UTC
+- Last refreshed: 01 Dec 2026, 14:59 UTC
 - Category route: `/new/`
 - Note: Social posts are a trigger, not the source of truth. We should verify launches against official docs before the public data layer changes.
 
@@ -98,7 +98,7 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 - Cadence: Hourly automated refresh
 - Automation: Automated
-- Last refreshed: 01 Dec 2026, 13:58 UTC
+- Last refreshed: 01 Dec 2026, 14:59 UTC
 - Category route: `/compare/llm/`
 
 
@@ -110,9 +110,9 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 ### Last Visible Updates
 
-- 01 Dec 2026, 13:58 UTC: Curated catalogue prices applied - Filled price gaps from the hand-checked model catalogue. No pricing page was fetched; live prices were kept. (`/compare/llm/`)
-- 01 Dec 2026, 13:58 UTC: OpenRouter pricing refresh - Pulled live routed endpoint pricing and model discovery data. (`/compare/llm/`)
-- 01 Dec 2026, 13:58 UTC: Pricing validator pass - Ran the secondary sanity-check layer over live pricing snapshots. (`/pricing-trends/`)
+- 01 Dec 2026, 14:59 UTC: Curated catalogue prices applied - Filled price gaps from the hand-checked model catalogue. No pricing page was fetched; live prices were kept. (`/compare/llm/`)
+- 01 Dec 2026, 14:59 UTC: OpenRouter pricing refresh - Pulled live routed endpoint pricing and model discovery data. (`/compare/llm/`)
+- 01 Dec 2026, 14:59 UTC: Pricing validator pass - Ran the secondary sanity-check layer over live pricing snapshots. (`/pricing-trends/`)
 
 ## News and release watch
 
@@ -130,15 +130,15 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 ### Last Visible Updates
 
-- 01 Dec 2026, 11:48 UTC: Valve cancels indie game showcase amid a deluge of AI slop - The Verge (industry) ([source](https://www.theverge.com/games/1047879/steam-next-fest-february-2027-canceled-ai-slop))
-- 01 Dec 2026, 08:30 UTC: India leads Soket&#8217;s $27M round after VCs balked at its AI model ambitions - TechCrunch (industry) ([source](https://techcrunch.com/2026/12/01/india-leads-sokets-27m-round-after-vcs-doubted-its-ai-model-ambitions/))
-- 01 Dec 2026, 08:00 UTC: AI rollup startup Aries Global lands $500M in non-dilutive funding from General Catalyst - TechCrunch (industry) ([source](https://techcrunch.com/2026/12/01/ai-rollup-startup-aries-global-lands-500m-in-non-dilutive-funding-from-general-catalyst/))
+- 01 Dec 2026, 14:55 UTC: Nvidia reveals AI servers designed for SpaceX satellites that will launch next year - The Verge (industry) ([source](https://www.theverge.com/tech/1047999/spacex-nvidia-gpus-ai-data-centers-space))
+- 01 Dec 2026, 14:00 UTC: FoodMarble raises $8.9M to use breath tests and AI to decode the gut microbiome - TechCrunch (industry) ([source](https://techcrunch.com/2026/12/01/foodmarble-raises-8-9m-to-use-breath-tests-and-ai-to-decode-the-gut-microbiome/))
+- 01 Dec 2026, 14:00 UTC: AWS is making Anthropic Claude available on-premises for the first time - TechCrunch (industry) ([source](https://techcrunch.com/2026/12/01/aws-is-making-anthropic-claude-available-on-premises-for-the-first-time/))
 
 ## Provider status
 
 - Cadence: Hourly automated refresh
 - Automation: Automated
-- Last refreshed: 01 Dec 2026, 13:58 UTC
+- Last refreshed: 01 Dec 2026, 14:59 UTC
 - Category route: `/status/`
 
 
@@ -149,15 +149,15 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 ### Last Visible Updates
 
-- 01 Dec 2026, 13:58 UTC: Fireworks AI - Partial outage ([source](https://status.fireworks.ai))
-- 01 Dec 2026, 13:58 UTC: Anthropic - All Systems Operational ([source](https://status.claude.com))
-- 01 Dec 2026, 13:58 UTC: Cohere - All systems operational ([source](https://status.cohere.io))
+- 01 Dec 2026, 14:59 UTC: Fireworks AI - Partial outage ([source](https://status.fireworks.ai))
+- 01 Dec 2026, 14:59 UTC: OpenAI - Partial System Degradation ([source](https://status.openai.com))
+- 01 Dec 2026, 14:59 UTC: Anthropic - All Systems Operational ([source](https://status.claude.com))
 
 ## Guides and learning
 
 - Cadence: Manual editorial review
 - Automation: Manual
-- Last refreshed: 01 Dec 2026, 13:58 UTC
+- Last refreshed: 01 Dec 2026, 14:59 UTC
 - Category route: `/guides/`
 - Note: This is the least automated part of the site today, so users should expect an editorial review rhythm rather than a live ticker.
 
@@ -169,6 +169,6 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 ### Last Visible Updates
 
-- 01 Dec 2026, 13:58 UTC: Advanced Prompting - Guide or learning page updated in the repository. (`/guides/advanced-prompting/`)
-- 01 Dec 2026, 13:58 UTC: Ai For Research - Guide or learning page updated in the repository. (`/guides/ai-for-research/`)
-- 01 Dec 2026, 13:58 UTC: Ai For Writing - Guide or learning page updated in the repository. (`/guides/ai-for-writing/`)
+- 01 Dec 2026, 14:59 UTC: Ai For Research - Guide or learning page updated in the repository. (`/guides/ai-for-research/`)
+- 01 Dec 2026, 14:59 UTC: Ai For Writing - Guide or learning page updated in the repository. (`/guides/ai-for-writing/`)
+- 01 Dec 2026, 14:59 UTC: Choosing An Ai Model - Guide or learning page updated in the repository. (`/guides/choosing-an-ai-model/`)

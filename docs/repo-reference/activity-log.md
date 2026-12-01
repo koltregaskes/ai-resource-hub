@@ -1,20 +1,20 @@
 # Recent Activity Snapshot
 
-Generated: 01 Dec 2026, 13:58 UTC
+Generated: 01 Dec 2026, 14:59 UTC
 
 This is the repo-readable mirror of the latest visible site and data activity.
 
 | Date | Category | Title | Detail | Route / source |
 | --- | --- | --- | --- | --- |
-| 01 Dec 2026, 13:58 UTC | data | Recomputed internal benchmark aggregates | Refreshed the remediation layer; public rankings still require row-level provenance and current dates. | `/leaderboard/` |
-| 01 Dec 2026, 13:58 UTC | data | Updated speed measurements | Refreshed output speed and latency references for tracked models. | `/speed/` |
-| 01 Dec 2026, 13:58 UTC | data | Applied curated catalogue prices | Filled price gaps from the hand-checked model catalogue. No pricing page was fetched; live prices were kept. | `/compare/llm/` |
-| 01 Dec 2026, 13:58 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
-| 01 Dec 2026, 12:00 UTC | digest | AI rollup startup Aries Global lands $500M in non-dilutive funding from General Catalyst | TechCrunch featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/01/ai-rollup-startup-aries-global-lands-500m-in-non-dilutive-funding-from-general-catalyst/) |
-| 01 Dec 2026, 12:00 UTC | digest | India leads Soket&#8217;s $27M round after VCs balked at its AI model ambitions | TechCrunch featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/01/india-leads-sokets-27m-round-after-vcs-doubted-its-ai-model-ambitions/) |
+| 01 Dec 2026, 14:59 UTC | data | Recomputed internal benchmark aggregates | Refreshed the remediation layer; public rankings still require row-level provenance and current dates. | `/leaderboard/` |
+| 01 Dec 2026, 14:59 UTC | data | Updated speed measurements | Refreshed output speed and latency references for tracked models. | `/speed/` |
+| 01 Dec 2026, 14:59 UTC | data | Applied curated catalogue prices | Filled price gaps from the hand-checked model catalogue. No pricing page was fetched; live prices were kept. | `/compare/llm/` |
+| 01 Dec 2026, 14:59 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
+| 01 Dec 2026, 12:00 UTC | digest | AWS is making Anthropic Claude available on-premises for the first time | TechCrunch featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/01/aws-is-making-anthropic-claude-available-on-premises-for-the-first-time/) |
+| 01 Dec 2026, 12:00 UTC | digest | FoodMarble raises $8.9M to use breath tests and AI to decode the gut microbiome | TechCrunch featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/01/foodmarble-raises-8-9m-to-use-breath-tests-and-ai-to-decode-the-gut-microbiome/) |
 | 01 Dec 2026, 12:00 UTC | jobs | Jobs market snapshot refreshed | 982 open roles across 10 tracked companies. | `/jobs/` |
-| 01 Dec 2026, 12:00 UTC | digest | Published the 2026-12-01 daily digest | 3 stories captured from 2 sources. | `/news/` |
-| 01 Dec 2026, 12:00 UTC | digest | Valve cancels indie game showcase amid a deluge of AI slop | The Verge featured in the latest daily brief. | [open](https://www.theverge.com/games/1047879/steam-next-fest-february-2027-canceled-ai-slop) |
+| 01 Dec 2026, 12:00 UTC | digest | Nvidia reveals AI servers designed for SpaceX satellites that will launch next year | The Verge featured in the latest daily brief. | [open](https://www.theverge.com/tech/1047999/spacex-nvidia-gpus-ai-data-centers-space) |
+| 01 Dec 2026, 12:00 UTC | digest | Published the 2026-12-01 daily digest | 6 stories captured from 2 sources. | `/news/` |
 | 14 Nov 2026, 12:00 UTC | blog | An embedding upgrade is an index migration | Explainer · 5 min read. | `/blog/embedding-upgrade-reindex-plan/` |
 | 14 Nov 2026, 12:00 UTC | blog | Find out whether your RAG system found the answer first | Explainer · 5 min read. | `/blog/rag-retrieval-before-answer-quality/` |
 | 14 Nov 2026, 12:00 UTC | blog | Overlapping document chunks has a bill you can count | Analysis · 5 min read. | `/blog/rag-chunk-overlap-budget/` |
