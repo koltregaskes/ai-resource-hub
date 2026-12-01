@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T05:10:49.256Z",
+  "generatedAt": "2026-12-01T05:59:23.814Z",
   "providers": [
     {
       "id": "fireworks",
@@ -12,7 +12,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-01T05:10:49.248Z",
+      "lastCheckedAt": "2026-12-01T05:59:23.807Z",
       "overallStatus": "major_outage",
       "overallLabel": "Partial outage",
       "summary": "Official provider status page reports: Partial outage.",
@@ -20,7 +20,18 @@
       "components": [],
       "activeIncidents": [
         {
-          "id": "fireworks-feed-0-2026-11-29T15:09:05.000Z",
+          "id": "fireworks-feed-0-2026-12-01T05:49:29.000Z",
+          "title": "Service Degradation for Kimi K3",
+          "status": "reported",
+          "impact": "unknown",
+          "startedAt": "2026-12-01T05:49:29.000Z",
+          "updatedAt": "2026-12-01T05:49:29.000Z",
+          "resolvedAt": null,
+          "url": "https://status.fireworks.ai//incidents/01M8R2DACHMSWSW6KZBFS76JA9",
+          "summary": "Status: Investigating We are seeing impacted performance for Kimi K3. We are actively investigating. Affected components Kimi K3 (Degraded performance)"
+        },
+        {
+          "id": "fireworks-feed-1-2026-11-29T15:09:05.000Z",
           "title": "Service Degradation for Kimi K3 US",
           "status": "reported",
           "impact": "unknown",
@@ -28,23 +39,23 @@
           "updatedAt": "2026-11-29T15:09:05.000Z",
           "resolvedAt": null,
           "url": "https://status.fireworks.ai//incidents/01M8KXDXSWH5E7ZB1M81FT002Y",
-          "summary": "Status: Resolved We've resolved the incident and the affected service is now operational."
-        },
-        {
-          "id": "fireworks-feed-1-2026-11-29T11:58:09.000Z",
-          "title": "Service Degradation for Kimi K3 US",
-          "status": "reported",
-          "impact": "unknown",
-          "startedAt": "2026-11-29T11:58:09.000Z",
-          "updatedAt": "2026-11-29T11:58:09.000Z",
-          "resolvedAt": null,
-          "url": "https://status.fireworks.ai//incidents/01M8KHXVZDE4N8CK73SRW52G0S",
           "summary": "Status: Resolved We've resolved the incident and the affected service is now operational."
         }
       ],
       "recentIncidents": [
         {
-          "id": "fireworks-feed-0-2026-11-29T15:09:05.000Z",
+          "id": "fireworks-feed-0-2026-12-01T05:49:29.000Z",
+          "title": "Service Degradation for Kimi K3",
+          "status": "reported",
+          "impact": "unknown",
+          "startedAt": "2026-12-01T05:49:29.000Z",
+          "updatedAt": "2026-12-01T05:49:29.000Z",
+          "resolvedAt": null,
+          "url": "https://status.fireworks.ai//incidents/01M8R2DACHMSWSW6KZBFS76JA9",
+          "summary": "Status: Investigating We are seeing impacted performance for Kimi K3. We are actively investigating. Affected components Kimi K3 (Degraded performance)"
+        },
+        {
+          "id": "fireworks-feed-1-2026-11-29T15:09:05.000Z",
           "title": "Service Degradation for Kimi K3 US",
           "status": "reported",
           "impact": "unknown",
@@ -55,7 +66,7 @@
           "summary": "Status: Resolved We've resolved the incident and the affected service is now operational."
         },
         {
-          "id": "fireworks-feed-1-2026-11-29T11:58:09.000Z",
+          "id": "fireworks-feed-2-2026-11-29T11:58:09.000Z",
           "title": "Service Degradation for Kimi K3 US",
           "status": "reported",
           "impact": "unknown",
@@ -66,7 +77,7 @@
           "summary": "Status: Resolved We've resolved the incident and the affected service is now operational."
         },
         {
-          "id": "fireworks-feed-2-2026-11-28T00:06:21.000Z",
+          "id": "fireworks-feed-3-2026-11-28T00:06:21.000Z",
           "title": "Service Degradation for GLM 5.3",
           "status": "reported",
           "impact": "unknown",
@@ -74,17 +85,6 @@
           "updatedAt": "2026-11-28T00:06:21.000Z",
           "resolvedAt": null,
           "url": "https://status.fireworks.ai//incidents/01M8FQ67QZ6TGHGH3X37HTZ5YZ",
-          "summary": "Status: Resolved We've resolved the incident and the affected service is now operational."
-        },
-        {
-          "id": "fireworks-feed-3-2026-11-27T01:54:09.000Z",
-          "title": "Service Degradation for DeepSeek V4.1 Flash 1017",
-          "status": "reported",
-          "impact": "unknown",
-          "startedAt": "2026-11-27T01:54:09.000Z",
-          "updatedAt": "2026-11-27T01:54:09.000Z",
-          "resolvedAt": null,
-          "url": "https://status.fireworks.ai//incidents/01M8DAQZ9JGR6S867XWPMAYQ4T",
           "summary": "Status: Resolved We've resolved the incident and the affected service is now operational."
         }
       ]
@@ -100,7 +100,7 @@
       "sourceLabel": "Official status API",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-01T05:10:47.860Z",
+      "lastCheckedAt": "2026-12-01T05:59:22.566Z",
       "overallStatus": "operational",
       "overallLabel": "All Systems Operational",
       "summary": "No active incidents across 10 tracked components.",
@@ -190,7 +190,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-01T05:10:48.573Z",
+      "lastCheckedAt": "2026-12-01T05:59:23.431Z",
       "overallStatus": "operational",
       "overallLabel": "All systems operational",
       "summary": "Official provider status page reports all systems operational.",
@@ -210,7 +210,7 @@
       "sourceLabel": "Official incident feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-01T05:10:48.066Z",
+      "lastCheckedAt": "2026-12-01T05:59:22.851Z",
       "overallStatus": "operational",
       "overallLabel": "No active Gemini or Vertex AI incidents",
       "summary": "Filtered from the official Google Cloud public incident feed.",
@@ -253,10 +253,10 @@
       "sourceLabel": "Official status API",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-01T05:10:47.873Z",
+      "lastCheckedAt": "2026-12-01T05:59:22.599Z",
       "overallStatus": "operational",
       "overallLabel": "All Systems Operational",
-      "summary": "No active incidents across 25 tracked components.",
+      "summary": "1 active incident across 25 tracked components.",
       "notes": null,
       "components": [
         {
@@ -284,8 +284,29 @@
           "status": "operational"
         }
       ],
-      "activeIncidents": [],
+      "activeIncidents": [
+        {
+          "id": "01M8R1HB3Z8JBC95KCZCD4DBJA",
+          "title": "Errors viewing API usage",
+          "status": "investigating",
+          "impact": "none",
+          "startedAt": "2026-12-01T05:34:13.000Z",
+          "updatedAt": "2026-12-01T05:41:11.000Z",
+          "resolvedAt": null,
+          "summary": "We’ve confirmed that some API Platform customers may see errors when viewing the API usage dashboard or retrieving reports through the Organization Usage API for date ranges that..."
+        }
+      ],
       "recentIncidents": [
+        {
+          "id": "01M8R1HB3Z8JBC95KCZCD4DBJA",
+          "title": "Errors viewing API usage",
+          "status": "investigating",
+          "impact": "none",
+          "startedAt": "2026-12-01T05:34:13.000Z",
+          "updatedAt": "2026-12-01T05:41:11.000Z",
+          "resolvedAt": null,
+          "summary": "We’ve confirmed that some API Platform customers may see errors when viewing the API usage dashboard or retrieving reports through the Organization Usage API for date ranges that..."
+        },
         {
           "id": "01M8Q3A3E2TK4QGQPWT2TBS7YZ",
           "title": "Elevated errors in ChatGPT",
@@ -315,16 +336,6 @@
           "updatedAt": "2026-11-26T14:07:54.000Z",
           "resolvedAt": "2026-11-26T14:07:54.000Z",
           "summary": "The GitHub service disruption has been resolved. Codex automated GitHub pull request reviews and merges are operating normally"
-        },
-        {
-          "id": "01M898HVZGXFV2XC4775CG9GF8",
-          "title": "ChatGPT, ChatGPT Work, and Codex Cloud are experiencing elevated conversation errors",
-          "status": "resolved",
-          "impact": "minor",
-          "startedAt": "2026-11-25T11:48:13.000Z",
-          "updatedAt": "2026-11-25T16:12:21.000Z",
-          "resolvedAt": "2026-11-25T16:12:21.000Z",
-          "summary": "All affected services are operating normally again. We’re sorry for the disruption, and we appreciate your patience."
         }
       ]
     },
@@ -339,7 +350,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-01T05:10:48.818Z",
+      "lastCheckedAt": "2026-12-01T05:59:23.554Z",
       "overallStatus": "operational",
       "overallLabel": "All systems operational",
       "summary": "Official provider status page reports all systems operational.",
@@ -363,7 +374,7 @@
       "overallStatus": "unknown",
       "overallLabel": "Status unavailable",
       "summary": null,
-      "notes": "HTTP 404 for https://status.deepseek.com/api/v2/summary.json",
+      "notes": "HTTP 404 for https://status.deepseek.com/api/v2/incidents.json",
       "components": [],
       "activeIncidents": [],
       "recentIncidents": []
