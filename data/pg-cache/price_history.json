@@ -114620,11 +114620,11 @@
     "provider_colour": "#2563eb"
   },
   {
-    "id": 350,
+    "id": 351,
     "model_id": "deepseek-v4-pro",
-    "input_price": 0.888,
+    "input_price": 0.877,
     "output_price": 1.508,
-    "recorded_at": "2026-12-02 02:57:38",
+    "recorded_at": "2026-12-02 12:58:11",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "DeepSeek V4 Pro 0423",
     "provider_name": "DeepSeek",
@@ -673444,9 +673444,9 @@
   {
     "id": 349,
     "model_id": "qwen3.6-35b-a3b",
-    "input_price": 0.117,
-    "output_price": 0.878,
-    "recorded_at": "2026-12-02 11:59:18",
+    "input_price": 0.12,
+    "output_price": 0.9,
+    "recorded_at": "2026-12-02 12:58:11",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "Qwen3.6 35B A3B",
     "provider_name": "Alibaba",
