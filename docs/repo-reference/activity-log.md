@@ -1,18 +1,18 @@
 # Recent Activity Snapshot
 
-Generated: 02 Dec 2026, 17:58 UTC
+Generated: 02 Dec 2026, 18:58 UTC
 
 This is the repo-readable mirror of the latest visible site and data activity.
 
 | Date | Category | Title | Detail | Route / source |
 | --- | --- | --- | --- | --- |
-| 02 Dec 2026, 17:58 UTC | data | Recomputed internal benchmark aggregates | Refreshed the remediation layer; public rankings still require row-level provenance and current dates. | `/leaderboard/` |
-| 02 Dec 2026, 17:58 UTC | data | Updated speed measurements | Refreshed output speed and latency references for tracked models. | `/speed/` |
-| 02 Dec 2026, 17:58 UTC | data | Applied curated catalogue prices | Filled price gaps from the hand-checked model catalogue. No pricing page was fetched; live prices were kept. | `/compare/llm/` |
-| 02 Dec 2026, 17:58 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
+| 02 Dec 2026, 18:58 UTC | data | Recomputed internal benchmark aggregates | Refreshed the remediation layer; public rankings still require row-level provenance and current dates. | `/leaderboard/` |
+| 02 Dec 2026, 18:58 UTC | data | Updated speed measurements | Refreshed output speed and latency references for tracked models. | `/speed/` |
+| 02 Dec 2026, 18:58 UTC | data | Applied curated catalogue prices | Filled price gaps from the hand-checked model catalogue. No pricing page was fetched; live prices were kept. | `/compare/llm/` |
+| 02 Dec 2026, 18:58 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
 | 02 Dec 2026, 12:00 UTC | digest | AI software factories still need human help, says Sonar CEO Tariq Shaukat | TechCrunch featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/02/ai-software-factories-still-need-human-help-says-sonar-ceo-tariq-shaukat/) |
 | 02 Dec 2026, 12:00 UTC | digest | Instagram bans ‘unlabeled realistic AI content’ from recommendations | The Verge featured in the latest daily brief. | [open](https://www.theverge.com/tech/1048699/instagram-unlabeled-ai-content-recommendations-blocked) |
-| 02 Dec 2026, 12:00 UTC | jobs | Jobs market snapshot refreshed | 989 open roles across 10 tracked companies. | `/jobs/` |
+| 02 Dec 2026, 12:00 UTC | jobs | Jobs market snapshot refreshed | 991 open roles across 10 tracked companies. | `/jobs/` |
 | 02 Dec 2026, 12:00 UTC | digest | Nvidia CEO Jensen Huang’s hearing in a word: Yikes | TechCrunch featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/02/nvidia-ceo-jensen-huangs-hearing-in-a-word-yikes/) |
 | 02 Dec 2026, 12:00 UTC | digest | Published the 2026-12-02 daily digest | 13 stories captured from 3 sources. | `/news/` |
 | 14 Nov 2026, 12:00 UTC | blog | An embedding upgrade is an index migration | Explainer · 5 min read. | `/blog/embedding-upgrade-reindex-plan/` |
