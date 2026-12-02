@@ -1,19 +1,20 @@
 # Recent Activity Snapshot
 
-Generated: 02 Dec 2026, 12:58 UTC
+Generated: 02 Dec 2026, 13:59 UTC
 
 This is the repo-readable mirror of the latest visible site and data activity.
 
 | Date | Category | Title | Detail | Route / source |
 | --- | --- | --- | --- | --- |
-| 02 Dec 2026, 12:58 UTC | data | Recomputed internal benchmark aggregates | Refreshed the remediation layer; public rankings still require row-level provenance and current dates. | `/leaderboard/` |
-| 02 Dec 2026, 12:58 UTC | data | Updated speed measurements | Refreshed output speed and latency references for tracked models. | `/speed/` |
-| 02 Dec 2026, 12:58 UTC | data | Applied curated catalogue prices | Filled price gaps from the hand-checked model catalogue. No pricing page was fetched; live prices were kept. | `/compare/llm/` |
-| 02 Dec 2026, 12:58 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
-| 02 Dec 2026, 12:00 UTC | digest | Google makes it easier to find your favorite websites in Search, Discover, and AI Mode | The Verge featured in the latest daily brief. | [open](https://www.theverge.com/tech/1048580/google-favorites-search-news-discover-ai-summaries) |
+| 02 Dec 2026, 13:59 UTC | data | Recomputed internal benchmark aggregates | Refreshed the remediation layer; public rankings still require row-level provenance and current dates. | `/leaderboard/` |
+| 02 Dec 2026, 13:58 UTC | data | Updated speed measurements | Refreshed output speed and latency references for tracked models. | `/speed/` |
+| 02 Dec 2026, 13:58 UTC | data | Applied curated catalogue prices | Filled price gaps from the hand-checked model catalogue. No pricing page was fetched; live prices were kept. | `/compare/llm/` |
+| 02 Dec 2026, 13:58 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
+| 02 Dec 2026, 12:00 UTC | digest | Ambani&#8217;s Jio takes aim at the U.S. enterprise AI market in $480M venture with Accenture | TechCrunch featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/02/ambanis-jio-takes-aim-at-the-u-s-enterprise-ai-market-in-480m-venture-with-accenture/) |
 | 02 Dec 2026, 12:00 UTC | jobs | Jobs market snapshot refreshed | 988 open roles across 10 tracked companies. | `/jobs/` |
-| 02 Dec 2026, 12:00 UTC | digest | Published the 2026-12-02 daily digest | 2 stories captured from 1 sources. | `/news/` |
-| 02 Dec 2026, 12:00 UTC | digest | Will Congress hunt Jensen Huang for sport? | The Verge featured in the latest daily brief. | [open](https://www.theverge.com/ai-artificial-intelligence/1048495/jensen-huang-donald-trump-ai-politics) |
+| 02 Dec 2026, 12:00 UTC | digest | Motional goes driverless in Las Vegas | TechCrunch featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/02/uber-speeds-up-robotaxi-push-as-motional-goes-driverless-in-las-vegas/) |
+| 02 Dec 2026, 12:00 UTC | digest | Published the 2026-12-02 daily digest | 5 stories captured from 2 sources. | `/news/` |
+| 02 Dec 2026, 12:00 UTC | digest | Sequoia, Index, and Bessemer back Ora&#8217;s $75M bet to make the web ready for AI agents | TechCrunch featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/02/sequoia-index-and-bessemer-back-oras-75m-bet-to-make-the-web-ready-for-ai-agents/) |
 | 14 Nov 2026, 12:00 UTC | blog | An embedding upgrade is an index migration | Explainer · 5 min read. | `/blog/embedding-upgrade-reindex-plan/` |
 | 14 Nov 2026, 12:00 UTC | blog | Find out whether your RAG system found the answer first | Explainer · 5 min read. | `/blog/rag-retrieval-before-answer-quality/` |
 | 14 Nov 2026, 12:00 UTC | blog | Overlapping document chunks has a bill you can count | Analysis · 5 min read. | `/blog/rag-chunk-overlap-budget/` |
@@ -25,4 +26,3 @@ This is the repo-readable mirror of the latest visible site and data activity.
 | 09 Jul 2026, 12:00 UTC | models | GPT-5.6 Luna added to the comparison layer | OpenAI now appears in the live model index and ranking surfaces. | `/models/gpt-5.6-luna/` |
 | 09 Jul 2026, 12:00 UTC | models | GPT-5.6 Sol added to the comparison layer | OpenAI now appears in the live model index and ranking surfaces. | `/models/gpt-5.6-sol/` |
 | 09 Jul 2026, 12:00 UTC | models | GPT-5.6 Terra added to the comparison layer | OpenAI now appears in the live model index and ranking surfaces. | `/models/gpt-5.6-terra/` |
-| 02 Apr 2026, 16:33 UTC | data | Google I/O appears in the events watchlist | Tracked as a tech_conference signal date in the hub calendar. | `/events/` |
