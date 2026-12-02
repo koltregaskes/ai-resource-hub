@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "date": "2026-11-29",
+  "snapshotAt": "2026-11-30T06:59:31.242Z",
+  "totalAvailable": 3,
+  "stories": [
+    {
+      "id": "news-5e8e56494bfe8152f7f4",
+      "title": "Jensen Huang scheduled to testify before Congress this week",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1046023/jensen-huang-scheduled-to-testify-before-congress-this-week",
+      "source": "The Verge",
+      "summary": "Nvidia's on-again, off-again CEO is scheduled to testify before both houses of Congress this week. Nvidia General Counsel Tim Teter will also face questioning from members of select House committees in a closed-door session on Wednesday. On Tuesday, members of three different House committees, including the intelligen…",
+      "publishedAt": "2026-11-29T21:43:48.000Z",
+      "category": "policy",
+      "tags": [],
+      "importance": 0.4
+    },
+    {
+      "id": "news-bffeba8e8f5bd0a8e83f",
+      "title": "Whatever you do with AI, don’t use it to secretly record your dates",
+      "url": "https://techcrunch.com/2026/11/29/whatever-you-do-with-ai-dont-use-it-to-secretly-record-your-dates/",
+      "source": "TechCrunch",
+      "summary": "A hedge fund manager was so obsessed with optimizing his pursuit of romance that he secretly recorded his dates.",
+      "publishedAt": "2026-11-29T21:29:31.000Z",
+      "category": "industry",
+      "tags": [],
+      "importance": 0.4
+    },
+    {
+      "id": "news-ab5e1d380a43a759dfac",
+      "title": "Rocket, an Indian rival to Lovable and Replit, is shutting down",
+      "url": "https://techcrunch.com/2026/11/29/rocket-an-indian-rival-to-lovable-and-replit-is-shutting-down/",
+      "source": "TechCrunch",
+      "summary": "Backed by Accel and Salesforce Ventures, Rocket says it was left with just months of runway after investors canceled a planned funding round.",
+      "publishedAt": "2026-11-29T15:36:00.000Z",
+      "category": "industry",
+      "tags": [],
+      "importance": 0.4
+    }
+  ]
+}

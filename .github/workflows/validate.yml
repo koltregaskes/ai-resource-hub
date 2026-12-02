@@ -46,8 +46,14 @@ jobs:
       - name: Test source policy (no numbers from sources whose terms bar our use)
         run: npm run test:source-policy
 
+      - name: Test pricing freshness (no re-stamped dates, no repeat history, live prices kept)
+        run: npm run test:pricing-freshness
+
       - name: Test Lab Standings method
         run: node --test scripts/lab-standings.test.mjs
+
+      - name: Test global search shows typed text safely
+        run: node --test scripts/global-search.test.mjs
 
       - name: Validate AI and jobs evidence, rights and immutable history
         run: |
@@ -91,3 +97,15 @@ jobs:
 
       - name: Test Worker in Miniflare (no network, no deploy)
         run: npm test
+
+  generated-data-push:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - name: Exercise concurrent writers against local bare Git fixtures
+        run: node --test scripts/push-generated-data.test.mjs

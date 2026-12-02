@@ -42,12 +42,12 @@ OUTPUT_LIMITS = (4096, 8192)
 # `judge_candidates` must be at or below it, in every stage and in both dry
 # and live validation.
 JUDGE_MAX_OUTPUT_TOKENS = 400
-# The most that may be spent with each provider, in USD. This is the owner's
-# authority, typed by the owner on 15 November 2026. A run config may set
-# `caps_usd` at or below these figures; a config above either one is not
-# ready for a live run. Raising a figure here needs a reviewed commit: no
-# config field, command-line option or resume can do it.
-AUTHORISED_CAPS_USD = {"openai": Decimal("90"), "anthropic": Decimal("60")}
+# The most that may be spent with each provider, in USD: a lifetime ceiling
+# on each provider ledger, set by the owner's authority (recorded privately).
+# A run config may set `caps_usd` at or below these figures; a config above
+# either one is not ready for a live run. Raising a figure here needs a
+# reviewed commit: no config field, command-line option or resume can do it.
+AUTHORISED_CAPS_USD = {"openai": Decimal("115"), "anthropic": Decimal("258.5")}
 # Read from the provider references on 14 November 2026 (see RUNNER.md).
 # Anthropic: the `anthropic-version` header values. 2026-10-21 rejects
 # `temperature` on every model; 2023-06-01 still takes it.
