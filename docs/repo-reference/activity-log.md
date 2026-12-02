@@ -1,17 +1,17 @@
 # Recent Activity Snapshot
 
-Generated: 02 Dec 2026, 14:59 UTC
+Generated: 02 Dec 2026, 15:59 UTC
 
 This is the repo-readable mirror of the latest visible site and data activity.
 
 | Date | Category | Title | Detail | Route / source |
 | --- | --- | --- | --- | --- |
-| 02 Dec 2026, 14:59 UTC | data | Recomputed internal benchmark aggregates | Refreshed the remediation layer; public rankings still require row-level provenance and current dates. | `/leaderboard/` |
-| 02 Dec 2026, 14:59 UTC | data | Updated speed measurements | Refreshed output speed and latency references for tracked models. | `/speed/` |
-| 02 Dec 2026, 14:59 UTC | data | Applied curated catalogue prices | Filled price gaps from the hand-checked model catalogue. No pricing page was fetched; live prices were kept. | `/compare/llm/` |
-| 02 Dec 2026, 14:59 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
+| 02 Dec 2026, 15:59 UTC | data | Recomputed internal benchmark aggregates | Refreshed the remediation layer; public rankings still require row-level provenance and current dates. | `/leaderboard/` |
+| 02 Dec 2026, 15:59 UTC | data | Updated speed measurements | Refreshed output speed and latency references for tracked models. | `/speed/` |
+| 02 Dec 2026, 15:59 UTC | data | Applied curated catalogue prices | Filled price gaps from the hand-checked model catalogue. No pricing page was fetched; live prices were kept. | `/compare/llm/` |
+| 02 Dec 2026, 15:59 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
 | 02 Dec 2026, 12:00 UTC | digest | AWS is making Anthropic Claude available on-premises for the first time | TechCrunch featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/02/aws-is-making-anthropic-claude-available-on-premises-for-the-first-time/) |
-| 02 Dec 2026, 12:00 UTC | jobs | Jobs market snapshot refreshed | 988 open roles across 10 tracked companies. | `/jobs/` |
+| 02 Dec 2026, 12:00 UTC | jobs | Jobs market snapshot refreshed | 987 open roles across 10 tracked companies. | `/jobs/` |
 | 02 Dec 2026, 12:00 UTC | digest | OpenAI just dropped the cost of Dots by $80 a month | The Verge featured in the latest daily brief. | [open](https://www.theverge.com/ai-artificial-intelligence/1048500/openai-chatgpt-dots-plus-mobile-redesign) |
 | 02 Dec 2026, 12:00 UTC | digest | OpenAI rolls out Dots agent to ChatGPT Plus | TechCrunch featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/02/openai-rolls-out-dots-agent-to-chatgpt-plus/) |
 | 02 Dec 2026, 12:00 UTC | digest | Published the 2026-12-02 daily digest | 9 stories captured from 3 sources. | `/news/` |
