@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T02:57:54.805Z",
+  "generatedAt": "2026-12-02T03:59:15.334Z",
   "providers": [
     {
       "id": "fireworks",
@@ -12,7 +12,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-02T02:57:54.800Z",
+      "lastCheckedAt": "2026-12-02T03:59:15.327Z",
       "overallStatus": "major_outage",
       "overallLabel": "Partial outage",
       "summary": "Official provider status page reports: Partial outage.",
@@ -100,22 +100,22 @@
       "sourceLabel": "Official status API",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-02T02:57:53.493Z",
-      "overallStatus": "operational",
-      "overallLabel": "All Systems Operational",
-      "summary": "No active incidents across 10 tracked components.",
+      "lastCheckedAt": "2026-12-02T03:59:13.779Z",
+      "overallStatus": "degraded",
+      "overallLabel": "Partially Degraded Service",
+      "summary": "1 active incident across 10 tracked components.",
       "notes": null,
       "components": [
         {
           "name": "claude.ai",
-          "status": "operational"
-        },
-        {
-          "name": "Claude Platform on AWS",
-          "status": "operational"
+          "status": "degraded_performance"
         },
         {
           "name": "Claude Console (platform.claude.com)",
+          "status": "degraded_performance"
+        },
+        {
+          "name": "Claude Platform on AWS",
           "status": "operational"
         },
         {
@@ -131,8 +131,31 @@
           "status": "operational"
         }
       ],
-      "activeIncidents": [],
+      "activeIncidents": [
+        {
+          "id": "fm226sc92blq",
+          "title": "Degraded performance on claude.ai and platform.claude.com",
+          "status": "investigating",
+          "impact": "minor",
+          "startedAt": "2026-12-02T03:56:57.047Z",
+          "updatedAt": "2026-12-02T03:56:57.187Z",
+          "resolvedAt": null,
+          "url": "https://stspg.io/k6j638b4nthq",
+          "summary": "We are investigating reports of delays in applying purchased credits affecting claude.ai and platform.claude.com. Some customers may remain blocked from usage after purchasing cre..."
+        }
+      ],
       "recentIncidents": [
+        {
+          "id": "fm226sc92blq",
+          "title": "Degraded performance on claude.ai and platform.claude.com",
+          "status": "investigating",
+          "impact": "minor",
+          "startedAt": "2026-12-02T03:56:57.047Z",
+          "updatedAt": "2026-12-02T03:56:57.187Z",
+          "resolvedAt": null,
+          "url": "https://stspg.io/k6j638b4nthq",
+          "summary": "We are investigating reports of delays in applying purchased credits affecting claude.ai and platform.claude.com. Some customers may remain blocked from usage after purchasing cre..."
+        },
         {
           "id": "3vbyqgnswwxq",
           "title": "Claude for Microsoft 365 add-in missing for some users",
@@ -165,17 +188,6 @@
           "resolvedAt": "2026-11-25T05:32:26.264Z",
           "url": "https://stspg.io/z0c74vfltddb",
           "summary": "We have identified an issue which affected Claude Fable 5.2, Claude Mythos 5.2, Claude Opus 5.5, Claude Sonnet 5.5 and Claude Haiku 5.5 from 20:52 PT on November 24 / 04:52 UTC on..."
-        },
-        {
-          "id": "fbvlx4wx4zx5",
-          "title": "Elevated errors for Claude Haiku 5.5",
-          "status": "resolved",
-          "impact": "major",
-          "startedAt": "2026-11-24T17:19:31.951Z",
-          "updatedAt": "2026-11-24T17:50:42.808Z",
-          "resolvedAt": "2026-11-24T17:50:42.776Z",
-          "url": "https://stspg.io/n7769lzz1dvy",
-          "summary": "The issue affecting Claude services has been resolved. Impact occurred from 09:09 PT / 17:09 UTC to 09:27 PT / 17:27 UTC."
         }
       ]
     },
@@ -190,7 +202,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-02T02:57:54.691Z",
+      "lastCheckedAt": "2026-12-02T03:59:14.679Z",
       "overallStatus": "operational",
       "overallLabel": "All systems operational",
       "summary": "Official provider status page reports all systems operational.",
@@ -210,7 +222,7 @@
       "sourceLabel": "Official incident feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-02T02:57:54.018Z",
+      "lastCheckedAt": "2026-12-02T03:59:14.181Z",
       "overallStatus": "operational",
       "overallLabel": "No active Gemini or Vertex AI incidents",
       "summary": "Filtered from the official Google Cloud public incident feed.",
@@ -253,7 +265,7 @@
       "sourceLabel": "Official status API",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-02T02:57:53.436Z",
+      "lastCheckedAt": "2026-12-02T03:59:13.768Z",
       "overallStatus": "operational",
       "overallLabel": "All Systems Operational",
       "summary": "No active incidents across 25 tracked components.",
@@ -339,7 +351,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-02T02:57:54.445Z",
+      "lastCheckedAt": "2026-12-02T03:59:14.856Z",
       "overallStatus": "operational",
       "overallLabel": "All systems operational",
       "summary": "Official provider status page reports all systems operational.",
@@ -363,7 +375,7 @@
       "overallStatus": "unknown",
       "overallLabel": "Status unavailable",
       "summary": null,
-      "notes": "HTTP 404 for https://status.deepseek.com/api/v2/summary.json",
+      "notes": "HTTP 404 for https://status.deepseek.com/api/v2/incidents.json",
       "components": [],
       "activeIncidents": [],
       "recentIncidents": []
