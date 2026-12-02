@@ -1,16 +1,16 @@
 # Recent Activity Snapshot
 
-Generated: 02 Dec 2026, 01:58 UTC
+Generated: 02 Dec 2026, 02:58 UTC
 
 This is the repo-readable mirror of the latest visible site and data activity.
 
 | Date | Category | Title | Detail | Route / source |
 | --- | --- | --- | --- | --- |
 | 02 Dec 2026, 12:00 UTC | jobs | Jobs market snapshot refreshed | 987 open roles across 10 tracked companies. | `/jobs/` |
-| 02 Dec 2026, 01:57 UTC | data | Recomputed internal benchmark aggregates | Refreshed the remediation layer; public rankings still require row-level provenance and current dates. | `/leaderboard/` |
-| 02 Dec 2026, 01:57 UTC | data | Updated speed measurements | Refreshed output speed and latency references for tracked models. | `/speed/` |
-| 02 Dec 2026, 01:57 UTC | data | Applied curated catalogue prices | Filled price gaps from the hand-checked model catalogue. No pricing page was fetched; live prices were kept. | `/compare/llm/` |
-| 02 Dec 2026, 01:57 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
+| 02 Dec 2026, 02:57 UTC | data | Recomputed internal benchmark aggregates | Refreshed the remediation layer; public rankings still require row-level provenance and current dates. | `/leaderboard/` |
+| 02 Dec 2026, 02:57 UTC | data | Updated speed measurements | Refreshed output speed and latency references for tracked models. | `/speed/` |
+| 02 Dec 2026, 02:57 UTC | data | Applied curated catalogue prices | Filled price gaps from the hand-checked model catalogue. No pricing page was fetched; live prices were kept. | `/compare/llm/` |
+| 02 Dec 2026, 02:57 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
 | 01 Dec 2026, 12:00 UTC | digest | Google will allow you to opt out of AI training without losing your search history | The Verge featured in the latest daily brief. | [open](https://www.theverge.com/tech/1048416/google-ai-training-settings-search-history) |
 | 01 Dec 2026, 12:00 UTC | digest | Published the 2026-12-01 daily digest | 20 stories captured from 4 sources. | `/news/` |
 | 01 Dec 2026, 12:00 UTC | digest | The unfolding Jensen Huang scandal: a timeline | TechCrunch featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/01/nvidia-ceo-jensen-huangs-affair-with-alleged-chinese-spy-a-timeline/) |
