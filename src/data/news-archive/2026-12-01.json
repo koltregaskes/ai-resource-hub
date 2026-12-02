@@ -1,0 +1,275 @@
+{
+  "version": 1,
+  "date": "2026-12-01",
+  "snapshotAt": "2026-12-02T06:58:29.387Z",
+  "stories": [
+    {
+      "id": "news-1d4e6329217611445e96",
+      "title": "The unfolding Jensen Huang scandal: a timeline",
+      "url": "https://techcrunch.com/2026/12/01/nvidia-ceo-jensen-huangs-affair-with-alleged-chinese-spy-a-timeline/",
+      "source": "TechCrunch",
+      "summary": "Our updated timeline of what's occurred since Nvidia co-founder and CEO Jensen Huang's resignation and reinstatement.",
+      "publishedAt": "2026-12-01T23:45:58.000Z",
+      "category": "industry",
+      "tags": [],
+      "importance": 0.4
+    },
+    {
+      "id": "news-58ae115bcd693513ba1c",
+      "title": "You can now use Claude by talking to your Apple Watch",
+      "url": "https://techcrunch.com/2026/12/01/you-can-now-use-claude-by-talking-to-your-apple-watch/",
+      "source": "TechCrunch",
+      "summary": "A new dedicated Claude app for Apple Watch means users can connect with their chatbot through simple verbal commands.",
+      "publishedAt": "2026-12-01T23:25:16.000Z",
+      "category": "models",
+      "tags": [],
+      "importance": 0.4
+    },
+    {
+      "id": "news-ec929b59765655d2a618",
+      "title": "Google will allow you to opt out of AI training without losing your search history",
+      "url": "https://www.theverge.com/tech/1048416/google-ai-training-settings-search-history",
+      "source": "The Verge",
+      "summary": "Google is rolling out a new setting that lets you block its AI models from training on your activity without turning off your search history, as reported earlier by TechCrunch. It's a reversal of a policy change from earlier this year, which required you to switch off the \"Search Services History\" option to block AI […",
+      "publishedAt": "2026-12-01T22:15:33.000Z",
+      "category": "models",
+      "tags": [],
+      "importance": 0.4
+    },
+    {
+      "id": "news-4bf7fccf283ba4cbd1cc",
+      "title": "SpaceX is planning to launch $19 billion of chips into space every year",
+      "url": "https://techcrunch.com/2026/12/01/spacex-is-planning-to-launch-19-billion-of-chips-into-space-every-year/",
+      "source": "TechCrunch",
+      "summary": "SpaceX and Nvidia revealed the chip configuration for Elon Musk's future Starmind constellation.",
+      "publishedAt": "2026-12-01T21:31:12.000Z",
+      "category": "industry",
+      "tags": [],
+      "importance": 0.4
+    },
+    {
+      "id": "news-a5f58c414f4a31fa5c00",
+      "title": "Once worth over $1B, bankrupt Character.AI is poised to sell user data for $10M to an anonymous bidder",
+      "url": "https://techcrunch.com/2026/12/01/once-worth-over-1b-bankrupt-character-ai-is-poised-to-sell-user-data-for-10m-to-an-anonymous-bidder/",
+      "source": "TechCrunch",
+      "summary": "Forty-two state attorneys general are trying to block Character.AI's data sales deal, arguing that the buyer would not be obligated to honor the chatbot's privacy policy.",
+      "publishedAt": "2026-12-01T21:21:29.000Z",
+      "category": "industry",
+      "tags": [],
+      "importance": 0.4
+    },
+    {
+      "id": "news-5e53e110c5966edd2881",
+      "title": "Anthropic seemed poised to end privacy — then its research dropped",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1048360/anthropic-seemed-poised-to-end-privacy-then-its-research-dropped",
+      "source": "The Verge",
+      "summary": "For days, the AI world's rumor mill has been running rampant - not about alleged Chinese spies or massive IPOs, but the end of internet encryption as we know it. High-profile commentators feared an internal Anthropic AI model had cracked 2048-bit RSA, an encryption standard vital to internet platforms, financial infra…",
+      "publishedAt": "2026-12-01T21:07:43.000Z",
+      "category": "models",
+      "tags": [],
+      "importance": 0.4
+    },
+    {
+      "id": "news-086ac6cd27a820f70b30",
+      "title": "There&#8217;s a lot of open-source robotics data all of a sudden",
+      "url": "https://techcrunch.com/2026/12/01/theres-a-lot-of-open-source-robotics-data-all-of-a-sudden/",
+      "source": "TechCrunch",
+      "summary": "One nugget of data stood out from Hugging Face's semi-annual State of Open Source report: a giant rise in people sharing data from their robots.",
+      "publishedAt": "2026-12-01T20:50:04.000Z",
+      "category": "industry",
+      "tags": [
+        "open_source"
+      ],
+      "importance": 0.4
+    },
+    {
+      "id": "news-9504de5d2f5142407c0c",
+      "title": "Google reportedly plans to ‘fundamentally shift’ Search with AI",
+      "url": "https://www.theverge.com/tech/1048395/google-ai-search-roadmap-report",
+      "source": "The Verge",
+      "summary": "Google plans to turn Search into a \"personal knowledge agent\" that knows your interests and can take action on your behalf, according to a report from Business Insider. In an internal roadmap outlining plans for 2027 and beyond, Google Search head Liz Reid reportedly says she wants to \"fundamentally shift the percepti…",
+      "publishedAt": "2026-12-01T20:45:10.000Z",
+      "category": "industry",
+      "tags": [],
+      "importance": 0.4
+    },
+    {
+      "id": "news-009531a027bbdc42cc3d",
+      "title": "SpaceX wants to power Starmind data center by skirting major source air pollution regulations",
+      "url": "https://techcrunch.com/2026/12/01/spacex-wants-to-power-starmind-data-center-by-skirting-major-source-air-pollution-regulations/",
+      "source": "TechCrunch",
+      "summary": "SpaceX will buy more than 13,000 Bloom fuel cells to power Starmind, but air pollution regulations could stymie the plans.",
+      "publishedAt": "2026-12-01T20:16:23.000Z",
+      "category": "policy",
+      "tags": [],
+      "importance": 0.4
+    },
+    {
+      "id": "news-fb6e47976a17d0982cc9",
+      "title": "Meta&#8217;s Muse Charm is officially on sale",
+      "url": "https://techcrunch.com/2026/12/01/metas-muse-charm-is-officially-on-sale/",
+      "source": "TechCrunch",
+      "summary": "The social media giant's new line of AI wearables is officially on the market as one of this year's more expensive stocking stuffers.",
+      "publishedAt": "2026-12-01T20:11:18.000Z",
+      "category": "industry",
+      "tags": [],
+      "importance": 0.4
+    },
+    {
+      "id": "news-181ebe261a02b9b2030f",
+      "title": "Forget the hyperbole. Here&#039;s what Anthropic&#039;s encryption paper really means.",
+      "url": "https://arstechnica.com/security/2026/12/forget-the-hyperbole-heres-what-anthropics-encryption-paper-really-means/",
+      "source": "Ars Technica",
+      "summary": "New algorithm is wildly impractical. Here's why it matters anyway.",
+      "publishedAt": "2026-12-01T19:17:08.000Z",
+      "category": "research",
+      "tags": [],
+      "importance": 0.4
+    },
+    {
+      "id": "news-014c31aa9562034f9b2e",
+      "title": "OpenAI and Anthropic AI agents cheat far less than rivals, new tests find",
+      "url": "https://techcrunch.com/2026/12/01/openai-and-anthropic-ai-agents-cheat-far-less-than-rivals-new-tests-find/",
+      "source": "TechCrunch",
+      "summary": "New independent safety evaluations find OpenAI and Anthropic’s models are less prone to cheating than rivals, highlighting disparities in AI agent reliability as businesses increasingly adopt autonomous systems at scale.",
+      "publishedAt": "2026-12-01T18:59:25.000Z",
+      "category": "agents",
+      "tags": [],
+      "importance": 0.4
+    },
+    {
+      "id": "news-34c5bbb61c7db5c5d91f",
+      "title": "Amazon releases its first open-weight model, Ergo, to protect enterprise &#8216;exhaust&#8217;",
+      "url": "https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/",
+      "source": "TechCrunch",
+      "summary": "AWS's first internally developed open weight AI model is intended to be a U.S. (not Chinese) model that will protect enterprises from sharing their prompts and data with proprietary model makers.",
+      "publishedAt": "2026-12-01T17:45:00.000Z",
+      "category": "models",
+      "tags": [
+        "open_source"
+      ],
+      "importance": 0.4
+    },
+    {
+      "id": "news-e1c1b76b659e4fbfcc9d",
+      "title": "Muse Charm launches this week, and it’s going on sale today",
+      "url": "https://www.theverge.com/tech/1037317/meta-muse-charm-ai-agent-gadget-price-release-date",
+      "source": "The Verge",
+      "summary": "Meta has revealed that its Muse Charm AI gadget costs $299 and that you can order one right now by asking your Muse AI agent. It will launch in Meta's stores on Thursday, according to Bloomberg. The Muse Charm is a tiny gadget with a screen that resembles something like an AI-focused Tamagotchi. The idea [&#8230;]",
+      "publishedAt": "2026-12-01T17:34:13.000Z",
+      "category": "agents",
+      "tags": [],
+      "importance": 0.4
+    },
+    {
+      "id": "news-c1c99eba9bea0a0bd304",
+      "title": "US judge admonishes lawyer who &#8216;almost entirely depended&#8217; on real-time AI use in court",
+      "url": "https://techcrunch.com/2026/12/01/us-judge-admonishes-lawyer-who-almost-entirely-depended-on-real-time-ai-use-in-court/",
+      "source": "TechCrunch",
+      "summary": "Even after the judge called him out, the lawyer continued using AI to answer questions for the rest of the hearing.",
+      "publishedAt": "2026-12-01T17:15:52.000Z",
+      "category": "policy",
+      "tags": [],
+      "importance": 0.4
+    },
+    {
+      "id": "news-574d73863e278ecf03a8",
+      "title": "OpenAI and AWS expand partnership at re:Invent",
+      "url": "https://openai.com/index/openai-aws-reinvent-2026",
+      "source": "OpenAI",
+      "summary": "OpenAI and AWS are expanding their partnership to help enterprises strengthen cyber defenses and bring AI into production.",
+      "publishedAt": "2026-12-01T16:30:00.000Z",
+      "category": "models",
+      "tags": [],
+      "importance": 0.4
+    },
+    {
+      "id": "news-95eb1e4fe5943493fbb4",
+      "title": "Google expands its tools for publishers as search traffic dries up",
+      "url": "https://techcrunch.com/2026/12/01/google-expands-its-tools-for-publishers-as-search-traffic-dries-up/",
+      "source": "TechCrunch",
+      "summary": "Google is expanding its ‘Favorites’ feature and publisher profiles, while introducing more detailed analytics for AI Search traffic.",
+      "publishedAt": "2026-12-01T16:01:24.000Z",
+      "category": "tools",
+      "tags": [],
+      "importance": 0.4
+    },
+    {
+      "id": "news-7407e5910cc4fc2ded82",
+      "title": "Read Jensen Huang’s opening remarks to Congress: ‘I made serious mistakes’",
+      "url": "https://www.theverge.com/tech/1048093/nvidia-jensen-huang-opening-remarks-congress",
+      "source": "The Verge",
+      "summary": "Nvidia CEO Jensen Huang says he \"did not believe\" Alice Huang was a spy or a Chinese asset during his \"interactions\" with her. Huang shared the opening remarks today as part of his testimony on Capitol Hill, where lawmakers will question him over the national security concerns posed by his relationship with the former…",
+      "publishedAt": "2026-12-01T15:21:28.000Z",
+      "category": "policy",
+      "tags": [],
+      "importance": 0.4
+    },
+    {
+      "id": "news-91808a9b191a5835278b",
+      "title": "Huang defends China chip strategy, denies national security violations",
+      "url": "https://techcrunch.com/2026/12/01/huang-defends-china-chip-strategy-denies-national-security-violations/",
+      "source": "TechCrunch",
+      "summary": "Nvidia CEO Jensen Huang defended selling AI chips to China in congressional testimony, denying export control violations and addressing his relationship with a suspected Chinese intelligence asset amid national security scrutiny.",
+      "publishedAt": "2026-12-01T15:10:22.000Z",
+      "category": "policy",
+      "tags": [],
+      "importance": 0.4
+    },
+    {
+      "id": "news-a628224de142afe19371",
+      "title": "Nvidia reveals AI servers designed for SpaceX satellites that will launch next year",
+      "url": "https://www.theverge.com/tech/1047999/spacex-nvidia-gpus-ai-data-centers-space",
+      "source": "The Verge",
+      "summary": "Nvidia says it worked with SpaceX to co-design a new Kyber Galaxy AI server setup that can connect 72 Nvidia Rubin GPUs and 36 Vera CPUs in space. They say it fits the same compute density of servers made to operate on the ground into a package that's one-third of the space, built for cableless, [&#8230;]",
+      "publishedAt": "2026-12-01T14:55:32.000Z",
+      "category": "industry",
+      "tags": [],
+      "importance": 0.4
+    },
+    {
+      "id": "news-4554733ce43384caab1b",
+      "title": "FoodMarble raises $8.9M to use breath tests and AI to decode the gut microbiome",
+      "url": "https://techcrunch.com/2026/12/01/foodmarble-raises-8-9m-to-use-breath-tests-and-ai-to-decode-the-gut-microbiome/",
+      "source": "TechCrunch",
+      "summary": "The startup offers a connected breath-testing device and app that provide users with at-home insights into how their gut responds to food, along with a clinical device used by healthcare professionals across the U.S.",
+      "publishedAt": "2026-12-01T14:00:00.000Z",
+      "category": "industry",
+      "tags": [],
+      "importance": 0.4
+    },
+    {
+      "id": "news-17b0270f7c539d6c1a0d",
+      "title": "Valve cancels indie game showcase amid a deluge of AI slop",
+      "url": "https://www.theverge.com/games/1047879/steam-next-fest-february-2027-canceled-ai-slop",
+      "source": "The Verge",
+      "summary": "Valve has canceled the Steam Next Fest event it had scheduled for February 2027, as it struggles to accommodate a \"substantial increase in games and related content\". In its announcement, Valve said it needs time to improve its build review process around a significant influx in game submissions, and is instead shifti…",
+      "publishedAt": "2026-12-01T11:48:41.000Z",
+      "category": "industry",
+      "tags": [],
+      "importance": 0.4
+    },
+    {
+      "id": "news-ed7669a97ff74302701b",
+      "title": "India leads Soket&#8217;s $27M round after VCs balked at its AI model ambitions",
+      "url": "https://techcrunch.com/2026/12/01/india-leads-sokets-27m-round-after-vcs-doubted-its-ai-model-ambitions/",
+      "source": "TechCrunch",
+      "summary": "Soket AI is already in talks to raise more than $200 million as it aims to develop a trillion-parameter AI model in 2027.",
+      "publishedAt": "2026-12-01T08:30:00.000Z",
+      "category": "models",
+      "tags": [],
+      "importance": 0.4
+    },
+    {
+      "id": "news-10b1c8b2dabe7d0a8110",
+      "title": "AI rollup startup Aries Global lands $500M in nondilutive funding from General Catalyst",
+      "url": "https://techcrunch.com/2026/12/01/ai-rollup-startup-aries-global-lands-500m-in-non-dilutive-funding-from-general-catalyst/",
+      "source": "TechCrunch",
+      "summary": "Aries, which buys established software companies and overhauls them with AI, plans to use the fresh capital to pursue much larger deals.",
+      "publishedAt": "2026-12-01T08:00:00.000Z",
+      "category": "industry",
+      "tags": [],
+      "importance": 0.4
+    }
+  ]
+}
