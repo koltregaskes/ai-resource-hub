@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T04:59:16.562Z",
+  "generatedAt": "2026-12-02T05:58:35.377Z",
   "providers": [
     {
       "id": "fireworks",
@@ -12,7 +12,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-02T04:59:16.555Z",
+      "lastCheckedAt": "2026-12-02T05:58:35.371Z",
       "overallStatus": "major_outage",
       "overallLabel": "Partial outage",
       "summary": "Official provider status page reports: Partial outage.",
@@ -100,22 +100,22 @@
       "sourceLabel": "Official status API",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-02T04:59:15.325Z",
-      "overallStatus": "degraded",
-      "overallLabel": "Partially Degraded Service",
-      "summary": "1 active incident across 10 tracked components.",
+      "lastCheckedAt": "2026-12-02T05:58:34.157Z",
+      "overallStatus": "operational",
+      "overallLabel": "All Systems Operational",
+      "summary": "No active incidents across 10 tracked components.",
       "notes": null,
       "components": [
         {
           "name": "claude.ai",
-          "status": "degraded_performance"
-        },
-        {
-          "name": "Claude Console (platform.claude.com)",
-          "status": "degraded_performance"
+          "status": "operational"
         },
         {
           "name": "Claude Platform on AWS",
+          "status": "operational"
+        },
+        {
+          "name": "Claude Console (platform.claude.com)",
           "status": "operational"
         },
         {
@@ -131,30 +131,18 @@
           "status": "operational"
         }
       ],
-      "activeIncidents": [
-        {
-          "id": "fm226sc92blq",
-          "title": "Delays in the arrival of purchased Claude credits",
-          "status": "investigating",
-          "impact": "minor",
-          "startedAt": "2026-12-02T03:56:57.047Z",
-          "updatedAt": "2026-12-02T04:36:34.167Z",
-          "resolvedAt": null,
-          "url": "https://stspg.io/k6j638b4nthq",
-          "summary": "We are investigating reports of delays in applying purchased credits affecting claude.ai and platform.claude.com. Some customers may remain blocked from usage after purchasing cre..."
-        }
-      ],
+      "activeIncidents": [],
       "recentIncidents": [
         {
           "id": "fm226sc92blq",
           "title": "Delays in the arrival of purchased Claude credits",
-          "status": "investigating",
+          "status": "resolved",
           "impact": "minor",
           "startedAt": "2026-12-02T03:56:57.047Z",
-          "updatedAt": "2026-12-02T04:36:34.167Z",
-          "resolvedAt": null,
+          "updatedAt": "2026-12-02T05:10:19.330Z",
+          "resolvedAt": "2026-12-02T05:10:19.307Z",
           "url": "https://stspg.io/k6j638b4nthq",
-          "summary": "We are investigating reports of delays in applying purchased credits affecting claude.ai and platform.claude.com. Some customers may remain blocked from usage after purchasing cre..."
+          "summary": "The issue affecting purchased credits on claude.ai and platform.claude.com has been resolved. Impact occurred from 17:00 PT on December 1 / 01:00 UTC on December 2 to 20:30 PT on..."
         },
         {
           "id": "3vbyqgnswwxq",
@@ -202,7 +190,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-02T04:59:16.073Z",
+      "lastCheckedAt": "2026-12-02T05:58:35.082Z",
       "overallStatus": "operational",
       "overallLabel": "All systems operational",
       "summary": "Official provider status page reports all systems operational.",
@@ -222,7 +210,7 @@
       "sourceLabel": "Official incident feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-02T04:59:15.490Z",
+      "lastCheckedAt": "2026-12-02T05:58:34.268Z",
       "overallStatus": "operational",
       "overallLabel": "No active Gemini or Vertex AI incidents",
       "summary": "Filtered from the official Google Cloud public incident feed.",
@@ -265,7 +253,7 @@
       "sourceLabel": "Official status API",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-02T04:59:15.366Z",
+      "lastCheckedAt": "2026-12-02T05:58:34.179Z",
       "overallStatus": "operational",
       "overallLabel": "All Systems Operational",
       "summary": "No active incidents across 25 tracked components.",
@@ -351,7 +339,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-02T04:59:16.235Z",
+      "lastCheckedAt": "2026-12-02T05:58:35.189Z",
       "overallStatus": "operational",
       "overallLabel": "All systems operational",
       "summary": "Official provider status page reports all systems operational.",
