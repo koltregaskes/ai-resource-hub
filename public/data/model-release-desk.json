@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T18:58:21.172Z",
+  "generatedAt": "2026-12-02T19:57:55.210Z",
   "releaseWindowDays": 120,
   "relatedStoryWindowDays": 30,
   "stats": {
@@ -817,7 +817,7 @@
       "pricingSource": null,
       "pricingUpdated": null,
       "summary": "Nemotron 3.5 Super VL is a currently tracked release from NVIDIA. It belongs in the open-weight / local-model conversation. Vendor field review checked 2026-11-13. See the model page for field sources, pricing scope and unverified values. A model-level official source is attached, so this can enter source-first editorial review.",
-      "dek": "NVIDIA's Nemotron 3.5 Super VL is on the release desk with 2 related stories and 0 benchmark signals to review.",
+      "dek": "NVIDIA's Nemotron 3.5 Super VL is on the release desk with 1 related story and 0 benchmark signals to review.",
       "whyItMatters": [
         "This release matters for open-weight and local-model coverage, not just hosted API buyers.",
         "Benchmark coverage is still thin, so the first post should separate launch claims from verified performance.",
@@ -855,27 +855,12 @@
             "model_release",
             "hardware"
           ]
-        },
-        {
-          "title": "Nvidia reveals AI servers designed for SpaceX satellites that will launch next year",
-          "url": "https://www.theverge.com/tech/1047999/spacex-nvidia-gpus-ai-data-centers-space",
-          "source": "The Verge",
-          "date": "2026-12-01",
-          "summary": "Nvidia says it worked with SpaceX to co-design a new Kyber Galaxy AI server setup that can connect 72 Nvidia Rubin GPUs and 36 Vera CPUs in space. They say it fits the same compute density of servers made to operate on the ground into a package that's one-third of the space, built for cableless, [&#8230;]",
-          "routingTags": [
-            "announcement",
-            "product_launch",
-            "policy",
-            "industry_move",
-            "model_release",
-            "hardware"
-          ]
         }
       ],
       "draftPath": "editorial/release-drafts/2026-10-15-nemotron-3-5-super-vl-release-brief.md",
       "benchmarkCount": 0,
-      "storyCount": 2,
-      "sourceCount": 3
+      "storyCount": 1,
+      "sourceCount": 2
     },
     {
       "id": "muse-spark-1.3",
@@ -1028,7 +1013,7 @@
       "pricingSource": null,
       "pricingUpdated": null,
       "summary": "Nemotron 3.5 Lightning is a currently tracked release from NVIDIA. It belongs in the open-weight / local-model conversation. Vendor field review checked 2026-11-13. See the model page for field sources, pricing scope and unverified values. A model-level official source is attached, so this can enter source-first editorial review.",
-      "dek": "NVIDIA's Nemotron 3.5 Lightning is on the release desk with 2 related stories and 0 benchmark signals to review.",
+      "dek": "NVIDIA's Nemotron 3.5 Lightning is on the release desk with 1 related story and 0 benchmark signals to review.",
       "whyItMatters": [
         "This release matters for open-weight and local-model coverage, not just hosted API buyers.",
         "Benchmark coverage is still thin, so the first post should separate launch claims from verified performance.",
@@ -1066,27 +1051,12 @@
             "model_release",
             "hardware"
           ]
-        },
-        {
-          "title": "Nvidia reveals AI servers designed for SpaceX satellites that will launch next year",
-          "url": "https://www.theverge.com/tech/1047999/spacex-nvidia-gpus-ai-data-centers-space",
-          "source": "The Verge",
-          "date": "2026-12-01",
-          "summary": "Nvidia says it worked with SpaceX to co-design a new Kyber Galaxy AI server setup that can connect 72 Nvidia Rubin GPUs and 36 Vera CPUs in space. They say it fits the same compute density of servers made to operate on the ground into a package that's one-third of the space, built for cableless, [&#8230;]",
-          "routingTags": [
-            "announcement",
-            "product_launch",
-            "policy",
-            "industry_move",
-            "model_release",
-            "hardware"
-          ]
         }
       ],
       "draftPath": "editorial/release-drafts/2026-08-11-nemotron-3-5-lightning-release-brief.md",
       "benchmarkCount": 0,
-      "storyCount": 2,
-      "sourceCount": 3
+      "storyCount": 1,
+      "sourceCount": 2
     },
     {
       "id": "muse-spark-1.2",
