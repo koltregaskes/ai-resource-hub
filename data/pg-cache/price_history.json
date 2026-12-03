@@ -114653,6 +114653,17 @@
     "provider_colour": "#2563eb"
   },
   {
+    "id": 351,
+    "model_id": "deepseek-v4-pro",
+    "input_price": 0.888,
+    "output_price": 1.508,
+    "recorded_at": "2026-12-03 00:59:03",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "DeepSeek V4 Pro 0423",
+    "provider_name": "DeepSeek",
+    "provider_colour": "#2563eb"
+  },
+  {
     "id": 338,
     "model_id": "deepseek-v4-pro-0813",
     "input_price": 0.435,
@@ -407984,6 +407995,17 @@
     "input_price": 0.6,
     "output_price": 3,
     "recorded_at": "2026-11-29 03:58:53",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "Kimi K2.5",
+    "provider_name": "Moonshot AI",
+    "provider_colour": "#f59e0b"
+  },
+  {
+    "id": 232,
+    "model_id": "kimi-k2.5",
+    "input_price": 0.5,
+    "output_price": 2.5,
+    "recorded_at": "2026-12-03 00:59:03",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "Kimi K2.5",
     "provider_name": "Moonshot AI",
