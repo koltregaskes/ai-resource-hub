@@ -1,6 +1,6 @@
 # Latest Releases Snapshot
 
-Generated: 03 Dec 2026, 15:57 UTC
+Generated: 03 Dec 2026, 16:59 UTC
 
 This is the current release-desk view of the newest tracked launches. It is intended for quick repo-side review before editorial work or data promotion.
 
@@ -15,9 +15,9 @@ This is the current release-desk view of the newest tracked launches. It is inte
 | 5 Nov 2026 | Gemini Omni 1.2 Flash | Google | active | watch | ready for editor | 0 | 6 | [official](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/omni-1-2-flash) |
 | 19 Oct 2026 | MiniMax M3.1 Flash | MiniMax |  | watch | needs research | 0 | 0 | [official](https://platform.minimax.io/docs/guides/text-generation) |
 | 15 Oct 2026 | Muse Spark Open | Meta |  | watch | ready for editor | 0 | 1 | [official](https://dev.meta.ai/docs/muse-spark-open) |
-| 15 Oct 2026 | Nemotron 3.5 Super VL | NVIDIA |  | watch | ready for editor | 0 | 1 | [official](https://blogs.nvidia.com/blog/nemotron-3-5-super-vl/) |
+| 15 Oct 2026 | Nemotron 3.5 Super VL | NVIDIA |  | watch | needs research | 0 | 0 | [official](https://blogs.nvidia.com/blog/nemotron-3-5-super-vl/) |
 | 2 Sept 2026 | Muse Spark 1.3 | Meta |  | backfill | ready for editor | 0 | 1 | [official](https://dev.meta.ai/docs/models) |
-| 11 Aug 2026 | Nemotron 3.5 Lightning | NVIDIA |  | backfill | ready for editor | 0 | 1 | [official](https://blogs.nvidia.com/blog/nemotron-lightning-switchyard-rtx-dgx/) |
+| 11 Aug 2026 | Nemotron 3.5 Lightning | NVIDIA |  | backfill | needs research | 0 | 0 | [official](https://blogs.nvidia.com/blog/nemotron-lightning-switchyard-rtx-dgx/) |
 | 5 Aug 2026 | Muse Spark 1.2 | Meta |  | backfill | ready for editor | 0 | 1 | [official](https://dev.meta.ai/docs/models) |
 | 24 Jul 2026 | Claude Opus 5 | Anthropic | active | backfill | ready for editor | 0 | 2 | [official](https://www.anthropic.com/news/claude-opus-5) |
 | 21 Jul 2026 | Gemini 3.6 Flash | Google | active | backfill | ready for editor | 0 | 6 | [official](https://ai.google.dev/gemini-api/docs/models/gemini-3.6-flash) |

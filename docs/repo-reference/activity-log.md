@@ -1,19 +1,19 @@
 # Recent Activity Snapshot
 
-Generated: 03 Dec 2026, 15:57 UTC
+Generated: 03 Dec 2026, 16:59 UTC
 
 This is the repo-readable mirror of the latest visible site and data activity.
 
 | Date | Category | Title | Detail | Route / source |
 | --- | --- | --- | --- | --- |
-| 03 Dec 2026, 15:57 UTC | data | Recomputed internal benchmark aggregates | Refreshed the remediation layer; public rankings still require row-level provenance and current dates. | `/leaderboard/` |
-| 03 Dec 2026, 15:57 UTC | data | Updated speed measurements | Refreshed output speed and latency references for tracked models. | `/speed/` |
-| 03 Dec 2026, 15:57 UTC | data | Applied curated catalogue prices | Filled price gaps from the hand-checked model catalogue. No pricing page was fetched; live prices were kept. | `/compare/llm/` |
-| 03 Dec 2026, 15:57 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
-| 03 Dec 2026, 12:00 UTC | digest | Bitcoin prices plunge after warnings of AI cryptography risks | The Verge featured in the latest daily brief. | [open](https://www.theverge.com/tech/1049354/bitcoin-prices-sink-ai-cryptography-security) |
-| 03 Dec 2026, 12:00 UTC | digest | Dew&#8217;s new web browser is an Arc alternative with AI agents | TechCrunch featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/03/dews-new-web-browser-is-an-arc-alternative-featuring-ai-agents/) |
-| 03 Dec 2026, 12:00 UTC | jobs | Jobs market snapshot refreshed | 1,006 open roles across 10 tracked companies. | `/jobs/` |
-| 03 Dec 2026, 12:00 UTC | digest | Published the 2026-12-03 daily digest | 8 stories captured from 3 sources. | `/news/` |
+| 03 Dec 2026, 16:59 UTC | data | Recomputed internal benchmark aggregates | Refreshed the remediation layer; public rankings still require row-level provenance and current dates. | `/leaderboard/` |
+| 03 Dec 2026, 16:59 UTC | data | Updated speed measurements | Refreshed output speed and latency references for tracked models. | `/speed/` |
+| 03 Dec 2026, 16:59 UTC | data | Applied curated catalogue prices | Filled price gaps from the hand-checked model catalogue. No pricing page was fetched; live prices were kept. | `/compare/llm/` |
+| 03 Dec 2026, 16:59 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
+| 03 Dec 2026, 12:00 UTC | digest | Aikido quadruples its valuation to $4B, becoming Europe&#8217;s most valuable cybersecurity startup | TechCrunch featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/03/aikido-quadruples-its-valuation-to-4b-becoming-europes-most-valuable-cybersecurity-startup/) |
+| 03 Dec 2026, 12:00 UTC | digest | Huang explains why Nvidia banned Megaspeed in June 2025 | TechCrunch featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/03/huang-explains-why-nvidia-banned-megaspeed-in-june-2025/) |
+| 03 Dec 2026, 12:00 UTC | jobs | Jobs market snapshot refreshed | 1,005 open roles across 10 tracked companies. | `/jobs/` |
+| 03 Dec 2026, 12:00 UTC | digest | Published the 2026-12-03 daily digest | 10 stories captured from 3 sources. | `/news/` |
 | 03 Dec 2026, 12:00 UTC | digest | Warren tears into Nvidia’s Huang over China chip sales and Trump ties | TechCrunch featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/03/warren-tears-into-nvidias-huang-over-china-chip-sales-and-trump-ties/) |
 | 14 Nov 2026, 12:00 UTC | blog | An embedding upgrade is an index migration | Explainer · 5 min read. | `/blog/embedding-upgrade-reindex-plan/` |
 | 14 Nov 2026, 12:00 UTC | blog | Find out whether your RAG system found the answer first | Explainer · 5 min read. | `/blog/rag-retrieval-before-answer-quality/` |
