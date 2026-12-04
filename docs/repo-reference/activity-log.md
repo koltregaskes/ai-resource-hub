@@ -1,20 +1,20 @@
 # Recent Activity Snapshot
 
-Generated: 04 Dec 2026, 17:59 UTC
+Generated: 04 Dec 2026, 21:55 UTC
 
 This is the repo-readable mirror of the latest visible site and data activity.
 
 | Date | Category | Title | Detail | Route / source |
 | --- | --- | --- | --- | --- |
-| 04 Dec 2026, 17:59 UTC | data | Recomputed internal benchmark aggregates | Refreshed the remediation layer; public rankings still require row-level provenance and current dates. | `/leaderboard/` |
-| 04 Dec 2026, 17:58 UTC | data | Updated speed measurements | Refreshed output speed and latency references for tracked models. | `/speed/` |
-| 04 Dec 2026, 17:58 UTC | data | Applied curated catalogue prices | Filled price gaps from the hand-checked model catalogue. No pricing page was fetched; live prices were kept. | `/compare/llm/` |
-| 04 Dec 2026, 17:58 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
-| 04 Dec 2026, 12:00 UTC | digest | DoorDash systems were hacked using ‘automated AI tools’ | The Verge featured in the latest daily brief. | [open](https://www.theverge.com/tech/1050304/doordash-november-cyberattack-ai-tools-data-breach) |
-| 04 Dec 2026, 12:00 UTC | digest | Expanding AI access for California’s public servants | OpenAI featured in the latest daily brief. | [open](https://openai.com/index/expanding-ai-access-california-government) |
-| 04 Dec 2026, 12:00 UTC | jobs | Jobs market snapshot refreshed | 1,013 open roles across 10 tracked companies. | `/jobs/` |
-| 04 Dec 2026, 12:00 UTC | digest | Published the 2026-12-04 daily digest | 6 stories captured from 3 sources. | `/news/` |
-| 04 Dec 2026, 12:00 UTC | digest | The biggest obstacle to runaway AI is paying for compute | TechCrunch featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/04/the-biggest-obstacle-to-runaway-ai-is-paying-for-compute/) |
+| 04 Dec 2026, 21:55 UTC | data | Recomputed internal benchmark aggregates | Refreshed the remediation layer; public rankings still require row-level provenance and current dates. | `/leaderboard/` |
+| 04 Dec 2026, 21:55 UTC | data | Updated speed measurements | Refreshed output speed and latency references for tracked models. | `/speed/` |
+| 04 Dec 2026, 21:55 UTC | data | Applied curated catalogue prices | Filled price gaps from the hand-checked model catalogue. No pricing page was fetched; live prices were kept. | `/compare/llm/` |
+| 04 Dec 2026, 21:54 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
+| 04 Dec 2026, 12:00 UTC | digest | Jensen Huang&#8217;s testimony has made Nvidia&#8217;s mess a lot bigger | TechCrunch featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/04/jensen-huangs-testimony-has-made-nvidias-mess-a-lot-bigger/) |
+| 04 Dec 2026, 12:00 UTC | jobs | Jobs market snapshot refreshed | 1,017 open roles across 10 tracked companies. | `/jobs/` |
+| 04 Dec 2026, 12:00 UTC | digest | OpenAI is restricting its independent evaluators, Apollo Research exec says | TechCrunch featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/04/openai-is-restricting-its-independent-evaluators-apollo-research-exec-says/) |
+| 04 Dec 2026, 12:00 UTC | digest | Published the 2026-12-04 daily digest | 9 stories captured from 3 sources. | `/news/` |
+| 04 Dec 2026, 12:00 UTC | digest | Trump is flip-flopping on Jensen Huang — or is he? | The Verge featured in the latest daily brief. | [open](https://www.theverge.com/policy/1050553/trump-jensen-huang-testimony-babe-ruth) |
 | 14 Nov 2026, 12:00 UTC | blog | An embedding upgrade is an index migration | Explainer · 5 min read. | `/blog/embedding-upgrade-reindex-plan/` |
 | 14 Nov 2026, 12:00 UTC | blog | Find out whether your RAG system found the answer first | Explainer · 5 min read. | `/blog/rag-retrieval-before-answer-quality/` |
 | 14 Nov 2026, 12:00 UTC | blog | Overlapping document chunks has a bill you can count | Analysis · 5 min read. | `/blog/rag-chunk-overlap-budget/` |
