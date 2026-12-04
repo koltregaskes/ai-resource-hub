@@ -3,46 +3,19 @@
     "id": 10,
     "scraper": "jobs",
     "status": "success",
-    "models_updated": 1004,
+    "models_updated": 1005,
     "error_message": null,
-    "started_at": "2026-12-04 06:57:47",
-    "finished_at": "2026-12-04 06:57:47"
+    "started_at": "2026-12-04 07:54:11",
+    "finished_at": "2026-12-04 07:54:11"
   },
   {
     "id": 9,
     "scraper": "news:rss",
     "status": "error",
     "models_updated": 72,
-    "error_message": "VentureBeat: HTTP 429: Too Many Requests",
-    "started_at": "2026-12-04 06:57:44",
-    "finished_at": "2026-12-04 06:57:44"
-  },
-  {
-    "id": 7,
-    "scraper": "quality-scores",
-    "status": "computed",
-    "models_updated": 49,
-    "error_message": null,
-    "started_at": "2026-12-04 06:57:33",
-    "finished_at": "2026-12-04 06:57:33"
-  },
-  {
-    "id": 8,
-    "scraper": "registry:normalise-status",
-    "status": "success",
-    "models_updated": 144,
-    "error_message": null,
-    "started_at": "2026-12-04 06:57:33",
-    "finished_at": "2026-12-04 06:57:33"
-  },
-  {
-    "id": 5,
-    "scraper": "speed",
-    "status": "success",
-    "models_updated": 0,
-    "error_message": null,
-    "started_at": "2026-12-04 06:57:32",
-    "finished_at": "2026-12-04 06:57:32"
+    "error_message": "VentureBeat: fetch failed",
+    "started_at": "2026-12-04 07:54:07",
+    "finished_at": "2026-12-04 07:54:07"
   },
   {
     "id": 6,
@@ -50,8 +23,35 @@
     "status": "fallback",
     "models_updated": 0,
     "error_message": null,
-    "started_at": "2026-12-04 06:57:32",
-    "finished_at": "2026-12-04 06:57:32"
+    "started_at": "2026-12-04 07:53:54",
+    "finished_at": "2026-12-04 07:53:54"
+  },
+  {
+    "id": 7,
+    "scraper": "quality-scores",
+    "status": "computed",
+    "models_updated": 49,
+    "error_message": null,
+    "started_at": "2026-12-04 07:53:54",
+    "finished_at": "2026-12-04 07:53:54"
+  },
+  {
+    "id": 8,
+    "scraper": "registry:normalise-status",
+    "status": "success",
+    "models_updated": 144,
+    "error_message": null,
+    "started_at": "2026-12-04 07:53:54",
+    "finished_at": "2026-12-04 07:53:54"
+  },
+  {
+    "id": 5,
+    "scraper": "speed",
+    "status": "success",
+    "models_updated": 0,
+    "error_message": null,
+    "started_at": "2026-12-04 07:53:53",
+    "finished_at": "2026-12-04 07:53:53"
   },
   {
     "id": 3,
@@ -59,8 +59,8 @@
     "status": "success",
     "models_updated": 0,
     "error_message": null,
-    "started_at": "2026-12-04 06:57:31",
-    "finished_at": "2026-12-04 06:57:31"
+    "started_at": "2026-12-04 07:53:52",
+    "finished_at": "2026-12-04 07:53:52"
   },
   {
     "id": 4,
@@ -68,17 +68,8 @@
     "status": "success",
     "models_updated": 0,
     "error_message": null,
-    "started_at": "2026-12-04 06:57:31",
-    "finished_at": "2026-12-04 06:57:31"
-  },
-  {
-    "id": 1,
-    "scraper": "catalog:sync",
-    "status": "success",
-    "models_updated": 77,
-    "error_message": null,
-    "started_at": "2026-12-04 06:57:30",
-    "finished_at": "2026-12-04 06:57:30"
+    "started_at": "2026-12-04 07:53:52",
+    "finished_at": "2026-12-04 07:53:52"
   },
   {
     "id": 2,
@@ -86,7 +77,16 @@
     "status": "success",
     "models_updated": 253,
     "error_message": null,
-    "started_at": "2026-12-04 06:57:30",
-    "finished_at": "2026-12-04 06:57:30"
+    "started_at": "2026-12-04 07:53:51",
+    "finished_at": "2026-12-04 07:53:51"
+  },
+  {
+    "id": 1,
+    "scraper": "catalog:sync",
+    "status": "success",
+    "models_updated": 77,
+    "error_message": null,
+    "started_at": "2026-12-04 07:53:50",
+    "finished_at": "2026-12-04 07:53:50"
   }
 ]
