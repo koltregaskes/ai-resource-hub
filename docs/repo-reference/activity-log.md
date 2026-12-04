@@ -1,15 +1,15 @@
 # Recent Activity Snapshot
 
-Generated: 04 Dec 2026, 16:59 UTC
+Generated: 04 Dec 2026, 17:03 UTC
 
 This is the repo-readable mirror of the latest visible site and data activity.
 
 | Date | Category | Title | Detail | Route / source |
 | --- | --- | --- | --- | --- |
-| 04 Dec 2026, 16:59 UTC | data | Recomputed internal benchmark aggregates | Refreshed the remediation layer; public rankings still require row-level provenance and current dates. | `/leaderboard/` |
-| 04 Dec 2026, 16:59 UTC | data | Updated speed measurements | Refreshed output speed and latency references for tracked models. | `/speed/` |
-| 04 Dec 2026, 16:59 UTC | data | Applied curated catalogue prices | Filled price gaps from the hand-checked model catalogue. No pricing page was fetched; live prices were kept. | `/compare/llm/` |
-| 04 Dec 2026, 16:59 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
+| 04 Dec 2026, 17:02 UTC | data | Recomputed internal benchmark aggregates | Refreshed the remediation layer; public rankings still require row-level provenance and current dates. | `/leaderboard/` |
+| 04 Dec 2026, 17:02 UTC | data | Updated speed measurements | Refreshed output speed and latency references for tracked models. | `/speed/` |
+| 04 Dec 2026, 17:02 UTC | data | Applied curated catalogue prices | Filled price gaps from the hand-checked model catalogue. No pricing page was fetched; live prices were kept. | `/compare/llm/` |
+| 04 Dec 2026, 17:02 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
 | 04 Dec 2026, 12:00 UTC | digest | DoorDash systems were hacked using ‘automated AI tools’ | The Verge featured in the latest daily brief. | [open](https://www.theverge.com/tech/1050304/doordash-november-cyberattack-ai-tools-data-breach) |
 | 04 Dec 2026, 12:00 UTC | digest | Expanding AI access for California’s public servants | OpenAI featured in the latest daily brief. | [open](https://openai.com/index/expanding-ai-access-california-government) |
 | 04 Dec 2026, 12:00 UTC | jobs | Jobs market snapshot refreshed | 1,011 open roles across 10 tracked companies. | `/jobs/` |
