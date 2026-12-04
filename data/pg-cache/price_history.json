@@ -114686,11 +114686,11 @@
     "provider_colour": "#2563eb"
   },
   {
-    "id": 352,
+    "id": 353,
     "model_id": "deepseek-v4-pro",
-    "input_price": 0.869,
+    "input_price": 0.849,
     "output_price": 1.522,
-    "recorded_at": "2026-12-04 13:59:01",
+    "recorded_at": "2026-12-04 14:59:00",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "DeepSeek V4 Pro 0423",
     "provider_name": "DeepSeek",
@@ -673684,11 +673684,11 @@
     "provider_colour": "#ff6a00"
   },
   {
-    "id": 350,
+    "id": 351,
     "model_id": "qwen3.6-35b-a3b",
-    "input_price": 0.12,
-    "output_price": 0.9,
-    "recorded_at": "2026-12-04 11:58:10",
+    "input_price": 0.117,
+    "output_price": 0.875,
+    "recorded_at": "2026-12-04 14:59:00",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "Qwen3.6 35B A3B",
     "provider_name": "Alibaba",
@@ -690301,6 +690301,17 @@
     "recorded_at": "2026-11-18 08:58:04",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "Qwen3.8 Omni Flash",
+    "provider_name": "Alibaba",
+    "provider_colour": "#ff6a00"
+  },
+  {
+    "id": 288,
+    "model_id": "qwen4-35b-a3b",
+    "input_price": 0.06,
+    "output_price": 0.36,
+    "recorded_at": "2026-12-04 14:59:00",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "Qwen4 35B A3B",
     "provider_name": "Alibaba",
     "provider_colour": "#ff6a00"
   },
