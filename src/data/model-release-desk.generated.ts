@@ -1,5 +1,5 @@
 export const modelReleaseDesk = {
-  "generatedAt": "2026-12-04T23:00:52.615Z",
+  "generatedAt": "2026-12-04T23:55:21.706Z",
   "releaseWindowDays": 120,
   "relatedStoryWindowDays": 30,
   "stats": {
