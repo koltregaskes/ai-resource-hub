@@ -8,7 +8,7 @@ These files exist for people who prefer reading GitHub directly. They are rebuil
 
 | Metric | Value |
 | --- | --- |
-| Generated | 04 Dec 2026, 03:59 UTC |
+| Generated | 04 Dec 2026, 04:58 UTC |
 | Providers tracked | 40 |
 | Public models | 188 |
 | Active models | 124 |
