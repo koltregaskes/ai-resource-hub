@@ -3541,7 +3541,7 @@
     },
     "claims": [
       {
-        "text": "On FrontierCode-AA 2.0, MiniMax reports 33.0 for M4, against 28.2 for the best open-weight model it compared and 44.4 to 48.8 for the proprietary models it compared.",
+        "text": "On FrontierCode-AA 2.0, MiniMax reports 33.0 for M4, against 28.2 for the best open-weight model it compared and 44.4 to 48.8 for the proprietary models it compared. Its report says this row was evaluated by Artificial Analysis.",
         "sourceUrl": "https://github.com/MiniMax-AI/MiniMax-M4/blob/main/docs/MiniMax_M4_Technical_Report.pdf",
         "checkedAt": "2026-12-05",
         "reportedAt": "2026-12-03",
@@ -3559,13 +3559,22 @@
         "snapshot": "Unknown"
       },
       {
-        "text": "MiniMax says its cryptanalysis and repository-audit results came from an internal cybersecurity checkpoint, not the public model, and that it weakened some cybersecurity capabilities in the public release, with a separate Cyber edition planned for approved security research institutions.",
+        "text": "MiniMax's technical report says its cryptanalysis and repository-audit results came from an internal cybersecurity checkpoint, not the public model.",
+        "sourceUrl": "https://github.com/MiniMax-AI/MiniMax-M4/blob/main/docs/MiniMax_M4_Technical_Report.pdf",
+        "checkedAt": "2026-12-05",
+        "reportedAt": "2026-12-03",
+        "evaluatedAt": "Unknown",
+        "effort": "Unknown",
+        "snapshot": "Internal cybersecurity checkpoint"
+      },
+      {
+        "text": "MiniMax says it attenuated some cybersecurity capabilities in the public release and will offer a separate Cyber edition to compliant security research institutions.",
         "sourceUrl": "https://www.minimax.io/blog/m4",
         "checkedAt": "2026-12-05",
         "reportedAt": "2026-12-04",
         "evaluatedAt": "Unknown",
         "effort": "Unknown",
-        "snapshot": "Internal cybersecurity checkpoint"
+        "snapshot": "Unknown"
       }
     ],
     "pageOnly": true,
