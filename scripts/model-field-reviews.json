@@ -3035,13 +3035,37 @@
         "surface": "ChatGPT Work",
         "value": "Announced for Plus, Pro, Enterprise and Edu as part of the 17 November rollout.",
         "sourceUrl": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
-        "checkedAt": "2026-11-18"
+        "checkedAt": "2026-11-18",
+        "qualifiers": [
+          {
+            "text": "Enterprise and Edu: eligible users get access only once their workspace admin enables it.",
+            "sourceUrl": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+            "checkedAt": "2026-12-05"
+          },
+          {
+            "text": "Released as a preview in Work. In a managed workspace, which models a user sees depends on their seat and workspace settings.",
+            "sourceUrl": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+            "checkedAt": "2026-12-05"
+          }
+        ]
       },
       {
         "surface": "Codex",
         "value": "Announced for Plus, Pro, Enterprise and Edu as part of the 17 November rollout.",
         "sourceUrl": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
-        "checkedAt": "2026-11-18"
+        "checkedAt": "2026-11-18",
+        "qualifiers": [
+          {
+            "text": "Enterprise and Edu: eligible users get access only once their workspace admin enables it.",
+            "sourceUrl": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+            "checkedAt": "2026-12-05"
+          },
+          {
+            "text": "Released as a preview in the Codex desktop app. In a managed workspace, which models a user sees depends on their seat and workspace settings.",
+            "sourceUrl": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+            "checkedAt": "2026-12-05"
+          }
+        ]
       },
       {
         "surface": "ChatGPT Chat",
@@ -3052,7 +3076,9 @@
     ],
     "pricingEffective": {
       "date": "2026-11-17",
-      "sourceUrl": "https://openai.com/index/introducing-gpt-6-2-astra-sol/"
+      "sourceUrl": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+      "scope": "the standard API input, cached-input and output rates",
+      "note": "The announcement does not give a date for the cache-write charge."
     },
     "independentResults": {
       "sourceUrl": "https://artificialanalysis.ai/articles/openai-has-the-2-model-in-the-intelligence-index-with-the-release-of-gpt-6-2-astra-and-gpt-6-2-sol",
@@ -3190,13 +3216,37 @@
         "surface": "ChatGPT Work",
         "value": "Announced for Plus, Pro, Enterprise and Edu as part of the 17 November rollout.",
         "sourceUrl": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
-        "checkedAt": "2026-11-18"
+        "checkedAt": "2026-11-18",
+        "qualifiers": [
+          {
+            "text": "Enterprise and Edu: eligible users get access only once their workspace admin enables it.",
+            "sourceUrl": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+            "checkedAt": "2026-12-05"
+          },
+          {
+            "text": "Released as a preview in Work. In a managed workspace, which models a user sees depends on their seat and workspace settings.",
+            "sourceUrl": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+            "checkedAt": "2026-12-05"
+          }
+        ]
       },
       {
         "surface": "Codex",
         "value": "Announced for Plus, Pro, Enterprise and Edu as part of the 17 November rollout.",
         "sourceUrl": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
-        "checkedAt": "2026-11-18"
+        "checkedAt": "2026-11-18",
+        "qualifiers": [
+          {
+            "text": "Enterprise and Edu: eligible users get access only once their workspace admin enables it.",
+            "sourceUrl": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+            "checkedAt": "2026-12-05"
+          },
+          {
+            "text": "Released as a preview in the Codex desktop app. In a managed workspace, which models a user sees depends on their seat and workspace settings.",
+            "sourceUrl": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+            "checkedAt": "2026-12-05"
+          }
+        ]
       },
       {
         "surface": "ChatGPT Chat",
@@ -3207,7 +3257,9 @@
     ],
     "pricingEffective": {
       "date": "2026-11-17",
-      "sourceUrl": "https://openai.com/index/introducing-gpt-6-2-astra-sol/"
+      "sourceUrl": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+      "scope": "the standard API input, cached-input and output rates",
+      "note": "The announcement does not give a date for the cache-write charge."
     },
     "independentResults": {
       "sourceUrl": "https://artificialanalysis.ai/articles/openai-has-the-2-model-in-the-intelligence-index-with-the-release-of-gpt-6-2-astra-and-gpt-6-2-sol",

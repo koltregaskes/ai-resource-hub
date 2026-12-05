@@ -34,6 +34,12 @@ function find(node, predicate) {
   }
 }
 
+function findAll(node, predicate, out = []) {
+  if (predicate(node)) out.push(node);
+  for (const child of node.childNodes ?? []) findAll(child, predicate, out);
+  return out;
+}
+
 const attr = (node, key) => node.attrs?.find(entry => entry.name === key)?.value;
 const text = node => node.value ?? (node.childNodes ?? []).map(text).join('').replace(/\s+/g, ' ');
 
@@ -119,10 +125,29 @@ test('built launch pages show identity, availability, dates and benchmark eviden
       assertEvidence(entry, evidence);
       assert.match(text(entry), /17 November/);
       if (surface === 'ChatGPT Chat') assert.match(text(entry), /Outside/);
-      if (['ChatGPT Work', 'Codex'].includes(surface)) assert.match(text(entry), /Plus, Pro, Enterprise and Edu/);
+      const qualifiers = findAll(entry, node => node.attrs?.some(attr => attr.name === 'data-surface-qualifier'));
+      if (['ChatGPT Work', 'Codex'].includes(surface)) {
+        // Review finding 4: eligibility, admin enablement, preview status and managed-seat scope, each sourced.
+        assert.match(text(entry), /Plus, Pro, Enterprise and Edu/);
+        assert.equal(qualifiers.length, 2);
+        assert.match(text(qualifiers[0]), /Enterprise and Edu: eligible users get access only once their workspace admin enables it/);
+        section(qualifiers[0], 'href', announcement);
+        assert.match(text(qualifiers[1]), /preview/);
+        assert.match(text(qualifiers[1]), /seat and workspace settings/);
+        if (surface === 'Codex') assert.match(text(qualifiers[1]), /Codex desktop app/);
+        section(qualifiers[1], 'href', 'https://help.openai.com/en/articles/6825453-chatgpt-release-notes');
+        for (const [index, item] of evidence.qualifiers.entries()) {
+          assertIsoDate(item.checkedAt);
+          section(qualifiers[index], 'datetime', item.checkedAt);
+        }
+      } else {
+        assert.equal(qualifiers.length, 0);
+      }
     }
     const effective = section(page, 'data-pricing-effective');
-    assert.match(text(effective), /Effective 2026-11-17/);
+    assert.match(text(effective), /Effective 2026-11-17 for the standard API input, cached-input and output rates/);
+    // Review finding 5 note: the launch announcement does not date the cache-write charge.
+    assert.match(text(effective), /does not give a date for the cache-write charge/);
     section(effective, 'href', announcement);
     section(effective, 'datetime', '2026-11-17');
     assert.match(text(section(page, 'data-pricing-source')), /checked/);

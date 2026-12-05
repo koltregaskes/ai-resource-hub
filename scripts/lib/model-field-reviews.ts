@@ -10,9 +10,9 @@ export type ModelFieldReview = {
   pageOnly?: boolean;
   successor?: DatedSource & { id: string; name: string };
   claims?: (DatedSource & { text: string; reportedAt: string; evaluatedAt: string; effort: string; snapshot: string })[];
-  availability?: (DatedSource & { surface: string; value: string })[];
+  availability?: (DatedSource & { surface: string; value: string; qualifiers?: (DatedSource & { text: string })[] })[];
   snapshotStatus?: string;
-  pricingEffective?: { date: string; sourceUrl: string };
+  pricingEffective?: { date: string; sourceUrl: string; scope?: string; note?: string };
   independentResults?: DatedSource;
 };
 
