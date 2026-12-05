@@ -196,7 +196,7 @@ AIRH's existing use of Artificial Analysis and Arena data is being removed in ko
    - `family`, so variants count once;
    - `licence_id` and `licence_url` for openness;
    - a per-lab `catalogue_checked_through` date for the shipping zero rule.
-2. **Epoch:** the ECI download (`eci_scores.csv`) and the companies download, each stored with its download date and file hash. Plus the model-mapping table, and a test that fails on an unmapped frontier model.
+2. **Epoch:** the ECI download (`eci_scores.csv`) and the companies download, each stored with its download date and file hash. Plus the model-mapping table and a test that verifies unmapped frontier models are logged, audited and excluded from scoring.
 3. **OpenRouter:** the Data API rankings collector, which keeps the response metadata and skips cleanly with no key.
 4. **Scorer:** a pure function from inputs to scores, with unit tests for:
    - every formula, and every edge case above (all-zero, leader ≤ floor, no eligible models, invalid input);
