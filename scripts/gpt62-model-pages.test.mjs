@@ -4,8 +4,8 @@ import { readFileSync } from 'node:fs';
 import { parse } from 'parse5';
 
 const expected = new Map([
-  ['gpt-6.2-astra', { prices: [8, 40, 0.4], cutoff: '2026-05-18', write: 10, claim: /6\.2 percentage-point improvement over GPT-6 Astra/ }],
-  ['gpt-6.2-sol', { prices: [2, 10, 0.1], cutoff: '2026-06-01', write: 2.5, claim: /5\.3-point improvement over GPT-6\.1 Sol/ }],
+  ['gpt-6.2-astra', { prices: [8, 40, 0.4], cutoff: '2026-05-18', write: 10, claim: /6\.2 percentage-point improvement over GPT-6 Astra/, ultrafast: /Pro 500 subscribers\. Pro 200 subscribers are getting Ultrafast starting with GPT-6\.2 Sol; the announcement gives no date for this model/ }],
+  ['gpt-6.2-sol', { prices: [2, 10, 0.1], cutoff: '2026-06-01', write: 2.5, claim: /5\.3-point improvement over GPT-6\.1 Sol/, ultrafast: /Pro 500 subscribers, and to Pro 200 subscribers, for whom Ultrafast starts with this model/ }],
   ['gpt-6.1-sol', { prices: [2, 10, 0.1], successor: 'gpt-6.2-sol' }],
   ['gpt-6-astra', { prices: [10, 50, 1], successor: 'gpt-6.2-astra' }],
 ]);
@@ -129,19 +129,31 @@ test('built launch pages show identity, availability, dates and benchmark eviden
       if (['ChatGPT Work', 'Codex'].includes(surface)) {
         // Review finding 4: eligibility, admin enablement, preview status and managed-seat scope, each sourced.
         assert.match(text(entry), /Plus, Pro, Enterprise and Edu/);
-        assert.equal(qualifiers.length, 2);
+        assert.equal(qualifiers.length, 3);
         assert.match(text(qualifiers[0]), /Enterprise and Edu: eligible users get access only once their workspace admin enables it/);
         section(qualifiers[0], 'href', announcement);
-        assert.match(text(qualifiers[1]), /preview/);
         assert.match(text(qualifiers[1]), /seat and workspace settings/);
-        if (surface === 'Codex') assert.match(text(qualifiers[1]), /Codex desktop app/);
-        section(qualifiers[1], 'href', 'https://help.openai.com/en/articles/6825453-chatgpt-release-notes');
-        for (const [index, item] of evidence.qualifiers.entries()) {
-          assertIsoDate(item.checkedAt);
-          section(qualifiers[index], 'datetime', item.checkedAt);
+        if (surface === 'Codex') {
+          assert.match(text(qualifiers[1]), /preview in the Codex desktop app/);
+        } else {
+          // Grok note 2: pin the Work sentence and keep the Codex wording off the Work row.
+          assert.match(text(qualifiers[1]), /preview in Work/);
+          assert.doesNotMatch(text(qualifiers[1]), /Codex desktop/);
         }
+        section(qualifiers[1], 'href', 'https://help.openai.com/en/articles/6825453-chatgpt-release-notes');
+        // Grok note 1: the Ultrafast split by plan, from the announcement.
+        assert.match(text(qualifiers[2]), facts.ultrafast);
+        section(qualifiers[2], 'href', announcement);
+      } else if (surface === 'API') {
+        assert.equal(qualifiers.length, 1);
+        assert.match(text(qualifiers[0]), /Ultrafast is available for this model in the API at launch/);
+        section(qualifiers[0], 'href', announcement);
       } else {
         assert.equal(qualifiers.length, 0);
+      }
+      for (const [index, item] of (evidence.qualifiers ?? []).entries()) {
+        assertIsoDate(item.checkedAt);
+        section(qualifiers[index], 'datetime', item.checkedAt);
       }
     }
     const effective = section(page, 'data-pricing-effective');

@@ -3029,7 +3029,14 @@
         "surface": "API",
         "value": "Available from 17 November 2026.",
         "sourceUrl": "https://developers.openai.com/api/docs/changelog",
-        "checkedAt": "2026-11-17"
+        "checkedAt": "2026-11-17",
+        "qualifiers": [
+          {
+            "text": "Ultrafast is available for this model in the API at launch.",
+            "sourceUrl": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+            "checkedAt": "2026-12-05"
+          }
+        ]
       },
       {
         "surface": "ChatGPT Work",
@@ -3045,6 +3052,11 @@
           {
             "text": "Released as a preview in Work. In a managed workspace, which models a user sees depends on their seat and workspace settings.",
             "sourceUrl": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+            "checkedAt": "2026-12-05"
+          },
+          {
+            "text": "Ultrafast: available with this model to Pro 500 subscribers. Pro 200 subscribers are getting Ultrafast starting with GPT-6.2 Sol; the announcement gives no date for this model.",
+            "sourceUrl": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
             "checkedAt": "2026-12-05"
           }
         ]
@@ -3063,6 +3075,11 @@
           {
             "text": "Released as a preview in the Codex desktop app. In a managed workspace, which models a user sees depends on their seat and workspace settings.",
             "sourceUrl": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+            "checkedAt": "2026-12-05"
+          },
+          {
+            "text": "Ultrafast: available with this model to Pro 500 subscribers. Pro 200 subscribers are getting Ultrafast starting with GPT-6.2 Sol; the announcement gives no date for this model.",
+            "sourceUrl": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
             "checkedAt": "2026-12-05"
           }
         ]
@@ -3210,7 +3227,14 @@
         "surface": "API",
         "value": "Available from 17 November 2026.",
         "sourceUrl": "https://developers.openai.com/api/docs/changelog",
-        "checkedAt": "2026-11-17"
+        "checkedAt": "2026-11-17",
+        "qualifiers": [
+          {
+            "text": "Ultrafast is available for this model in the API at launch.",
+            "sourceUrl": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+            "checkedAt": "2026-12-05"
+          }
+        ]
       },
       {
         "surface": "ChatGPT Work",
@@ -3226,6 +3250,11 @@
           {
             "text": "Released as a preview in Work. In a managed workspace, which models a user sees depends on their seat and workspace settings.",
             "sourceUrl": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+            "checkedAt": "2026-12-05"
+          },
+          {
+            "text": "Ultrafast: available with this model to Pro 500 subscribers, and to Pro 200 subscribers, for whom Ultrafast starts with this model.",
+            "sourceUrl": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
             "checkedAt": "2026-12-05"
           }
         ]
@@ -3244,6 +3273,11 @@
           {
             "text": "Released as a preview in the Codex desktop app. In a managed workspace, which models a user sees depends on their seat and workspace settings.",
             "sourceUrl": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+            "checkedAt": "2026-12-05"
+          },
+          {
+            "text": "Ultrafast: available with this model to Pro 500 subscribers, and to Pro 200 subscribers, for whom Ultrafast starts with this model.",
+            "sourceUrl": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
             "checkedAt": "2026-12-05"
           }
         ]
