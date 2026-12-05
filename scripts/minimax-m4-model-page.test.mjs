@@ -46,7 +46,11 @@ test('M4 and M3 evidence comes only from MiniMax pages, with unknowns left unver
 });
 
 test('built M4 page labels the claims as MiniMax\'s and links independent results', () => {
-  const page = parse(builtPage('minimax-m4'));
+  const html = builtPage('minimax-m4');
+  // /models/[id] redirects to the 404 page when the catalogue (data/pg-cache/models.json) has no row for the id;
+  // the stub has no lang and no <main>. The minimax-m4 row arrives with main's 3 Dec 2026 data refresh.
+  assert.match(html, /<main[\s>]/, 'M4 page is a redirect stub: no minimax-m4 row in data/pg-cache/models.json on this base');
+  const page = parse(html);
   const claims = section(page, 'aria-label', 'Vendor claims');
   assert.match(text(claims), /MiniMax's claims/);
   assert.match(text(claims), /not independently confirmed/);
