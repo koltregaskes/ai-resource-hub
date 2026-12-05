@@ -8,18 +8,18 @@ These files exist for people who prefer reading GitHub directly. They are rebuil
 
 | Metric | Value |
 | --- | --- |
-| Generated | 05 Dec 2026, 19:02 UTC |
+| Generated | 05 Dec 2026, 20:02 UTC |
 | Providers tracked | 40 |
 | Public models | 188 |
-| Active models | 124 |
-| Tracking models | 61 |
+| Active models | 123 |
+| Tracking models | 62 |
 | Preview models | 3 |
 | Benchmarks | 34 |
 | News items in cache | 72 |
 | Release-desk entries | 72 |
 | Configured news sources | 14 |
 | Availability rules | 4 |
-| Latest visible refresh | 05 Dec 2026, 19:02 UTC |
+| Latest visible refresh | 05 Dec 2026, 20:02 UTC |
 | Current evaluated composite leader | GPT-5.2 (52.1) |
 | Latest tracked release | Muse Wonder (12 Oct 2026) |
 

@@ -1,6 +1,6 @@
 # Provider Coverage Snapshot
 
-Generated: 05 Dec 2026, 19:02 UTC
+Generated: 05 Dec 2026, 20:02 UTC
 
 This table shows how much of each provider's public model surface is currently represented in the site cache.
 
@@ -10,12 +10,12 @@ This table shows how much of each provider's public model surface is currently r
 | Google | 13 | 7 | 1 | Gemini Omni 1.2 Flash (5 Nov 2026) | [status](https://status.cloud.google.com) | [docs](https://ai.google.dev/gemini-api/docs/models) |
 | Anthropic | 12 | 7 | 1 | Claude Opus 5 (24 Jul 2026) | [status](https://status.claude.com) | [docs](https://docs.anthropic.com) |
 | Meta | 6 | 1 | 1 | Muse Ember (9 Nov 2026) | n/a | [docs](https://llama.meta.com/docs) |
-| Mistral | 4 | 5 | 0 | Pixtral Large 2502 (Unknown) | [status](https://status.mistral.ai) | [docs](https://docs.mistral.ai) |
 | Amazon | 4 | 2 | 0 | Amazon Ergo (Unknown) | [status](https://health.aws.amazon.com) | [docs](https://docs.aws.amazon.com/bedrock) |
 | Cohere | 4 | 1 | 0 | n/a | [status](https://status.cohere.com) | [docs](https://docs.cohere.com) |
 | Black Forest Labs | 4 | 0 | 0 | n/a | n/a | n/a |
 | Stability AI | 4 | 0 | 0 | n/a | n/a | [docs](https://platform.stability.ai/docs) |
 | Alibaba | 3 | 7 | 0 | Qwen 3.6 Plus (2 Apr 2026) | n/a | [docs](https://help.aliyun.com/zh/model-studio/model-pricing) |
+| Mistral | 3 | 6 | 0 | Pixtral Large 2502 (Unknown) | [status](https://status.mistral.ai) | [docs](https://docs.mistral.ai) |
 | DeepSeek | 3 | 2 | 0 | DeepSeek V4.1 Flash (Unknown) | [status](https://status.deepseek.com) | [docs](https://api-docs.deepseek.com) |
 | Deepgram | 3 | 0 | 0 | n/a | [status](https://status.deepgram.com) | [docs](https://developers.deepgram.com) |
 | ElevenLabs | 3 | 0 | 0 | n/a | [status](https://status.elevenlabs.io) | [docs](https://elevenlabs.io/docs) |

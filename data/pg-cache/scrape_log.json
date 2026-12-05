@@ -5,8 +5,8 @@
     "status": "success",
     "models_updated": 1025,
     "error_message": null,
-    "started_at": "2026-12-05 19:02:27",
-    "finished_at": "2026-12-05 19:02:27"
+    "started_at": "2026-12-05 20:02:13",
+    "finished_at": "2026-12-05 20:02:13"
   },
   {
     "id": 9,
@@ -14,8 +14,8 @@
     "status": "error",
     "models_updated": 72,
     "error_message": "VentureBeat: HTTP 429: Too Many Requests",
-    "started_at": "2026-12-05 19:02:22",
-    "finished_at": "2026-12-05 19:02:22"
+    "started_at": "2026-12-05 20:02:10",
+    "finished_at": "2026-12-05 20:02:10"
   },
   {
     "id": 7,
@@ -23,17 +23,17 @@
     "status": "computed",
     "models_updated": 49,
     "error_message": null,
-    "started_at": "2026-12-05 19:02:10",
-    "finished_at": "2026-12-05 19:02:10"
+    "started_at": "2026-12-05 20:02:00",
+    "finished_at": "2026-12-05 20:02:00"
   },
   {
     "id": 8,
     "scraper": "registry:normalise-status",
     "status": "success",
-    "models_updated": 144,
+    "models_updated": 145,
     "error_message": null,
-    "started_at": "2026-12-05 19:02:10",
-    "finished_at": "2026-12-05 19:02:10"
+    "started_at": "2026-12-05 20:02:00",
+    "finished_at": "2026-12-05 20:02:00"
   },
   {
     "id": 5,
@@ -41,8 +41,8 @@
     "status": "success",
     "models_updated": 0,
     "error_message": null,
-    "started_at": "2026-12-05 19:02:09",
-    "finished_at": "2026-12-05 19:02:09"
+    "started_at": "2026-12-05 20:01:59",
+    "finished_at": "2026-12-05 20:01:59"
   },
   {
     "id": 6,
@@ -50,26 +50,8 @@
     "status": "fallback",
     "models_updated": 0,
     "error_message": null,
-    "started_at": "2026-12-05 19:02:09",
-    "finished_at": "2026-12-05 19:02:09"
-  },
-  {
-    "id": 4,
-    "scraper": "pricing:validator",
-    "status": "success",
-    "models_updated": 0,
-    "error_message": null,
-    "started_at": "2026-12-05 19:02:08",
-    "finished_at": "2026-12-05 19:02:08"
-  },
-  {
-    "id": 2,
-    "scraper": "pricing:openrouter",
-    "status": "success",
-    "models_updated": 255,
-    "error_message": null,
-    "started_at": "2026-12-05 19:02:07",
-    "finished_at": "2026-12-05 19:02:07"
+    "started_at": "2026-12-05 20:01:59",
+    "finished_at": "2026-12-05 20:01:59"
   },
   {
     "id": 3,
@@ -77,8 +59,17 @@
     "status": "success",
     "models_updated": 0,
     "error_message": null,
-    "started_at": "2026-12-05 19:02:07",
-    "finished_at": "2026-12-05 19:02:07"
+    "started_at": "2026-12-05 20:01:58",
+    "finished_at": "2026-12-05 20:01:58"
+  },
+  {
+    "id": 4,
+    "scraper": "pricing:validator",
+    "status": "success",
+    "models_updated": 0,
+    "error_message": null,
+    "started_at": "2026-12-05 20:01:58",
+    "finished_at": "2026-12-05 20:01:58"
   },
   {
     "id": 1,
@@ -86,7 +77,16 @@
     "status": "success",
     "models_updated": 77,
     "error_message": null,
-    "started_at": "2026-12-05 19:02:06",
-    "finished_at": "2026-12-05 19:02:06"
+    "started_at": "2026-12-05 20:01:57",
+    "finished_at": "2026-12-05 20:01:57"
+  },
+  {
+    "id": 2,
+    "scraper": "pricing:openrouter",
+    "status": "success",
+    "models_updated": 250,
+    "error_message": null,
+    "started_at": "2026-12-05 20:01:57",
+    "finished_at": "2026-12-05 20:01:57"
   }
 ]
