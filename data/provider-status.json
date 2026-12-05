@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T23:55:13.176Z",
+  "generatedAt": "2026-12-05T01:02:06.985Z",
   "providers": [
     {
       "id": "fireworks",
@@ -12,7 +12,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-04T23:55:13.171Z",
+      "lastCheckedAt": "2026-12-05T01:02:06.979Z",
       "overallStatus": "major_outage",
       "overallLabel": "Partial outage",
       "summary": "Official provider status page reports: Partial outage.",
@@ -100,7 +100,7 @@
       "sourceLabel": "Official status API",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-04T23:55:10.226Z",
+      "lastCheckedAt": "2026-12-05T01:02:05.492Z",
       "overallStatus": "degraded",
       "overallLabel": "Partial System Degradation",
       "summary": "2 active incidents across 25 tracked components.",
@@ -135,12 +135,12 @@
         {
           "id": "01M91KSA0G2CSC3N9HSRBXSWJC",
           "title": "Elevated error rates in the Agents API",
-          "status": "investigating",
+          "status": "monitoring",
           "impact": "minor",
           "startedAt": "2026-12-04T22:46:18.000Z",
-          "updatedAt": "2026-12-04T23:47:18.000Z",
+          "updatedAt": "2026-12-05T00:29:23.000Z",
           "resolvedAt": null,
-          "summary": "We’re continuing to investigate elevated error rates in the Agents API. We’ll update as we know more."
+          "summary": "We’ve applied a mitigation and error rates in the Agents API have decreased. We’re monitoring to make sure the improvement holds."
         },
         {
           "id": "01M917EE0Y1DMFPWYC5PNV4KP1",
@@ -157,12 +157,12 @@
         {
           "id": "01M91KSA0G2CSC3N9HSRBXSWJC",
           "title": "Elevated error rates in the Agents API",
-          "status": "investigating",
+          "status": "monitoring",
           "impact": "minor",
           "startedAt": "2026-12-04T22:46:18.000Z",
-          "updatedAt": "2026-12-04T23:47:18.000Z",
+          "updatedAt": "2026-12-05T00:29:23.000Z",
           "resolvedAt": null,
-          "summary": "We’re continuing to investigate elevated error rates in the Agents API. We’ll update as we know more."
+          "summary": "We’ve applied a mitigation and error rates in the Agents API have decreased. We’re monitoring to make sure the improvement holds."
         },
         {
           "id": "01M917EE0Y1DMFPWYC5PNV4KP1",
@@ -207,7 +207,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-04T23:55:11.378Z",
+      "lastCheckedAt": "2026-12-05T01:02:06.324Z",
       "overallStatus": "maintenance",
       "overallLabel": "Under maintenance",
       "summary": "Official provider status page reports: Under maintenance.",
@@ -227,7 +227,7 @@
       "sourceLabel": "Official status API",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-04T23:55:10.182Z",
+      "lastCheckedAt": "2026-12-05T01:02:05.476Z",
       "overallStatus": "operational",
       "overallLabel": "All Systems Operational",
       "summary": "No active incidents across 10 tracked components.",
@@ -317,7 +317,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-04T23:55:11.178Z",
+      "lastCheckedAt": "2026-12-05T01:02:06.721Z",
       "overallStatus": "operational",
       "overallLabel": "All systems operational",
       "summary": "Official provider status page reports all systems operational.",
@@ -337,7 +337,7 @@
       "sourceLabel": "Official incident feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-04T23:55:10.525Z",
+      "lastCheckedAt": "2026-12-05T01:02:05.641Z",
       "overallStatus": "operational",
       "overallLabel": "No active Gemini or Vertex AI incidents",
       "summary": "Filtered from the official Google Cloud public incident feed.",
@@ -384,7 +384,7 @@
       "overallStatus": "unknown",
       "overallLabel": "Status unavailable",
       "summary": null,
-      "notes": "HTTP 404 for https://status.deepseek.com/api/v2/summary.json",
+      "notes": "HTTP 404 for https://status.deepseek.com/api/v2/incidents.json",
       "components": [],
       "activeIncidents": [],
       "recentIncidents": []
