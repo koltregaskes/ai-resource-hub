@@ -3431,5 +3431,244 @@
       "checkedAt": "2026-11-18"
     },
     "pageOnly": true
+  },
+  {
+    "id": "minimax-m4",
+    "summary": "MiniMax's new flagship, offered through its own API, M Plan and MiniMax Code. MiniMax itself says a gap to the strongest proprietary models remains; the benchmark figures below are its own and are not Hub rankings.",
+    "fields": {
+      "name": {
+        "value": "MiniMax M4",
+        "verification": "verified",
+        "sourceUrl": "https://platform.minimax.io/docs/guides/text-generation",
+        "checkedAt": "2026-12-05"
+      },
+      "providerId": {
+        "value": "minimax",
+        "verification": "verified",
+        "sourceUrl": "https://platform.minimax.io/docs/guides/text-generation",
+        "checkedAt": "2026-12-05"
+      },
+      "apiId": {
+        "value": "MiniMax-M4",
+        "verification": "verified",
+        "sourceUrl": "https://platform.minimax.io/docs/guides/text-generation",
+        "checkedAt": "2026-12-05"
+      },
+      "released": {
+        "value": "2026-12-03",
+        "verification": "verified",
+        "sourceUrl": "https://platform.minimax.io/docs/release-notes/models",
+        "checkedAt": "2026-12-05",
+        "reason": "Date-only entry in MiniMax's model release notes; no release time is published, and the M4 blog page's metadata gives 4 December 2026."
+      },
+      "contextWindow": {
+        "value": 1000000,
+        "verification": "verified",
+        "sourceUrl": "https://platform.minimax.io/docs/guides/text-generation",
+        "checkedAt": "2026-12-05"
+      },
+      "maxOutput": {
+        "value": null,
+        "verification": "unverified",
+        "sourceUrl": "https://platform.minimax.io/docs/guides/text-generation",
+        "checkedAt": "2026-12-05",
+        "reason": "No maximum output is stated on the model guide."
+      },
+      "modality": {
+        "value": null,
+        "verification": "unverified",
+        "sourceUrl": "https://platform.minimax.io/docs/guides/text-generation",
+        "checkedAt": "2026-12-05",
+        "reason": "MiniMax describes M4 as natively multimodal but its API guide does not list supported input and output types."
+      },
+      "openSource": {
+        "value": false,
+        "verification": "verified",
+        "sourceUrl": "https://www.minimax.io/blog/m4",
+        "checkedAt": "2026-12-05",
+        "reason": "Weights not yet published. MiniMax says it will release them after internal and third-party safety evaluations and hopes to do so within a few weeks; no date or licence is given."
+      },
+      "apiAvailable": {
+        "value": true,
+        "verification": "verified",
+        "sourceUrl": "https://platform.minimax.io/docs/guides/text-generation",
+        "checkedAt": "2026-12-05"
+      },
+      "category": {
+        "value": "llm",
+        "verification": "verified",
+        "sourceUrl": "https://platform.minimax.io/docs/guides/text-generation",
+        "checkedAt": "2026-12-05"
+      },
+      "inputPrice": {
+        "value": 0.8,
+        "verification": "verified",
+        "sourceUrl": "https://platform.minimax.io/docs/pricing/overview",
+        "checkedAt": "2026-12-05",
+        "reason": "Standard uncached input."
+      },
+      "outputPrice": {
+        "value": 3.1,
+        "verification": "verified",
+        "sourceUrl": "https://platform.minimax.io/docs/pricing/overview",
+        "checkedAt": "2026-12-05"
+      },
+      "cachedInputPrice": {
+        "value": 0.05,
+        "verification": "verified",
+        "sourceUrl": "https://platform.minimax.io/docs/pricing/overview",
+        "checkedAt": "2026-12-05",
+        "reason": "Cached reads."
+      },
+      "currency": {
+        "value": "USD",
+        "verification": "verified",
+        "sourceUrl": "https://platform.minimax.io/docs/pricing/overview",
+        "checkedAt": "2026-12-05"
+      },
+      "pricingUnit": {
+        "value": "per 1M tokens",
+        "verification": "verified",
+        "sourceUrl": "https://platform.minimax.io/docs/pricing/overview",
+        "checkedAt": "2026-12-05"
+      },
+      "pricingConditions": {
+        "value": "Standard rates for MiniMax-M4. MiniMax's pricing page shows no long-context or priority tier for M4. Cache writes, tools and taxes are not covered here.",
+        "verification": "verified",
+        "sourceUrl": "https://platform.minimax.io/docs/pricing/overview",
+        "checkedAt": "2026-12-05"
+      }
+    },
+    "claims": [
+      {
+        "text": "On FrontierCode-AA 2.0, MiniMax reports 33.0 for M4, against 28.2 for the best open-weight model it compared and 44.4 to 48.8 for the proprietary models it compared.",
+        "sourceUrl": "https://github.com/MiniMax-AI/MiniMax-M4/blob/main/docs/MiniMax_M4_Technical_Report.pdf",
+        "checkedAt": "2026-12-05",
+        "reportedAt": "2026-12-03",
+        "evaluatedAt": "Unknown",
+        "effort": "Max",
+        "snapshot": "Unknown"
+      },
+      {
+        "text": "MiniMax reports the highest score among the open-weight models it compared on 27 of the 30 benchmarks in its technical report table.",
+        "sourceUrl": "https://github.com/MiniMax-AI/MiniMax-M4/blob/main/docs/MiniMax_M4_Technical_Report.pdf",
+        "checkedAt": "2026-12-05",
+        "reportedAt": "2026-12-03",
+        "evaluatedAt": "Unknown",
+        "effort": "Max",
+        "snapshot": "Unknown"
+      },
+      {
+        "text": "MiniMax says its cryptanalysis and repository-audit results came from an internal cybersecurity checkpoint, not the public model, and that it weakened some cybersecurity capabilities in the public release, with a separate Cyber edition planned for approved security research institutions.",
+        "sourceUrl": "https://www.minimax.io/blog/m4",
+        "checkedAt": "2026-12-05",
+        "reportedAt": "2026-12-04",
+        "evaluatedAt": "Unknown",
+        "effort": "Unknown",
+        "snapshot": "Internal cybersecurity checkpoint"
+      }
+    ],
+    "pageOnly": true,
+    "snapshotStatus": "Unknown",
+    "availability": [
+      {
+        "surface": "API",
+        "value": "Model ID MiniMax-M4, with adjustable effort (low to max; thinking cannot be turned off).",
+        "sourceUrl": "https://platform.minimax.io/docs/guides/text-generation",
+        "checkedAt": "2026-12-05"
+      },
+      {
+        "surface": "M Plan",
+        "value": "Listed by MiniMax as a way to use M4.",
+        "sourceUrl": "https://code.minimax.io/tools/minimax-m4",
+        "checkedAt": "2026-12-05"
+      },
+      {
+        "surface": "MiniMax Code",
+        "value": "Listed by MiniMax as a way to use M4.",
+        "sourceUrl": "https://code.minimax.io/tools/minimax-m4",
+        "checkedAt": "2026-12-05"
+      },
+      {
+        "surface": "Open weights",
+        "value": "Not yet released; promised after safety evaluations, no date.",
+        "sourceUrl": "https://www.minimax.io/blog/m4",
+        "checkedAt": "2026-12-05"
+      }
+    ],
+    "independentResults": {
+      "sourceUrl": "https://artificialanalysis.ai/models/minimax-m4",
+      "checkedAt": "2026-12-05"
+    }
+  },
+  {
+    "id": "minimax-m3",
+    "summary": "This page keeps MiniMax M3's own published prices, now listed by MiniMax under legacy models. The successor link points to the newer release without attributing its results to M3.",
+    "successor": {
+      "id": "minimax-m4",
+      "name": "MiniMax M4",
+      "sourceUrl": "https://platform.minimax.io/docs/release-notes/models",
+      "checkedAt": "2026-12-05"
+    },
+    "fields": {
+      "name": {
+        "value": "MiniMax M3",
+        "verification": "verified",
+        "sourceUrl": "https://platform.minimax.io/docs/guides/text-generation",
+        "checkedAt": "2026-12-05"
+      },
+      "providerId": {
+        "value": "minimax",
+        "verification": "verified",
+        "sourceUrl": "https://platform.minimax.io/docs/guides/text-generation",
+        "checkedAt": "2026-12-05"
+      },
+      "contextWindow": {
+        "value": 1000000,
+        "verification": "verified",
+        "sourceUrl": "https://platform.minimax.io/docs/guides/text-generation",
+        "checkedAt": "2026-12-05"
+      },
+      "inputPrice": {
+        "value": 0.3,
+        "verification": "verified",
+        "sourceUrl": "https://platform.minimax.io/docs/pricing/overview",
+        "checkedAt": "2026-12-05",
+        "reason": "Standard tier, up to 512k input tokens, after the permanent 50% discount MiniMax shows (list $0.60)."
+      },
+      "outputPrice": {
+        "value": 1.2,
+        "verification": "verified",
+        "sourceUrl": "https://platform.minimax.io/docs/pricing/overview",
+        "checkedAt": "2026-12-05",
+        "reason": "Standard tier, up to 512k input tokens, after the permanent 50% discount (list $2.40)."
+      },
+      "cachedInputPrice": {
+        "value": 0.06,
+        "verification": "verified",
+        "sourceUrl": "https://platform.minimax.io/docs/pricing/overview",
+        "checkedAt": "2026-12-05",
+        "reason": "Cached reads, same scope (list $0.12)."
+      },
+      "currency": {
+        "value": "USD",
+        "verification": "verified",
+        "sourceUrl": "https://platform.minimax.io/docs/pricing/overview",
+        "checkedAt": "2026-12-05"
+      },
+      "pricingUnit": {
+        "value": "per 1M tokens",
+        "verification": "verified",
+        "sourceUrl": "https://platform.minimax.io/docs/pricing/overview",
+        "checkedAt": "2026-12-05"
+      },
+      "pricingConditions": {
+        "value": "Listed under legacy models. Requests above 512k input tokens cost twice these rates; the Priority tier costs 1.5 times Standard.",
+        "verification": "verified",
+        "sourceUrl": "https://platform.minimax.io/docs/pricing/overview",
+        "checkedAt": "2026-12-05"
+      }
+    },
+    "pageOnly": true
   }
 ]

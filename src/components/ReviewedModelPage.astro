@@ -6,6 +6,8 @@ interface Props { review: ModelFieldReview; discoveryName: string; }
 const { review, discoveryName } = Astro.props;
 const confirmed = review.fields.name.verification === 'verified';
 const name = confirmed ? String(review.fields.name.value) : discoveryName;
+// The vendor that published the claims, successor notice and launch pricing on this page.
+const vendor = getProviderById(String(review.fields.providerId?.value ?? ''))?.name ?? 'The vendor';
 const labels: Record<string, string> = {
   name: 'Model name',
   providerId: 'Provider',
@@ -59,7 +61,7 @@ function display(key: string, value: FieldEvidence['value']) {
     <a href={import.meta.env.BASE_URL + 'models/'}>All models</a>
     <h1 class="text-3xl font-bold mt-4 mb-4">{name}</h1>
     {review.summary && <p class="mb-4">{review.summary}</p>}
-    {review.successor && <p class="mb-4" data-model-successor>Successor: <a href={import.meta.env.BASE_URL + 'models/' + review.successor.id + '/'}>{review.successor.name}</a>. <a href={review.successor.sourceUrl}>OpenAI announcement</a> (checked <time datetime={review.successor.checkedAt}>{review.successor.checkedAt}</time>). Retirement status is separate.</p>}
+    {review.successor && <p class="mb-4" data-model-successor>Successor: <a href={import.meta.env.BASE_URL + 'models/' + review.successor.id + '/'}>{review.successor.name}</a>. <a href={review.successor.sourceUrl}>{vendor} announcement</a> (checked <time datetime={review.successor.checkedAt}>{review.successor.checkedAt}</time>). Retirement status is separate.</p>}
     <p class="mb-4">{confirmed ? 'Vendor-confirmed model.' : 'Discovery only. This exact model has not been verified from a readable vendor page.'}</p>
     {review.fields.status?.value === 'retired' && <p class="mb-4">Retired model. Its replacement's specifications and prices are not attributed to this release.</p>}
     <section class="mb-8" aria-labelledby="model-specifications">
@@ -105,7 +107,7 @@ function display(key: string, value: FieldEvidence['value']) {
         </div>)}
       </dl>
       <p class="mt-2 text-sm" data-pricing-source><a href={priceSource.sourceUrl}>Vendor source for pricing unless cited individually</a> (checked <time datetime={priceSource.checkedAt}>{priceSource.checkedAt}</time>)</p>
-      {review.pricingEffective && <p class="mt-1 text-sm" data-pricing-effective>Effective <time datetime={review.pricingEffective.date}>{review.pricingEffective.date}</time>{review.pricingEffective.scope && <> for {review.pricingEffective.scope}</>} according to <a href={review.pricingEffective.sourceUrl}>OpenAI's launch announcement</a>.{review.pricingEffective.note && <> {review.pricingEffective.note}</>}</p>}
+      {review.pricingEffective && <p class="mt-1 text-sm" data-pricing-effective>Effective <time datetime={review.pricingEffective.date}>{review.pricingEffective.date}</time>{review.pricingEffective.scope && <> for {review.pricingEffective.scope}</>} according to <a href={review.pricingEffective.sourceUrl}>{vendor}'s launch announcement</a>.{review.pricingEffective.note && <> {review.pricingEffective.note}</>}</p>}
     </section>}
     {review.availability && <section class="mb-8" aria-labelledby="model-availability">
       <h2 id="model-availability" class="text-xl font-semibold mb-3">Availability</h2>
@@ -123,10 +125,10 @@ function display(key: string, value: FieldEvidence['value']) {
     <p class="mb-4">No score yet. No benchmark result was verified in this catalogue review.</p>
     {review.independentResults && <p class="mb-4" data-independent-results>Independent results: <a href={review.independentResults.sourceUrl}>See Artificial Analysis</a> (checked <time datetime={review.independentResults.checkedAt}>{review.independentResults.checkedAt}</time>).</p>}
     {review.claims && review.claims.length > 0 && <section aria-label="Vendor claims">
-      <h2 class="text-xl font-semibold mb-2">OpenAI's claims</h2>
+      <h2 class="text-xl font-semibold mb-2">{vendor}'s claims</h2>
       <p class="mb-2">These are vendor-reported comparisons, not independently confirmed results or Hub rankings.</p>
       <ul class="list-disc pl-6 space-y-2">{review.claims.map(claim => <li data-vendor-claim>
-        OpenAI's claim: {claim.text} <a href={claim.sourceUrl}>Source</a> (reported <time datetime={claim.reportedAt}>{claim.reportedAt}</time>, checked <time datetime={claim.checkedAt}>{claim.checkedAt}</time>).
+        {vendor}'s claim: {claim.text} <a href={claim.sourceUrl}>Source</a> (reported <time datetime={claim.reportedAt}>{claim.reportedAt}</time>, checked <time datetime={claim.checkedAt}>{claim.checkedAt}</time>).
         <p class="text-sm">Evaluation date: {claim.evaluatedAt}. Reasoning effort: {claim.effort}. Model snapshot: {claim.snapshot}.</p>
       </li>)}</ul>
     </section>}
