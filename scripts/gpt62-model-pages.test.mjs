@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { parse } from 'parse5';
 
 const expected = new Map([
-  ['gpt-6.2-astra', { prices: [8, 40, 0.4], cutoff: '2026-05-18', write: 10, claim: /6\.2 percentage-point improvement over GPT-6 Astra/, ultrafast: /Pro 500 subscribers\. Pro 200 subscribers are getting Ultrafast starting with GPT-6\.2 Sol; the announcement gives no date for this model/ }],
+  ['gpt-6.2-astra', { prices: [8, 40, 0.4], cutoff: '2026-05-18', write: 10, claim: /6\.2 percentage-point improvement over GPT-6 Astra/, ultrafast: /Pro 500 subscribers\. Pro 200 subscribers are getting Ultrafast starting with GPT-6\.2 Sol; the announcement gives no date for Pro 200 Ultrafast on this model/ }],
   ['gpt-6.2-sol', { prices: [2, 10, 0.1], cutoff: '2026-06-01', write: 2.5, claim: /5\.3-point improvement over GPT-6\.1 Sol/, ultrafast: /Pro 500 subscribers, and to Pro 200 subscribers, for whom Ultrafast starts with this model/ }],
   ['gpt-6.1-sol', { prices: [2, 10, 0.1], successor: 'gpt-6.2-sol' }],
   ['gpt-6-astra', { prices: [10, 50, 1], successor: 'gpt-6.2-astra' }],
