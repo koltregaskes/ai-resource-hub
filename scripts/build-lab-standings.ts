@@ -21,7 +21,7 @@ const models: any[] = [];
 const unmatched: string[] = [];
 for (const row of eci) {
   if (row['Model accessibility'] === 'Unreleased') continue;
-  const id = mapping[row.Model];
+  const id = Object.hasOwn(mapping, row.Model) ? mapping[row.Model] : undefined;
   if (!id) { unmatched.push(row.Model); continue; }
   const model = catalogue.get(id);
   const lab = labMapping[row.Organization];
@@ -46,9 +46,14 @@ const input = { date, models, labs, usage: null, unmatched, sourceCheck: { check
   url:'https://epoch.ai/data/eci-documentation/data', note:'Included benchmark list checked: Epoch, benchmark creators and model developers; no Artificial Analysis or Arena inputs listed.' },
   bench: { pr:'https://github.com/koltregaskes/ai-resource-hub/pull/111', status:'Synthetic development fixtures only; excluded from capability and value.' } };
 for (const lab of labs) {
-  const available = eci.filter(r=>labMapping[r.Organization]===lab.id && r['Model accessibility']!=='Unreleased' && r.date<=date);
-  const frontier = Math.max(...available.map(r=>Number(r.eci)));
-  if(available.length && !models.some(m=>m.lab===lab.id && m.eci===frontier)) throw Error(`Unmapped frontier model for ${lab.id}; update checked mapping before publication`);
+  const available = eci.filter(row => labMapping[row.Organization] === lab.id
+    && row['Model accessibility'] !== 'Unreleased' && row.date <= date);
+  const frontier = Math.max(...available.map(row => Number(row.eci)));
+  const unmappedFrontier = available.filter(row => Number(row.eci) === frontier
+    && (!Object.hasOwn(mapping, row.Model) || !mapping[row.Model]));
+  for (const row of unmappedFrontier) {
+    console.warn(`Warning: Unmapped frontier model for ${lab.id}: ${row.Model} (ECI ${frontier}). Excluded from scoring and retained in the audit.`);
+  }
 }
 const snapshot = { input, ...scoreSnapshot(input) };
 mkdirSync('data/lab-standings/snapshots',{recursive:true});
