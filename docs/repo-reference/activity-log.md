@@ -1,15 +1,15 @@
 # Recent Activity Snapshot
 
-Generated: 05 Dec 2026, 17:03 UTC
+Generated: 05 Dec 2026, 17:10 UTC
 
 This is the repo-readable mirror of the latest visible site and data activity.
 
 | Date | Category | Title | Detail | Route / source |
 | --- | --- | --- | --- | --- |
-| 05 Dec 2026, 17:02 UTC | data | Recomputed internal benchmark aggregates | Refreshed the remediation layer; public rankings still require row-level provenance and current dates. | `/leaderboard/` |
-| 05 Dec 2026, 17:02 UTC | data | Updated speed measurements | Refreshed output speed and latency references for tracked models. | `/speed/` |
-| 05 Dec 2026, 17:02 UTC | data | Applied curated catalogue prices | Filled price gaps from the hand-checked model catalogue. No pricing page was fetched; live prices were kept. | `/compare/llm/` |
-| 05 Dec 2026, 17:02 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
+| 05 Dec 2026, 17:10 UTC | data | Recomputed internal benchmark aggregates | Refreshed the remediation layer; public rankings still require row-level provenance and current dates. | `/leaderboard/` |
+| 05 Dec 2026, 17:10 UTC | data | Updated speed measurements | Refreshed output speed and latency references for tracked models. | `/speed/` |
+| 05 Dec 2026, 17:10 UTC | data | Applied curated catalogue prices | Filled price gaps from the hand-checked model catalogue. No pricing page was fetched; live prices were kept. | `/compare/llm/` |
+| 05 Dec 2026, 17:10 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
 | 05 Dec 2026, 12:00 UTC | digest | How to train your robot, with Odyssey CEO Oliver Cameron | The Verge featured in the latest daily brief. | [open](https://www.theverge.com/podcast/1049436/odyssey-ceo-oliver-cameron-ai-world-models-robotics-self-driving-cars-automation) |
 | 05 Dec 2026, 12:00 UTC | digest | In new SEC filing, Nvidia faults its own bosses as Huang probe continues | TechCrunch featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/04/in-new-sec-filing-nvidia-faults-its-own-bosses-as-huang-probe-continues/) |
 | 05 Dec 2026, 12:00 UTC | digest | Jensen Huang does not recall | TechCrunch featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/05/jensen-huang-does-not-recall/) |
