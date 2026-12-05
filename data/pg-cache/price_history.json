@@ -413842,6 +413842,17 @@
     "provider_colour": "#f59e0b"
   },
   {
+    "id": 306,
+    "model_id": "kimi-k3.1-pro",
+    "input_price": 0.253,
+    "output_price": 8.1,
+    "recorded_at": "2026-12-05 22:03:08",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "Kimi K3.1 Pro",
+    "provider_name": "Moonshot AI",
+    "provider_colour": "#f59e0b"
+  },
+  {
     "id": 100,
     "model_id": "kling-1.6",
     "input_price": 0.04,
@@ -662675,9 +662686,9 @@
   {
     "id": 364,
     "model_id": "qwen3.5-9b",
-    "input_price": 0.084,
-    "output_price": 0.124,
-    "recorded_at": "2026-12-05 21:02:12",
+    "input_price": 0.081,
+    "output_price": 0.119,
+    "recorded_at": "2026-12-05 22:03:08",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "Qwen3.5-9B",
     "provider_name": "Alibaba",
@@ -673840,9 +673851,9 @@
   {
     "id": 353,
     "model_id": "qwen3.6-35b-a3b",
-    "input_price": 0.116,
-    "output_price": 0.867,
-    "recorded_at": "2026-12-05 21:02:12",
+    "input_price": 0.107,
+    "output_price": 0.805,
+    "recorded_at": "2026-12-05 22:03:08",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "Qwen3.6 35B A3B",
     "provider_name": "Alibaba",
