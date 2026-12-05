@@ -1,6 +1,6 @@
 # Recent Activity Snapshot
 
-Generated: 05 Dec 2026, 04:00 UTC
+Generated: 05 Dec 2026, 05:02 UTC
 
 This is the repo-readable mirror of the latest visible site and data activity.
 
@@ -10,10 +10,10 @@ This is the repo-readable mirror of the latest visible site and data activity.
 | 05 Dec 2026, 12:00 UTC | jobs | Jobs market snapshot refreshed | 1,025 open roles across 10 tracked companies. | `/jobs/` |
 | 05 Dec 2026, 12:00 UTC | digest | OpenAI&#8217;s annualized revenue reportedly hovers at $50B | TechCrunch featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/) |
 | 05 Dec 2026, 12:00 UTC | digest | Published the 2026-12-05 daily digest | 2 stories captured from 1 sources. | `/news/` |
-| 05 Dec 2026, 04:00 UTC | data | Recomputed internal benchmark aggregates | Refreshed the remediation layer; public rankings still require row-level provenance and current dates. | `/leaderboard/` |
-| 05 Dec 2026, 04:00 UTC | data | Updated speed measurements | Refreshed output speed and latency references for tracked models. | `/speed/` |
-| 05 Dec 2026, 04:00 UTC | data | Applied curated catalogue prices | Filled price gaps from the hand-checked model catalogue. No pricing page was fetched; live prices were kept. | `/compare/llm/` |
-| 05 Dec 2026, 04:00 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
+| 05 Dec 2026, 05:01 UTC | data | Recomputed internal benchmark aggregates | Refreshed the remediation layer; public rankings still require row-level provenance and current dates. | `/leaderboard/` |
+| 05 Dec 2026, 05:01 UTC | data | Updated speed measurements | Refreshed output speed and latency references for tracked models. | `/speed/` |
+| 05 Dec 2026, 05:01 UTC | data | Applied curated catalogue prices | Filled price gaps from the hand-checked model catalogue. No pricing page was fetched; live prices were kept. | `/compare/llm/` |
+| 05 Dec 2026, 05:01 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
 | 14 Nov 2026, 12:00 UTC | blog | An embedding upgrade is an index migration | Explainer · 5 min read. | `/blog/embedding-upgrade-reindex-plan/` |
 | 14 Nov 2026, 12:00 UTC | blog | Find out whether your RAG system found the answer first | Explainer · 5 min read. | `/blog/rag-retrieval-before-answer-quality/` |
 | 14 Nov 2026, 12:00 UTC | blog | Overlapping document chunks has a bill you can count | Analysis · 5 min read. | `/blog/rag-chunk-overlap-budget/` |
