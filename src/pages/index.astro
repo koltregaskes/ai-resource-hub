@@ -325,7 +325,6 @@ const tickerItems = pinActivity(
   10,
 );
 
-const duplicatedTickerItems = [...tickerItems, ...tickerItems];
 const initialRows = rows.slice(0, 12);
 const openRows = rows.filter((row) => row.openSource);
 const speedRows = rows.filter((row) => row.speed > 0);
@@ -383,17 +382,16 @@ const tableLinks = [
          Dossier/Monitor/Terminal once the alternate panels were removed
          (KOL-4211 regression fix). Display modes restyle this via CSS. -->
     <section class="airh-home-content">
-      <div class="airh-ticker" role="region" aria-label="Latest changes on the hub">
+      <div class="airh-ticker">
         <div class="airh-ticker-inner">
           <a href={`${base}updates/`} class="airh-ticker-stamp" data-airh-tip="Changes on the hub: releases, model rows, price data, source snapshots, and news. Refreshes hourly.">
             <span class="airh-pulse-dot"></span>
             <span>What's new</span>
           </a>
-          <div class="airh-ticker-window">
+          <div class="airh-ticker-window" role="region" aria-label="Latest changes on the hub" data-airh-scroll-region tabindex="0">
             <div class="airh-ticker-stream">
-              {duplicatedTickerItems.map((item, index) => (
-                <a href={item.href} class="airh-ticker-item" data-ticker-copy={index >= duplicatedTickerItems.length / 2 || undefined}
-                  aria-hidden={index >= duplicatedTickerItems.length / 2 || undefined} tabindex={index >= duplicatedTickerItems.length / 2 ? -1 : undefined}>
+              {tickerItems.map((item) => (
+                <a href={item.href} class="airh-ticker-item">
                   <span class="airh-ticker-time">{item.time}</span>
                   <span class="airh-ticker-type" data-ticker-type={item.typeLabel.toLowerCase()}>{item.typeLabel}</span>
                   <strong>{item.label}</strong>

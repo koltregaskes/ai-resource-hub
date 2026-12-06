@@ -3106,27 +3106,21 @@ a {
   100% { box-shadow: 0 0 0 0 transparent; }
 }
 
-.airh-ticker-window {
+.airh-ticker-window,
+.airh-site-ticker-window {
   min-width: 0;
   flex: 1 1 auto;
-  overflow: hidden;
-  mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+  overflow-x: auto;
+  scrollbar-width: thin;
 }
 
 .airh-ticker-stream {
   display: inline-flex;
   gap: 1.8rem;
   white-space: nowrap;
-  animation: airh-ticker 110s linear infinite;
-}
-
-.airh-ticker:hover .airh-ticker-stream,
-.airh-ticker:focus-within .airh-ticker-stream {
-  animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .airh-ticker-stream,
   .airh-dossier-stream,
   .airh-pulse-dot {
     animation: none;
@@ -3140,6 +3134,7 @@ a {
 
 .airh-ticker-item {
   display: inline-flex;
+  min-height: 28px;
   align-items: center;
   gap: 0.45rem;
   color: var(--color-text-secondary);
@@ -4686,6 +4681,7 @@ a {
 
 .airh-site-ticker-stamp {
   display: inline-flex;
+  min-height: 28px;
   align-items: center;
   gap: 0.4rem;
   flex: 0 0 auto;
@@ -4698,26 +4694,15 @@ a {
   text-transform: uppercase;
 }
 
-.airh-site-ticker-window {
-  flex: 1 1 auto;
-  overflow: hidden;
-  mask-image: linear-gradient(90deg, transparent, black 4%, black 96%, transparent);
-}
-
 .airh-site-ticker-stream {
   display: inline-flex;
   gap: 1.25rem;
   min-width: max-content;
-  animation: airh-marquee 54s linear infinite;
-}
-
-.airh-site-ticker:hover .airh-site-ticker-stream,
-.airh-site-ticker:focus-within .airh-site-ticker-stream {
-  animation-play-state: paused;
 }
 
 .airh-site-ticker-item {
   display: inline-flex;
+  min-height: 28px;
   align-items: center;
   gap: 0.5rem;
   color: var(--color-text-secondary);
@@ -5874,12 +5859,6 @@ html[data-airh-display-mode="monitor"] body.airh-sitewide-system:not(.airh-home-
     width: 100%;
   }
 
-  .airh-site-ticker-item {
-    max-width: 80vw;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
   .airh-compact-menu-panel {
     left: auto;
     right: 0;
@@ -5891,7 +5870,6 @@ html[data-airh-display-mode="monitor"] body.airh-sitewide-system:not(.airh-home-
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .airh-site-ticker-stream,
   .airh-dossier-stream {
     animation: none;
   }
@@ -5920,31 +5898,6 @@ html[data-airh-display-mode="terminal"] {
   .airh-compact-actions .global-search { flex: 1; min-width: 0; }
   .airh-search-pill { width: 100%; }
   .airh-search-kbd { display: none; }
-}
-
-@media (max-width: 600px) {
-  .airh-ticker-window { overflow-x: auto; mask-image: none; }
-  .airh-ticker-stream { animation: none; }
-  .airh-ticker-item { min-height: 28px; }
-  .airh-ticker-item[aria-hidden="true"] { display: none; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .airh-site-ticker-window,
-  .airh-ticker-window {
-    min-width: 0;
-    overflow-x: auto;
-    mask-image: none;
-  }
-
-  .airh-site-ticker-item,
-  .airh-ticker-item {
-    flex-shrink: 0;
-    max-width: none;
-  }
-
-  [data-ticker-copy] {
-    display: none;
-  }
 }
 
 [data-airh-scroll-region]:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }

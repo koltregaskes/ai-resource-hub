@@ -575,7 +575,7 @@ const routeTerminalStatusItems = routeTemplateTickerItems.slice(0, 4);
     )}
 
     {compactChrome && !isHomePage && globalTickerItems.length > 0 && (
-      <div class="airh-site-ticker" role="region" aria-label="Latest AI Resource Hub updates">
+      <div class="airh-site-ticker">
         <div class="airh-site-ticker-inner">
           <a
             href={`${base}updates/`}
@@ -585,11 +585,10 @@ const routeTerminalStatusItems = routeTemplateTickerItems.slice(0, 4);
             <span class="airh-pulse-dot"></span>
             What's new
           </a>
-          <div class="airh-site-ticker-window">
+          <div class="airh-site-ticker-window" role="region" aria-label="Latest AI Resource Hub updates" data-airh-scroll-region tabindex="0">
             <div class="airh-site-ticker-stream">
-              {[...globalTickerItems, ...globalTickerItems].map((item, index) => (
-                <a href={item.href} class="airh-site-ticker-item" data-ticker-copy={index >= globalTickerItems.length || undefined}
-                  aria-hidden={index >= globalTickerItems.length || undefined} tabindex={index >= globalTickerItems.length ? -1 : undefined}>
+              {globalTickerItems.map((item) => (
+                <a href={item.href} class="airh-site-ticker-item">
                   <span>{item.time}</span>
                   <b data-ticker-type={item.category.toLowerCase()}>{item.category}</b>
                   {item.title}
