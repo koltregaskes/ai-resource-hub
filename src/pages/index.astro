@@ -608,227 +608,211 @@ const tableLinks = [
     })();
   </script>
 
-  <style>
-    .airh-meta-grid {
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--airh-panel-gap);
-      align-items: start;
-    }
+  <style is:global>
+    .airh-home {
+      .airh-meta-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--airh-panel-gap);
+        align-items: start;
+      }
 
-    .airh-meta-grid .airh-table-card,
-    .airh-strip-card { border-radius: var(--airh-panel-radius); }
+      .airh-meta-grid .airh-table-card,
+      .airh-strip-card { border-radius: var(--airh-panel-radius); }
 
-    .airh-meta-grid .airh-table-card-head {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: 0.25rem 0.75rem;
-      align-items: center;
-      background: var(--airh-panel-tint);
-      padding: 0.75rem var(--airh-panel-padding);
-    }
+      .airh-meta-grid .airh-table-card-head {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 0.25rem 0.75rem;
+        align-items: center;
+        background: var(--airh-panel-tint);
+        padding: 0.75rem var(--airh-panel-padding);
+      }
 
-    .airh-meta-grid .airh-table-card-head :is(h1, h2) {
-      margin: 0.15rem 0 0;
-      font: 650 clamp(1.6rem, 3vw, 2.3rem)/1 var(--font-display);
-      color: var(--color-text-primary);
-    }
+      .airh-meta-grid .airh-table-card-head :is(h1, h2) {
+        margin: 0.15rem 0 0;
+        font: 650 clamp(1.6rem, 3vw, 2.3rem)/1 var(--font-display);
+        color: var(--color-text-primary);
+      }
 
-    .airh-home-kicker {
-      display: block;
-      color: var(--color-text-secondary);
-      font: 650 0.72rem/1.4 var(--font-mono);
-    }
+      .airh-home-kicker {
+        display: block;
+        color: var(--color-text-secondary);
+        font: 650 0.72rem/1.4 var(--font-mono);
+      }
 
-    .airh-home-heading-links {
-      display: grid;
-      justify-items: end;
-      grid-column: 2;
-      grid-row: 1 / span 2;
-    }
+      .airh-home-heading-links {
+        display: grid;
+        justify-items: end;
+        grid-column: 2;
+        grid-row: 1 / span 2;
+      }
 
-    .airh-meta-method-link.airh-home-release-jump { display: none; }
+      .airh-meta-method-link.airh-home-release-jump { display: none; }
 
-    @media (max-width: 760px) {
-      .airh-meta-method-link.airh-home-release-jump { display: inline-flex; }
-    }
+      @media (max-width: 760px) {
+        .airh-meta-method-link.airh-home-release-jump { display: inline-flex; }
+      }
 
-    .airh-meta-grid .airh-table-meta {
-      grid-row: 2;
-      margin: 0;
-      cursor: help;
-    }
+      .airh-meta-grid .airh-table-meta { grid-row: 2; margin: 0; }
 
-    .airh-meta-method-link,
-    .airh-home-story-body a,
-    .airh-pulse-row a,
-    .airh-table-foot a {
-      display: inline-flex;
-      align-items: center;
-      min-height: 1.5rem;
-    }
-
-    .airh-home-signals {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
-      gap: var(--airh-panel-gap);
-      margin-top: var(--airh-panel-gap);
-    }
-
-    .airh-home-signals a {
-      display: flex;
-      align-items: center;
-      gap: 0.85rem;
-      min-height: 3.75rem;
-      padding: 0.625rem var(--airh-panel-padding);
-      border: 1px solid var(--color-border);
-      border-radius: var(--airh-panel-radius);
-      background: var(--airh-panel-tint);
-      color: var(--color-text-primary);
-    }
-
-    .airh-home-signals a:hover,
-    .airh-home-signals a:focus-visible { border-color: var(--color-accent); }
-
-    .airh-home-signals strong {
-      min-width: 2ch;
-      color: var(--color-accent);
-      font: 650 clamp(1.5rem, 3vw, 2rem)/1 var(--font-display);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .airh-home-signals small {
-      display: block;
-      color: var(--color-text-secondary);
-    }
-
-    .airh-bottom-strip {
-      grid-template-columns: minmax(0, 1fr);
-      align-items: start;
-      gap: var(--airh-panel-gap);
-      margin-top: var(--airh-panel-gap);
-    }
-
-    .airh-strip-card h2 {
-      color: var(--color-text-primary);
-      font: 650 1.25rem/1.2 var(--font-display);
-      text-transform: none;
-    }
-
-    .airh-strip-card > p:not(.airh-pulse-row) {
-      max-width: 62ch;
-      color: var(--color-text-secondary);
-      font-size: 0.8125rem;
-    }
-
-    .airh-strip-card .airh-table-link { min-height: 2rem; }
-
-    @media (min-width: 761px) {
-      .airh-meta-grid,
-      .airh-bottom-strip:has(.airh-strip-card + .airh-strip-card) {
-        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      .airh-meta-method-link,
+      .airh-home-story-body a,
+      .airh-pulse-row a,
+      .airh-table-foot a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 1.5rem;
       }
 
       .airh-home-signals {
-        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-      }
-    }
-
-    @media (min-width: 1100px) {
-      .airh-strip-card:has(.airh-table-link) {
         display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        column-gap: var(--airh-panel-gap);
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+        gap: var(--airh-panel-gap);
+        margin-top: var(--airh-panel-gap);
       }
 
-      .airh-strip-card:has(.airh-table-link) h2 { grid-column: 1 / -1; }
-      .airh-strip-card .airh-table-link:nth-last-child(2) { border-bottom: 0; }
-    }
+      .airh-home-signals a {
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+        min-height: 3.75rem;
+        padding: 0.625rem var(--airh-panel-padding);
+        border: 1px solid var(--color-border);
+        border-radius: var(--airh-panel-radius);
+        background: var(--airh-panel-tint);
+        color: var(--color-text-primary);
+      }
 
-    /* Front door (hub #614): latest edition and confirmed releases. */
-    .airh-home-sixty {
-      margin: 0.25rem 1rem 0.75rem;
-      font-size: 0.95rem;
-      line-height: 1.55;
-      color: var(--color-text-secondary);
-    }
+      .airh-home-signals a:hover,
+      .airh-home-signals a:focus-visible { border-color: var(--color-accent); }
 
-    .airh-home-stories {
-      list-style: none;
-      margin: 0;
-      padding: 0 1rem 0.5rem;
-    }
+      .airh-home-signals strong {
+        min-width: 2ch;
+        color: var(--color-accent);
+        font: 650 clamp(1.5rem, 3vw, 2rem)/1 var(--font-display);
+        font-variant-numeric: tabular-nums;
+      }
 
-    @media (max-width: 760px) {
+      .airh-home-signals small {
+        display: block;
+        color: var(--color-text-secondary);
+      }
+
+      .airh-bottom-strip {
+        grid-template-columns: minmax(0, 1fr);
+        align-items: start;
+        gap: var(--airh-panel-gap);
+        margin-top: var(--airh-panel-gap);
+      }
+
+      .airh-strip-card h2 {
+        color: var(--color-text-primary);
+        font: 650 1.25rem/1.2 var(--font-display);
+        text-transform: none;
+      }
+
+      .airh-strip-card > p:not(.airh-pulse-row) {
+        max-width: 62ch;
+        color: var(--color-text-secondary);
+        font-size: 0.8125rem;
+      }
+
+      .airh-strip-card .airh-table-link { min-height: 2rem; }
+
+      @media (min-width: 761px) {
+        .airh-meta-grid,
+        .airh-bottom-strip:has(.airh-strip-card + .airh-strip-card) {
+          grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+        }
+
+        .airh-home-signals {
+          grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+        }
+      }
+
+      @media (min-width: 1100px) {
+        .airh-strip-card:has(.airh-table-link) {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          column-gap: var(--airh-panel-gap);
+        }
+
+        .airh-strip-card:has(.airh-table-link) h2 { grid-column: 1 / -1; }
+        .airh-strip-card .airh-table-link:nth-last-child(2) { border-bottom: 0; }
+      }
+
+      /* Front door (hub #614): latest edition and confirmed releases. */
+      .airh-home-sixty {
+        margin: 0.25rem 1rem 0.75rem;
+        font-size: 0.95rem;
+        line-height: 1.55;
+        color: var(--color-text-secondary);
+      }
+
       .airh-home-stories {
-        font-family: ui-sans-serif, system-ui, sans-serif;
+        list-style: none;
+        margin: 0;
+        padding: 0 1rem 0.5rem;
       }
-    }
 
-    .airh-home-stories li {
-      display: flex;
-      gap: 0.75rem;
-      align-items: baseline;
-      padding: 0.55rem 0;
-      border-top: 1px solid var(--color-border);
-    }
+      .airh-home-stories li {
+        display: flex;
+        gap: 0.75rem;
+        align-items: baseline;
+        padding: 0.55rem 0;
+        border-top: 1px solid var(--color-border);
+      }
 
-    [data-edition-date] .airh-home-stories li:first-child {
-      padding-block: 0.85rem;
-    }
+      [data-edition-date] .airh-home-stories li:first-child {
+        padding-block: 0.85rem;
+      }
 
-    [data-edition-date] .airh-home-stories li:first-child .airh-home-story-body > a {
-      font: 650 clamp(1.3rem, 2.5vw, 1.85rem)/1.15 var(--font-display);
-      text-wrap: pretty;
-    }
+      [data-edition-date] .airh-home-stories li:first-child .airh-home-story-body > a {
+        font: 650 clamp(1.3rem, 2.5vw, 1.85rem)/1.15 var(--font-display);
+        text-wrap: pretty;
+      }
 
-    .airh-home-story-rank {
-      flex: 0 0 5.25rem;
-      font-family: var(--font-mono, ui-monospace, monospace);
-      font-size: 0.72rem;
-      color: var(--color-text-muted);
-    }
+      .airh-home-story-rank {
+        flex: 0 0 5.25rem;
+        font-family: var(--font-mono, ui-monospace, monospace);
+        font-size: 0.72rem;
+        color: var(--color-text-muted);
+      }
 
-    .airh-home-story-body {
-      display: flex;
-      flex-direction: column;
-      gap: 0.15rem;
-      min-width: 0;
-    }
+      .airh-home-story-body {
+        display: flex;
+        flex-direction: column;
+        gap: 0.15rem;
+        min-width: 0;
+      }
 
-    .airh-home-story-body > a,
-    .airh-home-story-body > span:first-child {
-      font-weight: 600;
-      color: var(--color-text-primary);
-      overflow-wrap: anywhere;
-    }
+      .airh-home-story-body > a,
+      .airh-home-story-body > span:first-child {
+        font-weight: 600;
+        color: var(--color-text-primary);
+        overflow-wrap: anywhere;
+      }
 
-    .airh-home-story-body > a:hover {
-      color: var(--color-accent);
-    }
+      .airh-home-story-body > a:hover {
+        color: var(--color-accent);
+      }
 
-    .airh-home-story-meta {
-      font-size: 0.75rem;
-      color: var(--color-text-muted);
-    }
+      .airh-home-story-meta {
+        font-size: 0.75rem;
+        color: var(--color-text-muted);
+      }
 
-    .airh-home-story-meta a {
-      color: var(--color-accent);
-    }
+      .airh-home-story-meta a {
+        color: var(--color-accent);
+      }
 
-    .airh-pulse-row a {
-      color: var(--color-text-secondary);
-    }
+      .airh-pulse-row a {
+        color: var(--color-text-secondary);
+      }
 
-    .airh-meta-method-link {
-      margin-left: auto;
-      font-size: 0.78rem;
-      white-space: nowrap;
-      text-decoration: none;
-    }
+      .airh-meta-method-link { font-size: 0.78rem; white-space: nowrap; }
 
-    .airh-meta-method-link:hover {
-      text-decoration: underline;
+      .airh-meta-method-link:hover { text-decoration: underline; }
     }
-
   </style>
 </BaseLayout>
