@@ -1,5 +1,9 @@
 name: Launch phone geometry and accessibility
-on: [pull_request, workflow_dispatch]
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:

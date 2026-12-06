@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { COMPOSITE_MEASUREMENT_MAX_AGE_DAYS } from '../../../data/benchmark-provenance';
+import archive from '../../../data/evaluated-composite-archive.json';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const formatDate = new Intl.DateTimeFormat('en-GB', {
+  day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
+});
+---
+
+<BaseLayout title="Benchmark archive - The AI Resource Hub" description="Dated historical composite scores and archived benchmark snapshots.">
+  <article class="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-12">
+    <h1 class="mb-5 text-4xl font-extrabold">Benchmark archive</h1>
+    <div class="insight-prose">
+      <p>Read the <a href={`${base}benchmarks/meta/`}>meta benchmark snapshot from 12 June 2026</a>.</p>
+      <h2>Historical evaluated composites</h2>
+      <p>On <time datetime={archive.capturedAt}>{formatDate.format(new Date(archive.capturedAt))}</time>, we archived the composite scores that used measurements outside the homepage's {COMPOSITE_MEASUREMENT_MAX_AGE_DAYS}-day window. The table dates show when those measurements were recorded. See how we <a href={`${base}methodology/`}>calculate the composite</a>.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Model</th><th scope="col">Composite score</th><th scope="col">Measurement dates</th></tr>
+          </thead>
+          <tbody>
+            {archive.results.map((entry) => (
+              <tr>
+                <td><a class="inline-flex min-h-[24px] items-center" href={`${base}models/${entry.id}/`}>{entry.name}</a></td>
+                <td>{entry.metaScore.toFixed(1)}</td>
+                <td>{formatDate.formatRange(new Date(entry.firstMeasurementDate), new Date(entry.lastMeasurementDate))}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

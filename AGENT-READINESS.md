@@ -147,7 +147,7 @@ If jobs are linked aggregator-style (Kol points at LinkedIn / Indeed listings), 
 
 ### 1.5 News + reports pages
 
-Per the scrape scripts (`scripts/scrapers/news.ts`, `scripts/generate-digest.ts`), there's a news pipeline. Article schema per digest, NewsArticle for breaking-news entries.
+The Hub imports AI stories from the shared news pipeline with `scripts/import-routed-feed.mjs`. Frozen editions retain their published story links and dates.
 
 ### 1.6 Implementation pattern (for Codex)
 

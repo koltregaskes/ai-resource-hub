@@ -1,3 +1,4 @@
+import countSnapshot from './insights/2026-11-14.json';
 import { practitionerB1 } from './practitioner-b1';
 import { additionalPractitioner } from './practitioner-additional';
 import { practitionerB2 } from './practitioner-b2';
@@ -30,9 +31,9 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: 'model-count-is-not-the-market',
-    title: 'We list 268 language models. That number describes our list, not the market.',
+    title: `Our November 2026 catalogue had ${countSnapshot.coverage.llmEntries} language-model entries`,
     description:
-      'Our catalogue holds 291 language-model entries, 268 after suffix-based variant filtering, 252 with a release date and context window, and 65 that are active and priced. Why none of those is a count of all AI models.',
+      'The 14 November 2026 snapshot recorded 291 language-model entries, 268 after suffix-based variant filtering, 252 with a release date and context window, and 65 that were active and priced. Why none of those is a count of all AI models.',
     date: '2026-11-14',
     type: 'Analysis',
     readTime: '5 min',

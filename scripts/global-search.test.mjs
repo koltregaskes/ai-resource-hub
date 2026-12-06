@@ -8,7 +8,7 @@ const source = readFileSync(new URL('../src/components/GlobalSearch.astro', impo
 const script = [...source.matchAll(/<script is:inline>\s*([\s\S]*?)<\/script>/g)].map((m) => m[1]).at(-1);
 assert.ok(script, 'inline search script not found');
 
-function harness(items = []) {
+async function harness(items = []) {
   class Element {
     listeners = {};
     innerHTML = '';
@@ -22,8 +22,9 @@ function harness(items = []) {
   const nodes = Object.fromEntries(['trigger', 'overlay', 'backdrop', 'dialog', 'results'].map((key) => [key, new Element()]));
   nodes.input = new Input();
   const root = new Element();
+  root.dataset = { searchIndex: '/data/search-index.json' };
   root.querySelector = (selector) => nodes[selector.match(/data-search-(.*)\]/)[1]];
-  const payloads = { items, labels: { model: 'Model' }, colors: { model: 'var(--color-accent)' } };
+  const payloads = { labels: { model: 'Model' }, colors: { model: 'var(--color-accent)' } };
   const parentElement = {
     querySelector(selector) {
       if (selector === '[data-global-search]') return root;
@@ -31,11 +32,13 @@ function harness(items = []) {
     },
   };
   runInNewContext(script, {
+    fetch: async () => ({ ok: true, json: async () => items }),
     HTMLElement: Element,
     HTMLInputElement: Input,
     document: { currentScript: { parentElement }, addEventListener() {} },
     window: { setTimeout() {}, location: { href: 'https://example.test/' } },
   });
+  await nodes.trigger.listeners.click();
   return {
     nodes,
     search(query) {
@@ -49,16 +52,16 @@ function harness(items = []) {
 const escape = (s) => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
 
 for (const query of ['<img src=x onerror=alert(1)>', '</div><svg onload=alert(1)>', '&lt;b&gt; "quotes" \'apostrophe\'']) {
-  test(`no-match query is shown as text, not HTML: ${query}`, () => {
-    const html = harness().search(query);
+  test(`no-match query is shown as text, not HTML: ${query}`, async () => {
+    const html = (await harness()).search(query);
     const tags = (html.match(/<[^>]+>/g) || []).join('');
     assert.equal(tags, '<div class="px-4 py-8 text-center text-sm text-[var(--color-text-muted)]"></div>', 'query created extra elements');
     assert.ok(html.includes(`No results found for "${escape(query)}"`));
   });
 }
 
-test('normal, missing and blank searches still work', () => {
-  const h = harness([{ title: 'Claude <Model>', description: 'Safe & useful', provider: 'Example', type: 'model', url: '/models/claude/' }]);
+test('normal, missing and blank searches still work', async () => {
+  const h = await harness([{ title: 'Claude <Model>', description: 'Safe & useful', provider: 'Example', type: 'model', url: '/models/claude/' }]);
   let html = h.search('  CLAUDE  ');
   assert.ok(html.includes('Claude &lt;Model&gt;'));
   assert.ok(html.includes('Safe &amp; useful'));

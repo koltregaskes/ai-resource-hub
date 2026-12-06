@@ -1,11 +1,13 @@
+import { loadNewsItems } from './news-digests';
+import { readRoutedNewsSnapshot } from './routed-news';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 
-import { getBenchmarkScores, getLastScrapeTime, getNews, getRecentModels } from '../db/queries';
+import { getBenchmarkScores, getLastScrapeTime, getRecentModels } from '../db/queries';
 import { benchmarkFreshness } from './benchmark-freshness';
 import { getAiMilestonesOverview } from './ai-milestones';
 import { modelReleaseDesk } from './model-release-desk.generated';
-import { getLatestDigest, normaliseDateTime } from './hub-dashboard';
+import { normaliseDateTime } from './hub-dashboard';
 import { getAvailabilityOverview, getAvailabilityRows } from './model-availability';
 
 export interface UpdateHighlight {
@@ -183,14 +185,13 @@ export function getUpdatesDashboard(basePath = '/'): UpdateCategoryCard[] {
       href: formatRoute(basePath, '/availability/'),
       date: normaliseDateTime(entry.lastVerified),
     }));
-  const digest = getLatestDigest();
   const milestoneOverview = getAiMilestonesOverview();
   const providerStatus = readProviderStatus();
-  const recentNews = getNews(3).map((item) => ({
+  const recentNews = loadNewsItems().slice(0, 3).map((item) => ({
     title: item.title,
     detail: `${item.source} (${item.category})`,
     href: item.url,
-    date: normaliseDateTime(item.published_at ?? item.discovered_at),
+    date: normaliseDateTime(item.publishedAt),
   }));
   const recentModels = getRecentModels(3).map((model) => ({
     title: model.name,
@@ -360,7 +361,7 @@ export function getUpdatesDashboard(basePath = '/'): UpdateCategoryCard[] {
     {
       id: 'news',
       label: 'News and release watch',
-      cadence: 'Hourly automated refresh plus manual newsroom watch',
+      cadence: 'After each central news export',
       automation: 'Mixed',
       status: 'watch',
       href: formatRoute(basePath, '/news/'),
@@ -371,7 +372,7 @@ export function getUpdatesDashboard(basePath = '/'): UpdateCategoryCard[] {
         'Manual social monitoring where terms permit or official API access exists',
       ],
       note: 'X / Twitter should stay manual-review only or official API only. It can tell us when to look, but it should not be an unauthorised automated source.',
-      lastRefreshed: latestDateTime(getLastScrapeTime('news:rss'), digest ? digest.digestDate : null),
+      lastRefreshed: readRoutedNewsSnapshot()?.generated ?? null,
       highlights: recentNews,
     },
     {

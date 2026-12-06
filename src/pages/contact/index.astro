@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+
+<BaseLayout title="Contact - The AI Resource Hub" description="Contact the AI Resource Hub about corrections, feedback or privacy.">
+  <article class="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
+    <h1 class="mb-5 text-4xl font-extrabold">Contact</h1>
+    <div class="insight-prose">
+      <p>Email <a href="mailto:contact@elusionworks.com?subject=AI%20Resource%20Hub">contact@elusionworks.com</a> for feedback, privacy requests or private correspondence about the AI Resource Hub.</p>
+      <p>For a public correction, <a href="https://github.com/koltregaskes/ai-resource-hub/issues/new">open a GitHub issue</a> with the page URL, the detail to correct and a source if you have one. Use email if your message contains personal information.</p>
+      <p>See the <a href={`${base}privacy/`}>privacy notice</a> for newsletter preferences and unsubscribe information.</p>
+    </div>
+  </article>
+</BaseLayout>

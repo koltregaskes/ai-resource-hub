@@ -3,7 +3,7 @@ import Database from 'better-sqlite3';
 import fs from 'node:fs';
 import path from 'node:path';
 import { REQUIRED_FRONTIER_MODELS, type FrontierModelRequirement } from './frontier-registry';
-import { getAiResourceHubNewsRoutingDiagnostics } from '../src/data/news-routing';
+import { loadRoutedNewsCards, readRoutedNewsSnapshot } from '../src/data/routed-news';
 import { isPubliclyVerifiedModel } from '../src/data/model-verification';
 import { getRecurringEvents } from '../src/data/research-intel';
 import { getBenchmarkScores } from '../src/db/pg-cache';
@@ -34,18 +34,6 @@ interface CacheModel {
   provider_name?: string | null;
   status?: string | null;
   notes?: string | null;
-}
-
-interface CacheNews {
-  id: string;
-  title: string;
-  url: string;
-  source: string;
-  summary?: string | null;
-  tags?: unknown;
-  importance_score?: number | string | null;
-  published_at?: string | null;
-  discovered_at?: string | null;
 }
 
 interface CacheEvent {
@@ -180,7 +168,8 @@ function main() {
   const cacheBenchmarkScores = loadJson<CacheBenchmarkScore>('benchmark_scores');
   const publicBenchmarkScores = getBenchmarkScores();
   const cacheBenchmarkDefinitions = loadJson<CacheBenchmarkDefinition>('benchmarks');
-  const cacheNews = loadJson<CacheNews>('news');
+  const news = loadRoutedNewsCards();
+  const newsSnapshot = readRoutedNewsSnapshot();
   const cacheGlossary = loadJson<Record<string, unknown>>('glossary');
   const cacheEvents = loadJson<CacheEvent>('events');
   const renderedEvents = getRecurringEvents();
@@ -475,25 +464,12 @@ function main() {
     failures.push(`Missing required frontier model in public cache: ${requirement.name} (${requirement.sourceUrl})`);
   }
 
-  const newsDiagnostics = getAiResourceHubNewsRoutingDiagnostics(cacheNews.map((item) => ({
-    id: item.id,
-    title: item.title,
-    url: item.url,
-    source: item.source,
-    summary: item.summary ?? '',
-    date: (item.published_at ?? item.discovered_at ?? new Date().toISOString()).slice(0, 10),
-    dateLabel: '',
-    category: 'News',
-    tags: [],
-    digestDate: (item.published_at ?? item.discovered_at ?? new Date().toISOString()).slice(0, 10),
-    importance_score: item.importance_score,
-  })));
-
-  // News-routing health is reported as warnings, not failures. An empty or
-  // low-quality news category must not block publishing the pricing,
-  // benchmark, and model data that the rest of this gate verifies — that
-  // coupling froze the whole site refresh when news routing dried up.
+  // A delayed news export has its own receipt and freshness alert.
   const warnings: string[] = [];
+  if (!news.length) warnings.push('The central news export contains no publishable stories.');
+  if (newsSnapshot && Date.now() - Date.parse(newsSnapshot.generated) >= 24 * 3_600_000) {
+    warnings.push(`Central news export is older than 24 hours: ${newsSnapshot.generated}`);
+  }
 
   // A short events calendar warns (including up to 30 days ahead) but never
   // blocks the publish. Zero events or invalid records remain hard failures.
@@ -517,18 +493,6 @@ function main() {
     warnings.push(`Events cache is stale: latest update=${new Date(latestEventUpdate).toISOString()}`);
   }
 
-  if (cacheNews.length > 0 && newsDiagnostics.routedItems.length === 0) {
-    warnings.push('News routing produced zero publishable AI Resource Hub items from the current cache.');
-  }
-
-  if (newsDiagnostics.routedItems.length > 0 && newsDiagnostics.highSignalCount === 0) {
-    warnings.push('News routing produced no high-signal stories (model releases, benchmarks, research, pricing, hardware).');
-  }
-
-  if (newsDiagnostics.routedItems.length > 0 && newsDiagnostics.officialSourceCount === 0) {
-    warnings.push('News routing produced no items from mapped official or routed sources.');
-  }
-
   db?.close();
 
   console.log('Publish readiness verification');
@@ -540,13 +504,10 @@ function main() {
   console.log(`    URL/date policy alone would admit: ${benchmarkProvenance.rankable}/${benchmarkProvenance.total}`);
   console.log(`    URL-backed / inherited / label-only / missing: ${benchmarkProvenance.urlBacked} / ${benchmarkProvenance.inheritedTraceable} / ${benchmarkProvenance.labelOnly} / ${benchmarkProvenance.missing}`);
   console.log(`    Current / stale / undated / invalid / future: ${benchmarkProvenance.current} / ${benchmarkProvenance.stale} / ${benchmarkProvenance.undated} / ${benchmarkProvenance.invalidDate} / ${benchmarkProvenance.futureDated}`);
-  console.log(`  News items: ${cacheNews.length}`);
+  console.log(`  Central news: ${news.length} stories from ${new Set(news.map((item) => item.source)).size} sources, exported ${newsSnapshot?.generated ?? 'unknown'}`);
   console.log(`  Glossary terms: ${cacheGlossary.length}`);
   console.log(`  Events: ${renderedEvents.length}/${cacheEvents.length} (${upcomingEvents.length} upcoming)`);
   console.log(`  Official event sources live: ${eventSourceStatus?.live ?? 0}`);
-  console.log(`  Routed AI news items: ${newsDiagnostics.routedItems.length}`);
-  console.log(`  High-signal AI news items: ${newsDiagnostics.highSignalCount}`);
-  console.log(`  Official/routed source items: ${newsDiagnostics.officialSourceCount}`);
   console.log(`  Public export rows: ${spreadsheet?.model_count ?? 0}`);
   console.log(`  Release desk items: ${releaseDesk?.releases?.length ?? 0}`);
   console.log(`  Provider status snapshot: ${providerStatus?.generatedAt ?? 'missing'}`);

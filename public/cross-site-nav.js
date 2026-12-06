@@ -45,7 +45,6 @@
   if (siblings.length === 0) return;
 
   const shell = document.createElement('div');
-  shell.setAttribute('role', 'contentinfo');
   shell.style.cssText = `
     display: flex;
     flex-direction: column;
@@ -103,5 +102,5 @@
   estateLine.innerHTML = 'Part of the <a href="https://elusionworks.com" style="color: inherit; text-decoration: underline; text-underline-offset: 0.16em;">Elusion Works</a> web estate.';
 
   shell.append(linksRow, estateLine);
-  document.body.appendChild(shell);
+  (document.querySelector('footer[data-site-footer]') ?? document.body).appendChild(shell);
 })();
