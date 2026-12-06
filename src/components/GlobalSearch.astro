@@ -46,7 +46,8 @@ const typeColorsJSON = safeJson(typeColors);
     class={isCompact
       ? 'airh-search-pill'
       : 'flex items-center gap-2 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-tertiary)] px-3 py-1.5 text-sm text-[var(--color-text-muted)] transition-colors hover:border-[var(--color-border-hover)] hover:text-[var(--color-text-secondary)]'}
-    aria-label="Search"
+    aria-label={isCompact ? 'Search models, benchmarks, news...' : 'Search'}
+    aria-keyshortcuts="Control+k Meta+k"
     data-search-trigger
   >
     <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -55,7 +56,7 @@ const typeColorsJSON = safeJson(typeColors);
     <span class={isCompact ? 'airh-search-placeholder' : 'hidden sm:inline'}>
       {isCompact ? 'Search models, benchmarks, news...' : 'Search'}
     </span>
-    <kbd class={isCompact
+    <kbd aria-hidden="true" class={isCompact
       ? 'airh-search-kbd'
       : 'hidden items-center gap-0.5 rounded border border-[var(--color-border)] bg-[var(--color-bg-primary)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--color-text-muted)] sm:inline-flex'}>
       Ctrl+K

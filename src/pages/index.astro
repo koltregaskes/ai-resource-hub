@@ -122,7 +122,7 @@ function dsweCompact(entry: MetaBenchmarkLeaderboardEntry): string {
   return `${dswe.passAt1Pct}% · $${dswe.averageCostUsd.toFixed(2)} · ${dswe.averageTimeMinutes}m · ${dswe.outputTokensK}k`;
 }
 
-const dataPulse = getDataPulse(base);
+const dataPulse = getDataPulse(base, { currentCompositesOnly: true });
 const activities = getLatestActivities(14, base);
 const latestDigest = getLatestDigest();
 const digestEntries = latestDigest?.entries.slice(0, 5) ?? [];
@@ -392,7 +392,6 @@ const officialReleases = modelReleaseDesk.releases
   .sort((a, b) => b.releaseDate.localeCompare(a.releaseDate));
 const confirmedReleases = officialReleases.slice(0, 6);
 const confirmedLast30 = officialReleases.filter((release) => release.ageDays !== null && release.ageDays <= 30).length;
-const watchOnlyCount = modelReleaseDesk.releases.filter((release) => release.verificationState !== 'official').length;
 const pulseDate = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', day: 'numeric', month: 'short', year: 'numeric' });
 
 const tableLinks = [
@@ -425,7 +424,7 @@ const tableLinks = [
          Dossier/Monitor/Terminal once the alternate panels were removed
          (KOL-4211 regression fix). Display modes restyle this via CSS. -->
     <section class="airh-home-content">
-      <div class="airh-ticker" aria-label="Latest changes on the hub">
+      <div class="airh-ticker" role="region" aria-label="Latest changes on the hub">
         <div class="airh-ticker-inner">
           <a href={`${base}updates/`} class="airh-ticker-stamp" data-airh-tip="Changes on the hub: releases, model rows, price data, source snapshots, and news. Refreshes hourly.">
             <span class="airh-pulse-dot"></span>
@@ -433,8 +432,9 @@ const tableLinks = [
           </a>
           <div class="airh-ticker-window">
             <div class="airh-ticker-stream">
-              {duplicatedTickerItems.map((item) => (
-                <a href={item.href} class="airh-ticker-item">
+              {duplicatedTickerItems.map((item, index) => (
+                <a href={item.href} class="airh-ticker-item" data-ticker-copy={index >= duplicatedTickerItems.length / 2 || undefined}
+                  aria-hidden={index >= duplicatedTickerItems.length / 2 || undefined} tabindex={index >= duplicatedTickerItems.length / 2 ? -1 : undefined}>
                   <span class="airh-ticker-time">{item.time}</span>
                   <span class="airh-ticker-type" data-ticker-type={item.typeLabel.toLowerCase()}>{item.typeLabel}</span>
                   <strong>{item.label}</strong>
@@ -505,10 +505,6 @@ const tableLinks = [
                 </li>
               ))}
             </ol>
-            <div class="airh-table-foot">
-              <span>{watchOnlyCount} newer {watchOnlyCount === 1 ? 'release waits' : 'releases wait'} for a provider source before they get a page</span>
-              <a href={`${base}benchmarks/meta/`} data-airh-tip="The internal meta benchmark from 12 June 2026. Historical evidence only, not a current ranking.">12 June benchmark snapshot &rarr;</a>
-            </div>
           </section>
         </div>
         <section class="airh-bottom-strip" aria-label="More AI Resource Hub signals">
@@ -516,7 +512,7 @@ const tableLinks = [
             <h2>Today on the hub</h2>
             <ul>
               <li><span>{confirmedLast30}</span><a href={`${base}new/`}>provider-confirmed releases in the last 30 days</a></li>
-              <li><span>{dataPulse.length}</span><a href={`${base}updates/`}>freshness lanes reporting</a></li>
+              <li><span>{dataPulse.filter((lane) => lane.updatedAt).length}</span><a href={`${base}updates/`}>freshness lanes reporting</a></li>
               <li><span>{digestEntries.length}</span><a href={`${base}news/`}>digest stories surfaced</a></li>
               <li><span>{headlineNews.length}</span><a href={`${base}news/`}>headline items captured</a></li>
             </ul>
@@ -527,7 +523,7 @@ const tableLinks = [
             <p>Hourly collection attempts do not prove fresh measurements. Check each source and its observation date; cached or failed collections retain the original dates.</p>
             {dataPulse.map((lane) => (
               <p class="airh-pulse-row" data-airh-tip={lane.note}>
-                <strong>{lane.updatedAt ? pulseDate.format(new Date(lane.updatedAt)) : 'none yet'}<small style="display:block">{formatRelativeTime(lane.updatedAt)}</small></strong>
+                <strong>{lane.updatedAt ? <><time datetime={lane.updatedAt}>{pulseDate.format(new Date(lane.updatedAt))}</time><small class="block">{formatRelativeTime(lane.updatedAt)}</small></> : 'No dated data'}</strong>
                 <a href={lane.href}>{lane.label}</a>
               </p>
             ))}
