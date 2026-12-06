@@ -8,9 +8,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { getNews } from '../db/queries';
-import { routeAiResourceHubNews } from './news-routing';
-import { curateNewsItems } from './content-curation';
+import { loadRoutedNewsCards } from './routed-news';
 import { classifyNewsItem, getNewsCategory, type NewsCategoryId, type NewsTagId } from './news-categories';
 
 export interface NewsItem {
@@ -29,18 +27,6 @@ export interface NewsItem {
   importance_score?: number | null;
   tags: string[];
   digestDate: string;    // The digest file date
-}
-
-interface DBNewsItem {
-  id: string;
-  title: string;
-  url: string;
-  source: string;
-  summary: string | null;
-  published_at: string | null;
-  discovered_at?: string | null;
-  category: string;
-  importance_score?: number | string | null;
 }
 
 const TAG_PATTERNS: Record<string, RegExp> = {
@@ -275,61 +261,7 @@ export function loadNewsDigests(): NewsItem[] {
   return allItems;
 }
 
-function loadNewsFromDB(): NewsItem[] {
-  const rows = getNews(250) as DBNewsItem[];
-
-  return rows.flatMap((row): NewsItem[] => {
-    const classification = classifyNewsItem({
-      title: row.title,
-      summary: row.summary,
-      sourceCategory: row.category,
-      vocabulary: 'database',
-    });
-    if (!classification.category) return [];
-    const dateSource = row.published_at ?? row.discovered_at ?? new Date().toISOString();
-    const date = dateSource.slice(0, 10);
-    const dateParts = date.split('-').map(Number);
-    const dateObj = new Date(dateParts[0], dateParts[1] - 1, dateParts[2]);
-
-    return [{
-      id: row.id,
-      title: row.title,
-      url: row.url,
-      source: row.source,
-      summary: row.summary ?? '',
-      date,
-      dateLabel: dateObj.toLocaleDateString('en-GB', {
-        weekday: 'long',
-        year: 'numeric',
-        month: 'long',
-        day: 'numeric',
-      }),
-      category: getNewsCategory(classification.category).label,
-      readerCategory: classification.category,
-      readerTags: classification.tags,
-      tags: generateTags(`${row.title} ${row.summary ?? ''}`),
-      digestDate: date,
-      publishedAt: new Date(dateSource.includes('T') ? dateSource : `${dateSource.replace(' ', 'T')}Z`).toISOString(),
-      importance_score: row.importance_score == null ? null : Number(row.importance_score),
-    }];
-  });
-}
-
-/**
- * Canonical news loader for public pages.
- * Prefers the live SQLite news store, then falls back to archived digest files.
- */
+/** Current news comes from the central export. Older editions have their own archive. */
 export function loadNewsItems(): NewsItem[] {
-  const dbItems = routeAiResourceHubNews(loadNewsFromDB());
-  if (dbItems.length > 0) return dbItems;
-  return routeAiResourceHubNews(loadNewsDigests());
-}
-
-/**
- * Every AI story in the live news store after de-duplication and source
- * blocking, without the /news/ page's tag routing. The daily edition uses this
- * wider set so a day's edition is not cut to one or two stories.
- */
-export function loadCuratedNewsItems(): NewsItem[] {
-  return curateNewsItems(loadNewsFromDB() as never) as unknown as NewsItem[];
+  return loadRoutedNewsCards();
 }

@@ -5,7 +5,7 @@
  * Source-of-truth rules:
  * - Core hub data comes from the local SQLite database that scrapers update.
  * - Shared/postgres data is used only for genuinely shared datasets such as
- *   routed news, AGI tracker tables, creative benchmarks, reports, and events.
+ *   AGI tracker tables, creative benchmarks, reports, and events.
  * - If shared Postgres is unavailable, existing shared cache files are preserved.
  */
 import { createRequire } from 'module';
@@ -13,8 +13,6 @@ import { execFileSync } from 'child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'fs';
 import path from 'path';
 import { getOptionalEnv } from './lib/load-env.mjs';
-import { loadNewsRoutingConfig } from './lib/news-routing-config.mjs';
-import { exportNewsRows } from './lib/news-routing-policy.mjs';
 import { selectChangedPriceRows } from './lib/price-history-merge.mjs';
 
 const require = createRequire(import.meta.url);
@@ -33,12 +31,6 @@ const localDbDir = path.join(repoRoot, '.local', 'data');
 const localDbPath = path.join(localDbDir, 'the-ai-resource-hub.db');
 const cacheDir = path.join(repoRoot, 'data', 'pg-cache');
 const PG_URL = getOptionalEnv('DATABASE_URL');
-const newsRoutingConfig = loadNewsRoutingConfig(repoRoot);
-if (newsRoutingConfig.provenance.status === 'unknown') {
-  console.warn('Canonical news routing configuration is unavailable or invalid; using fallback filtering without verified configuration.');
-}
-console.log(JSON.stringify({ newsRoutingConfiguration: newsRoutingConfig.provenance }));
-
 if (!existsSync(cacheDir)) mkdirSync(cacheDir, { recursive: true });
 
 function resolveLocalSqlitePath() {
@@ -63,41 +55,6 @@ const dbPath = resolveLocalSqlitePath();
 const sqlite = new Database(dbPath, { readonly: true });
 sqlite.pragma('foreign_keys = ON');
 const providerColumns = new Set(sqlite.prepare('PRAGMA table_info(providers)').all().map((row) => row.name));
-
-const blockedNewsSources = new Set([
-  'CoinDesk',
-  'CoinTelegraph',
-  'Canon Rumors',
-  'Digital Camera World',
-  'DPReview',
-  'PetaPixel',
-  'Fstoppers',
-  'Fuji Rumors',
-  'Nikon Rumors',
-  'Sony Alpha Rumors',
-  'The Block',
-  'The Phoblographer',
-  'Decrypt',
-]);
-
-const blockedNewsUrlPatterns = [
-  /coindesk\.com/i,
-  /cointelegraph\.com/i,
-  /decrypt\.co/i,
-  /theblock\.co/i,
-  /canonrumors\.com/i,
-  /dpreview\.com/i,
-  /petapixel\.com/i,
-  /fstoppers\.com/i,
-  /fujirumors\.com/i,
-  /nikonrumors\.com/i,
-  /sonyalpharumors\.com/i,
-  /digitalcameraworld\.com/i,
-  /thephoblographer\.com/i,
-  /bhphotovideo\.com/i,
-];
-
-const blockedNewsKeywords = /\b(bitcoin|crypto|cryptocurrency|ethereum|solana|nft|camera|cameras|photography|photographer|photographers|lens|lenses|mirrorless|wildlife photography|album cover)\b/i;
 
 function writeRows(name, rows) {
   const outPath = path.join(cacheDir, `${name}.json`);
@@ -214,17 +171,6 @@ function dumpSqlite(name, query, params = []) {
     console.warn(`  Failed to dump ${name} from SQLite: ${error instanceof Error ? error.message : String(error)}`);
     return preserveOrWriteEmpty(name);
   }
-}
-
-function looksLikeBlockedNews(article) {
-  if (blockedNewsSources.has(article.source)) return true;
-  if (blockedNewsUrlPatterns.some((pattern) => pattern.test(article.url || ''))) return true;
-  const haystack = `${article.title || ''} ${article.summary || ''} ${article.source || ''} ${article.url || ''}`;
-  return blockedNewsKeywords.test(haystack);
-}
-
-function filterSharedNews(rows) {
-  return exportNewsRows(rows, newsRoutingConfig.siteFilter, looksLikeBlockedNews);
 }
 
 async function connectPostgres() {
@@ -454,37 +400,9 @@ dumpSqlite('ai_job_snapshots', `
   LEFT JOIN providers p ON s.provider_id = p.id
   ORDER BY s.snapshot_date DESC, c.name
 `);
-dumpSqlite('news', `
-  SELECT id, title, url, source, summary, category, '[]' AS tags, 0.4 AS importance_score,
-         published_at, created_at AS discovered_at
-  FROM news
-  ORDER BY published_at DESC
-  LIMIT 200
-`);
-
 const pgClient = await connectPostgres();
 
 // Shared datasets from Postgres, with local data preserved as fallback.
-await dumpPostgres(pgClient, 'news', `
-  SELECT
-    a.id,
-    a.title,
-    a.url,
-    s.name AS source,
-    a.summary,
-    a.category::text AS category,
-    a.tags,
-    a.metadata AS article_metadata,
-    a.importance_score,
-    a.published_at,
-    a.discovered_at
-  FROM news_articles a
-  JOIN news_sources s ON a.source_id = s.id
-  WHERE a.deleted_at IS NULL
-  ORDER BY COALESCE(a.published_at, a.discovered_at) DESC
-  LIMIT 400
-`, filterSharedNews);
-
 await dumpPostgres(pgClient, 'creative_benchmarks', `
   SELECT * FROM creative_benchmarks
   ORDER BY category, meta_rank ASC NULLS LAST
@@ -500,8 +418,6 @@ await dumpPostgres(pgClient, 'agi_milestones', 'SELECT * FROM agi_milestones ORD
 await dumpPostgres(pgClient, 'agi_capabilities', 'SELECT * FROM agi_capabilities ORDER BY category, name');
 
 const meta = {
-  // Cache build time is not proof of canonical routing or ingestion freshness.
-  news_routing_configuration: newsRoutingConfig.provenance,
   generated_at: new Date().toISOString(),
   source: 'local sqlite + shared postgres',
   sqlite_storage: 'local-only',

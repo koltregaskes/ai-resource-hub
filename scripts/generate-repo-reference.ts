@@ -1,7 +1,8 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 
-import { getBenchmarks, getNews } from '../src/db/queries';
+import { getBenchmarks } from '../src/db/queries';
+import { loadRoutedNewsCards } from '../src/data/routed-news';
 import { getModels, getProviders } from '../src/db/pg-cache';
 import { formatAiMilestoneDate, getAiMilestonesOverview } from '../src/data/ai-milestones';
 import { getLatestActivities, getMetaLeaderboard, normaliseDateTime } from '../src/data/hub-dashboard';
@@ -119,7 +120,7 @@ function buildIndexDoc(generatedAt: string): string {
       ['Tracking models', String(trackingModels.length)],
       ['Preview models', String(previewModels.length)],
       ['Benchmarks', String(getBenchmarks().length)],
-      ['News items in cache', String(getNews(500).length)],
+      ['Stories in central routed export', String(loadRoutedNewsCards().length)],
       ['Release-desk entries', String(modelReleaseDesk.stats.totalReleases)],
       ['Configured news sources', String(newsPipelineSnapshot.summary.configuredSourceCount)],
       ['Availability rules', String(getAvailabilityOverview().totalRules)],

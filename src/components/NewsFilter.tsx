@@ -626,7 +626,7 @@ function NewsCard({
       </a>
 
       {item.summary ? (
-        <p className="mb-2 line-clamp-2 text-xs leading-relaxed" style={{ color: 'var(--color-text-secondary)' }}>
+        <p className="mb-2 text-xs leading-relaxed" style={{ color: 'var(--color-text-secondary)' }}>
           {item.summary}
         </p>
       ) : null}
