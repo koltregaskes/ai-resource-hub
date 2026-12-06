@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { modelReleaseDesk } from '../../data/model-release-desk.generated';
 import { getFrontierNow, getMetaLeaderboard } from '../../data/hub-dashboard';
 import { getReliabilityFloorOverview } from '../../data/reliability-floor';
 
@@ -26,10 +25,6 @@ const topCheapest = [...rankedModels]
   .slice(0, 24);
 const providerOptions = Array.from(new Set(rankedModels.map((model) => model.provider))).sort((a, b) => a.localeCompare(b));
 const useCaseOptions = Array.from(new Set(rankedModels.map((model) => model.bestFor))).sort((a, b) => a.localeCompare(b));
-const latestTrackedRelease = modelReleaseDesk.releases.find((release) => release.draftStatus === 'ready_for_editor')
-  ?? modelReleaseDesk.releases.find((release) => release.priority === 'high')
-  ?? modelReleaseDesk.releases[0]
-  ?? null;
 
 function formatCoverage(ratio: number): string {
   return `${Math.round(ratio * 100)}%`;
@@ -70,19 +65,12 @@ function formatReleaseDate(value: string | null): string {
       <p class="text-[11px] font-semibold uppercase tracking-[0.28em] text-(--color-text-muted)">Ranking desk</p>
       <h1 class="mt-2 text-3xl sm:text-4xl font-extrabold text-(--color-text-primary)">AI Leaderboard Desk</h1>
       <p class="text-(--color-text-secondary) max-w-3xl mt-3 leading-7">
-        This page separates three different questions. <strong>Frontier now</strong> answers what is current.
-        <strong>Reliability Floor</strong> asks whether everyday basics are covered. <strong>Evaluated composite</strong>
-        ranks models inside the benchmark-backed scored set.
+        This page separates three different questions. <strong>Frontier now</strong> answers what is current. <strong>Reliability Floor</strong> asks whether everyday basics are covered. <strong>Evaluated composite</strong> ranks models with enough recent benchmark evidence.
       </p>
 
-      {latestTrackedRelease ? (
-        <div class="mt-5 rounded-2xl border border-(--color-border-accent) bg-(--color-accent-glow) p-5">
-          <p class="text-[11px] font-semibold uppercase tracking-[0.24em] text-(--color-accent)">Important</p>
-          <p class="mt-2 max-w-4xl text-sm leading-6 text-(--color-text-secondary)">
-            The old “composite leaderboard” confusion came from treating one scored table as the answer to everything. The frontier lane keeps newer launches visible immediately, while the evaluated composite only ranks models once there is enough public evidence to score them with some confidence.
-          </p>
-        </div>
-      ) : null}
+      <p class="mt-4 max-w-3xl text-sm text-(--color-text-secondary)">
+        Use the evaluated composite to compare model performance across recent benchmarks.
+      </p>
     </div>
 
     <div class="flex flex-wrap gap-2 mb-6 border-b border-(--color-border) pb-2">
