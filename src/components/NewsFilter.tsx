@@ -1,5 +1,26 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 
+const INERT_MARK = 'data-news-drawer-inert';
+
+function setBackgroundInert(on: boolean): void {
+  if (typeof document === 'undefined') return;
+  if (!on) {
+    document.querySelectorAll(`[${INERT_MARK}]`).forEach((el) => {
+      el.removeAttribute('inert');
+      el.removeAttribute(INERT_MARK);
+    });
+    return;
+  }
+  const panel = document.getElementById('news-filters-panel');
+  for (let node: HTMLElement | null = panel; node && node !== document.body; node = node.parentElement) {
+    for (const sibling of Array.from(node.parentElement?.children ?? [])) {
+      if (sibling === node || sibling.hasAttribute('data-news-drawer-backdrop') || sibling.hasAttribute('inert') || ['SCRIPT', 'STYLE'].includes(sibling.tagName)) continue;
+      sibling.setAttribute('inert', '');
+      sibling.setAttribute(INERT_MARK, '');
+    }
+  }
+}
+
 interface NewsItem {
   id: string;
   title: string;
@@ -140,7 +161,14 @@ export default function NewsFilter({ news }: Props) {
   const [favourites, setFavourites] = useState<Set<string>>(new Set());
   const [highlightsOnly, setHighlightsOnly] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const closeSidebar = () => { setSidebarOpen(false); requestAnimationFrame(() => document.getElementById('news-filters-toggle')?.focus()); };
+  const closeSidebar = () => { setBackgroundInert(false); setSidebarOpen(false); requestAnimationFrame(() => document.getElementById('news-filters-toggle')?.focus()); };
+  // On phones the open filter drawer is modal: make everything behind it inert
+  // so it cannot be focused, tapped or announced until the drawer closes.
+  useEffect(() => {
+    if (!sidebarOpen || !window.matchMedia('(max-width: 1023.98px)').matches) return;
+    setBackgroundInert(true);
+    return () => setBackgroundInert(false);
+  }, [sidebarOpen]);
   const [archiveMonth, setArchiveMonth] = useState('');
   const [activeTag, setActiveTag] = useState('');
   const [groupBy, setGroupBy] = useState<GroupBy>('date');
@@ -488,7 +516,7 @@ export default function NewsFilter({ news }: Props) {
         </div>
       </aside>
 
-      {sidebarOpen ? <div className="fixed inset-0 z-30 bg-black/50 lg:hidden" onClick={() => setSidebarOpen(false)} /> : null}
+      {sidebarOpen ? <div data-news-drawer-backdrop className="fixed inset-0 z-30 bg-black/50 lg:hidden" onClick={closeSidebar} /> : null}
 
       <div className="min-w-0 flex-1">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
