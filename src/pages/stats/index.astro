@@ -23,7 +23,7 @@ const storyTagCount = getStoryTagCount(newsArticles);
 const guideCount = getGuideCount();
 const jobsOverview = getAIJobsOverview();
 const latestRefresh = getLastScrapeTime('jobs')
-  ?? getLastScrapeTime('news:rss')
+  ?? newsArticles[0]?.publishedAt
   ?? getLastScrapeTime('pricing:openrouter');
 
 // Count models by category

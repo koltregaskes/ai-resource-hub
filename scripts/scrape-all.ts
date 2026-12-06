@@ -16,7 +16,7 @@
  *    then pricing validators cross-check against live APIs
  * 4. Benchmarks and speed run FOURTH (quality + latency signals)
  * 5. Registry normalisation runs FIFTH (demotes incomplete models and hides stale speed data)
- * 6. News, status, jobs, and events run LAST (public editorial + market signals)
+ * 6. Status, jobs, and events run LAST (public editorial + market signals)
  * 7. Release desk generation runs AFTER data refresh (editorial handoff + release coverage)
  *
  * Exit codes:
@@ -41,7 +41,6 @@ async function main() {
     { name: 'Creative Benchmarks (AA Arenas)', script: 'scripts/scrapers/creative-benchmarks.ts' },
     { name: 'Quality Score Calculator', script: 'scripts/scrapers/quality-scores.ts' },
     { name: 'Registry Status Normaliser', script: 'scripts/normalize-model-registry.ts' },
-    { name: 'News (RSS + official blogs)', script: 'scripts/scrapers/news.ts' },
     { name: 'Provider Status (official APIs + feeds)', script: 'scripts/scrapers/status-pages.mjs' },
     { name: 'Jobs Market (public ATS boards)', script: 'scripts/scrapers/jobs.ts' },
     { name: 'AI Events (curated primary sources)', script: 'scripts/scrapers/events.ts' },

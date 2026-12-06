@@ -92,9 +92,6 @@ jobs:
       - name: Generate repo reference snapshots
         run: npm run generate:repo-reference
 
-      - name: Generate homepage news digest
-        run: npm run generate:homepage-digest
-
       - name: Run data staleness check
         run: npx tsx scripts/check-staleness.ts --publication
         timeout-minutes: 1
@@ -109,10 +106,7 @@ jobs:
       - name: Check for changes
         id: changes
         run: |
-          shopt -s nullglob
-          digest_files=(src/data/digest-*.md)
-          news_feed_files=(src/data/news-feed-latest.json)
-          git add data/pg-cache data/provider-status.json data/events-source-status.json public/data src/data/model-release-desk.generated.ts src/data/news-pipeline.generated.ts src/data/newsletter-archive src/data/news-archive docs/repo-reference "${digest_files[@]}" "${news_feed_files[@]}"
+          git add data/pg-cache data/provider-status.json data/events-source-status.json public/data src/data/model-release-desk.generated.ts src/data/news-pipeline.generated.ts src/data/newsletter-archive src/data/news-archive docs/repo-reference
           git diff --cached --quiet || echo "changed=true" >> "$GITHUB_OUTPUT"
 
       - name: Commit updated data
@@ -120,10 +114,7 @@ jobs:
         run: |
           git config user.name "The AI Resource Hub Bot"
           git config user.email "bot@theairesourcehub.com"
-          shopt -s nullglob
-          digest_files=(src/data/digest-*.md)
-          news_feed_files=(src/data/news-feed-latest.json)
-          git add data/pg-cache data/provider-status.json data/events-source-status.json public/data src/data/model-release-desk.generated.ts src/data/news-pipeline.generated.ts src/data/newsletter-archive src/data/news-archive docs/repo-reference "${digest_files[@]}" "${news_feed_files[@]}"
+          git add data/pg-cache data/provider-status.json data/events-source-status.json public/data src/data/model-release-desk.generated.ts src/data/news-pipeline.generated.ts src/data/newsletter-archive src/data/news-archive docs/repo-reference
           git diff --staged --quiet || git commit -m "chore: update pricing & benchmark data $(date +%Y-%m-%d) [automated]"
           bash scripts/push-generated-data.sh
 

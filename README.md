@@ -30,6 +30,10 @@ The site is built from a mixture of structured data, editorial content, and sche
 
 Operational reference material lives in the generated [repo reference pack](docs/repo-reference/README.md) and the supporting notes under [docs](docs/).
 
+### Pages analytics
+
+To enable visit counts, provision `ai-resource-hub.goatcounter.com` in the owner's GoatCounter account, set the GitHub Actions repository variable `PUBLIC_AIRH_GOATCOUNTER` to `1`, and redeploy Pages. The Pages build otherwise omits the analytics script and its CSP permission.
+
 ## Repository Snapshots
 
 For people who prefer reading the repo directly, the refresh pipeline now publishes a synced reference pack in [docs/repo-reference/README.md](docs/repo-reference/README.md).

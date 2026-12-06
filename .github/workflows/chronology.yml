@@ -1,0 +1,39 @@
+name: Blog article chronology
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  chronology:
+    if: vars.AIRH_CHRONOLOGY_ENABLED == '1' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: site
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          repository: koltregaskes/website-tools
+          ref: eec6bc8f261c91f25ed7d4e7e0142daae9f703f3
+          token: ${{ secrets.WEBSITE_TOOLS_READ_TOKEN }}
+          path: website-tools
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - name: Check published blog source chronology
+        working-directory: site
+        run: node scripts/check-blog-chronology.mjs ../website-tools/chronology-check
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: blog-chronology
+          path: site/blog-chronology.json
+          if-no-files-found: ignore

@@ -1,6 +1,8 @@
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { loadNewsItems } from './news-digests';
+import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { benchmarkFreshness } from './benchmark-freshness';
+import { COMPOSITE_MEASUREMENT_MAX_AGE_DAYS } from './benchmark-provenance';
 import { blogPostHref, blogPosts } from './blog-posts';
 
 import {
@@ -9,7 +11,6 @@ import {
   getBenchmarkScores,
   getLastScrapeTime,
   getLLMModelsFromDB,
-  getNews,
   getPublicModelsByCategory,
   getRecentModels,
 } from '../db/queries';
@@ -78,6 +79,8 @@ export interface MetaLeaderboardEntry {
   qualityScore: null;
   freshnessScore: number;
   benchmarkCount: number;
+  oldestMeasurementAt: string | null;
+  latestMeasurementAt: string | null;
   coverageRatio: number;
   bestFor: string;
   inputPrice: number;
@@ -150,6 +153,7 @@ export interface ActivityEntry {
   href: string | null;
   /** Visible ticker chip. Editorial posts use Essay, Explainer, and the other blog types. */
   typeLabel?: string;
+  internal?: true;
 }
 
 export const ACTIVITY_TYPE_LABELS: Record<ActivityCategory, string> = {
@@ -174,11 +178,6 @@ export function pinActivity<T extends { href: string | null }>(items: T[], pinne
 }
 
 const CACHE_DIR = path.join(process.cwd(), 'data', 'pg-cache');
-const DIGEST_SEARCH_DIRS = [
-  path.join(process.cwd(), 'src', 'data'),
-  path.join(process.cwd(), 'news-digests'),
-];
-
 const AGI_BENCHMARK_WEIGHTS: Record<string, number> = {
   'arc-agi': 1.6,
   'gpqa-diamond': 1.5,
@@ -214,13 +213,15 @@ const FRONTIER_NOW_PRIORITY_IDS = [
   'qwen3.6-plus',
 ] as const;
 
-const SCRAPER_ACTIVITY_LABELS: Record<string, { title: string; detail: string; href: string }> = {
+const SCRAPER_ACTIVITY_LABELS: Record<string, { title: string; detail: string; href: string; internal?: true }> = {
   'quality-scores': {
+    internal: true,
     title: 'Recomputed internal benchmark aggregates',
     detail: 'Refreshed the remediation layer; public rankings still require row-level provenance and current dates.',
     href: '/leaderboard/',
   },
   'official-pricing': {
+    internal: true,
     title: 'Applied curated catalogue prices',
     detail: 'Filled price gaps from the hand-checked model catalogue. No pricing page was fetched; live prices were kept.',
     href: '/compare/llm/',
@@ -231,16 +232,19 @@ const SCRAPER_ACTIVITY_LABELS: Record<string, { title: string; detail: string; h
     href: '/compare/llm/',
   },
   speed: {
-    title: 'Updated speed measurements',
-    detail: 'Refreshed output speed and latency references for tracked models.',
+    internal: true,
+    title: 'Checked speed data sources',
+    detail: 'See the speed comparison for the measurement dates.',
     href: '/speed/',
   },
   'benchmarks:chatbot-arena': {
+    internal: true,
     title: 'Attempted Chatbot Arena collection',
     detail: 'Collection attempt only; cached scores and transport success do not verify measurements.',
     href: '/benchmarks/',
   },
   'benchmarks:open-llm-leaderboard': {
+    internal: true,
     title: 'Attempted Open LLM benchmark collection',
     detail: 'Collection attempt only; public ranking still requires exact dated evidence.',
     href: '/benchmarks/',
@@ -314,186 +318,28 @@ function readCacheArray<T>(name: string): T[] {
   return JSON.parse(readFileSync(filePath, 'utf8')) as T[];
 }
 
-function slugify(value: string): string {
-  return value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '').slice(0, 80);
-}
-
-function parseHumanDate(value: string | null | undefined): string | null {
-  if (!value) return null;
-  const isoLike = value.match(/\d{4}-\d{2}-\d{2}/);
-  if (isoLike) return isoLike[0];
-
-  const ukDate = value.match(/(\d{2})\/(\d{2})\/(\d{4})/);
-  if (!ukDate) return null;
-  return `${ukDate[3]}-${ukDate[2]}-${ukDate[1]}`;
-}
-
-function hostLabel(url: string): string {
-  try {
-    const hostname = new URL(url).hostname.replace(/^www\./, '');
-    return hostname.split('.')[0] ?? hostname;
-  } catch {
-    return 'Source';
-  }
-}
-
-function parseDigestFile(filePath: string, fileName: string): LatestDigest | null {
-  const fileDateMatch = fileName.match(/(\d{4}-\d{2}-\d{2})/);
-  if (!fileDateMatch) return null;
-
-  const digestDate = fileDateMatch[1];
-  const content = readFileSync(filePath, 'utf8');
-  const headerMatch = content.match(/\*\*(\d{4}-\d{2}-\d{2})\*\*\s+\|\s+(\d+)\s+stories?\s+\|\s+Auto-generated from\s+(\d+)\s+(?:sources|recent stories)/i);
-
-  const blocks = content.split(/\n---\n/);
-  const entries: ParsedDigestEntry[] = [];
-
-  for (const block of blocks) {
-    const heading = block.match(/^##\s+\[(.+?)\]\((.+?)\)/m);
-    if (!heading) continue;
-
-    const meta = block.match(/^\*([^*]+)\*(?:\s+\|\s+([^|\n]+))?(?:\s+\|\s+Score:\s*([0-9.]+))?/m);
-    const tagLine = block.match(/^Tags:\s*(.+)$/m);
-    const quoteLines = Array.from(block.matchAll(/^>\s*(.+)$/gm)).map((match) => match[1].trim());
-
-    const title = heading[1].trim();
-    const url = heading[2].trim();
-    const source = meta?.[1]?.trim() || hostLabel(url);
-    const publishedDate = parseHumanDate(meta?.[2]?.trim()) ?? digestDate;
-    const score = meta?.[3] ? Number(meta[3]) : null;
-
-    entries.push({
-      id: `${digestDate}-${slugify(title)}`,
-      title,
-      url,
-      source,
-      summary: quoteLines.join(' ').trim(),
-      score: Number.isFinite(score) ? score : null,
-      publishedDate,
-      digestDate,
-      tags: tagLine?.[1]?.split(',').map((item) => item.trim()).filter(Boolean) ?? [],
-    });
-  }
-
-  return {
-    digestDate: headerMatch?.[1] ?? digestDate,
-    storyCount: headerMatch?.[2] ? Number(headerMatch[2]) : entries.length,
-    sourceCount: headerMatch?.[3] ? Number(headerMatch[3]) : null,
-    entries,
-  };
-}
-
-function digestFromNewsCache(): LatestDigest | null {
-  const rows = getNews(250) as Array<{
-    id: string;
-    title: string;
-    url: string;
-    source: string;
-    summary?: string | null;
-    tags?: string[] | string | null;
-    importance_score?: number | string | null;
-    published_at?: string | null;
-    discovered_at?: string | null;
-  }>;
-
-  if (!rows.length) return null;
-
-  const dated = rows
-    .map((row) => {
-      const publishedDate = (row.published_at ?? row.discovered_at ?? '').toString().slice(0, 10);
-      return { row, publishedDate };
-    })
-    .filter((item) => /^\d{4}-\d{2}-\d{2}$/.test(item.publishedDate));
-
-  if (!dated.length) return null;
-
-  const digestDate = dated
-    .map((item) => item.publishedDate)
-    .sort()
-    .reverse()[0];
-
-  const dayRows = dated.filter((item) => item.publishedDate === digestDate);
-  const entries: ParsedDigestEntry[] = dayItemsToEntries(dayRows, digestDate);
-
-  if (!entries.length) return null;
+export function getLatestDigest(): LatestDigest | null {
+  const items = loadNewsItems();
+  if (!items.length) return null;
+  const digestDate = items[0].date;
+  const day = items.filter((item) => item.date === digestDate);
 
   return {
     digestDate,
-    storyCount: entries.length,
-    sourceCount: new Set(entries.map((entry) => entry.source)).size,
-    entries,
-  };
-}
-
-function dayItemsToEntries(
-  dayRows: Array<{
-    row: {
-      id: string;
-      title: string;
-      url: string;
-      source: string;
-      summary?: string | null;
-      tags?: string[] | string | null;
-      importance_score?: number | string | null;
-    };
-    publishedDate: string;
-  }>,
-  digestDate: string,
-): ParsedDigestEntry[] {
-  return dayRows.slice(0, 20).map((item) => {
-    const tags = Array.isArray(item.row.tags)
-      ? item.row.tags
-      : typeof item.row.tags === 'string'
-        ? item.row.tags.split(',').map((tag) => tag.trim()).filter(Boolean)
-        : [];
-    const score = Number(item.row.importance_score);
-    return {
-      id: item.row.id,
-      title: item.row.title,
-      url: item.row.url,
-      source: item.row.source,
-      summary: (item.row.summary ?? '').trim(),
-      score: Number.isFinite(score) ? score : null,
-      publishedDate: item.publishedDate,
+    storyCount: day.length,
+    sourceCount: new Set(day.map((item) => item.source)).size,
+    entries: day.slice(0, 20).map((item) => ({
+      id: item.id,
+      title: item.title,
+      url: item.url,
+      source: item.source,
+      summary: item.summary,
+      score: item.importance_score ?? null,
+      publishedDate: item.publishedAt ?? item.date,
       digestDate,
-      tags,
-    };
-  });
-}
-
-function latestDigestFromFiles(): LatestDigest | null {
-  const candidates: LatestDigest[] = [];
-
-  for (const directory of DIGEST_SEARCH_DIRS) {
-    if (!existsSync(directory)) continue;
-
-    const files = readdirSync(directory)
-      .filter((name) => /(^digest-\d{4}-\d{2}-\d{2}\.md$)|(^\d{4}-\d{2}-\d{2}-digest\.md$)/.test(name))
-      .sort()
-      .reverse();
-
-    for (const fileName of files) {
-      const parsed = parseDigestFile(path.join(directory, fileName), fileName);
-      if (parsed && parsed.entries.length > 0) {
-        candidates.push(parsed);
-        break;
-      }
-    }
-  }
-
-  if (!candidates.length) return null;
-  return candidates.sort((a, b) => b.digestDate.localeCompare(a.digestDate))[0];
-}
-
-export function getLatestDigest(): LatestDigest | null {
-  const fromNews = digestFromNewsCache();
-  const fromFiles = latestDigestFromFiles();
-
-  if (fromNews && fromFiles) {
-    return fromNews.digestDate >= fromFiles.digestDate ? fromNews : fromFiles;
-  }
-
-  return fromNews ?? fromFiles;
+      tags: item.tags,
+    })),
+  };
 }
 
 function toModalityList(value: unknown): string[] {
@@ -645,6 +491,12 @@ export function getMetaLeaderboard(limit = 10): MetaLeaderboardEntry[] {
         * (0.7 + 0.3 * coverageFactor)
         * getEvidenceFactor(scores.length);
 
+      const measurements = scores
+        .map((score) => normaliseDateTime(score.measured_at))
+        .filter((date): date is string => date !== null)
+        .sort((a, b) => Date.parse(a) - Date.parse(b));
+      const datesComplete = measurements.length === scores.length;
+
       return {
         id: model.id,
         name: model.name,
@@ -656,6 +508,8 @@ export function getMetaLeaderboard(limit = 10): MetaLeaderboardEntry[] {
         qualityScore: null,
         freshnessScore,
         benchmarkCount: scores.length,
+        oldestMeasurementAt: datesComplete ? measurements[0] ?? null : null,
+        latestMeasurementAt: datesComplete ? measurements.at(-1) ?? null : null,
         coverageRatio: Number(coverageRatio.toFixed(3)),
         bestFor: scores.length > 0 ? getBestForLabel(categoryScores) : 'Frontier tracking',
         inputPrice: toNumber(model.input_price),
@@ -830,34 +684,57 @@ export function getAgiOverview(): AgiOverview {
   };
 }
 
-export function getDataPulse(basePath = '/'): DataPulseEntry[] {
+export function hasCurrentCompositeMeasurements(
+  entry: Pick<MetaLeaderboardEntry, 'oldestMeasurementAt' | 'latestMeasurementAt'>,
+  now = Date.now(),
+): boolean {
+  const oldest = Date.parse(entry.oldestMeasurementAt ?? '');
+  const latest = Date.parse(entry.latestMeasurementAt ?? '');
+  return oldest >= now - COMPOSITE_MEASUREMENT_MAX_AGE_DAYS * 86_400_000 && latest <= now;
+}
+
+export function getDataPulse(basePath = '/', { currentCompositesOnly = false } = {}): DataPulseEntry[] {
   const digest = getLatestDigest();
   const jobsOverview = getAIJobsOverview();
   const benchmarkRefresh = benchmarkFreshness(getBenchmarkScores(), readCacheArray<CacheScrapeLog>('scrape_log'));
+  const compositeDate = currentCompositesOnly
+    ? getMetaLeaderboard(Infinity)
+      .filter((entry) => hasCurrentCompositeMeasurements(entry))
+      .map((entry) => entry.latestMeasurementAt!)
+      .sort().at(-1) ?? null
+    : benchmarkRefresh.measuredAt;
+  const speedDate = benchmarkFreshness(
+    getLLMModelsFromDB()
+      .filter((model) => model.speed > 0)
+      .map((model) => ({ measured_at: model.speed_updated })),
+    [],
+  ).measuredAt;
 
   return [
-    {
+    ...(!currentCompositesOnly || compositeDate ? [{
       id: 'meta',
       label: 'Evaluated composite',
-      note: 'Latest measurement among exact evidence-backed rows; collection and recomputation do not refresh measurement dates.',
-      updatedAt: benchmarkRefresh.measuredAt,
+      note: currentCompositesOnly
+        ? `Latest measurement among composites whose evidence falls inside the ${COMPOSITE_MEASUREMENT_MAX_AGE_DAYS}-day window.`
+        : 'Latest measurement among exact evidence-backed rows; collection and recomputation do not refresh measurement dates.',
+      updatedAt: compositeDate,
       attemptedAt: benchmarkRefresh.attemptedAt,
       sourceVerifiedAt: benchmarkRefresh.sourceVerifiedAt,
       href: `${basePath}leaderboard/`,
-    },
+    }] : []),
     {
       id: 'pricing',
       label: 'Pricing & value',
       note: 'Official provider pricing and routed API cost references.',
       // The curated catalogue step fetches nothing, so its run time is not a price check (hub #2121).
-      updatedAt: getLastScrapeTime('pricing:openrouter'),
+      updatedAt: normaliseDateTime(getLastScrapeTime('pricing:openrouter')),
       href: `${basePath}compare/llm/`,
     },
     {
       id: 'speed',
       label: 'Speed measurements',
       note: 'Latency and tokens-per-second snapshots for tracked models.',
-      updatedAt: getLastScrapeTime('speed'),
+      updatedAt: speedDate,
       href: `${basePath}speed/`,
     },
     {
@@ -873,7 +750,7 @@ export function getDataPulse(basePath = '/'): DataPulseEntry[] {
       note: digest
         ? `${digest.storyCount ?? digest.entries.length} stories from ${digest.sourceCount ?? 'tracked'} sources in the latest brief.`
         : 'Waiting for the latest digest publish.',
-      updatedAt: digest ? normaliseDateTime(digest.digestDate) : null,
+      updatedAt: digest?.entries[0]?.publishedDate ?? null,
       href: `${basePath}news/`,
     },
   ];
@@ -901,6 +778,7 @@ function latestScrapeActivities(basePath: string): ActivityEntry[] {
         category: 'data' as const,
         title: config.title,
         detail: config.detail,
+        internal: config.internal,
         href: `${basePath}${config.href.replace(/^\//, '')}`,
       };
     });
@@ -926,7 +804,7 @@ function digestActivities(basePath: string): ActivityEntry[] {
 
   const summaryEntry: ActivityEntry = {
     id: `digest-${digest.digestDate}`,
-    date: normaliseDateTime(digest.digestDate) ?? new Date(0).toISOString(),
+    date: digest.entries[0].publishedDate,
     category: 'digest',
     title: `Published the ${digest.digestDate} daily digest`,
     detail: `${digest.storyCount ?? digest.entries.length} stories captured from ${digest.sourceCount ?? 'tracked'} sources.`,
@@ -1017,6 +895,7 @@ export function getLatestActivities(limit = 18, basePath = '/'): ActivityEntry[]
   ];
 
   return entries
+    .filter((entry) => !entry.internal)
     .sort((a, b) => Date.parse(b.date) - Date.parse(a.date) || a.title.localeCompare(b.title))
     .slice(0, limit);
 }

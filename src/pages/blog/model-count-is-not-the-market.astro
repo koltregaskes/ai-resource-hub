@@ -2,10 +2,13 @@
 import InsightArticle from '../../layouts/InsightArticle.astro';
 import ColumnChart from '../../components/insights/ColumnChart.astro';
 import DataNote from '../../components/insights/DataNote.astro';
+import { blogPosts } from '../../data/blog-posts';
 import insights from '../../data/insights/2026-11-14.json';
 
 const rawBase = import.meta.env.BASE_URL;
 const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
+
+const article = blogPosts.find(({ slug }) => slug === 'model-count-is-not-the-market')!;
 
 const cov = insights.coverage;
 const all = cov.llmEntries;
@@ -18,14 +21,20 @@ const snapDate = new Date(insights.snapshotDate).toLocaleDateString('en-GB', { d
 ---
 
 <InsightArticle
-  title="We list 268 language models. That number describes our list, not the market."
-  description="Our catalogue holds 291 language-model entries, 268 after suffix-based variant filtering, 252 with a release date and context window, and 65 that are active and priced. Why none of those is a count of all AI models."
-  date="2026-11-14"
+  title={article.title}
+  description={article.description}
+  date={article.date}
+  updatedDate="2026-12-06"
   type="Analysis"
   readTime="5 min"
   snapshot={insights.snapshotDate}
   standfirst="Four different counts come out of the same catalogue, from 291 down to 65, and none of them is the number of AI models in the world. Where each count comes from, and what it can and cannot tell you."
 >
+  <p><strong>Editor's note, <time datetime="2026-12-06">6 December 2026</time>.</strong>
+    The original headline used the filtered count of {afterVariants}. It now states the full count of {all} entries
+    in the {snapDate} snapshot. The analysis still uses that snapshot. See the <a href={`${base}models/`}>model directory</a>
+    for today's catalogue.
+  </p>
   <p>
     On {snapDate}, our catalogue held {all} language-model entries. Apply our variant filter and {afterVariants} remain. Those are fair numbers to quote about
     the AI Resource Hub. They are poor numbers to quote about AI.
