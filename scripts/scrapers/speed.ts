@@ -4,19 +4,11 @@ import { pathToFileURL } from 'node:url';
 import { getDB, logScrapeRun } from './base';
 import { createBenchmarkModelMatcher, fetchBenchmarkData } from './benchmark-sources';
 import { isBlockedSource } from '../../src/data/source-policy';
-import { SPEED_PROBE_MAX_AGE_MS, SPEED_PROBE_SOURCE } from '../../src/data/speed-provenance';
+import {
+  getRecentSpeedProbes, SPEED_PROBE_EXPORT, SPEED_PROBE_MAX_AGE_MS, SPEED_PROBE_SOURCE, type SpeedProbe,
+} from '../../src/data/speed-provenance';
 
 const repository = 'https://github.com/Jwrede/llm-bench-data';
-const exportPath = 'public/data/speed-probes.json';
-
-type SpeedProbe = {
-  modelId: string;
-  modelName: string;
-  speed: number;
-  ttft: number;
-  sourceUrl: string;
-  measuredAt: string;
-};
 
 export function parseSpeedProbes(jsonl: string, sourceUrl: string, matchModel: ReturnType<typeof createBenchmarkModelMatcher>, now: Date) {
   const rows: SpeedProbe[] = [];
@@ -84,10 +76,9 @@ async function main() {
     }
 
     const live = latest.size > 0;
-    if (!live && !isBlockedSource(SPEED_PROBE_SOURCE, repository) && fs.existsSync(exportPath)) {
-      const cache: { rows: SpeedProbe[] } = JSON.parse(fs.readFileSync(exportPath, 'utf8'));
-      for (const row of cache.rows) {
-        if (modelNames.has(row.modelId) && Date.parse(row.measuredAt) >= now.getTime() - SPEED_PROBE_MAX_AGE_MS) latest.set(row.modelId, row);
+    if (!live && !isBlockedSource(SPEED_PROBE_SOURCE, repository)) {
+      for (const row of getRecentSpeedProbes()) {
+        if (modelNames.has(row.modelId)) latest.set(row.modelId, row);
       }
     }
     const rows = [...latest.values()].map((row) => ({ ...row, modelName: modelNames.get(row.modelId)! }))
@@ -118,11 +109,11 @@ async function main() {
       rows: rows.length, newestMeasuredAt, reason, errors, rejected, unmapped: [...unmapped].sort(),
     }));
     console.log(`  Speed: ${status}, ${rows.length} matched, ${updated} updated, newest ${newestMeasuredAt ?? 'none'}`);
-    const temporary = `${exportPath}.${process.pid}.tmp`;
+    const temporary = `${SPEED_PROBE_EXPORT}.${process.pid}.tmp`;
     fs.writeFileSync(temporary, JSON.stringify({
       generatedAt: now.toISOString(), newestMeasuredAt, status, source: SPEED_PROBE_SOURCE, rows,
     }, null, 2) + '\n');
-    fs.renameSync(temporary, exportPath);
+    fs.renameSync(temporary, SPEED_PROBE_EXPORT);
   } catch (error) {
     logScrapeRun(db, 'speed', 'error', 0, String(error));
     throw error;

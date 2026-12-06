@@ -1,19 +1,14 @@
 ---
-import { existsSync, readFileSync } from 'node:fs';
-import { isCurrentSpeedProbe } from '../../data/speed-provenance';
+import SpeedProbeTable from '../../components/SpeedProbeTable.astro';
+import { getRecentSpeedProbes } from '../../data/speed-provenance';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getAllModelIds, getModelsByCategory, getModelsWithMultipleEndpoints, getProviderEndpoints, getModelsWithTTFT } from '../../db/queries';
+import { getModelsByCategory, getModelsWithMultipleEndpoints, getProviderEndpoints, getModelsWithTTFT } from '../../db/queries';
 
 const rawBase = import.meta.env.BASE_URL;
 const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
 
 const models = getModelsByCategory('llm');
-const probeFile = 'public/data/speed-probes.json';
-const probes: { modelId: string; modelName: string; speed: number; ttft: number; sourceUrl: string; measuredAt: string }[] = existsSync(probeFile)
-  ? JSON.parse(readFileSync(probeFile, 'utf8')).rows
-  : [];
-const latestProbes = probes.filter((row) => isCurrentSpeedProbe(row.measuredAt));
-const publicModelIds = new Set(getAllModelIds());
+const latestProbes = getRecentSpeedProbes();
 const probeByModel = new Map(latestProbes.map((probe) => [probe.modelId, probe]));
 
 // Models with speed data
@@ -69,26 +64,7 @@ const moderate = speedModels.filter(m => m.speed >= 20 && m.speed < 50);
       </div>
     )}
 
-    {latestProbes.length > 0 && (
-      <section class="mb-8" aria-labelledby="openrouter-probes">
-        <h2 id="openrouter-probes" class="text-xl font-bold mb-2">OpenRouter speed probes</h2>
-        <p class="text-sm text-(--color-text-secondary) mb-3">llm-bench uses a short greeting capped at 20 output tokens. These measurements include OpenRouter routing overhead and reflect that workload.</p>
-        <div class="overflow-x-auto rounded-xl border border-(--color-border)">
-          <table class="w-full text-sm text-left">
-            <thead><tr><th class="p-3">Model</th><th class="p-3 whitespace-nowrap">Tokens/s</th><th class="p-3">TTFT</th><th class="p-3">Measured (UTC)</th><th class="p-3">Source</th></tr></thead>
-            <tbody>{latestProbes.map((probe) => <tr class="border-t border-(--color-border)">
-              <td class="p-3">{publicModelIds.has(probe.modelId)
-                ? <a class="underline" href={`${base}models/${probe.modelId}/`}>{probe.modelName}</a>
-                : probe.modelName}</td>
-              <td class="p-3">{probe.speed.toFixed(1)}</td>
-              <td class="p-3 whitespace-nowrap">{Math.round(probe.ttft)} ms</td>
-              <td class="p-3 whitespace-nowrap"><time datetime={probe.measuredAt}>{probe.measuredAt.slice(0, 16).replace('T', ' ')}</time></td>
-              <td class="p-3"><a class="underline" href={probe.sourceUrl}>llm-bench</a></td>
-            </tr>)}</tbody>
-          </table>
-        </div>
-      </section>
-    )}
+    {latestProbes.length > 0 && <SpeedProbeTable probes={latestProbes} base={base} />}
 
     <!-- Stats summary -->
     {(speedModels.length > 0 || ttftModels.length > 0 || multiProviderModels.length > 0) && <div class="grid sm:grid-cols-4 gap-3 mb-8">
