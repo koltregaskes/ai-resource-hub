@@ -1,0 +1,71 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import data from "../../data/image-fidelity-v1.json";
+const date = "5 December 2026";
+const top = data.results.slice(0, 8);
+const format = (score: number | null) => score === null ? "Unavailable" : `${score.toFixed(1)}%`;
+---
+<BaseLayout robots="noindex, nofollow" title="Image Fidelity Benchmark · Version 1 — The AI Resource Hub" description="Independent text-to-image and editing results across 23 model and tool combinations.">
+  <main class="fidelity">
+    <nav aria-label="Breadcrumb"><a href="./">Benchmarks</a></nav>
+    <header>
+      <p>Version 1 · <time datetime={data.date}>{date}</time></p>
+      <h1>Image Fidelity Benchmark</h1>
+      <p>Six text-to-image prompts, two sequential edits where supported, and 336 scored images across 23 model and tool combinations.</p>
+    </header>
+    <section>
+      <h2>Overall quality</h2>
+      <p>GPT Image 2.6 Sunburst led at 82.1% overall. Magnific One’s average covers five standard prompts.</p>
+      <ol class="fidelity-chart">
+        {top.map((row) => <li>
+          <span>{row.model} · {row.platform}</span>
+          {row.overall !== null && <meter min="0" max="100" value={row.overall}>{format(row.overall)}</meter>}
+          <strong>{format(row.overall)}</strong>
+        </li>)}
+      </ol>
+    </section>
+    <section>
+      <h2>All results</h2>
+      <table>
+        <thead><tr><th scope="col">Model</th><th scope="col">Tool</th><th scope="col">Overall</th><th scope="col">Edit quality</th><th scope="col">Images</th></tr></thead>
+        <tbody>{data.results.map((row) => <tr>
+          <th scope="row">{row.model}</th><td>{row.platform}</td><td>{format(row.overall)}</td>
+          <td>{format(row.edits)}{row.edits !== null && ` (${row.editsScored} edits)`}</td><td>{row.images}</td>
+        </tr>)}</tbody>
+      </table>
+    </section>
+    <section>
+      <h2>Recorded cost</h2>
+      <p>A test is a scored first image, including alternate wording. Platform units are kept separate.</p>
+      <table>
+        <thead><tr><th scope="col">Tool</th><th scope="col">Total cost</th><th scope="col">Tests</th><th scope="col">Images</th><th scope="col">Edits</th></tr></thead>
+        <tbody>{data.costs.map((row) => <tr>
+          <th scope="row">{row.tool}</th><td>{row.total}</td><td>{row.tests}</td><td>{row.images}</td><td>{row.edits}</td>
+        </tr>)}</tbody>
+      </table>
+      <ul>{data.costs.map((row) => <li><strong>{row.tool}.</strong> {row.note}</li>)}</ul>
+    </section>
+    <section>
+      <h2>Methods and transparency</h2>
+      {data.methods.map((method) => <section><h3>{method.title}</h3><p>{method.text}</p></section>)}
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .fidelity { max-width: 75rem; margin: auto; padding: 2rem 1rem 4rem; }
+  .fidelity h1 { font-size: clamp(2rem, 6vw, 3.5rem); font-weight: 800; }
+  .fidelity h2 { font-size: 1.6rem; font-weight: 750; }
+  .fidelity h3 { font-size: 1.15rem; font-weight: 700; }
+  .fidelity section { margin-block: 1.6rem; }
+  .fidelity p { max-width: 78ch; margin-block: .5rem; }
+  .fidelity table { width: 100%; table-layout: fixed; border-collapse: collapse; }
+  .fidelity th, .fidelity td { border-bottom: 1px solid var(--color-border); padding: .5rem; text-align: left; overflow-wrap: anywhere; }
+  .fidelity-chart { list-style: none; padding: 0; }
+  .fidelity-chart li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) 4rem; align-items: center; gap: .6rem; margin-block: .45rem; }
+  .fidelity-chart meter { width: 100%; }
+  @media (max-width: 540px) {
+    .fidelity th, .fidelity td { padding: .3rem; font-size: .82rem; }
+    .fidelity-chart li { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 3.5rem; }
+  }
+</style>
