@@ -432,8 +432,9 @@ const tableLinks = [
           </a>
           <div class="airh-ticker-window">
             <div class="airh-ticker-stream">
-              {duplicatedTickerItems.map((item) => (
-                <a href={item.href} class="airh-ticker-item">
+              {duplicatedTickerItems.map((item, index) => (
+                <a href={item.href} class="airh-ticker-item" data-ticker-copy={index >= duplicatedTickerItems.length / 2 || undefined}
+                  aria-hidden={index >= duplicatedTickerItems.length / 2 || undefined} tabindex={index >= duplicatedTickerItems.length / 2 ? -1 : undefined}>
                   <span class="airh-ticker-time">{item.time}</span>
                   <span class="airh-ticker-type" data-ticker-type={item.typeLabel.toLowerCase()}>{item.typeLabel}</span>
                   <strong>{item.label}</strong>
@@ -511,7 +512,7 @@ const tableLinks = [
             <h2>Today on the hub</h2>
             <ul>
               <li><span>{confirmedLast30}</span><a href={`${base}new/`}>provider-confirmed releases in the last 30 days</a></li>
-              <li><span>{dataPulse.length}</span><a href={`${base}updates/`}>freshness lanes reporting</a></li>
+              <li><span>{dataPulse.filter((lane) => lane.updatedAt).length}</span><a href={`${base}updates/`}>freshness lanes reporting</a></li>
               <li><span>{digestEntries.length}</span><a href={`${base}news/`}>digest stories surfaced</a></li>
               <li><span>{headlineNews.length}</span><a href={`${base}news/`}>headline items captured</a></li>
             </ul>
@@ -522,7 +523,7 @@ const tableLinks = [
             <p>Hourly collection attempts do not prove fresh measurements. Check each source and its observation date; cached or failed collections retain the original dates.</p>
             {dataPulse.map((lane) => (
               <p class="airh-pulse-row" data-airh-tip={lane.note}>
-                <strong>{lane.updatedAt ? pulseDate.format(new Date(lane.updatedAt)) : 'none yet'}<small style="display:block">{formatRelativeTime(lane.updatedAt)}</small></strong>
+                <strong>{lane.updatedAt ? <><time datetime={lane.updatedAt}>{pulseDate.format(new Date(lane.updatedAt))}</time><small class="block">{formatRelativeTime(lane.updatedAt)}</small></> : 'No dated data'}</strong>
                 <a href={lane.href}>{lane.label}</a>
               </p>
             ))}

@@ -588,8 +588,9 @@ const routeTerminalStatusItems = routeTemplateTickerItems.slice(0, 4);
           </a>
           <div class="airh-site-ticker-window">
             <div class="airh-site-ticker-stream">
-              {[...globalTickerItems, ...globalTickerItems].map((item) => (
-                <a href={item.href} class="airh-site-ticker-item">
+              {[...globalTickerItems, ...globalTickerItems].map((item, index) => (
+                <a href={item.href} class="airh-site-ticker-item" data-ticker-copy={index >= globalTickerItems.length || undefined}
+                  aria-hidden={index >= globalTickerItems.length || undefined} tabindex={index >= globalTickerItems.length ? -1 : undefined}>
                   <span>{item.time}</span>
                   <b data-ticker-type={item.category.toLowerCase()}>{item.category}</b>
                   {item.title}
