@@ -79,6 +79,7 @@ export interface MetaLeaderboardEntry {
   qualityScore: null;
   freshnessScore: number;
   benchmarkCount: number;
+  availableBenchmarkCount: number;
   oldestMeasurementAt: string | null;
   latestMeasurementAt: string | null;
   coverageRatio: number;
@@ -448,13 +449,16 @@ export const MIN_EVALUATED_BENCHMARKS = 2;
 
 export function getMetaLeaderboard(limit = 10): MetaLeaderboardEntry[] {
   const models = getPublicModelsByCategory('llm');
-  const benchmarks = getBenchmarks().filter((benchmark) => toNumber(benchmark.weight) > 0);
   const now = Date.now();
   const earliestMeasurement = now - COMPOSITE_MEASUREMENT_MAX_AGE_DAYS * 86_400_000;
   const benchmarkScores = getBenchmarkScores().filter((row) => {
     const measuredAt = Date.parse(row.measured_at ?? '');
     return row.model_category === 'llm' && measuredAt >= earliestMeasurement && measuredAt <= now;
   });
+  const measuredBenchmarkIds = new Set(benchmarkScores.map((row) => row.benchmark_id));
+  const benchmarks = getBenchmarks().filter((benchmark) =>
+    measuredBenchmarkIds.has(benchmark.id) && toNumber(benchmark.weight) > 0,
+  );
   const benchmarkMap = new Map(benchmarks.map((benchmark) => [benchmark.id, benchmark]));
   const totalWeight = benchmarks.reduce((sum, benchmark) => sum + toNumber(benchmark.weight), 0);
   const scoresByModel = new Map<string, BenchmarkScoreRow[]>();
@@ -513,6 +517,7 @@ export function getMetaLeaderboard(limit = 10): MetaLeaderboardEntry[] {
         qualityScore: null,
         freshnessScore,
         benchmarkCount: scores.length,
+        availableBenchmarkCount: benchmarks.length,
         oldestMeasurementAt: datesComplete ? measurements[0] ?? null : null,
         latestMeasurementAt: datesComplete ? measurements.at(-1) ?? null : null,
         coverageRatio: Number(coverageRatio.toFixed(3)),
