@@ -42,6 +42,22 @@ test('does not re-date old MIT News, evergreen product pages or moving release a
   assert.deepEqual(actual.articles.map(({ title }) => title), ['AI agents team up']);
 });
 
+test('excludes GitHub nightly release tags and keeps named releases', () => {
+  const github = (title: string, project: string, tag: string) => ({
+    ...article(title, project),
+    url: `https://github.com/${project}/releases/tag/${tag}`,
+  });
+  const stories = [
+    github('Release v0.73.0-nightly.20261205.g8ba1fdb29', 'google-gemini/gemini-cli', 'v0.73.0-nightly.20261205.g8ba1fdb29'),
+    github('Crush nightly', 'charmbracelet/crush', 'nightly'),
+    github('Crush nightly 2026-06-30', 'charmbracelet/crush', 'nightly-2026-06-30'),
+    github('Gemini CLI v0.73.0', 'google-gemini/gemini-cli', 'v0.73.0'),
+    github('Crush v0.52.0-rc.1', 'charmbracelet/crush', 'v0.52.0-rc.1'),
+  ];
+  const result = prepareRoutedFeed(feed(stories), null, now);
+  assert.deepEqual(result.articles.map(({ title }) => title), ['Crush v0.52.0-rc.1', 'Gemini CLI v0.73.0']);
+});
+
 test('refuses stale, backwards or empty publications and preserves central story dates', () => {
   const item = article('AI model inference costs fall', 'cost');
   const good = feed([item]);

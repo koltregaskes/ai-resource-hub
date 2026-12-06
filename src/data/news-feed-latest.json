@@ -2,7 +2,7 @@
   "site": "AI Resource Hub",
   "generated": "2026-12-05T23:20:37.108Z",
   "provenance": "central-routed-export",
-  "article_count": 11,
+  "article_count": 10,
   "articles": [
     {
       "title": "YouTube says it’s cutting off ‘fully AI’ tracks from subscription payouts",
@@ -67,18 +67,6 @@
       ],
       "importance": 0.72,
       "date": "2026-12-05T02:44:52.000Z"
-    },
-    {
-      "title": "Release v0.73.0-nightly.20261205.g8ba1fdb29",
-      "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.73.0-nightly.20261205.g8ba1fdb29",
-      "source": "GitHub Releases · Gemini CLI",
-      "summary": "What's Changed refactor(docker): ship bundled CLI on clean multi-stage Node 22 runtime by @DavidAPierce in #30601 chore(deps): update workspace dependencies and sandbox runtime pins by @DavidAPierce in #30594 Full Changelog : v0.73.0-nightly.20261204.gd2d10b90a...v0.73.0-nightly.20261205.g8ba1fdb29",
-      "category": "ai_tools",
-      "tags": [
-        "model_release"
-      ],
-      "importance": 0.7,
-      "date": "2026-12-05T01:19:21.000Z"
     },
     {
       "title": "Black Forest Labs releases a language model that refines 128 tokens at once",

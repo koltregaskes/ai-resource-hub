@@ -18,7 +18,7 @@ const mitDay = new Intl.DateTimeFormat('en-CA', {
 
 function hasReportingDate(url, timestamp) {
   if (url.hostname === 'mistral.ai' && url.pathname.startsWith('/products/')) return false;
-  if (url.hostname === 'github.com' && /\/releases\/tag\/nightly\/?$/.test(url.pathname)) return false;
+  if (url.hostname === 'github.com' && /\/releases\/tag\/(?:[^/]*[._-])?nightly(?:[._-][^/]*)?\/?$/i.test(url.pathname)) return false;
   if (url.hostname === 'news.mit.edu') {
     // MIT article permalinks encode the publication date. Its listing can
     // arrive with a more recent ingestion timestamp in the routed export.
