@@ -1,0 +1,24 @@
+{
+  "site": "ai-resource-hub",
+  "slug": "video-models",
+  "title": "AI Video Models: A Practical Guide",
+  "summary": "How AI video generators work, what limits they still have, what to compare between them and how to plan a short clip.",
+  "body": "Guide sources checked on 6 December 2026.\n\nVideo models make short clips from a text prompt, a still image or both. They've improved fast, but clips are short, costs add up and you'll usually need several tries.\n\nMost of them extend the diffusion approach used for images (see [AI Image Models](/articles/image-models.html)) so that it works across frames as well as across the picture. A 2022 Google paper on video diffusion models was an early version. OpenAI's 2024 Sora report described treating video as patches across space and time, an idea several later systems share. The hard part is keeping things consistent: the same face, the same hands, objects that don't melt or vanish between frames.\n\n## What's in our catalogue\n\nThe 10 most recently released video models in the Hub catalogue, out of 19. Export generated 5 Dec 2026. The newest release date in this list is 5 Nov 2026, so treat it as dated.\n\n| Model | Provider | Released | Open weights | API | Hub status |\n| --- | --- | --- | --- | --- | --- |\n| [Gemini Omni 1.2 Flash](/models/gemini-omni-1.2-flash/) | Google | 5 Nov 2026 | No | Yes | active |\n| [Gemini Omni 1.1 Flash](/models/gemini-omni-1.1-flash/) | Google | 27 Aug 2026 | No | Yes | preview |\n| [Gen-4 Turbo](/models/gen-4-turbo/) | Runway | 1 Aug 2025 | No | Yes | active |\n| [Kling 2](/models/kling-2/) | Kling AI | 1 Aug 2025 | No | Yes | active |\n| [Gen-4](/models/gen-4/) | Runway | 2 Jun 2025 | No | Yes | active |\n| [Veo 3](/models/veo-3/) | Google | 20 May 2025 | No | Yes | active |\n| [Pika 2.2](/models/pika-2.2/) | Pika | 1 May 2025 | No | Yes | active |\n| [Ray 2](/models/ray-2/) | Luma AI | 1 Mar 2025 | No | Yes | active |\n| [Wan 2.1](/models/wan-2.1/) | Alibaba | 25 Feb 2025 | Yes | Yes | active |\n| [Kling 1.6](/models/kling-1.6/) | Kling AI | 1 Feb 2025 | No | Yes | active |\n\nThe [video comparison page](/compare/video/) has prices as we last recorded them. Video pricing changes often and is usually per second or per clip, so treat our figures as dated and check the provider.\n\n## What to compare\n\n- **Clip length and resolution.** Many models make clips of a few seconds. Check the maximum before you plan.\n- **Motion and physics.** Watch for hands, walking, liquids and anything that collides.\n- **Image to video.** Starting from your own still gives far more control than text alone.\n- **Camera control.** Can you ask for a pan, a zoom or a fixed shot and get it?\n- **Sound.** Some models also generate audio with the video, others are silent.\n- **Cost per usable clip.** If one clip in four is good, the real price is four times the list price.\n\n## Planning a clip\n\n1. Write one sentence per shot: subject, action, setting, camera.\n2. Make a still for each shot first, with an image model, and fix the look there.\n3. Animate each still separately, then edit the clips together in ordinary video software.\n4. Keep actions simple. One clear movement per shot works best.\n\n## Rights and labelling\n\nDon't generate real people without their permission, and check the provider's rules on public figures and branded material. Some providers add Content Credentials from the C2PA standard or visible watermarks. Leave them in, and label AI video when you publish it.\n\n## Sources\n\n- [Ho et al. (2022), Video Diffusion Models, arXiv:2204.03458](https://arxiv.org/abs/2204.03458)\n- [OpenAI (Feb 2024), Video generation models as world simulators](https://openai.com/index/video-generation-models-as-world-simulators/)\n- [C2PA, Content Credentials specification](https://c2pa.org/specifications/specifications/2.1/index.html)\n\n[All Guides](/guides/)",
+  "status": "draft",
+  "publish_at": "2026-12-11T08:00:00+00:00",
+  "sources": [
+    "https://arxiv.org/abs/2204.03458",
+    "https://openai.com/index/video-generation-models-as-world-simulators/",
+    "https://c2pa.org/specifications/specifications/2.1/index.html"
+  ],
+  "locked_facts": [
+    "Video models make short clips from a text prompt, a still image or both."
+  ],
+  "source_pr": 70,
+  "chronology": {
+    "status": "pass",
+    "evidence": "website-tools chronology-check @ eec6bc8f261c91f25ed7d4e7e0142daae9f703f3",
+    "body_sha256": "ea1abe33cde346b9dcd080908175b74937497fb5d5f7936db599f88336b62a18",
+    "publish_at": "2026-12-11T08:00:00+00:00"
+  }
+}

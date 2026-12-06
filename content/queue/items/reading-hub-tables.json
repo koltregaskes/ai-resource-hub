@@ -1,0 +1,25 @@
+{
+  "site": "ai-resource-hub",
+  "slug": "reading-hub-tables",
+  "title": "How to Read the Hub's Tables",
+  "summary": "What each column on the Hub's model tables means, where the numbers come from, how old they are, and what a blank cell is telling you.",
+  "body": "The worked examples use the catalogue export available on 6 December 2026.\n\nOur tables are only useful if you know how old each number is and where it came from. This page explains both, column by column.\n\nState of the data on 5 Dec 2026: the model export holds 206 models, 125 active, 80 tracking and 3 in preview. The newest release date in it is 9 Nov 2026. The export file is rebuilt several times a day, but rebuilding doesn't add models, so anything launched since the newest date above won't appear yet.\n\n## Two dates to look for\n\nEvery table has a generated or updated date, which is when we last rebuilt the page. That's not the same as when a price was last checked or a model was last added. A page rebuilt this morning can still hold a price from months ago. Where we know the source date, the model page shows it. Where we don't, assume the number is old.\n\n## The columns\n\n### Input and output price\n\nFor language models these are US dollars per million tokens, input (what you send) and output (what the model writes). They come from the provider's pricing page or from OpenRouter's public models API, and each model page names its source. They're the list price at the time we fetched them. Some rows are batch prices, which are usually discounted, and those carry \"(batch)\" in the model name; 0 rows in the current export do. Don't compare a batch row with a standard one. Caching discounts, free tiers and regional prices aren't shown, and a provider can change prices at any time, so check their page before you budget. Image, video and voice tables use different units, such as cost per image, and say so in the header.\n\n### Context and max output\n\nThe most tokens a model accepts in one request, and the most it will write back. See [Context Windows](/blog/context-windows-explained/).\n\n### Quality and value\n\nThese would be composite scores built from benchmarks. In the export checked on 6 December 2026, 206 of 206 model records had their quality score suppressed because we can't trace it to reviewed evidence. A blank here means \"not enough evidence\", not \"bad model\".\n\n### Benchmarks\n\nWe only rank a benchmark score that matches an exact, reviewed row in a named source. In the current export that's 12 of 365 scores. The other 353 are held back. The internal benchmark on the homepage is a snapshot from 12 June 2026 and isn't a current ranking. [How AI Benchmarks Work](/blog/how-ai-benchmarks-work/) explains why.\n\n### Speed\n\nTokens per second and time to first token, where we have a measurement. Speed depends on the provider, region and load, so treat it as a rough guide.\n\n### Open source and status\n\n\"Open source\" means the weights can be downloaded. It doesn't check the licence (see [Open vs Closed](/blog/open-source-vs-closed-ai/)). Status is \"active\" for models we list as current, and \"tracking\" for models we still list but which may be older, superseded or waiting on evidence. Tracking rows aren't ranked.\n\n## A quick checklist\n\n1. Look for the date first.\n2. Open the model page and check the price source.\n3. Read a blank cell as missing evidence.\n4. Before you spend money, confirm the price on the provider's site.\n\nIf something looks wrong, the corrections section of the [methodology page](/methodology/) covers how we handle fixes. The raw data is public at [/data/models-latest.json](/data/models-latest.json).\n\n## Sources\n\n- [The AI Resource Hub, Methodology](https://theairesourcehub.com/methodology/)\n- [The AI Resource Hub, Collection policy](https://theairesourcehub.com/collection-policy/)\n- [The AI Resource Hub, model export (JSON)](https://theairesourcehub.com/data/models-latest.json)\n- [OpenRouter, Models API](https://openrouter.ai/docs/api-reference/models/get-models)\n\n[All Guides](/guides/)",
+  "status": "draft",
+  "publish_at": "2026-12-10T08:00:00+00:00",
+  "sources": [
+    "https://theairesourcehub.com/methodology/",
+    "https://theairesourcehub.com/collection-policy/",
+    "https://theairesourcehub.com/data/models-latest.json",
+    "https://openrouter.ai/docs/api-reference/models/get-models"
+  ],
+  "locked_facts": [
+    "206 of 206"
+  ],
+  "source_pr": 70,
+  "chronology": {
+    "status": "pass",
+    "evidence": "website-tools chronology-check @ eec6bc8f261c91f25ed7d4e7e0142daae9f703f3",
+    "body_sha256": "4c6fd08b201fad121e4ac936436660ab0c5bfc65171be2a98860b5e2023f2b9d",
+    "publish_at": "2026-12-10T08:00:00+00:00"
+  }
+}

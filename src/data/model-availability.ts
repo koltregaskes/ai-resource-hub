@@ -3,7 +3,7 @@ import { isPubliclyVerifiedModel } from './model-verification';
 
 export type AvailabilityScope = 'provider' | 'model';
 export type AvailabilitySurface = 'api' | 'web' | 'app';
-export type AvailabilityType = 'supported_locations' | 'supported_regions_only' | 'limited_release';
+export type AvailabilityType = 'supported_locations' | 'supported_regions_only' | 'limited_release' | 'discontinued';
 
 interface AvailabilityApplicability {
   requiresApi?: boolean;
@@ -134,18 +134,13 @@ export const availabilityRules: AvailabilityRule[] = [
     providerName: 'OpenAI',
     label: 'Sora app and Sora 2',
     modelIds: ['sora', 'sora-turbo'],
-    surfaces: ['web', 'app'],
-    availabilityType: 'supported_regions_only',
-    summary: 'Sora app access and Sora 2 availability are much narrower than general OpenAI API access.',
-    coverageSummary:
-      'OpenAI currently lists Sora app / Sora 2 support for Argentina, Canada, Chile, Colombia, Costa Rica, the Dominican Republic, Japan, Korea, Mexico, Panama, Paraguay, Peru, Taiwan, Thailand, the United States, Uruguay, Vietnam, and a smaller set of nearby markets.',
-    knownAvailableRegions: ['United States', 'Canada', 'Japan', 'Mexico'],
-    knownUnavailableRegions: ['United Kingdom', 'European Union / EEA'],
-    note:
-      'The UK and EU / EEA note is inferred from the official supported-country list because those markets are not currently listed for Sora app and Sora 2.',
+    surfaces: ['web', 'app', 'api'],
+    availabilityType: 'discontinued',
+    summary: 'OpenAI discontinued the Sora app and web service on 26 April 2026.',
+    coverageSummary: 'Sora is no longer offered in any region. The API was discontinued on 24 September 2026.',
     sourceLabel: 'OpenAI Help Center',
-    sourceUrl: 'https://help.openai.com/en/articles/12461230-sora-app-and-sora-2-supported-countries',
-    lastVerified: '2026-04-09T20:49:00Z',
+    sourceUrl: 'https://help.openai.com/en/articles/20001152',
+    lastVerified: '2026-12-06T00:00:00Z',
   },
 ];
 

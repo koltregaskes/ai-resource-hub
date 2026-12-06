@@ -24,8 +24,24 @@ jobs:
       - uses: actions/checkout@v6
         with:
           ref: main
+      - name: Check for due articles
+        id: due
+        run: |
+          python3 scripts/article-queue.py publish | tee "$RUNNER_TEMP/article-publish-plan"
+          if grep -q '^Would publish ' "$RUNNER_TEMP/article-publish-plan"; then
+            echo 'ready=true' >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/setup-node@v6
+        if: steps.due.outputs.ready == 'true'
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install Markdown renderer dependencies
+        if: steps.due.outputs.ready == 'true'
+        run: npm ci --ignore-scripts
       - name: Publish due scheduled items
         id: publish
+        if: steps.due.outputs.ready == 'true'
         run: |
           python3 scripts/article-queue.py publish --apply
           if [ -z "$(git status --porcelain -- content/queue articles)" ]; then
