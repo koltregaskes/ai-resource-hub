@@ -38,6 +38,34 @@ Primary sources:
 - official API/model catalogues
 - OpenRouter where it helps discovery, with cross-checking
 
+### Release Desk
+
+The hourly scrape runs `npm run generate:release-desk -- --official-feeds` after
+refreshing the model cache. It reads published RSS or Atom feeds for OpenAI,
+Google, DeepMind, Qwen and AWS, and public news or release notes for Anthropic,
+Mistral, Qwen, MiniMax and Z.ai. The collector retains the headline, date and
+first-party URL, honours the blocked-source policy and skips failed sources
+without retrying. It takes no credentials and does not store article bodies.
+
+The matcher requires the exact catalogue model and provider. It allows a one-day
+difference between the catalogue and publication dates and prefers a same-day
+match. An Atom entry that exposes only a modification date can appear in lab
+updates. It cannot verify a release. The reviewed records in
+`scripts/lib/reviewed-release-sources.ts` backfill joint announcements and
+known corrections to catalogue dates. Specifications, prices and ranking
+eligibility retain their existing evidence rules.
+
+The generator also reads the checked-in central news export. On the Mac it
+uses `~/Rooms OS/data/rooms-os-now/status/lab-news.json` when available. Set
+`AIRH_LAB_NEWS_FILE` to use a different local export. The desk preserves
+admitted release evidence when a feed rotates or becomes unavailable. For
+entries carried forward from the old format, first seen is the previous
+snapshot date.
+
+The monitor can read `newestVerifiedRelease` and `newestCatalogueRelease` from
+`public/data/model-release-desk.json`. They are calendar dates or null when no
+eligible record is available. Use `generatedAt` to check when the desk ran.
+
 ## 2. Benchmarks
 
 What we collect:

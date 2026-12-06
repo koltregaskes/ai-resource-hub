@@ -1,0 +1,31 @@
+---
+import ReleaseList from './ReleaseList.astro';
+import { formatReleaseDay, getLabActivity } from '../data/release-desk';
+
+interface Props { provider: string; compact?: boolean }
+const { provider, compact = false } = Astro.props;
+const { releases, updates } = getLabActivity(provider, compact ? 1 : 6);
+const Heading = compact ? 'h3' : 'h2';
+---
+
+{(releases.length > 0 || updates.length > 0) && (
+  <div class:list={['grid gap-4', compact ? 'mt-4' : 'mb-8 sm:grid-cols-2']}>
+    {releases.length > 0 && (
+      <section class:list={[!compact && 'rounded-2xl border border-(--color-border) bg-(--color-bg-card) p-5']}>
+        <Heading class:list={['mb-2 font-semibold', !compact && 'text-xl']}>{compact ? 'Latest release' : 'Latest releases'}</Heading>
+        <ReleaseList releases={releases} />
+      </section>
+    )}
+    {updates.length > 0 && (
+      <section class:list={[!compact && 'rounded-2xl border border-(--color-border) bg-(--color-bg-card) p-5']}>
+        <Heading class:list={['mb-2 font-semibold', !compact && 'text-xl']}>{compact ? 'Latest official update' : 'Latest official updates'}</Heading>
+        <ul class="space-y-2 text-sm">
+          {updates.map(update => <li class="break-words">
+            <a href={update.url} class="text-(--color-accent) hover:underline">{update.title}</a>
+            <time class="block text-xs text-(--color-text-secondary)" datetime={update.date}>{formatReleaseDay(update.date)}</time>
+          </li>)}
+        </ul>
+      </section>
+    )}
+  </div>
+)}

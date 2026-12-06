@@ -2,13 +2,15 @@
 import { serializeJsonLd } from '../../lib/json-ld';
 import ReviewedModelPage from '../../components/ReviewedModelPage.astro';
 import { MODEL_PAGE_REVIEWS } from '../../../scripts/lib/model-field-reviews';
+import { modelReleaseDesk } from '../../data/model-release-desk.generated';
+import { formatReleaseDay } from '../../data/release-desk';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import MiniPriceChart from '../../components/MiniPriceChart';
 import { getAllModelIds, getModelById, getModelBenchmarks, getModelPriceHistory, getProviderEndpoints, getModelMessageLimits } from '../../db/queries';
 import { getAvailabilityForModel, formatAvailabilityDate } from '../../data/model-availability';
 
 export function getStaticPaths() {
-  const ids = [...new Set([...getAllModelIds(), ...MODEL_PAGE_REVIEWS.map(row => row.id)])];
+  const ids = [...new Set([...getAllModelIds(), ...MODEL_PAGE_REVIEWS.map(row => row.id), ...modelReleaseDesk.releases.map(row => row.id)])];
   return ids.map((id) => ({ params: { id } }));
 }
 
@@ -16,6 +18,8 @@ function contrastColour(hex: string): string { const rgb=hex.replace('#','').mat
 const { id } = Astro.params;
 const model = getModelById(id);
 const review = MODEL_PAGE_REVIEWS.find(row => row.id === id);
+const release = modelReleaseDesk.releases.find(row => row.id === id);
+const useReleasePage = release && !getAllModelIds().includes(id);
 
 if (!model) {
   return Astro.redirect(`${import.meta.env.BASE_URL}404.html`);
@@ -58,8 +62,8 @@ const inputPrice = model.input_price;
 const outputPrice = model.output_price;
 const blendedCostPer1M = inputPrice == null || outputPrice == null ? null : (inputPrice + 3 * outputPrice) / 4;
 const modalities = (model.modality ?? '').split(',').map((m: string) => m.trim());
-const releaseDateFormatted = model.released
-  ? new Date(model.released).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
+const releaseDateFormatted = release?.officialUrl ? release.releaseDateLabel : model.released
+  ? new Date(model.released).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Europe/London' })
   : 'Unknown';
 
 // Format price
@@ -98,7 +102,28 @@ const structuredData = {
 };
 ---
 
-{review ? <ReviewedModelPage review={review} discoveryName={model.name} /> : <BaseLayout
+{review ? <ReviewedModelPage review={review} discoveryName={model.name} /> : useReleasePage ? (
+  <BaseLayout title={`${model.name} - The AI Resource Hub`} description={`${model.name} by ${model.provider_name}, with release date and source information.`}>
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+      <nav class="mb-4 text-sm" aria-label="Breadcrumb">
+        <a href={`${base}models/`} class="text-(--color-accent) underline">Models</a>
+      </nav>
+      <h1 class="text-3xl font-bold mb-3">{model.name}</h1>
+      <p><a href={`${base}labs/${release.providerId}/`} class="text-(--color-accent) underline">{release.providerName}</a></p>
+      <p class="mt-4">
+        {release.officialUrl ? (
+          <>Released <time datetime={release.releaseDate}>{release.releaseDateLabel}</time> · <a href={release.officialUrl} class="text-(--color-accent) underline">Official source</a></>
+        ) : (
+          <>Awaiting official source · First seen <time datetime={release.firstSeen}>{formatReleaseDay(release.firstSeen)}</time>
+            {release.releaseDate && <> · Catalogue date <time datetime={release.releaseDate}>{release.releaseDateLabel}</time></>}</>
+        )}
+      </p>
+      <p class="mt-4">Specifications and pricing have yet to be verified by the Hub.
+        {release.providerDocsUrl && <> <a href={release.providerDocsUrl} class="text-(--color-accent) underline">Check the provider’s documentation</a>.</>}
+      </p>
+    </section>
+  </BaseLayout>
+) : <BaseLayout
   title={`${model.name} - The AI Resource Hub`}
   description={isTrackedModel
     ? `${model.name} by ${model.provider_name}. Tracked release page with pricing, context window, availability, and source notes while benchmark coverage is still being collected.`
@@ -252,7 +277,7 @@ const structuredData = {
             <div class="flex justify-between">
               <dt class="text-sm text-(--color-text-muted)">Price Updated</dt>
               <dd class="text-sm text-(--color-text-primary)">
-                {new Date(model.pricing_updated).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}
+                {new Date(model.pricing_updated).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Europe/London' })}
               </dd>
             </div>
           )}
@@ -518,7 +543,7 @@ const structuredData = {
                 return (
                   <tr class="border-b border-(--color-border)/50">
                     <td class="py-2 px-3 text-(--color-text-secondary)">
-                      {new Date(ph.recorded_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}
+                      {new Date(ph.recorded_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Europe/London' })}
                     </td>
                     <td class="py-2 px-3 text-right text-(--color-text-primary)">{formatPrice(ph.input_price)}</td>
                     <td class="py-2 px-3 text-right text-(--color-text-primary)">{formatPrice(ph.output_price)}</td>
