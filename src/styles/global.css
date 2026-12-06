@@ -2950,8 +2950,7 @@ a {
   background: var(--color-bg-secondary);
 }
 
-.airh-tool-icon,
-.airh-signin-placeholder {
+.airh-tool-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -2987,8 +2986,7 @@ a {
 }
 
 .airh-tool-icon:hover,
-.airh-tool-icon.is-active,
-.airh-signin-placeholder:hover {
+.airh-tool-icon.is-active {
   border-color: var(--color-accent);
   color: var(--color-text-primary);
 }
@@ -3000,12 +2998,6 @@ a {
 .airh-tool-icon.is-disabled {
   cursor: not-allowed;
   opacity: 0.48;
-}
-
-.airh-signin-placeholder {
-  padding: 0 0.72rem;
-  font-size: 0.8rem;
-  font-weight: 650;
 }
 
 .airh-theme-menu summary {
@@ -4556,10 +4548,6 @@ a {
     width: 100%;
   }
 
-  .airh-signin-placeholder {
-    display: none;
-  }
-
   .airh-view-tabs,
   .airh-refresh-stamp,
   .airh-density {
@@ -5051,7 +5039,6 @@ html[data-airh-display-mode="terminal"] .airh-compact-menu-panel {
 html[data-airh-display-mode="terminal"] .airh-compact-brand,
 html[data-airh-display-mode="terminal"] .airh-compact-link,
 html[data-airh-display-mode="terminal"] .airh-site-ticker-item,
-html[data-airh-display-mode="terminal"] .airh-signin-placeholder,
 html[data-airh-display-mode="terminal"] .airh-tool-icon {
   font-family: var(--font-mono);
 }
@@ -5449,8 +5436,7 @@ html[data-airh-display-mode="dossier"] .airh-compact-brand {
   font-size: 1.05rem;
 }
 
-html[data-airh-display-mode="dossier"] .airh-compact-link,
-html[data-airh-display-mode="dossier"] .airh-signin-placeholder {
+html[data-airh-display-mode="dossier"] .airh-compact-link {
   font-family: var(--font-mono);
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -5655,7 +5641,6 @@ html[data-airh-display-mode="monitor"] .airh-site-ticker {
 
 html[data-airh-display-mode="monitor"] .airh-compact-brand,
 html[data-airh-display-mode="monitor"] .airh-compact-link,
-html[data-airh-display-mode="monitor"] .airh-signin-placeholder,
 html[data-airh-display-mode="monitor"] .airh-site-ticker-item {
   font-family: var(--font-mono);
   white-space: nowrap;
@@ -5919,20 +5904,29 @@ html[data-airh-display-mode="terminal"] {
   --airh-terminal-glow: color-mix(in srgb, var(--color-accent) 24%, transparent);
 }
 
-/* Launch phone geometry: readable controls and reduced-motion ticker content. */
+/* Compact navigation keeps brand/menu and search/theme on two rows. */
+@media (max-width: 760px) {
+  .airh-compact-nav {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.45rem 0.75rem;
+  }
+  .airh-compact-actions {
+    grid-column: 1 / -1;
+    flex-wrap: nowrap;
+    min-width: 0;
+  }
+  .airh-compact-actions .global-search { flex: 1; min-width: 0; }
+  .airh-search-pill { width: 100%; }
+  .airh-search-kbd { display: none; }
+}
+
 @media (max-width: 600px) {
   .airh-ticker-window { overflow-x: auto; mask-image: none; }
   .airh-ticker-stream { animation: none; }
   .airh-ticker-item { min-height: 28px; }
   .airh-ticker-item[aria-hidden="true"] { display: none; }
-}
-
-@media (max-width: 600px) {
- .airh-compact-actions, .global-search { min-width: 0; max-width: 100%; }
- .airh-compact-actions { flex-wrap: wrap; width: 100%; }
- .global-search { width: 100%; }
- .airh-search-pill { min-width: 0; max-width: 100%; width: 100%; }
- .airh-search-kbd { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .airh-site-ticker-window,

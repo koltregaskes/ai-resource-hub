@@ -471,7 +471,6 @@ const tableLinks = [
             <h2>Today on the hub</h2>
             <ul>
               <li><span>{confirmedLast30}</span><a href={`${base}new/`}>provider-confirmed releases in the last 30 days</a></li>
-              <li><span>{dataPulse.length}</span><a href={`${base}updates/`}>freshness lanes reporting</a></li>
               {latestDigest && <li><span>{latestDigest.storyCount}</span><a href={`${base}news/`}>stories in the latest AI news brief</a></li>}
             </ul>
           </div>
@@ -480,7 +479,7 @@ const tableLinks = [
             <h2>Data timestamps</h2>
             {dataPulse.map((lane) => (
               <p class="airh-pulse-row" data-airh-tip={lane.note}>
-                <strong><time datetime={lane.updatedAt}>{pulseDate.format(new Date(lane.updatedAt))}</time><small class="block">{formatRelativeTime(lane.updatedAt)}</small></strong>
+                <strong><time datetime={lane.updatedAt}>{pulseDate.format(new Date(lane.updatedAt))}</time></strong>
                 <a href={lane.href}>{lane.label}</a>
               </p>
             ))}
@@ -604,6 +603,12 @@ const tableLinks = [
        warning, confidence marker, and quick guide. */
     .airh-meta-grid {
       grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 1181px) {
+      .airh-meta-grid {
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      }
     }
 
     /* Front door (hub #614): latest edition and confirmed releases. */
