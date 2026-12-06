@@ -56,6 +56,12 @@ jobs:
       - name: Build Astro site
         run: npm run build
 
+      - name: Include published articles
+        run: python3 scripts/article-queue.py copy-public dist
+
+      - name: Include published articles
+        run: python3 scripts/article-queue.py copy-public dist
+
       - name: Plan IndexNow and WebSub pings
         id: seo_plan
         # Pings are best effort: a planning failure must never block the deploy.
