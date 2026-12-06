@@ -1,6 +1,7 @@
 import { isDiscoveryOnlyModel, type ModelVerification } from '../../src/data/model-verification';
 import { getCatalogModelsById } from '../model-catalog';
-import { getModelFieldReview } from './model-field-reviews';
+import { getModelFieldReview, MODEL_PAGE_REVIEWS } from './model-field-reviews';
+import { getOfficialTokenPrice, type TokenPriceCitation } from '../../src/data/model-prices';
 
 const catalog = getCatalogModelsById();
 const fieldNames = {
@@ -14,8 +15,13 @@ type FieldState = 'verified' | 'unverified';
 
 // Raw caches remain evidence for remediation. Apply this at public boundaries,
 // before deriving prose, flags, comparisons or machine-readable exports.
-export function applyModelFieldEvidence<T extends { id: string; notes?: string | null; model_verification?: ModelVerification }>(model: T): T & { field_states: Record<string, FieldState> } {
-  const result = { ...model, field_states: {} as Record<string, FieldState> };
+export function applyModelFieldEvidence<T extends {
+  id: string;
+  provider_id?: string | null;
+  notes?: string | null;
+  model_verification?: ModelVerification;
+}>(model: T): T & { field_states: Record<string, FieldState>; token_price_citation: TokenPriceCitation | null } {
+  const result = { ...model, field_states: {} as Record<string, FieldState>, token_price_citation: null as TokenPriceCitation | null };
   const values = result as Record<string, unknown>;
   const review = getModelFieldReview(model.id);
   const entry = catalog.get(model.id);
@@ -54,6 +60,27 @@ export function applyModelFieldEvidence<T extends { id: string; notes?: string |
     }
     values.pricing_source = null;
     values.pricing_updated = null;
+  }
+  // Preserve scoped catalogue reviews. The official list supplies scalar
+  // rates for exact, publicly verified identities with no scoped review.
+  const price = !review && !entry?.pricingConditions && !isDiscoveryOnlyModel(model) && model.provider_id
+    ? getOfficialTokenPrice(model.id, model.provider_id)
+    : null;
+  if (price) {
+    const conditions = MODEL_PAGE_REVIEWS.find(row => row.id === model.id)?.fields.pricingConditions;
+    // The list labels GPT-6.2 as standard. Its field review documents the long-context surcharge.
+    if (price.citation.tier === 'standard' && /long.context|above that threshold/i.test(String(conditions?.value ?? ''))) {
+      price.citation.tier = 'short context';
+    }
+    result.token_price_citation = price.citation;
+    values.input_price = price.input;
+    values.output_price = price.output;
+    values.cached_input_price = price.cachedInput;
+    values.pricing_source = price.citation.sourceUrl;
+    values.pricing_updated = price.citation.checkedAt;
+    result.field_states.input_price = 'verified';
+    result.field_states.output_price = 'verified';
+    result.field_states.cached_input_price = price.cachedInput === null ? 'unverified' : 'verified';
   }
   for (const column of ['input_price', 'output_price', 'cached_input_price']) {
     const value = values[column];

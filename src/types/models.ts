@@ -1,3 +1,5 @@
+import type { TokenPriceCitation } from '../data/model-prices';
+
 export interface LLMModel {
   id: string;
   name: string;
@@ -26,6 +28,7 @@ export interface LLMModel {
 export type LLMComparisonModel = Omit<LLMModel, 'inputPrice' | 'outputPrice'> & {
   inputPrice: number | null;
   outputPrice: number | null;
+  tokenPriceCitation: TokenPriceCitation | null;
 };
 
 export type SortField = keyof Pick<

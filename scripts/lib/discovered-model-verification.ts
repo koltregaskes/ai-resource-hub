@@ -1,4 +1,5 @@
 import { isDiscoveryOnlyModel, stripDiscoveryOnlyNote, type ModelVerification } from '../../src/data/model-verification';
+import { getOfficialTokenPrice } from '../../src/data/model-prices';
 import { MODEL_PAGE_REVIEWS } from './model-field-reviews';
 import { isCalendarDay, isOfficialLabUrl, type LabUpdate } from './official-release-sources';
 
@@ -32,7 +33,12 @@ export function verifyDiscoveredModel<T extends Model>(model: T, release: LabUpd
   const matched = release && isOfficialLabUrl(model.provider_id, release.url)
     ? { sourceUrl: release.url, checkedAt: existing?.sourceUrl === release.url ? existing.checkedAt : today }
     : undefined;
-  const verification = matched ?? reviewed ?? existing;
+  // Each verified token-price row records the exact model name and the
+  // provider page it was read from, even when that page lists several models.
+  const price = !matched && !reviewed && !existing
+    ? getOfficialTokenPrice(model.id, model.provider_id, today)
+    : null;
+  const verification = matched ?? reviewed ?? existing ?? price?.citation;
   if (!verification) return model;
 
   const notes = stripDiscoveryOnlyNote(model.notes);
@@ -40,5 +46,6 @@ export function verifyDiscoveredModel<T extends Model>(model: T, release: LabUpd
     return model;
   }
 
-  return { ...model, notes, model_verification: verification };
+  const { sourceUrl, checkedAt } = verification;
+  return { ...model, notes, model_verification: { sourceUrl, checkedAt } };
 }

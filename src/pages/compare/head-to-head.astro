@@ -32,6 +32,7 @@ const modelsJSON = safeJson(models.map(m => ({
   colour: m.provider_colour,
   inputPrice: m.input_price,
   outputPrice: m.output_price,
+  tokenPriceCitation: m.token_price_citation,
   contextWindow: m.context_window,
   maxOutput: m.max_output,
   speed: m.speed,
@@ -538,6 +539,11 @@ const baseJSON = safeJson(base);
         ['Output $/1M tokens', outputPrices.map((p, i) => `<span class="${outputBest[i]}">${formatPrice(p)}</span>`)],
         ['Blended $/1M tokens', blended.map((p, i) => `<span class="${blendedBest[i]}">${formatPrice(p)}</span>`)],
         ['Est. cost per 1K requests', daily1k.map((p, i) => `<span class="${dailyBest[i]}">${formatPrice(p)}</span>`)],
+        ['Price evidence', selected.map(({ tokenPriceCitation: citation }) => {
+          if (!citation) return '&mdash;';
+          const tier = citation.tier === 'standard' ? 'Standard tier' : `Base tier (${citation.tier})`;
+          return `<a href="${citation.sourceUrl}" class="underline">${tier}</a> · Checked ${citation.checkedAt}${citation.stale ? ' · Stale' : ''}`;
+        })],
       ];
 
       const tbody = table.querySelector('tbody');

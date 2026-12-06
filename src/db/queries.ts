@@ -1,3 +1,4 @@
+import type { TokenPriceCitation } from '../data/model-prices';
 import type { ModelVerification } from '../data/model-verification';
 import { applyModelFieldEvidence } from '../../scripts/lib/public-model-fields';
 /**
@@ -297,6 +298,7 @@ export interface CategoryModel {
 
 type CompatModel = DBModelDetail & CategoryModel & {
   model_verification?: ModelVerification;
+  token_price_citation?: TokenPriceCitation | null;
   provider_name: string;
   provider_colour: string;
   provider_website: string | null;

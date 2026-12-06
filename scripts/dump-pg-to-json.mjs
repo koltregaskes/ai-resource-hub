@@ -194,8 +194,7 @@ async function dumpPostgres(client, name, query, transform = (rows) => rows) {
 
   try {
     const res = await client.query(query);
-    const rows = transform(res.rows);
-    return writeRows(name, transform(rows));
+    return writeRows(name, transform(res.rows));
   } catch (error) {
     console.warn(`  Failed to dump ${name} from shared Postgres: ${error instanceof Error ? error.message : String(error)}`);
     return preserveOrWriteEmpty(name);

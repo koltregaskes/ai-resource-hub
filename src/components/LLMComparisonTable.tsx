@@ -1,4 +1,5 @@
 import { useState, useMemo, useCallback, type ReactElement } from 'react';
+import ModelPriceCitation from './ModelPriceCitation';
 import type { LLMComparisonModel, SortField, SortDirection, SortConfig, ColumnDef } from '../types/models';
 
 interface Props {
@@ -8,6 +9,7 @@ interface Props {
 
 function formatPrice(price: number | null): string {
   if (price === null) return 'Unverified';
+  if (price === 0) return 'Free';
   if (price < 0.01) return `<$0.01`;
   return `$${price.toFixed(2)}`;
 }
@@ -31,7 +33,7 @@ function isNewModel(released: string): boolean {
 
 /** Export filtered models to CSV */
 function exportCSV(models: LLMComparisonModel[]): void {
-  const headers = ['Name', 'Provider', 'Input $/1M', 'Output $/1M', 'Context', 'Max Output', 'Speed (t/s)', 'Quality', 'Value', 'Released', 'Open Source', 'Modality'];
+  const headers = ['Name', 'Provider', 'Input $/1M', 'Output $/1M', 'Context', 'Max Output', 'Speed (t/s)', 'Quality', 'Value', 'Released', 'Open Source', 'Modality', 'Price tier', 'Price checked', 'Price freshness', 'Price source'];
   const rows = models.map((m) => [
     m.name,
     m.provider,
@@ -45,6 +47,10 @@ function exportCSV(models: LLMComparisonModel[]): void {
     m.released,
     m.openSource ? 'Yes' : 'No',
     m.modality.join('; '),
+    m.tokenPriceCitation?.tier ?? '',
+    m.tokenPriceCitation?.checkedAt ?? '',
+    m.tokenPriceCitation ? (m.tokenPriceCitation.stale ? 'Stale' : 'Current') : '',
+    m.tokenPriceCitation?.sourceUrl ?? '',
   ]);
 
   const csv = [headers, ...rows].map((row) =>
@@ -426,6 +432,14 @@ export default function LLMComparisonTable({ models, baseUrl = '/' }: Props) {
                       isBestValue={model.id === bestValueId}
                     />
                   </div>
+                  {model.tokenPriceCitation && (
+                    <div className="max-w-52">
+                      <span className="text-xs font-normal sm:hidden">
+                        {formatPrice(model.inputPrice)} in / {formatPrice(model.outputPrice)} out per 1M
+                      </span>
+                      <ModelPriceCitation citation={model.tokenPriceCitation} />
+                    </div>
+                  )}
                 </td>
 
                 {/* Provider */}

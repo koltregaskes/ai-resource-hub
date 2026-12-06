@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ModelPriceCitation from '../../components/ModelPriceCitation';
 import { modelReleaseDesk } from '../../data/model-release-desk.generated';
 import { getFrontierNow, getMetaLeaderboard } from '../../data/hub-dashboard';
 import { getReliabilityFloorOverview } from '../../data/reliability-floor';
@@ -153,6 +154,7 @@ function formatReleaseDate(value: string | null): string {
                 </td>
                 <td class="py-3 px-4 text-right font-mono text-xs text-(--color-text-secondary)">
                   {formatPricePair(model.inputPrice, model.outputPrice, model.openSource)}
+                  <ModelPriceCitation citation={model.tokenPriceCitation} />
                 </td>
               </tr>
             ))}
@@ -268,6 +270,7 @@ function formatReleaseDate(value: string | null): string {
                 </td>
                 <td class="py-3 px-4 text-right font-mono text-xs text-(--color-text-secondary)">
                   {formatPricePair(model.inputPrice, model.outputPrice, model.openSource)}
+                  <ModelPriceCitation citation={model.tokenPriceCitation} />
                 </td>
               </tr>
             ))}
@@ -311,6 +314,7 @@ function formatReleaseDate(value: string | null): string {
                 </td>
                 <td class="py-3 px-4 text-right font-mono text-xs text-(--color-text-secondary)">
                   ${model.inputPrice.toFixed(2)} / ${model.outputPrice.toFixed(2)}
+                  <ModelPriceCitation citation={model.tokenPriceCitation} />
                 </td>
               </tr>
             ))}
@@ -351,6 +355,7 @@ function formatReleaseDate(value: string | null): string {
                 </td>
                 <td class="py-3 px-4 text-right font-mono text-sm text-(--color-text-secondary)">
                   ${model.outputPrice.toFixed(3)}
+                  <ModelPriceCitation citation={model.tokenPriceCitation} />
                 </td>
                 <td class="py-3 px-4 text-right hidden sm:table-cell">
                   <span class="font-mono text-xs text-(--color-text-muted)">{model.metaScore.toFixed(1)}</span>
@@ -476,6 +481,7 @@ function formatReleaseDate(value: string | null): string {
                 </td>
                 <td class="py-3 px-3 text-right font-mono text-xs text-(--color-text-secondary)">
                   {formatPricePair(model.inputPrice, model.outputPrice, model.openSource)}
+                  <ModelPriceCitation citation={model.tokenPriceCitation} />
                 </td>
               </tr>
             ))}

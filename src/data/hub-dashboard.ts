@@ -1,4 +1,5 @@
 import type { ModelVerification } from './model-verification';
+import type { TokenPriceCitation } from './model-prices';
 import { getRankableModelsByCategory } from '../db/pg-cache';
 import { loadNewsItems } from './news-digests';
 import { existsSync, readFileSync } from 'node:fs';
@@ -87,6 +88,7 @@ export interface MetaLeaderboardEntry {
   modelVerification: ModelVerification | null;
   inputPrice: number | null;
   outputPrice: number | null;
+  tokenPriceCitation: TokenPriceCitation | null;
   contextWindow: number;
   speed: number;
   valueScore: number;
@@ -105,6 +107,7 @@ export interface FrontierNowEntry {
   released: string | null;
   inputPrice: number | null;
   outputPrice: number | null;
+  tokenPriceCitation: TokenPriceCitation | null;
   contextWindow: number;
   speed: number;
   qualityScore: null;
@@ -516,6 +519,7 @@ export function getMetaLeaderboard(limit = 10): MetaLeaderboardEntry[] {
         bestFor: scores.length > 0 ? getBestForLabel(categoryScores) : 'Frontier tracking',
         inputPrice: model.input_price,
         outputPrice: model.output_price,
+        tokenPriceCitation: model.token_price_citation ?? null,
         contextWindow: toNumber(model.context_window),
         speed: toNumber(model.speed),
         modelVerification: model.model_verification ?? null,
@@ -567,6 +571,7 @@ export function getFrontierNow(limit = 10): FrontierNowEntry[] {
         released: model.released || null,
         inputPrice: model.input_price,
         outputPrice: model.output_price,
+        tokenPriceCitation: model.token_price_citation ?? null,
         contextWindow: toNumber(model.context_window),
         speed: toNumber(model.speed),
         qualityScore: null,

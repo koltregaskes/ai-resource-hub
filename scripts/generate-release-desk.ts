@@ -666,6 +666,7 @@ async function main() {
       outputPriceState: model.field_states.output_price ?? 'unreviewed',
       pricingSource: model.pricing_source,
       pricingUpdated: model.pricing_updated,
+      tokenPriceCitation: model.token_price_citation,
       summary,
       dek,
       whyItMatters,

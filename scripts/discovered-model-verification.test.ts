@@ -119,3 +119,16 @@ test('rerunning OpenRouter preserves the notes on an already reviewed model', (t
     db.close();
   `);
 });
+
+test('verified model-specific official list prices can establish a discovered identity', async () => {
+  const { verifyDiscoveredModel } = await import('./lib/discovered-model-verification');
+  const grok = { id: 'grok-4.7', provider_id: 'xai', notes: discoveryNote };
+  assert.deepEqual(verifyDiscoveredModel(grok, null, '2026-12-06'), {
+    ...grok, notes: null,
+    model_verification: { sourceUrl: 'https://docs.x.ai/developers/models', checkedAt: '2026-11-25' },
+  });
+  for (const noMatch of [{ ...grok, id: 'grok-4.7-pro' }, { ...grok, provider_id: 'openai' }]) {
+    assert.equal(verifyDiscoveredModel(noMatch, null, '2026-12-06'), noMatch);
+  }
+  assert.equal(verifyDiscoveredModel(grok, null, '2026-11-24'), grok);
+});

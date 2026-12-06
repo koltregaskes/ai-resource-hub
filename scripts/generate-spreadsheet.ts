@@ -318,7 +318,7 @@ function main() {
     'Context Window', 'Max Output', 'Speed (tok/s)', 'TTFT (ms)',
     'Open Source', 'Modality', 'API Available', 'Released',
     ...benchmarkIds.map(b => b.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase())),
-    'Benchmark Evidence (JSON)', 'Benchmark Value (not evaluated in this export)', 'Pricing Source', 'Last Updated',
+    'Benchmark Evidence (JSON)', 'Benchmark Value (not evaluated in this export)', 'Pricing Source', 'Last Updated', 'Price tier', 'Price freshness',
   ];
 
   // Build rows
@@ -354,6 +354,8 @@ function main() {
       '',
       m.pricing_source || '',
       m.pricing_updated || '',
+      m.token_price_citation?.tier ?? '',
+      m.token_price_citation ? (m.token_price_citation.stale ? 'Stale' : 'Current') : '',
     ];
 
     rows.push(row);
@@ -394,6 +396,7 @@ function main() {
         : null,
       value_score: null,
       pricing_source: m.pricing_source,
+      token_price_citation: m.token_price_citation,
       last_updated: m.pricing_updated,
     });
   }

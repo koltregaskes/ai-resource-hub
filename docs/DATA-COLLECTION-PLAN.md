@@ -54,9 +54,13 @@ updates. It cannot verify a release. The reviewed records in
 `scripts/lib/reviewed-release-sources.ts` backfill joint announcements and
 known corrections to catalogue dates. A discovery with an exact model match
 gets a source URL and check date in the model cache. Model-specific identity
-citations in the field review registry can also substantiate a promotion. The
+citations in the field review registry and exact verified model rows in the
+official price list can also substantiate a promotion. The
 hourly dump carries the verification forward for the same model and provider.
 Specifications, prices and benchmark scores still require their own evidence.
+Comparison prices from the official list use the current base tier. Its source
+check date remains visible, and rates checked more than seven days ago are
+marked stale.
 
 The generator also reads the checked-in central news export. On the Mac it
 uses `~/Rooms OS/data/rooms-os-now/status/lab-news.json` when available. Set

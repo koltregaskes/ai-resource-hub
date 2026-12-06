@@ -14,6 +14,7 @@ import { getRenderableCliTools } from '../data/cli-tools';
 import { isPubliclyVerifiedModel, type ModelVerification } from '../data/model-verification';
 import { assessBenchmarkProvenance } from '../data/benchmark-provenance';
 import { findVerifiedBenchmarkScoreEvidence } from '../../scripts/benchmark-score-evidence';
+import type { TokenPriceCitation } from '../data/model-prices';
 import type { LLMComparisonModel, LLMModel } from '../types/models';
 import { isBlockedSource } from '../data/source-policy';
 
@@ -40,6 +41,7 @@ function loadCache<T = Record<string, unknown>>(name: string): T[] {
 
 interface CachedModel {
   model_verification?: ModelVerification;
+  token_price_citation?: TokenPriceCitation | null;
   field_states?: Record<string, 'verified' | 'unverified'>;
   id: string;
   name: string;
@@ -532,11 +534,11 @@ export function getEvents(): CachedEvent[] {
 }
 
 export function getPriceHistory(): CachedPriceHistory[] {
-  const unpricedPromotions = new Set(getModels()
-    .filter(model => model.model_verification && (model.input_price == null || model.output_price == null))
+  const promotedModels = new Set(getModels()
+    .filter(model => model.model_verification)
     .map(model => model.id));
   return loadCache<CachedPriceHistory>('price_history')
-    .filter(entry => !unpricedPromotions.has(entry.model_id))
+    .filter(entry => !promotedModels.has(entry.model_id))
     .map(entry => ({
       ...entry,
       input_price: toNumber(entry.input_price),
@@ -583,6 +585,7 @@ export function getLLMModelsFromDB(models = getModelsByCategory('llm')): LLMComp
       modality: (m.modality || 'text').split(',').map((s: string) => s.trim()),
       apiAvailable: Boolean(m.api_available),
       notes: m.notes || undefined,
+      tokenPriceCitation: m.token_price_citation ?? null,
     };
   });
 }
