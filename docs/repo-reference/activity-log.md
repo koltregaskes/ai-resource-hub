@@ -1,20 +1,20 @@
 # Recent Activity Snapshot
 
-Generated: 06 Dec 2026, 20:00 UTC
+Generated: 06 Dec 2026, 21:01 UTC
 
 This is the repo-readable mirror of the latest visible site and data activity.
 
 | Date | Category | Title | Detail | Route / source |
 | --- | --- | --- | --- | --- |
-| 06 Dec 2026, 20:00 UTC | data | Recomputed internal benchmark aggregates | Refreshed the remediation layer; public rankings still require row-level provenance and current dates. | `/leaderboard/` |
-| 06 Dec 2026, 20:00 UTC | data | Updated speed measurements | Refreshed output speed and latency references for tracked models. | `/speed/` |
-| 06 Dec 2026, 20:00 UTC | data | Applied curated catalogue prices | Filled price gaps from the hand-checked model catalogue. No pricing page was fetched; live prices were kept. | `/compare/llm/` |
-| 06 Dec 2026, 20:00 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
+| 06 Dec 2026, 21:00 UTC | data | Recomputed internal benchmark aggregates | Refreshed the remediation layer; public rankings still require row-level provenance and current dates. | `/leaderboard/` |
+| 06 Dec 2026, 21:00 UTC | data | Updated speed measurements | Refreshed output speed and latency references for tracked models. | `/speed/` |
+| 06 Dec 2026, 21:00 UTC | data | Applied curated catalogue prices | Filled price gaps from the hand-checked model catalogue. No pricing page was fetched; live prices were kept. | `/compare/llm/` |
+| 06 Dec 2026, 21:00 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
 | 06 Dec 2026, 12:00 UTC | digest | Apple could build an App Store for AI agents | The Verge featured in the latest daily brief. | [open](https://www.theverge.com/ai-artificial-intelligence/1051081/apple-ai-agent-app-store) |
-| 06 Dec 2026, 12:00 UTC | jobs | Jobs market snapshot refreshed | 1,025 open roles across 10 tracked companies. | `/jobs/` |
+| 06 Dec 2026, 12:00 UTC | digest | Attorney General Todd Blanche doesn&#8217;t think Nvidia committed any crimes | TechCrunch featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/06/attorney-general-todd-blanche-doesnt-think-nvidia-committed-any-crimes/) |
+| 06 Dec 2026, 12:00 UTC | jobs | Jobs market snapshot refreshed | 1,024 open roles across 10 tracked companies. | `/jobs/` |
 | 06 Dec 2026, 12:00 UTC | digest | Pangram CEO says we should ‘not pretend’ its AI detector is ‘infallible’ | TechCrunch featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/06/pangram-ceo-says-we-should-not-pretend-its-ai-detector-is-infallible/) |
-| 06 Dec 2026, 12:00 UTC | digest | Published the 2026-12-06 daily digest | 3 stories captured from 2 sources. | `/news/` |
-| 06 Dec 2026, 12:00 UTC | digest | YouTube is demonetizing AI music | The Verge featured in the latest daily brief. | [open](https://www.theverge.com/ai-artificial-intelligence/1051064/youtube-demonetizing-ai-music) |
+| 06 Dec 2026, 12:00 UTC | digest | Published the 2026-12-06 daily digest | 4 stories captured from 2 sources. | `/news/` |
 | 14 Nov 2026, 12:00 UTC | blog | An embedding upgrade is an index migration | Explainer · 5 min read. | `/blog/embedding-upgrade-reindex-plan/` |
 | 14 Nov 2026, 12:00 UTC | blog | Find out whether your RAG system found the answer first | Explainer · 5 min read. | `/blog/rag-retrieval-before-answer-quality/` |
 | 14 Nov 2026, 12:00 UTC | blog | Overlapping document chunks has a bill you can count | Analysis · 5 min read. | `/blog/rag-chunk-overlap-budget/` |
