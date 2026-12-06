@@ -31,6 +31,11 @@ export interface ModelPriceRow {
   rate_status: Record<string, PriceStatus>;
   allowance?: Allowance;
   unresolved_observations?: string[];
+  source_review?: {
+    observed_at: string;
+    prices: Record<string, number>;
+    allowance_amount?: number;
+  };
   currency: string;
   source_url: string;
   checked_at: string;
@@ -47,6 +52,7 @@ export interface UnitRule {
 
 export interface ModelPriceRules {
   data_schema: string;
+  review_field: string;
   statuses: PriceStatus[];
   units: Record<string, UnitRule>;
   /** Allowance units each provider may use, so a Suno plan cannot carry Midjourney GPU minutes. */
@@ -150,6 +156,20 @@ export function validateModelPrices(data: unknown, rules: ModelPriceRules): Mode
       if (a.amount !== null && !isPrice(a.amount)) errors.push(`${label}: allowance amount invalid`);
       if ((a.status === 'verified') !== (a.amount !== null)) errors.push(`${label}: allowance amount must be set if and only if verified`);
       flags.push(a.status === 'verified');
+    }
+    if (rules.review_field in row) {
+      const review = row.source_review;
+      const observed = review?.prices;
+      if (!review || !isIsoDate(review.observed_at) || review.observed_at > todayUtcIso()
+          || !observed || Object.keys(observed).length !== priceKeys.length
+          || !priceKeys.every((key) => isPrice(observed[key]))
+          || (row.allowance ? !isPrice(review.allowance_amount) : 'allowance_amount' in review)
+          || Object.keys(review).length !== (row.allowance ? 3 : 2)) {
+        errors.push(`${label}: invalid source review observation`);
+      } else if (priceKeys.every((key) => observed[key] === row.prices[key])
+                 && review.allowance_amount === row.allowance?.amount) {
+        errors.push(`${label}: source review must differ from the published prices or allowance`);
+      }
     }
     const expected: PriceStatus = flags.length > 0 && flags.every(Boolean) ? 'verified' : 'unverified';
     if (row.status !== expected) errors.push(`${label}: status must be ${expected}`);

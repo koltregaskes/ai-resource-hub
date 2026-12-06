@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import freshness from '../../../public/data/model-prices-freshness.json';
 import {
   decimalPlaces,
   getModelPriceRules,
@@ -146,6 +147,12 @@ const badge = (status: string) =>
       </div>
     </dl>
 
+    <p class="text-sm text-(--color-text-secondary) mb-4">
+      {freshness.lastSuccessfulRunAt
+        ? `Last successful source re-check: ${formatDate(freshness.lastSuccessfulRunAt.slice(0, 10))} (UTC)`
+        : 'Daily source re-check pending'}
+    </p>
+
     <h2 class="text-xl sm:text-2xl font-bold text-(--color-text-primary) mb-4">Prices</h2>
     {priceGroups.map((group) => (
       <section class="mb-10" aria-labelledby={`h-${group.unit}`}>
@@ -208,7 +215,10 @@ const badge = (status: string) =>
                       {formatDate(row.checked_at)}
                       <span class="ml-1 text-xs font-semibold text-(--color-text-primary)" data-stale-flag hidden={!isStale(row, staleDays, buildDay)}>(stale)</span>
                     </td>
-                    <td class="px-3 py-2"><span class={badge(row.status)}>{row.status}</span></td>
+                    <td class="px-3 py-2">
+                      <span class={badge(row.status)}>{row.status}</span>
+                      {row.source_review && <p class="mt-1 text-xs font-semibold text-(--color-text-primary)">Price changed at source — under review</p>}
+                    </td>
                     <td class="px-3 py-2">
                       {href ? <a href={href} rel="noopener noreferrer" target="_blank" class="text-(--color-accent) underline">{host(href)}</a> : <span class="text-(--color-text-secondary)">source withheld</span>}
                     </td>

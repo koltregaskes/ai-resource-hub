@@ -1,0 +1,75 @@
+name: Re-check official model prices
+
+on:
+  schedule:
+    - cron: '20 6 * * *'
+  workflow_dispatch:
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+permissions:
+  actions: write
+  contents: write
+  issues: write
+
+concurrency:
+  group: ai-resource-hub-data-writers-main
+  queue: max
+  cancel-in-progress: false
+
+jobs:
+  recheck:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Re-check official prices
+        run: python3 scripts/recheck-model-prices.py --review-body "$RUNNER_TEMP/model-price-review.md"
+
+      - name: Check for changes
+        id: changes
+        run: |
+          git add data/model-prices.json public/data/model-prices-freshness.json
+          git diff --cached --quiet || echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Commit and push refresh
+        id: publish
+        if: steps.changes.outputs.changed == 'true'
+        run: |
+          git config user.name "The AI Resource Hub Bot"
+          git config user.email "bot@theairesourcehub.com"
+          git commit -m "chore: re-check official model prices $(date -u +%F) [automated]"
+          bash scripts/push-generated-data.sh
+
+      - name: Update the price review issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          body="$RUNNER_TEMP/model-price-review.md"
+          [[ -s "$body" ]] || exit 0
+          title="Official price list: rows need review"
+          issues=$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/issues?state=all&per_page=100")
+          issue=$(jq -r --arg title "$title" '
+            flatten | map(select(.title == $title and (has("pull_request") | not)))
+            | sort_by(.number) | first | .number // empty
+          ' <<< "$issues")
+          if [[ -n "$issue" ]]; then
+            gh api --method PATCH "repos/$GITHUB_REPOSITORY/issues/$issue" \
+              -f state=open -F "body=@$body" --jq .html_url
+          else
+            gh api --method POST "repos/$GITHUB_REPOSITORY/issues" \
+              -f "title=$title" -F "body=@$body" --jq .html_url
+          fi
+
+      - name: Trigger Pages deploy
+        if: ${{ !cancelled() && steps.publish.outcome == 'success' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref main

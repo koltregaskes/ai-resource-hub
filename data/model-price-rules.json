@@ -1,7 +1,8 @@
 {
   "schema": "model-price-rules/v1",
   "data_schema": "model-prices/v2",
-  "about": "Validation rules for data/model-prices.json, shared by scripts/check-model-prices.py and src/data/model-prices.ts. The refresh job edits model-prices.json only; changes to this file (new units, new source hosts) need review.",
+  "about": "Validation rules for data/model-prices.json, shared by scripts/check-model-prices.py and src/data/model-prices.ts. The refresh job records observations in the review field without changing published prices. Changes to the validation rules need review.",
+  "review_field": "source_review",
   "statuses": ["verified", "unverified"],
   "units": {
     "usd_per_1m_tokens": {
@@ -66,8 +67,8 @@
   "source_hosts": {
     "Anthropic": ["platform.claude.com"],
     "OpenAI": ["developers.openai.com"],
-    "Google": ["ai.google.dev"],
-    "xAI": ["docs.x.ai"],
+    "Google": ["ai.google.dev", "aistudio.google.com"],
+    "xAI": ["docs.x.ai", "docs.grok.com"],
     "Meta": ["dev.meta.ai"],
     "Krea": ["www.krea.ai"],
     "Google Flow": ["support.google.com"],
