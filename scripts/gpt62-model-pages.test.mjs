@@ -92,7 +92,13 @@ test('built pages group formatted specifications and prices with dated sources',
       assertEvidence(find(entry, node => attr(node, 'href') === field.sourceUrl) ? entry : section(page, sourceGroup), field);
     }
     assert.ok(!html.includes('"@type":"Offer"'), 'no unscoped structured-data offer');
-    assert.match(text(page), /No score yet/);
+    const benchmarkResults = find(page, node => attr(node, 'aria-labelledby') === 'model-benchmarks');
+    if (benchmarkResults) {
+      assert.ok(find(benchmarkResults, node => node.tagName === 'time' && attr(node, 'datetime')));
+      assert.ok(find(benchmarkResults, node => node.tagName === 'a' && attr(node, 'href')?.startsWith('https://')));
+    } else {
+      assert.match(text(page), /No score yet/);
+    }
     const { successor } = expected.get(row.id);
     if (successor) {
       const relationship = section(page, 'data-model-successor');

@@ -330,8 +330,9 @@ export function getUpdatesDashboard(basePath = '/'): UpdateCategoryCard[] {
       href: formatRoute(basePath, '/benchmarks/'),
       summary: 'Only exact dated evidence is eligible for public comparison. Cached inputs and successful collection attempts do not establish current measurements.',
       sources: [
-        'Artificial Analysis and other benchmark owners',
-        'LMSYS / arena-style public benchmark sources',
+        'Epoch AI’s dated benchmark runs',
+        'DuelLab GameBench 2’s ranked match results',
+        'Ship Sense’s dated product-judgement scores',
         'Research repositories and public eval feeds where intended for reuse',
       ],
       lastRefreshed: benchmarkMeasuredAt,

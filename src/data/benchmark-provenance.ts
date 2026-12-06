@@ -6,7 +6,7 @@ const DAY_IN_MS = 24 * 60 * 60 * 1000;
  * used here because cache refreshes can rewrite it without re-measuring a row.
  */
 export const BENCHMARK_EVIDENCE_MAX_AGE_DAYS = 365;
-export const COMPOSITE_MEASUREMENT_MAX_AGE_DAYS = 90;
+export const COMPOSITE_MEASUREMENT_MAX_AGE_DAYS = 60;
 export const BENCHMARK_EVIDENCE_FUTURE_TOLERANCE_DAYS = 1;
 
 export type BenchmarkTraceability =

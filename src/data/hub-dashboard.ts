@@ -449,7 +449,12 @@ export const MIN_EVALUATED_BENCHMARKS = 2;
 export function getMetaLeaderboard(limit = 10): MetaLeaderboardEntry[] {
   const models = getPublicModelsByCategory('llm');
   const benchmarks = getBenchmarks().filter((benchmark) => toNumber(benchmark.weight) > 0);
-  const benchmarkScores = getBenchmarkScores().filter((row) => row.model_category === 'llm');
+  const now = Date.now();
+  const earliestMeasurement = now - COMPOSITE_MEASUREMENT_MAX_AGE_DAYS * 86_400_000;
+  const benchmarkScores = getBenchmarkScores().filter((row) => {
+    const measuredAt = Date.parse(row.measured_at ?? '');
+    return row.model_category === 'llm' && measuredAt >= earliestMeasurement && measuredAt <= now;
+  });
   const benchmarkMap = new Map(benchmarks.map((benchmark) => [benchmark.id, benchmark]));
   const totalWeight = benchmarks.reduce((sum, benchmark) => sum + toNumber(benchmark.weight), 0);
   const scoresByModel = new Map<string, BenchmarkScoreRow[]>();

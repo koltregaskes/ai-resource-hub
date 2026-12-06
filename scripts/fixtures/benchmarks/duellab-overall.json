@@ -1,0 +1,20 @@
+{
+  "public_release_id": "gb2-20261204-ad26db28c7a6",
+  "track_id": "overall",
+  "rows": [
+    {
+      "model_display_name": "Claude Fable 5.2",
+      "canonical_public_row_identity": "publication-row.v1:overall:claude-fable-5-2:0a772f23ef1f4bc1",
+      "last_measured_at": "2026-12-03T23:40:02Z",
+      "ranking_status": "ranked",
+      "score": 95.02691527393979
+    },
+    {
+      "model_display_name": "GPT-6.2 Sol Pro",
+      "canonical_public_row_identity": "publication-row.v1:overall:gpt-6-2-sol-pro:541d4f795f8a93fd",
+      "last_measured_at": "2026-12-03T23:52:48Z",
+      "ranking_status": "ranked",
+      "score": 89.64321199345936
+    }
+  ]
+}

@@ -118,7 +118,7 @@ export function upsertModels(db: Database.Database, models: ScrapedModel[]): num
 export function logScrapeRun(
   db: Database.Database,
   scraper: string,
-  status: 'success' | 'error' | 'live' | 'fallback' | 'computed',
+  status: 'success' | 'error' | 'live' | 'cached' | 'fallback' | 'computed',
   modelsUpdated: number,
   errorMessage?: string
 ): void {

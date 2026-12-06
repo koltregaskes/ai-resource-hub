@@ -220,6 +220,7 @@ function formatReleaseDate(value: string | null): string {
     </div>
 
     <div class="leaderboard-panel hidden" id="panel-meta">
+      {topMeta.length === 0 ? <p class="py-4 text-sm text-(--color-text-secondary)">No models have enough verified benchmark measurements from the last 60 days.</p> : (
       <div class="rounded-xl border border-(--color-border) bg-(--color-bg-card) overflow-x-auto">
         <table class="w-full text-sm">
           <thead>
@@ -247,6 +248,7 @@ function formatReleaseDate(value: string | null): string {
                   </a>
                   <span class="text-[10px] text-(--color-text-muted)">
                     {model.provider} / {model.bestFor} / {formatContextWindow(model.contextWindow)} context
+                    {model.latestMeasurementAt && <> · Latest measurement <time datetime={model.latestMeasurementAt}>{formatReleaseDate(model.latestMeasurementAt)}</time></>}
                   </span>
                 </td>
                 <td class="py-3 px-4 text-right">
@@ -266,9 +268,12 @@ function formatReleaseDate(value: string | null): string {
           </tbody>
         </table>
       </div>
+      )}
     </div>
 
     <div class="leaderboard-panel hidden" id="panel-value">
+      {topValue.length === 0 ? <p class="py-4 text-sm text-(--color-text-secondary)">No models have both current composite evidence and comparable pricing.</p> : (
+
       <div class="rounded-xl border border-(--color-border) bg-(--color-bg-card) overflow-x-auto">
         <table class="w-full text-sm">
           <thead>
@@ -309,9 +314,12 @@ function formatReleaseDate(value: string | null): string {
           </tbody>
         </table>
       </div>
+      )}
     </div>
 
     <div class="leaderboard-panel hidden" id="panel-cheapest">
+      {topCheapest.length === 0 ? <p class="py-4 text-sm text-(--color-text-secondary)">No models have both current composite evidence and comparable pricing.</p> : (
+
       <div class="rounded-xl border border-(--color-border) bg-(--color-bg-card) overflow-x-auto">
         <table class="w-full text-sm">
           <thead>
@@ -352,10 +360,11 @@ function formatReleaseDate(value: string | null): string {
           </tbody>
         </table>
       </div>
+      )}
     </div>
 
     <p class="mt-6 text-sm text-(--color-text-secondary) max-w-3xl">
-      Evaluated composite uses only current, row-level source-backed benchmark results. Models need at least two
+      Evaluated composite uses source-backed benchmark measurements from the last 60 days. Models need at least two
       distinct rankable benchmarks; coverage and evidence-count penalties reduce thin composites. The value tab
       divides that benchmark composite by current blended token price. The untraceable legacy quality layer is excluded.
     </p>

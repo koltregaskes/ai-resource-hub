@@ -1,0 +1,2 @@
+{"provider":"openai","model":"openai/gpt-6.2-sol","status":"healthy","ttft_ms":974,"latency_ms":1069,"tokens_per_sec":116.53881211247203,"token_count":11,"timestamp":"2026-12-05T23:00:01Z"}
+{"provider":"openai","model":"google/gemini-4-neon","status":"healthy","ttft_ms":0,"latency_ms":12070,"tokens_per_sec":1.6569188353158817,"token_count":20,"timestamp":"2026-12-05T23:00:13Z"}
