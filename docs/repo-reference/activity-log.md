@@ -1,15 +1,15 @@
 # Recent Activity Snapshot
 
-Generated: 06 Dec 2026, 14:59 UTC
+Generated: 06 Dec 2026, 16:00 UTC
 
 This is the repo-readable mirror of the latest visible site and data activity.
 
 | Date | Category | Title | Detail | Route / source |
 | --- | --- | --- | --- | --- |
-| 06 Dec 2026, 14:58 UTC | data | Recomputed internal benchmark aggregates | Refreshed the remediation layer; public rankings still require row-level provenance and current dates. | `/leaderboard/` |
-| 06 Dec 2026, 14:58 UTC | data | Updated speed measurements | Refreshed output speed and latency references for tracked models. | `/speed/` |
-| 06 Dec 2026, 14:58 UTC | data | Applied curated catalogue prices | Filled price gaps from the hand-checked model catalogue. No pricing page was fetched; live prices were kept. | `/compare/llm/` |
-| 06 Dec 2026, 14:58 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
+| 06 Dec 2026, 15:59 UTC | data | Recomputed internal benchmark aggregates | Refreshed the remediation layer; public rankings still require row-level provenance and current dates. | `/leaderboard/` |
+| 06 Dec 2026, 15:59 UTC | data | Updated speed measurements | Refreshed output speed and latency references for tracked models. | `/speed/` |
+| 06 Dec 2026, 15:59 UTC | data | Applied curated catalogue prices | Filled price gaps from the hand-checked model catalogue. No pricing page was fetched; live prices were kept. | `/compare/llm/` |
+| 06 Dec 2026, 15:59 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
 | 06 Dec 2026, 12:00 UTC | jobs | Jobs market snapshot refreshed | 1,025 open roles across 10 tracked companies. | `/jobs/` |
 | 05 Dec 2026, 12:00 UTC | digest | Brooklyn art space faces backlash after hosting Palantir holiday party | The Verge featured in the latest daily brief. | [open](https://www.theverge.com/ai-artificial-intelligence/1050956/brooklyn-art-space-faces-backlash-after-hosting-palantir-holiday-party) |
 | 05 Dec 2026, 12:00 UTC | digest | OpenAI and Anthropic found ‘weaknesses’ in internet cryptography | The Verge featured in the latest daily brief. | [open](https://www.theverge.com/ai-artificial-intelligence/1050928/openai-anthropic-weaknesses-internet-cryptography) |
