@@ -24,7 +24,7 @@ const formatDate = new Intl.DateTimeFormat('en-GB', {
           <tbody>
             {archive.results.map((entry) => (
               <tr>
-                <td><a href={`${base}models/${entry.id}/`}>{entry.name}</a></td>
+                <td><a class="inline-flex min-h-[24px] items-center" href={`${base}models/${entry.id}/`}>{entry.name}</a></td>
                 <td>{entry.metaScore.toFixed(1)}</td>
                 <td>{formatDate.formatRange(new Date(entry.firstMeasurementDate), new Date(entry.lastMeasurementDate))}</td>
               </tr>
