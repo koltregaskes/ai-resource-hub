@@ -165,9 +165,17 @@ export default function NewsFilter({ news }: Props) {
   // On phones the open filter drawer is modal: make everything behind it inert
   // so it cannot be focused, tapped or announced until the drawer closes.
   useEffect(() => {
-    if (!sidebarOpen || !window.matchMedia('(max-width: 1023.98px)').matches) return;
-    setBackgroundInert(true);
-    return () => setBackgroundInert(false);
+    if (!sidebarOpen) return;
+    // Only modal below the lg breakpoint; widening the window turns the drawer back into the static sidebar,
+    // so lift the inertness (and narrowing again restores it).
+    const phone = window.matchMedia('(max-width: 1023.98px)');
+    const apply = () => setBackgroundInert(phone.matches);
+    apply();
+    phone.addEventListener('change', apply);
+    return () => {
+      phone.removeEventListener('change', apply);
+      setBackgroundInert(false);
+    };
   }, [sidebarOpen]);
   const [archiveMonth, setArchiveMonth] = useState('');
   const [activeTag, setActiveTag] = useState('');
