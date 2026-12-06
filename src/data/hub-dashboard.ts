@@ -1,6 +1,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { benchmarkFreshness } from './benchmark-freshness';
+import { COMPOSITE_MEASUREMENT_MAX_AGE_DAYS } from './benchmark-provenance';
 import { blogPostHref, blogPosts } from './blog-posts';
 
 import {
@@ -78,6 +79,8 @@ export interface MetaLeaderboardEntry {
   qualityScore: null;
   freshnessScore: number;
   benchmarkCount: number;
+  oldestMeasurementAt: string | null;
+  latestMeasurementAt: string | null;
   coverageRatio: number;
   bestFor: string;
   inputPrice: number;
@@ -150,6 +153,7 @@ export interface ActivityEntry {
   href: string | null;
   /** Visible ticker chip. Editorial posts use Essay, Explainer, and the other blog types. */
   typeLabel?: string;
+  internal?: true;
 }
 
 export const ACTIVITY_TYPE_LABELS: Record<ActivityCategory, string> = {
@@ -214,13 +218,15 @@ const FRONTIER_NOW_PRIORITY_IDS = [
   'qwen3.6-plus',
 ] as const;
 
-const SCRAPER_ACTIVITY_LABELS: Record<string, { title: string; detail: string; href: string }> = {
+const SCRAPER_ACTIVITY_LABELS: Record<string, { title: string; detail: string; href: string; internal?: true }> = {
   'quality-scores': {
+    internal: true,
     title: 'Recomputed internal benchmark aggregates',
     detail: 'Refreshed the remediation layer; public rankings still require row-level provenance and current dates.',
     href: '/leaderboard/',
   },
   'official-pricing': {
+    internal: true,
     title: 'Applied curated catalogue prices',
     detail: 'Filled price gaps from the hand-checked model catalogue. No pricing page was fetched; live prices were kept.',
     href: '/compare/llm/',
@@ -231,16 +237,18 @@ const SCRAPER_ACTIVITY_LABELS: Record<string, { title: string; detail: string; h
     href: '/compare/llm/',
   },
   speed: {
-    title: 'Updated speed measurements',
-    detail: 'Refreshed output speed and latency references for tracked models.',
+    title: 'Checked speed data sources',
+    detail: 'See the speed comparison for the measurement dates.',
     href: '/speed/',
   },
   'benchmarks:chatbot-arena': {
+    internal: true,
     title: 'Attempted Chatbot Arena collection',
     detail: 'Collection attempt only; cached scores and transport success do not verify measurements.',
     href: '/benchmarks/',
   },
   'benchmarks:open-llm-leaderboard': {
+    internal: true,
     title: 'Attempted Open LLM benchmark collection',
     detail: 'Collection attempt only; public ranking still requires exact dated evidence.',
     href: '/benchmarks/',
@@ -645,6 +653,12 @@ export function getMetaLeaderboard(limit = 10): MetaLeaderboardEntry[] {
         * (0.7 + 0.3 * coverageFactor)
         * getEvidenceFactor(scores.length);
 
+      const measurements = scores
+        .map((score) => normaliseDateTime(score.measured_at))
+        .filter((date): date is string => date !== null)
+        .sort((a, b) => Date.parse(a) - Date.parse(b));
+      const datesComplete = measurements.length === scores.length;
+
       return {
         id: model.id,
         name: model.name,
@@ -656,6 +670,8 @@ export function getMetaLeaderboard(limit = 10): MetaLeaderboardEntry[] {
         qualityScore: null,
         freshnessScore,
         benchmarkCount: scores.length,
+        oldestMeasurementAt: datesComplete ? measurements[0] ?? null : null,
+        latestMeasurementAt: datesComplete ? measurements.at(-1) ?? null : null,
         coverageRatio: Number(coverageRatio.toFixed(3)),
         bestFor: scores.length > 0 ? getBestForLabel(categoryScores) : 'Frontier tracking',
         inputPrice: toNumber(model.input_price),
@@ -830,34 +846,48 @@ export function getAgiOverview(): AgiOverview {
   };
 }
 
+export function hasCurrentCompositeMeasurements(
+  entry: Pick<MetaLeaderboardEntry, 'oldestMeasurementAt' | 'latestMeasurementAt'>,
+  now = Date.now(),
+): boolean {
+  const oldest = Date.parse(entry.oldestMeasurementAt ?? '');
+  const latest = Date.parse(entry.latestMeasurementAt ?? '');
+  return oldest >= now - COMPOSITE_MEASUREMENT_MAX_AGE_DAYS * 86_400_000 && latest <= now;
+}
+
 export function getDataPulse(basePath = '/'): DataPulseEntry[] {
   const digest = getLatestDigest();
   const jobsOverview = getAIJobsOverview();
-  const benchmarkRefresh = benchmarkFreshness(getBenchmarkScores(), readCacheArray<CacheScrapeLog>('scrape_log'));
+  const currentComposites = getMetaLeaderboard(Infinity).filter((entry) => hasCurrentCompositeMeasurements(entry));
+  const compositeDate = currentComposites.map((entry) => entry.latestMeasurementAt!).sort().at(-1);
+  const speedDate = benchmarkFreshness(
+    getLLMModelsFromDB()
+      .filter((model) => model.speed > 0)
+      .map((model) => ({ measured_at: model.speed_updated })),
+    [],
+  ).measuredAt;
 
   return [
-    {
+    ...(compositeDate ? [{
       id: 'meta',
       label: 'Evaluated composite',
-      note: 'Latest measurement among exact evidence-backed rows; collection and recomputation do not refresh measurement dates.',
-      updatedAt: benchmarkRefresh.measuredAt,
-      attemptedAt: benchmarkRefresh.attemptedAt,
-      sourceVerifiedAt: benchmarkRefresh.sourceVerifiedAt,
+      note: `Latest measurement among composites whose evidence falls inside the ${COMPOSITE_MEASUREMENT_MAX_AGE_DAYS}-day window.`,
+      updatedAt: compositeDate,
       href: `${basePath}leaderboard/`,
-    },
+    }] : []),
     {
       id: 'pricing',
       label: 'Pricing & value',
       note: 'Official provider pricing and routed API cost references.',
       // The curated catalogue step fetches nothing, so its run time is not a price check (hub #2121).
-      updatedAt: getLastScrapeTime('pricing:openrouter'),
+      updatedAt: normaliseDateTime(getLastScrapeTime('pricing:openrouter')),
       href: `${basePath}compare/llm/`,
     },
     {
       id: 'speed',
       label: 'Speed measurements',
       note: 'Latency and tokens-per-second snapshots for tracked models.',
-      updatedAt: getLastScrapeTime('speed'),
+      updatedAt: speedDate,
       href: `${basePath}speed/`,
     },
     {
@@ -901,6 +931,7 @@ function latestScrapeActivities(basePath: string): ActivityEntry[] {
         category: 'data' as const,
         title: config.title,
         detail: config.detail,
+        internal: config.internal,
         href: `${basePath}${config.href.replace(/^\//, '')}`,
       };
     });
@@ -1017,6 +1048,7 @@ export function getLatestActivities(limit = 18, basePath = '/'): ActivityEntry[]
   ];
 
   return entries
+    .filter((entry) => !entry.internal)
     .sort((a, b) => Date.parse(b.date) - Date.parse(a.date) || a.title.localeCompare(b.title))
     .slice(0, limit);
 }

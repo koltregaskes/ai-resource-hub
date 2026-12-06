@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+
+<BaseLayout title="Privacy - The AI Resource Hub" description="How the AI Resource Hub handles newsletter sign-ups, site preferences and optional readership counts.">
+  <article class="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
+    <h1 class="mb-5 text-4xl font-extrabold">Privacy</h1>
+    <div class="insight-prose">
+      <p>Updated <time datetime="2026-12-06">6 December 2026</time>. Kol Tregaskes operates the AI Resource Hub.</p>
+
+      <h2 id="newsletter">Newsletter</h2>
+      <p>When email sign-ups are enabled, the form sends your email address and chosen categories to our Cloudflare Worker. It stores your subscription, preferences and confirmation status in Neon. Resend processes your email address to deliver the confirmation and editions. We send editions after you confirm. If Cloudflare Turnstile is enabled, it checks the sign-up for automated abuse. The sign-up service uses hashed rate-limit keys to limit repeat requests.</p>
+      <p>Use the links in an edition to change your preferences or unsubscribe. Unsubscribing stops future editions. The service retains a record of your unsubscribe status. <a href={`${base}contact/`}>Contact us</a> to ask about your data or request deletion.</p>
+
+      <h2>Sign in and browser preferences</h2>
+      <p>Sign in is a placeholder for a future feature. The button opens no sign-in form, creates no account and sends no credentials. The site saves your chosen colour theme in your browser's local storage. You can clear it in your browser's site settings.</p>
+      <p>GitHub Pages hosts the site, and Google Fonts serves its typefaces. These services receive browser requests when pages load.</p>
+
+      <h2>Optional visit counts</h2>
+      <p>When the site owner enables it, <a href="https://www.goatcounter.com/help/privacy">GoatCounter</a> counts visits by page. The request includes the page path and omits cookies, query strings and referrers. GoatCounter receives the connection's IP address and browser information when handling the request. The site skips counting when your browser sends Global Privacy Control or Do Not Track.</p>
+
+      <h2>Contact</h2>
+      <p>For privacy questions or requests, use the <a href={`${base}contact/`}>contact page</a> to reach us by email.</p>
+    </div>
+  </article>
+</BaseLayout>

@@ -392,7 +392,6 @@ const officialReleases = modelReleaseDesk.releases
   .sort((a, b) => b.releaseDate.localeCompare(a.releaseDate));
 const confirmedReleases = officialReleases.slice(0, 6);
 const confirmedLast30 = officialReleases.filter((release) => release.ageDays !== null && release.ageDays <= 30).length;
-const watchOnlyCount = modelReleaseDesk.releases.filter((release) => release.verificationState !== 'official').length;
 const pulseDate = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', day: 'numeric', month: 'short', year: 'numeric' });
 
 const tableLinks = [
@@ -425,7 +424,7 @@ const tableLinks = [
          Dossier/Monitor/Terminal once the alternate panels were removed
          (KOL-4211 regression fix). Display modes restyle this via CSS. -->
     <section class="airh-home-content">
-      <div class="airh-ticker" aria-label="Latest changes on the hub">
+      <div class="airh-ticker" role="region" aria-label="Latest changes on the hub">
         <div class="airh-ticker-inner">
           <a href={`${base}updates/`} class="airh-ticker-stamp" data-airh-tip="Changes on the hub: releases, model rows, price data, source snapshots, and news. Refreshes hourly.">
             <span class="airh-pulse-dot"></span>
@@ -505,10 +504,6 @@ const tableLinks = [
                 </li>
               ))}
             </ol>
-            <div class="airh-table-foot">
-              <span>{watchOnlyCount} newer {watchOnlyCount === 1 ? 'release waits' : 'releases wait'} for a provider source before they get a page</span>
-              <a href={`${base}benchmarks/meta/`} data-airh-tip="The internal meta benchmark from 12 June 2026. Historical evidence only, not a current ranking.">12 June benchmark snapshot &rarr;</a>
-            </div>
           </section>
         </div>
         <section class="airh-bottom-strip" aria-label="More AI Resource Hub signals">

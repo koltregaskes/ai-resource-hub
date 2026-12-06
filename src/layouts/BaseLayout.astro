@@ -68,13 +68,16 @@ const newsletterApiOrigin = (() => {
   }
 })();
 const turnstileOrigin = newsletterApiOrigin && import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ? 'https://challenges.cloudflare.com' : '';
+const goatCounterOrigin = import.meta.env.PUBLIC_AIRH_GOATCOUNTER === '1'
+  ? 'https://ai-resource-hub.goatcounter.com'
+  : '';
 const contentSecurityPolicy = [
   "default-src 'self'",
   "img-src 'self' data: https:",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' https://fonts.gstatic.com data:",
   `script-src 'self' 'unsafe-inline'${turnstileOrigin ? ` ${turnstileOrigin}` : ''}`,
-  `connect-src 'self'${newsletterApiOrigin ? ` ${newsletterApiOrigin}` : ''}`,
+  `connect-src 'self'${newsletterApiOrigin ? ` ${newsletterApiOrigin}` : ''}${goatCounterOrigin ? ` ${goatCounterOrigin}` : ''}`,
   ...(turnstileOrigin ? [`frame-src ${turnstileOrigin}`] : []),
   "object-src 'none'",
   "base-uri 'self'",
@@ -302,7 +305,9 @@ const footerSections = [
   {
     title: 'Contact and social',
     links: [
-      { href: `${base}about/`, label: 'About this hub' },
+      { href: `${base}about/`, label: 'About' },
+      { href: `${base}contact/`, label: 'Contact' },
+      { href: `${base}privacy/`, label: 'Privacy' },
       { href: `${base}collection-policy/`, label: 'Collection policy' },
       { href: `${base}methodology/`, label: 'Methodology' },
       { href: `${base}transparency/`, label: 'Transparency' },
@@ -571,7 +576,7 @@ const routeTerminalStatusItems = routeTemplateTickerItems.slice(0, 4);
     )}
 
     {compactChrome && !isHomePage && globalTickerItems.length > 0 && (
-      <div class="airh-site-ticker" aria-label="Latest AI Resource Hub updates">
+      <div class="airh-site-ticker" role="region" aria-label="Latest AI Resource Hub updates">
         <div class="airh-site-ticker-inner">
           <a
             href={`${base}updates/`}
@@ -879,7 +884,7 @@ const routeTerminalStatusItems = routeTemplateTickerItems.slice(0, 4);
       )}
     </main>
 
-    <footer class="relative mt-auto border-t border-(--color-border-strong) bg-(--color-bg-secondary)">
+    <footer data-site-footer class="relative mt-auto border-t border-(--color-border-strong) bg-(--color-bg-secondary)">
       <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-(--color-accent)/40 to-transparent"></div>
       <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div class="grid gap-10 lg:grid-cols-[1.35fr_1fr_1fr_1fr_1fr]">
@@ -1037,6 +1042,7 @@ const routeTerminalStatusItems = routeTemplateTickerItems.slice(0, 4);
       });
     </script>
     <script src={`${base}cross-site-nav.js`} defer></script>
+    {goatCounterOrigin && <script is:inline src={`${base}goatcounter.js`} defer></script>}
   <script>
  const markTables=()=>{document.querySelectorAll('table').forEach(table=>{if(table.parentElement?.hasAttribute('data-airh-scroll-region'))return;const region=document.createElement('div');region.className='airh-table-scroll';region.tabIndex=0;region.setAttribute('role','region');region.setAttribute('aria-label','Scrollable data table');region.dataset.airhScrollRegion='true';table.before(region);region.append(table);});};
  markTables();new MutationObserver(markTables).observe(document.body,{childList:true,subtree:true});
