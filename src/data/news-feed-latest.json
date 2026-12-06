@@ -2,20 +2,8 @@
   "site": "AI Resource Hub",
   "generated": "2026-12-05T23:20:37.108Z",
   "provenance": "central-routed-export",
-  "article_count": 18,
+  "article_count": 11,
   "articles": [
-    {
-      "title": "Children, AI, and chatbots",
-      "url": "https://news.mit.edu/index%2Ephp/2026/children-ai-and-chatbots-1201",
-      "source": "MIT News AI",
-      "summary": "",
-      "category": "ai_research",
-      "tags": [
-        "research_paper"
-      ],
-      "importance": 0.6599999999999999,
-      "date": "2026-12-05T23:20:22.815Z"
-    },
     {
       "title": "YouTube says it’s cutting off ‘fully AI’ tracks from subscription payouts",
       "url": "https://techcrunch.com/2026/12/05/youtube-says-its-cutting-off-fully-ai-tracks-from-subscription-payouts/",
@@ -29,55 +17,6 @@
       "date": "2026-12-05T18:51:03.000Z"
     },
     {
-      "title": "AI-driven technique could help engineers design analog chips faster and with less expense",
-      "url": "https://news.mit.edu/index%2Ephp/2026/ai-driven-technique-could-help-engineers-design-analog-chips-faster-and-less-expensive-1123",
-      "source": "MIT News AI",
-      "summary": "",
-      "category": "ai_research",
-      "tags": [
-        "research_paper"
-      ],
-      "importance": 0.6599999999999999,
-      "date": "2026-12-05T17:36:23.994Z"
-    },
-    {
-      "title": "A new model helps AI and humans team up effectively",
-      "url": "https://news.mit.edu/index%2Ephp/2026/new-model-helps-ai-and-humans-team-up-effectively-1130",
-      "source": "MIT News AI",
-      "summary": "",
-      "category": "ai_research",
-      "tags": [
-        "research_paper",
-        "model_release"
-      ],
-      "importance": 0.74,
-      "date": "2026-12-05T17:36:23.984Z"
-    },
-    {
-      "title": "A new form of memory helps robots learn complex skills",
-      "url": "https://news.mit.edu/index%2Ephp/2026/new-form-memory-helps-robots-learn-complex-skills-1201",
-      "source": "MIT News AI",
-      "summary": "",
-      "category": "ai_research",
-      "tags": [
-        "research_paper"
-      ],
-      "importance": 0.6599999999999999,
-      "date": "2026-12-05T17:36:23.975Z"
-    },
-    {
-      "title": "Mistral Vibe: The coding agent for chonky codebases",
-      "url": "https://mistral.ai/products/vibe/",
-      "source": "Mistral AI Blog",
-      "summary": "",
-      "category": "ai_models",
-      "tags": [
-        "model_release"
-      ],
-      "importance": 0.7999999999999999,
-      "date": "2026-12-05T15:38:36.000Z"
-    },
-    {
       "title": "Sakana AI Introduces HilbNets, a Unified Geometric Deep Learning Framework",
       "url": "https://www.marktechpost.com/2026/12/05/sakana-ai-hilbnets-geometric-deep-learning-framework/",
       "source": "MarkTechPost",
@@ -88,18 +27,6 @@
       ],
       "importance": 0.72,
       "date": "2026-12-05T15:18:20.000Z"
-    },
-    {
-      "title": "Agentic system personalizes physical controls to help users “DJ their art”",
-      "url": "https://news.mit.edu/index%2ephp/2026/tangimap-agentic-system-personalizes-physical-controls-help-users-dj-their-art-1124",
-      "source": "MIT News AI",
-      "summary": "",
-      "category": "ai_research",
-      "tags": [
-        "research_paper"
-      ],
-      "importance": 0.74,
-      "date": "2026-12-05T07:34:11.736Z"
     },
     {
       "title": "Researchers link blacklisted Zhipu’s AI training to a cloud firm reliant on Nvidia chips",
@@ -165,18 +92,6 @@
       ],
       "importance": 0.64,
       "date": "2026-12-05T00:50:10.000Z"
-    },
-    {
-      "title": "nightly",
-      "url": "https://github.com/charmbracelet/crush/releases/tag/nightly",
-      "source": "GitHub Releases · Crush",
-      "summary": "Verifying the artifacts First, download the checksums.txt file and the checksums.txt.sigstore.json file files, for example, with wget : wget ' https://github.com/charmbracelet/crush/releases/download/nightly/checksums.txt ' wget ' https://github.com/charmbracelet/crush/releases/download/nightly/checksums.txt.sigstore.json ' Then, verify it using cosign : cosign verify-blob \\ --certificate-identity-regexp ' ^https://github.com/charmbracelet/crush/\\.github/workflows/(release|nightly)\\.yml@ ' \\ --certificate-oidc-issuer ' https://token.actions.githubusercontent.com ' \\ --bundle '...",
-      "category": "ai_tools",
-      "tags": [
-        "model_release"
-      ],
-      "importance": 0.7,
-      "date": "2026-12-05T00:43:58.000Z"
     },
     {
       "title": "CoRe: Jointly Learning Contextual Representations for Understanding and Generation",

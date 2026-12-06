@@ -31,6 +31,17 @@ test('keeps technical news even when topical routing admits unrelated articles f
   ]);
 });
 
+test('does not re-date old MIT News, evergreen product pages or moving release aliases', () => {
+  const stories = [
+    { ...article('AI chatbots in education', 'mit'), url: 'https://news.mit.edu/index%2Ephp/2026/ai-chatbots-0624' },
+    { ...article('AI agents team up', 'mit-now'), url: 'https://news.mit.edu/2026/ai-agents-team-up-0630' },
+    { ...article('Mistral Vibe: the coding agent', 'vibe'), url: 'https://mistral.ai/products/vibe/' },
+    { ...article('AI coding agent nightly', 'nightly'), url: 'https://github.com/charmbracelet/crush/releases/tag/nightly' },
+  ];
+  const actual = prepareRoutedFeed(feed(stories), null, now);
+  assert.deepEqual(actual.articles.map(({ title }) => title), ['AI agents team up']);
+});
+
 test('refuses stale, backwards or empty publications and preserves central story dates', () => {
   const item = article('AI model inference costs fall', 'cost');
   const good = feed([item]);

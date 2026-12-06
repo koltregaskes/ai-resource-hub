@@ -12,6 +12,26 @@ function relevant({ title, summary, category }, url) {
   return reportingVerb.test(title) && aiTopic.test(summary);
 }
 
+const mitDay = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit',
+});
+
+function hasReportingDate(url, timestamp) {
+  if (url.hostname === 'mistral.ai' && url.pathname.startsWith('/products/')) return false;
+  if (url.hostname === 'github.com' && /\/releases\/tag\/nightly\/?$/.test(url.pathname)) return false;
+  if (url.hostname === 'news.mit.edu') {
+    // MIT article permalinks encode the publication date. Its listing can
+    // arrive with a more recent ingestion timestamp in the routed export.
+    const match = /^\/(?:index(?:\.|%2e)php\/)?(\d{4})\/[^/]+-(\d{2})(\d{2})\/?$/i.exec(url.pathname);
+    if (match) {
+      const [, year, month, day] = match;
+      const publisherDate = `${year}-${month}-${day}`;
+      return publisherDate === new Date(timestamp).toISOString().slice(0, 10) || publisherDate === mitDay.format(timestamp);
+    }
+  }
+  return true;
+}
+
 function text(value) {
   return typeof value === 'string' ? value.trim() : '';
 }
@@ -27,7 +47,7 @@ export function selectRoutedArticles(articles, generatedMs) {
     if (!title || !source || !url || url.protocol !== 'https:' || url.username || url.password) continue;
     if (!Number.isFinite(date) || date > generatedMs || generatedMs - date > 3 * 86_400_000) continue;
     const category = text(article.category);
-    if (!relevant({ title, summary, category }, url)) continue;
+    if (!hasReportingDate(url, date) || !relevant({ title, summary, category }, url)) continue;
     url.hash = '';
     const tags = Array.isArray(article.tags) ? article.tags.map(text).filter(Boolean) : [];
     const importance = Number.isFinite(article.importance) ? article.importance : 0;
