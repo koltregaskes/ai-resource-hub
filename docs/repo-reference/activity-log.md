@@ -1,15 +1,15 @@
 # Recent Activity Snapshot
 
-Generated: 06 Dec 2026, 18:00 UTC
+Generated: 06 Dec 2026, 19:01 UTC
 
 This is the repo-readable mirror of the latest visible site and data activity.
 
 | Date | Category | Title | Detail | Route / source |
 | --- | --- | --- | --- | --- |
-| 06 Dec 2026, 17:59 UTC | data | Recomputed internal benchmark aggregates | Refreshed the remediation layer; public rankings still require row-level provenance and current dates. | `/leaderboard/` |
-| 06 Dec 2026, 17:59 UTC | data | Updated speed measurements | Refreshed output speed and latency references for tracked models. | `/speed/` |
-| 06 Dec 2026, 17:59 UTC | data | Applied curated catalogue prices | Filled price gaps from the hand-checked model catalogue. No pricing page was fetched; live prices were kept. | `/compare/llm/` |
-| 06 Dec 2026, 17:59 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
+| 06 Dec 2026, 19:01 UTC | data | Recomputed internal benchmark aggregates | Refreshed the remediation layer; public rankings still require row-level provenance and current dates. | `/leaderboard/` |
+| 06 Dec 2026, 19:01 UTC | data | Updated speed measurements | Refreshed output speed and latency references for tracked models. | `/speed/` |
+| 06 Dec 2026, 19:01 UTC | data | Applied curated catalogue prices | Filled price gaps from the hand-checked model catalogue. No pricing page was fetched; live prices were kept. | `/compare/llm/` |
+| 06 Dec 2026, 19:01 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
 | 06 Dec 2026, 12:00 UTC | jobs | Jobs market snapshot refreshed | 1,025 open roles across 10 tracked companies. | `/jobs/` |
 | 06 Dec 2026, 12:00 UTC | digest | Pangram CEO says we should ‘not pretend’ its AI detector is ‘infallible’ | TechCrunch featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/06/pangram-ceo-says-we-should-not-pretend-its-ai-detector-is-infallible/) |
 | 06 Dec 2026, 12:00 UTC | digest | Published the 2026-12-06 daily digest | 2 stories captured from 2 sources. | `/news/` |
