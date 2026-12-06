@@ -122,7 +122,7 @@ function dsweCompact(entry: MetaBenchmarkLeaderboardEntry): string {
   return `${dswe.passAt1Pct}% · $${dswe.averageCostUsd.toFixed(2)} · ${dswe.averageTimeMinutes}m · ${dswe.outputTokensK}k`;
 }
 
-const dataPulse = getDataPulse(base);
+const dataPulse = getDataPulse(base, { currentCompositesOnly: true });
 const activities = getLatestActivities(14, base);
 const latestDigest = getLatestDigest();
 const digestEntries = latestDigest?.entries.slice(0, 5) ?? [];

@@ -237,6 +237,7 @@ const SCRAPER_ACTIVITY_LABELS: Record<string, { title: string; detail: string; h
     href: '/compare/llm/',
   },
   speed: {
+    internal: true,
     title: 'Checked speed data sources',
     detail: 'See the speed comparison for the measurement dates.',
     href: '/speed/',
@@ -855,11 +856,16 @@ export function hasCurrentCompositeMeasurements(
   return oldest >= now - COMPOSITE_MEASUREMENT_MAX_AGE_DAYS * 86_400_000 && latest <= now;
 }
 
-export function getDataPulse(basePath = '/'): DataPulseEntry[] {
+export function getDataPulse(basePath = '/', { currentCompositesOnly = false } = {}): DataPulseEntry[] {
   const digest = getLatestDigest();
   const jobsOverview = getAIJobsOverview();
-  const currentComposites = getMetaLeaderboard(Infinity).filter((entry) => hasCurrentCompositeMeasurements(entry));
-  const compositeDate = currentComposites.map((entry) => entry.latestMeasurementAt!).sort().at(-1);
+  const benchmarkRefresh = benchmarkFreshness(getBenchmarkScores(), readCacheArray<CacheScrapeLog>('scrape_log'));
+  const compositeDate = currentCompositesOnly
+    ? getMetaLeaderboard(Infinity)
+      .filter((entry) => hasCurrentCompositeMeasurements(entry))
+      .map((entry) => entry.latestMeasurementAt!)
+      .sort().at(-1) ?? null
+    : benchmarkRefresh.measuredAt;
   const speedDate = benchmarkFreshness(
     getLLMModelsFromDB()
       .filter((model) => model.speed > 0)
@@ -868,11 +874,15 @@ export function getDataPulse(basePath = '/'): DataPulseEntry[] {
   ).measuredAt;
 
   return [
-    ...(compositeDate ? [{
+    ...(!currentCompositesOnly || compositeDate ? [{
       id: 'meta',
       label: 'Evaluated composite',
-      note: `Latest measurement among composites whose evidence falls inside the ${COMPOSITE_MEASUREMENT_MAX_AGE_DAYS}-day window.`,
+      note: currentCompositesOnly
+        ? `Latest measurement among composites whose evidence falls inside the ${COMPOSITE_MEASUREMENT_MAX_AGE_DAYS}-day window.`
+        : 'Latest measurement among exact evidence-backed rows; collection and recomputation do not refresh measurement dates.',
       updatedAt: compositeDate,
+      attemptedAt: benchmarkRefresh.attemptedAt,
+      sourceVerifiedAt: benchmarkRefresh.sourceVerifiedAt,
       href: `${basePath}leaderboard/`,
     }] : []),
     {
