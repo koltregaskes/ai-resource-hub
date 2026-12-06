@@ -205,18 +205,16 @@ function getProviderHref(provider: ProviderStatusEntry): string | null {
 
           return (
             <article class="rounded-[26px] border border-(--color-border) bg-(--color-bg-card) p-5 shadow-[0_16px_48px_rgba(0,0,0,0.18)]">
-              <div class="flex items-start justify-between gap-4 mb-4">
-                <div class="min-w-0">
-                  <div class="flex items-center gap-3 mb-2">
-                    <span class={`h-3 w-3 rounded-full shrink-0 ${dotClasses(provider.overallStatus)}`}></span>
-                    <h3 class="text-lg font-black text-(--color-text-primary)">{provider.name}</h3>
-                  </div>
-                  <p class="text-sm text-(--color-text-secondary)">{provider.summary ?? provider.overallLabel}</p>
+              <header class="mb-4 space-y-2">
+                <div class="flex items-center gap-3">
+                  <span class={`h-3 w-3 rounded-full shrink-0 ${dotClasses(provider.overallStatus)}`}></span>
+                  <h3 class="text-lg font-black text-(--color-text-primary)">{provider.name}</h3>
                 </div>
-                <span class={`shrink-0 rounded-full border px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] ${statusClasses(provider.overallStatus)}`}>
+                <span class={`inline-block max-w-full rounded-xl border px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] wrap-anywhere ${statusClasses(provider.overallStatus)}`}>
                   {provider.overallLabel}
                 </span>
-              </div>
+                <p class="text-sm text-(--color-text-secondary)">{provider.summary ?? provider.overallLabel}</p>
+              </header>
 
               <div class="grid gap-3 sm:grid-cols-2 mb-4 text-xs text-(--color-text-muted)">
                 <div class="rounded-2xl border border-(--color-border) bg-(--color-bg-tertiary) px-3 py-3">
