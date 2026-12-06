@@ -214,7 +214,7 @@ const structuredData = {
                     </td>
                     <td class="py-3 px-3 text-right text-(--color-text-muted) text-xs">
                       {model.released
-                        ? new Date(model.released).toLocaleDateString('en-GB', { month: 'short', year: 'numeric' })
+                        ? new Date(model.released).toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'Europe/London' })
                         : '—'}
                     </td>
                   </tr>

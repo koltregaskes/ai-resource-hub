@@ -1,5 +1,6 @@
 ---
 import ReleaseList from '../../components/ReleaseList.astro';
+import { formatUkDateTime } from '../../lib/uk-date';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { modelReleaseDesk } from '../../data/model-release-desk.generated';
 
@@ -96,7 +97,7 @@ function formatCountLabel(value: number, singular: string, pluralForm = `${singu
             See what AI labs have released, when each model arrived and where the provider confirmed it.
           </p>
           <div class="mt-5 flex flex-wrap gap-3 text-xs text-(--color-text-muted)">
-            <span class="badge">Generated {new Date(modelReleaseDesk.generatedAt).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })}</span>
+            <span class="badge">Generated <time datetime={modelReleaseDesk.generatedAt}>{formatUkDateTime(modelReleaseDesk.generatedAt)}</time></span>
             <span class="badge">{modelReleaseDesk.releaseWindowDays}-day release window</span>
             <span class="badge">{modelReleaseDesk.relatedStoryWindowDays}-day story lookback</span>
           </div>

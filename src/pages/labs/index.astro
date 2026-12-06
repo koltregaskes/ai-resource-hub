@@ -4,7 +4,7 @@ import LabActivity from '../../components/LabActivity.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getProvidersWithCounts } from '../../db/queries';
 
-const providers = getProvidersWithCounts();
+const providers = getProvidersWithCounts('catalogue');
 const rawBase = import.meta.env.BASE_URL;
 const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
 ---
@@ -69,9 +69,9 @@ const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
             <div class="flex-1 min-w-0">
               <div class="flex items-center justify-between gap-3">
                 <h2 class="text-lg font-semibold text-(--color-text-primary) leading-tight">{provider.name}</h2>
-                <span class="text-xs px-2.5 py-1 rounded-full bg-(--color-bg-tertiary) text-(--color-text-muted) shrink-0">
+                {provider.modelCount > 0 && <span class="text-xs px-2.5 py-1 rounded-full bg-(--color-bg-tertiary) text-(--color-text-muted) shrink-0">
                   {provider.modelCount} model{provider.modelCount === 1 ? '' : 's'}
-                </span>
+                </span>}
               </div>
 
             </div>

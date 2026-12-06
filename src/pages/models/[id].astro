@@ -63,7 +63,7 @@ const outputPrice = model.output_price;
 const blendedCostPer1M = inputPrice == null || outputPrice == null ? null : (inputPrice + 3 * outputPrice) / 4;
 const modalities = (model.modality ?? '').split(',').map((m: string) => m.trim());
 const releaseDateFormatted = release?.officialUrl ? release.releaseDateLabel : model.released
-  ? new Date(model.released).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
+  ? new Date(model.released).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Europe/London' })
   : 'Unknown';
 
 // Format price
@@ -277,7 +277,7 @@ const structuredData = {
             <div class="flex justify-between">
               <dt class="text-sm text-(--color-text-muted)">Price Updated</dt>
               <dd class="text-sm text-(--color-text-primary)">
-                {new Date(model.pricing_updated).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}
+                {new Date(model.pricing_updated).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Europe/London' })}
               </dd>
             </div>
           )}
@@ -543,7 +543,7 @@ const structuredData = {
                 return (
                   <tr class="border-b border-(--color-border)/50">
                     <td class="py-2 px-3 text-(--color-text-secondary)">
-                      {new Date(ph.recorded_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}
+                      {new Date(ph.recorded_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Europe/London' })}
                     </td>
                     <td class="py-2 px-3 text-right text-(--color-text-primary)">{formatPrice(ph.input_price)}</td>
                     <td class="py-2 px-3 text-right text-(--color-text-primary)">{formatPrice(ph.output_price)}</td>

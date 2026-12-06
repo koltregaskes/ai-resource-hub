@@ -384,11 +384,15 @@ export function getAllProviderIds(): string[] {
   return getProviders().map(p => p.id);
 }
 
-export function getProvidersWithCounts(): Array<CachedProvider & { modelCount: number }> {
-  const models = getModels().filter(m => m.status === 'active');
-  return getProviders().map(p => ({
-    ...p,
-    modelCount: models.filter(m => m.provider_id === p.id).length,
+export function getProvidersWithCounts(scope: 'active' | 'catalogue' = 'active'): Array<CachedProvider & { modelCount: number }> {
+  const counts = new Map<string, number>();
+  for (const model of getModels()) {
+    if (scope === 'active' && model.status !== 'active') continue;
+    counts.set(model.provider_id, (counts.get(model.provider_id) ?? 0) + 1);
+  }
+  return getProviders().map(provider => ({
+    ...provider,
+    modelCount: counts.get(provider.id) ?? 0,
   })).sort((a, b) => b.modelCount - a.modelCount || a.name.localeCompare(b.name));
 }
 

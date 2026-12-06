@@ -1,4 +1,5 @@
 ---
+import { formatUkDateTime } from '../../lib/uk-date';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getUpdatesDashboard } from '../../data/updates-dashboard';
 
@@ -40,14 +41,7 @@ const statusMeta = {
 
 function formatDateTime(value: string | null): string {
   if (!value) return 'Not yet tracked';
-  return new Date(value).toLocaleString('en-GB', {
-    day: '2-digit',
-    month: 'short',
-    year: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-    hour12: false,
-  });
+  return formatUkDateTime(value);
 }
 
 function formatRelative(value: string | null): string {
