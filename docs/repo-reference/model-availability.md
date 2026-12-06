@@ -1,6 +1,6 @@
 # Model Availability Snapshot
 
-Generated: 05 Dec 2026, 23:16 UTC
+Generated: 05 Dec 2026, 23:57 UTC
 
 Repo-readable mirror of the regional availability layer. This tracks official country / region restrictions for model access, apps, and APIs where we have verified provider documentation.
 
@@ -8,18 +8,18 @@ Repo-readable mirror of the regional availability layer. This tracks official co
 
 | Metric | Value |
 | --- | --- |
-| Generated | 05 Dec 2026, 23:16 UTC |
+| Generated | 05 Dec 2026, 23:57 UTC |
 | Total rules | 4 |
 | Provider baselines | 3 |
 | Model-specific rules | 1 |
 | Tracked models with availability coverage | 76 |
-| Latest verification | 09 Apr 2026, 20:49 UTC |
+| Latest verification | 05 Dec 2026, 23:57 UTC |
 
 ## Model-Specific Rules
 
 | Rule | Models | Surface | Coverage | Last verified | Source |
 | --- | --- | --- | --- | --- | --- |
-| Sora app and Sora 2 | Sora, Sora Turbo | Web + App | OpenAI currently lists Sora app / Sora 2 support for Argentina, Canada, Chile, Colombia, Costa Rica, the Dominican Republic, Japan, Korea, Mexico, Panama, Paraguay, Peru, Taiwan, Thailand, the United States, Uruguay, Vietnam, and a smaller set of nearby markets. | 09 Apr 2026, 20:49 UTC | [OpenAI Help Center](https://help.openai.com/en/articles/12461230-sora-app-and-sora-2-supported-countries) |
+| Sora app and Sora 2 | Sora, Sora Turbo | Web + App + API | Sora web and app access ended on 26 April 2026. API access ended on 24 September 2026. | 05 Dec 2026, 23:57 UTC | [OpenAI Help Center](https://help.openai.com/en/articles/20001152-what-to-know-about-the-sora-discontinuation) |
 
 ## Provider Baselines
 
