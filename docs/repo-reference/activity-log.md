@@ -1,15 +1,15 @@
 # Recent Activity Snapshot
 
-Generated: 06 Dec 2026, 23:01 UTC
+Generated: 06 Dec 2026, 23:19 UTC
 
 This is the repo-readable mirror of the latest visible site and data activity.
 
 | Date | Category | Title | Detail | Route / source |
 | --- | --- | --- | --- | --- |
-| 06 Dec 2026, 23:01 UTC | data | Recomputed internal benchmark aggregates | Refreshed the remediation layer; public rankings still require row-level provenance and current dates. | `/leaderboard/` |
-| 06 Dec 2026, 23:01 UTC | data | Updated speed measurements | Refreshed output speed and latency references for tracked models. | `/speed/` |
-| 06 Dec 2026, 23:01 UTC | data | Applied curated catalogue prices | Filled price gaps from the hand-checked model catalogue. No pricing page was fetched; live prices were kept. | `/compare/llm/` |
-| 06 Dec 2026, 23:01 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
+| 06 Dec 2026, 23:19 UTC | data | Recomputed internal benchmark aggregates | Refreshed the remediation layer; public rankings still require row-level provenance and current dates. | `/leaderboard/` |
+| 06 Dec 2026, 23:19 UTC | data | Updated speed measurements | Refreshed output speed and latency references for tracked models. | `/speed/` |
+| 06 Dec 2026, 23:19 UTC | data | Applied curated catalogue prices | Filled price gaps from the hand-checked model catalogue. No pricing page was fetched; live prices were kept. | `/compare/llm/` |
+| 06 Dec 2026, 23:19 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
 | 06 Dec 2026, 12:00 UTC | digest | Attorney General Todd Blanche doesn&#8217;t think Nvidia committed any crimes | TechCrunch featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/06/attorney-general-todd-blanche-doesnt-think-nvidia-committed-any-crimes/) |
 | 06 Dec 2026, 12:00 UTC | jobs | Jobs market snapshot refreshed | 1,024 open roles across 10 tracked companies. | `/jobs/` |
 | 06 Dec 2026, 12:00 UTC | digest | Published the 2026-12-06 daily digest | 6 stories captured from 2 sources. | `/news/` |
