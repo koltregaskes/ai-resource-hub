@@ -3,11 +3,21 @@ import '../../styles/landing.css';
 import { serializeJsonLd } from '../../lib/json-ld';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import BenchmarkTable from '../../components/BenchmarkTable';
-import { getBenchmarkMatrix } from '../../db/queries';
+import { getBenchmarkMatrix, getBenchmarkScores } from '../../db/queries';
 import { BENCHMARK_RESOURCES } from '../../data/benchmark-resources';
 import { ROOMS_OS_BENCHMARK_SNAPSHOT } from '../../data/rooms-os-benchmark-snapshot';
 
 const matrix = getBenchmarkMatrix();
+const datesByModel = new Map<string, Record<string, string>>();
+for (const score of getBenchmarkScores()) {
+  const dates = datesByModel.get(score.model_id) ?? {};
+  if (score.measured_at) dates[score.benchmark_id] = score.measured_at;
+  datesByModel.set(score.model_id, dates);
+}
+const modelsWithDates = matrix.models.map((model) => ({
+  ...model,
+  measuredAt: datesByModel.get(model.id) ?? {},
+}));
 const rawBase = import.meta.env.BASE_URL;
 const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
 const benchmarkResources = BENCHMARK_RESOURCES;
@@ -35,7 +45,7 @@ const benchmarkResources = BENCHMARK_RESOURCES;
     <BenchmarkTable
       client:load
       benchmarks={matrix.benchmarks}
-      models={matrix.models}
+      models={modelsWithDates}
     />
 
     <div class="mt-8 border-t border-(--color-border-strong) pt-5">

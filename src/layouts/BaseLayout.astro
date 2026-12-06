@@ -434,13 +434,23 @@ const routeTerminalStatusItems = routeTemplateTickerItems.slice(0, 4);
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link id="airh-web-fonts" href={fontStylesheet} rel="stylesheet" media="print" data-screen-media={fontMedia} />
+    <link id="airh-web-fonts" href={isHomePage ? undefined : fontStylesheet} data-font-href={isHomePage ? fontStylesheet : undefined} rel="stylesheet" media="print" data-screen-media={fontMedia} />
     <script is:inline>
       (() => {
         const link = document.getElementById('airh-web-fonts');
         const showFonts = () => { link.media = link.dataset.screenMedia; };
         if (link.sheet) showFonts();
         else link.addEventListener('load', showFonts, { once: true });
+        if (link.dataset.fontHref) {
+          const desktop = window.matchMedia(link.dataset.screenMedia);
+          const loadDesktopFonts = () => {
+            if (!desktop.matches) return;
+            link.href = link.dataset.fontHref;
+            desktop.removeEventListener('change', loadDesktopFonts);
+          };
+          desktop.addEventListener('change', loadDesktopFonts);
+          loadDesktopFonts();
+        }
       })();
     </script>
     <noscript><link rel="stylesheet" href={fontStylesheet} media={fontMedia} /></noscript>

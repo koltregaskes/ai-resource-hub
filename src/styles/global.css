@@ -3371,6 +3371,23 @@ a {
   overflow: hidden;
 }
 
+@media (min-width: 761px) {
+  .airh-home .airh-table-card[aria-labelledby="airh-releases-title"] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .airh-home .airh-table-card[aria-labelledby="airh-releases-title"] .airh-home-stories {
+    display: grid;
+    flex: 1;
+    grid-auto-rows: 1fr;
+  }
+
+  .airh-home .airh-table-card[aria-labelledby="airh-releases-title"] li {
+    align-items: center;
+  }
+}
+
 .airh-table-card-head {
   display: flex;
   align-items: center;

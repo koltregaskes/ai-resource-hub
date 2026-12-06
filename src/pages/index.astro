@@ -353,7 +353,7 @@ const confirmedLast30 = officialReleases.filter((release) => release.ageDays !==
 const pulseDate = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', day: 'numeric', month: 'short', year: 'numeric' });
 
 const tableLinks = [
-  { href: `${base}cheapest/`, label: 'Cheapest credible (>= 70)' },
+  { href: `${base}cheapest/`, label: 'Lowest-cost AI models' },
   { href: `${base}fastest/`, label: 'Fastest by tokens/sec' },
   { href: `${base}open-source/`, label: 'Open weights only' },
   { href: `${base}multimodal/`, label: 'Multimodal' },
@@ -612,8 +612,8 @@ const tableLinks = [
     .airh-home {
       .airh-meta-grid {
         grid-template-columns: minmax(0, 1fr);
+        align-items: stretch;
         gap: var(--airh-panel-gap);
-        align-items: start;
       }
 
       .airh-meta-grid .airh-table-card,
@@ -721,11 +721,8 @@ const tableLinks = [
 
       @media (min-width: 761px) {
         .airh-meta-grid,
+        .airh-home-signals,
         .airh-bottom-strip:has(.airh-strip-card + .airh-strip-card) {
-          grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-        }
-
-        .airh-home-signals {
           grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
         }
       }
@@ -769,7 +766,6 @@ const tableLinks = [
 
       [data-edition-date] .airh-home-stories li:first-child .airh-home-story-body > a {
         font: 650 clamp(1.3rem, 2.5vw, 1.85rem)/1.15 var(--font-display);
-        text-wrap: pretty;
       }
 
       .airh-home-story-rank {
