@@ -1,7 +1,6 @@
 ---
 import {relativeSnapshotAge} from "../lib/snapshot-age.mjs";
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { getNews } from '../db/queries';
 import {
   getDataPulse,
   activityTypeLabel,
@@ -23,10 +22,6 @@ import { getAllModelIds } from '../db/queries';
 
 const rawBase = import.meta.env.BASE_URL;
 const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
-
-type HeadlineNewsItem = ReturnType<typeof getNews>[number] & {
-  discovered_at?: string | null;
-};
 
 type HomeRow = {
   id: string;
@@ -122,17 +117,10 @@ function dsweCompact(entry: MetaBenchmarkLeaderboardEntry): string {
   return `${dswe.passAt1Pct}% · $${dswe.averageCostUsd.toFixed(2)} · ${dswe.averageTimeMinutes}m · ${dswe.outputTokensK}k`;
 }
 
-const dataPulse = getDataPulse(base, { currentCompositesOnly: true });
+const dataPulse = getDataPulse(base, { currentCompositesOnly: true })
+  .flatMap((lane) => lane.updatedAt ? [{ ...lane, updatedAt: lane.updatedAt }] : []);
 const activities = getLatestActivities(14, base);
 const latestDigest = getLatestDigest();
-const digestEntries = latestDigest?.entries.slice(0, 5) ?? [];
-const headlineNews = (getNews() as HeadlineNewsItem[])
-  .map((item) => ({
-    ...item,
-    headlineDate: normaliseDateTime(item.published_at ?? item.discovered_at ?? null),
-  }))
-  .sort((a, b) => Date.parse(b.headlineDate ?? '') - Date.parse(a.headlineDate ?? ''))
-  .slice(0, 6);
 
 function slug(value: string): string {
   return value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') || 'unknown';
@@ -344,35 +332,6 @@ const speedRows = rows.filter((row) => row.speed > 0);
 const fastestRows = [...speedRows].sort((a, b) => b.speed - a.speed || b.composite - a.composite);
 const latestRows = rows.filter((row) => row.releasedDays !== null && row.releasedDays <= 30);
 const dossierLeaderRows = rows.slice(0, 5);
-const dossierWireItems = [...tickerItems, ...headlineNews.map((entry) => ({
-  time: formatRelativeTime(entry.headlineDate),
-  label: entry.title,
-  detail: entry.source,
-  href: entry.url,
-  type: 'news',
-}))].slice(0, 7);
-const cheapestCredibleRows = [...rows]
-  .filter((row) => row.composite >= 70 && row.blendedPrice > 0)
-  .sort((a, b) => a.blendedPrice - b.blendedPrice || b.composite - a.composite)
-  .slice(0, 4);
-const monitorPriceRows = [...rows]
-  .filter((row) => row.inputPrice > 0 || row.outputPrice > 0)
-  .sort((a, b) => a.blendedPrice - b.blendedPrice || b.valueScore - a.valueScore)
-  .slice(0, 5);
-const monitorWatchRows = (() => {
-  const seen = new Set<string>();
-  return [
-    ...rows.filter((row) => row.tags.includes('new')).slice(0, 2),
-    ...rows.filter((row) => row.tags.includes('open')).slice(0, 2),
-    ...rows.filter((row) => row.tags.includes('reasoning')).slice(0, 2),
-  ].filter((row) => {
-    if (seen.has(row.id)) return false;
-    seen.add(row.id);
-    return true;
-  }).slice(0, 4);
-})();
-const topValue = [...rows].filter((row) => row.valueScore > 0).sort((a, b) => b.valueScore - a.valueScore)[0] ?? null;
-
 // Front door (hub #614): the latest daily edition and provider-confirmed
 // releases. The 12 June meta benchmark snapshot moved off the front door to
 // /benchmarks/meta/, and rankings built from old benchmark scores are gone.
@@ -452,7 +411,7 @@ const tableLinks = [
             <div class="airh-table-card-head">
               <h1 id="airh-home-title">{latestEdition ? `AI today: ${latestEdition.dateLabel}` : 'AI today'}</h1>
               {latestEdition && (
-                <span class="airh-table-meta" data-airh-tip="Picked from the hub's news feed. The page rebuilds every hour.">
+                <span class="airh-table-meta" data-airh-tip="Selected from the central news export. Story times are shown in UK time.">
                   {`${homeStories.length} of ${latestEdition.totalAvailable} ${latestEdition.totalAvailable === 1 ? 'story' : 'stories'}`}
                 </span>
               )}
@@ -461,7 +420,7 @@ const tableLinks = [
 
             {latestEdition ? (
               <>
-                <p class="airh-home-sixty">{latestEdition.sixtySeconds.text}</p>
+                {latestEdition.sixtySeconds.editorial && <p class="airh-home-sixty">{latestEdition.sixtySeconds.text}</p>}
                 <ol class="airh-home-stories">
                   {homeStories.map((story, index) => (
                     <li data-story-id={story.id} data-category={story.category}>
@@ -479,7 +438,7 @@ const tableLinks = [
             )}
 
             <div class="airh-table-foot">
-              <span>{latestEdition?.isToday ? 'Updating through the day' : 'Latest complete day'}</span>
+              <span>{latestEdition?.isToday ? 'Latest news today' : 'Latest edition with coverage'}</span>
               <a href={`${base}newsletter/archive/`}>All editions &rarr;</a>
             </div>
           </section>
@@ -512,22 +471,20 @@ const tableLinks = [
             <h2>Today on the hub</h2>
             <ul>
               <li><span>{confirmedLast30}</span><a href={`${base}new/`}>provider-confirmed releases in the last 30 days</a></li>
-              <li><span>{dataPulse.filter((lane) => lane.updatedAt).length}</span><a href={`${base}updates/`}>freshness lanes reporting</a></li>
-              <li><span>{digestEntries.length}</span><a href={`${base}news/`}>digest stories surfaced</a></li>
-              <li><span>{headlineNews.length}</span><a href={`${base}news/`}>headline items captured</a></li>
+              <li><span>{dataPulse.length}</span><a href={`${base}updates/`}>freshness lanes reporting</a></li>
+              {latestDigest && <li><span>{latestDigest.storyCount}</span><a href={`${base}news/`}>stories in the latest AI news brief</a></li>}
             </ul>
           </div>
 
-          <div class="airh-strip-card">
+          {dataPulse.length > 0 && <div class="airh-strip-card">
             <h2>Data timestamps</h2>
-            <p>Hourly collection attempts do not prove fresh measurements. Check each source and its observation date; cached or failed collections retain the original dates.</p>
             {dataPulse.map((lane) => (
               <p class="airh-pulse-row" data-airh-tip={lane.note}>
-                <strong>{lane.updatedAt ? <><time datetime={lane.updatedAt}>{pulseDate.format(new Date(lane.updatedAt))}</time><small class="block">{formatRelativeTime(lane.updatedAt)}</small></> : 'No dated data'}</strong>
+                <strong><time datetime={lane.updatedAt}>{pulseDate.format(new Date(lane.updatedAt))}</time><small class="block">{formatRelativeTime(lane.updatedAt)}</small></strong>
                 <a href={lane.href}>{lane.label}</a>
               </p>
             ))}
-          </div>
+          </div>}
 
           <div class="airh-strip-card">
             <h2>More tables</h2>

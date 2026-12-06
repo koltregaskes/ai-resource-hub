@@ -1,4 +1,5 @@
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { loadNewsItems } from './news-digests';
+import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { benchmarkFreshness } from './benchmark-freshness';
 import { COMPOSITE_MEASUREMENT_MAX_AGE_DAYS } from './benchmark-provenance';
@@ -10,7 +11,6 @@ import {
   getBenchmarkScores,
   getLastScrapeTime,
   getLLMModelsFromDB,
-  getNews,
   getPublicModelsByCategory,
   getRecentModels,
 } from '../db/queries';
@@ -178,11 +178,6 @@ export function pinActivity<T extends { href: string | null }>(items: T[], pinne
 }
 
 const CACHE_DIR = path.join(process.cwd(), 'data', 'pg-cache');
-const DIGEST_SEARCH_DIRS = [
-  path.join(process.cwd(), 'src', 'data'),
-  path.join(process.cwd(), 'news-digests'),
-];
-
 const AGI_BENCHMARK_WEIGHTS: Record<string, number> = {
   'arc-agi': 1.6,
   'gpqa-diamond': 1.5,
@@ -323,186 +318,28 @@ function readCacheArray<T>(name: string): T[] {
   return JSON.parse(readFileSync(filePath, 'utf8')) as T[];
 }
 
-function slugify(value: string): string {
-  return value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '').slice(0, 80);
-}
-
-function parseHumanDate(value: string | null | undefined): string | null {
-  if (!value) return null;
-  const isoLike = value.match(/\d{4}-\d{2}-\d{2}/);
-  if (isoLike) return isoLike[0];
-
-  const ukDate = value.match(/(\d{2})\/(\d{2})\/(\d{4})/);
-  if (!ukDate) return null;
-  return `${ukDate[3]}-${ukDate[2]}-${ukDate[1]}`;
-}
-
-function hostLabel(url: string): string {
-  try {
-    const hostname = new URL(url).hostname.replace(/^www\./, '');
-    return hostname.split('.')[0] ?? hostname;
-  } catch {
-    return 'Source';
-  }
-}
-
-function parseDigestFile(filePath: string, fileName: string): LatestDigest | null {
-  const fileDateMatch = fileName.match(/(\d{4}-\d{2}-\d{2})/);
-  if (!fileDateMatch) return null;
-
-  const digestDate = fileDateMatch[1];
-  const content = readFileSync(filePath, 'utf8');
-  const headerMatch = content.match(/\*\*(\d{4}-\d{2}-\d{2})\*\*\s+\|\s+(\d+)\s+stories?\s+\|\s+Auto-generated from\s+(\d+)\s+(?:sources|recent stories)/i);
-
-  const blocks = content.split(/\n---\n/);
-  const entries: ParsedDigestEntry[] = [];
-
-  for (const block of blocks) {
-    const heading = block.match(/^##\s+\[(.+?)\]\((.+?)\)/m);
-    if (!heading) continue;
-
-    const meta = block.match(/^\*([^*]+)\*(?:\s+\|\s+([^|\n]+))?(?:\s+\|\s+Score:\s*([0-9.]+))?/m);
-    const tagLine = block.match(/^Tags:\s*(.+)$/m);
-    const quoteLines = Array.from(block.matchAll(/^>\s*(.+)$/gm)).map((match) => match[1].trim());
-
-    const title = heading[1].trim();
-    const url = heading[2].trim();
-    const source = meta?.[1]?.trim() || hostLabel(url);
-    const publishedDate = parseHumanDate(meta?.[2]?.trim()) ?? digestDate;
-    const score = meta?.[3] ? Number(meta[3]) : null;
-
-    entries.push({
-      id: `${digestDate}-${slugify(title)}`,
-      title,
-      url,
-      source,
-      summary: quoteLines.join(' ').trim(),
-      score: Number.isFinite(score) ? score : null,
-      publishedDate,
-      digestDate,
-      tags: tagLine?.[1]?.split(',').map((item) => item.trim()).filter(Boolean) ?? [],
-    });
-  }
-
-  return {
-    digestDate: headerMatch?.[1] ?? digestDate,
-    storyCount: headerMatch?.[2] ? Number(headerMatch[2]) : entries.length,
-    sourceCount: headerMatch?.[3] ? Number(headerMatch[3]) : null,
-    entries,
-  };
-}
-
-function digestFromNewsCache(): LatestDigest | null {
-  const rows = getNews(250) as Array<{
-    id: string;
-    title: string;
-    url: string;
-    source: string;
-    summary?: string | null;
-    tags?: string[] | string | null;
-    importance_score?: number | string | null;
-    published_at?: string | null;
-    discovered_at?: string | null;
-  }>;
-
-  if (!rows.length) return null;
-
-  const dated = rows
-    .map((row) => {
-      const publishedDate = (row.published_at ?? row.discovered_at ?? '').toString().slice(0, 10);
-      return { row, publishedDate };
-    })
-    .filter((item) => /^\d{4}-\d{2}-\d{2}$/.test(item.publishedDate));
-
-  if (!dated.length) return null;
-
-  const digestDate = dated
-    .map((item) => item.publishedDate)
-    .sort()
-    .reverse()[0];
-
-  const dayRows = dated.filter((item) => item.publishedDate === digestDate);
-  const entries: ParsedDigestEntry[] = dayItemsToEntries(dayRows, digestDate);
-
-  if (!entries.length) return null;
+export function getLatestDigest(): LatestDigest | null {
+  const items = loadNewsItems();
+  if (!items.length) return null;
+  const digestDate = items[0].date;
+  const day = items.filter((item) => item.date === digestDate);
 
   return {
     digestDate,
-    storyCount: entries.length,
-    sourceCount: new Set(entries.map((entry) => entry.source)).size,
-    entries,
-  };
-}
-
-function dayItemsToEntries(
-  dayRows: Array<{
-    row: {
-      id: string;
-      title: string;
-      url: string;
-      source: string;
-      summary?: string | null;
-      tags?: string[] | string | null;
-      importance_score?: number | string | null;
-    };
-    publishedDate: string;
-  }>,
-  digestDate: string,
-): ParsedDigestEntry[] {
-  return dayRows.slice(0, 20).map((item) => {
-    const tags = Array.isArray(item.row.tags)
-      ? item.row.tags
-      : typeof item.row.tags === 'string'
-        ? item.row.tags.split(',').map((tag) => tag.trim()).filter(Boolean)
-        : [];
-    const score = Number(item.row.importance_score);
-    return {
-      id: item.row.id,
-      title: item.row.title,
-      url: item.row.url,
-      source: item.row.source,
-      summary: (item.row.summary ?? '').trim(),
-      score: Number.isFinite(score) ? score : null,
-      publishedDate: item.publishedDate,
+    storyCount: day.length,
+    sourceCount: new Set(day.map((item) => item.source)).size,
+    entries: day.slice(0, 20).map((item) => ({
+      id: item.id,
+      title: item.title,
+      url: item.url,
+      source: item.source,
+      summary: item.summary,
+      score: item.importance_score ?? null,
+      publishedDate: item.publishedAt ?? item.date,
       digestDate,
-      tags,
-    };
-  });
-}
-
-function latestDigestFromFiles(): LatestDigest | null {
-  const candidates: LatestDigest[] = [];
-
-  for (const directory of DIGEST_SEARCH_DIRS) {
-    if (!existsSync(directory)) continue;
-
-    const files = readdirSync(directory)
-      .filter((name) => /(^digest-\d{4}-\d{2}-\d{2}\.md$)|(^\d{4}-\d{2}-\d{2}-digest\.md$)/.test(name))
-      .sort()
-      .reverse();
-
-    for (const fileName of files) {
-      const parsed = parseDigestFile(path.join(directory, fileName), fileName);
-      if (parsed && parsed.entries.length > 0) {
-        candidates.push(parsed);
-        break;
-      }
-    }
-  }
-
-  if (!candidates.length) return null;
-  return candidates.sort((a, b) => b.digestDate.localeCompare(a.digestDate))[0];
-}
-
-export function getLatestDigest(): LatestDigest | null {
-  const fromNews = digestFromNewsCache();
-  const fromFiles = latestDigestFromFiles();
-
-  if (fromNews && fromFiles) {
-    return fromNews.digestDate >= fromFiles.digestDate ? fromNews : fromFiles;
-  }
-
-  return fromNews ?? fromFiles;
+      tags: item.tags,
+    })),
+  };
 }
 
 function toModalityList(value: unknown): string[] {
@@ -913,7 +750,7 @@ export function getDataPulse(basePath = '/', { currentCompositesOnly = false } =
       note: digest
         ? `${digest.storyCount ?? digest.entries.length} stories from ${digest.sourceCount ?? 'tracked'} sources in the latest brief.`
         : 'Waiting for the latest digest publish.',
-      updatedAt: digest ? normaliseDateTime(digest.digestDate) : null,
+      updatedAt: digest?.entries[0]?.publishedDate ?? null,
       href: `${basePath}news/`,
     },
   ];
@@ -967,7 +804,7 @@ function digestActivities(basePath: string): ActivityEntry[] {
 
   const summaryEntry: ActivityEntry = {
     id: `digest-${digest.digestDate}`,
-    date: normaliseDateTime(digest.digestDate) ?? new Date(0).toISOString(),
+    date: digest.entries[0].publishedDate,
     category: 'digest',
     title: `Published the ${digest.digestDate} daily digest`,
     detail: `${digest.storyCount ?? digest.entries.length} stories captured from ${digest.sourceCount ?? 'tracked'} sources.`,
