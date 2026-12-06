@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T01:11:43.239Z",
+  "generatedAt": "2026-12-06T01:14:20.254Z",
   "releaseWindowDays": 120,
   "relatedStoryWindowDays": 30,
   "newestVerifiedRelease": "2026-12-04",
@@ -931,10 +931,10 @@
       "pricingSource": null,
       "pricingUpdated": null,
       "summary": "Pixtral Large 2502 is a currently tracked release from Mistral. Auto-tracked from OpenRouter discovery (mistralai/pixtral-large-2502); awaiting official verification. This is a discovery-only record. It must stay on the watchlist until a model-level primary source confirms it.",
-      "dek": "Mistral's Pixtral Large 2502 is on the release desk with 1 related story and 0 benchmark signals to review.",
+      "dek": "Mistral's Pixtral Large 2502 is on the release desk with 0 related stories and 0 benchmark signals to review.",
       "whyItMatters": [
         "Benchmark coverage is still thin, so the first post should separate launch claims from verified performance.",
-        "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
+        "This still needs outside coverage gathering, so the editor should expect a source-light draft first."
       ],
       "checklist": [
         "Confirm the model exists using a model-level provider source before drafting any release claim.",
@@ -947,26 +947,15 @@
         "Lead with the hook: what Mistral actually launched with Pixtral Large 2502, and why it matters now.",
         "Follow with the official facts only: availability, context window, pricing, access level, and any stated positioning against the previous family.",
         "Be explicit that benchmark and eval coverage is still thin, so the first take should stay launch-first rather than overclaiming performance.",
-        "Close with early outside reaction and what to watch next, using summaries rather than a bare link dump.",
+        "Flag the missing outside reaction lane so the editor knows to top up community or analyst feedback before publish.",
         "Keep the chronology explicit: this release landed on 20 Nov 2026 and should be framed against the models it is replacing or competing with."
       ],
       "benchmarkHighlights": [],
-      "relatedStories": [
-        {
-          "title": "Mistral Vibe: The coding agent for chonky codebases",
-          "url": "https://mistral.ai/products/vibe/",
-          "source": "Mistral AI Blog",
-          "date": "2026-12-05",
-          "summary": "",
-          "routingTags": [
-            "model_release"
-          ]
-        }
-      ],
+      "relatedStories": [],
       "draftPath": "editorial/release-drafts/2026-12-06-pixtral-large-2502-release-brief.md",
       "benchmarkCount": 0,
-      "storyCount": 1,
-      "sourceCount": 1
+      "storyCount": 0,
+      "sourceCount": 0
     },
     {
       "id": "gemini-4-neon",
