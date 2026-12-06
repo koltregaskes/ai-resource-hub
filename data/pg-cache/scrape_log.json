@@ -5,8 +5,8 @@
     "status": "success",
     "models_updated": 1024,
     "error_message": null,
-    "started_at": "2026-12-06 21:01:12",
-    "finished_at": "2026-12-06 21:01:12"
+    "started_at": "2026-12-06 22:01:21",
+    "finished_at": "2026-12-06 22:01:21"
   },
   {
     "id": 9,
@@ -14,26 +14,8 @@
     "status": "error",
     "models_updated": 72,
     "error_message": "VentureBeat: HTTP 429: Too Many Requests",
-    "started_at": "2026-12-06 21:01:08",
-    "finished_at": "2026-12-06 21:01:08"
-  },
-  {
-    "id": 6,
-    "scraper": "creative-benchmarks",
-    "status": "fallback",
-    "models_updated": 0,
-    "error_message": null,
-    "started_at": "2026-12-06 21:00:57",
-    "finished_at": "2026-12-06 21:00:57"
-  },
-  {
-    "id": 7,
-    "scraper": "quality-scores",
-    "status": "computed",
-    "models_updated": 49,
-    "error_message": null,
-    "started_at": "2026-12-06 21:00:57",
-    "finished_at": "2026-12-06 21:00:57"
+    "started_at": "2026-12-06 22:01:17",
+    "finished_at": "2026-12-06 22:01:17"
   },
   {
     "id": 8,
@@ -41,26 +23,26 @@
     "status": "success",
     "models_updated": 145,
     "error_message": null,
-    "started_at": "2026-12-06 21:00:57",
-    "finished_at": "2026-12-06 21:00:57"
+    "started_at": "2026-12-06 22:01:06",
+    "finished_at": "2026-12-06 22:01:06"
   },
   {
-    "id": 5,
-    "scraper": "speed",
-    "status": "success",
+    "id": 6,
+    "scraper": "creative-benchmarks",
+    "status": "fallback",
     "models_updated": 0,
     "error_message": null,
-    "started_at": "2026-12-06 21:00:56",
-    "finished_at": "2026-12-06 21:00:56"
+    "started_at": "2026-12-06 22:01:05",
+    "finished_at": "2026-12-06 22:01:05"
   },
   {
-    "id": 3,
-    "scraper": "official-pricing",
-    "status": "success",
-    "models_updated": 0,
+    "id": 7,
+    "scraper": "quality-scores",
+    "status": "computed",
+    "models_updated": 49,
     "error_message": null,
-    "started_at": "2026-12-06 21:00:55",
-    "finished_at": "2026-12-06 21:00:55"
+    "started_at": "2026-12-06 22:01:05",
+    "finished_at": "2026-12-06 22:01:05"
   },
   {
     "id": 4,
@@ -68,17 +50,17 @@
     "status": "success",
     "models_updated": 0,
     "error_message": null,
-    "started_at": "2026-12-06 21:00:55",
-    "finished_at": "2026-12-06 21:00:55"
+    "started_at": "2026-12-06 22:01:04",
+    "finished_at": "2026-12-06 22:01:04"
   },
   {
-    "id": 1,
-    "scraper": "catalog:sync",
+    "id": 5,
+    "scraper": "speed",
     "status": "success",
-    "models_updated": 77,
+    "models_updated": 0,
     "error_message": null,
-    "started_at": "2026-12-06 21:00:54",
-    "finished_at": "2026-12-06 21:00:54"
+    "started_at": "2026-12-06 22:01:04",
+    "finished_at": "2026-12-06 22:01:04"
   },
   {
     "id": 2,
@@ -86,7 +68,25 @@
     "status": "success",
     "models_updated": 250,
     "error_message": null,
-    "started_at": "2026-12-06 21:00:54",
-    "finished_at": "2026-12-06 21:00:54"
+    "started_at": "2026-12-06 22:01:03",
+    "finished_at": "2026-12-06 22:01:03"
+  },
+  {
+    "id": 3,
+    "scraper": "official-pricing",
+    "status": "success",
+    "models_updated": 0,
+    "error_message": null,
+    "started_at": "2026-12-06 22:01:03",
+    "finished_at": "2026-12-06 22:01:03"
+  },
+  {
+    "id": 1,
+    "scraper": "catalog:sync",
+    "status": "success",
+    "models_updated": 77,
+    "error_message": null,
+    "started_at": "2026-12-06 22:01:02",
+    "finished_at": "2026-12-06 22:01:02"
   }
 ]
