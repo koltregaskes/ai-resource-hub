@@ -11,9 +11,11 @@ import { applyModelFieldEvidence, hasScopedModelFields } from '../../scripts/lib
 import { readFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { getRenderableCliTools } from '../data/cli-tools';
-import { isPubliclyVerifiedModel } from '../data/model-verification';
+import { isPubliclyVerifiedModel, type ModelVerification } from '../data/model-verification';
 import { assessBenchmarkProvenance } from '../data/benchmark-provenance';
 import { findVerifiedBenchmarkScoreEvidence } from '../../scripts/benchmark-score-evidence';
+import type { TokenPriceCitation } from '../data/model-prices';
+import type { LLMComparisonModel, LLMModel } from '../types/models';
 import { isBlockedSource } from '../data/source-policy';
 
 const CACHE_DIR = path.join(process.cwd(), 'data', 'pg-cache');
@@ -38,6 +40,8 @@ function loadCache<T = Record<string, unknown>>(name: string): T[] {
 // ─── Type helpers ───────────────────────────────────────────────
 
 interface CachedModel {
+  model_verification?: ModelVerification;
+  token_price_citation?: TokenPriceCitation | null;
   field_states?: Record<string, 'verified' | 'unverified'>;
   id: string;
   name: string;
@@ -45,8 +49,8 @@ interface CachedModel {
   provider_name: string;
   provider_colour: string;
   provider_website: string | null;
-  input_price: number;
-  output_price: number;
+  input_price: number | null;
+  output_price: number | null;
   context_window: number;
   max_output: number;
   speed: number;
@@ -357,6 +361,15 @@ export function getPublicModelsByCategory(category: string, models: CachedModel[
   return models.map(applyModelFieldEvidence).filter((model) => !hasScopedModelFields(model.id) && model.input_price != null && model.output_price != null && model.category === category && isPubliclyVerifiedModel(model));
 }
 
+// Benchmark and comparison views can show an officially verified identity
+// even when there is no comparable global token price.
+export function getRankableModelsByCategory(category: string): CachedModel[] {
+  const models = getModels();
+  const eligible = new Set(getPublicModelsByCategory(category, models).map(model => model.id));
+  return models.filter(model => eligible.has(model.id)
+    || (model.model_verification && model.category === category && isPubliclyVerifiedModel(model)));
+}
+
 export function getModelById(id: string): CachedModel | null {
   return getModels().find(m => m.id === id) ?? null;
 }
@@ -521,11 +534,16 @@ export function getEvents(): CachedEvent[] {
 }
 
 export function getPriceHistory(): CachedPriceHistory[] {
-  return loadCache<CachedPriceHistory>('price_history').map((entry) => ({
-    ...entry,
-    input_price: toNumber(entry.input_price),
-    output_price: toNumber(entry.output_price),
-  }));
+  const promotedModels = new Set(getModels()
+    .filter(model => model.model_verification)
+    .map(model => model.id));
+  return loadCache<CachedPriceHistory>('price_history')
+    .filter(entry => !promotedModels.has(entry.model_id))
+    .map(entry => ({
+      ...entry,
+      input_price: toNumber(entry.input_price),
+      output_price: toNumber(entry.output_price),
+    }));
 }
 
 export function getModelPriceHistory(modelId: string): CachedPriceHistory[] {
@@ -540,8 +558,10 @@ export function getModelsWithPriceHistory(): CachedPriceHistory[] {
 // These match the old queries.ts signatures that Astro pages expect.
 // Values that were SQLite integers (0/1) are now proper booleans from Postgres.
 
-export function getLLMModelsFromDB() {
-  return getModelsByCategory('llm').map(m => {
+export function getLLMModelsFromDB(): LLMModel[];
+export function getLLMModelsFromDB(models: CachedModel[]): LLMComparisonModel[];
+export function getLLMModelsFromDB(models = getModelsByCategory('llm')): LLMComparisonModel[] {
+  return models.map(m => {
     return {
       id: m.id,
       name: m.name,
@@ -563,8 +583,9 @@ export function getLLMModelsFromDB() {
       released: m.released || '',
       openSource: !!m.open_source,
       modality: (m.modality || 'text').split(',').map((s: string) => s.trim()),
-      apiAvailable: m.api_available !== false,
+      apiAvailable: Boolean(m.api_available),
       notes: m.notes || undefined,
+      tokenPriceCitation: m.token_price_citation ?? null,
     };
   });
 }

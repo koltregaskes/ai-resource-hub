@@ -1,23 +1,26 @@
 import { useState, useMemo, useCallback, type ReactElement } from 'react';
-import type { LLMModel, SortField, SortDirection, SortConfig, ColumnDef } from '../types/models';
+import ModelPriceCitation from './ModelPriceCitation';
+import type { LLMComparisonModel, SortField, SortDirection, SortConfig, ColumnDef } from '../types/models';
 
 interface Props {
-  models: LLMModel[];
+  models: LLMComparisonModel[];
   baseUrl?: string;
 }
 
-function formatPrice(price: number): string {
+function formatPrice(price: number | null): string {
+  if (price === null) return 'Unverified';
+  if (price === 0) return 'Free';
   if (price < 0.01) return `<$0.01`;
   return `$${price.toFixed(2)}`;
 }
 
 function formatContext(tokens: number): string {
   if (tokens >= 1_000_000) return `${(tokens / 1_000_000).toFixed(1)}M`;
-  return `${Math.round(tokens / 1_000)}K`;
+  return tokens > 0 ? `${Math.round(tokens / 1_000)}K` : '—';
 }
 
 function formatSpeed(tps: number): string {
-  return `${tps} t/s`;
+  return tps > 0 ? `${tps} t/s` : '—';
 }
 
 /** Determine if a model is "new" (released within the last 60 days) */
@@ -29,13 +32,13 @@ function isNewModel(released: string): boolean {
 }
 
 /** Export filtered models to CSV */
-function exportCSV(models: LLMModel[]): void {
-  const headers = ['Name', 'Provider', 'Input $/1M', 'Output $/1M', 'Context', 'Max Output', 'Speed (t/s)', 'Quality', 'Value', 'Released', 'Open Source', 'Modality'];
+function exportCSV(models: LLMComparisonModel[]): void {
+  const headers = ['Name', 'Provider', 'Input $/1M', 'Output $/1M', 'Context', 'Max Output', 'Speed (t/s)', 'Quality', 'Value', 'Released', 'Open Source', 'Modality', 'Price tier', 'Price checked', 'Price freshness', 'Price source'];
   const rows = models.map((m) => [
     m.name,
     m.provider,
-    m.inputPrice.toFixed(2),
-    m.outputPrice.toFixed(2),
+    m.inputPrice?.toFixed(2) ?? '',
+    m.outputPrice?.toFixed(2) ?? '',
     m.contextWindow.toString(),
     m.maxOutput.toString(),
     m.speed.toString(),
@@ -44,6 +47,10 @@ function exportCSV(models: LLMModel[]): void {
     m.released,
     m.openSource ? 'Yes' : 'No',
     m.modality.join('; '),
+    m.tokenPriceCitation?.tier ?? '',
+    m.tokenPriceCitation?.checkedAt ?? '',
+    m.tokenPriceCitation ? (m.tokenPriceCitation.stale ? 'Stale' : 'Current') : '',
+    m.tokenPriceCitation?.sourceUrl ?? '',
   ]);
 
   const csv = [headers, ...rows].map((row) =>
@@ -80,7 +87,7 @@ const columns: ColumnDef[] = [
     field: 'inputPrice',
     label: 'Input /1M',
     shortLabel: 'In $/1M',
-    format: (v) => formatPrice(v as number),
+    format: (v) => formatPrice(v as number | null),
     align: 'right',
     defaultSort: 'asc',
   },
@@ -88,7 +95,7 @@ const columns: ColumnDef[] = [
     field: 'outputPrice',
     label: 'Output /1M',
     shortLabel: 'Out $/1M',
-    format: (v) => formatPrice(v as number),
+    format: (v) => formatPrice(v as number | null),
     align: 'right',
     defaultSort: 'asc',
   },
@@ -159,7 +166,7 @@ function ProviderBadge({ provider, colour }: { provider: string; colour: string 
   );
 }
 
-function ModelBadges({ model, isBestValue }: { model: LLMModel; isBestValue: boolean }) {
+function ModelBadges({ model, isBestValue }: { model: LLMComparisonModel; isBestValue: boolean }) {
   const badges: ReactElement[] = [];
 
   if (isBestValue) {
@@ -425,6 +432,14 @@ export default function LLMComparisonTable({ models, baseUrl = '/' }: Props) {
                       isBestValue={model.id === bestValueId}
                     />
                   </div>
+                  {model.tokenPriceCitation && (
+                    <div className="max-w-52">
+                      <span className="text-xs font-normal sm:hidden">
+                        {formatPrice(model.inputPrice)} in / {formatPrice(model.outputPrice)} out per 1M
+                      </span>
+                      <ModelPriceCitation citation={model.tokenPriceCitation} />
+                    </div>
+                  )}
                 </td>
 
                 {/* Provider */}

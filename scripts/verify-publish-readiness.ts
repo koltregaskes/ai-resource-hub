@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { REQUIRED_FRONTIER_MODELS, type FrontierModelRequirement } from './frontier-registry';
 import { loadRoutedNewsCards, readRoutedNewsSnapshot } from '../src/data/routed-news';
-import { isPubliclyVerifiedModel } from '../src/data/model-verification';
+import { isPubliclyVerifiedModel, type ModelVerification } from '../src/data/model-verification';
 import { getRecurringEvents } from '../src/data/research-intel';
 import { getBenchmarkScores } from '../src/db/pg-cache';
 import { getAiResourceHubSqlitePath } from './sqlite-path';
@@ -30,6 +30,8 @@ const releaseDeskPath = path.join(publicDataDir, 'model-release-desk.json');
 const generatedReleaseDeskPath = path.join(repoRoot, 'src', 'data', 'model-release-desk.generated.ts');
 interface CacheModel {
   id: string;
+  provider_id?: string | null;
+  model_verification?: ModelVerification;
   name?: string | null;
   provider_name?: string | null;
   status?: string | null;
@@ -164,6 +166,8 @@ function main() {
   failures.push(...getPublicQualityPolicyFailures(repoRoot));
 
   const cacheModels = loadJson<CacheModel>('models').filter(isPubliclyVerifiedModel);
+  const promotedModels = new Set(cacheModels.filter(model => model.model_verification)
+    .map(model => `${model.provider_id}:${model.id}`));
   const cacheProviders = loadJson<Record<string, unknown>>('providers');
   const cacheBenchmarkScores = loadJson<CacheBenchmarkScore>('benchmark_scores');
   const publicBenchmarkScores = getBenchmarkScores();
@@ -185,12 +189,12 @@ function main() {
   const dbCounts = db
     ? {
         providers: Number((db.prepare('SELECT COUNT(*) AS count FROM providers').get() as { count: number }).count),
-        models: Number((db.prepare(`
-          SELECT COUNT(*) AS count
+        models: (db.prepare(`
+          SELECT id, provider_id, COALESCE(status, 'active') AS status, notes
           FROM models
           WHERE LOWER(COALESCE(status, 'active')) IN ('active', 'tracking', 'preview')
-            AND LOWER(COALESCE(notes, '')) NOT LIKE '%awaiting official verification%'
-        `).get() as { count: number }).count),
+        `).all() as CacheModel[]).filter(model => isPubliclyVerifiedModel(model)
+          || promotedModels.has(`${model.provider_id}:${model.id}`)).length,
         benchmarkScores: Number((db.prepare('SELECT COUNT(*) AS count FROM benchmark_scores').get() as { count: number }).count),
       }
     : {

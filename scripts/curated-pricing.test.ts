@@ -179,3 +179,59 @@ test('published price history gains a row only when a price changes', () => {
   ];
   assert.deepEqual(selectChangedPriceRows(published, changedRun).map((row) => row.id).sort(), [13, 14]);
 });
+
+test('official list pricing normalizes dots and hyphens, selects the current base tier and retains stale rates', async () => {
+  const { getOfficialTokenPrice } = await import('../src/data/model-prices');
+  const fable = getOfficialTokenPrice('claude-fable-5.2', 'anthropic', '2026-12-06');
+  assert.deepEqual(fable, {
+    input: 8, output: 40, cachedInput: 0.2,
+    citation: {
+      sourceUrl: 'https://platform.claude.com/docs/en/about-claude/pricing',
+      checkedAt: '2026-11-25', tier: 'standard', stale: true,
+    },
+  });
+  assert.equal(getOfficialTokenPrice('claude-fable-5.2', 'anthropic', '2026-12-02')?.citation.stale, false);
+  assert.equal(getOfficialTokenPrice('claude-fable-5.2', 'anthropic', '2026-12-03')?.citation.stale, true);
+  assert.equal(getOfficialTokenPrice('claude-fable-5.2', 'openai', '2026-12-06'), null);
+  assert.equal(getOfficialTokenPrice('claude-fable-5.2-pro', 'anthropic', '2026-12-06'), null);
+
+  const terra = getOfficialTokenPrice('gpt-6.1-terra', 'openai', '2026-12-06');
+  assert.deepEqual([terra?.input, terra?.output, terra?.citation.tier], [1, 5, 'short context']);
+  const carbon = getOfficialTokenPrice('gemini-4-carbon', 'google', '2026-12-06');
+  assert.deepEqual([carbon?.input, carbon?.output, carbon?.citation.tier], [4, 20, 'paid tier']);
+  assert.equal(getOfficialTokenPrice('gemini-4-carbon', 'google', '2026-11-30')?.input, 2);
+});
+
+test('a verified price requires official text-token input and output rates in an eligible base tier', async () => {
+  const { getOfficialTokenPrice, getModelPrices } = await import('../src/data/model-prices');
+  const snapshot = getModelPrices();
+  const row = snapshot.rows.find(row => row.model_id === 'gpt-6.2-sol')!;
+  for (const changed of [
+    { ...row, unit: 'usd_per_1m_image_tokens' },
+    { ...row, source_url: 'https://openrouter.ai/openai/gpt-6.2-sol' },
+    { ...row, variant: 'long context' },
+    { ...row, rate_status: { ...row.rate_status, output: 'unverified' as const } },
+    { ...row, effective_to: '2026-11-30' },
+    { ...row, effective_from: '2026-12-07' },
+  ]) {
+    assert.equal(getOfficialTokenPrice('gpt-6.2-sol', 'openai', '2026-12-06', { ...snapshot, rows: [changed] }), null);
+  }
+});
+
+test('promoted models get list prices and check dates without revealing OpenRouter figures', (t) => {
+  t.mock.timers.enable({ apis: ['Date'], now: new Date('2026-12-06T12:00:00Z') });
+  const model = {
+    id: 'gpt-6.2-sol', provider_id: 'openai', notes: 'awaiting official verification',
+    input_price: 99, output_price: 99, pricing_source: 'OpenRouter', pricing_updated: '2026-12-06',
+  };
+  assert.equal(applyModelFieldEvidence(model).input_price, null);
+  const promoted = applyModelFieldEvidence({
+    ...model, notes: null,
+    model_verification: { sourceUrl: 'https://openai.com/index/introducing-gpt-6-2-astra-sol/', checkedAt: '2026-12-06' },
+  });
+  assert.deepEqual([promoted.input_price, promoted.output_price], [2, 10]);
+  assert.equal(promoted.field_states.input_price, 'verified');
+  assert.equal(promoted.pricing_updated, '2026-11-25');
+  assert.equal(promoted.token_price_citation?.tier, 'short context');
+  assert.equal(promoted.token_price_citation?.stale, true);
+});

@@ -60,7 +60,8 @@ function formatDate(value: string | null | undefined): string {
   });
 }
 
-function formatPrice(inputPrice: number, outputPrice: number, openSource: boolean): string {
+function formatPrice(inputPrice: number | null, outputPrice: number | null, openSource: boolean): string {
+  if (inputPrice === null || outputPrice === null) return 'Unverified';
   if (inputPrice === 0 && outputPrice === 0) return openSource ? 'Open / free' : 'Included';
   return `$${inputPrice.toFixed(2)} / $${outputPrice.toFixed(2)}`;
 }
