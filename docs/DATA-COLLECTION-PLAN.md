@@ -40,22 +40,27 @@ Primary sources:
 
 ### Release Desk
 
-The hourly scrape regenerates the release desk after refreshing the model cache.
-It matches dated launch headlines from the central AI Resource Hub export against
-the exact catalogue model name and provider. Reviewed first-party documents in
-`scripts/lib/reviewed-release-sources.ts` cover joint announcements and dates
-that differ from the discovery catalogue. An official release link confirms
-the launch only. Specifications, prices and ranking eligibility each retain
-their existing evidence rules.
+The hourly scrape runs `npm run generate:release-desk -- --official-feeds` after
+refreshing the model cache. It reads published RSS or Atom feeds for OpenAI,
+Google, DeepMind, Qwen and AWS, and public news or release notes for Anthropic,
+Mistral, Qwen, MiniMax and Z.ai. The collector retains the headline, date and
+first-party URL, honours the blocked-source policy and skips failed sources
+without retrying. It takes no credentials and does not store article bodies.
 
-On the Mac, the generator also reads
-`~/Rooms OS/data/rooms-os-now/status/lab-news.json` when available. Set
-`AIRH_LAB_NEWS_FILE` to use a different local export. Only dated articles on
-approved provider hosts appear in the generated lab panels. Hosted Actions
-use the checked-in central news export and retain previously admitted evidence.
-Neither input requires a new Actions secret or database connection. The desk
-keeps the date it first recorded each candidate. For entries carried forward
-from the old format, that date is the prior snapshot date.
+The matcher requires the exact catalogue model and provider. It allows a one-day
+difference between the catalogue and publication dates and prefers a same-day
+match. An Atom entry that exposes only a modification date can appear in lab
+updates. It cannot verify a release. The reviewed records in
+`scripts/lib/reviewed-release-sources.ts` backfill joint announcements and
+known corrections to catalogue dates. Specifications, prices and ranking
+eligibility retain their existing evidence rules.
+
+The generator also reads the checked-in central news export. On the Mac it
+uses `~/Rooms OS/data/rooms-os-now/status/lab-news.json` when available. Set
+`AIRH_LAB_NEWS_FILE` to use a different local export. The desk preserves
+admitted release evidence when a feed rotates or becomes unavailable. For
+entries carried forward from the old format, first seen is the previous
+snapshot date.
 
 The monitor can read `newestVerifiedRelease` and `newestCatalogueRelease` from
 `public/data/model-release-desk.json`. They are calendar dates or null when no

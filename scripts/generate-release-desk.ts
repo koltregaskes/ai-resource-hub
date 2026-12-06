@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { homedir } from 'node:os';
 import { findOfficialRelease, isCalendarDay, isOfficialLabUrl, londonDay, readLabNewsExport, selectLabUpdates, type LabUpdate } from './lib/official-release-sources';
+import { collectProviderReleaseFeeds } from './lib/provider-release-feeds';
 import { reviewedLabUpdates, reviewedReleaseSources } from './lib/reviewed-release-sources';
 import { loadRoutedNewsCards } from '../src/data/routed-news';
 import { isDiscoveryOnlyModel } from '../src/data/model-verification';
@@ -428,7 +429,7 @@ ${sourceLinks.length > 0 ? sourceLinks.join('\n') : '- Add the official launch s
 `;
 }
 
-function main() {
+async function main() {
   const now = new Date();
   const today = londonDay(now);
   const previous: PreviousDesk = fs.existsSync(PUBLIC_JSON_PATH)
@@ -486,7 +487,10 @@ function main() {
   const labNews = process.env.AIRH_LAB_NEWS_FILE || fs.existsSync(labNewsPath)
     ? readLabNewsExport(labNewsPath)
     : [];
-  const sourceUpdates = [...labNews, ...routedStories, ...reviewedLabUpdates, ...reviewedReleaseSources.values()];
+  const providerUpdates = process.argv.includes('--official-feeds')
+    ? await collectProviderReleaseFeeds(today)
+    : [];
+  const sourceUpdates = [...providerUpdates, ...labNews, ...routedStories];
   const labUpdates = Object.fromEntries([...new Set(models.map(model => model.provider_id))].sort()
     .map(provider => [provider, selectLabUpdates(provider, [
       ...sourceUpdates, ...(previous.labUpdates?.[provider] ?? []),
@@ -515,7 +519,7 @@ function main() {
     const officialEvidence = reviewedEvidence && reviewedEvidence.date <= today
       && isOfficialLabUrl(model.provider_id, reviewedEvidence.url)
       ? reviewedEvidence
-      : findOfficialRelease(model, [
+      : findOfficialRelease(rawModel, [
         ...(labUpdates[model.provider_id] ?? []), ...(prior?.officialEvidence ? [prior.officialEvidence] : []),
       ]);
     const officialUrl = officialEvidence?.url ?? catalogModel?.officialUrl ?? null;
@@ -676,8 +680,11 @@ function main() {
     relatedStoryWindowDays: RELATED_STORY_WINDOW_DAYS,
     newestVerifiedRelease: releases.find(release => release.verificationState === 'official')?.releaseDate ?? null,
     newestCatalogueRelease: models[0]?.released ?? null,
-    labUpdates: Object.fromEntries(Object.entries(labUpdates).map(([provider, updates]) =>
-      [provider, updates.slice(0, 12)])),
+    labUpdates: Object.fromEntries([...new Set(models.map(model => model.provider_id))].sort()
+      .map(provider => [provider, selectLabUpdates(provider, [
+        ...(labUpdates[provider] ?? []), ...reviewedLabUpdates, ...reviewedReleaseSources.values(),
+      ], today).slice(0, 12)] as const)
+      .filter(([, updates]) => updates.length > 0)),
 
     stats: {
       totalReleases: releases.length,

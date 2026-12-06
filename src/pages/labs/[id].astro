@@ -9,7 +9,6 @@ import {
   getModelsByProvider,
   getModelsByProviderGrouped,
   getModelBenchmarks,
-  getPeopleByProvider,
 } from '../../db/queries';
 
 export function getStaticPaths() {
@@ -26,7 +25,6 @@ if (!provider) {
 
 const models = getModelsByProvider(id);
 const groupedModels = getModelsByProviderGrouped(id);
-const people = getPeopleByProvider(id);
 const subscriptionLinks: Record<string, string> = {
   anthropic: 'https://claude.com/pricing',
   google: 'https://gemini.google/subscriptions/',
@@ -83,8 +81,6 @@ const structuredData = {
   name: provider.name,
   url: provider.website,
   description: provider.description,
-  foundingDate: provider.founded,
-  location: provider.headquarters,
 };
 ---
 
@@ -131,34 +127,6 @@ const structuredData = {
           </a>
         )}
       </div>
-    </div>
-
-    <!-- Company info -->
-    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
-      {provider.founded && (
-        <div class="p-4 rounded-xl bg-(--color-bg-card) border border-(--color-border)">
-          <p class="text-xs text-(--color-text-muted) mb-1">Founded</p>
-          <p class="text-lg font-bold text-(--color-text-primary)">{new Date(provider.founded).getFullYear()}</p>
-        </div>
-      )}
-      {provider.headquarters && (
-        <div class="p-4 rounded-xl bg-(--color-bg-card) border border-(--color-border)">
-          <p class="text-xs text-(--color-text-muted) mb-1">Headquarters</p>
-          <p class="text-lg font-bold text-(--color-text-primary) truncate" title={provider.headquarters}>{provider.headquarters}</p>
-        </div>
-      )}
-      {provider.ceo && (
-        <div class="p-4 rounded-xl bg-(--color-bg-card) border border-(--color-border)">
-          <p class="text-xs text-(--color-text-muted) mb-1">CEO</p>
-          <p class="text-lg font-bold text-(--color-text-primary)">{provider.ceo}</p>
-        </div>
-      )}
-      {provider.funding && (
-        <div class="p-4 rounded-xl bg-(--color-bg-card) border border-(--color-border)">
-          <p class="text-xs text-(--color-text-muted) mb-1">Funding</p>
-          <p class="text-lg font-bold text-(--color-text-primary) truncate" title={provider.funding}>{provider.funding}</p>
-        </div>
-      )}
     </div>
 
     <!-- Quick stats -->
@@ -265,39 +233,6 @@ const structuredData = {
           View current plans at {provider.name}
         </a>
       </section>
-    )}
-
-    <!-- Key people -->
-    {people.length > 0 && (
-      <div class="mb-8">
-        <h2 class="text-xl font-bold text-(--color-text-primary) mb-4">
-          Key People at {provider.name}
-        </h2>
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
-          {people.map((person) => (
-            <div class="p-4 rounded-lg bg-(--color-bg-card) border border-(--color-border)">
-              <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-full bg-(--color-bg-tertiary) flex items-center justify-center text-(--color-text-secondary) font-semibold text-sm shrink-0">
-                  {person.name.split(' ').map((n: string) => n[0]).join('').slice(0, 2)}
-                </div>
-                <div>
-                  <h3 class="font-semibold text-(--color-text-primary)">{person.name}</h3>
-                  {person.role && <p class="text-xs text-(--color-text-muted)">{person.role}</p>}
-                </div>
-              </div>
-              {person.notable_for && (
-                <div class="flex flex-wrap gap-1 mt-3">
-                  {person.notable_for.split(',').map((item: string) => (
-                    <span class="text-xs px-2 py-0.5 rounded-full bg-(--color-bg-tertiary) text-(--color-text-secondary)">
-                      {item.trim()}
-                    </span>
-                  ))}
-                </div>
-              )}
-            </div>
-          ))}
-        </div>
-      </div>
     )}
 
     <!-- Back -->

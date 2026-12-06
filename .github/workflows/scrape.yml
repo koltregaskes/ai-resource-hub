@@ -77,8 +77,9 @@ jobs:
       - name: Generate public comparison exports
         run: npm run generate:spreadsheet
 
-      - name: Generate release desk and editorial drafts
-        run: npm run generate:release-desk
+      - name: Generate release desk from official provider feeds and update editorial drafts
+        run: npm run generate:release-desk -- --official-feeds
+        timeout-minutes: 1
 
       - name: Sync news pipeline snapshot
         run: npm run sync:news-pipeline

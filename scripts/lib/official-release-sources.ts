@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 
-export type LabUpdate = { title: string; date: string; url: string };
+export type LabUpdate = { title: string; date: string; url: string; modelName?: string; dateIsUpdate?: boolean };
 type ReleaseCandidate = { id: string; name: string; provider_id: string; released: string | null };
 
 const providerHosts: Record<string, readonly string[]> = {
@@ -59,20 +59,26 @@ export function londonDay(value: Date): string {
 const normalise = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 
 export function findOfficialRelease(model: ReleaseCandidate, updates: readonly LabUpdate[]): LabUpdate | null {
+  if (!model.released || !isCalendarDay(model.released)) return null;
   const names = new Set([normalise(model.name), normalise(model.id)]);
+  let closest: LabUpdate | null = null;
   for (const update of updates) {
-    if (update.date !== model.released || !isCalendarDay(update.date)
-      || !isOfficialLabUrl(model.provider_id, update.url)) continue;
+    if (update.dateIsUpdate || !isCalendarDay(update.date) || !isOfficialLabUrl(model.provider_id, update.url)) continue;
+    const distance = Math.abs(Date.parse(update.date) - Date.parse(model.released));
+    if (distance > 86_400_000) continue;
 
-    // Require a launch statement with the exact model as its subject. A mention
-    // in a summary, a family name or another SKU sharing its prefix is insufficient.
+    // A model-release changelog can name the exact model directly. For news
+    // headlines require the exact model as the subject of the announcement.
     const headline = update.title.trim();
     if (/\b(?:coming soon|teaser|preregistration)\b/i.test(headline)) continue;
-    const subject = headline.match(/^(?:introducing|announcing|releasing|launching) (.+?)(?:\s*[:—]\s+.+)?[.!]?$/i)?.[1]
-      ?? headline.match(/^(.+?) (?:is (?:now |generally )?available|(?:now )?released|(?:now )?launched)(?:\s*[:—]\s+.+)?[.!]?$/i)?.[1];
-    if (subject && names.has(normalise(subject))) return update;
+    const subject = update.modelName
+      ?? headline.match(/^(?:introducing|announcing|releasing|launching):? (.+?)(?:\s*[:—]\s+.+)?[.!]?$/i)?.[1]
+      ?? headline.match(/^(.+?) (?:(?:is )?(?:now |generally )?available|(?:now )?released|(?:now )?launched)(?: (?:on Amazon Bedrock|in (?:public )?preview))?(?:\s*[:—]\s+.+)?[.!]?$/i)?.[1];
+    if (!subject || !names.has(normalise(subject))) continue;
+    if (distance === 0) return update;
+    closest ??= update;
   }
-  return null;
+  return closest;
 }
 
 export function readLabNewsExport(path: string): LabUpdate[] {
@@ -99,8 +105,15 @@ export function selectLabUpdates(provider: string, updates: readonly LabUpdate[]
     for (const key of [...url.searchParams.keys()]) {
       if (/^(?:utm_|trk$)/i.test(key)) url.searchParams.delete(key);
     }
-    const existing = byUrl.get(url.href);
-    if (!existing || update.date > existing.date) byUrl.set(url.href, { ...update, url: url.href });
+    const key = update.modelName ? `${url.href} ${normalise(update.modelName)}` : url.href;
+    const existing = byUrl.get(key);
+    if (!existing || update.date > existing.date) byUrl.set(key, {
+      title: update.title,
+      date: update.date,
+      url: url.href,
+      ...(update.modelName ? { modelName: update.modelName } : {}),
+      ...(update.dateIsUpdate ? { dateIsUpdate: true } : {}),
+    });
   }
   return [...byUrl.values()].sort((a, b) => b.date.localeCompare(a.date) || a.url.localeCompare(b.url));
 }

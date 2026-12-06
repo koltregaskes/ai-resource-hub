@@ -1,5 +1,5 @@
 export const modelReleaseDesk = {
-  "generatedAt": "2026-12-06T00:59:53.389Z",
+  "generatedAt": "2026-12-06T01:11:43.239Z",
   "releaseWindowDays": 120,
   "relatedStoryWindowDays": 30,
   "newestVerifiedRelease": "2026-12-04",
@@ -7,134 +7,260 @@ export const modelReleaseDesk = {
   "labUpdates": {
     "alibaba": [
       {
+        "title": "qwen4-35b-a3b",
+        "date": "2026-12-04",
+        "url": "https://docs.qwencloud.com/changelog/models#december-4-2026",
+        "modelName": "qwen4-35b-a3b"
+      },
+      {
         "title": "Qwen4-35B-A3B is now available",
         "date": "2026-12-04",
         "url": "https://github.com/QwenLM/Qwen4"
       },
       {
+        "title": "decision-model",
+        "date": "2026-11-25",
+        "url": "https://docs.qwencloud.com/changelog/models#november-25-2026",
+        "modelName": "decision-model"
+      },
+      {
+        "title": "qwen-audio-3.1-live",
+        "date": "2026-11-23",
+        "url": "https://docs.qwencloud.com/changelog/models#november-23-2026",
+        "modelName": "qwen-audio-3.1-live"
+      },
+      {
+        "title": "qwen4-max",
+        "date": "2026-11-20",
+        "url": "https://docs.qwencloud.com/changelog/models#november-20-2026",
+        "modelName": "qwen4-max"
+      },
+      {
         "title": "Alibaba unveils Qwen4-Max",
         "date": "2026-11-16",
         "url": "https://data.alibabagroup.com/ecms-files/1532295521/cecc5998-4c9c-4267-9e18-dafbfe2aa10f/%5BPress%20Release%5D%20Alibaba%20Unveils%20Qwen4-Max.pdf"
+      },
+      {
+        "title": "qwen4-max",
+        "date": "2026-11-16",
+        "url": "https://docs.qwencloud.com/changelog/models#november-16-2026",
+        "modelName": "qwen4-max"
+      },
+      {
+        "title": "qwen4-max-preview",
+        "date": "2026-11-11",
+        "url": "https://docs.qwencloud.com/changelog/models#november-11-2026",
+        "modelName": "qwen4-max-preview"
+      },
+      {
+        "title": "qwen-audio-3.1-realtime-flash",
+        "date": "2026-10-27",
+        "url": "https://docs.qwencloud.com/changelog/models#october-27-2026",
+        "modelName": "qwen-audio-3.1-realtime-flash"
+      },
+      {
+        "title": "qwen3.8-flash",
+        "date": "2026-10-27",
+        "url": "https://docs.qwencloud.com/changelog/models#october-27-2026",
+        "modelName": "qwen3.8-flash"
+      },
+      {
+        "title": "glm-5.3",
+        "date": "2026-10-26",
+        "url": "https://docs.qwencloud.com/changelog/models#october-26-2026",
+        "modelName": "glm-5.3"
+      },
+      {
+        "title": "qwen-audio-3.1-tts-next",
+        "date": "2026-10-22",
+        "url": "https://docs.qwencloud.com/changelog/models#october-22-2026",
+        "modelName": "qwen-audio-3.1-tts-next"
       }
     ],
     "amazon": [
       {
+        "title": "GLM 5.4 by Z.ai is now generally available on Amazon Bedrock",
+        "date": "2026-12-04",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-glm-5-4/"
+      },
+      {
+        "title": "Amazon Ergo open weight foundation model is now available on Amazon Bedrock",
+        "date": "2026-12-01",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-ergo-open-weight-foundation-model-amazon-bedrock/"
+      },
+      {
+        "title": "Amazon Bedrock AgentCore adds cost visibility for every agent and fleet, plus lower-cost evaluations",
+        "date": "2026-12-01",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-agent-fleet-cost-visibility/"
+      },
+      {
+        "title": "Amazon Bedrock AgentCore harness now supports Amazon Ergo",
+        "date": "2026-12-01",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-harness-amazon-ergo/"
+      },
+      {
+        "title": "Amazon Bedrock AgentCore now brings third-party guardrails to AgentCore policy",
+        "date": "2026-12-01",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-policy-3-p-guardrails/"
+      },
+      {
+        "title": "Amazon Bedrock AgentCore runtime now supports Strands Box",
+        "date": "2026-12-01",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-runtime-strands-box/"
+      },
+      {
+        "title": "Amazon Bedrock Gateway and smart routing are now available in gated preview",
+        "date": "2026-12-01",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-gateway-smart-routing-gated-preview/"
+      },
+      {
+        "title": "Claude Managed Agents for Amazon Bedrock is now available in preview",
+        "date": "2026-12-01",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/claude-managed-agents-amazon-bedrock-preview/"
+      },
+      {
+        "title": "Daybreak Red: GPT-6 Cyber and Daybreak Blue: GPT-6 Sol & GPT-6 Luna from OpenAI are now available on Amazon Bedrock",
+        "date": "2026-12-01",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/openai-daybreak-red-6-cyber-blue-6-sol-luna-on-amazon-bedrock/"
+      },
+      {
         "title": "Amazon Ergo-1.0 is now available",
         "date": "2026-12-01",
         "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html"
+      },
+      {
+        "title": "Amazon Bedrock AgentCore runtime adds x86 support",
+        "date": "2026-11-29",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/agentcore-runtime-x86-support/"
+      },
+      {
+        "title": "Amazon Bedrock Guardrails announces stateful guardrails in gated preview",
+        "date": "2026-11-29",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/bedrock-guardrails-stateful-guardrails-preview/"
       }
     ],
     "anthropic": [
       {
+        "title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
+        "date": "2026-12-05",
+        "url": "https://www.anthropic.com/news/joint-statement-cryptography"
+      },
+      {
         "title": "Docs release notes 4 Dec 2026: file checks for Inference hooks in beta (Enterprise)",
-        "url": "https://platform.claude.com/docs/en/release-notes/overview#2026-12-04",
-        "date": "2026-12-04"
+        "date": "2026-12-04",
+        "url": "https://platform.claude.com/docs/en/release-notes/overview#2026-12-04"
       },
       {
         "title": "Understanding the business value of Claude Code",
-        "url": "https://claude.com/resources/articles/understanding-the-business-value-of-claude-code",
-        "date": "2026-12-03"
+        "date": "2026-12-03",
+        "url": "https://claude.com/resources/articles/understanding-the-business-value-of-claude-code"
       },
       {
         "title": "Containing AI agents with honeytokens",
-        "url": "https://www.anthropic.com/research/honeytokens",
-        "date": "2026-12-03"
+        "date": "2026-12-03",
+        "url": "https://www.anthropic.com/research/honeytokens"
       },
       {
         "title": "New ways to build with Claude on AWS",
-        "url": "https://claude.com/resources/articles/new-ways-to-build-with-claude-on-aws",
-        "date": "2026-12-02"
+        "date": "2026-12-02",
+        "url": "https://claude.com/resources/articles/new-ways-to-build-with-claude-on-aws"
+      },
+      {
+        "title": "Joint statement on transition to post-quantum cryptography",
+        "date": "2026-12-02",
+        "url": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
       },
       {
         "title": "Verified U.S. public sector cyber defenders can now find and fix hidden vulnerabilities with Claude Mythos in AWS GovCloud",
-        "url": "https://claude.com/resources/articles/claude-mythos-5-2-in-aws-govcloud",
-        "date": "2026-11-30"
+        "date": "2026-11-30",
+        "url": "https://claude.com/resources/articles/claude-mythos-5-2-in-aws-govcloud"
       },
       {
         "title": "Claude projects are now in beta on Team and Enterprise plans",
-        "url": "https://claude.com/resources/articles/claude-projects-beta-on-team-and-enterprise",
-        "date": "2026-11-30"
+        "date": "2026-11-30",
+        "url": "https://claude.com/resources/articles/claude-projects-beta-on-team-and-enterprise"
       },
       {
         "title": "Migrating our Messages API to Rust",
-        "url": "https://www.anthropic.com/engineering/migrating-api-to-rust",
-        "date": "2026-11-25"
+        "date": "2026-11-25",
+        "url": "https://www.anthropic.com/engineering/migrating-api-to-rust"
       },
       {
         "title": "Turn artifacts into Mac and Windows apps",
-        "url": "https://claude.com/resources/articles/install-as-app",
-        "date": "2026-11-24"
+        "date": "2026-11-24",
+        "url": "https://claude.com/resources/articles/install-as-app"
       },
       {
         "title": "MCP servers can now ship skills, run tasks, and more with Claude",
-        "url": "https://claude.com/resources/articles/skills-over-mcp-tasks-and-more",
-        "date": "2026-11-24"
+        "date": "2026-11-24",
+        "url": "https://claude.com/resources/articles/skills-over-mcp-tasks-and-more"
       },
       {
         "title": "The enterprise guide to securing coding agents",
-        "url": "https://claude.com/resources/articles/enterprise-guide-to-securing-coding-agents",
-        "date": "2026-11-23"
-      },
-      {
-        "title": "Introducing Claude Ship",
-        "url": "https://claude.com/resources/articles/introducing-claude-ship",
-        "date": "2026-11-23"
-      },
-      {
-        "title": "KPMG Todd Lohr on AI when your data is also your clients data",
-        "url": "https://claude.com/resources/articles/kpmg-todd-lohr-on-ai-when-your-data-is-also-your-clients-data",
-        "date": "2026-11-23"
+        "date": "2026-11-23",
+        "url": "https://claude.com/resources/articles/enterprise-guide-to-securing-coding-agents"
       }
     ],
     "google": [
       {
-        "id": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.73.0-nightly.20261205.g8ba1fdb29",
         "title": "Release v0.73.0-nightly.20261205.g8ba1fdb29",
-        "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.73.0-nightly.20261205.g8ba1fdb29",
-        "source": "GitHub Releases · Gemini CLI",
-        "summary": "What's Changed refactor(docker): ship bundled CLI on clean multi-stage Node 22 runtime by @DavidAPierce in #30601 chore(deps): update workspace dependencies and sandbox runtime pins by @DavidAPierce in #30594 Full Changelog : v0.73.0-nightly.20261204.gd2d10b90a...v0.73.0-nightly.20261205.g8ba1fdb29",
         "date": "2026-12-05",
-        "dateLabel": "Saturday, 05 December 2026",
-        "category": "Tools",
-        "readerCategory": "tools",
-        "readerTags": [],
-        "tags": [
-          "model_release"
-        ],
-        "digestDate": "2026-12-05",
-        "publishedAt": "2026-12-05T01:19:21.000Z",
-        "importance_score": 0.7,
-        "routingTags": [
-          "model_release"
-        ],
-        "sourceTags": [
-          "model_release"
-        ]
+        "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.73.0-nightly.20261205.g8ba1fdb29"
       },
       {
-        "title": "Google’s November AI updates",
+        "title": "3 Gemini holiday trends — and prompts to try",
+        "date": "2026-12-03",
+        "url": "https://blog.google/innovation-and-ai/products/gemini-app/holiday-trends-tips-prompts-2026/"
+      },
+      {
+        "title": "The latest AI news we announced in November 2026",
         "date": "2026-12-03",
         "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-november-2026/"
       },
       {
-        "title": "Introducing Gemini 4 Neon",
-        "date": "2026-11-18",
-        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/"
+        "title": "Introducing mid-conversation instructions in the Gemini API",
+        "date": "2026-12-03",
+        "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/"
       },
       {
-        "title": "Introducing Gemini 4 Hydrogen",
-        "date": "2026-11-12",
-        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/"
+        "title": "CellGemma: Predicting cell responses to help accelerate cancer research",
+        "date": "2026-12-01",
+        "url": "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/"
       },
       {
-        "title": "Gemini 4 Carbon is now available",
-        "date": "2026-11-10",
-        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/"
+        "title": "Accurate scientific data curation and citation verification with Google Antigravity",
+        "date": "2026-12-01",
+        "url": "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/"
       },
       {
-        "title": "Introducing Gemini Omni 1.2 Flash",
-        "date": "2026-11-05",
-        "url": "https://blog.google/innovation-and-ai/technology/developers-tools/introducing-gemini-omni-1-2-flash/"
+        "title": "How agents are reshaping software engineering",
+        "date": "2026-11-30",
+        "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/"
+      },
+      {
+        "title": "We're rolling out a new model training control for Search Services History.",
+        "date": "2026-11-30",
+        "url": "https://blog.google/products-and-platforms/products/search/search-services-history-controls/"
+      },
+      {
+        "title": "How Gemini is changing the game for Golden State's organization and fans.",
+        "date": "2026-11-24",
+        "url": "https://blog.google/products-and-platforms/products/gemini/gemini-golden-state/"
+      },
+      {
+        "title": "From spectrum to structure: Identifying molecules with Mass Spec Skills for Google Antigravity",
+        "date": "2026-11-24",
+        "url": "https://deepmind.google/blog/interpreting-mass-spectra-with-google-antigravity/"
+      },
+      {
+        "title": "A more tailored Google Search that’s uniquely yours",
+        "date": "2026-11-23",
+        "url": "https://blog.google/products-and-platforms/products/search/google-search-personal-intelligence-apps/"
+      },
+      {
+        "title": "Finding faster quantum algorithms with agents and formal verification",
+        "date": "2026-11-23",
+        "url": "https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/"
       }
     ],
     "minimax": [
@@ -149,73 +275,264 @@ export const modelReleaseDesk = {
         "url": "https://www.minimax.io/blog/m4"
       },
       {
+        "title": "MiniMax M4",
+        "date": "2026-12-03",
+        "url": "https://platform.minimax.io/docs/release-notes/models",
+        "modelName": "MiniMax M4"
+      },
+      {
         "title": "MiniMax M4 model release notes",
         "date": "2026-12-03",
         "url": "https://platform.minimax.io/docs/release-notes/models"
+      },
+      {
+        "title": "MiniMax H3 Image",
+        "date": "2026-11-10",
+        "url": "https://www.minimax.io/blog/minimax-h3-image",
+        "modelName": "MiniMax H3 Image"
+      },
+      {
+        "title": "MiniMax M3.1 Flash",
+        "date": "2026-10-19",
+        "url": "https://www.minimax.io/blog/minimax-m31f",
+        "modelName": "MiniMax M3.1 Flash"
+      },
+      {
+        "title": "MiniMax H3",
+        "date": "2026-07-31",
+        "url": "https://www.minimax.io/blog/minimax-h3",
+        "modelName": "MiniMax H3"
+      },
+      {
+        "title": "Music-3.0",
+        "date": "2026-07-16",
+        "url": "https://platform.minimax.io/docs/guides/music-generation",
+        "modelName": "Music-3.0"
+      },
+      {
+        "title": "MiniMax M3",
+        "date": "2026-06-01",
+        "url": "https://www.minimax.io/models/text/m3",
+        "modelName": "MiniMax M3"
+      },
+      {
+        "title": "MiniMax M2.7",
+        "date": "2026-03-18",
+        "url": "https://www.minimax.io/news/minimax-m27-en",
+        "modelName": "MiniMax M2.7"
+      },
+      {
+        "title": "Speech-2.8",
+        "date": "2026-01-23",
+        "url": "https://www.minimax.io/news/minimax-speech-28",
+        "modelName": "Speech-2.8"
+      },
+      {
+        "title": "Music-2.5",
+        "date": "2026-01-16",
+        "url": "https://platform.minimax.io/docs/api-reference/music-generation",
+        "modelName": "Music-2.5"
       }
     ],
     "mistral": [
       {
-        "id": "https://mistral.ai/products/vibe/",
         "title": "Mistral Vibe: The coding agent for chonky codebases",
-        "url": "https://mistral.ai/products/vibe/",
-        "source": "Mistral AI Blog",
-        "summary": "",
         "date": "2026-12-05",
-        "dateLabel": "Saturday, 05 December 2026",
-        "category": "Agents",
-        "readerCategory": "agents",
-        "readerTags": [],
-        "tags": [
-          "model_release"
-        ],
-        "digestDate": "2026-12-05",
-        "publishedAt": "2026-12-05T15:38:36.000Z",
-        "importance_score": 0.7999999999999999,
-        "routingTags": [
-          "model_release"
-        ],
-        "sourceTags": [
-          "model_release"
-        ]
+        "url": "https://mistral.ai/products/vibe/"
+      },
+      {
+        "title": "Introducing Mistral Crash Dynamics.",
+        "date": "2026-12-03",
+        "url": "https://mistral.ai/news/mistral-crash-dynamics/"
+      },
+      {
+        "title": "Content authenticity and detection tools for generative AI transparency",
+        "date": "2026-12-02",
+        "url": "https://mistral.ai/news/content-authenticity/"
+      },
+      {
+        "title": "GLM-5.4 is now available on Mistral Cloud, on day zero.",
+        "date": "2026-12-02",
+        "url": "https://mistral.ai/news/glm-5-4/"
+      },
+      {
+        "title": "Keyrings and TextOrca: a diversity-preserving, distortion-free watermark and a stronger detector, served under speculative decoding",
+        "date": "2026-12-02",
+        "url": "https://mistral.ai/news/keyrings-textorca-watermark/"
+      },
+      {
+        "title": "Voxtral Transcribe 3: Under the hood.",
+        "date": "2026-12-01",
+        "url": "https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/"
+      },
+      {
+        "title": "Introducing Mistral Multimodal Embed",
+        "date": "2026-11-30",
+        "url": "https://mistral.ai/news/mistral-multimodal-embed/"
+      },
+      {
+        "title": "Le Chonk brings the brains. Studio puts it to work.",
+        "date": "2026-11-05",
+        "url": "https://mistral.ai/news/build-with-studio/"
+      },
+      {
+        "title": "Le Chonk: Built for Coders, Trusted by Defenders.",
+        "date": "2026-10-29",
+        "url": "https://mistral.ai/news/mistral-large-4-oss/"
+      },
+      {
+        "title": "Mistral Advances AI for Engineering with NVIDIA",
+        "date": "2026-10-21",
+        "url": "https://mistral.ai/news/mistral-nvidia-ai-for-industrial-engineering/"
+      },
+      {
+        "title": "Voxtral 3",
+        "date": "2026-10-20",
+        "url": "https://mistral.ai/news/voxtral-3/"
+      },
+      {
+        "title": "Introducing Timestral",
+        "date": "2026-10-15",
+        "url": "https://mistral.ai/news/timestral/"
       }
     ],
     "openai": [
+      {
+        "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
+        "date": "2026-12-05",
+        "url": "https://openai.com/index/joint-statement-recent-advances-cryptography"
+      },
+      {
+        "title": "Sierra completes 3 months of work in 2 days with Codex",
+        "date": "2026-12-04",
+        "url": "https://openai.com/business/customer-stories/sierra-internal-ai-codex"
+      },
+      {
+        "title": "Expanding AI access for California’s public servants",
+        "date": "2026-12-04",
+        "url": "https://openai.com/index/expanding-ai-access-california-government"
+      },
+      {
+        "title": "Intuit and OpenAI build NightFalcon to secure complex workflows",
+        "date": "2026-12-03",
+        "url": "https://openai.com/business/customer-stories/intuit"
+      },
+      {
+        "title": "Pillsbury is rethinking access to its collective legal knowledge",
+        "date": "2026-12-03",
+        "url": "https://openai.com/business/customer-stories/pillsbury"
+      },
+      {
+        "title": "How we measure alignment",
+        "date": "2026-12-03",
+        "url": "https://openai.com/index/how-we-measure-alignment"
+      },
+      {
+        "title": "How GoDaddy brings OpenAI Daybreak into everyday security work",
+        "date": "2026-12-02",
+        "url": "https://openai.com/business/customer-stories/godaddy"
+      },
+      {
+        "title": "How Leave a Nest’s CIO caught an outdated slide with his dot",
+        "date": "2026-12-02",
+        "url": "https://openai.com/business/customer-stories/leave-a-nest"
+      },
+      {
+        "title": "Momentic builds software tests that adapt as products change",
+        "date": "2026-12-02",
+        "url": "https://openai.com/business/customer-stories/momentic"
+      },
+      {
+        "title": "Bringing dots to more people in ChatGPT",
+        "date": "2026-12-02",
+        "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt"
+      },
       {
         "title": "Bringing dots to more people in ChatGPT",
         "date": "2026-12-02",
         "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/"
       },
       {
-        "title": "OpenAI and Salesforce expand their partnership",
+        "title": "OpenAI and Salesforce expand partnership to bring Salesforce workflows to ChatGPT and dots",
         "date": "2026-12-02",
-        "url": "https://openai.com/index/expanding-our-salesforce-partnership/"
-      },
-      {
-        "title": "New AI model: gpt-6.2-astra-law",
-        "url": "https://developers.openai.com/api/docs/pricing",
-        "date": "2026-11-17"
-      },
-      {
-        "title": "Introducing GPT-6.2 Astra and Sol",
-        "date": "2026-11-17",
-        "url": "https://openai.com/index/introducing-gpt-6-2-astra-sol/"
+        "url": "https://openai.com/index/expanding-our-salesforce-partnership"
       }
     ],
     "zhipu": [
       {
+        "title": "GLM-5.4 Is Live in AutoClaw: Z.ai's Flagship That Sees, Reads More and Thinks Deeper",
+        "date": "2026-12-03",
+        "url": "https://autoclaw.z.ai/en/blog/model/GLM-5.4/"
+      },
+      {
+        "title": "Meet GLM-5.4 in AutoClaw.",
+        "date": "2026-11-23",
+        "url": "https://autoclaw.z.ai/en/blog/model/fdbcf670-a0a2-4aed-8e9b-7f1ccca63027/"
+      },
+      {
         "title": "GLM-5.4: Toward Generalized Coding with Our First Loop Transformer",
         "date": "2026-11-23",
         "url": "https://z.ai/blog/glm-5.4"
+      },
+      {
+        "title": "GLM-5.3-Flash: More Intelligence with Less Compute",
+        "date": "2026-11-19",
+        "url": "https://autoclaw.z.ai/en/blog/model/glm-5.3-flash/"
+      },
+      {
+        "title": "GLM-5.3-flashX-Legal Is Now Available in AutoClaw",
+        "date": "2026-11-13",
+        "url": "https://autoclaw.z.ai/en/blog/model/GLM-5.3-flashX-Legal/"
+      },
+      {
+        "title": "GLM-Legal: Advancing Agentic Legal Intelligence",
+        "date": "2026-10-13",
+        "url": "https://autoclaw.z.ai/en/blog/model/GLM-Legal/"
+      },
+      {
+        "title": "GLM-5.3-Flash",
+        "date": "2026-08-26",
+        "url": "https://docs.z.ai/release-notes/new-released#2026-08-26",
+        "modelName": "GLM-5.3-Flash"
+      },
+      {
+        "title": "GLM-5.3",
+        "date": "2026-08-18",
+        "url": "https://docs.z.ai/release-notes/new-released#2026-08-18",
+        "modelName": "GLM-5.3"
+      },
+      {
+        "title": "GLM-5.2",
+        "date": "2026-06-16",
+        "url": "https://docs.z.ai/release-notes/new-released#2026-06-16",
+        "modelName": "GLM-5.2"
+      },
+      {
+        "title": "GLM-5.1",
+        "date": "2026-04-07",
+        "url": "https://docs.z.ai/release-notes/new-released#2026-04-07",
+        "modelName": "GLM-5.1"
+      },
+      {
+        "title": "GLM-5",
+        "date": "2026-02-12",
+        "url": "https://docs.z.ai/release-notes/new-released#2026-02-12",
+        "modelName": "GLM-5"
+      },
+      {
+        "title": "GLM-Image",
+        "date": "2026-01-14",
+        "url": "https://docs.z.ai/release-notes/new-released#2026-01-14",
+        "modelName": "GLM-Image"
       }
     ]
   },
   "stats": {
     "totalReleases": 72,
     "highPriority": 14,
-    "readyForEditor": 17,
-    "officiallyVerified": 38,
-    "watchOnly": 34,
+    "readyForEditor": 20,
+    "officiallyVerified": 44,
+    "watchOnly": 28,
     "openSource": 5
   },
   "releases": [
@@ -2030,8 +2347,12 @@ export const modelReleaseDesk = {
       "releaseDateLabel": "26 Oct 2026",
       "catalogueReleaseDate": "2026-10-26",
       "firstSeen": "2026-12-05",
-      "officialSourceDate": null,
-      "officialEvidence": null,
+      "officialSourceDate": "2026-10-26",
+      "officialEvidence": {
+        "title": "Introducing GPT-6.1 Terra",
+        "date": "2026-10-26",
+        "url": "https://openai.com/index/introducing-gpt-6-1-terra"
+      },
       "ageDays": 41,
       "status": "tracking",
       "category": "llm",
@@ -2048,10 +2369,10 @@ export const modelReleaseDesk = {
         "output_price": "unverified",
         "cached_input_price": "unverified"
       },
-      "verificationState": "discovery_only",
+      "verificationState": "official",
       "priority": "watch",
-      "draftStatus": "watch_only",
-      "officialUrl": null,
+      "draftStatus": "ready_for_editor",
+      "officialUrl": "https://openai.com/index/introducing-gpt-6-1-terra",
       "providerStatusUrl": "https://status.openai.com",
       "providerDocsUrl": "https://platform.openai.com/docs/models",
       "openSource": null,
@@ -2071,14 +2392,13 @@ export const modelReleaseDesk = {
       "outputPriceState": "unverified",
       "pricingSource": null,
       "pricingUpdated": null,
-      "summary": "GPT-6.1 Terra is a currently tracked release from OpenAI. Auto-tracked from OpenRouter discovery (openai/gpt-6.1-terra); awaiting official verification. This is a discovery-only record. It must stay on the watchlist until a model-level primary source confirms it.",
+      "summary": "GPT-6.1 Terra is a currently tracked release from OpenAI. Auto-tracked from OpenRouter discovery (openai/gpt-6.1-terra); awaiting official verification. A model-level official source is attached, so this can enter source-first editorial review.",
       "dek": "OpenAI's GPT-6.1 Terra is on the release desk with 1 related story and 0 benchmark signals to review.",
       "whyItMatters": [
         "Benchmark coverage is still thin, so the first post should separate launch claims from verified performance.",
         "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
       ],
       "checklist": [
-        "Confirm the model exists using a model-level provider source before drafting any release claim.",
         "Summarise the official launch post and link the primary docs first.",
         "Cross-check any benchmark claims against tracked evals and note gaps clearly.",
         "Confirm pricing, context window, API availability, and local/open-weight status.",
@@ -2107,7 +2427,7 @@ export const modelReleaseDesk = {
       "draftPath": "editorial/release-drafts/2026-12-06-gpt-6-1-terra-release-brief.md",
       "benchmarkCount": 0,
       "storyCount": 1,
-      "sourceCount": 1
+      "sourceCount": 2
     },
     {
       "id": "gpt-6.1-terra-pro",
@@ -2289,8 +2609,13 @@ export const modelReleaseDesk = {
       "releaseDateLabel": "19 Oct 2026",
       "catalogueReleaseDate": "2026-10-19",
       "firstSeen": "2026-12-05",
-      "officialSourceDate": null,
-      "officialEvidence": null,
+      "officialSourceDate": "2026-10-19",
+      "officialEvidence": {
+        "title": "MiniMax M3.1 Flash",
+        "date": "2026-10-19",
+        "url": "https://www.minimax.io/blog/minimax-m31f",
+        "modelName": "MiniMax M3.1 Flash"
+      },
       "ageDays": 48,
       "status": "tracking",
       "category": "llm",
@@ -2310,7 +2635,7 @@ export const modelReleaseDesk = {
       "verificationState": "official",
       "priority": "watch",
       "draftStatus": "needs_research",
-      "officialUrl": "https://platform.minimax.io/docs/guides/text-generation",
+      "officialUrl": "https://www.minimax.io/blog/minimax-m31f",
       "providerStatusUrl": null,
       "providerDocsUrl": "https://platform.minimaxi.com/docs/api-reference/api-overview",
       "openSource": true,
@@ -2803,8 +3128,12 @@ export const modelReleaseDesk = {
       "releaseDateLabel": "29 Sept 2026",
       "catalogueReleaseDate": "2026-09-29",
       "firstSeen": "2026-12-05",
-      "officialSourceDate": null,
-      "officialEvidence": null,
+      "officialSourceDate": "2026-09-29",
+      "officialEvidence": {
+        "title": "Introducing GPT-6.1 Sol",
+        "date": "2026-09-29",
+        "url": "https://openai.com/index/introducing-gpt-6-1-sol"
+      },
       "ageDays": 68,
       "status": "tracking",
       "category": "llm",
@@ -2821,10 +3150,10 @@ export const modelReleaseDesk = {
         "output_price": "unverified",
         "cached_input_price": "unverified"
       },
-      "verificationState": "discovery_only",
+      "verificationState": "official",
       "priority": "backfill",
-      "draftStatus": "watch_only",
-      "officialUrl": null,
+      "draftStatus": "ready_for_editor",
+      "officialUrl": "https://openai.com/index/introducing-gpt-6-1-sol",
       "providerStatusUrl": "https://status.openai.com",
       "providerDocsUrl": "https://platform.openai.com/docs/models",
       "openSource": null,
@@ -2844,14 +3173,13 @@ export const modelReleaseDesk = {
       "outputPriceState": "unverified",
       "pricingSource": null,
       "pricingUpdated": null,
-      "summary": "GPT-6.1 Sol is a currently tracked release from OpenAI. Auto-tracked from OpenRouter discovery (openai/gpt-6.1-sol); awaiting official verification. This is a discovery-only record. It must stay on the watchlist until a model-level primary source confirms it.",
+      "summary": "GPT-6.1 Sol is a currently tracked release from OpenAI. Auto-tracked from OpenRouter discovery (openai/gpt-6.1-sol); awaiting official verification. A model-level official source is attached, so this can enter source-first editorial review.",
       "dek": "OpenAI's GPT-6.1 Sol is on the release desk with 1 related story and 0 benchmark signals to review.",
       "whyItMatters": [
         "Benchmark coverage is still thin, so the first post should separate launch claims from verified performance.",
         "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
       ],
       "checklist": [
-        "Confirm the model exists using a model-level provider source before drafting any release claim.",
         "Summarise the official launch post and link the primary docs first.",
         "Cross-check any benchmark claims against tracked evals and note gaps clearly.",
         "Confirm pricing, context window, API availability, and local/open-weight status.",
@@ -2880,7 +3208,7 @@ export const modelReleaseDesk = {
       "draftPath": "editorial/release-drafts/2026-12-06-gpt-6-1-sol-release-brief.md",
       "benchmarkCount": 0,
       "storyCount": 1,
-      "sourceCount": 1
+      "sourceCount": 2
     },
     {
       "id": "gpt-6.1-sol-pro",
@@ -4045,99 +4373,6 @@ export const modelReleaseDesk = {
       "sourceCount": 1
     },
     {
-      "id": "qwen3.8-max-0902",
-      "fileSlug": "2026-12-06-qwen3-8-max-0902-release-brief",
-      "modelName": "Qwen3.8 Max (0902)",
-      "providerId": "alibaba",
-      "providerName": "Alibaba",
-      "providerColour": "#ff6a00",
-      "releaseDate": "2026-09-03",
-      "releaseDateLabel": "3 Sept 2026",
-      "catalogueReleaseDate": "2026-09-03",
-      "firstSeen": "2026-12-05",
-      "officialSourceDate": null,
-      "officialEvidence": null,
-      "ageDays": 94,
-      "status": "tracking",
-      "category": "llm",
-      "fieldStates": {
-        "released": "unverified",
-        "context_window": "unverified",
-        "max_output": "unverified",
-        "open_source": "unverified",
-        "modality": "unverified",
-        "api_available": "unverified",
-        "status": "unverified",
-        "category": "unverified",
-        "input_price": "unverified",
-        "output_price": "unverified",
-        "cached_input_price": "unverified"
-      },
-      "verificationState": "discovery_only",
-      "priority": "backfill",
-      "draftStatus": "watch_only",
-      "officialUrl": null,
-      "providerStatusUrl": null,
-      "providerDocsUrl": "https://help.aliyun.com/zh/model-studio/model-pricing",
-      "openSource": null,
-      "openSourceState": "unverified",
-      "apiAvailable": null,
-      "apiAvailableState": "unverified",
-      "modality": null,
-      "contextWindow": null,
-      "contextWindowState": "unverified",
-      "maxOutput": null,
-      "maxOutputState": "unverified",
-      "qualityScore": null,
-      "qualityScoreState": "suppressed_untraceable",
-      "inputPrice": null,
-      "inputPriceState": "unverified",
-      "outputPrice": null,
-      "outputPriceState": "unverified",
-      "pricingSource": null,
-      "pricingUpdated": null,
-      "summary": "Qwen3.8 Max (0902) is a currently tracked release from Alibaba. Auto-tracked from OpenRouter discovery (qwen/qwen3.8-max-0902); awaiting official verification. This is a discovery-only record. It must stay on the watchlist until a model-level primary source confirms it.",
-      "dek": "Alibaba's Qwen3.8 Max (0902) is on the release desk with 1 related story and 0 benchmark signals to review.",
-      "whyItMatters": [
-        "Benchmark coverage is still thin, so the first post should separate launch claims from verified performance.",
-        "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
-      ],
-      "checklist": [
-        "Confirm the model exists using a model-level provider source before drafting any release claim.",
-        "Summarise the official launch post and link the primary docs first.",
-        "Cross-check any benchmark claims against tracked evals and note gaps clearly.",
-        "Confirm pricing, context window, API availability, and local/open-weight status.",
-        "Pull early external reactions from trusted analysts, benchmark trackers, or engineering write-ups."
-      ],
-      "threadPlan": [
-        "Lead with the hook: what Alibaba actually launched with Qwen3.8 Max (0902), and why it matters now.",
-        "Follow with the official facts only: availability, context window, pricing, access level, and any stated positioning against the previous family.",
-        "Be explicit that benchmark and eval coverage is still thin, so the first take should stay launch-first rather than overclaiming performance.",
-        "Close with early outside reaction and what to watch next, using summaries rather than a bare link dump.",
-        "Keep the chronology explicit: this release landed on 3 Sept 2026 and should be framed against the models it is replacing or competing with."
-      ],
-      "benchmarkHighlights": [],
-      "relatedStories": [
-        {
-          "title": "Alibaba releases open Qwen4 model with million-token context and local builds",
-          "url": "https://superpowerdaily.com/posts/alibaba-releases-open-qwen4-model-with-million-token-context-and-local-builds",
-          "source": "Superpower Daily",
-          "date": "2026-12-04",
-          "summary": "The Apache 2.0 release offers downloadable weights and inexpensive API access. Independent testing shows better task economics than its dense predecessor, but not uniformly better performance.",
-          "routingTags": [
-            "model_release",
-            "evaluation",
-            "api_update",
-            "open_source"
-          ]
-        }
-      ],
-      "draftPath": "editorial/release-drafts/2026-12-06-qwen3-8-max-0902-release-brief.md",
-      "benchmarkCount": 0,
-      "storyCount": 1,
-      "sourceCount": 1
-    },
-    {
       "id": "gemini-3.8-flash",
       "fileSlug": "2026-12-06-gemini-3-8-flash-release-brief",
       "modelName": "Gemini 3.8 Flash",
@@ -4293,6 +4528,103 @@ export const modelReleaseDesk = {
       "benchmarkCount": 0,
       "storyCount": 0,
       "sourceCount": 1
+    },
+    {
+      "id": "qwen3.8-max-0902",
+      "fileSlug": "2026-12-06-qwen3-8-max-0902-release-brief",
+      "modelName": "Qwen3.8 Max (0902)",
+      "providerId": "alibaba",
+      "providerName": "Alibaba",
+      "providerColour": "#ff6a00",
+      "releaseDate": "2026-09-02",
+      "releaseDateLabel": "2 Sept 2026",
+      "catalogueReleaseDate": "2026-09-03",
+      "firstSeen": "2026-12-05",
+      "officialSourceDate": "2026-09-02",
+      "officialEvidence": {
+        "title": "qwen3.8-max-0902",
+        "date": "2026-09-02",
+        "url": "https://docs.qwencloud.com/changelog/models#september-2-2026",
+        "modelName": "qwen3.8-max-0902"
+      },
+      "ageDays": 95,
+      "status": "tracking",
+      "category": "llm",
+      "fieldStates": {
+        "released": "unverified",
+        "context_window": "unverified",
+        "max_output": "unverified",
+        "open_source": "unverified",
+        "modality": "unverified",
+        "api_available": "unverified",
+        "status": "unverified",
+        "category": "unverified",
+        "input_price": "unverified",
+        "output_price": "unverified",
+        "cached_input_price": "unverified"
+      },
+      "verificationState": "official",
+      "priority": "backfill",
+      "draftStatus": "ready_for_editor",
+      "officialUrl": "https://docs.qwencloud.com/changelog/models#september-2-2026",
+      "providerStatusUrl": null,
+      "providerDocsUrl": "https://help.aliyun.com/zh/model-studio/model-pricing",
+      "openSource": null,
+      "openSourceState": "unverified",
+      "apiAvailable": null,
+      "apiAvailableState": "unverified",
+      "modality": null,
+      "contextWindow": null,
+      "contextWindowState": "unverified",
+      "maxOutput": null,
+      "maxOutputState": "unverified",
+      "qualityScore": null,
+      "qualityScoreState": "suppressed_untraceable",
+      "inputPrice": null,
+      "inputPriceState": "unverified",
+      "outputPrice": null,
+      "outputPriceState": "unverified",
+      "pricingSource": null,
+      "pricingUpdated": null,
+      "summary": "Qwen3.8 Max (0902) is a currently tracked release from Alibaba. Auto-tracked from OpenRouter discovery (qwen/qwen3.8-max-0902); awaiting official verification. A model-level official source is attached, so this can enter source-first editorial review.",
+      "dek": "Alibaba's Qwen3.8 Max (0902) is on the release desk with 1 related story and 0 benchmark signals to review.",
+      "whyItMatters": [
+        "Benchmark coverage is still thin, so the first post should separate launch claims from verified performance.",
+        "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
+      ],
+      "checklist": [
+        "Summarise the official launch post and link the primary docs first.",
+        "Cross-check any benchmark claims against tracked evals and note gaps clearly.",
+        "Confirm pricing, context window, API availability, and local/open-weight status.",
+        "Pull early external reactions from trusted analysts, benchmark trackers, or engineering write-ups."
+      ],
+      "threadPlan": [
+        "Lead with the hook: what Alibaba actually launched with Qwen3.8 Max (0902), and why it matters now.",
+        "Follow with the official facts only: availability, context window, pricing, access level, and any stated positioning against the previous family.",
+        "Be explicit that benchmark and eval coverage is still thin, so the first take should stay launch-first rather than overclaiming performance.",
+        "Close with early outside reaction and what to watch next, using summaries rather than a bare link dump.",
+        "Keep the chronology explicit: this release landed on 2 Sept 2026 and should be framed against the models it is replacing or competing with."
+      ],
+      "benchmarkHighlights": [],
+      "relatedStories": [
+        {
+          "title": "Alibaba releases open Qwen4 model with million-token context and local builds",
+          "url": "https://superpowerdaily.com/posts/alibaba-releases-open-qwen4-model-with-million-token-context-and-local-builds",
+          "source": "Superpower Daily",
+          "date": "2026-12-04",
+          "summary": "The Apache 2.0 release offers downloadable weights and inexpensive API access. Independent testing shows better task economics than its dense predecessor, but not uniformly better performance.",
+          "routingTags": [
+            "model_release",
+            "evaluation",
+            "api_update",
+            "open_source"
+          ]
+        }
+      ],
+      "draftPath": "editorial/release-drafts/2026-12-06-qwen3-8-max-0902-release-brief.md",
+      "benchmarkCount": 0,
+      "storyCount": 1,
+      "sourceCount": 2
     },
     {
       "id": "claude-fable-5.1",
@@ -4485,8 +4817,13 @@ export const modelReleaseDesk = {
       "releaseDateLabel": "26 Aug 2026",
       "catalogueReleaseDate": "2026-08-26",
       "firstSeen": "2026-12-05",
-      "officialSourceDate": null,
-      "officialEvidence": null,
+      "officialSourceDate": "2026-08-26",
+      "officialEvidence": {
+        "title": "GLM-5.3-Flash",
+        "date": "2026-08-26",
+        "url": "https://docs.z.ai/release-notes/new-released#2026-08-26",
+        "modelName": "GLM-5.3-Flash"
+      },
       "ageDays": 102,
       "status": "tracking",
       "category": "llm",
@@ -4503,10 +4840,10 @@ export const modelReleaseDesk = {
         "output_price": "unverified",
         "cached_input_price": "unverified"
       },
-      "verificationState": "discovery_only",
+      "verificationState": "official",
       "priority": "backfill",
-      "draftStatus": "watch_only",
-      "officialUrl": null,
+      "draftStatus": "needs_research",
+      "officialUrl": "https://docs.z.ai/release-notes/new-released#2026-08-26",
       "providerStatusUrl": null,
       "providerDocsUrl": "https://docs.bigmodel.cn/cn/guide/models/text/glm-5",
       "openSource": null,
@@ -4526,14 +4863,13 @@ export const modelReleaseDesk = {
       "outputPriceState": "unverified",
       "pricingSource": null,
       "pricingUpdated": null,
-      "summary": "GLM 5.3 Flash is a currently tracked release from Zhipu AI. Auto-tracked from OpenRouter discovery (z-ai/glm-5.3-flash); awaiting official verification. This is a discovery-only record. It must stay on the watchlist until a model-level primary source confirms it.",
+      "summary": "GLM 5.3 Flash is a currently tracked release from Zhipu AI. Auto-tracked from OpenRouter discovery (z-ai/glm-5.3-flash); awaiting official verification. A model-level official source is attached, so this can enter source-first editorial review.",
       "dek": "Zhipu AI's GLM 5.3 Flash is on the release desk with 0 related stories and 0 benchmark signals to review.",
       "whyItMatters": [
         "Benchmark coverage is still thin, so the first post should separate launch claims from verified performance.",
         "This still needs outside coverage gathering, so the editor should expect a source-light draft first."
       ],
       "checklist": [
-        "Confirm the model exists using a model-level provider source before drafting any release claim.",
         "Summarise the official launch post and link the primary docs first.",
         "Cross-check any benchmark claims against tracked evals and note gaps clearly.",
         "Confirm pricing, context window, API availability, and local/open-weight status.",
@@ -4551,7 +4887,7 @@ export const modelReleaseDesk = {
       "draftPath": "editorial/release-drafts/2026-12-06-glm-5-3-flash-release-brief.md",
       "benchmarkCount": 0,
       "storyCount": 0,
-      "sourceCount": 0
+      "sourceCount": 1
     },
     {
       "id": "glm-5.3",
@@ -4564,8 +4900,13 @@ export const modelReleaseDesk = {
       "releaseDateLabel": "18 Aug 2026",
       "catalogueReleaseDate": "2026-08-18",
       "firstSeen": "2026-12-05",
-      "officialSourceDate": null,
-      "officialEvidence": null,
+      "officialSourceDate": "2026-08-18",
+      "officialEvidence": {
+        "title": "GLM-5.3",
+        "date": "2026-08-18",
+        "url": "https://docs.z.ai/release-notes/new-released#2026-08-18",
+        "modelName": "GLM-5.3"
+      },
       "ageDays": 110,
       "status": "tracking",
       "category": "llm",
@@ -4582,10 +4923,10 @@ export const modelReleaseDesk = {
         "output_price": "unverified",
         "cached_input_price": "unverified"
       },
-      "verificationState": "discovery_only",
+      "verificationState": "official",
       "priority": "backfill",
-      "draftStatus": "watch_only",
-      "officialUrl": null,
+      "draftStatus": "needs_research",
+      "officialUrl": "https://docs.z.ai/release-notes/new-released#2026-08-18",
       "providerStatusUrl": null,
       "providerDocsUrl": "https://docs.bigmodel.cn/cn/guide/models/text/glm-5",
       "openSource": null,
@@ -4605,14 +4946,13 @@ export const modelReleaseDesk = {
       "outputPriceState": "unverified",
       "pricingSource": null,
       "pricingUpdated": null,
-      "summary": "GLM 5.3 is a currently tracked release from Zhipu AI. Auto-tracked from OpenRouter discovery (z-ai/glm-5.3); awaiting official verification. This is a discovery-only record. It must stay on the watchlist until a model-level primary source confirms it.",
+      "summary": "GLM 5.3 is a currently tracked release from Zhipu AI. Auto-tracked from OpenRouter discovery (z-ai/glm-5.3); awaiting official verification. A model-level official source is attached, so this can enter source-first editorial review.",
       "dek": "Zhipu AI's GLM 5.3 is on the release desk with 0 related stories and 0 benchmark signals to review.",
       "whyItMatters": [
         "Benchmark coverage is still thin, so the first post should separate launch claims from verified performance.",
         "This still needs outside coverage gathering, so the editor should expect a source-light draft first."
       ],
       "checklist": [
-        "Confirm the model exists using a model-level provider source before drafting any release claim.",
         "Summarise the official launch post and link the primary docs first.",
         "Cross-check any benchmark claims against tracked evals and note gaps clearly.",
         "Confirm pricing, context window, API availability, and local/open-weight status.",
@@ -4630,7 +4970,7 @@ export const modelReleaseDesk = {
       "draftPath": "editorial/release-drafts/2026-12-06-glm-5-3-release-brief.md",
       "benchmarkCount": 0,
       "storyCount": 0,
-      "sourceCount": 0
+      "sourceCount": 1
     },
     {
       "id": "qwen3.8-27b",
@@ -4736,8 +5076,12 @@ export const modelReleaseDesk = {
       "releaseDateLabel": "13 Aug 2026",
       "catalogueReleaseDate": "2026-08-13",
       "firstSeen": "2026-12-05",
-      "officialSourceDate": null,
-      "officialEvidence": null,
+      "officialSourceDate": "2026-08-13",
+      "officialEvidence": {
+        "title": "Introducing Gemini 3.7 Flash",
+        "date": "2026-08-13",
+        "url": "https://deepmind.google/blog/introducing-gemini-3-7-flash/"
+      },
       "ageDays": 115,
       "status": "tracking",
       "category": "llm",
@@ -4754,10 +5098,10 @@ export const modelReleaseDesk = {
         "output_price": "unverified",
         "cached_input_price": "unverified"
       },
-      "verificationState": "discovery_only",
+      "verificationState": "official",
       "priority": "backfill",
-      "draftStatus": "watch_only",
-      "officialUrl": null,
+      "draftStatus": "needs_research",
+      "officialUrl": "https://deepmind.google/blog/introducing-gemini-3-7-flash/",
       "providerStatusUrl": "https://status.cloud.google.com",
       "providerDocsUrl": "https://ai.google.dev/gemini-api/docs/models",
       "openSource": null,
@@ -4777,14 +5121,13 @@ export const modelReleaseDesk = {
       "outputPriceState": "unverified",
       "pricingSource": null,
       "pricingUpdated": null,
-      "summary": "Gemini 3.7 Flash is a currently tracked release from Google. Auto-tracked from OpenRouter discovery (google/gemini-3.7-flash); awaiting official verification. This is a discovery-only record. It must stay on the watchlist until a model-level primary source confirms it.",
+      "summary": "Gemini 3.7 Flash is a currently tracked release from Google. Auto-tracked from OpenRouter discovery (google/gemini-3.7-flash); awaiting official verification. A model-level official source is attached, so this can enter source-first editorial review.",
       "dek": "Google's Gemini 3.7 Flash is on the release desk with 0 related stories and 0 benchmark signals to review.",
       "whyItMatters": [
         "Benchmark coverage is still thin, so the first post should separate launch claims from verified performance.",
         "This still needs outside coverage gathering, so the editor should expect a source-light draft first."
       ],
       "checklist": [
-        "Confirm the model exists using a model-level provider source before drafting any release claim.",
         "Summarise the official launch post and link the primary docs first.",
         "Cross-check any benchmark claims against tracked evals and note gaps clearly.",
         "Confirm pricing, context window, API availability, and local/open-weight status.",
@@ -4802,7 +5145,7 @@ export const modelReleaseDesk = {
       "draftPath": "editorial/release-drafts/2026-12-06-gemini-3-7-flash-release-brief.md",
       "benchmarkCount": 0,
       "storyCount": 0,
-      "sourceCount": 0
+      "sourceCount": 1
     },
     {
       "id": "grok-4.6",
@@ -5904,8 +6247,13 @@ export const modelReleaseDesk = {
       "releaseDateLabel": "18 Mar 2026",
       "catalogueReleaseDate": "2026-03-18",
       "firstSeen": "2026-12-05",
-      "officialSourceDate": null,
-      "officialEvidence": null,
+      "officialSourceDate": "2026-03-18",
+      "officialEvidence": {
+        "title": "MiniMax M2.7",
+        "date": "2026-03-18",
+        "url": "https://www.minimax.io/news/minimax-m27-en",
+        "modelName": "MiniMax M2.7"
+      },
       "ageDays": 263,
       "status": "tracking",
       "category": "llm",
@@ -5919,7 +6267,7 @@ export const modelReleaseDesk = {
       "verificationState": "official",
       "priority": "backfill",
       "draftStatus": "needs_research",
-      "officialUrl": "https://platform.minimaxi.com/docs/api-reference/api-overview",
+      "officialUrl": "https://www.minimax.io/news/minimax-m27-en",
       "providerStatusUrl": null,
       "providerDocsUrl": "https://platform.minimaxi.com/docs/api-reference/api-overview",
       "openSource": false,
@@ -6048,8 +6396,12 @@ export const modelReleaseDesk = {
       "releaseDateLabel": "5 Mar 2026",
       "catalogueReleaseDate": "2026-03-05",
       "firstSeen": "2026-12-05",
-      "officialSourceDate": null,
-      "officialEvidence": null,
+      "officialSourceDate": "2026-03-05",
+      "officialEvidence": {
+        "title": "Introducing GPT-5.4",
+        "date": "2026-03-05",
+        "url": "https://openai.com/index/introducing-gpt-5-4"
+      },
       "ageDays": 276,
       "status": "active",
       "category": "llm",
@@ -6063,7 +6415,7 @@ export const modelReleaseDesk = {
       "verificationState": "official",
       "priority": "backfill",
       "draftStatus": "ready_for_editor",
-      "officialUrl": "https://developers.openai.com/api/docs/models/gpt-5.4",
+      "officialUrl": "https://openai.com/index/introducing-gpt-5-4",
       "providerStatusUrl": "https://status.openai.com",
       "providerDocsUrl": "https://platform.openai.com/docs/models",
       "openSource": false,
@@ -6297,8 +6649,13 @@ export const modelReleaseDesk = {
       "releaseDateLabel": "12 Feb 2026",
       "catalogueReleaseDate": "2026-02-12",
       "firstSeen": "2026-12-05",
-      "officialSourceDate": null,
-      "officialEvidence": null,
+      "officialSourceDate": "2026-02-12",
+      "officialEvidence": {
+        "title": "GLM-5",
+        "date": "2026-02-12",
+        "url": "https://docs.z.ai/release-notes/new-released#2026-02-12",
+        "modelName": "GLM-5"
+      },
       "ageDays": 297,
       "status": "tracking",
       "category": "llm",
@@ -6312,7 +6669,7 @@ export const modelReleaseDesk = {
       "verificationState": "official",
       "priority": "backfill",
       "draftStatus": "needs_research",
-      "officialUrl": "https://docs.bigmodel.cn/cn/guide/models/text/glm-5",
+      "officialUrl": "https://docs.z.ai/release-notes/new-released#2026-02-12",
       "providerStatusUrl": null,
       "providerDocsUrl": "https://docs.bigmodel.cn/cn/guide/models/text/glm-5",
       "openSource": false,
