@@ -1,7 +1,7 @@
 ---
+import '../../styles/landing.css';
 import { serializeJsonLd } from '../../lib/json-ld';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Tooltip from '../../components/Tooltip.astro';
 import BenchmarkTable from '../../components/BenchmarkTable';
 import { getBenchmarkMatrix } from '../../db/queries';
 import { BENCHMARK_RESOURCES } from '../../data/benchmark-resources';
@@ -17,32 +17,31 @@ const benchmarkResources = BENCHMARK_RESOURCES;
   title="AI Benchmarks — The AI Resource Hub"
   description="Compare AI model benchmark scores across MMLU, GPQA, HumanEval, SWE-bench, MATH-500, Chatbot Arena, and more."
 >
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+  <section class="airh-landing max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <nav class="text-xs text-(--color-text-muted) mb-4" aria-label="Breadcrumb">
       <a href={base} class="hover:text-(--color-text-secondary) transition-colors">Home</a>
       <span class="mx-2">/</span>
       <span class="text-(--color-text-secondary)">Benchmarks</span>
     </nav>
 
-    <div class="mb-8">
-      <h1 class="text-3xl sm:text-4xl font-extrabold text-(--color-text-primary) mb-3">
-        AI Model Benchmarks
-      </h1>
-      <p class="text-(--color-text-secondary) max-w-2xl">
-        Compare {matrix.models.length} models across {matrix.benchmarks.length}
-        <Tooltip term="benchmarks" tip="Standardised tests that measure specific AI capabilities — knowledge, reasoning, coding, maths, and human preference. Each benchmark tests a different skill." />.
-        Scores sourced from official
-        <Tooltip term="model cards" tip="Technical documents published alongside a model release, detailing its capabilities, limitations, and benchmark results." />,
-        technical reports, and
-        <Tooltip term="LMSYS Chatbot Arena" tip="A crowdsourced platform where real users compare two anonymous AI models side-by-side and vote for the better one. Over 2 million votes make it the most trusted human preference benchmark." />.
-      </p>
-      <p class="mt-3 text-sm"><a href={`${base}benchmarks/archive/`} class="text-(--color-accent) underline">Benchmark archive</a></p>
-    </div>
+    <header class="airh-landing-head">
+      <div>
+        <h1>AI Model Benchmarks</h1>
+        <p>Compare published results for {matrix.models.length} models across {matrix.benchmarks.length} benchmarks.</p>
+      </div>
+      <a href={`${base}benchmarks/archive/`} class="airh-landing-link">Benchmark archive &rarr;</a>
+    </header>
 
-    <div class="mb-8 rounded-[1.75rem] border border-(--color-border) bg-(--color-bg-secondary) p-5 sm:p-6">
+    <BenchmarkTable
+      client:load
+      benchmarks={matrix.benchmarks}
+      models={matrix.models}
+    />
+
+    <div class="mt-8 border-t border-(--color-border-strong) pt-5">
       <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <p class="text-sm font-semibold text-(--color-text-primary)">External benchmark explorers and degradation trackers</p>
+          <h2 class="text-xl font-bold text-(--color-text-primary)">External benchmark explorers and degradation trackers</h2>
           <p class="text-xs text-(--color-text-muted) mt-1">
             Use these when you want deeper repeated-eval views, agent harness tracking, and historical performance beyond this site’s current benchmark matrix.
           </p>
@@ -50,11 +49,11 @@ const benchmarkResources = BENCHMARK_RESOURCES;
       </div>
       <div class="grid gap-3 mt-5 lg:grid-cols-2">
         {benchmarkResources.map((resource) => (
-          <article class="rounded-2xl border border-(--color-border) bg-(--color-bg-card) p-5">
+          <article class="airh-landing-card">
             <div class="flex flex-wrap items-start justify-between gap-3">
               <div>
                 <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-(--color-text-muted)">{resource.category}</p>
-                <h2 class="mt-2 text-base font-semibold text-(--color-text-primary)">{resource.name}</h2>
+                <h3 class="mt-2 text-base font-semibold text-(--color-text-primary)">{resource.name}</h3>
               </div>
               <span class="rounded-full bg-(--color-bg-primary) px-2 py-1 text-[10px] text-(--color-text-muted)">{resource.access}</span>
             </div>
@@ -66,7 +65,7 @@ const benchmarkResources = BENCHMARK_RESOURCES;
                   href={link.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="text-xs px-3 py-1.5 rounded-full font-medium bg-(--color-bg-tertiary) text-(--color-text-secondary) hover:bg-(--color-accent)/20 hover:text-(--color-accent) transition-colors"
+                  class="inline-flex min-h-6 items-center text-xs px-3 py-1.5 rounded-full font-medium bg-(--color-bg-tertiary) text-(--color-text-secondary) hover:bg-(--color-accent)/20 hover:text-(--color-accent) transition-colors"
                 >
                   {link.label}
                 </a>
@@ -77,7 +76,7 @@ const benchmarkResources = BENCHMARK_RESOURCES;
       </div>
     </div>
 
-    <div class="mb-8 rounded-[1.75rem] border border-(--color-border) bg-(--color-bg-secondary) p-5 sm:p-6">
+    <div class="mt-8 border-t border-(--color-border-strong) pt-5">
       <div class="flex flex-col gap-2">
         <p class="text-[11px] font-semibold uppercase tracking-[0.24em] text-(--color-text-muted)">Rooms OS personal benchmark</p>
         <h2 class="text-xl font-bold text-(--color-text-primary)">What our own agents actually taught us</h2>
@@ -89,7 +88,7 @@ const benchmarkResources = BENCHMARK_RESOURCES;
           href={ROOMS_OS_BENCHMARK_SNAPSHOT.methodologyUrl}
           target="_blank"
           rel="noopener noreferrer"
-          class="text-xs font-medium text-(--color-accent) hover:text-(--color-accent-hover) transition-colors"
+          class="airh-landing-link"
         >
           Evidence and counting methodology
         </a>
@@ -116,13 +115,13 @@ const benchmarkResources = BENCHMARK_RESOURCES;
         ))}
       </div>
       <div class="grid gap-4 mt-5 lg:grid-cols-2">
-        <div class="rounded-2xl border border-(--color-border) bg-(--color-bg-card) p-5">
+        <div class="airh-landing-card">
           <h3 class="text-sm font-semibold text-(--color-text-primary)">What we learned</h3>
           <ul class="mt-3 space-y-2 text-sm text-(--color-text-secondary)">
             {ROOMS_OS_BENCHMARK_SNAPSHOT.learned.map((item) => <li>• {item}</li>)}
           </ul>
         </div>
-        <div class="rounded-2xl border border-(--color-border) bg-(--color-bg-card) p-5">
+        <div class="airh-landing-card">
           <h3 class="text-sm font-semibold text-(--color-text-primary)">What changed because of it</h3>
           <ul class="mt-3 space-y-2 text-sm text-(--color-text-secondary)">
             {ROOMS_OS_BENCHMARK_SNAPSHOT.changes.map((item) => <li>• {item}</li>)}
@@ -134,12 +133,6 @@ const benchmarkResources = BENCHMARK_RESOURCES;
       </div>
     </div>
 
-    <BenchmarkTable
-      client:load
-      benchmarks={matrix.benchmarks}
-      models={matrix.models}
-    />
-
     <!-- Benchmark descriptions -->
     <div class="mt-12">
       <h2 class="text-xl font-bold text-(--color-text-primary) mb-4">Benchmark Descriptions</h2>
@@ -147,7 +140,7 @@ const benchmarkResources = BENCHMARK_RESOURCES;
         {matrix.benchmarks.map((b) => (
           <div class="p-4 rounded-lg bg-(--color-bg-card) border border-(--color-border)">
             <div class="flex items-center gap-2 mb-1">
-              <a href={`${base}benchmarks/${b.id}/`} class="font-semibold text-(--color-text-primary) text-sm hover:text-(--color-accent) transition-colors">{b.name}</a>
+              <a href={`${base}benchmarks/${b.id}/`} class="inline-flex min-h-6 items-center font-semibold text-(--color-text-primary) text-sm hover:text-(--color-accent) transition-colors">{b.name}</a>
               <span class="text-xs px-1.5 py-0.5 rounded bg-(--color-bg-tertiary) text-(--color-text-muted)">
                 {b.category}
               </span>
@@ -160,7 +153,7 @@ const benchmarkResources = BENCHMARK_RESOURCES;
               <span>Weight: {b.weight}x</span>
               <a
                 href={`${base}benchmarks/${b.id}/`}
-                class="text-(--color-accent) hover:text-(--color-accent-hover) transition-colors"
+                class="airh-landing-link"
               >
                 View details
               </a>

@@ -1,4 +1,5 @@
 ---
+import '../../styles/landing.css';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import {
   decimalPlaces,
@@ -41,6 +42,7 @@ const allowanceGroups = [...new Set(Object.values(rules.allowance_units).flat())
 
 const verified = snapshot.rows.filter((row) => row.status === 'verified').length;
 const unverified = snapshot.rows.length - verified;
+const verifiedShare = snapshot.rows.length ? (verified / snapshot.rows.length) * 100 : 0;
 const staleCount = snapshot.rows.filter((row) => rateWindow(row, buildDay) !== 'ended' && isStale(row, staleDays, buildDay)).length;
 const providers = [...new Set(snapshot.rows.map((row) => row.provider))];
 const sources = [
@@ -107,53 +109,66 @@ const badge = (status: string) =>
   title="Official AI Model Price List - The AI Resource Hub"
   description="Official list prices for AI models and creative tools, one row per model and billing unit, each with the vendor's own source and the date it was checked."
 >
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12" data-model-prices data-stale-days={staleDays}>
+  <section class="airh-landing max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" data-model-prices data-stale-days={staleDays}>
     <nav class="text-xs text-(--color-text-secondary) mb-4" aria-label="Breadcrumb">
       <a href={base} class="underline hover:text-(--color-text-primary)">Home</a>
       <span class="mx-2" aria-hidden="true">/</span>
       <span>Official Price List</span>
     </nav>
 
-    <header class="mb-8 max-w-3xl">
-      <h1 class="text-3xl sm:text-4xl font-black text-(--color-text-primary) mb-3">Official AI model price list</h1>
-      <p class="text-sm sm:text-base text-(--color-text-secondary) leading-relaxed">
-        List prices read from each vendor's own pricing or documentation page. Every row links to the page it came from and shows the date it was checked.
-        Each table covers one billing unit, and plan allowances are grouped by unit and reset period, so different units never share a column.
-        Where a vendor page did not make a rate clear, the cell says <strong>unverified</strong> and the row explains why. We do not fill gaps with estimates.
-      </p>
+    <header class="airh-landing-head">
+      <div>
+        <h1>Official AI model price list</h1>
+        <p>Vendor list prices grouped by billing unit. Each row links to its source and shows when it was checked.</p>
+      </div>
+      <div class="airh-landing-actions">
+        <a href="#price-tables">Prices &darr;</a>
+        <a href="#plan-allowances">Plan allowances &darr;</a>
+      </div>
     </header>
 
-    <dl class="grid gap-3 grid-cols-2 lg:grid-cols-4 mb-10">
-      <div class="rounded-2xl border border-(--color-border-strong) bg-(--color-bg-secondary) p-4">
-        <dt class="text-xs uppercase tracking-wide text-(--color-text-secondary) mb-1">Rows</dt>
-        <dd class="text-2xl font-black text-(--color-text-primary)">{snapshot.rows.length}</dd>
-        <dd class="text-xs text-(--color-text-secondary) mt-1">{providers.length} providers</dd>
+    <section class="airh-landing-card airh-price-coverage mb-6" aria-labelledby="price-coverage-title">
+      <div>
+        <h2 id="price-coverage-title" class="font-display text-xl font-semibold">Price coverage</h2>
+        <p class="text-xs text-(--color-text-secondary)">Snapshot <time datetime={snapshot.generated_at}>{formatDate(snapshot.generated_at.slice(0, 10))}</time></p>
+        {snapshot.rows.length > 0 && <div class="airh-price-bar mt-3" style={`--airh-price-verified: ${verifiedShare}%`} aria-hidden="true"></div>}
       </div>
-      <div class="rounded-2xl border border-(--color-border-strong) bg-(--color-bg-secondary) p-4">
-        <dt class="text-xs uppercase tracking-wide text-(--color-text-secondary) mb-1">Verified</dt>
-        <dd class="text-2xl font-black text-(--color-text-primary)">{verified}</dd>
-        <dd class="text-xs text-(--color-text-secondary) mt-1">Every rate read from the vendor page</dd>
-      </div>
-      <div class="rounded-2xl border border-(--color-border-strong) bg-(--color-bg-secondary) p-4">
-        <dt class="text-xs uppercase tracking-wide text-(--color-text-secondary) mb-1">Unverified</dt>
-        <dd class="text-2xl font-black text-(--color-text-primary)">{unverified}</dd>
-        <dd class="text-xs text-(--color-text-secondary) mt-1">At least one rate unclear; reason in the row</dd>
-      </div>
-      <div class="rounded-2xl border border-(--color-border-strong) bg-(--color-bg-secondary) p-4">
-        <dt class="text-xs uppercase tracking-wide text-(--color-text-secondary) mb-1">Stale</dt>
-        <dd class="text-2xl font-black text-(--color-text-primary)" data-stale-count>{staleCount}</dd>
-        <dd class="text-xs text-(--color-text-secondary) mt-1">Checked more than {staleDays} days ago</dd>
-      </div>
-    </dl>
+      <dl class="airh-price-stats">
+        <div>
+          <dt>Verified</dt>
+          <dd>{verified}</dd>
+        </div>
+        <div>
+          <dt>Unverified</dt>
+          <dd>{unverified}</dd>
+        </div>
+        <div>
+          <dt>Provider count</dt>
+          <dd>{providers.length}</dd>
+        </div>
+        <div>
+          <dt>Stale today</dt>
+          <dd data-stale-count>{staleCount}</dd>
+        </div>
+      </dl>
+    </section>
 
-    <h2 class="text-xl sm:text-2xl font-bold text-(--color-text-primary) mb-4">Prices</h2>
+    <h2 id="price-tables" class="text-xl sm:text-2xl font-bold text-(--color-text-primary) mb-2">Prices by billing unit</h2>
+    <p class="mb-4 text-sm text-(--color-text-secondary)">Rows are marked stale after {staleDays} days. Unverified rates are explained in the relevant row.</p>
+    <details class="airh-price-jump mb-5">
+      <summary class="airh-landing-link">Jump to a billing unit</summary>
+      <nav aria-label="Billing units" class="airh-price-units mt-2">
+        {priceGroups.map((group) => <a href={`#h-${group.unit}`} class="airh-landing-link">{group.label} &darr;</a>)}
+      </nav>
+    </details>
     {priceGroups.map((group) => (
       <section class="mb-10" aria-labelledby={`h-${group.unit}`}>
         <h3 id={`h-${group.unit}`} class="text-lg font-bold text-(--color-text-primary) mb-2">{group.label}</h3>
         <div
-          class="overflow-x-auto rounded-2xl border border-(--color-border-strong) bg-(--color-bg-secondary) focus:outline-2 focus:outline-(--color-accent)"
+          class="airh-price-table overflow-x-auto border border-(--color-border-strong) bg-(--color-bg-secondary) focus:outline-2 focus:outline-(--color-accent)"
+          data-airh-scroll-region
           role="region"
-          aria-labelledby={`h-${group.unit}`}
+          aria-label={group.label}
           tabindex="0"
         >
           <table class="w-full text-sm">
@@ -210,7 +225,7 @@ const badge = (status: string) =>
                     </td>
                     <td class="px-3 py-2"><span class={badge(row.status)}>{row.status}</span></td>
                     <td class="px-3 py-2">
-                      {href ? <a href={href} rel="noopener noreferrer" target="_blank" class="text-(--color-accent) underline">{host(href)}</a> : <span class="text-(--color-text-secondary)">source withheld</span>}
+                      {href ? <a href={href} rel="noopener noreferrer" target="_blank" class="airh-landing-link underline">{host(href)}</a> : <span class="text-(--color-text-secondary)">source withheld</span>}
                     </td>
                   </tr>
                 );
@@ -221,7 +236,7 @@ const badge = (status: string) =>
       </section>
     ))}
 
-    <h2 class="text-xl sm:text-2xl font-bold text-(--color-text-primary) mb-2 mt-12">What plans include</h2>
+    <h2 id="plan-allowances" class="text-xl sm:text-2xl font-bold text-(--color-text-primary) mb-2 mt-12">What plans include</h2>
     <p class="text-sm text-(--color-text-secondary) mb-4 max-w-3xl">Allowances are vendor-specific units. Each table holds one unit and one reset period; compare within a table, not across tables.</p>
     {allowanceGroups.map((group) => {
       const id = `a-${group.unit}-${group.period}`.toLowerCase().replace(/[^a-z0-9]+/g, '-');
@@ -230,9 +245,10 @@ const badge = (status: string) =>
         <section class="mb-8" aria-labelledby={id}>
           <h3 id={id} class="text-lg font-bold text-(--color-text-primary) mb-2">{title}</h3>
           <div
-            class="overflow-x-auto rounded-2xl border border-(--color-border-strong) bg-(--color-bg-secondary) focus:outline-2 focus:outline-(--color-accent)"
+            class="airh-price-table overflow-x-auto border border-(--color-border-strong) bg-(--color-bg-secondary) focus:outline-2 focus:outline-(--color-accent)"
+            data-airh-scroll-region
             role="region"
-            aria-labelledby={id}
+            aria-label={title}
             tabindex="0"
           >
             <table class="w-full text-sm">
@@ -264,7 +280,7 @@ const badge = (status: string) =>
                       </td>
                       <td class="px-3 py-2"><span class={badge(allowance.status)}>{allowance.status}</span></td>
                       <td class="px-3 py-2">
-                        {href ? <a href={href} rel="noopener noreferrer" target="_blank" class="text-(--color-accent) underline">{host(href)}</a> : <span class="text-(--color-text-secondary)">source withheld</span>}
+                        {href ? <a href={href} rel="noopener noreferrer" target="_blank" class="airh-landing-link underline">{host(href)}</a> : <span class="text-(--color-text-secondary)">source withheld</span>}
                       </td>
                     </tr>
                   );
@@ -289,6 +305,59 @@ const badge = (status: string) =>
       </ul>
     </section>
   </section>
+  <style>
+    .airh-price-coverage {
+      display: grid;
+      align-items: center;
+      gap: var(--airh-panel-gap);
+      background: var(--airh-panel-tint);
+    }
+
+    .airh-price-bar {
+      block-size: 0.375rem;
+      border-radius: 1rem;
+      background: linear-gradient(90deg, var(--color-accent) var(--airh-price-verified), var(--color-border-strong) var(--airh-price-verified));
+    }
+
+    .airh-price-stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem 0.5rem;
+    }
+
+    .airh-price-stats div {
+      display: flex;
+      flex-direction: column-reverse;
+      gap: 0.2rem;
+      border-inline-start: 1px solid var(--color-border-strong);
+      padding-inline-start: 0.65rem;
+    }
+
+    .airh-price-stats dt { font-size: 0.75rem; color: var(--color-text-secondary); }
+    .airh-price-stats dd { font: 650 1.65rem/1 var(--font-display); font-variant-numeric: tabular-nums; }
+
+    .airh-price-jump summary {
+      display: list-item;
+      inline-size: fit-content;
+      cursor: pointer;
+    }
+
+    .airh-price-units {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.375rem 1rem;
+    }
+
+    .airh-price-table { border-radius: var(--airh-panel-radius); }
+    .airh-price-table tbody tr:nth-child(even) { background: var(--color-bg-card); }
+    .airh-price-table tbody tr:hover,
+    .airh-price-table tbody tr:focus-within { background: var(--airh-panel-tint); }
+
+    @media (min-width: 680px) {
+      .airh-price-coverage { grid-template-columns: minmax(12rem, 1fr) minmax(0, 2fr); }
+      .airh-price-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+  </style>
 </BaseLayout>
 
 <script>

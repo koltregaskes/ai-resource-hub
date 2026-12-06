@@ -1,0 +1,104 @@
+.airh-landing,
+.airh-home {
+  --airh-panel-radius: 0.75rem;
+  --airh-panel-gap: clamp(0.75rem, 2vw, 1.25rem);
+  --airh-panel-padding: clamp(0.875rem, 2vw, 1.25rem);
+  --airh-panel-tint: color-mix(in srgb, var(--color-accent) 7%, var(--color-bg-card));
+}
+
+.airh-landing {
+  padding-block: clamp(1.125rem, 3vw, 2.5rem);
+}
+
+.airh-landing-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 0.625rem 1.5rem;
+  padding-block-end: 0.875rem;
+  margin-block-end: var(--airh-panel-gap);
+  border-block-end: 1px solid var(--color-border-strong);
+}
+
+.airh-landing-head h1 {
+  margin: 0 0 0.35rem;
+  max-width: 24ch;
+  font-size: clamp(2.1rem, 4vw, 3.25rem);
+  line-height: 1;
+}
+
+.airh-landing-head p {
+  max-width: 65ch;
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+.airh-landing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.125rem 1rem;
+}
+
+.airh-landing-actions a,
+.airh-landing-link {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 1.5rem;
+  color: var(--color-accent);
+  font-size: 0.8125rem;
+  font-weight: 650;
+}
+
+.airh-landing-actions a:hover,
+.airh-landing-link:hover {
+  text-decoration: underline;
+}
+
+.airh-landing-card {
+  min-inline-size: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--airh-panel-radius);
+  background: var(--color-bg-card);
+  padding: var(--airh-panel-padding);
+}
+
+a.airh-landing-card:hover,
+a.airh-landing-card:focus-visible {
+  border-color: var(--color-accent);
+  background: var(--airh-panel-tint);
+}
+
+.airh-news-landing .airh-news-story {
+  padding: var(--airh-panel-padding);
+  padding-inline-end: calc(var(--airh-panel-padding) + 1.5rem);
+  border-radius: var(--airh-panel-radius);
+}
+
+.airh-news-landing .airh-news-story:focus-within {
+  outline: 1px solid var(--color-accent);
+}
+
+.airh-news-landing .airh-news-highlight {
+  min-inline-size: 1.5rem;
+  min-block-size: 1.5rem;
+}
+
+.airh-news-landing .airh-news-story-title {
+  min-block-size: 1.5rem;
+  font: 650 1.2rem/1.16 var(--font-display);
+  text-wrap: pretty;
+}
+
+.airh-news-landing .airh-news-group-title {
+  font: 650 1.2rem/1.25 var(--font-display);
+}
+
+.airh-landing > nav[aria-label="Breadcrumb"] a,
+.airh-landing [data-airh-scroll-region] td > a,
+.airh-landing [data-airh-scroll-region] td > div > a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 1.5rem;
+}

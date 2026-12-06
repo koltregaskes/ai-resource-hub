@@ -547,7 +547,7 @@ export default function NewsFilter({ news }: Props) {
             {Object.entries(grouped).map(([key, items]) => (
               <div key={key}>
                 <h3
-                  className="mb-3 border-b pb-1 text-sm font-semibold"
+                  className="airh-news-group-title mb-3 border-b pb-1 text-sm font-semibold"
                   style={{ color: 'var(--color-text-primary)', borderBottomColor: 'var(--color-border)' }}
                 >
                   {groupBy === 'tag' ? (TOPIC_LABELS[key] ?? key) : getRelativeDateLabel(key)}
@@ -601,7 +601,7 @@ function NewsCard({
   return (
     <div
       id={item.id}
-      className="group relative rounded-xl p-4 transition-colors"
+      className="airh-news-story group relative rounded-xl p-4 transition-colors"
       style={{
         backgroundColor: 'var(--color-bg-card)',
         border: isFavourite
@@ -614,8 +614,9 @@ function NewsCard({
           event.preventDefault();
           toggleFavourite(item.id);
         }}
-        className="absolute right-3 top-3 rounded p-1 opacity-40 transition-opacity group-hover:opacity-100"
+        className="airh-news-highlight absolute right-3 top-3 rounded p-1 opacity-70 transition-opacity group-hover:opacity-100 focus-visible:opacity-100"
         title={isFavourite ? 'Remove highlight' : 'Highlight'}
+        aria-pressed={isFavourite}
       >
         <svg
           className="h-4 w-4"
@@ -644,7 +645,7 @@ function NewsCard({
         href={item.url}
         target="_blank"
         rel="noopener noreferrer"
-        className="mb-1 block text-sm font-semibold leading-snug hover:underline"
+        className="airh-news-story-title mb-1 block text-sm font-semibold leading-snug hover:underline"
         style={{ color: 'var(--color-text-primary)' }}
       >
         {item.title}
