@@ -17,6 +17,7 @@ interface ModelEntry {
   provider: string;
   providerColour: string;
   scores: Record<string, number>;
+  evidence: Record<string, { source: string | null; sourceUrl: string | null; measuredAt: string | null }>;
 }
 
 interface Props {
@@ -192,6 +193,7 @@ export default function BenchmarkTable({ benchmarks, models }: Props) {
                 </td>
                 {filteredBenchmarks.map((b) => {
                   const score = model.scores[b.id];
+                  const evidence = model.evidence[b.id];
                   const isBest = score !== undefined && score === bestScores[b.id];
                   return (
                     <td
@@ -199,6 +201,7 @@ export default function BenchmarkTable({ benchmarks, models }: Props) {
                       className="px-3 py-3 text-right font-mono whitespace-nowrap"
                     >
                       {score !== undefined ? (
+                        <div>
                         <span
                           className={isBest ? 'font-bold' : ''}
                           style={{
@@ -208,6 +211,11 @@ export default function BenchmarkTable({ benchmarks, models }: Props) {
                           {b.id === 'chatbot-arena-elo' ? score.toFixed(0) : score.toFixed(1)}
                           {isBest && <span className="ml-1 text-[0.6rem]" title="Best score">&#9733;</span>}
                         </span>
+                        <div className="font-sans text-[10px] text-[var(--color-text-muted)]">
+                          {evidence?.sourceUrl && <a href={evidence.sourceUrl} className="underline">{evidence.source ?? 'Source'}</a>}
+                          {evidence?.measuredAt && <time className="block" dateTime={evidence.measuredAt}>{evidence.measuredAt.slice(0, 10)}</time>}
+                        </div>
+                        </div>
                       ) : (
                         <span className="text-[var(--color-text-muted)]">—</span>
                       )}

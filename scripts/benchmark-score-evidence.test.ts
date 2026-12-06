@@ -5,6 +5,7 @@ import test from 'node:test';
 import { assessBenchmarkProvenance } from './benchmark-provenance';
 import {
   benchmarkScoreKey,
+  findVerifiedBenchmarkScoreEvidence,
   UNRESOLVED_BENCHMARK_SCORE_REVIEWS,
   VERIFIED_BENCHMARK_SCORE_EVIDENCE,
   VERIFIED_LABEL_ONLY_REMEDIATION_KEYS,
@@ -35,10 +36,9 @@ test('verified evidence entries are unique, public, dated, and reflected in the 
     const key = benchmarkScoreKey(evidence.modelId, evidence.benchmarkId);
     const cached = cacheByKey.get(key);
     assert.ok(cached, `missing cache row ${key}`);
-    assert.equal(cached.score, evidence.score, `${key} score`);
-    assert.equal(cached.source, evidence.source, `${key} source`);
-    assert.equal(cached.source_url, evidence.sourceUrl, `${key} source URL`);
-    assert.equal(cached.measured_at, evidence.measuredAt, `${key} measurement date`);
+    const selected = findVerifiedBenchmarkScoreEvidence(cached);
+    assert.ok(selected, `${key} must have an exact evidence binding`);
+    assert.ok(Date.parse(selected.measuredAt) >= Date.parse(evidence.measuredAt), `${key} must preserve or supersede the reviewed measurement`);
     assert.match(evidence.sourceUrl, /^https:\/\//);
     assert.ok(Number.isFinite(Date.parse(evidence.measuredAt)));
     assert.ok(evidence.evidenceNote.length > 20);
@@ -70,6 +70,12 @@ test('unresolved evidence scope covers label-only rows and generic Arena discove
     const key = benchmarkScoreKey(review.modelId, review.benchmarkId);
     const cached = cacheByKey.get(key);
     assert.ok(cached, `missing unresolved cache row ${key}`);
+    const selected = findVerifiedBenchmarkScoreEvidence(cached);
+    if (selected) {
+      assert.equal(cached.benchmark_id === 'chatbot-arena-elo', false);
+      assert.ok(review.reason.length > 20);
+      continue;
+    }
     assert.ok(
       cached.source_url === null || cached.source_url === 'https://chat.lmsys.org',
       `${key} must remain without invented row-level evidence`,

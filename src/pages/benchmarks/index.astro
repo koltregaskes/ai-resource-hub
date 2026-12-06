@@ -1,7 +1,6 @@
 ---
 import { serializeJsonLd } from '../../lib/json-ld';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Tooltip from '../../components/Tooltip.astro';
 import BenchmarkTable from '../../components/BenchmarkTable';
 import { getBenchmarkMatrix } from '../../db/queries';
 import { BENCHMARK_RESOURCES } from '../../data/benchmark-resources';
@@ -11,11 +10,14 @@ const matrix = getBenchmarkMatrix();
 const rawBase = import.meta.env.BASE_URL;
 const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
 const benchmarkResources = BENCHMARK_RESOURCES;
+const scoredBenchmarks = matrix.benchmarks.filter((benchmark) =>
+  matrix.models.some((model) => model.scores[benchmark.id] !== undefined),
+);
 ---
 
 <BaseLayout
   title="AI Benchmarks — The AI Resource Hub"
-  description="Compare AI model benchmark scores across MMLU, GPQA, HumanEval, SWE-bench, MATH-500, Chatbot Arena, and more."
+  description="Compare AI model benchmark scores with linked sources and measurement dates."
 >
   <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
     <nav class="text-xs text-(--color-text-muted) mb-4" aria-label="Breadcrumb">
@@ -29,14 +31,18 @@ const benchmarkResources = BENCHMARK_RESOURCES;
         AI Model Benchmarks
       </h1>
       <p class="text-(--color-text-secondary) max-w-2xl">
-        Compare {matrix.models.length} models across {matrix.benchmarks.length}
-        <Tooltip term="benchmarks" tip="Standardised tests that measure specific AI capabilities — knowledge, reasoning, coding, maths, and human preference. Each benchmark tests a different skill." />.
-        Scores sourced from official
-        <Tooltip term="model cards" tip="Technical documents published alongside a model release, detailing its capabilities, limitations, and benchmark results." />,
-        technical reports, and
-        <Tooltip term="LMSYS Chatbot Arena" tip="A crowdsourced platform where real users compare two anonymous AI models side-by-side and vote for the better one. Over 2 million votes make it the most trusted human preference benchmark." />.
+        Compare dated results from benchmark publishers and model reports. Each score links to its source.
       </p>
       <p class="mt-3 text-sm"><a href={`${base}benchmarks/archive/`} class="text-(--color-accent) underline">Benchmark archive</a></p>
+    </div>
+
+    <div class="mb-8">
+    {scoredBenchmarks.length > 0 ? (
+        <BenchmarkTable client:load benchmarks={scoredBenchmarks} models={matrix.models} />
+      ) : (
+        <p class="mb-6 text-sm text-(--color-text-secondary)">No current benchmark scores with verified sources are available. Historical scores are in the archive.</p>
+      )}
+
     </div>
 
     <div class="mb-8 rounded-[1.75rem] border border-(--color-border) bg-(--color-bg-secondary) p-5 sm:p-6">
@@ -134,12 +140,6 @@ const benchmarkResources = BENCHMARK_RESOURCES;
       </div>
     </div>
 
-    <BenchmarkTable
-      client:load
-      benchmarks={matrix.benchmarks}
-      models={matrix.models}
-    />
-
     <!-- Benchmark descriptions -->
     <div class="mt-12">
       <h2 class="text-xl font-bold text-(--color-text-primary) mb-4">Benchmark Descriptions</h2>
@@ -175,7 +175,7 @@ const benchmarkResources = BENCHMARK_RESOURCES;
     '@context': 'https://schema.org',
     '@type': 'Dataset',
     name: 'AI Model Benchmarks',
-    description: `Compare ${matrix.models.length} AI models across ${matrix.benchmarks.length} benchmarks including MMLU, GPQA, HumanEval, SWE-bench, and Chatbot Arena.`,
+    description: `Compare ${matrix.models.length} AI models across ${matrix.benchmarks.length} benchmarks with linked sources and measured dates.`,
     creator: { '@type': 'Organization', name: 'The AI Resource Hub' },
   })} />
 </BaseLayout>

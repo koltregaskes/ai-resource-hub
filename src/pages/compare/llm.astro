@@ -3,9 +3,12 @@ import { serializeJsonLd } from '../../lib/json-ld';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Tooltip from '../../components/Tooltip.astro';
 import LLMComparisonTable from '../../components/LLMComparisonTable';
+import SpeedProbeTable from '../../components/SpeedProbeTable.astro';
+import { getRecentSpeedProbes } from '../../data/speed-provenance';
 import { getLLMModels } from '../../data/llm-models';
 
 const models = getLLMModels();
+const probes = getRecentSpeedProbes();
 const rawBase = import.meta.env.BASE_URL;
 const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
 const lastUpdated = new Date().toLocaleDateString('en-GB', {
@@ -66,6 +69,10 @@ const structuredData = {
 
     <!-- Interactive table (React island) -->
     <LLMComparisonTable client:load models={models} baseUrl={base} />
+
+    {probes.length > 0 && <div class="mt-10">
+      <SpeedProbeTable probes={probes} base={base} />
+    </div>}
   </section>
 
   <!-- Structured data for SEO -->

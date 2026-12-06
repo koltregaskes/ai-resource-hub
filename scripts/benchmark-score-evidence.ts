@@ -1,3 +1,5 @@
+import { existsSync, readFileSync } from 'node:fs';
+
 export interface VerifiedBenchmarkScoreEvidence {
   modelId: string;
   benchmarkId: string;
@@ -540,6 +542,18 @@ const VERIFIED_BENCHMARK_SCORE_EVIDENCE_BY_KEY = new Map(
   ]),
 );
 
+let collectedEvidence: Map<string, VerifiedBenchmarkScoreEvidence> | undefined;
+
+function getCollectedEvidence() {
+  if (collectedEvidence) return collectedEvidence;
+  const file = 'data/pg-cache/benchmark_live_evidence.json';
+  const rows: VerifiedBenchmarkScoreEvidence[] = existsSync(file)
+    ? JSON.parse(readFileSync(file, 'utf8'))
+    : [];
+  collectedEvidence = new Map(rows.map((row) => [benchmarkScoreKey(row.modelId, row.benchmarkId), row]));
+  return collectedEvidence;
+}
+
 function exactEvidenceText(value: unknown): string | null {
   return typeof value === 'string' && value.trim() ? value.trim() : null;
 }
@@ -561,15 +575,11 @@ export function findVerifiedBenchmarkScoreEvidence(
     return null;
   }
 
-  const evidence = VERIFIED_BENCHMARK_SCORE_EVIDENCE_BY_KEY.get(
-    benchmarkScoreKey(candidate.model_id, candidate.benchmark_id),
-  );
-  if (!evidence) return null;
-
-  return (
-    candidate.score === evidence.score
+  const key = benchmarkScoreKey(candidate.model_id, candidate.benchmark_id);
+  return [VERIFIED_BENCHMARK_SCORE_EVIDENCE_BY_KEY.get(key), getCollectedEvidence().get(key)].find((evidence) =>
+    evidence && candidate.score === evidence.score
     && exactEvidenceText(candidate.source) === evidence.source
     && exactEvidenceText(candidate.source_url) === evidence.sourceUrl
     && exactEvidenceText(candidate.measured_at) === evidence.measuredAt
-  ) ? evidence : null;
+  ) ?? null;
 }
