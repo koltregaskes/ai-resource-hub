@@ -126,6 +126,9 @@ const columns: ColumnDef[] = [
   },
 ];
 
+const mobileFields = new Set<SortField>(['name', 'provider', 'inputPrice', 'outputPrice', 'contextWindow']);
+const mobileColumns = columns.filter((column) => mobileFields.has(column.field));
+
 function SortIcon({ active, direction }: { active: boolean; direction: SortDirection }) {
   return (
     <span className="inline-flex flex-col ml-1" aria-hidden="true">
@@ -361,14 +364,51 @@ export default function LLMComparisonTable({ models, baseUrl = '/' }: Props) {
         </div>
       </div>
 
+      <label className="mb-3 flex flex-wrap items-center gap-2 text-sm text-(--color-text-secondary) min-[761px]:hidden">
+        Sort models
+        <select
+          className="min-h-9 rounded-lg border border-(--color-border) bg-(--color-bg-card) px-2"
+          value={mobileColumns.some((column) => column.field === sort.field) ? sort.field : ''}
+          onChange={(event) => {
+            const column = mobileColumns.find((item) => item.field === event.target.value);
+            if (column) setSort({ field: column.field, direction: column.defaultSort ?? 'asc' });
+          }}
+        >
+          <option value="" disabled>Choose a sort field</option>
+          {mobileColumns.map((column) => <option key={column.field} value={column.field}>{column.label}</option>)}
+        </select>
+      </label>
+
       {/* Results count */}
       <div className="text-xs text-[var(--color-text-muted)] mb-3">
         {filteredAndSorted.length} model{filteredAndSorted.length !== 1 ? 's' : ''}
         {hasActiveFilters ? ' matching filters' : ''}
       </div>
 
-      {/* Table */}
-      <div tabIndex={0} role="region" aria-label="Scrollable comparison table" data-airh-scroll-region="true" className="table-scroll-container rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-card)]">
+      <div className="space-y-2 min-[761px]:hidden">
+        {filteredAndSorted.map((model) => (
+          <article key={model.id} className="airh-landing-card">
+            <h2 className="font-display text-lg font-semibold text-(--color-text-primary)">
+              <a className="inline-flex min-h-6 items-center hover:underline" href={`${base}models/${model.id}/`}>{model.name}</a>
+            </h2>
+            <ProviderBadge provider={model.provider} colour={model.providerColour} />
+            <dl className="mt-2 flex gap-2 border-t border-(--color-border) pt-2 text-sm">
+              {[
+                { label: 'Input / 1M', value: formatPrice(model.inputPrice) },
+                { label: 'Output / 1M', value: formatPrice(model.outputPrice) },
+                { label: 'Context', value: formatContext(model.contextWindow) },
+              ].map(({ label, value }) => (
+                <div key={label} className="min-w-0 flex-1">
+                  <dt className="text-xs text-(--color-text-secondary)">{label}</dt>
+                  <dd className="font-semibold tabular-nums text-(--color-text-primary)">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </article>
+        ))}
+      </div>
+
+      <div tabIndex={0} role="region" aria-label="Scrollable comparison table" data-airh-scroll-region="true" className="table-scroll-container hidden min-[761px]:block rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-card)]">
         <table className="w-full text-sm" role="grid">
           <thead>
             <tr className="border-b border-[var(--color-border)]">
@@ -469,12 +509,13 @@ export default function LLMComparisonTable({ models, baseUrl = '/' }: Props) {
           </tbody>
         </table>
 
-        {filteredAndSorted.length === 0 && (
-          <div className="px-4 py-12 text-center text-[var(--color-text-muted)]">
-            No models match your search. Try adjusting your filters.
-          </div>
-        )}
       </div>
+
+      {filteredAndSorted.length === 0 && (
+        <p className="airh-landing-card text-center text-(--color-text-secondary)">
+          No models match your search. Try adjusting your filters.
+        </p>
+      )}
 
       {/* Legend */}
       <div className="mt-4 flex flex-wrap gap-4 text-xs text-[var(--color-text-muted)]">

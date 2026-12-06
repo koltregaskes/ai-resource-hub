@@ -14,7 +14,7 @@
 
   --color-text-primary: #17120d;
   --color-text-secondary: #56493b;
-  --color-text-muted: #847360;
+  --color-text-muted: #6d5c49;
 
   --color-border: rgba(76, 53, 33, 0.12);
   --color-border-hover: rgba(76, 53, 33, 0.22);
@@ -3356,11 +3356,36 @@ a {
   font-size: 0.72rem;
 }
 
+.airh-landing,
+.airh-home {
+  --airh-panel-radius: 0.75rem;
+  --airh-panel-gap: clamp(0.75rem, 2vw, 1.25rem);
+  --airh-panel-padding: clamp(0.875rem, 2vw, 1.25rem);
+  --airh-panel-tint: color-mix(in srgb, var(--color-accent) 7%, var(--color-bg-card));
+}
+
 .airh-table-card {
   border: 1px solid var(--color-border);
   border-radius: 8px;
   background: var(--color-bg-card);
   overflow: hidden;
+}
+
+@media (min-width: 761px) {
+  .airh-home .airh-table-card[aria-labelledby="airh-releases-title"] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .airh-home .airh-table-card[aria-labelledby="airh-releases-title"] .airh-home-stories {
+    display: grid;
+    flex: 1;
+    grid-auto-rows: 1fr;
+  }
+
+  .airh-home .airh-table-card[aria-labelledby="airh-releases-title"] li {
+    align-items: center;
+  }
 }
 
 .airh-table-card-head {
@@ -5911,3 +5936,16 @@ canvas { max-width: 100%; }
 pre, pre code { white-space:pre-wrap; overflow-wrap:anywhere; word-break:break-word; }
 .editorial-burst { display:none; }
 @media(max-width:600px) { .tracking-\[0\.18em\] { white-space:normal; overflow-wrap:anywhere; max-width:100%; flex-shrink:1; } }
+
+.airh-estate-link {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 1.5rem;
+  color: var(--color-text-secondary);
+}
+
+.airh-estate-link:hover,
+.airh-estate-link:focus-visible {
+  color: var(--color-text-primary);
+  text-decoration: underline;
+}
