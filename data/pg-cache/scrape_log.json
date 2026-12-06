@@ -5,8 +5,8 @@
     "status": "success",
     "models_updated": 1025,
     "error_message": null,
-    "started_at": "2026-12-06 16:00:01",
-    "finished_at": "2026-12-06 16:00:01"
+    "started_at": "2026-12-06 17:00:11",
+    "finished_at": "2026-12-06 17:00:11"
   },
   {
     "id": 9,
@@ -14,17 +14,8 @@
     "status": "error",
     "models_updated": 72,
     "error_message": "VentureBeat: HTTP 429: Too Many Requests",
-    "started_at": "2026-12-06 15:59:57",
-    "finished_at": "2026-12-06 15:59:57"
-  },
-  {
-    "id": 7,
-    "scraper": "quality-scores",
-    "status": "computed",
-    "models_updated": 49,
-    "error_message": null,
-    "started_at": "2026-12-06 15:59:43",
-    "finished_at": "2026-12-06 15:59:43"
+    "started_at": "2026-12-06 17:00:07",
+    "finished_at": "2026-12-06 17:00:07"
   },
   {
     "id": 8,
@@ -32,17 +23,8 @@
     "status": "success",
     "models_updated": 145,
     "error_message": null,
-    "started_at": "2026-12-06 15:59:43",
-    "finished_at": "2026-12-06 15:59:43"
-  },
-  {
-    "id": 5,
-    "scraper": "speed",
-    "status": "success",
-    "models_updated": 0,
-    "error_message": null,
-    "started_at": "2026-12-06 15:59:42",
-    "finished_at": "2026-12-06 15:59:42"
+    "started_at": "2026-12-06 16:59:58",
+    "finished_at": "2026-12-06 16:59:58"
   },
   {
     "id": 6,
@@ -50,8 +32,17 @@
     "status": "fallback",
     "models_updated": 0,
     "error_message": null,
-    "started_at": "2026-12-06 15:59:42",
-    "finished_at": "2026-12-06 15:59:42"
+    "started_at": "2026-12-06 16:59:57",
+    "finished_at": "2026-12-06 16:59:57"
+  },
+  {
+    "id": 7,
+    "scraper": "quality-scores",
+    "status": "computed",
+    "models_updated": 49,
+    "error_message": null,
+    "started_at": "2026-12-06 16:59:57",
+    "finished_at": "2026-12-06 16:59:57"
   },
   {
     "id": 4,
@@ -59,8 +50,17 @@
     "status": "success",
     "models_updated": 0,
     "error_message": null,
-    "started_at": "2026-12-06 15:59:41",
-    "finished_at": "2026-12-06 15:59:41"
+    "started_at": "2026-12-06 16:59:56",
+    "finished_at": "2026-12-06 16:59:56"
+  },
+  {
+    "id": 5,
+    "scraper": "speed",
+    "status": "success",
+    "models_updated": 0,
+    "error_message": null,
+    "started_at": "2026-12-06 16:59:56",
+    "finished_at": "2026-12-06 16:59:56"
   },
   {
     "id": 2,
@@ -68,8 +68,8 @@
     "status": "success",
     "models_updated": 250,
     "error_message": null,
-    "started_at": "2026-12-06 15:59:40",
-    "finished_at": "2026-12-06 15:59:40"
+    "started_at": "2026-12-06 16:59:55",
+    "finished_at": "2026-12-06 16:59:55"
   },
   {
     "id": 3,
@@ -77,8 +77,8 @@
     "status": "success",
     "models_updated": 0,
     "error_message": null,
-    "started_at": "2026-12-06 15:59:40",
-    "finished_at": "2026-12-06 15:59:40"
+    "started_at": "2026-12-06 16:59:55",
+    "finished_at": "2026-12-06 16:59:55"
   },
   {
     "id": 1,
@@ -86,7 +86,7 @@
     "status": "success",
     "models_updated": 77,
     "error_message": null,
-    "started_at": "2026-12-06 15:59:39",
-    "finished_at": "2026-12-06 15:59:39"
+    "started_at": "2026-12-06 16:59:54",
+    "finished_at": "2026-12-06 16:59:54"
   }
 ]
