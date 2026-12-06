@@ -1,0 +1,36 @@
+---
+import CatalogueGap from './CatalogueGap.astro';
+import { isPubliclyVerifiedModel } from '../data/model-verification';
+import { getModels } from '../db/pg-cache';
+
+interface Props {
+  category: string;
+  base: string;
+  sourceUrl: string;
+  sourceLabel: string;
+}
+
+const { category, base, sourceUrl, sourceLabel } = Astro.props;
+const models = getModels()
+  .filter(model => model.category === category && isPubliclyVerifiedModel(model))
+  .sort((a, b) => a.name.localeCompare(b.name, 'en-GB'));
+---
+
+{models.length ? (
+  <div class="mb-8">
+    <h2 class="mb-2 text-xl font-bold text-(--color-text-primary)">Models in the catalogue</h2>
+    <p class="mb-4 text-sm text-(--color-text-secondary)">
+      Open a model for its documented details. Check the <a class="text-(--color-accent) underline" href={`${base}model-prices/`}>official price list</a> for vendor rates and billing units.
+    </p>
+    <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {models.map(model => (
+        <li class="rounded-xl border border-(--color-border) bg-(--color-bg-card) p-4">
+          <a class="font-semibold text-(--color-accent) underline" href={`${base}models/${model.id}/`}>{model.name}</a>
+          <p class="mt-1 text-sm text-(--color-text-secondary)">{model.provider_name}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+) : (
+  <CatalogueGap message="we had no verified model entries for this category." sourceUrl={sourceUrl} sourceLabel={sourceLabel} />
+)}

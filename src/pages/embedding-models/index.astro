@@ -1,4 +1,5 @@
 ---
+import CatalogueGap from '../../components/CatalogueGap.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getModelsByCategory } from '../../db/queries';
 
@@ -19,45 +20,46 @@ const models = getModelsByCategory('embedding');
       </p>
     </div>
 
-    <div class="overflow-x-auto">
-      <table class="w-full text-sm">
-        <thead>
-          <tr class="border-b border-(--color-border) text-left">
-            <th class="py-3 pr-4 text-xs font-semibold uppercase tracking-wider text-(--color-text-muted) w-10">#</th>
-            <th class="py-3 pr-4 text-xs font-semibold uppercase tracking-wider text-(--color-text-muted)">Model</th>
-            <th class="py-3 pr-4 text-xs font-semibold uppercase tracking-wider text-(--color-text-muted)">Provider</th>
-            <th class="py-3 pr-4 text-xs font-semibold uppercase tracking-wider text-(--color-text-muted) text-right">Quality</th>
-            <th class="py-3 pr-4 text-xs font-semibold uppercase tracking-wider text-(--color-text-muted) text-right">Dimensions</th>
-            <th class="py-3 pr-4 text-xs font-semibold uppercase tracking-wider text-(--color-text-muted) text-right">$/M tokens</th>
-            <th class="py-3 text-xs font-semibold uppercase tracking-wider text-(--color-text-muted)">Open Source</th>
-          </tr>
-        </thead>
-        <tbody>
-          {models.map((m, i) => (
-            <tr class="border-b border-(--color-border) hover:bg-(--color-bg-tertiary) transition-colors">
-              <td class="py-3 pr-4 text-(--color-text-muted) font-mono text-xs">{i + 1}</td>
-              <td class="py-3 pr-4 font-medium text-(--color-text-primary)">{m.name}</td>
-              <td class="py-3 pr-4">
-                <span class="flex items-center gap-2">
-                  <span class="w-2 h-2 rounded-full" style={`background-color: ${m.providerColour}`}></span>
-                  <span class="text-(--color-text-secondary)">{m.provider}</span>
-                </span>
-              </td>
-              <td class="py-3 pr-4 text-right text-xs text-(--color-text-muted)">Not published</td>
-              <td class="py-3 pr-4 text-right font-mono text-(--color-text-secondary)">{m.maxOutput > 0 ? m.maxOutput.toLocaleString() : '—'}</td>
-              <td class="py-3 pr-4 text-right font-mono text-(--color-text-secondary)">{m.inputPrice > 0 ? `$${m.inputPrice}` : 'Free'}</td>
-              <td class="py-3 text-xs text-(--color-text-muted)">{m.openSource ? '✓ Open' : 'Proprietary'}</td>
+    {models.length > 0 ? (
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="border-b border-(--color-border) text-left">
+              <th class="py-3 pr-4 text-xs font-semibold uppercase tracking-wider text-(--color-text-muted) w-10">#</th>
+              <th class="py-3 pr-4 text-xs font-semibold uppercase tracking-wider text-(--color-text-muted)">Model</th>
+              <th class="py-3 pr-4 text-xs font-semibold uppercase tracking-wider text-(--color-text-muted)">Provider</th>
+              <th class="py-3 pr-4 text-xs font-semibold uppercase tracking-wider text-(--color-text-muted) text-right">Quality</th>
+              <th class="py-3 pr-4 text-xs font-semibold uppercase tracking-wider text-(--color-text-muted) text-right">Dimensions</th>
+              <th class="py-3 pr-4 text-xs font-semibold uppercase tracking-wider text-(--color-text-muted) text-right">$/M tokens</th>
+              <th class="py-3 text-xs font-semibold uppercase tracking-wider text-(--color-text-muted)">Open Source</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-
-    {models.length === 0 && (
-      <div class="rounded-2xl border border-dashed border-(--color-border) p-8 text-center text-sm text-(--color-text-secondary)">
-        Embedding model data is being populated. Check back soon.
+          </thead>
+          <tbody>
+            {models.map((m, i) => (
+              <tr class="border-b border-(--color-border) hover:bg-(--color-bg-tertiary) transition-colors">
+                <td class="py-3 pr-4 text-(--color-text-muted) font-mono text-xs">{i + 1}</td>
+                <td class="py-3 pr-4 font-medium text-(--color-text-primary)">{m.name}</td>
+                <td class="py-3 pr-4">
+                  <span class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full" style={`background-color: ${m.providerColour}`}></span>
+                    <span class="text-(--color-text-secondary)">{m.provider}</span>
+                  </span>
+                </td>
+                <td class="py-3 pr-4 text-right text-xs text-(--color-text-muted)">Not published</td>
+                <td class="py-3 pr-4 text-right font-mono text-(--color-text-secondary)">{m.maxOutput > 0 ? m.maxOutput.toLocaleString() : '—'}</td>
+                <td class="py-3 pr-4 text-right font-mono text-(--color-text-secondary)">{m.inputPrice > 0 ? `$${m.inputPrice}` : 'Free'}</td>
+                <td class="py-3 text-xs text-(--color-text-muted)">{m.openSource ? '✓ Open' : 'Proprietary'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
+    ) : (
+      <CatalogueGap message="we had no embedding entries for this comparison." sourceUrl="https://developers.openai.com/api/docs/guides/embeddings" sourceLabel="OpenAI’s embeddings guide" />
     )}
+
+
+
   </section>
 
 </BaseLayout>

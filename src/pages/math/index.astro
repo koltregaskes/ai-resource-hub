@@ -1,4 +1,5 @@
 ---
+import CatalogueGap from '../../components/CatalogueGap.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getModelsByCategory, getBenchmarkScores } from '../../db/queries';
 
@@ -46,47 +47,52 @@ const mathModels = allModels
       </p>
     </div>
 
-    <div class="overflow-x-auto">
-      <table class="w-full text-sm">
-        <thead>
-          <tr class="border-b border-(--color-border) text-left">
-            <th class="py-3 pr-4 text-xs font-semibold uppercase tracking-wider text-(--color-text-muted) w-10">#</th>
-            <th class="py-3 pr-4 text-xs font-semibold uppercase tracking-wider text-(--color-text-muted)">Model</th>
-            <th class="py-3 pr-4 text-xs font-semibold uppercase tracking-wider text-(--color-text-muted)">Provider</th>
-            <th class="py-3 pr-4 text-xs font-semibold uppercase tracking-wider text-(--color-text-muted) text-right">Score</th>
-            <th class="py-3 pr-4 text-xs font-semibold uppercase tracking-wider text-(--color-text-muted) text-right">MATH-500</th>
-            <th class="py-3 pr-4 text-xs font-semibold uppercase tracking-wider text-(--color-text-muted) text-right">AIME 2025</th>
-            <th class="py-3 pr-4 text-xs font-semibold uppercase tracking-wider text-(--color-text-muted) text-right">GSM8K</th>
-            <th class="py-3 pr-4 text-xs font-semibold uppercase tracking-wider text-(--color-text-muted) text-right">Input $/M</th>
-            <th class="py-3 text-xs font-semibold uppercase tracking-wider text-(--color-text-muted)">Open Source</th>
-          </tr>
-        </thead>
-        <tbody>
-          {mathModels.map((m, i) => (
-            <tr class="border-b border-(--color-border) hover:bg-(--color-bg-tertiary) transition-colors">
-              <td class="py-3 pr-4 text-(--color-text-muted) font-mono text-xs">{i + 1}</td>
-              <td class="py-3 pr-4">
-                <a href={`${base}models/${m.id}/`} class="font-medium text-(--color-text-primary) hover:text-(--color-accent)">
-                  {m.name}
-                </a>
-              </td>
-              <td class="py-3 pr-4">
-                <span class="flex items-center gap-2">
-                  <span class="w-2 h-2 rounded-full" style={`background-color: ${m.providerColour}`}></span>
-                  <span class="text-(--color-text-secondary)">{m.provider}</span>
-                </span>
-              </td>
-              <td class="py-3 pr-4 text-right font-mono font-semibold text-(--color-accent)">{m.mathScore}</td>
-              <td class="py-3 pr-4 text-right font-mono text-(--color-text-secondary)">{m.benchmarks['math-500'] ?? '—'}</td>
-              <td class="py-3 pr-4 text-right font-mono text-(--color-text-secondary)">{m.benchmarks['aime-2025'] ?? '—'}</td>
-              <td class="py-3 pr-4 text-right font-mono text-(--color-text-secondary)">{m.benchmarks['gsm8k'] ?? '—'}</td>
-              <td class="py-3 pr-4 text-right font-mono text-(--color-text-secondary)">${m.inputPrice}</td>
-              <td class="py-3 text-xs text-(--color-text-muted)">{m.openSource ? '✓ Open' : 'Proprietary'}</td>
+    {mathModels.length > 0 ? (
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="border-b border-(--color-border) text-left">
+              <th class="py-3 pr-4 text-xs font-semibold uppercase tracking-wider text-(--color-text-muted) w-10">#</th>
+              <th class="py-3 pr-4 text-xs font-semibold uppercase tracking-wider text-(--color-text-muted)">Model</th>
+              <th class="py-3 pr-4 text-xs font-semibold uppercase tracking-wider text-(--color-text-muted)">Provider</th>
+              <th class="py-3 pr-4 text-xs font-semibold uppercase tracking-wider text-(--color-text-muted) text-right">Score</th>
+              <th class="py-3 pr-4 text-xs font-semibold uppercase tracking-wider text-(--color-text-muted) text-right">MATH-500</th>
+              <th class="py-3 pr-4 text-xs font-semibold uppercase tracking-wider text-(--color-text-muted) text-right">AIME 2025</th>
+              <th class="py-3 pr-4 text-xs font-semibold uppercase tracking-wider text-(--color-text-muted) text-right">GSM8K</th>
+              <th class="py-3 pr-4 text-xs font-semibold uppercase tracking-wider text-(--color-text-muted) text-right">Input $/M</th>
+              <th class="py-3 text-xs font-semibold uppercase tracking-wider text-(--color-text-muted)">Open Source</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+          </thead>
+          <tbody>
+            {mathModels.map((m, i) => (
+              <tr class="border-b border-(--color-border) hover:bg-(--color-bg-tertiary) transition-colors">
+                <td class="py-3 pr-4 text-(--color-text-muted) font-mono text-xs">{i + 1}</td>
+                <td class="py-3 pr-4">
+                  <a href={`${base}models/${m.id}/`} class="font-medium text-(--color-text-primary) hover:text-(--color-accent)">
+                    {m.name}
+                  </a>
+                </td>
+                <td class="py-3 pr-4">
+                  <span class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full" style={`background-color: ${m.providerColour}`}></span>
+                    <span class="text-(--color-text-secondary)">{m.provider}</span>
+                  </span>
+                </td>
+                <td class="py-3 pr-4 text-right font-mono font-semibold text-(--color-accent)">{m.mathScore}</td>
+                <td class="py-3 pr-4 text-right font-mono text-(--color-text-secondary)">{m.benchmarks['math-500'] ?? '—'}</td>
+                <td class="py-3 pr-4 text-right font-mono text-(--color-text-secondary)">{m.benchmarks['aime-2025'] ?? '—'}</td>
+                <td class="py-3 pr-4 text-right font-mono text-(--color-text-secondary)">{m.benchmarks['gsm8k'] ?? '—'}</td>
+                <td class="py-3 pr-4 text-right font-mono text-(--color-text-secondary)">${m.inputPrice}</td>
+                <td class="py-3 text-xs text-(--color-text-muted)">{m.openSource ? '✓ Open' : 'Proprietary'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    ) : (
+      <CatalogueGap message="we had no results with the source and measurement date required for this ranking." sourceUrl="https://arxiv.org/abs/2103.03874" sourceLabel="MATH" />
+    )}
+
 
     <div class="mt-8 text-xs text-(--color-text-muted)">
       <p>Composite score averages only current, row-level source-backed MATH-500, GSM8K and AIME 2025 results. Models without rankable maths evidence are not ranked.</p>

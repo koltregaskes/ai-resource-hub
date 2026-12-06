@@ -953,7 +953,7 @@
         "checkedAt": "2026-11-13"
       },
       "pricingConditions": {
-        "value": "Off-peak input $0.66, output $1.98, cached input $0.022; peak input $1.32, output $3.96, cached input $0.044. Peak: 01:00-04:00 and 06:00-10:00 UTC Monday to Friday excluding Chinese public holidays.",
+        "value": "Off-peak input $0.66, output $1.98, cached input $0.022; peak input $1.32, output $3.96, cached input $0.044. Peak hours in the UK are 01:00–04:00 and 06:00–10:00 in winter (GMT), or 02:00–05:00 and 07:00–11:00 in summer (BST), Monday to Friday excluding Chinese public holidays.",
         "verification": "verified",
         "sourceUrl": "https://api-docs.deepseek.com/quick_start/pricing/",
         "checkedAt": "2026-11-13"

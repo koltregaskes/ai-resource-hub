@@ -17,7 +17,7 @@ const checks: RouteCheck[] = [
   { route: '/benchmarks/', file: path.join('benchmarks', 'index.html'), expectedText: 'AI Model Benchmarks' },
   { route: '/benchmarks/archive/', file: path.join('benchmarks', 'archive', 'index.html'), expectedText: 'Historical evaluated composites' },
   { route: '/contact/', file: path.join('contact', 'index.html'), expectedText: 'contact@elusionworks.com' },
-  { route: '/privacy/', file: path.join('privacy', 'index.html'), expectedText: 'Sign in and browser preferences' },
+  { route: '/privacy/', file: path.join('privacy', 'index.html'), expectedText: 'Browser preferences' },
   { route: '/models/', file: path.join('models', 'index.html'), expectedText: 'AI model directory' },
   { route: '/updates/', file: path.join('updates', 'index.html'), expectedText: 'Updates' },
   { route: '/reliability-floor/', file: path.join('reliability-floor', 'index.html'), expectedText: 'Everyday reliability by model' },

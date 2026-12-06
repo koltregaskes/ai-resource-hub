@@ -65,9 +65,9 @@ test('normal, missing and blank searches still work', async () => {
   let html = h.search('  CLAUDE  ');
   assert.ok(html.includes('Claude &lt;Model&gt;'));
   assert.ok(html.includes('Safe &amp; useful'));
-  assert.ok(html.includes('data-search-result="/models/claude/"'));
+  assert.match(html, /<a\b[^>]+href="\/models\/claude\/"/);
   html = h.search('missing');
   assert.ok(html.includes('No results found for "missing"'));
   html = h.search('   ');
-  assert.ok(html.includes('Start typing to search across 1 items'));
+  assert.ok(html.includes('Start typing to search the Hub'));
 });

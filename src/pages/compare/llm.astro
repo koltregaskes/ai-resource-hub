@@ -8,11 +8,6 @@ import { getLLMModels } from '../../data/llm-models';
 const models = getLLMModels();
 const rawBase = import.meta.env.BASE_URL;
 const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
-const lastUpdated = new Date().toLocaleDateString('en-GB', {
-  day: 'numeric',
-  month: 'short',
-  year: 'numeric',
-});
 
 // Structured data for SEO
 const structuredData = {
@@ -56,7 +51,7 @@ const structuredData = {
         Click any column header to sort.
       </p>
       <p class="text-xs text-(--color-text-muted) mt-2">
-        Last updated: {lastUpdated} &middot; Prices from official API documentation
+        Check the <a href={`${base}model-prices/`} class="text-(--color-accent) underline">official price list</a> for vendor sources and verification dates.
       </p>
       <a href={`${base}compare/head-to-head/`} class="inline-flex items-center gap-1.5 mt-3 px-4 py-2 rounded-lg bg-(--color-accent)/10 text-(--color-accent) hover:bg-(--color-accent)/20 transition-colors text-sm font-medium">
         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" /></svg>

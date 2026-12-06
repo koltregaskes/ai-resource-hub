@@ -1,4 +1,5 @@
 ---
+import CatalogueGap from '../../components/CatalogueGap.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import {
   getAIJobFunctionCounts,
@@ -108,7 +109,7 @@ const functionLabels: Record<string, string> = {
           <p class="section-kicker">Daily movement</p>
           <h2 class="section-heading section-heading-compact">Daily open-role snapshots</h2>
         </div>
-        <p class="text-xs uppercase tracking-[0.18em] text-(--color-text-muted)">Last {snapshotSeries.length} snapshots</p>
+        {snapshotSeries.length > 0 && <p class="text-xs uppercase tracking-[0.18em] text-(--color-text-muted)">Last {snapshotSeries.length} snapshots</p>}
       </div>
       <p class="mt-3 max-w-2xl text-sm leading-6 text-(--color-text-secondary)">
         Each bar is one dated scrape of the tracked company boards. It shows the total number of live openings visible on that day, not a cumulative running total.
@@ -124,15 +125,13 @@ const functionLabels: Record<string, string> = {
                 title={`${point.snapshot_date}: ${point.open_role_count} open roles`}
               ></div>
               <span class="mt-2 origin-top-left rotate-[-45deg] text-[10px] text-(--color-text-muted)">
-                {point.snapshot_date.slice(5)}
+                {new Date(point.snapshot_date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'Europe/London' })}
               </span>
             </div>
           ))}
         </div>
       ) : (
-        <div class="mt-8 rounded-2xl border border-dashed border-(--color-border) p-6 text-sm text-(--color-text-muted)">
-          No snapshot data yet. Run the jobs scraper to start building a daily hiring trend.
-        </div>
+        <CatalogueGap message="we had no hiring snapshots to plot." sourceUrl="https://openai.com/careers/search/" sourceLabel="OpenAI’s current openings" />
       )}
     </div>
 

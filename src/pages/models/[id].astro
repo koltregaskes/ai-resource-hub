@@ -57,7 +57,8 @@ const statusLabel = model.status === 'preview'
 const inputPrice = model.input_price;
 const outputPrice = model.output_price;
 const blendedCostPer1M = inputPrice == null || outputPrice == null ? null : (inputPrice + 3 * outputPrice) / 4;
-const modalities = (model.modality ?? '').split(',').map((m: string) => m.trim());
+const modalities = (model.modality ?? '').split(',').map((m: string) => m.trim()).filter(Boolean);
+const publicNotes = model.notes?.replaceAll('Speed data hidden until it is refreshed from a current live measurement source.', '').trim();
 const releaseDateFormatted = model.released
   ? new Date(model.released).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
   : 'Unknown';
@@ -174,7 +175,7 @@ const structuredData = {
     )}
 
     <!-- Stats grid -->
-    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mb-8">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-8">
       <div class="p-4 rounded-xl bg-(--color-bg-card) border border-(--color-border)">
         <p class="text-xs text-(--color-text-muted) mb-1">Input Price</p>
         <p class="text-xl font-bold text-(--color-text-primary)">{formatPrice(inputPrice, model.field_states?.input_price)}</p>
@@ -194,16 +195,6 @@ const structuredData = {
         <p class="text-xs text-(--color-text-muted) mb-1">Max Output</p>
         <p class="text-xl font-bold text-(--color-text-primary)">{formatTokens(model.max_output)}</p>
         <p class="text-xs text-(--color-text-muted)">tokens</p>
-      </div>
-      <div class="p-4 rounded-xl bg-(--color-bg-card) border border-(--color-border)">
-        <p class="text-xs text-(--color-text-muted) mb-1">Quality Score</p>
-        <p class="text-xl font-bold text-(--color-accent)">--</p>
-        <p class="text-xs text-(--color-text-muted)">legacy score suppressed</p>
-      </div>
-      <div class="p-4 rounded-xl bg-(--color-bg-card) border border-(--color-border)">
-        <p class="text-xs text-(--color-text-muted) mb-1">Value Score</p>
-        <p class="text-xl font-bold text-(--color-success)">--</p>
-        <p class="text-xs text-(--color-text-muted)">awaiting traceable quality method</p>
       </div>
     </div>
 
@@ -259,14 +250,14 @@ const structuredData = {
         </dl>
       </div>
 
-      {model.notes && (
+      {publicNotes && (
         <div class="p-5 rounded-xl bg-(--color-bg-card) border border-(--color-border)">
           <h2 class="text-lg font-semibold text-(--color-text-primary) mb-4">Notes</h2>
-          <p class="text-sm text-(--color-text-secondary) leading-relaxed">{model.notes}</p>
+          <p class="text-sm text-(--color-text-secondary) leading-relaxed">{publicNotes}</p>
         </div>
       )}
 
-      {!model.notes && (
+      {!publicNotes && (
         <div class="p-5 rounded-xl bg-(--color-bg-card) border border-(--color-border)">
           <h2 class="text-lg font-semibold text-(--color-text-primary) mb-4">Pricing Breakdown</h2>
           <dl class="space-y-3">
