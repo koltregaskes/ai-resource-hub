@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T02:43:47.804Z",
+  "generatedAt": "2026-12-06T03:02:59.483Z",
   "providers": [
     {
       "id": "fireworks",
@@ -12,7 +12,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-06T02:43:47.798Z",
+      "lastCheckedAt": "2026-12-06T03:02:59.475Z",
       "overallStatus": "major_outage",
       "overallLabel": "Partial outage",
       "summary": "Official provider status page reports: Partial outage.",
@@ -90,113 +90,6 @@
       ]
     },
     {
-      "id": "openai",
-      "providerId": "openai",
-      "name": "OpenAI",
-      "colour": "#10a37f",
-      "websiteUrl": "https://openai.com",
-      "statusPageUrl": "https://status.openai.com",
-      "sourceKind": "statuspage_json",
-      "sourceLabel": "Official status API",
-      "monitored": true,
-      "fetchState": "live",
-      "lastCheckedAt": "2026-12-06T02:43:46.088Z",
-      "overallStatus": "degraded",
-      "overallLabel": "Partial System Degradation",
-      "summary": "2 active incidents across 25 tracked components.",
-      "notes": null,
-      "components": [
-        {
-          "name": "Login",
-          "status": "degraded_performance"
-        },
-        {
-          "name": "Chat Completions",
-          "status": "operational"
-        },
-        {
-          "name": "Responses",
-          "status": "operational"
-        },
-        {
-          "name": "Agents",
-          "status": "operational"
-        },
-        {
-          "name": "Decisions",
-          "status": "operational"
-        },
-        {
-          "name": "Fine-tuning",
-          "status": "operational"
-        }
-      ],
-      "activeIncidents": [
-        {
-          "id": "01M94FTRJS73YW2AP7XEB4WSES",
-          "title": "Delayed sign-in verification in ChatGPT",
-          "status": "identified",
-          "impact": "minor",
-          "startedAt": "2026-12-06T01:34:55.000Z",
-          "updatedAt": "2026-12-06T01:34:55.000Z",
-          "resolvedAt": null,
-          "summary": "We have identified that some users may have trouble signing in to ChatGPT because push notifications for multi-factor authentication are delayed or fail to arrive.\n\nWe are working..."
-        },
-        {
-          "id": "01M917EE0Y1DMFPWYC5PNV4KP1",
-          "title": "Intermittent errors starting and resuming Codex Cloud tasks",
-          "status": "monitoring",
-          "impact": "none",
-          "startedAt": "2026-12-04T19:10:39.000Z",
-          "updatedAt": "2026-12-04T19:40:22.000Z",
-          "resolvedAt": null,
-          "summary": "Codex Cloud is currently operating normally. We’re monitoring for a recurrence of the intermittent errors that affected starting and resuming cloud tasks. We’re also working on ch..."
-        }
-      ],
-      "recentIncidents": [
-        {
-          "id": "01M94FTRJS73YW2AP7XEB4WSES",
-          "title": "Delayed sign-in verification in ChatGPT",
-          "status": "identified",
-          "impact": "minor",
-          "startedAt": "2026-12-06T01:34:55.000Z",
-          "updatedAt": "2026-12-06T01:34:55.000Z",
-          "resolvedAt": null,
-          "summary": "We have identified that some users may have trouble signing in to ChatGPT because push notifications for multi-factor authentication are delayed or fail to arrive.\n\nWe are working..."
-        },
-        {
-          "id": "01M944191D1M1Z7RX5S060K8Y5",
-          "title": "Elevated errors in ChatGPT conversations",
-          "status": "resolved",
-          "impact": "minor",
-          "startedAt": "2026-12-05T22:08:45.000Z",
-          "updatedAt": "2026-12-06T01:29:11.000Z",
-          "resolvedAt": "2026-12-06T01:29:11.000Z",
-          "summary": "All affected services are operating normally again. We’re sorry for the disruption, and we appreciate your patience."
-        },
-        {
-          "id": "01M91KSA0G2CSC3N9HSRBXSWJC",
-          "title": "Elevated error rates in the Agents API",
-          "status": "resolved",
-          "impact": "major",
-          "startedAt": "2026-12-04T22:46:18.000Z",
-          "updatedAt": "2026-12-05T19:20:24.000Z",
-          "resolvedAt": "2026-12-05T19:20:24.000Z",
-          "summary": "All affected services are operating normally again as of 4:30 PM PST 12/4. We’re sorry for the disruption, and we appreciate your patience."
-        },
-        {
-          "id": "01M917EE0Y1DMFPWYC5PNV4KP1",
-          "title": "Intermittent errors starting and resuming Codex Cloud tasks",
-          "status": "monitoring",
-          "impact": "none",
-          "startedAt": "2026-12-04T19:10:39.000Z",
-          "updatedAt": "2026-12-04T19:40:22.000Z",
-          "resolvedAt": null,
-          "summary": "Codex Cloud is currently operating normally. We’re monitoring for a recurrence of the intermittent errors that affected starting and resuming cloud tasks. We’re also working on ch..."
-        }
-      ]
-    },
-    {
       "id": "anthropic",
       "providerId": "anthropic",
       "name": "Anthropic",
@@ -207,7 +100,7 @@
       "sourceLabel": "Official status API",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-06T02:43:46.006Z",
+      "lastCheckedAt": "2026-12-06T03:02:57.901Z",
       "overallStatus": "operational",
       "overallLabel": "All Systems Operational",
       "summary": "No active incidents across 10 tracked components.",
@@ -297,7 +190,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-06T02:43:46.788Z",
+      "lastCheckedAt": "2026-12-06T03:02:58.842Z",
       "overallStatus": "operational",
       "overallLabel": "All systems operational",
       "summary": "Official provider status page reports all systems operational.",
@@ -317,7 +210,7 @@
       "sourceLabel": "Official incident feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-06T02:43:46.192Z",
+      "lastCheckedAt": "2026-12-06T03:02:58.158Z",
       "overallStatus": "operational",
       "overallLabel": "No active Gemini or Vertex AI incidents",
       "summary": "Filtered from the official Google Cloud public incident feed.",
@@ -350,6 +243,103 @@
       ]
     },
     {
+      "id": "openai",
+      "providerId": "openai",
+      "name": "OpenAI",
+      "colour": "#10a37f",
+      "websiteUrl": "https://openai.com",
+      "statusPageUrl": "https://status.openai.com",
+      "sourceKind": "statuspage_json",
+      "sourceLabel": "Official status API",
+      "monitored": true,
+      "fetchState": "live",
+      "lastCheckedAt": "2026-12-06T03:02:57.911Z",
+      "overallStatus": "operational",
+      "overallLabel": "All Systems Operational",
+      "summary": "1 active incident across 25 tracked components.",
+      "notes": null,
+      "components": [
+        {
+          "name": "Chat Completions",
+          "status": "operational"
+        },
+        {
+          "name": "Responses",
+          "status": "operational"
+        },
+        {
+          "name": "Agents",
+          "status": "operational"
+        },
+        {
+          "name": "Decisions",
+          "status": "operational"
+        },
+        {
+          "name": "Fine-tuning",
+          "status": "operational"
+        },
+        {
+          "name": "Embeddings",
+          "status": "operational"
+        }
+      ],
+      "activeIncidents": [
+        {
+          "id": "01M917EE0Y1DMFPWYC5PNV4KP1",
+          "title": "Intermittent errors starting and resuming Codex Cloud tasks",
+          "status": "monitoring",
+          "impact": "none",
+          "startedAt": "2026-12-04T19:10:39.000Z",
+          "updatedAt": "2026-12-04T19:40:22.000Z",
+          "resolvedAt": null,
+          "summary": "Codex Cloud is currently operating normally. We’re monitoring for a recurrence of the intermittent errors that affected starting and resuming cloud tasks. We’re also working on ch..."
+        }
+      ],
+      "recentIncidents": [
+        {
+          "id": "01M94FTRJS73YW2AP7XEB4WSES",
+          "title": "Delayed sign-in verification in ChatGPT",
+          "status": "resolved",
+          "impact": "minor",
+          "startedAt": "2026-12-06T01:34:55.000Z",
+          "updatedAt": "2026-12-06T02:58:59.000Z",
+          "resolvedAt": "2026-12-06T02:58:59.000Z",
+          "summary": "All affected services are operating normally again. We’re sorry for the disruption, and we appreciate your patience."
+        },
+        {
+          "id": "01M944191D1M1Z7RX5S060K8Y5",
+          "title": "Elevated errors in ChatGPT conversations",
+          "status": "resolved",
+          "impact": "minor",
+          "startedAt": "2026-12-05T22:08:45.000Z",
+          "updatedAt": "2026-12-06T01:29:11.000Z",
+          "resolvedAt": "2026-12-06T01:29:11.000Z",
+          "summary": "All affected services are operating normally again. We’re sorry for the disruption, and we appreciate your patience."
+        },
+        {
+          "id": "01M91KSA0G2CSC3N9HSRBXSWJC",
+          "title": "Elevated error rates in the Agents API",
+          "status": "resolved",
+          "impact": "major",
+          "startedAt": "2026-12-04T22:46:18.000Z",
+          "updatedAt": "2026-12-05T19:20:24.000Z",
+          "resolvedAt": "2026-12-05T19:20:24.000Z",
+          "summary": "All affected services are operating normally again as of 4:30 PM PST 12/4. We’re sorry for the disruption, and we appreciate your patience."
+        },
+        {
+          "id": "01M917EE0Y1DMFPWYC5PNV4KP1",
+          "title": "Intermittent errors starting and resuming Codex Cloud tasks",
+          "status": "monitoring",
+          "impact": "none",
+          "startedAt": "2026-12-04T19:10:39.000Z",
+          "updatedAt": "2026-12-04T19:40:22.000Z",
+          "resolvedAt": null,
+          "summary": "Codex Cloud is currently operating normally. We’re monitoring for a recurrence of the intermittent errors that affected starting and resuming cloud tasks. We’re also working on ch..."
+        }
+      ]
+    },
+    {
       "id": "together",
       "providerId": null,
       "name": "Together AI",
@@ -360,7 +350,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-06T02:43:47.081Z",
+      "lastCheckedAt": "2026-12-06T03:02:58.928Z",
       "overallStatus": "operational",
       "overallLabel": "All systems operational",
       "summary": "Official provider status page reports all systems operational.",
@@ -384,7 +374,7 @@
       "overallStatus": "unknown",
       "overallLabel": "Status unavailable",
       "summary": null,
-      "notes": "HTTP 404 for https://status.deepseek.com/api/v2/summary.json",
+      "notes": "HTTP 404 for https://status.deepseek.com/api/v2/incidents.json",
       "components": [],
       "activeIncidents": [],
       "recentIncidents": []
