@@ -2,7 +2,7 @@
 import { applyModelFieldEvidence } from './lib/public-model-fields';
 import fs from 'node:fs';
 import path from 'node:path';
-import { routeAiResourceHubNews } from '../src/data/news-routing';
+import { loadRoutedNewsCards } from '../src/data/routed-news';
 import { isDiscoveryOnlyModel } from '../src/data/model-verification';
 import { assessBenchmarkProvenance } from '../src/data/benchmark-provenance';
 import { findVerifiedBenchmarkScoreEvidence } from './benchmark-score-evidence';
@@ -11,7 +11,6 @@ import { getCatalogModelsById } from './model-catalog';
 const MODEL_CACHE_PATH = path.join(process.cwd(), 'data', 'pg-cache', 'models.json');
 const BENCHMARK_CACHE_PATH = path.join(process.cwd(), 'data', 'pg-cache', 'benchmarks.json');
 const BENCHMARK_SCORE_CACHE_PATH = path.join(process.cwd(), 'data', 'pg-cache', 'benchmark_scores.json');
-const NEWS_CACHE_PATH = path.join(process.cwd(), 'data', 'pg-cache', 'news.json');
 const GENERATED_TS_PATH = path.join(process.cwd(), 'src', 'data', 'model-release-desk.generated.ts');
 const PUBLIC_JSON_PATH = path.join(process.cwd(), 'public', 'data', 'model-release-desk.json');
 const DRAFT_DIR = path.join(process.cwd(), 'editorial', 'release-drafts');
@@ -66,17 +65,6 @@ type BenchmarkDefinitionRow = {
   category: string;
   higher_is_better?: boolean | number | null;
   scale_max?: number | null;
-};
-
-type NewsRow = {
-  id: string;
-  title: string;
-  url: string;
-  source: string;
-  summary: string | null;
-  published_at: string | null;
-  discovered_at: string | null;
-  importance_score: number | null;
 };
 
 type ReleasePriority = 'high' | 'watch' | 'backfill';
@@ -473,25 +461,10 @@ function main() {
     benchmarkMap.get(row.model_id)!.push(row);
   }
 
-  const newsRows = fs.existsSync(NEWS_CACHE_PATH)
-    ? JSON.parse(fs.readFileSync(NEWS_CACHE_PATH, 'utf8')) as NewsRow[]
-    : [];
-
-  const routedStories = routeAiResourceHubNews(newsRows.map((story) => {
-    const date = (story.published_at ?? story.discovered_at ?? now.toISOString()).slice(0, 10);
-    return {
-      id: story.id,
-      title: story.title,
-      url: story.url,
-      source: story.source,
-      summary: story.summary ?? '',
-      date,
-      dateLabel: formatDate(date),
-      category: 'News',
-      tags: [],
-      digestDate: date,
-      importance_score: story.importance_score,
-    };
+  const routedStories = loadRoutedNewsCards(undefined, now).map((story) => ({
+    ...story,
+    routingTags: story.tags,
+    sourceTags: story.tags,
   }));
 
   const releaseCandidates = models.filter((model) => {

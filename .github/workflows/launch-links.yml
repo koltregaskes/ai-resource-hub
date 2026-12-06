@@ -1,5 +1,11 @@
 name: Launch links and redirects
-on: [pull_request, workflow_dispatch]
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '31 5 * * 2'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:

@@ -5,7 +5,7 @@
  *   node scripts/validate-editorial.mjs [file ...]
  *
  * With no arguments it checks every file in the folder. Each file is checked
- * against that day's stories in the news store (data/pg-cache/news.json, UK
+ * against that day's stories in the central routed news export (UK
  * dates), so a note can only describe a story that is really in the edition.
  *
  * Rejects:
@@ -33,7 +33,7 @@ import { basename, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 export const EDITORIAL_DIR = 'src/data/newsletter-editorial';
-export const NEWS_STORE = 'data/pg-cache/news.json';
+import { ROUTED_FEED_FILE, selectRoutedArticles } from '../src/data/routed-news-input.mjs';
 export const MAX_WHY_WORDS = 30;
 export const MAX_SIXTY_WORDS = 120;
 
@@ -192,7 +192,7 @@ const textOf = (entry) => (typeof entry === 'string' ? entry : entry.text);
 export function storiesByDay(newsRows) {
   const byDay = new Map();
   for (const row of newsRows) {
-    const when = row.published_at ?? row.discovered_at;
+    const when = row.published_at ?? row.discovered_at ?? row.date;
     if (!when || !row.url) continue;
     const iso = String(when).includes('T') ? String(when) : `${String(when).replace(' ', 'T')}Z`;
     const time = Date.parse(iso);
@@ -285,8 +285,8 @@ function main() {
     console.log('validate-editorial: no editorial files to check');
     return;
   }
-  const store = JSON.parse(readFileSync(join(root, NEWS_STORE), 'utf8'));
-  const byDay = storiesByDay(Array.isArray(store) ? store : store.rows ?? []);
+  const store = JSON.parse(readFileSync(join(root, ROUTED_FEED_FILE), 'utf8'));
+  const byDay = storiesByDay(selectRoutedArticles(store.articles, Date.parse(store.generated)));
   const labels = Object.fromEntries(JSON.parse(readFileSync(join(root, 'shared/news-categories.json'), 'utf8')).categories.map((c) => [c.id, c.label]));
   let failed = 0;
   for (const file of files) {

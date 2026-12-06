@@ -79,7 +79,7 @@ for (const category of categories) {
         <div class="rounded-xl border border-(--color-border) bg-(--color-bg-card) p-4">
           <h3 class="mb-2 font-semibold text-(--color-text-primary)">News and Analysis</h3>
           <p class="text-sm text-(--color-text-secondary)">
-            An hourly AI news feed with {news.length}+ articles from public RSS feeds, official provider blogs, and archive fallback. Guides, blog posts, and a comprehensive AI glossary with {glossary.length} terms. Plus {ytCreators.length} curated YouTube channels and AI influencers on X/Twitter.
+            A centrally routed AI news feed with {news.length} recent articles from public and first-party sources. Guides, blog posts, and a comprehensive AI glossary with {glossary.length} terms. Plus {ytCreators.length} curated YouTube channels and AI influencers on X/Twitter.
           </p>
         </div>
       </div>
@@ -115,7 +115,7 @@ for (const category of categories) {
           <li><strong>Data pipeline</strong> - Collection runs through the local automation stack, normalises into the shared registry, and publishes a static JSON cache for fast build-time queries.</li>
           <li><strong>Automated updates</strong> - Hourly refreshes rebuild pricing, benchmarks, news, exports, and publish-readiness checks before a new site build is allowed through.</li>
           <li><strong>Open source</strong> - The entire codebase is <a href="https://github.com/koltregaskes/ai-resource-hub" target="_blank" rel="noopener noreferrer" class="text-(--color-accent) hover:text-(--color-accent-hover)">available on GitHub</a> for transparency and reference.</li>
-          <li><strong>No tracking</strong> - No cookies, no analytics trackers, and no third-party scripts. Just fast, clean pages.</li>
+          <li><strong>Privacy</strong> - See the <a href={`${base}privacy/`} class="text-(--color-accent) hover:text-(--color-accent-hover)">privacy notice</a> for how the hub handles browser preferences, newsletter sign-ups and optional visit counts.</li>
         </ul>
       </div>
     </div>

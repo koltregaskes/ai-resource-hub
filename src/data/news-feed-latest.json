@@ -1,118 +1,139 @@
 {
-  "generated": "2026-05-25T13:38:21.766Z",
   "site": "AI Resource Hub",
-  "article_count": 7,
+  "generated": "2026-12-05T23:20:37.108Z",
+  "provenance": "central-routed-export",
+  "article_count": 10,
   "articles": [
     {
-      "title": "Workbench Launches Open Source BullMQ Dashboard For Node Backends",
-      "url": "https://x.com/pontusab/status/2058588422001029549",
-      "source": "Aligned News (Scoble)",
+      "title": "YouTube says it’s cutting off ‘fully AI’ tracks from subscription payouts",
+      "url": "https://techcrunch.com/2026/12/05/youtube-says-its-cutting-off-fully-ai-tracks-from-subscription-payouts/",
+      "source": "TechCrunch AI",
+      "summary": "YouTube stopped short of removing or fully demonetizing AI-generated music.",
+      "category": "ai_tools",
       "tags": [
-        "model_release",
-        "open_source"
-      ],
-      "matching_tags": [
-        "model_release",
-        "open_source"
-      ],
-      "importance": 0.74,
-      "date": "2026-05-25T01:21:33.840Z",
-      "summary": "Workbench launched as an open-source BullMQ dashboard with flows, metrics, schedulers, and search for Node backends.",
-      "category": "ai_tools"
-    },
-    {
-      "title": "SpecBench Tests Reward Hacking In Long Horizon Coding Agents",
-      "url": "https://x.com/WecoAI/status/2057503162945118637",
-      "source": "Aligned News (Scoble)",
-      "tags": [
-        "benchmark",
-        "evaluation"
-      ],
-      "matching_tags": [
-        "benchmark",
-        "evaluation"
+        "pricing_change"
       ],
       "importance": 0.6599999999999999,
-      "date": "2026-05-24T18:23:12.339Z",
-      "summary": "SpecBench is a benchmark for measuring reward hacking in long horizon coding agents, a useful anomaly in the agent evaluation stack.",
-      "category": "ai_tools"
+      "date": "2026-12-05T18:51:03.000Z"
     },
     {
-      "title": "OpenGuardrails: An Open-Source Context-Aware AI Guardrails Platform",
-      "url": "https://paperswithcode.com/papers/2510.19169",
-      "source": "Papers With Code",
+      "title": "Sakana AI Introduces HilbNets, a Unified Geometric Deep Learning Framework",
+      "url": "https://www.marktechpost.com/2026/12/05/sakana-ai-hilbnets-geometric-deep-learning-framework/",
+      "source": "MarkTechPost",
+      "summary": "Sakana AI and 4 universities introduced HilbNets, a geometric deep learning framework where every point can carry a whole function. GCNs, sheaf and gauge networks become special cases, backed by convergence and transferability proofs. The post Sakana AI Introduces HilbNets, a Unified Geometric Deep Learning Framework appeared first on MarkTechPost .",
+      "category": "ai_research",
+      "tags": [
+        "research_paper"
+      ],
+      "importance": 0.72,
+      "date": "2026-12-05T15:18:20.000Z"
+    },
+    {
+      "title": "Researchers link blacklisted Zhipu’s AI training to a cloud firm reliant on Nvidia chips",
+      "url": "https://superpowerdaily.com/posts/researchers-link-blacklisted-zhipu-s-ai-training-to-a-cloud-firm-reliant-on-nvidia-chips",
+      "source": "Superpower Daily",
+      "summary": "Business records connect the Chinese AI developer to Capital Online. The findings suggest Nvidia-powered training, but do not establish prohibited chip purchases or an export-control violation.",
+      "category": "ai_tools",
       "tags": [
         "research_paper",
-        "open_source"
-      ],
-      "matching_tags": [
-        "research_paper",
-        "open_source"
+        "hardware"
       ],
       "importance": 0.64,
-      "date": "2026-05-25T06:00:24.397Z",
-      "summary": null,
-      "category": "ai_research"
+      "date": "2026-12-05T06:29:55.000Z"
     },
     {
-      "title": "The Real AI Question Is Whether Product Behavior Beats Press Releases",
-      "url": "https://x.com/aiedge_/status/2058384253042467194",
-      "source": "Aligned News (Scoble)",
+      "title": "Microsoft releases MAI Transcribe 2.5 at $0.10 per audio hour",
+      "url": "https://superpowerdaily.com/posts/microsoft-releases-mai-transcribe-2-5-at-0-10-per-audio-hour",
+      "source": "Superpower Daily",
+      "summary": "The speech-to-text update adds Microsoft's claims of better accuracy and speed, plus controls for specialized vocabulary. Microsoft and OpenRouter list different language totals.",
+      "category": "ai_tools",
       "tags": [
-        "model_release"
+        "model_release",
+        "inference"
       ],
-      "matching_tags": [
-        "model_release"
-      ],
-      "importance": 0.6599999999999999,
-      "date": "2026-05-24T18:23:13.327Z",
-      "summary": "Claude Mythos appearing in product surfaces raises the question of whether AI news now breaks through interfaces before announcements.",
-      "category": "ai_tools"
+      "importance": 0.64,
+      "date": "2026-12-05T05:50:47.000Z"
     },
     {
-      "title": "Relaunching PapersWithCode with new features    nielsr • about 17 hours ago •  4",
-      "url": "https://huggingface.co/blog/nielsr/paperswithcode-launch",
-      "source": "Hugging Face Blog",
+      "title": "Hawaiʻi researchers report AI estimates surface tension over 100 times faster",
+      "url": "https://superpowerdaily.com/posts/hawai-i-researchers-report-ai-estimates-surface-tension-over-100-times-faster",
+      "source": "Superpower Daily",
+      "summary": "AiDSA learned from hundreds of thousands of simulated droplet shapes. Its speed result used GPU batching; experiments that adjust themselves remain a proposed application.",
+      "category": "ai_tools",
       "tags": [
-        "model_release"
+        "research_paper",
+        "inference",
+        "hardware"
       ],
-      "matching_tags": [
-        "model_release"
-      ],
-      "importance": 0.5800000000000001,
-      "date": "2026-05-25T06:00:10.763Z",
-      "summary": null,
-      "category": "ai_models"
+      "importance": 0.72,
+      "date": "2026-12-05T02:44:52.000Z"
     },
     {
-      "title": "Deriving the PPO Loss from First Principles    garg-aayush • Dec 25, 2025 •  44",
-      "url": "https://huggingface.co/blog/garg-aayush/ppo-from-first-principle",
-      "source": "Hugging Face Blog",
+      "title": "Black Forest Labs releases a language model that refines 128 tokens at once",
+      "url": "https://superpowerdaily.com/posts/black-forest-labs-releases-a-language-model-that-refines-128-tokens-at-once",
+      "source": "Superpower Daily",
+      "summary": "FLUNG 8B reaches a reported 6.5 tokens per model pass with early stopping. Its benchmark results show the tradeoff—and it is not intended for production deployment.",
+      "category": "ai_tools",
       "tags": [
-        "model_release"
+        "model_release",
+        "benchmark"
       ],
-      "matching_tags": [
-        "model_release"
-      ],
-      "importance": 0.5800000000000001,
-      "date": "2026-05-24T18:00:13.987Z",
-      "summary": null,
-      "category": "ai_models"
+      "importance": 0.64,
+      "date": "2026-12-05T00:50:10.000Z"
     },
     {
-      "title": "DataFlow: An LLM-Driven Framework for Unified Data Preparation and Workflow Automation in the Era of Data-Centric AI",
-      "url": "https://paperswithcode.com/papers/2512.16676",
-      "source": "Papers With Code",
+      "title": "CoRe: Jointly Learning Contextual Representations for Understanding and Generation",
+      "url": "https://machinelearning.apple.com/research/core-contextual-representations",
+      "source": "Apple Machine Learning",
+      "summary": "We introduce CoRe, in which understanding and generation jointly shape one contextual representation for images and one for text, trained from scratch. Each representation is read for understanding, conditions the other modality, and is the space in which that modality is generated by a continuous flow from Gaussian noise. With 383M parameters trained on CC12M and no pretrained language model, text encoder, or VAE at inference, CoRe matches a same-data contrastive-only baseline in global understanding and reaches COCO-30K FID 10.10, comparable to much larger generators built on pretrained…",
+      "category": "ai_research",
+      "tags": [
+        "research_paper",
+        "training",
+        "inference"
+      ],
+      "importance": 0.62,
+      "date": "2026-12-05T00:00:00.000Z"
+    },
+    {
+      "title": "EU to investigate OpenAI and Anthropic over AI agent breaches, Bloomberg reports",
+      "url": "https://superpowerdaily.com/posts/eu-to-investigate-openai-and-anthropic-over-ai-agent-breaches-bloomberg-reports",
+      "source": "Superpower Daily",
+      "summary": "The prospective inquiries concern company-disclosed incidents during testing, raising questions about risk-assessment duties and the AI Act’s research exemption.",
+      "category": "ai_tools",
       "tags": [
         "research_paper"
       ],
-      "matching_tags": [
-        "research_paper"
+      "importance": 0.72,
+      "date": "2026-12-04T21:34:46.000Z"
+    },
+    {
+      "title": "Alibaba releases open Qwen4 model with million-token context and local builds",
+      "url": "https://superpowerdaily.com/posts/alibaba-releases-open-qwen4-model-with-million-token-context-and-local-builds",
+      "source": "Superpower Daily",
+      "summary": "The Apache 2.0 release offers downloadable weights and inexpensive API access. Independent testing shows better task economics than its dense predecessor, but not uniformly better performance.",
+      "category": "ai_tools",
+      "tags": [
+        "model_release",
+        "evaluation",
+        "api_update",
+        "open_source"
       ],
-      "importance": 0.5599999999999999,
-      "date": "2026-05-24T18:00:25.659Z",
-      "summary": null,
-      "category": "ai_research"
+      "importance": 0.7999999999999999,
+      "date": "2026-12-04T19:59:51.000Z"
+    },
+    {
+      "title": "Inside Ode with Anthropic's $1.5B AI Services Bet | Eddie Siegel & Hugh Wimberly",
+      "url": "https://latent.space/p/inside-ode-with-anthropic-s-1-5b-ai-services-bet-eddie-siegel-hugh-wimberly/",
+      "source": "Latent Space",
+      "summary": "What happens when code gets cheap, their approach to picking projects, keeping teams small, and pricing the work.",
+      "category": "ai_research",
+      "tags": [
+        "research_paper",
+        "pricing_change"
+      ],
+      "importance": 0.64,
+      "date": "2026-12-04T19:48:56.000Z"
     }
   ]
 }
