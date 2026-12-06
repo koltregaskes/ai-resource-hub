@@ -25,7 +25,7 @@ function escapeCell(value: unknown): string {
     .replace(/\r?\n/g, '<br>');
 }
 
-function markdownTable(headers: string[], rows: string[][]): string {
+function markdownTable(headers: string[], rows: ReadonlyArray<ReadonlyArray<string | null>>): string {
   const headerLine = `| ${headers.map(escapeCell).join(' | ')} |`;
   const separatorLine = `| ${headers.map(() => '---').join(' | ')} |`;
   const body = rows.map((row) => `| ${row.map(escapeCell).join(' | ')} |`).join('\n');
@@ -282,7 +282,7 @@ function buildReleasesDoc(generatedAt: string): string {
   const table = markdownTable(
     ['Date', 'Model', 'Provider', 'Status', 'Priority', 'Editor state', 'Benchmarks', 'Stories', 'Official'],
     releases.map((release) => [
-      release.releaseDateLabel,
+      release.releaseDateLabel ?? 'Date undisclosed',
       release.modelName,
       release.providerName,
       release.status,
@@ -316,7 +316,7 @@ function buildProviderCoverageDoc(generatedAt: string): string {
   const latestReleaseByProvider = new Map<string, typeof modelReleaseDesk.releases[number]>();
   for (const release of modelReleaseDesk.releases) {
     const current = latestReleaseByProvider.get(release.providerId);
-    if (!current || release.releaseDate > current.releaseDate) {
+    if (!current || (release.releaseDate ?? '') > (current.releaseDate ?? '')) {
       latestReleaseByProvider.set(release.providerId, release);
     }
   }
