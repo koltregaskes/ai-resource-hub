@@ -475,6 +475,7 @@ const tableLinks = [
 
           {dataPulse.length > 0 && <div class="airh-strip-card">
             <h2>Data timestamps</h2>
+            <p>Hourly collection attempts do not prove fresh measurements. Check each source and its observation date; cached or failed collections retain the original dates.</p>
             {dataPulse.map((lane) => (
               <p class="airh-pulse-row" data-airh-tip={lane.note}>
                 <strong><time datetime={lane.updatedAt}>{pulseDate.format(new Date(lane.updatedAt))}</time></strong>
