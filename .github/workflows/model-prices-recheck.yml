@@ -53,14 +53,29 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           body="$RUNNER_TEMP/model-price-review.md"
-          [[ -s "$body" ]] || exit 0
+          test -f "$body"
           title="Official price list: rows need review"
           issues=$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/issues?state=all&per_page=100")
-          issue=$(jq -r --arg title "$title" '
+          match=$(jq -c --arg title "$title" '
             flatten | map(select(.title == $title and (has("pull_request") | not)))
-            | sort_by(.number) | first | .number // empty
+            | sort_by(.number) | first // {}
           ' <<< "$issues")
-          if [[ -n "$issue" ]]; then
+          issue=$(jq -r '.number // empty' <<< "$match")
+          if [[ ! -s "$body" ]]; then
+            if [[ $(jq -r '.state // empty' <<< "$match") == open ]]; then
+              comment=$(jq -er '
+                .lastRunAt[:10] as $date
+                | if .rowsFailed > 0 then
+                    "No rows need review as of \($date). \(.rowsFailed) rows could not be confirmed."
+                  elif .rowsSkipped > 0 then
+                    "All active rows confirmed on \($date)."
+                  else
+                    "All rows confirmed on \($date)."
+                  end
+              ' public/data/model-prices-freshness.json)
+              gh issue close "$issue" --repo "$GITHUB_REPOSITORY" --reason completed --comment "$comment"
+            fi
+          elif [[ -n "$issue" ]]; then
             gh api --method PATCH "repos/$GITHUB_REPOSITORY/issues/$issue" \
               -f state=open -F "body=@$body" --jq .html_url
           else
