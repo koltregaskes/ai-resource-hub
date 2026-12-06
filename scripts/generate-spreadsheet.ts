@@ -14,7 +14,7 @@ import Database from 'better-sqlite3';
 import fs from 'node:fs';
 import path from 'node:path';
 import { getAiResourceHubSqlitePath } from './sqlite-path';
-import { isPubliclyVerifiedModel } from '../src/data/model-verification';
+import { isPubliclyVerifiedModel, type ModelVerification } from '../src/data/model-verification';
 import { isBlockedSource } from '../src/data/source-policy';
 import { assessBenchmarkProvenance } from '../src/data/benchmark-provenance';
 import {
@@ -43,6 +43,7 @@ interface ModelRow {
   pricing_source?: string | null;
   pricing_updated?: string | null;
   notes?: string | null;
+  model_verification?: ModelVerification;
 }
 
 interface BenchmarkScoreRow {
@@ -82,7 +83,7 @@ function publicStatus(status: unknown): string {
   return String(status ?? 'active').toLowerCase();
 }
 
-function isPublicModel(model: Pick<ModelRow, 'status' | 'notes'>): boolean {
+function isPublicModel(model: ModelRow): boolean {
   return isPubliclyVerifiedModel(model);
 }
 
@@ -139,9 +140,17 @@ function readSqliteSource(): SpreadsheetSource | null {
       )
     `).all() as SpeedRow[];
 
+    const verifiedModels = new Map(readCacheArray<ModelRow>('models')
+      .filter(model => model.model_verification)
+      .map(model => [model.id, model]));
     return {
       label: `SQLite (${dbPath})`,
-      models: models.filter(isPublicModel),
+      models: models.map(model => {
+        const verified = verifiedModels.get(model.id);
+        return verified && verified.provider_id === model.provider_id
+          ? { ...model, notes: verified.notes, model_verification: verified.model_verification }
+          : model;
+      }).filter(isPublicModel),
       benchmarkScores,
       speedData,
       close: () => db.close(),

@@ -3,9 +3,9 @@ import { serializeJsonLd } from '../../lib/json-ld';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Tooltip from '../../components/Tooltip.astro';
 import LLMComparisonTable from '../../components/LLMComparisonTable';
-import { getLLMModels } from '../../data/llm-models';
+import { getLLMModelsFromDB, getRankableModelsByCategory } from '../../db/pg-cache';
 
-const models = getLLMModels();
+const models = getLLMModelsFromDB(getRankableModelsByCategory('llm'));
 const rawBase = import.meta.env.BASE_URL;
 const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
 const lastUpdated = new Date().toLocaleDateString('en-GB', {

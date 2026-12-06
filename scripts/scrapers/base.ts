@@ -61,7 +61,7 @@ export function upsertModels(db: Database.Database, models: ScrapedModel[]): num
         ELSE models.modality
       END,
       api_available = excluded.api_available,
-      notes = COALESCE(excluded.notes, models.notes),
+      -- Discovery notes describe new rows only. Preserve existing review notes on conflict.
       category = COALESCE(excluded.category, models.category),
       status = CASE
         WHEN models.status = 'retired' THEN models.status

@@ -1,3 +1,4 @@
+import type { ModelVerification } from '../data/model-verification';
 import { applyModelFieldEvidence } from '../../scripts/lib/public-model-fields';
 /**
  * Database query functions for The AI Resource Hub.
@@ -295,6 +296,7 @@ export interface CategoryModel {
 }
 
 type CompatModel = DBModelDetail & CategoryModel & {
+  model_verification?: ModelVerification;
   provider_name: string;
   provider_colour: string;
   provider_website: string | null;

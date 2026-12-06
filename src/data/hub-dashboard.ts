@@ -1,3 +1,5 @@
+import type { ModelVerification } from './model-verification';
+import { getRankableModelsByCategory } from '../db/pg-cache';
 import { loadNewsItems } from './news-digests';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -11,7 +13,6 @@ import {
   getBenchmarkScores,
   getLastScrapeTime,
   getLLMModelsFromDB,
-  getPublicModelsByCategory,
   getRecentModels,
 } from '../db/queries';
 
@@ -83,8 +84,9 @@ export interface MetaLeaderboardEntry {
   latestMeasurementAt: string | null;
   coverageRatio: number;
   bestFor: string;
-  inputPrice: number;
-  outputPrice: number;
+  modelVerification: ModelVerification | null;
+  inputPrice: number | null;
+  outputPrice: number | null;
   contextWindow: number;
   speed: number;
   valueScore: number;
@@ -101,8 +103,8 @@ export interface FrontierNowEntry {
   providerColour: string;
   status: string;
   released: string | null;
-  inputPrice: number;
-  outputPrice: number;
+  inputPrice: number | null;
+  outputPrice: number | null;
   contextWindow: number;
   speed: number;
   qualityScore: null;
@@ -447,7 +449,7 @@ function getFrontierEvidence(
 export const MIN_EVALUATED_BENCHMARKS = 2;
 
 export function getMetaLeaderboard(limit = 10): MetaLeaderboardEntry[] {
-  const models = getPublicModelsByCategory('llm');
+  const models = getRankableModelsByCategory('llm');
   const benchmarks = getBenchmarks().filter((benchmark) => toNumber(benchmark.weight) > 0);
   const benchmarkScores = getBenchmarkScores().filter((row) => row.model_category === 'llm');
   const benchmarkMap = new Map(benchmarks.map((benchmark) => [benchmark.id, benchmark]));
@@ -512,11 +514,13 @@ export function getMetaLeaderboard(limit = 10): MetaLeaderboardEntry[] {
         latestMeasurementAt: datesComplete ? measurements.at(-1) ?? null : null,
         coverageRatio: Number(coverageRatio.toFixed(3)),
         bestFor: scores.length > 0 ? getBestForLabel(categoryScores) : 'Frontier tracking',
-        inputPrice: toNumber(model.input_price),
-        outputPrice: toNumber(model.output_price),
+        inputPrice: model.input_price,
+        outputPrice: model.output_price,
         contextWindow: toNumber(model.context_window),
         speed: toNumber(model.speed),
+        modelVerification: model.model_verification ?? null,
         valueScore: (() => {
+          if (model.input_price == null || model.output_price == null) return 0;
           const blended = (toNumber(model.input_price) + 3 * toNumber(model.output_price)) / 4;
           return blended > 0 ? Math.round((benchmarkScore / blended) * 10) : 0;
         })(),
@@ -536,7 +540,7 @@ export function getMetaLeaderboard(limit = 10): MetaLeaderboardEntry[] {
 }
 
 export function getFrontierNow(limit = 10): FrontierNowEntry[] {
-  const models = getPublicModelsByCategory('llm');
+  const models = getRankableModelsByCategory('llm');
   const benchmarkScores = getBenchmarkScores().filter((row) => row.model_category === 'llm');
   const scoreCounts = new Map<string, number>();
 
@@ -561,8 +565,8 @@ export function getFrontierNow(limit = 10): FrontierNowEntry[] {
         providerColour: model.provider_colour,
         status: model.status,
         released: model.released || null,
-        inputPrice: toNumber(model.input_price),
-        outputPrice: toNumber(model.output_price),
+        inputPrice: model.input_price,
+        outputPrice: model.output_price,
         contextWindow: toNumber(model.context_window),
         speed: toNumber(model.speed),
         qualityScore: null,

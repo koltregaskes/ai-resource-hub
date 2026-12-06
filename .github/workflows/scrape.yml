@@ -74,12 +74,12 @@ jobs:
       - name: Generate AI milestone export
         run: npm run generate:milestones
 
-      - name: Generate public comparison exports
-        run: npm run generate:spreadsheet
-
-      - name: Generate release desk from official provider feeds and update editorial drafts
+      - name: Verify discovered model identities and generate the release desk
         run: npm run generate:release-desk -- --official-feeds
         timeout-minutes: 1
+
+      - name: Generate public comparison exports
+        run: npm run generate:spreadsheet
 
       - name: Sync news pipeline snapshot
         run: npm run sync:news-pipeline

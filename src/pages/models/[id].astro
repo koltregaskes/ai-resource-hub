@@ -284,6 +284,12 @@ const structuredData = {
         </dl>
       </div>
 
+      {model.model_verification && (
+        <p class="mt-4 text-sm text-(--color-text-muted)">
+          <a class="underline" href={model.model_verification.sourceUrl}>Official model source</a>
+          {' · Checked '}{model.model_verification.checkedAt}
+        </p>
+      )}
       {model.notes && (
         <div class="p-5 rounded-xl bg-(--color-bg-card) border border-(--color-border)">
           <h2 class="text-lg font-semibold text-(--color-text-primary) mb-4">Notes</h2>

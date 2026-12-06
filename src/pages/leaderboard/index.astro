@@ -7,6 +7,13 @@ import { getReliabilityFloorOverview } from '../../data/reliability-floor';
 const rawBase = import.meta.env.BASE_URL;
 const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
 
+function hasPaidPricing<T extends { inputPrice: number | null; outputPrice: number | null }>(
+  model: T, requirePaidOutput = true,
+): model is T & { inputPrice: number; outputPrice: number } {
+  return model.inputPrice !== null && model.inputPrice > 0 && model.outputPrice !== null
+    && (!requirePaidOutput || model.outputPrice > 0);
+}
+
 const frontierNow = getFrontierNow(18);
 const rankedModels = getMetaLeaderboard(250);
 const reliabilityOverview = getReliabilityFloorOverview();
@@ -17,11 +24,11 @@ const reliabilityRows = [
 ].slice(0, 24);
 const topMeta = rankedModels.slice(0, 24);
 const topValue = [...rankedModels]
-  .filter((model) => model.inputPrice > 0 && model.outputPrice > 0)
+  .filter((model) => hasPaidPricing(model))
   .sort((a, b) => b.valueScore - a.valueScore)
   .slice(0, 24);
 const topCheapest = [...rankedModels]
-  .filter((model) => model.inputPrice > 0)
+  .filter((model): model is typeof model & { inputPrice: number; outputPrice: number } => hasPaidPricing(model, false))
   .sort((a, b) => a.inputPrice - b.inputPrice || a.outputPrice - b.outputPrice)
   .slice(0, 24);
 const providerOptions = Array.from(new Set(rankedModels.map((model) => model.provider))).sort((a, b) => a.localeCompare(b));
@@ -40,7 +47,8 @@ function formatContextWindow(tokens: number): string {
   return `${Math.round(tokens / 1_000)}K`;
 }
 
-function formatPricePair(inputPrice: number, outputPrice: number, openSource: boolean): string {
+function formatPricePair(inputPrice: number | null, outputPrice: number | null, openSource: boolean): string {
+  if (inputPrice === null || outputPrice === null) return 'Unverified';
   if (inputPrice === 0 && outputPrice === 0) return openSource ? 'Open / free' : 'Included';
   return `$${inputPrice.toFixed(2)} / $${outputPrice.toFixed(2)}`;
 }
@@ -124,7 +132,7 @@ function formatReleaseDate(value: string | null): string {
                     <span class="font-medium">{model.name}</span>
                   </a>
                   <span class="text-[10px] text-(--color-text-muted)">
-                    {model.provider} / {formatContextWindow(model.contextWindow)} context
+                    {model.provider}{model.contextWindow > 0 && ` / ${formatContextWindow(model.contextWindow)} context`}
                   </span>
                 </td>
                 <td class="py-3 px-4">
@@ -246,7 +254,7 @@ function formatReleaseDate(value: string | null): string {
                     <span class="font-medium">{model.name}</span>
                   </a>
                   <span class="text-[10px] text-(--color-text-muted)">
-                    {model.provider} / {model.bestFor} / {formatContextWindow(model.contextWindow)} context
+                    {model.provider} / {model.bestFor}{model.contextWindow > 0 && ` / ${formatContextWindow(model.contextWindow)} context`}
                   </span>
                 </td>
                 <td class="py-3 px-4 text-right">
@@ -447,7 +455,7 @@ function formatReleaseDate(value: string | null): string {
                     <span class="font-medium">{model.name}</span>
                   </a>
                   <p class="text-[10px] text-(--color-text-muted) mt-1">
-                    {model.provider} / {formatContextWindow(model.contextWindow)} context
+                    {model.provider}{model.contextWindow > 0 && ` / ${formatContextWindow(model.contextWindow)} context`}
                   </p>
                 </td>
                 <td class="py-3 px-3 text-right">

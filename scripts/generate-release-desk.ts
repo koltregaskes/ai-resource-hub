@@ -7,7 +7,8 @@ import { findOfficialRelease, isCalendarDay, isOfficialLabUrl, londonDay, readLa
 import { collectProviderReleaseFeeds } from './lib/provider-release-feeds';
 import { reviewedLabUpdates, reviewedReleaseSources } from './lib/reviewed-release-sources';
 import { loadRoutedNewsCards } from '../src/data/routed-news';
-import { isDiscoveryOnlyModel } from '../src/data/model-verification';
+import { isDiscoveryOnlyModel, type ModelVerification } from '../src/data/model-verification';
+import { verifyDiscoveredModel } from './lib/discovered-model-verification';
 import { assessBenchmarkProvenance } from '../src/data/benchmark-provenance';
 import { findVerifiedBenchmarkScoreEvidence } from './benchmark-score-evidence';
 import { getCatalogModelsById } from './model-catalog';
@@ -41,6 +42,7 @@ type ReleaseModelRow = {
   api_available: boolean | number;
   modality: string;
   notes: string | null;
+  model_verification?: ModelVerification;
   pricing_source: string | null;
   pricing_updated: string | null;
 };
@@ -441,7 +443,8 @@ async function main() {
   const storyCutoff = isoDaysAgo(RELATED_STORY_WINDOW_DAYS, now);
 
   const catalogModels = getCatalogModelsById();
-  const models = readRequiredJsonArray<ReleaseModelRow>(MODEL_CACHE_PATH, 'model')
+  const modelCache = readRequiredJsonArray<ReleaseModelRow>(MODEL_CACHE_PATH, 'model');
+  const models = modelCache
     .filter((model) => (
       model.released && isCalendarDay(model.released) && model.released <= today
       && ['active', 'tracking', 'preview'].includes(model.status)
@@ -511,18 +514,33 @@ async function main() {
     providerAliasMap.set(model.provider_id, current);
   }
 
-  const releases = releaseCandidates.map((rawModel) => {
-    const model = applyModelFieldEvidence(rawModel);
-    const catalogModel = catalogModels.get(model.id);
-    const prior = previousReleases.get(model.id);
+  const officialEvidenceByModel = new Map(models.map(model => {
+    const priorEvidence = previousReleases.get(model.id)?.officialEvidence;
     const reviewedEvidence = reviewedReleaseSources.get(model.id);
     const officialEvidence = reviewedEvidence && reviewedEvidence.date <= today
       && isOfficialLabUrl(model.provider_id, reviewedEvidence.url)
       ? reviewedEvidence
-      : findOfficialRelease(rawModel, [
-        ...(labUpdates[model.provider_id] ?? []), ...(prior?.officialEvidence ? [prior.officialEvidence] : []),
+      : findOfficialRelease(model, [
+        ...(labUpdates[model.provider_id] ?? []),
+        ...(priorEvidence ? [priorEvidence] : []),
       ]);
-    const officialUrl = officialEvidence?.url ?? catalogModel?.officialUrl ?? null;
+    return [model.id, officialEvidence] as const;
+  }));
+  const promotedModels = new Map(modelCache.flatMap(raw => {
+    const model = verifyDiscoveredModel(raw, officialEvidenceByModel.get(raw.id) ?? null, today);
+    if (model === raw) return [];
+    if (!raw.model_verification && model.model_verification) {
+      console.log(`Verified model ${model.id}: ${model.model_verification.sourceUrl} (checked ${model.model_verification.checkedAt})`);
+    }
+    return [[model.id, model] as const];
+  }));
+
+  const releases = releaseCandidates.map((rawModel) => {
+    const model = applyModelFieldEvidence(promotedModels.get(rawModel.id) ?? rawModel);
+    const catalogModel = catalogModels.get(model.id);
+    const prior = previousReleases.get(model.id);
+    const officialEvidence = officialEvidenceByModel.get(model.id) ?? null;
+    const officialUrl = officialEvidence?.url ?? model.model_verification?.sourceUrl ?? catalogModel?.officialUrl ?? null;
     const releaseDate = officialEvidence?.date ?? rawModel.released;
     const firstSeen = prior?.firstSeen ?? (prior && previousDay && isCalendarDay(previousDay)
       ? previousDay : today);
@@ -703,6 +721,13 @@ async function main() {
     'utf8',
   );
   fs.writeFileSync(PUBLIC_JSON_PATH, JSON.stringify(releaseDesk, null, 2), 'utf8');
+  if (promotedModels.size > 0) {
+    const modelCacheTempPath = MODEL_CACHE_PATH + '.tmp';
+    fs.writeFileSync(modelCacheTempPath, JSON.stringify(
+      modelCache.map(model => promotedModels.get(model.id) ?? model), null, 2,
+    ), 'utf8');
+    fs.renameSync(modelCacheTempPath, MODEL_CACHE_PATH);
+  }
 
   for (const release of process.argv.includes('--public-only') ? [] : releases) {
     const markdown = buildDraftMarkdown({

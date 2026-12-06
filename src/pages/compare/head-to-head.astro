@@ -1,12 +1,13 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getPublicModelsByCategory, getModelBenchmarks, getBenchmarks } from '../../db/queries';
+import { getModelBenchmarks, getBenchmarks } from '../../db/queries';
+import { getRankableModelsByCategory } from '../../db/pg-cache';
 import { getMetaLeaderboard } from '../../data/hub-dashboard';
 
 const rawBase = import.meta.env.BASE_URL;
 const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
 
-const models = getPublicModelsByCategory('llm');
+const models = getRankableModelsByCategory('llm');
 const allBenchmarks = getBenchmarks();
 const evaluatedByModel = new Map(getMetaLeaderboard(250).map((entry) => [entry.id, entry]));
 
@@ -27,19 +28,19 @@ const safeJson = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u003
 const modelsJSON = safeJson(models.map(m => ({
   id: m.id,
   name: m.name,
-  provider: m.provider,
-  colour: m.providerColour,
-  inputPrice: m.inputPrice,
-  outputPrice: m.outputPrice,
-  contextWindow: m.contextWindow,
-  maxOutput: m.maxOutput,
+  provider: m.provider_name,
+  colour: m.provider_colour,
+  inputPrice: m.input_price,
+  outputPrice: m.output_price,
+  contextWindow: m.context_window,
+  maxOutput: m.max_output,
   speed: m.speed,
   evaluatedComposite: evaluatedByModel.get(m.id)?.metaScore ?? null,
   released: m.released,
   status: m.status,
-  openSource: m.openSource,
+  openSource: Boolean(m.open_source),
   modality: m.modality,
-  apiAvailable: m.apiAvailable,
+  apiAvailable: Boolean(m.api_available),
   notes: m.notes || '',
 })));
 
@@ -315,7 +316,8 @@ const baseJSON = safeJson(base);
           case 'provider':
             return a.provider.localeCompare(b.provider) || a.name.localeCompare(b.name);
           case 'price':
-            return a.inputPrice - b.inputPrice || a.outputPrice - b.outputPrice || a.name.localeCompare(b.name);
+            return (a.inputPrice ?? Infinity) - (b.inputPrice ?? Infinity)
+              || (a.outputPrice ?? Infinity) - (b.outputPrice ?? Infinity) || a.name.localeCompare(b.name);
           case 'recent':
             return (b.released || '').localeCompare(a.released || '') || a.name.localeCompare(b.name);
           case 'quality':
@@ -374,7 +376,7 @@ const baseJSON = safeJson(base);
         return findModelsByPartial(names);
       },
       value: () => {
-        const sorted = [...models].filter(m => m.inputPrice > 0 && isEvaluatedModel(m)).sort((a, b) => {
+        const sorted = [...models].filter(m => m.inputPrice > 0 && blendedPrice(m) !== null && isEvaluatedModel(m)).sort((a, b) => {
           const va = a.evaluatedComposite / ((a.inputPrice + 3 * a.outputPrice) / 4);
           const vb = b.evaluatedComposite / ((b.inputPrice + 3 * b.outputPrice) / 4);
           return vb - va;
@@ -382,7 +384,7 @@ const baseJSON = safeJson(base);
         return sorted.slice(0, 4).map(m => m.id);
       },
       budget: () => {
-        const sorted = [...models].filter(m => m.inputPrice > 0).sort((a, b) => a.inputPrice - b.inputPrice);
+        const sorted = [...models].filter(m => m.inputPrice > 0 && blendedPrice(m) !== null).sort((a, b) => a.inputPrice - b.inputPrice);
         return sorted.slice(0, 4).map(m => m.id);
       },
       coding: () => {
@@ -428,6 +430,7 @@ const baseJSON = safeJson(base);
     selects.forEach(sel => sel.addEventListener('change', updateComparison));
 
     function formatPrice(p) {
+      if (p == null) return 'Unverified';
       if (p === 0) return 'Free';
       if (p < 0.01) return '$' + p.toFixed(4);
       if (p < 1) return '$' + p.toFixed(3);
@@ -435,6 +438,7 @@ const baseJSON = safeJson(base);
     }
 
     function formatTokens(n) {
+      if (!n) return '—';
       if (n >= 1000000) return (n / 1000000).toFixed(n % 1000000 === 0 ? 0 : 1) + 'M';
       if (n >= 1000) return (n / 1000).toFixed(n % 1000 === 0 ? 0 : 1) + 'K';
       return n.toString();
@@ -474,11 +478,16 @@ const baseJSON = safeJson(base);
       return values.map(v => v === best && v > 0 ? 'text-(--color-accent) font-bold' : '');
     }
 
+    function blendedPrice(model) {
+      if (model.inputPrice == null || model.outputPrice == null) return null;
+      return (model.inputPrice + 3 * model.outputPrice) / 4;
+    }
+
     function renderOverviewCards(selected) {
       const container = document.getElementById('overview-cards');
       container.style.gridTemplateColumns = `repeat(${selected.length}, 1fr)`;
       container.innerHTML = selected.map(m => {
-        const blended = (m.inputPrice + 3 * m.outputPrice) / 4;
+        const blended = blendedPrice(m);
         const evaluated = isEvaluatedModel(m);
         const status = getStatusLabel(m);
         const value = blended > 0 && evaluated ? ((m.evaluatedComposite / blended) * 10).toFixed(1) : '&mdash;';
@@ -516,8 +525,8 @@ const baseJSON = safeJson(base);
 
       const inputPrices = selected.map(m => m.inputPrice);
       const outputPrices = selected.map(m => m.outputPrice);
-      const blended = selected.map(m => (m.inputPrice + 3 * m.outputPrice) / 4);
-      const daily1k = selected.map(m => ((m.inputPrice * 2000 + m.outputPrice * 1000) / 1000000) * 1000);
+      const blended = selected.map(blendedPrice);
+      const daily1k = selected.map(m => blendedPrice(m) === null ? null : 2 * m.inputPrice + m.outputPrice);
 
       const inputBest = bestCell(inputPrices, false);
       const outputBest = bestCell(outputPrices, false);
@@ -558,7 +567,7 @@ const baseJSON = safeJson(base);
         ['Evaluated Composite', selected.map((m, i) => isEvaluatedModel(m) ? `<span class="${compositeBest[i]}">${m.evaluatedComposite}/100</span>` : '<span class="text-(--color-text-muted)">Awaiting evidence</span>')],
         ['Open Source', selected.map(m => m.openSource ? '<span class="text-green-400">Yes</span>' : '<span class="text-(--color-text-muted)">No</span>')],
         ['API Available', selected.map(m => m.apiAvailable ? '<span class="text-green-400">Yes</span>' : '<span class="text-(--color-text-muted)">No</span>')],
-        ['Modality', selected.map(m => `<span class="text-xs">${m.modality}</span>`)],
+        ['Modality', selected.map(m => `<span class="text-xs">${m.modality ?? 'Unverified'}</span>`)],
         ['Status', selected.map(m => `<span class="text-xs capitalize">${getStatusLabel(m) || 'active'}</span>`)],
         ['Released', selected.map(m => m.released ? `<span class="text-xs">${new Date(m.released).toLocaleDateString('en-GB', { month: 'short', year: 'numeric' })}</span>` : '<span class="text-(--color-text-muted)">—</span>')],
       ];
@@ -672,12 +681,12 @@ const baseJSON = safeJson(base);
       const evaluated = selected.filter((model) => isEvaluatedModel(model));
       const pending = selected.filter((model) => !isEvaluatedModel(model));
       const sorted = [...evaluated].sort((a, b) => b.evaluatedComposite - a.evaluatedComposite);
-      const cheapest = [...selected].filter(m => m.inputPrice > 0).sort((a, b) => {
+      const cheapest = [...selected].filter(m => m.inputPrice > 0 && blendedPrice(m) !== null).sort((a, b) => {
         const ba = (a.inputPrice + 3 * a.outputPrice) / 4;
         const bb = (b.inputPrice + 3 * b.outputPrice) / 4;
         return ba - bb;
       });
-      const bestValue = [...evaluated].filter(m => m.inputPrice > 0).sort((a, b) => {
+      const bestValue = [...evaluated].filter(m => m.inputPrice > 0 && blendedPrice(m) !== null).sort((a, b) => {
         const va = a.evaluatedComposite / ((a.inputPrice + 3 * a.outputPrice) / 4);
         const vb = b.evaluatedComposite / ((b.inputPrice + 3 * b.outputPrice) / 4);
         return vb - va;

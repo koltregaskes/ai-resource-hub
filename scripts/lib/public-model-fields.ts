@@ -1,4 +1,4 @@
-import { isDiscoveryOnlyModel } from '../../src/data/model-verification';
+import { isDiscoveryOnlyModel, type ModelVerification } from '../../src/data/model-verification';
 import { getCatalogModelsById } from '../model-catalog';
 import { getModelFieldReview } from './model-field-reviews';
 
@@ -14,14 +14,16 @@ type FieldState = 'verified' | 'unverified';
 
 // Raw caches remain evidence for remediation. Apply this at public boundaries,
 // before deriving prose, flags, comparisons or machine-readable exports.
-export function applyModelFieldEvidence<T extends { id: string; notes?: string | null }>(model: T): T & { field_states: Record<string, FieldState> } {
+export function applyModelFieldEvidence<T extends { id: string; notes?: string | null; model_verification?: ModelVerification }>(model: T): T & { field_states: Record<string, FieldState> } {
   const result = { ...model, field_states: {} as Record<string, FieldState> };
   const values = result as Record<string, unknown>;
   const review = getModelFieldReview(model.id);
   const entry = catalog.get(model.id);
+  const identityOnly = !entry && Boolean(model.model_verification);
   for (const [field, column] of Object.entries(fieldNames)) {
     const evidence = review?.fields[field];
-    if (!entry && !review && isDiscoveryOnlyModel(model)) {
+    if (!entry && !review && (isDiscoveryOnlyModel(model)
+      || (identityOnly && !['released', 'status', 'category'].includes(field)))) {
       values[column] = null;
       result.field_states[column] = 'unverified';
       continue;
@@ -45,7 +47,7 @@ export function applyModelFieldEvidence<T extends { id: string; notes?: string |
     result.field_states.input_price = 'verified';
     result.field_states.output_price = 'verified';
   }
-  if (((entry || review) && !entry?.officialPricing) || entry?.pricingConditions || (!entry && isDiscoveryOnlyModel(model))) {
+  if (((entry || review) && !entry?.officialPricing) || entry?.pricingConditions || (identityOnly || (!entry && isDiscoveryOnlyModel(model)))) {
     for (const column of ['input_price', 'output_price', 'cached_input_price']) {
       values[column] = null;
       result.field_states[column] = 'unverified';

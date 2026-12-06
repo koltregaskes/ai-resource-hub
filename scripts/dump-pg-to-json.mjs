@@ -163,10 +163,10 @@ function writeDailyPriceHistory(rows) {
   return writeRows('price_history', dailyRows);
 }
 
-function dumpSqlite(name, query, params = []) {
+function dumpSqlite(name, query, params = [], transform = (rows) => rows) {
   try {
     const rows = sqlite.prepare(query).all(...params);
-    return writeRows(name, rows);
+    return writeRows(name, transform(rows));
   } catch (error) {
     console.warn(`  Failed to dump ${name} from SQLite: ${error instanceof Error ? error.message : String(error)}`);
     return preserveOrWriteEmpty(name);
@@ -195,7 +195,7 @@ async function dumpPostgres(client, name, query, transform = (rows) => rows) {
   try {
     const res = await client.query(query);
     const rows = transform(res.rows);
-    return writeRows(name, rows);
+    return writeRows(name, transform(rows));
   } catch (error) {
     console.warn(`  Failed to dump ${name} from shared Postgres: ${error instanceof Error ? error.message : String(error)}`);
     return preserveOrWriteEmpty(name);
@@ -223,6 +223,13 @@ dumpSqlite('providers', `
   FROM providers
   ORDER BY name
 `);
+// The hourly SQLite baseline is recreated each run. Carry forward verified
+// identities only when the discovered row still belongs to the same provider.
+const priorModelVerifications = new Map(
+  loadExistingCacheRows('models').reverse()
+    .filter(row => row.model_verification)
+    .map(row => [row.id, row]),
+);
 dumpSqlite('models', `
   SELECT
     m.*,
@@ -234,7 +241,12 @@ dumpSqlite('models', `
   FROM models m
   JOIN providers p ON m.provider_id = p.id
   ORDER BY (m.quality_score IS NULL), m.quality_score DESC, m.name
-`);
+`, [], (rows) => rows.map(row => {
+  const prior = priorModelVerifications.get(row.id);
+  return prior?.provider_id === row.provider_id
+    ? { ...row, model_verification: prior.model_verification }
+    : row;
+}));
 dumpSqlite('benchmarks', 'SELECT * FROM benchmarks ORDER BY category, name');
 dumpSqlite('benchmark_scores', `
   SELECT

@@ -23,6 +23,11 @@ export interface LLMModel {
   notes?: string;
 }
 
+export type LLMComparisonModel = Omit<LLMModel, 'inputPrice' | 'outputPrice'> & {
+  inputPrice: number | null;
+  outputPrice: number | null;
+};
+
 export type SortField = keyof Pick<
   LLMModel,
   'name' | 'provider' | 'inputPrice' | 'outputPrice' | 'contextWindow' | 'speed' | 'qualityScore' | 'valueScore'

@@ -95,7 +95,8 @@ const evaluatedById = new Map(evaluatedModels.map((model) => [model.id, model]))
 
 // Price-to-benchmark scatter data. Unevaluated models are deliberately excluded.
 const safeJson = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u003c');
-const scatterData = safeJson(evaluatedModels.filter(m => m.inputPrice > 0).map(m => ({
+const scatterData = safeJson(evaluatedModels.filter((m): m is typeof m & { inputPrice: number; outputPrice: number } =>
+  m.inputPrice !== null && m.inputPrice > 0 && m.outputPrice !== null).map(m => ({
   name: m.name,
   provider: m.provider,
   colour: m.providerColour,
