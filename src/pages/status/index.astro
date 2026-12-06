@@ -117,10 +117,10 @@ function componentStatusClasses(status: string): string {
 }
 
 function formatUkTime(value: string | null): string {
-  if (!value) return 'Not yet generated';
+  if (!value) return null;
 
   const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return 'Unknown';
+  if (Number.isNaN(date.getTime())) return null;
 
   return `${date.toLocaleString('en-GB', {
     day: '2-digit',
@@ -133,20 +133,6 @@ function formatUkTime(value: string | null): string {
   })} UK`;
 }
 
-function formatIncidentTime(value: string | null): string {
-  if (!value) return 'Time unavailable';
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return 'Time unavailable';
-  return date.toLocaleString('en-GB', {
-    day: '2-digit',
-    month: 'short',
-    hour: '2-digit',
-    minute: '2-digit',
-    timeZone: 'Europe/London',
-    hour12: false,
-  });
-}
-
 function getProviderHref(provider: ProviderStatusEntry): string | null {
   return provider.providerId ? `${base}labs/${provider.providerId}/` : null;
 }
@@ -154,7 +140,7 @@ function getProviderHref(provider: ProviderStatusEntry): string | null {
 
 <BaseLayout
   title="AI Provider Status Dashboard - The AI Resource Hub"
-  description="Live AI provider status overview with official feeds, recent incidents, and direct links to the main lab status pages."
+  description="Dated service status and incident summaries with links to official AI provider status pages."
 >
   <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
     <nav class="text-xs text-(--color-text-muted) mb-4" aria-label="Breadcrumb">
@@ -171,73 +157,42 @@ function getProviderHref(provider: ProviderStatusEntry): string | null {
           <div class="max-w-3xl">
             <p class="text-[11px] uppercase tracking-[0.3em] text-orange-200/70 mb-3">AI Operations Board</p>
             <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black text-white leading-[1.02] mb-4">
-              One place to check whether the major AI labs are up, degraded, or having a bad day.
+              AI provider status
             </h1>
             <p class="text-sm sm:text-base text-slate-300 max-w-2xl leading-relaxed">
-              This page combines official status APIs, official incident feeds, and official status pages into one board. Where a provider blocks automation, we keep the official link and do not guess.
+              See what providers reported when the Hub last checked. Follow their official status pages for current incidents and service updates.
             </p>
           </div>
-          <div class="lg:text-right">
+          {snapshot.generatedAt && formatUkTime(snapshot.generatedAt) && <div class="lg:text-right">
             <div class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-slate-300">
               <span class="h-2 w-2 rounded-full bg-orange-300"></span>
-              Snapshot refreshed {formatUkTime(snapshot.generatedAt)}
+              Snapshot taken <time datetime={snapshot.generatedAt}>{formatUkTime(snapshot.generatedAt)}</time>
             </div>
-            <p class="mt-3 text-xs text-slate-400 max-w-xs lg:ml-auto">
-              Target cadence: hourly on the full refresh workflow, with manual provider-status reruns available if needed.
-            </p>
-          </div>
+          </div>}
         </div>
 
-        <div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4 mt-8">
+        {monitoredProviders.length > 0 && <div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4 mt-8">
           <div class="rounded-2xl border border-white/10 bg-white/[0.04] p-4 backdrop-blur-sm">
             <p class="text-[11px] uppercase tracking-[0.26em] text-slate-400 mb-2">Monitored Labs</p>
             <div class="text-3xl font-black text-white">{monitoredProviders.length}</div>
-            <p class="text-xs text-slate-400 mt-2">Live summaries from official sources only.</p>
+            <p class="text-xs text-slate-400 mt-2">Providers included in this snapshot.</p>
           </div>
           <div class="rounded-2xl border border-white/10 bg-white/[0.04] p-4 backdrop-blur-sm">
-            <p class="text-[11px] uppercase tracking-[0.26em] text-slate-400 mb-2">Active Incidents</p>
+            <p class="text-[11px] uppercase tracking-[0.26em] text-slate-400 mb-2">Open at last check</p>
             <div class="text-3xl font-black text-white">{totalActiveIncidents}</div>
-            <p class="text-xs text-slate-400 mt-2">Open incidents visible in the current snapshot.</p>
+            <p class="text-xs text-slate-400 mt-2">Incidents the providers reported as open.</p>
           </div>
           <div class="rounded-2xl border border-white/10 bg-white/[0.04] p-4 backdrop-blur-sm">
-            <p class="text-[11px] uppercase tracking-[0.26em] text-slate-400 mb-2">Impacted Labs</p>
+            <p class="text-[11px] uppercase tracking-[0.26em] text-slate-400 mb-2">Labs reporting issues</p>
             <div class="text-3xl font-black text-white">{impactedProviders}</div>
-            <p class="text-xs text-slate-400 mt-2">Providers not currently reporting a fully operational state.</p>
+            <p class="text-xs text-slate-400 mt-2">Providers reporting an issue or maintenance at the last check.</p>
           </div>
           <div class="rounded-2xl border border-white/10 bg-white/[0.04] p-4 backdrop-blur-sm">
             <p class="text-[11px] uppercase tracking-[0.26em] text-slate-400 mb-2">Direct Link Only</p>
             <div class="text-3xl font-black text-white">{linkOnlyProviders.length}</div>
             <p class="text-xs text-slate-400 mt-2">Providers whose current status is available from their official pages.</p>
           </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="grid gap-4 lg:grid-cols-[minmax(0,2.2fr)_minmax(18rem,0.95fr)] mb-10">
-      <div class="rounded-3xl border border-(--color-border) bg-(--color-bg-card) p-6">
-        <div class="flex items-center justify-between gap-4 mb-4">
-          <div>
-            <p class="text-[11px] uppercase tracking-[0.28em] text-(--color-text-muted) mb-2">Live Monitors</p>
-            <h2 class="text-2xl font-black text-(--color-text-primary)">Official signals, aggregated carefully</h2>
-          </div>
-          <span class="rounded-full border border-white/10 bg-(--color-bg-tertiary) px-3 py-1 text-xs text-(--color-text-secondary)">
-            {monitoredProviders.length} monitored providers
-          </span>
-        </div>
-        <p class="text-sm text-(--color-text-secondary) max-w-3xl">
-          We prefer official JSON APIs and official feeds. If a provider only exposes a public status page, we use the page headline at a low cadence. If the provider blocks automation entirely, we keep a direct link instead of pretending we have live telemetry.
-        </p>
-      </div>
-
-      <div class="rounded-3xl border border-orange-500/20 bg-orange-500/[0.06] p-6">
-        <p class="text-[11px] uppercase tracking-[0.28em] text-orange-200/80 mb-2">Collection Policy</p>
-        <h2 class="text-lg font-black text-white mb-3">Status data should stay boring and trustworthy.</h2>
-        <ul class="space-y-2 text-sm text-orange-50/85">
-          <li>Official API when available.</li>
-          <li>Official RSS or Atom feed when available.</li>
-          <li>Official status page headline only when that is the stable public source.</li>
-          <li>Direct links only when automation is blocked.</li>
-        </ul>
+        </div>}
       </div>
     </div>
 
@@ -246,7 +201,7 @@ function getProviderHref(provider: ProviderStatusEntry): string | null {
         {monitoredProviders.map((provider) => {
           const providerHref = getProviderHref(provider);
           const incidents = provider.activeIncidents.length > 0 ? provider.activeIncidents : provider.recentIncidents;
-          const incidentLabel = provider.activeIncidents.length > 0 ? 'Active incidents' : 'Latest incident notes';
+          const incidentLabel = provider.activeIncidents.length > 0 ? 'Open incidents at last check' : 'Recent incident reports';
 
           return (
             <article class="rounded-[26px] border border-(--color-border) bg-(--color-bg-card) p-5 shadow-[0_16px_48px_rgba(0,0,0,0.18)]">
@@ -268,10 +223,10 @@ function getProviderHref(provider: ProviderStatusEntry): string | null {
                   <div class="uppercase tracking-[0.18em] mb-1">Source</div>
                   <div class="text-(--color-text-secondary)">{provider.sourceLabel}</div>
                 </div>
-                <div class="rounded-2xl border border-(--color-border) bg-(--color-bg-tertiary) px-3 py-3">
+                {provider.lastCheckedAt && formatUkTime(provider.lastCheckedAt) && <div class="rounded-2xl border border-(--color-border) bg-(--color-bg-tertiary) px-3 py-3">
                   <div class="uppercase tracking-[0.18em] mb-1">Last checked</div>
-                  <div class="text-(--color-text-secondary)">{formatUkTime(provider.lastCheckedAt)}</div>
-                </div>
+                  <time class="text-(--color-text-secondary)" datetime={provider.lastCheckedAt}>{formatUkTime(provider.lastCheckedAt)}</time>
+                </div>}
               </div>
 
               {provider.components.length > 0 && (
@@ -295,21 +250,20 @@ function getProviderHref(provider: ProviderStatusEntry): string | null {
                       <div class="border-b border-(--color-border)/70 pb-3 last:border-b-0 last:pb-0">
                         <div class="flex items-start justify-between gap-3">
                           <div class="min-w-0">
-                            <p class="text-sm font-semibold text-(--color-text-primary)">{incident.title}</p>
-                            {incident.summary && (
-                              <p class="text-xs text-(--color-text-secondary) mt-1">{incident.summary}</p>
-                            )}
+                            {incident.url
+                              ? <a class="text-sm font-semibold text-(--color-accent) underline" href={incident.url}>{incident.title}</a>
+                              : <p class="text-sm font-semibold text-(--color-text-primary)">{incident.title}</p>}
                           </div>
-                          <span class="shrink-0 text-[11px] text-(--color-text-muted)">{formatIncidentTime(incident.updatedAt || incident.startedAt)}</span>
+                          {(incident.updatedAt || incident.startedAt) && formatUkTime(incident.updatedAt || incident.startedAt) && (
+                            <time datetime={incident.updatedAt || incident.startedAt} class="text-right text-[11px] text-(--color-text-muted)">
+                              {formatUkTime(incident.updatedAt || incident.startedAt)}
+                            </time>
+                          )}
                         </div>
                       </div>
                     ))}
                   </div>
                 </div>
-              )}
-
-              {provider.notes && (
-                <p class="text-xs text-(--color-text-muted) mb-4">{provider.notes}</p>
               )}
 
               <div class="flex flex-wrap items-center gap-3 text-xs">
@@ -393,7 +347,7 @@ function getProviderHref(provider: ProviderStatusEntry): string | null {
         <p class="text-[11px] uppercase tracking-[0.28em] text-(--color-text-muted) mb-2">Official Directory</p>
         <h2 class="text-2xl font-black text-(--color-text-primary)">Tracked providers with known status pages</h2>
         <p class="text-sm text-(--color-text-secondary) mt-2 max-w-3xl">
-          This directory covers the broader site catalog. Not every provider has a public machine-readable status source, but if we know the official page, it is linked here.
+          Use the official pages below for current status across more providers.
         </p>
       </div>
 
@@ -435,7 +389,7 @@ function getProviderHref(provider: ProviderStatusEntry): string | null {
                     {liveEntry ? (
                       <span class={`inline-flex items-center gap-2 rounded-full border px-2.5 py-1 text-[11px] ${statusClasses(liveEntry.overallStatus)}`}>
                         <span class={`h-2 w-2 rounded-full ${dotClasses(liveEntry.overallStatus)}`}></span>
-                        {liveEntry.fetchState === 'live' ? 'Live monitor' : 'Link only'}
+                        {monitoredIds.has(liveEntry.id) ? 'In snapshot' : 'Link only'}
                       </span>
                     ) : (
                       <span class="text-xs text-(--color-text-muted)">Directory only</span>

@@ -5,9 +5,9 @@ const rawBase = import.meta.env.BASE_URL;
 const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
 
 const lanes = [
-  { href: `${base}academy/what-is-ai/`, title: 'Qué es la IA', note: 'Contenido base en inglés mientras completamos más traducciones.' },
-  { href: `${base}academy/how-llms-work/`, title: 'Cómo funcionan los LLM', note: 'Explicación clave para entender tokens, entrenamiento y arquitectura.' },
-  { href: `${base}academy/what-is-a-harness/`, title: 'Qué es un harness', note: 'Importante para degradación, herramientas y calidad real.' },
+  { href: `${base}academy/what-is-ai/`, title: 'Qué es la IA', note: 'Guía en inglés.' },
+  { href: `${base}academy/how-llms-work/`, title: 'Cómo funcionan los LLM', note: 'Guía en inglés sobre tokens, entrenamiento y arquitectura.' },
+  { href: `${base}academy/what-is-a-harness/`, title: 'Qué es un harness', note: 'Guía en inglés sobre las herramientas y el entorno que rodean al modelo.' },
 ];
 ---
 
@@ -38,7 +38,7 @@ const lanes = [
     </nav>
     <h1 class="text-4xl font-extrabold text-(--color-text-primary)">Academia IA</h1>
     <p class="mt-4 max-w-3xl text-lg text-(--color-text-secondary)">
-      Esta capa multilingüe prioriza las páginas educativas más duraderas. El objetivo no es fingir que todo está traducido, sino abrir el aprendizaje en español de forma honesta y mantenible.
+      Explora los fundamentos de la IA con estas guías.
     </p>
     <div class="mt-8 space-y-4">
       {lanes.map((lane) => (

@@ -1,4 +1,5 @@
 ---
+import CatalogueGap from '../../components/CatalogueGap.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getModelsByCategory } from '../../db/queries';
 import { OFFICIAL_TOKEN_TOOLS } from '../../data/token-tools';
@@ -139,7 +140,7 @@ const officialTokenTools = OFFICIAL_TOKEN_TOOLS;
       </div>
     </div>
 
-    <div class="mb-8">
+    {models.length > 0 ? <div class="mb-8" data-token-costs>
       <h2 class="text-lg font-bold text-(--color-text-primary) mb-3">Cost estimates (input side)</h2>
       <p class="text-xs text-(--color-text-muted) mb-3">
         What this text would cost as input tokens across different models. Output tokens are usually billed separately and often cost more.
@@ -177,10 +178,21 @@ const officialTokenTools = OFFICIAL_TOKEN_TOOLS;
               <th class="text-right py-3 px-4 text-(--color-text-muted) font-medium hidden sm:table-cell">x1000 requests</th>
             </tr>
           </thead>
-          <tbody id="cost-table-body"></tbody>
+          <tbody id="cost-table-body">
+            {models.map(model => (
+              <tr class="border-b border-(--color-border)/50">
+                <td class="px-4 py-2">{model.name} · {model.provider}</td>
+                <td class="px-4 py-2 text-right font-mono">${model.inputPrice.toFixed(2)}</td>
+                <td class="px-4 py-2 text-right text-xs">Enter text to estimate</td>
+                <td class="hidden px-4 py-2 text-right text-xs sm:table-cell">Enter text to estimate</td>
+              </tr>
+            ))}
+          </tbody>
         </table>
       </div>
-    </div>
+    </div> : (
+      <CatalogueGap message="we had no input prices for the cost estimator." sourceUrl="https://openai.com/api/pricing/" sourceLabel="OpenAI’s API pricing" />
+    )}
 
     <div class="mb-8">
       <h2 class="text-lg font-bold text-(--color-text-primary) mb-3">Context window check</h2>
@@ -288,7 +300,7 @@ const officialTokenTools = OFFICIAL_TOKEN_TOOLS;
           }
         });
 
-      tbody.innerHTML = filteredModels.map((model) => {
+      if (tbody) tbody.innerHTML = filteredModels.map((model) => {
         const cost = (tokens / 1000000) * model.inputPrice;
         const cost1k = cost * 1000;
         const visibleValue = tokens > 0 ? formatCost(cost) : '-';
@@ -305,7 +317,7 @@ const officialTokenTools = OFFICIAL_TOKEN_TOOLS;
           <td class="py-2 px-4 text-right font-mono text-xs ${tokens > 0 ? 'text-[var(--color-accent)]' : 'text-[var(--color-text-muted)]'}">${visibleValue}</td>
           <td class="py-2 px-4 text-right font-mono text-xs text-[var(--color-text-secondary)] hidden sm:table-cell">${visibleBulkValue}</td>
         </tr>`;
-      }).join('');
+      }).join('') || '<tr><td colspan="4" class="px-4 py-3">No models match these filters. Try another name or lab.</td></tr>';
 
       const checksEl = document.getElementById('context-checks');
       checksEl.innerHTML = contextWindows.map((contextWindow) => {

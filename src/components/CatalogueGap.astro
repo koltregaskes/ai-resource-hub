@@ -1,0 +1,20 @@
+---
+interface Props {
+  message: string;
+  sourceUrl: string;
+  sourceLabel: string;
+}
+
+const { message, sourceUrl, sourceLabel } = Astro.props;
+const catalogueDate = new Intl.DateTimeFormat('en-GB', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'Europe/London',
+}).format(new Date());
+---
+
+<p class="mb-8 rounded-xl border border-(--color-border) bg-(--color-bg-card) p-4 text-sm text-(--color-text-secondary)">
+  In the Hub catalogue on {catalogueDate}, {message}
+  See <a class="text-(--color-accent) underline" href={sourceUrl}>{sourceLabel}</a>.
+</p>

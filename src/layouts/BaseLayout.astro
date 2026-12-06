@@ -232,6 +232,7 @@ const mobileSections = [
     title: 'Benchmarks and prices',
     links: [
       { href: `${base}benchmarks/`, label: 'Benchmark Library' },
+      { href: `${base}model-prices/`, label: 'Official Price List' },
       { href: `${base}calculator/`, label: 'Pricing Calculator' },
       { href: `${base}fastest/`, label: 'Fastest Models' },
       { href: `${base}cheapest/`, label: 'Cheapest Models' },
@@ -261,6 +262,7 @@ const mobileSections = [
       { href: `${base}blog/`, label: 'Blog' },
       { href: `${base}academy/`, label: 'AI Academy' },
       { href: `${base}glossary/`, label: 'Glossary' },
+      { href: `${base}tools/`, label: 'Tool Guide' },
       { href: `${base}quiz/`, label: 'Which AI?' },
       { href: `${base}references/`, label: 'References' },
       { href: `${base}finds/`, label: 'AI Finds' },
@@ -376,16 +378,8 @@ const compactNav = [
 
 function formatTickerTime(value: string): string {
   const parsed = new Date(value);
-  if (Number.isNaN(parsed.getTime())) return 'live';
-
-  const diffHours = Math.floor((Date.now() - parsed.getTime()) / (1000 * 60 * 60));
-  if (diffHours < 1) return 'now';
-  if (diffHours < 24) return `${diffHours}h`;
-
-  const diffDays = Math.floor(diffHours / 24);
-  if (diffDays < 10) return `${diffDays}d`;
-
-  return parsed.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+  if (Number.isNaN(parsed.getTime())) return '';
+  return parsed.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Europe/London' });
 }
 
 const latestActivities = getLatestActivities(10, base);
@@ -404,9 +398,7 @@ const routeSegments = currentPath
 const routeLabel = routeSegments.length > 0
   ? routeSegments.map((segment) => segment.replace(/-/g, ' ')).join(' / ')
   : 'home';
-const routeTemplateTickerItems = globalTickerItems.length > 0
-  ? globalTickerItems
-  : [{ href: `${base}updates/`, time: 'live', title: 'Source pipeline ready', category: 'data' }];
+const routeTemplateTickerItems = globalTickerItems;
 const routeTerminalPath = routeSegments.length > 0 ? `/${routeSegments.join('/')}/` : '/';
 const routeTerminalCommand = routeSegments.length > 0 ? `open ${routeTerminalPath}` : 'home';
 const routeTerminalStatusItems = routeTemplateTickerItems.slice(0, 4);
@@ -790,7 +782,7 @@ const routeTerminalStatusItems = routeTemplateTickerItems.slice(0, 4);
             <div>
               <span>Recent hub activity</span>
               <span>{routeLabel}</span>
-              <span>{routeTemplateTickerItems.length} recent updates</span>
+              {routeTemplateTickerItems.length > 0 && <span>{routeTemplateTickerItems.length} recent updates</span>}
             </div>
           </header>
 
@@ -866,18 +858,18 @@ const routeTerminalStatusItems = routeTemplateTickerItems.slice(0, 4);
             <div class="airh-route-monitor-live">
               <span class="airh-pulse-dot"></span>
               <div>
-                <p>Since you were last here</p>
-                <strong>Just now</strong>
+                <p>AI Resource Hub</p>
+                <strong>Recent updates</strong>
               </div>
             </div>
-            <section>
-              <h2>Now rail</h2>
+            {routeTemplateTickerItems.length > 0 && <section>
+              <h2>Latest activity</h2>
               <ul>
                 {routeTemplateTickerItems.slice(0, 5).map((item) => (
                   <li><a href={item.href}><span>{item.time}</span>{item.title}</a></li>
                 ))}
               </ul>
-            </section>
+            </section>}
             <section>
               <h2>Route feed</h2>
               <p>{routeLabel}</p>

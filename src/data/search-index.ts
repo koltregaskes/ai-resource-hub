@@ -43,7 +43,7 @@ export function getSearchIndex(base: string): SearchItem[] {
       title: model.name,
       type: 'model',
       category: model.category,
-      description: model.notes ?? `${model.category.toUpperCase()} model by ${model.provider_name}`,
+      description: `${model.category.toUpperCase()} catalogue entry from ${model.provider_name}`,
       url: `${base}models/${model.id}/`,
       provider: model.provider_name,
     });
@@ -149,6 +149,7 @@ export function getSearchIndex(base: string): SearchItem[] {
   }
 
   const sectionPages = [
+    { id: 'model-prices', title: 'Official AI Model Pricing', description: 'Vendor list prices, billing units and verification dates' },
     { id: 'models', title: 'AI Model Directory', description: 'Search and filter tracked AI models by provider, category, status, release date, pricing, and benchmark coverage' },
     { id: 'benchmarks', title: 'AI Benchmark Library', description: 'Benchmark matrix, external benchmark sources, and reliability-eval references' },
     { id: 'reliability-floor', title: 'Reliability Floor', description: 'Everyday trust benchmark for factuality, grounding, retrieval, memory, abstention, and instruction following' },

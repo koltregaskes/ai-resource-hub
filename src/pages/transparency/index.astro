@@ -284,8 +284,7 @@ const structuredData = {
 
     <section id="practitioner-examples" class="mb-14 scroll-mt-24">
       <h2 class="text-2xl font-bold text-(--color-text-primary) mb-4">Practitioner guides: sources and worked examples</h2>
-      <p class="text-(--color-text-secondary) mb-6">These guides propose working methods. Example workloads and outcomes are explicitly assumed, not model measurements. Reproduce their frozen tables with <code>node scripts/insights/practitioner-examples.mjs --check</code> and <code>node scripts/insights/practitioner-operations.mjs --check</code>. Documentation is linked and briefly paraphrased, not collected as a dataset; no additional data licence is claimed.</p>
-      <p class="text-(--color-text-secondary) mb-6">Upgrade and price-provenance examples: <code>node scripts/insights/practitioner-tracking.mjs --check</code>.</p>
+      <p class="text-(--color-text-secondary) mb-6">These guides use worked examples. Each example lists its assumptions, limits and sources.</p>
       <div class="space-y-4">{[...practitionerB1, ...practitionerB2, ...practitionerB3].map(e => (
         <article id={e.id} class="rounded-2xl border border-(--color-border) bg-(--color-bg-card) p-5 scroll-mt-24">
           <h3 class="text-lg font-bold text-(--color-text-primary)"><a href={`${base}blog/${e.slug}/`}>{e.title}</a></h3>
