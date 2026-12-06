@@ -6,6 +6,11 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  # Cancel checks for a superseded push on the same pull request; never cancel main, schedules or manual runs.
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   honesty:
     runs-on: ubuntu-latest
