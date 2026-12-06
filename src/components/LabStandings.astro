@@ -1,4 +1,5 @@
 ---
+import { formatReleaseDay } from '../data/release-desk';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { DEFAULT_WEIGHTS, PARTS, historyChanges } from '../lib/lab-standings.mjs';
 const { snapshot, archive = false, dates = [], history = [] } = Astro.props;
@@ -13,7 +14,7 @@ const number = (n: number | null) => n == null ? '—' : n.toFixed(1);
 <section class="standings" data-standings={JSON.stringify(snapshot)}>
   <header><p class="eyebrow">The evidence desk · {archive ? 'Frozen archive' : 'Lab Standings'}</p>
   <h1>Who is moving AI forward?</h1><p class="intro">Relative standing, with the evidence left in view. Change the weights to explore what matters to you.</p>
-  <p>Snapshot <strong>{snapshot.date}</strong> · Method {snapshot.method} · <a href={`${base}transparency/#lab-standings`}>Sources and calculations</a> · <a href={`${base}labs/`}>Lab directory</a></p></header>
+  <p>Snapshot <strong><time datetime={snapshot.date}>{formatReleaseDay(snapshot.date)}</time></strong> · Method {snapshot.method} · <a href={`${base}transparency/#lab-standings`}>Sources and calculations</a> · <a href={`${base}labs/`}>Lab directory</a></p></header>
   <aside class="note">Scores measure relative standing: another lab can move your score even when your own inputs stay the same. Missing parts are excluded and weights re-scale; this can help or hurt a lab. Sensitivity ranges are not statistical confidence.</aside>
   {!archive && <fieldset><legend>Your weights <span id="weight-state">Default weights</span></legend>
     <div class="weights">{PARTS.map((part:string,i:number)=><label>{labels[i]} <output for={`weight-${part}`}>{DEFAULT_WEIGHTS[i]}</output><input id={`weight-${part}`} data-weight={i} type="range" min="0" max="100" value={DEFAULT_WEIGHTS[i]} /></label>)}</div>

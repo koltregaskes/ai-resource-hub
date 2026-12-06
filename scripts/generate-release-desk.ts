@@ -2,6 +2,9 @@
 import { applyModelFieldEvidence } from './lib/public-model-fields';
 import fs from 'node:fs';
 import path from 'node:path';
+import { homedir } from 'node:os';
+import { findOfficialRelease, isCalendarDay, isOfficialLabUrl, londonDay, readLabNewsExport, selectLabUpdates, type LabUpdate } from './lib/official-release-sources';
+import { reviewedLabUpdates, reviewedReleaseSources } from './lib/reviewed-release-sources';
 import { loadRoutedNewsCards } from '../src/data/routed-news';
 import { isDiscoveryOnlyModel } from '../src/data/model-verification';
 import { assessBenchmarkProvenance } from '../src/data/benchmark-provenance';
@@ -67,6 +70,12 @@ type BenchmarkDefinitionRow = {
   scale_max?: number | null;
 };
 
+type PreviousDesk = {
+  generatedAt?: string;
+  labUpdates?: Record<string, LabUpdate[]>;
+  releases?: Array<{ id: string; firstSeen?: string; officialEvidence?: LabUpdate | null }>;
+};
+
 type ReleasePriority = 'high' | 'watch' | 'backfill';
 type ReleaseDraftStatus = 'ready_for_editor' | 'needs_research' | 'watch_only';
 type ReleaseVerificationState = 'official' | 'discovery_only' | 'unverified';
@@ -119,7 +128,7 @@ function formatTokens(tokens: number): string {
 
 function formatDate(date: string | null): string {
   if (!date) return 'Unknown';
-  return new Date(date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  return new Date(date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Europe/London' });
 }
 
 function daysSince(date: string | null, now = new Date()): number {
@@ -161,7 +170,7 @@ function buildSummary(
     parts.push(`Tracked context window: ${formatTokens(model.context_window)} tokens.`);
   }
 
-  if (model.input_price > 0 || model.output_price > 0) {
+  if (model.category === 'llm' && (model.input_price > 0 || model.output_price > 0)) {
     parts.push(`Current tracked pricing: $${model.input_price.toFixed(2)} in / $${model.output_price.toFixed(2)} out per million tokens.`);
   }
 
@@ -421,14 +430,19 @@ ${sourceLinks.length > 0 ? sourceLinks.join('\n') : '- Add the official launch s
 
 function main() {
   const now = new Date();
+  const today = londonDay(now);
+  const previous: PreviousDesk = fs.existsSync(PUBLIC_JSON_PATH)
+    ? JSON.parse(fs.readFileSync(PUBLIC_JSON_PATH, 'utf8'))
+    : {};
+  const previousDay = previous.generatedAt?.slice(0, 10);
+  const previousReleases = new Map(previous.releases?.map(release => [release.id, release]));
   const releaseCutoff = isoDaysAgo(RELEASE_WINDOW_DAYS, now);
   const storyCutoff = isoDaysAgo(RELATED_STORY_WINDOW_DAYS, now);
 
   const catalogModels = getCatalogModelsById();
   const models = readRequiredJsonArray<ReleaseModelRow>(MODEL_CACHE_PATH, 'model')
     .filter((model) => (
-      model.category === 'llm'
-      && Boolean(model.released)
+      model.released && isCalendarDay(model.released) && model.released <= today
       && ['active', 'tracking', 'preview'].includes(model.status)
     ))
     .sort((a, b) => (
@@ -467,6 +481,17 @@ function main() {
     sourceTags: story.tags,
   }));
 
+  const labNewsPath = process.env.AIRH_LAB_NEWS_FILE
+    || path.join(homedir(), 'Rooms OS', 'data', 'rooms-os-now', 'status', 'lab-news.json');
+  const labNews = process.env.AIRH_LAB_NEWS_FILE || fs.existsSync(labNewsPath)
+    ? readLabNewsExport(labNewsPath)
+    : [];
+  const sourceUpdates = [...labNews, ...routedStories, ...reviewedLabUpdates, ...reviewedReleaseSources.values()];
+  const labUpdates = Object.fromEntries([...new Set(models.map(model => model.provider_id))].sort()
+    .map(provider => [provider, selectLabUpdates(provider, [
+      ...sourceUpdates, ...(previous.labUpdates?.[provider] ?? []),
+    ], today)] as const)
+    .filter(([, updates]) => updates.length > 0));
   const releaseCandidates = models.filter((model) => {
     const catalogModel = catalogModels.get(model.id);
     const isTrackedFrontier = Boolean(catalogModel?.frontier);
@@ -485,12 +510,23 @@ function main() {
   const releases = releaseCandidates.map((rawModel) => {
     const model = applyModelFieldEvidence(rawModel);
     const catalogModel = catalogModels.get(model.id);
-    const verificationState: ReleaseVerificationState = catalogModel
+    const prior = previousReleases.get(model.id);
+    const reviewedEvidence = reviewedReleaseSources.get(model.id);
+    const officialEvidence = reviewedEvidence && reviewedEvidence.date <= today
+      && isOfficialLabUrl(model.provider_id, reviewedEvidence.url)
+      ? reviewedEvidence
+      : findOfficialRelease(model, [
+        ...(labUpdates[model.provider_id] ?? []), ...(prior?.officialEvidence ? [prior.officialEvidence] : []),
+      ]);
+    const officialUrl = officialEvidence?.url ?? catalogModel?.officialUrl ?? null;
+    const releaseDate = officialEvidence?.date ?? rawModel.released;
+    const firstSeen = prior?.firstSeen ?? (prior && previousDay && isCalendarDay(previousDay)
+      ? previousDay : today);
+    const verificationState: ReleaseVerificationState = officialUrl
       ? 'official'
       : isDiscoveryOnlyModel(model)
         ? 'discovery_only'
         : 'unverified';
-    const officialUrl = catalogModel?.officialUrl ?? null;
     const aliases = getAliasNeedles(model, catalogModel?.aliases ?? []);
     const competingAliases = (providerAliasMap.get(model.provider_id) ?? [])
       .filter((entry) => entry.modelId !== model.id)
@@ -542,7 +578,7 @@ function main() {
         routingTags: story.routingTags,
       }));
 
-    const ageDays = daysSince(model.released, now);
+    const ageDays = daysSince(releaseDate, now);
     const priority: ReleasePriority = ageDays <= 21 || model.status === 'preview'
       ? 'high'
       : ageDays <= 60
@@ -564,7 +600,7 @@ function main() {
       openSource: Boolean(model.open_source),
       benchmarkCount: benchmarkHighlights.length,
       relatedStoryCount: relatedStories.length,
-      releaseDate: model.released,
+      releaseDate,
     });
     const draftPath = path.relative(process.cwd(), path.join(DRAFT_DIR, `${fileSlug}.md`)).replace(/\\/g, '/');
 
@@ -575,10 +611,15 @@ function main() {
       providerId: model.provider_id,
       providerName: model.provider_name,
       providerColour: model.provider_colour,
-      releaseDate: model.released,
-      releaseDateLabel: formatDate(model.released),
+      releaseDate,
+      releaseDateLabel: formatDate(releaseDate),
+      catalogueReleaseDate: rawModel.released,
+      firstSeen,
+      officialSourceDate: officialEvidence?.date ?? null,
+      officialEvidence,
       ageDays,
-      status: model.status,
+      status: rawModel.status,
+      category: rawModel.category,
       fieldStates: model.field_states,
       verificationState,
       priority,
@@ -616,9 +657,7 @@ function main() {
       sourceCount: relatedStories.length + (officialUrl ? 1 : 0),
     };
   }).sort((a, b) => {
-    const priorityOrder = { high: 0, watch: 1, backfill: 2 };
-    return priorityOrder[a.priority] - priorityOrder[b.priority]
-      || (b.releaseDate ?? '').localeCompare(a.releaseDate ?? '')
+    return (b.releaseDate ?? '').localeCompare(a.releaseDate ?? '')
       || a.modelName.localeCompare(b.modelName);
   });
 
@@ -635,6 +674,11 @@ function main() {
     generatedAt: now.toISOString(),
     releaseWindowDays: RELEASE_WINDOW_DAYS,
     relatedStoryWindowDays: RELATED_STORY_WINDOW_DAYS,
+    newestVerifiedRelease: releases.find(release => release.verificationState === 'official')?.releaseDate ?? null,
+    newestCatalogueRelease: models[0]?.released ?? null,
+    labUpdates: Object.fromEntries(Object.entries(labUpdates).map(([provider, updates]) =>
+      [provider, updates.slice(0, 12)])),
+
     stats: {
       totalReleases: releases.length,
       highPriority: releases.filter((release) => release.priority === 'high').length,

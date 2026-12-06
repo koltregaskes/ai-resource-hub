@@ -1,6 +1,7 @@
 ---
 import { contrastColour } from "../../lib/contrast";
 import { serializeJsonLd } from '../../lib/json-ld';
+import LabActivity from '../../components/LabActivity.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import {
   getAllProviderIds,
@@ -60,14 +61,17 @@ function formatTokens(n: number): string {
   return n.toString();
 }
 
-// Find the cheapest and most recently released models.
-const cheapestModel = models.length > 0
-  ? models.reduce((prev, curr) => {
-      const prevCost = (prev.inputPrice + 3 * prev.outputPrice) / 4;
-      const currCost = (curr.inputPrice + 3 * curr.outputPrice) / 4;
-      return currCost < prevCost ? curr : prev;
-    })
-  : null;
+const pricingCutoff = Date.now() - 30 * 86_400_000;
+const hasCurrentPricing = (model: typeof models[number]) =>
+  Date.parse(model.pricing_updated ?? '') >= pricingCutoff
+  && model.field_states?.input_price === 'verified'
+  && model.field_states?.output_price === 'verified';
+const pricedLanguageModels = models.filter(model => model.category === 'llm' && hasCurrentPricing(model));
+const cheapestModel = pricedLanguageModels.reduce<typeof models[number] | null>((cheapest, model) => {
+  if (!cheapest) return model;
+  return model.inputPrice + 3 * model.outputPrice < cheapest.inputPrice + 3 * cheapest.outputPrice ? model : cheapest;
+}, null);
+const providerPricingUrl = provider.api_docs_url || provider.website;
 
 const latestModel = [...models]
   .filter((model) => Boolean(model.released))
@@ -183,6 +187,8 @@ const structuredData = {
       </div>
     )}
 
+    <LabActivity provider={id} />
+
     <!-- Models by category -->
     {modelCategories.map((cat) => {
       const catInfo = categoryLabels[cat] ?? { label: cat, href: '#', priceUnit: '$/unit' };
@@ -225,8 +231,16 @@ const structuredData = {
                         {model.openSource && <span class="badge badge-oss">OSS</span>}
                       </div>
                     </td>
-                    <td class="py-3 px-3 text-right text-(--color-text-primary) font-mono text-xs">{formatPrice(model.inputPrice)}</td>
-                    <td class="py-3 px-3 text-right text-(--color-text-primary) font-mono text-xs">{formatPrice(model.outputPrice)}</td>
+                    {hasCurrentPricing(model) ? (
+                      <>
+                        <td class="py-3 px-3 text-right text-(--color-text-primary) font-mono text-xs">{formatPrice(model.inputPrice)}</td>
+                        <td class="py-3 px-3 text-right text-(--color-text-primary) font-mono text-xs">{formatPrice(model.outputPrice)}</td>
+                      </>
+                    ) : (
+                      <td colspan="2" class="py-3 px-3 text-right text-xs">
+                        {providerPricingUrl ? <a href={providerPricingUrl} class="text-(--color-accent) underline">Check provider pricing</a> : 'Current pricing unavailable'}
+                      </td>
+                    )}
                     <td class="py-3 px-3 text-right">
                       <span class="text-xs text-(--color-text-muted)">Not published</span>
                     </td>

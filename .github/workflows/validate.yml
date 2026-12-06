@@ -45,6 +45,9 @@ jobs:
       - name: Test model registry guards (catalogue names, tier variants, demotions)
         run: npm run test:registry
 
+      - name: Test official model release matching
+        run: node --import tsx --test scripts/official-release-sources.test.ts
+
       - name: Test source policy (no numbers from sources whose terms bar our use)
         run: npm run test:source-policy
 

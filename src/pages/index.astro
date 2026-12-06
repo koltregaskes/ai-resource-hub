@@ -18,7 +18,6 @@ import {
 import { getEditions } from '../data/newsletter-editions';
 import { storyPathForUrl } from '../data/news-stories';
 import { modelReleaseDesk } from '../data/model-release-desk.generated';
-import { getAllModelIds } from '../db/queries';
 
 const rawBase = import.meta.env.BASE_URL;
 const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
@@ -331,7 +330,7 @@ const speedRows = rows.filter((row) => row.speed > 0);
 const fastestRows = [...speedRows].sort((a, b) => b.speed - a.speed || b.composite - a.composite);
 const latestRows = rows.filter((row) => row.releasedDays !== null && row.releasedDays <= 30);
 const dossierLeaderRows = rows.slice(0, 5);
-// Front door (hub #614): the latest daily edition and provider-confirmed
+// Front door (hub #614): the latest daily edition and tracked
 // releases. The 12 June meta benchmark snapshot moved off the front door to
 // /benchmarks/meta/, and rankings built from old benchmark scores are gone.
 // Early in the day today's edition is thin, so the front door shows the last
@@ -344,11 +343,10 @@ const storyHref = (url: string) => {
   const hubPath = storyPathForUrl(url);
   return hubPath ? `${base}${hubPath}` : url;
 };
-const publicModelIds = new Set(getAllModelIds());
 const officialReleases = modelReleaseDesk.releases
   .filter((release) => release.verificationState === 'official' && release.officialUrl)
   .sort((a, b) => b.releaseDate.localeCompare(a.releaseDate));
-const confirmedReleases = officialReleases.slice(0, 6);
+const latestReleases = modelReleaseDesk.releases.slice(0, 6);
 const confirmedLast30 = officialReleases.filter((release) => release.ageDays !== null && release.ageDays <= 30).length;
 const pulseDate = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', day: 'numeric', month: 'short', year: 'numeric' });
 
@@ -443,20 +441,19 @@ const tableLinks = [
 
           <section class="airh-table-card" aria-labelledby="airh-releases-title">
             <div class="airh-table-card-head">
-              <h2 id="airh-releases-title">Officially confirmed releases</h2>
-              <span class="airh-table-meta" data-airh-tip="Each release here has a model-level source from the provider itself: a launch post, docs page or model card.">provider-sourced</span>
+              <h2 id="airh-releases-title">Latest model releases</h2>
               <a class="airh-meta-method-link" href={`${base}new/`}>Release desk &rarr;</a>
             </div>
             <ol class="airh-home-stories">
-              {confirmedReleases.map((release) => (
+              {latestReleases.map((release) => (
                 <li>
-                  <span class="airh-home-story-rank">{release.releaseDateLabel}</span>
+                  <time class="airh-home-story-rank" datetime={release.releaseDate}>{release.releaseDateLabel}</time>
                   <span class="airh-home-story-body">
-                    {publicModelIds.has(release.id)
-                      ? <a href={`${base}models/${release.id}/`}>{release.modelName}</a>
-                      : <span>{release.modelName}</span>}
+                    <a href={`${base}models/${release.id}/`}>{release.modelName}</a>
                     <span class="airh-home-story-meta">
-                      {release.providerName} &middot; <a href={release.officialUrl} rel="noopener" target="_blank">provider source</a>
+                      {release.providerName} &middot; {release.officialUrl
+                        ? <a href={release.officialUrl} rel="noopener" target="_blank">Official source</a>
+                        : <>Awaiting official source · First seen <time datetime={release.firstSeen}>{pulseDate.format(new Date(release.firstSeen))}</time></>}
                     </span>
                   </span>
                 </li>

@@ -1,5 +1,6 @@
 ---
 import { contrastColour } from "../../lib/contrast";
+import LabActivity from '../../components/LabActivity.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getProvidersWithCounts } from '../../db/queries';
 
@@ -123,6 +124,8 @@ const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
               </a>
             </div>
           </div>
+
+          <LabActivity provider={provider.id} compact />
 
           <div class="mt-5 flex items-center justify-between gap-3">
             <a

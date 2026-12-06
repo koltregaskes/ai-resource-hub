@@ -1,5 +1,7 @@
 ---
 import { MODEL_FIELD_REVIEWS, MODEL_PAGE_REVIEWS } from '../../../scripts/lib/model-field-reviews';
+import ReleaseList from '../../components/ReleaseList.astro';
+import { modelReleaseDesk } from '../../data/model-release-desk.generated';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getBenchmarkScores, getLastScrapeTime, getPublicModelsByCategory } from '../../db/queries';
 
@@ -13,6 +15,8 @@ const models = categories
     const releasedDelta = Date.parse(b.released ?? '') - Date.parse(a.released ?? '');
     return releasedDelta || a.provider_name.localeCompare(b.provider_name) || a.name.localeCompare(b.name);
   });
+const listedIds = new Set([...models.map(model => model.id), ...MODEL_PAGE_REVIEWS.map(model => model.id)]);
+const otherReleases = modelReleaseDesk.releases.filter(release => !listedIds.has(release.id));
 const benchmarkCounts = new Map<string, number>();
 
 for (const row of getBenchmarkScores()) {
@@ -93,6 +97,13 @@ function formatPrice(value: number): string {
       <a href={`${base}leaderboard/`}>the leaderboard desk</a>, <a href={`${base}reliability-floor/`}>Reliability Floor</a>,
       or <a href={`${base}compare/head-to-head/`}>head-to-head comparison</a>.
     </div>
+
+    {otherReleases.length > 0 && (
+      <section class="desk-section" aria-labelledby="tracked-releases-title">
+        <h2 id="tracked-releases-title">Recent model releases</h2>
+        <ReleaseList releases={otherReleases} showProvider />
+      </section>
+    )}
 
     <section class="desk-section" aria-labelledby="reviewed-models-title">
       <h2 id="reviewed-models-title">Vendor field reviews</h2>

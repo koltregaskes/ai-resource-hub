@@ -38,6 +38,29 @@ Primary sources:
 - official API/model catalogues
 - OpenRouter where it helps discovery, with cross-checking
 
+### Release Desk
+
+The hourly scrape regenerates the release desk after refreshing the model cache.
+It matches dated launch headlines from the central AI Resource Hub export against
+the exact catalogue model name and provider. Reviewed first-party documents in
+`scripts/lib/reviewed-release-sources.ts` cover joint announcements and dates
+that differ from the discovery catalogue. An official release link confirms
+the launch only. Specifications, prices and ranking eligibility each retain
+their existing evidence rules.
+
+On the Mac, the generator also reads
+`~/Rooms OS/data/rooms-os-now/status/lab-news.json` when available. Set
+`AIRH_LAB_NEWS_FILE` to use a different local export. Only dated articles on
+approved provider hosts appear in the generated lab panels. Hosted Actions
+use the checked-in central news export and retain previously admitted evidence.
+Neither input requires a new Actions secret or database connection. The desk
+keeps the date it first recorded each candidate. For entries carried forward
+from the old format, that date is the prior snapshot date.
+
+The monitor can read `newestVerifiedRelease` and `newestCatalogueRelease` from
+`public/data/model-release-desk.json`. They are calendar dates or null when no
+eligible record is available. Use `generatedAt` to check when the desk ran.
+
 ## 2. Benchmarks
 
 What we collect:
