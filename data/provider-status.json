@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T07:59:56.538Z",
+  "generatedAt": "2026-12-07T08:04:25.150Z",
   "providers": [
     {
       "id": "fireworks",
@@ -12,7 +12,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-07T07:59:56.531Z",
+      "lastCheckedAt": "2026-12-07T08:04:25.142Z",
       "overallStatus": "major_outage",
       "overallLabel": "Partial outage",
       "summary": "Official provider status page reports: Partial outage.",
@@ -100,7 +100,7 @@
       "sourceLabel": "Official status API",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-07T07:59:54.824Z",
+      "lastCheckedAt": "2026-12-07T08:04:23.917Z",
       "overallStatus": "partial_outage",
       "overallLabel": "Partial System Outage",
       "summary": "1 active incident across 10 tracked components.",
@@ -135,26 +135,26 @@
         {
           "id": "ghh37vs48662",
           "title": "Elevated errors for multiple models",
-          "status": "investigating",
+          "status": "identified",
           "impact": "critical",
           "startedAt": "2026-12-07T07:30:15.950Z",
-          "updatedAt": "2026-12-07T07:30:16.265Z",
+          "updatedAt": "2026-12-07T08:03:20.476Z",
           "resolvedAt": null,
           "url": "https://stspg.io/cqvbn61lxbwh",
-          "summary": "We are currently investigating this issue."
+          "summary": "We have identified the cause of elevated errors on requests to multiple Claude models, most models have recovered. We will provide an update as soon as possible."
         }
       ],
       "recentIncidents": [
         {
           "id": "ghh37vs48662",
           "title": "Elevated errors for multiple models",
-          "status": "investigating",
+          "status": "identified",
           "impact": "critical",
           "startedAt": "2026-12-07T07:30:15.950Z",
-          "updatedAt": "2026-12-07T07:30:16.265Z",
+          "updatedAt": "2026-12-07T08:03:20.476Z",
           "resolvedAt": null,
           "url": "https://stspg.io/cqvbn61lxbwh",
-          "summary": "We are currently investigating this issue."
+          "summary": "We have identified the cause of elevated errors on requests to multiple Claude models, most models have recovered. We will provide an update as soon as possible."
         },
         {
           "id": "fm226sc92blq",
@@ -192,6 +192,26 @@
       ]
     },
     {
+      "id": "together",
+      "providerId": null,
+      "name": "Together AI",
+      "colour": "#fb923c",
+      "websiteUrl": "https://www.together.ai",
+      "statusPageUrl": "https://status.together.ai",
+      "sourceKind": "betterstack_page_rss",
+      "sourceLabel": "Official status page and RSS feed",
+      "monitored": true,
+      "fetchState": "live",
+      "lastCheckedAt": "2026-12-07T08:04:24.783Z",
+      "overallStatus": "maintenance",
+      "overallLabel": "Under maintenance",
+      "summary": "Official provider status page reports: Under maintenance.",
+      "notes": null,
+      "components": [],
+      "activeIncidents": [],
+      "recentIncidents": []
+    },
+    {
       "id": "cohere",
       "providerId": "cohere",
       "name": "Cohere",
@@ -202,7 +222,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-07T07:59:55.385Z",
+      "lastCheckedAt": "2026-12-07T08:04:24.716Z",
       "overallStatus": "operational",
       "overallLabel": "All systems operational",
       "summary": "Official provider status page reports all systems operational.",
@@ -222,7 +242,7 @@
       "sourceLabel": "Official incident feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-07T07:59:54.850Z",
+      "lastCheckedAt": "2026-12-07T08:04:24.092Z",
       "overallStatus": "operational",
       "overallLabel": "No active Gemini or Vertex AI incidents",
       "summary": "Filtered from the official Google Cloud public incident feed.",
@@ -265,7 +285,7 @@
       "sourceLabel": "Official status API",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-07T07:59:54.745Z",
+      "lastCheckedAt": "2026-12-07T08:04:24.084Z",
       "overallStatus": "operational",
       "overallLabel": "All Systems Operational",
       "summary": "2 active incidents across 25 tracked components.",
@@ -362,26 +382,6 @@
       ]
     },
     {
-      "id": "together",
-      "providerId": null,
-      "name": "Together AI",
-      "colour": "#fb923c",
-      "websiteUrl": "https://www.together.ai",
-      "statusPageUrl": "https://status.together.ai",
-      "sourceKind": "betterstack_page_rss",
-      "sourceLabel": "Official status page and RSS feed",
-      "monitored": true,
-      "fetchState": "live",
-      "lastCheckedAt": "2026-12-07T07:59:55.576Z",
-      "overallStatus": "operational",
-      "overallLabel": "All systems operational",
-      "summary": "Official provider status page reports all systems operational.",
-      "notes": null,
-      "components": [],
-      "activeIncidents": [],
-      "recentIncidents": []
-    },
-    {
       "id": "deepseek",
       "providerId": "deepseek",
       "name": "DeepSeek",
@@ -396,7 +396,7 @@
       "overallStatus": "unknown",
       "overallLabel": "Status unavailable",
       "summary": null,
-      "notes": "HTTP 404 for https://status.deepseek.com/api/v2/incidents.json",
+      "notes": "HTTP 404 for https://status.deepseek.com/api/v2/summary.json",
       "components": [],
       "activeIncidents": [],
       "recentIncidents": []
