@@ -13,7 +13,7 @@ import sharp from 'sharp';
 const SOURCE = path.join(process.cwd(), 'public', 'favicon.svg');
 const VIEWBOX = 32;
 
-export async function renderLogoPng(size: number): Promise<Uint8Array> {
+export async function renderLogoPng(size: number): Promise<Uint8Array<ArrayBuffer>> {
   const svg = fs.readFileSync(SOURCE);
   const png = await sharp(svg, { density: Math.ceil((72 * size) / VIEWBOX) })
     .resize(size, size)
@@ -22,6 +22,6 @@ export async function renderLogoPng(size: number): Promise<Uint8Array> {
   return new Uint8Array(png);
 }
 
-export function pngResponse(body: Uint8Array): Response {
+export function pngResponse(body: Uint8Array<ArrayBuffer>): Response {
   return new Response(body, { headers: { 'Content-Type': 'image/png' } });
 }

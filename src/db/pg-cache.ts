@@ -45,8 +45,8 @@ interface CachedModel {
   provider_name: string;
   provider_colour: string;
   provider_website: string | null;
-  input_price: number;
-  output_price: number;
+  input_price: number | null;
+  output_price: number | null;
   context_window: number;
   max_output: number;
   speed: number;
@@ -349,12 +349,18 @@ export function getModels(): CachedModel[] {
   });
 }
 
-export function getModelsByCategory(category: string, models: CachedModel[] = getModels()): CachedModel[] {
-  return models.map(applyModelFieldEvidence).filter(m => !hasScopedModelFields(m.id) && m.input_price != null && m.output_price != null && m.category === category && m.status === 'active');
+type PricedModel = CachedModel & { input_price: number; output_price: number };
+
+function hasComparablePrices<T extends CachedModel>(model: T): model is T & PricedModel {
+  return !hasScopedModelFields(model.id) && model.input_price != null && model.output_price != null;
 }
 
-export function getPublicModelsByCategory(category: string, models: CachedModel[] = getModels()): CachedModel[] {
-  return models.map(applyModelFieldEvidence).filter((model) => !hasScopedModelFields(model.id) && model.input_price != null && model.output_price != null && model.category === category && isPubliclyVerifiedModel(model));
+export function getModelsByCategory(category: string, models: CachedModel[] = getModels()): PricedModel[] {
+  return models.map(applyModelFieldEvidence).filter(hasComparablePrices).filter(m => m.category === category && m.status === 'active');
+}
+
+export function getPublicModelsByCategory(category: string, models: CachedModel[] = getModels()): PricedModel[] {
+  return models.map(applyModelFieldEvidence).filter(hasComparablePrices).filter((model) => model.category === category && isPubliclyVerifiedModel(model));
 }
 
 export function getModelById(id: string): CachedModel | null {

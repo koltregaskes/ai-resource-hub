@@ -1,0 +1,131 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getFrontierData } from '../data/frontier-data';
+import { DEFAULT_WORKLOAD, formatDate, getLeaders, getPoints } from '../lib/frontier';
+import '../styles/frontier.css';
+
+const { snapshot, models, creative, definitions } = getFrontierData();
+const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
+const initial = getPoints(models, 'cost', DEFAULT_WORKLOAD, 'all');
+const leaders = getLeaders(initial, 'cost');
+const defaultIds = [...new Set([
+  ...leaders.sort((a, b) => b.y - a.y).map(({ model }) => model.id),
+  ...initial.map(({ model }) => model.id),
+  ...models.map(({ id }) => id),
+])].slice(0, 2);
+const options = [...models].sort((a, b) => a.name.localeCompare(b.name));
+const payload = JSON.stringify({ snapshot, models, definitions, defaultIds }).replace(/</g, '\\u003c');
+---
+
+<BaseLayout title="Frontier · Model Intelligence & Value Matrix — The AI Resource Hub"
+  description="Explore the model intelligence, API cost and output speed frontier. Compare benchmark deltas and estimate the annual API bill for your workload.">
+  <div class="frontier-page" id="frontier">
+    <header class="frontier-intro">
+      <div>
+        <p class="frontier-kicker">Model intelligence &amp; value</p>
+        <h1>Find your frontier.</h1>
+        <p>See which models give you more intelligence for your API budget. Compare the trade-offs on your own workload.</p>
+      </div>
+      <div class="frontier-snapshot">
+        <span>Cache snapshot</span>
+        <time datetime={snapshot}>{formatDate(snapshot)}</time>
+      </div>
+    </header>
+
+    <section class="frontier-panel" aria-labelledby="matrix-title">
+      <div class="frontier-panel-heading">
+        <div>
+          <h2 id="matrix-title">The value matrix</h2>
+          <p>Pick a model to inspect its evidence or add it to your comparison.</p>
+        </div>
+        <fieldset class="frontier-toggle">
+          <legend class="sr-only">Horizontal axis</legend>
+          <label><input type="radio" name="frontier-mode" value="cost" checked /> API price</label>
+          <label><input type="radio" name="frontier-mode" value="speed" /> Output speed</label>
+        </fieldset>
+      </div>
+      <div class="frontier-filters">
+        <label>Model weights <select id="frontier-weights">
+          <option value="all">All models</option>
+          <option value="open">Open-weight</option>
+          <option value="proprietary">Proprietary</option>
+        </select></label>
+        <p id="frontier-summary" role="status"></p>
+      </div>
+      <div class="frontier-matrix">
+        <div class="frontier-chart">
+          <p class="frontier-chart-label">Intelligence composite <span>/ 100</span></p>
+          <div id="frontier-plot"></div>
+          <p class="frontier-empty" id="frontier-empty" hidden></p>
+          <ul id="frontier-legend" aria-label="Providers"></ul>
+        </div>
+        <aside class="frontier-rail" aria-label="Frontier leaders and model details">
+          <p class="frontier-kicker">Pareto leaders</p>
+          <ol id="frontier-leaders"></ol>
+          <p id="frontier-inspect" aria-live="polite"></p>
+          <button id="frontier-add" type="button" hidden>Add to comparison</button>
+          <button id="frontier-download" class="frontier-download" type="button" disabled>Download 16:9 X Share Card (PNG)</button>
+          <p id="frontier-download-status" role="status" hidden></p>
+        </aside>
+      </div>
+      <details class="frontier-method">
+        <summary>How to read the frontier</summary>
+        <p>A model is on the frontier when no other visible model offers equal or better intelligence and equal or better price or speed, with an improvement on at least one measure. The line updates when you filter the models or change the workload.</p>
+        <p>The <a href={`${base}methodology/`}>AIRH evaluated composite</a> uses at least two source-backed benchmarks and adjusts for coverage. Models may have taken different tests. Price uses recorded provider list rates in USD. The workload sets the mix of input and output. Zero-cost points sit in a separate bucket when present. Speed uses dated observations within 90 days from sources permitted for reuse.</p>
+      </details>
+      <noscript><p>Enable JavaScript to use the matrix and workload calculator.</p></noscript>
+    </section>
+
+    <section class="frontier-panel frontier-compare" id="frontier-compare" aria-labelledby="compare-title">
+      <div class="frontier-panel-heading">
+        <div>
+          <p class="frontier-kicker">Head-to-head</p>
+          <h2 id="compare-title">Compare your shortlist</h2>
+          <p>Choose two or three models. Deltas and annual savings use the baseline model.</p>
+        </div>
+      </div>
+      <div class="frontier-selects">
+        {['Baseline model', 'Second model', 'Third model (optional)'].map((label, index) => (
+          <label>{label}
+            <select class="frontier-model-select">
+              <option value="">Choose a model</option>
+              {options.map((model) => <option selected={model.id === defaultIds[index]} value={model.id}>{model.name} · {model.provider}</option>)}
+            </select>
+          </label>
+        ))}
+      </div>
+      <fieldset class="frontier-workload">
+        <legend>Monthly API workload</legend>
+        <p>A starting point for a support assistant handling 100,000 requests a month, with 2,000 input and 500 output tokens per request.</p>
+        <div>
+          <label>Input (million tokens) <input id="frontier-input" type="number" min="0" max="1000000000" step="any" value={DEFAULT_WORKLOAD.input} required /></label>
+          <label>Output (million tokens) <input id="frontier-output" type="number" min="0" max="1000000000" step="any" value={DEFAULT_WORKLOAD.output} required /></label>
+        </div>
+      </fieldset>
+      <p class="frontier-workload-help" id="frontier-workload-feedback" role="status" hidden></p>
+      <div id="frontier-results" aria-live="polite"></div>
+      <p class="frontier-fineprint">Annual estimates apply recorded rates to 12 months of traffic, before caching, discounts, taxes and tier changes. <a href={`${base}model-prices/`}>Check official pricing and subscription plans</a>.</p>
+    </section>
+
+    <section class="frontier-creative" aria-labelledby="creative-title">
+      <p class="frontier-kicker">Creative &amp; multimodal</p>
+      <h2 id="creative-title">Explore creative models</h2>
+      <p>Examples from the Hub’s creative benchmark catalogue. See each maker for current capabilities.</p>
+      <div class="frontier-creative-grid">
+        {creative.map(({ label, examples }) => (
+          <article>
+            <h3>{label}</h3>
+            <ul>{examples.map(({ name, maker, url }) =>
+              <li>{url ? <a href={url}>{name}</a> : name}<span>{maker}</span></li>
+            )}</ul>
+          </article>
+        ))}
+      </div>
+    </section>
+    <script is:inline type="application/json" id="frontier-data" set:html={payload}></script>
+  </div>
+</BaseLayout>
+
+<script>
+  import '../scripts/frontier-ui';
+</script>

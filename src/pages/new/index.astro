@@ -47,7 +47,7 @@ const draftStatusMeta = {
   },
 } as const;
 
-function formatTokens(tokens: number): string {
+function formatTokens(tokens: number | null): string {
   if (!tokens) return 'N/A';
   if (tokens >= 1_000_000) return `${(tokens / 1_000_000).toFixed(tokens % 1_000_000 === 0 ? 0 : 1)}M`;
   if (tokens >= 1_000) return `${(tokens / 1_000).toFixed(tokens % 1_000 === 0 ? 0 : 1)}K`;

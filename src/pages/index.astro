@@ -347,7 +347,7 @@ const storyHref = (url: string) => {
 const publicModelIds = new Set(getAllModelIds());
 const officialReleases = modelReleaseDesk.releases
   .filter((release) => release.verificationState === 'official' && release.officialUrl)
-  .sort((a, b) => b.releaseDate.localeCompare(a.releaseDate));
+  .sort((a, b) => (b.releaseDate ?? '').localeCompare(a.releaseDate ?? ''));
 const confirmedReleases = officialReleases.slice(0, 6);
 const confirmedLast30 = officialReleases.filter((release) => release.ageDays !== null && release.ageDays <= 30).length;
 const pulseDate = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', day: 'numeric', month: 'short', year: 'numeric' });

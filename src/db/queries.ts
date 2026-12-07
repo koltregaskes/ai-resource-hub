@@ -295,6 +295,7 @@ export interface CategoryModel {
 }
 
 type CompatModel = DBModelDetail & CategoryModel & {
+  field_states: ReturnType<typeof applyModelFieldEvidence>['field_states'];
   provider_name: string;
   provider_colour: string;
   provider_website: string | null;
