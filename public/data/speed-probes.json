@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T01:01:20.205Z",
+  "generatedAt": "2026-12-07T02:01:56.836Z",
   "newestMeasuredAt": "2026-12-06T22:00:09.000Z",
   "status": "live",
   "source": "llm-bench (OpenRouter)",
@@ -27,14 +27,6 @@
       "ttft": 610,
       "sourceUrl": "https://github.com/Jwrede/llm-bench-data/blob/main/data/2026-12/2026-12-06.jsonl#L336",
       "measuredAt": "2026-12-06T22:00:01.000Z"
-    },
-    {
-      "modelId": "deepseek-v4-flash-0731",
-      "modelName": "DeepSeek V4 Flash 0731",
-      "speed": 81.26628474763486,
-      "ttft": 803,
-      "sourceUrl": "https://github.com/Jwrede/llm-bench-data/blob/main/data/2026-12/2026-12-06.jsonl#L312",
-      "measuredAt": "2026-12-06T20:00:21.000Z"
     },
     {
       "modelId": "gemini-4-carbon",
