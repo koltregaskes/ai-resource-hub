@@ -1,13 +1,5 @@
 {
-  "news_routing_configuration": {
-    "status": "verified",
-    "reason": "canonical_config_read",
-    "routingMode": "configured",
-    "checkedAt": "2026-12-06T23:19:53.875Z",
-    "sourceVerifiedAt": "2026-12-06T23:19:53.875Z",
-    "siteFiltersSha256": "bad10f90faa07d54f4ce690f38214e0e06b7b46dbc1710c466d53bc45e7f5768"
-  },
-  "generated_at": "2026-12-06T23:19:54.737Z",
+  "generated_at": "2026-12-07T01:01:27.879Z",
   "source": "local sqlite + shared postgres",
   "sqlite_storage": "local-only",
   "shared_postgres_available": false

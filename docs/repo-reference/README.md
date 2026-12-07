@@ -8,20 +8,20 @@ These files exist for people who prefer reading GitHub directly. They are rebuil
 
 | Metric | Value |
 | --- | --- |
-| Generated | 06 Dec 2026, 23:19 UTC |
+| Generated | 07 Dec 2026, 01:01 UTC |
 | Providers tracked | 40 |
-| Public models | 188 |
-| Active models | 123 |
-| Tracking models | 62 |
+| Public models | 221 |
+| Active models | 125 |
+| Tracking models | 93 |
 | Preview models | 3 |
-| Benchmarks | 34 |
-| News items in cache | 71 |
+| Benchmarks | 40 |
+| Stories in central routed export | 10 |
 | Release-desk entries | 72 |
 | Configured news sources | 14 |
 | Availability rules | 4 |
-| Latest visible refresh | 06 Dec 2026, 23:19 UTC |
-| Current evaluated composite leader | GPT-5.2 (52.1) |
-| Latest tracked release | Muse Wonder (12 Oct 2026) |
+| Latest visible refresh | 07 Dec 2026, 01:01 UTC |
+| Current evaluated composite leader | Claude Fable 5.2 (94.9) |
+| Latest tracked release | Qwen4 35B A3B (4 Dec 2026) |
 
 ## Reference Files
 

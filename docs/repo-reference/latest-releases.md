@@ -1,6 +1,6 @@
 # Latest Releases Snapshot
 
-Generated: 06 Dec 2026, 23:19 UTC
+Generated: 07 Dec 2026, 01:01 UTC
 
 This is the current release-desk view of the newest tracked launches. It is intended for quick repo-side review before editorial work or data promotion.
 
@@ -8,25 +8,25 @@ This is the current release-desk view of the newest tracked launches. It is inte
 
 | Date | Model | Provider | Status | Priority | Editor state | Benchmarks | Stories | Official |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 12 Oct 2026 | Muse Wonder | Meta | preview | high | needs research | 0 | 0 | [official](https://dev.meta.ai/docs/models) |
-| 27 Aug 2026 | Gemini Omni 1.1 Flash | Google | preview | high | ready for editor | 0 | 6 | [official](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/omni-1-1-flash) |
-| 7 Apr 2026 | Claude Mythos Preview | Anthropic | preview | high | ready for editor | 0 | 3 | [official](https://www.anthropic.com/glasswing) |
-| 9 Nov 2026 | Muse Ember | Meta |  | watch | needs research | 0 | 0 | [official](https://dev.meta.ai/docs/models) |
-| 5 Nov 2026 | Gemini Omni 1.2 Flash | Google | active | watch | ready for editor | 0 | 6 | [official](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/omni-1-2-flash) |
-| 19 Oct 2026 | MiniMax M3.1 Flash | MiniMax |  | watch | needs research | 0 | 0 | [official](https://platform.minimax.io/docs/guides/text-generation) |
-| 15 Oct 2026 | Muse Spark Open | Meta |  | watch | needs research | 0 | 0 | [official](https://dev.meta.ai/docs/muse-spark-open) |
-| 15 Oct 2026 | Nemotron 3.5 Super VL | NVIDIA |  | watch | ready for editor | 0 | 1 | [official](https://blogs.nvidia.com/blog/nemotron-3-5-super-vl/) |
-| 2 Sept 2026 | Muse Spark 1.3 | Meta |  | backfill | needs research | 0 | 0 | [official](https://dev.meta.ai/docs/models) |
-| 11 Aug 2026 | Nemotron 3.5 Lightning | NVIDIA |  | backfill | ready for editor | 0 | 1 | [official](https://blogs.nvidia.com/blog/nemotron-lightning-switchyard-rtx-dgx/) |
-| 24 Jul 2026 | Claude Opus 5 | Anthropic | active | backfill | ready for editor | 0 | 3 | [official](https://www.anthropic.com/news/claude-opus-5) |
-| 21 Jul 2026 | Gemini 3.6 Flash | Google | active | backfill | ready for editor | 0 | 6 | [official](https://ai.google.dev/gemini-api/docs/models/gemini-3.6-flash) |
-| 9 Jul 2026 | GPT-5.6 Sol | OpenAI | active | backfill | ready for editor | 0 | 2 | [official](https://developers.openai.com/api/docs/models/gpt-5.6-sol) |
-| 30 Jun 2026 | Claude Sonnet 5 | Anthropic | active | backfill | ready for editor | 0 | 3 | [official](https://www.anthropic.com/news/claude-sonnet-5) |
-| 9 Jun 2026 | Claude Fable 5 | Anthropic | active | backfill | ready for editor | 0 | 3 | [official](https://www.anthropic.com/news/claude-fable-5-mythos-5) |
-| 2 Apr 2026 | Gemma 4 | Google | tracking | backfill | ready for editor | 0 | 6 | [official](https://blog.google/innovation-and-ai/technology/developers-tools/gemma-4/) |
-| 2 Apr 2026 | Qwen 3.6 Plus | Alibaba | tracking | backfill | needs research | 0 | 0 | [official](https://help.aliyun.com/zh/model-studio/model-pricing) |
-| 31 Mar 2026 | Grok 4.20 | xAI | tracking | backfill | needs research | 0 | 0 | [official](https://docs.x.ai/developers/models) |
-| 28 Mar 2026 | Kimi K2.5 | Moonshot AI | tracking | backfill | needs research | 0 | 0 | [official](https://platform.moonshot.ai/docs/pricing/tools.en-US) |
-| 18 Mar 2026 | MiniMax M2.7 | MiniMax | tracking | backfill | needs research | 0 | 0 | [official](https://platform.minimaxi.com/docs/api-reference/api-overview) |
+| 4 Dec 2026 | Qwen4 35B A3B | Alibaba | tracking | high | ready for editor | 0 | 1 | [official](https://github.com/QwenLM/Qwen4) |
+| 3 Dec 2026 | MiniMax M4 | MiniMax | tracking | high | ready for editor | 1 | 0 | [official](https://platform.minimax.io/docs/release-notes/models) |
+| 1 Dec 2026 | Amazon Ergo | Amazon | tracking | high | needs research | 0 | 0 | [official](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html) |
+| 23 Nov 2026 | GLM 5.4 | Zhipu AI | tracking | high | ready for editor | 5 | 0 | [official](https://z.ai/blog/glm-5.4) |
+| 20 Nov 2026 | Pixtral Large 2502 | Mistral | tracking | high | watch only | 0 | 0 | n/a |
+| 18 Nov 2026 | Gemini 4 Neon | Google | tracking | high | ready for editor | 5 | 0 | [official](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/) |
+| 17 Nov 2026 | GPT-6.2 Astra | OpenAI | tracking | high | ready for editor | 5 | 1 | [official](https://openai.com/index/introducing-gpt-6-2-astra-sol/) |
+| 17 Nov 2026 | GPT-6.2 Astra Pro | OpenAI | tracking | high | watch only | 1 | 1 | n/a |
+| 17 Nov 2026 | GPT-6.2 Sol | OpenAI | tracking | high | ready for editor | 5 | 1 | [official](https://openai.com/index/introducing-gpt-6-2-astra-sol/) |
+| 17 Nov 2026 | GPT-6.2 Sol Pro | OpenAI | tracking | high | watch only | 1 | 1 | n/a |
+| 16 Nov 2026 | Qwen4 Max | Alibaba | tracking | high | ready for editor | 5 | 1 | [official](https://data.alibabagroup.com/ecms-files/1532295521/cecc5998-4c9c-4267-9e18-dafbfe2aa10f/%5BPress%20Release%5D%20Alibaba%20Unveils%20Qwen4-Max.pdf) |
+| 12 Nov 2026 | Gemini 4 Hydrogen | Google | tracking | watch | ready for editor | 5 | 0 | [official](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/) |
+| 10 Nov 2026 | Gemini 4 Carbon | Google | tracking | watch | ready for editor | 5 | 0 | [official](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/) |
+| 9 Nov 2026 | Claude Fable 5.2 | Anthropic | tracking | watch | ready for editor | 5 | 2 | [official](https://www.anthropic.com/claude-fable-and-mythos-5-2) |
+| 9 Nov 2026 | Claude Mythos 5.2 | Anthropic | tracking | watch | ready for editor | 0 | 2 | [official](https://www.anthropic.com/claude-fable-and-mythos-5-2) |
+| 9 Nov 2026 | Muse Ember | Meta | tracking | watch | ready for editor | 1 | 0 | [official](https://dev.meta.ai/docs/models) |
+| 5 Nov 2026 | Gemini Omni 1.2 Flash | Google | active | watch | needs research | 0 | 0 | [official](https://blog.google/innovation-and-ai/technology/developers-tools/introducing-gemini-omni-1-2-flash/) |
+| 29 Oct 2026 | Claude Mythos 5 | Anthropic | tracking | watch | watch only | 0 | 2 | n/a |
+| 29 Oct 2026 | Claude Mythos 5.1 | Anthropic | tracking | watch | watch only | 0 | 2 | n/a |
+| 29 Oct 2026 | GPT-5.6 Cyber | OpenAI | tracking | watch | watch only | 0 | 1 | n/a |
 
 Raw export: [model-release-desk.json](../../public/data/model-release-desk.json)

@@ -100309,6 +100309,17 @@
     "provider_colour": "#2563eb"
   },
   {
+    "id": 267,
+    "model_id": "deepseek-v3",
+    "input_price": 0.32,
+    "output_price": 0.89,
+    "recorded_at": "2026-12-07 01:01:18",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "DeepSeek V3",
+    "provider_name": "DeepSeek",
+    "provider_colour": "#2563eb"
+  },
+  {
     "id": 3795,
     "model_id": "deepseek-v3.1-terminus",
     "input_price": 0.21,
@@ -115912,6 +115923,17 @@
     "input_price": 0.131,
     "output_price": 4.4,
     "recorded_at": "2026-12-04 17:02:39",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "DeepSeek V4 Pro 0813",
+    "provider_name": "DeepSeek",
+    "provider_colour": "#2563eb"
+  },
+  {
+    "id": 196,
+    "model_id": "deepseek-v4-pro-0813",
+    "input_price": 0.3,
+    "output_price": 4.4,
+    "recorded_at": "2026-12-07 01:01:18",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "DeepSeek V4 Pro 0813",
     "provider_name": "DeepSeek",
@@ -192769,6 +192791,17 @@
     "input_price": 0.08,
     "output_price": 0.45,
     "recorded_at": "2026-12-01 00:59:02",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "Gemma 3 27B",
+    "provider_name": "Google",
+    "provider_colour": "#4285f4"
+  },
+  {
+    "id": 418,
+    "model_id": "gemma-3-27b-it",
+    "input_price": 0.08,
+    "output_price": 0.16,
+    "recorded_at": "2026-12-07 01:01:18",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "Gemma 3 27B",
     "provider_name": "Google",
@@ -331809,6 +331842,17 @@
     "input_price": 5,
     "output_price": 30,
     "recorded_at": "2026-12-01 14:59:25",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "GPT-5.6 Sol",
+    "provider_name": "OpenAI",
+    "provider_colour": "#10a37f"
+  },
+  {
+    "id": 206,
+    "model_id": "gpt-5.6-sol",
+    "input_price": 5.5,
+    "output_price": 33,
+    "recorded_at": "2026-12-07 01:01:18",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "GPT-5.6 Sol",
     "provider_name": "OpenAI",
@@ -662750,6 +662794,17 @@
     "provider_colour": "#ff6a00"
   },
   {
+    "id": 364,
+    "model_id": "qwen3.5-9b",
+    "input_price": 0.079,
+    "output_price": 0.116,
+    "recorded_at": "2026-12-07 01:01:18",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "Qwen3.5-9B",
+    "provider_name": "Alibaba",
+    "provider_colour": "#ff6a00"
+  },
+  {
     "id": 3723,
     "model_id": "qwen3.5-flash-02-23",
     "input_price": 0.065,
@@ -673920,6 +673975,17 @@
     "input_price": 0.117,
     "output_price": 0.875,
     "recorded_at": "2026-12-06 23:19:33",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "Qwen3.6 35B A3B",
+    "provider_name": "Alibaba",
+    "provider_colour": "#ff6a00"
+  },
+  {
+    "id": 353,
+    "model_id": "qwen3.6-35b-a3b",
+    "input_price": 0.12,
+    "output_price": 0.9,
+    "recorded_at": "2026-12-07 01:01:18",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "Qwen3.6 35B A3B",
     "provider_name": "Alibaba",
