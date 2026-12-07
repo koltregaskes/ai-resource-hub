@@ -181,7 +181,7 @@ test('published price history gains a row only when a price changes', () => {
 });
 
 test('official list pricing normalizes dots and hyphens, selects the current base tier and retains stale rates', async () => {
-  const { getModelPrices, getOfficialTokenPrice } = await import('../src/data/model-prices');
+  const { getModelPrices, getOfficialTokenPrice, todayUtcIso } = await import('../src/data/model-prices');
   const original = getModelPrices();
   const snapshot = {
     ...original,
@@ -202,9 +202,9 @@ test('official list pricing normalizes dots and hyphens, selects the current bas
   assert.equal(getOfficialTokenPrice('claude-fable-5.2', 'openai', '2026-12-06'), null);
   assert.equal(getOfficialTokenPrice('claude-fable-5.2-pro', 'anthropic', '2026-12-06'), null);
 
-  const terra = getOfficialTokenPrice('gpt-6.1-terra', 'openai', '2026-12-06');
+  const terra = getOfficialTokenPrice('gpt-6.1-terra', 'openai', todayUtcIso());
   assert.deepEqual([terra?.input, terra?.output, terra?.citation.tier], [1, 5, 'short context']);
-  const carbon = getOfficialTokenPrice('gemini-4-carbon', 'google', '2026-12-06');
+  const carbon = getOfficialTokenPrice('gemini-4-carbon', 'google', todayUtcIso());
   assert.deepEqual([carbon?.input, carbon?.output, carbon?.citation.tier], [4, 20, 'paid tier']);
   assert.equal(getOfficialTokenPrice('gemini-4-carbon', 'google', '2026-11-30')?.input, 2);
 });
@@ -230,7 +230,8 @@ test('promoted models get list prices and check dates without revealing OpenRout
   const snapshot = getModelPrices();
   const official = snapshot.rows.find(row => row.model_id === 'gpt-6.2-sol' && row.variant === 'standard');
   assert.ok(official);
-  t.mock.timers.enable({ apis: ['Date'], now: new Date('2026-12-06T12:00:00Z') });
+  const asOf = new Date(`${official.checked_at}T12:00:00Z`);
+  t.mock.timers.enable({ apis: ['Date'], now: asOf });
   const model = {
     id: 'gpt-6.2-sol', provider_id: 'openai', notes: 'awaiting official verification',
     input_price: 99, output_price: 99, pricing_source: 'OpenRouter', pricing_updated: '2026-12-06',
@@ -244,6 +245,5 @@ test('promoted models get list prices and check dates without revealing OpenRout
   assert.equal(promoted.field_states.input_price, 'verified');
   assert.equal(promoted.pricing_updated, official.checked_at);
   assert.equal(promoted.token_price_citation?.tier, 'short context');
-  const ageDays = (Date.parse('2026-12-06') - Date.parse(official.checked_at)) / 86_400_000;
-  assert.equal(promoted.token_price_citation?.stale, ageDays > snapshot.stale_after_days);
+  assert.equal(promoted.token_price_citation?.stale, false);
 });
