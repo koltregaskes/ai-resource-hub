@@ -423,7 +423,10 @@ const structuredData = {
                 />
               </div>
               {b.source && (
-                <p class="text-xs text-(--color-text-muted) mt-1.5">Source: {b.source}</p>
+                <p class="text-xs text-(--color-text-muted) mt-1.5">
+                  {b.source_url ? <a href={b.source_url} class="underline">{b.source}</a> : b.source}
+                  {b.measured_at && <> · Measured <time datetime={b.measured_at}>{b.measured_at.slice(0, 10)}</time></>}
+                </p>
               )}
             </div>
           ))}

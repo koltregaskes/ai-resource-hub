@@ -1,5 +1,4 @@
 ---
-import CatalogueGap from '../../components/CatalogueGap.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getModelsByCategory, getModelBenchmarks, getBenchmarks } from '../../db/queries';
 
@@ -102,7 +101,7 @@ const bestOSS = ranked.filter(m => m.openSource)[0];
         Best AI Models for Creative Writing
       </h1>
       <p class="text-(--color-text-secondary) max-w-2xl">
-        Compare models by creative writing quality — evaluated on fiction, poetry, narrative craft, and real user creative prompts.
+        Creative writing benchmarks cover fiction, poetry, narrative craft and real user prompts.
       </p>
     </div>
 
@@ -198,9 +197,10 @@ const bestOSS = ranked.filter(m => m.openSource)[0];
         </div>
       </div>
     ) : (
-      <CatalogueGap message="we had no results with the source and measurement date required for this ranking." sourceUrl="https://arxiv.org/abs/2406.04770" sourceLabel="WildBench" />
+      <p class="mb-10 rounded-xl border border-(--color-border) bg-(--color-bg-card) p-6 text-(--color-text-secondary)">
+        No permitted creative benchmark source yet
+      </p>
     )}
-
 
     <div class="rounded-xl bg-(--color-bg-card) border border-(--color-border) p-6 mb-8">
       <h2 class="text-lg font-bold text-(--color-text-primary) mb-3">About Creative Writing Benchmarks</h2>

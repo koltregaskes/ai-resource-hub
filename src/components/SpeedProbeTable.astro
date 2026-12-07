@@ -1,0 +1,47 @@
+---
+import type { SpeedProbe } from '../data/speed-provenance';
+import { getAllModelIds } from '../db/queries';
+
+interface Props {
+  probes: SpeedProbe[];
+  base: string;
+}
+
+const { probes, base } = Astro.props;
+const publicModelIds = new Set(getAllModelIds());
+---
+
+<section class="mb-8" aria-labelledby="openrouter-probes">
+  <h2 id="openrouter-probes" class="text-xl font-bold mb-2">OpenRouter speed probes</h2>
+  <p class="text-sm text-(--color-text-secondary) mb-3">
+    llm-bench sends a short greeting capped at 20 output tokens. The measurements include OpenRouter routing overhead.
+  </p>
+  <div class="overflow-x-auto rounded-xl border border-(--color-border)">
+    <table class="w-full text-sm text-left">
+      <thead>
+        <tr>
+          <th scope="col" class="p-3">Model</th>
+          <th scope="col" class="p-3 whitespace-nowrap">Output (tok/s)</th>
+          <th scope="col" class="p-3 whitespace-nowrap">First token (TTFT)</th>
+          <th scope="col" class="p-3 whitespace-nowrap">Measured (UTC)</th>
+          <th scope="col" class="p-3">Source</th>
+        </tr>
+      </thead>
+      <tbody>
+        {probes.map((probe) => <tr class="border-t border-(--color-border)">
+          <th scope="row" class="p-3 font-medium">
+            {publicModelIds.has(probe.modelId)
+              ? <a class="underline" href={`${base}models/${probe.modelId}/`}>{probe.modelName}</a>
+              : probe.modelName}
+          </th>
+          <td class="p-3">{probe.speed.toFixed(1)}</td>
+          <td class="p-3 whitespace-nowrap">{Math.round(probe.ttft)} ms</td>
+          <td class="p-3 whitespace-nowrap">
+            <time datetime={probe.measuredAt}>{probe.measuredAt.slice(0, 16).replace('T', ' ')}</time>
+          </td>
+          <td class="p-3"><a class="underline" href={probe.sourceUrl}>llm-bench</a></td>
+        </tr>)}
+      </tbody>
+    </table>
+  </div>
+</section>

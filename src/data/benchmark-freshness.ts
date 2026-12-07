@@ -31,3 +31,18 @@ export function benchmarkFreshness(
     sourceVerifiedAt: null,
   };
 }
+
+export type BenchmarkSourceFreshness = {
+  id: string;
+  status: 'live' | 'cached' | 'error';
+  rows: number;
+  newestMeasuredAt: string | null;
+};
+
+export function createBenchmarkFreshness(sources: BenchmarkSourceFreshness[], now: Date) {
+  return {
+    generatedAt: now.toISOString(),
+    newestMeasuredAt: latest(sources.map((source) => source.newestMeasuredAt)),
+    sources,
+  };
+}

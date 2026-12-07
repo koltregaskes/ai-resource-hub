@@ -1,0 +1,48 @@
+{
+  "eval": "ship-sense",
+  "runs": [
+    {
+      "run_id": "2026-12-03-v4.11",
+      "run_date": "2026-12-03",
+      "version": "v4.11",
+      "models": [
+        {
+          "name": "claude-fable-5-2",
+          "label": "Claude Fable 5.2",
+          "bench_version": "v4.11",
+          "is_baseline": false,
+          "ranked_eligible": true,
+          "score": {
+            "value": 96.3224947095915,
+            "lo": 94.70259734067066,
+            "hi": 97.82843693075885
+          }
+        },
+        {
+          "name": "gpt-6.2-sol",
+          "label": "GPT-6.2 Sol",
+          "bench_version": "v4.11",
+          "is_baseline": false,
+          "ranked_eligible": true,
+          "score": {
+            "value": 90.38904643743354,
+            "lo": 87.8492397921377,
+            "hi": 92.79900115280749
+          }
+        },
+        {
+          "name": "minimax-m4",
+          "label": "MiniMax M4",
+          "bench_version": "v4.11",
+          "is_baseline": false,
+          "ranked_eligible": true,
+          "score": {
+            "value": 87.6674177077403,
+            "lo": 84.53092096894183,
+            "hi": 90.4517456377698
+          }
+        }
+      ]
+    }
+  ]
+}

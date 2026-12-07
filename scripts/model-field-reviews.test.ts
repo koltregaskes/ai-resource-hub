@@ -1,4 +1,4 @@
-import { getModels, getModelsByCategory, getPublicModelsByCategory } from '../src/db/pg-cache';
+import { getModelBenchmarks, getModels, getModelsByCategory, getPublicModelsByCategory } from '../src/db/pg-cache';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
@@ -38,7 +38,16 @@ test('all 27 built pages render each field, source, check date and unknown reaso
     const file=new URL('../dist/models/'+row.id+'/index.html',import.meta.url);
     assert.ok(existsSync(file),row.id+' missing page');
     const html=readFileSync(file,'utf8');
-    assert.ok(html.includes('No score yet.'));
+    const benchmarks = getModelBenchmarks(row.id);
+    if (benchmarks.length === 0) {
+      assert.ok(html.includes('No score yet.'), row.id);
+    } else {
+      assert.ok(html.includes('id="model-benchmarks"'), row.id);
+      for (const benchmark of benchmarks) {
+        assert.ok(html.includes(`datetime="${benchmark.measured_at}"`), row.id);
+        assert.ok(html.includes(benchmark.source!), row.id);
+      }
+    }
     if (['gemini-4-argon','muse-spark-1.1'].includes(row.id)) assert.ok(!/943,?718/.test(html),row.id+' discovery output leaked');
     for(const [key,field] of Object.entries(row.fields)) {
       assert.ok(html.includes('data-model-field="'+key+'"'),row.id+' '+key);

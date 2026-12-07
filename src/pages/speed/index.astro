@@ -1,4 +1,6 @@
 ---
+import SpeedProbeTable from '../../components/SpeedProbeTable.astro';
+import { getRecentSpeedProbes } from '../../data/speed-provenance';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getModelsByCategory, getModelsWithMultipleEndpoints, getProviderEndpoints, getModelsWithTTFT } from '../../db/queries';
 
@@ -6,14 +8,16 @@ const rawBase = import.meta.env.BASE_URL;
 const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
 
 const models = getModelsByCategory('llm');
+const latestProbes = getRecentSpeedProbes();
+const probeByModel = new Map(latestProbes.map((probe) => [probe.modelId, probe]));
 
 // Models with speed data
 const speedModels = models
-  .filter(m => m.speed > 0)
+  .filter(m => m.speed > 0 && !probeByModel.has(m.id))
   .sort((a, b) => b.speed - a.speed);
 
 // Models with TTFT data
-const ttftModels = getModelsWithTTFT();
+const ttftModels = getModelsWithTTFT().filter((model) => !probeByModel.has(model.id));
 
 const maxSpeed = speedModels.length > 0 ? speedModels[0].speed : 1;
 const maxTTFT = ttftModels.length > 0 ? ttftModels[ttftModels.length - 1].ttft : 1;
@@ -51,17 +55,19 @@ const moderate = speedModels.filter(m => m.speed >= 20 && m.speed < 50);
       </p>
     </div>
 
-    {speedModels.length === 0 && ttftModels.length === 0 && (
+    {speedModels.length === 0 && ttftModels.length === 0 && latestProbes.length === 0 && (
       <div class="rounded-xl bg-(--color-bg-card) border border-(--color-border) p-5 mb-8" data-testid="no-licensed-speed-source">
-        <h2 class="text-base font-semibold text-(--color-text-primary) mb-1">No licensed speed source yet</h2>
+        <h2 class="text-base font-semibold text-(--color-text-primary) mb-1">No recent speed measurements</h2>
         <p class="text-sm text-(--color-text-secondary)">
-          We've removed speed and time-to-first-token figures because our previous source's terms no longer allow us to republish them. We'll bring speed back when we have a source we're allowed to use, with its date and link on every number.
+          The latest collection found no complete recent throughput and first-token latency measurements.
         </p>
       </div>
     )}
 
+    {latestProbes.length > 0 && <SpeedProbeTable probes={latestProbes} base={base} />}
+
     <!-- Stats summary -->
-    <div class="grid sm:grid-cols-4 gap-3 mb-8">
+    {(speedModels.length > 0 || ttftModels.length > 0 || multiProviderModels.length > 0) && <div class="grid sm:grid-cols-4 gap-3 mb-8">
       <div class="p-4 rounded-xl bg-(--color-bg-card) border border-(--color-border)">
         <p class="text-2xl font-bold text-(--color-success)">{ultraFast.length}</p>
         <p class="text-xs text-(--color-text-muted)">Ultra Fast (100+ tok/s)</p>
@@ -78,7 +84,7 @@ const moderate = speedModels.filter(m => m.speed >= 20 && m.speed < 50);
         <p class="text-2xl font-bold text-(--color-text-primary)">{multiProviderModels.length}</p>
         <p class="text-xs text-(--color-text-muted)">Multi-provider models</p>
       </div>
-    </div>
+    </div>}
 
     <!-- TTFT Rankings -->
     {ttftModels.length > 0 && (
@@ -143,7 +149,7 @@ const moderate = speedModels.filter(m => m.speed >= 20 && m.speed < 50);
     )}
 
     <!-- Output Speed Rankings (top 15) -->
-    <div class="mb-10">
+    {speedModels.length > 0 && <div class="mb-10">
       <h2 class="text-xl font-bold text-(--color-text-primary) mb-2">Output Speed Rankings</h2>
       <p class="text-sm text-(--color-text-muted) mb-4">
         Tokens generated per second. Higher is better for long-form content generation.
@@ -171,7 +177,7 @@ const moderate = speedModels.filter(m => m.speed >= 20 && m.speed < 50);
           );
         })}
       </div>
-    </div>
+    </div>}
 
     <!-- Multi-Provider Endpoint Comparison -->
     {multiProviderModels.length > 0 && (

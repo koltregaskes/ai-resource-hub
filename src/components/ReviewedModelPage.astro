@@ -1,9 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getProviderById } from '../db/pg-cache';
+import { getModelBenchmarks } from '../db/queries';
 import type { FieldEvidence, ModelFieldReview } from '../../scripts/lib/model-field-reviews';
 interface Props { review: ModelFieldReview; discoveryName: string; }
 const { review, discoveryName } = Astro.props;
+const benchmarks = getModelBenchmarks(review.id);
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const confirmed = review.fields.name.verification === 'verified';
 const name = confirmed ? String(review.fields.name.value) : discoveryName;
 // The vendor that published the claims, successor notice and launch pricing on this page.
@@ -122,7 +125,18 @@ function display(key: string, value: FieldEvidence['value']) {
         </div>)}
       </dl>
     </section>}
-    <p class="mb-4">No score yet. No benchmark result was verified in this catalogue review.</p>
+    {benchmarks.length ? <section class="mb-8" aria-labelledby="model-benchmarks">
+      <h2 id="model-benchmarks" class="text-xl font-semibold mb-3">Benchmark results</h2>
+      <ul class="space-y-3">
+        {benchmarks.map((score) => <li>
+          <a href={`${base}benchmarks/${score.benchmark_id}/`}>{score.benchmark_name}</a> · <strong>{score.score.toFixed(1)}</strong>
+          <p class="text-sm">
+            {score.source_url ? <a href={score.source_url}>{score.source ?? 'Source'}</a> : score.source}
+            {score.measured_at && <> · Measured <time datetime={score.measured_at}>{score.measured_at.slice(0, 10)}</time></>}
+          </p>
+        </li>)}
+      </ul>
+    </section> : <p class="mb-4">No score yet. No benchmark result with a verified source is available.</p>}
     {review.independentResults && <p class="mb-4" data-independent-results>Independent results: <a href={review.independentResults.sourceUrl}>See Artificial Analysis</a> (checked <time datetime={review.independentResults.checkedAt}>{review.independentResults.checkedAt}</time>).</p>}
     {review.claims && review.claims.length > 0 && <section aria-label="Vendor claims">
       <h2 class="text-xl font-semibold mb-2">{vendor}'s claims</h2>

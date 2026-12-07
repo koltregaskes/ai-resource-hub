@@ -13,6 +13,7 @@ import path from 'node:path';
 import { getRenderableCliTools } from '../data/cli-tools';
 import { isPubliclyVerifiedModel } from '../data/model-verification';
 import { assessBenchmarkProvenance } from '../data/benchmark-provenance';
+import { isCurrentSpeedProbe, SPEED_PROBE_SOURCE } from '../data/speed-provenance';
 import { findVerifiedBenchmarkScoreEvidence } from '../../scripts/benchmark-score-evidence';
 import { isBlockedSource } from '../data/source-policy';
 
@@ -328,7 +329,8 @@ export function getModels(): CachedModel[] {
   return loadCache<CachedModel>('models').map((model) => {
     // Hub #1569: speed figures from a source whose terms bar our use are dropped here,
     // before any page or export sees them. The raw cache row is left as it is.
-    const speedBlocked = isBlockedSource(model.speed_source);
+    const speedBlocked = isBlockedSource(model.speed_source) ||
+      (model.speed_source === SPEED_PROBE_SOURCE && !isCurrentSpeedProbe(model.speed_updated));
     return applyModelFieldEvidence({
     ...model,
     name: getDisplayModelName(model.id, model.name),
@@ -456,6 +458,7 @@ export function getBenchmarkMatrix() {
     provider: string;
     providerColour: string;
     scores: Record<string, number>;
+    evidence: Record<string, { source: string | null; sourceUrl: string | null; measuredAt: string | null }>;
   }>();
 
   for (const s of scores) {
@@ -466,9 +469,14 @@ export function getBenchmarkMatrix() {
         provider: s.provider_name,
         providerColour: s.provider_colour,
         scores: {},
+        evidence: {},
       });
     }
-    modelMap.get(s.model_id)!.scores[s.benchmark_id] = s.score;
+    const model = modelMap.get(s.model_id)!;
+    model.scores[s.benchmark_id] = s.score;
+    model.evidence[s.benchmark_id] = {
+      source: s.source, sourceUrl: s.source_url, measuredAt: s.measured_at,
+    };
   }
 
   return { benchmarks, models: Array.from(modelMap.values()) };

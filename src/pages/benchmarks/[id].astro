@@ -330,7 +330,7 @@ const structuredData = {
       </h2>
 
       {scores.length > 0 ? (
-        <div class="rounded-xl border border-(--color-border) bg-(--color-bg-card) overflow-hidden">
+        <div class="rounded-xl border border-(--color-border) bg-(--color-bg-card) overflow-x-auto">
           <table class="w-full text-sm">
             <thead>
               <tr class="border-b border-(--color-border)">
@@ -338,8 +338,8 @@ const structuredData = {
                 <th class="text-left py-3 px-4 text-(--color-text-muted) font-medium">Model</th>
                 <th class="text-left py-3 px-4 text-(--color-text-muted) font-medium">Provider</th>
                 <th class="text-right py-3 px-4 text-(--color-text-muted) font-medium">Score</th>
-                <th class="text-left py-3 px-4 text-(--color-text-muted) font-medium hidden sm:table-cell">Source</th>
-                <th class="text-left py-3 px-4 text-(--color-text-muted) font-medium hidden md:table-cell">Measured</th>
+                <th class="text-left py-3 px-4 text-(--color-text-muted) font-medium ">Source</th>
+                <th class="text-left py-3 px-4 text-(--color-text-muted) font-medium ">Measured</th>
                 <th class="py-3 px-4 w-24"></th>
               </tr>
             </thead>
@@ -382,9 +382,11 @@ const structuredData = {
                         {id === 'chatbot-arena-elo' ? s.score.toFixed(0) : s.score.toFixed(1)}
                       </span>
                     </td>
-                    <td class="py-3 px-4 text-xs text-(--color-text-muted) hidden sm:table-cell">{s.source ?? '—'}</td>
-                    <td class="py-3 px-4 text-xs text-(--color-text-muted) hidden md:table-cell">
-                      {s.measured_at ? new Date(s.measured_at).toLocaleDateString('en-GB', { month: 'short', year: 'numeric' }) : '—'}
+                    <td class="py-3 px-4 text-xs text-(--color-text-muted)">
+                      {s.source_url ? <a href={s.source_url} class="underline">{s.source ?? 'Source'}</a> : s.source}
+                    </td>
+                    <td class="py-3 px-4 text-xs text-(--color-text-muted) whitespace-nowrap">
+                      {s.measured_at && <time datetime={s.measured_at}>{s.measured_at.slice(0, 10)}</time>}
                     </td>
                     <td class="py-3 px-4">
                       <div class="w-full h-1.5 bg-(--color-bg-tertiary) rounded-full overflow-hidden">
