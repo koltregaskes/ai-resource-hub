@@ -1,4 +1,5 @@
 ---
+import { formatReleaseDay } from '../data/release-desk';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getProviderById } from '../db/pg-cache';
 import { getModelBenchmarks } from '../db/queries';
@@ -47,6 +48,7 @@ const priceSource = pricing.find(([key]) => key === 'inputPrice')?.[1] ?? pricin
 function display(key: string, value: FieldEvidence['value']) {
   if (value === null) return 'Unverified';
   if (typeof value === 'boolean') return value ? 'Yes' : 'No';
+  if (key === 'released' && typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value)) return formatReleaseDay(value);
   if (key === 'providerId') return getProviderById(String(value))?.name ?? String(value);
   if (rateKeys.has(key) && typeof value === 'number') {
     const currency = review.fields.currency?.value;

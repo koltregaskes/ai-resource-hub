@@ -1,4 +1,5 @@
 ---
+import { formatUkTime } from "../../lib/uk-date";
 import InsightArticle from '../../layouts/InsightArticle.astro';
 import ColumnChart from '../../components/insights/ColumnChart.astro';
 import DataNote from '../../components/insights/DataNote.astro';
@@ -17,7 +18,7 @@ const dated = cov.withReleaseDateAndContext;
 const priced = insights.priceSpread.n;
 const removed = all - afterVariants;
 const missing = afterVariants - dated;
-const snapDate = new Date(insights.snapshotDate).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const snapDate = new Date(insights.snapshotDate).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/London' });
 ---
 
 <InsightArticle
@@ -120,7 +121,7 @@ const snapDate = new Date(insights.snapshotDate).toLocaleDateString('en-GB', { d
     any "number of AI models" headline, ours included, with its denominator beside it.
   </p>
 
-  <DataNote anchor="calc-variant-rule" snapshot={`${snapDate} (catalogue rebuilt ${insights.cacheGeneratedAt.slice(11, 16)} UTC)`}>
+  <DataNote anchor="calc-variant-rule" snapshot={`${snapDate} (catalogue rebuilt ${formatUkTime(insights.cacheGeneratedAt)})`}>
     <ul>
       <li>
         <strong>The counts</strong> are read from the frozen snapshot file for this date. The variant filter is a naming rule: it drops an entry whose id ends in a date stamp or in "-fast". It does not check that another entry for the same model exists (a "-fast" entry with no standard sibling is dropped too), and it is not a review of model families, so some versions that are really the same model remain.

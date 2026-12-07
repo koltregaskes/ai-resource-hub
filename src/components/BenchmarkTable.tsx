@@ -27,6 +27,8 @@ interface Props {
 
 type SortTarget = 'name' | 'provider' | string; // string = benchmark id
 
+const scoreDate = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZone: 'UTC' });
+
 function formatScore(score: number, benchmarkId: string) {
   return score.toFixed(benchmarkId === 'chatbot-arena-elo' ? 0 : 1);
 }
