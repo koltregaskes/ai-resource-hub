@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T19:08:41.807Z",
+  "generatedAt": "2026-12-07T20:02:28.950Z",
   "releaseWindowDays": 120,
   "relatedStoryWindowDays": 30,
   "newestVerifiedRelease": "2026-12-04",
@@ -203,6 +203,11 @@
     ],
     "google": [
       {
+        "title": "Join Google and Kaggle’s new AI Evaluation Intensive",
+        "date": "2026-12-07",
+        "url": "https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-ai-evaluation-intensive-course-january-2027/"
+      },
+      {
         "title": "Release v0.73.0-nightly.20261205.g8ba1fdb29",
         "date": "2026-12-05",
         "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.73.0-nightly.20261205.g8ba1fdb29"
@@ -256,11 +261,6 @@
         "title": "A more tailored Google Search that’s uniquely yours",
         "date": "2026-11-23",
         "url": "https://blog.google/products-and-platforms/products/search/google-search-personal-intelligence-apps/"
-      },
-      {
-        "title": "Finding faster quantum algorithms with agents and formal verification",
-        "date": "2026-11-23",
-        "url": "https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/"
       }
     ],
     "minimax": [
@@ -1076,10 +1076,10 @@
       "outputPrice": 15,
       "outputPriceState": "verified",
       "pricingSource": "https://ai.google.dev/gemini-api/docs/pricing",
-      "pricingUpdated": "2026-12-06",
+      "pricingUpdated": "2026-12-07",
       "tokenPriceCitation": {
         "sourceUrl": "https://ai.google.dev/gemini-api/docs/pricing",
-        "checkedAt": "2026-12-06",
+        "checkedAt": "2026-12-07",
         "tier": "paid tier",
         "stale": false
       },
@@ -1222,10 +1222,10 @@
       "outputPrice": 40,
       "outputPriceState": "verified",
       "pricingSource": "https://developers.openai.com/api/docs/pricing",
-      "pricingUpdated": "2026-12-06",
+      "pricingUpdated": "2026-12-07",
       "tokenPriceCitation": {
         "sourceUrl": "https://developers.openai.com/api/docs/pricing",
-        "checkedAt": "2026-12-06",
+        "checkedAt": "2026-12-07",
         "tier": "short context",
         "stale": false
       },
@@ -1483,10 +1483,10 @@
       "outputPrice": 10,
       "outputPriceState": "verified",
       "pricingSource": "https://developers.openai.com/api/docs/pricing",
-      "pricingUpdated": "2026-12-06",
+      "pricingUpdated": "2026-12-07",
       "tokenPriceCitation": {
         "sourceUrl": "https://developers.openai.com/api/docs/pricing",
-        "checkedAt": "2026-12-06",
+        "checkedAt": "2026-12-07",
         "tier": "short context",
         "stale": false
       },
@@ -1899,10 +1899,10 @@
       "outputPrice": 7.5,
       "outputPriceState": "verified",
       "pricingSource": "https://ai.google.dev/gemini-api/docs/pricing",
-      "pricingUpdated": "2026-12-06",
+      "pricingUpdated": "2026-12-07",
       "tokenPriceCitation": {
         "sourceUrl": "https://ai.google.dev/gemini-api/docs/pricing",
-        "checkedAt": "2026-12-06",
+        "checkedAt": "2026-12-07",
         "tier": "paid tier",
         "stale": false
       },
@@ -2045,10 +2045,10 @@
       "outputPrice": 20,
       "outputPriceState": "verified",
       "pricingSource": "https://ai.google.dev/gemini-api/docs/pricing",
-      "pricingUpdated": "2026-12-06",
+      "pricingUpdated": "2026-12-07",
       "tokenPriceCitation": {
         "sourceUrl": "https://ai.google.dev/gemini-api/docs/pricing",
-        "checkedAt": "2026-12-06",
+        "checkedAt": "2026-12-07",
         "tier": "paid tier",
         "stale": false
       },
@@ -2191,10 +2191,10 @@
       "outputPrice": 40,
       "outputPriceState": "verified",
       "pricingSource": "https://platform.claude.com/docs/en/about-claude/pricing",
-      "pricingUpdated": "2026-12-06",
+      "pricingUpdated": "2026-12-07",
       "tokenPriceCitation": {
         "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
-        "checkedAt": "2026-12-06",
+        "checkedAt": "2026-12-07",
         "tier": "standard",
         "stale": false
       },
@@ -2931,10 +2931,10 @@
       "outputPrice": 5,
       "outputPriceState": "verified",
       "pricingSource": "https://developers.openai.com/api/docs/pricing.md",
-      "pricingUpdated": "2026-12-06",
+      "pricingUpdated": "2026-12-07",
       "tokenPriceCitation": {
         "sourceUrl": "https://developers.openai.com/api/docs/pricing.md",
-        "checkedAt": "2026-12-06",
+        "checkedAt": "2026-12-07",
         "tier": "short context",
         "stale": false
       },
@@ -3803,10 +3803,10 @@
       "outputPrice": 0.5,
       "outputPriceState": "verified",
       "pricingSource": "https://platform.claude.com/docs/en/about-claude/pricing",
-      "pricingUpdated": "2026-12-06",
+      "pricingUpdated": "2026-12-07",
       "tokenPriceCitation": {
         "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
-        "checkedAt": "2026-12-06",
+        "checkedAt": "2026-12-07",
         "tier": "prompts up to 100,000 tokens",
         "stale": false
       },
@@ -4223,10 +4223,10 @@
       "outputPrice": 10,
       "outputPriceState": "verified",
       "pricingSource": "https://platform.claude.com/docs/en/about-claude/pricing",
-      "pricingUpdated": "2026-12-06",
+      "pricingUpdated": "2026-12-07",
       "tokenPriceCitation": {
         "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
-        "checkedAt": "2026-12-06",
+        "checkedAt": "2026-12-07",
         "tier": "standard",
         "stale": false
       },
@@ -4561,10 +4561,10 @@
       "outputPrice": 20,
       "outputPriceState": "verified",
       "pricingSource": "https://platform.claude.com/docs/en/about-claude/pricing",
-      "pricingUpdated": "2026-12-06",
+      "pricingUpdated": "2026-12-07",
       "tokenPriceCitation": {
         "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
-        "checkedAt": "2026-12-06",
+        "checkedAt": "2026-12-07",
         "tier": "standard",
         "stale": false
       },
@@ -4725,10 +4725,10 @@
       "outputPrice": 0.5,
       "outputPriceState": "verified",
       "pricingSource": "https://developers.openai.com/api/docs/pricing.md",
-      "pricingUpdated": "2026-12-06",
+      "pricingUpdated": "2026-12-07",
       "tokenPriceCitation": {
         "sourceUrl": "https://developers.openai.com/api/docs/pricing.md",
-        "checkedAt": "2026-12-06",
+        "checkedAt": "2026-12-07",
         "tier": "short context",
         "stale": false
       },
@@ -5212,10 +5212,10 @@
       "outputPrice": 6,
       "outputPriceState": "verified",
       "pricingSource": "https://docs.x.ai/developers/models",
-      "pricingUpdated": "2026-12-06",
+      "pricingUpdated": "2026-12-07",
       "tokenPriceCitation": {
         "sourceUrl": "https://docs.x.ai/developers/models",
-        "checkedAt": "2026-12-06",
+        "checkedAt": "2026-12-07",
         "tier": "prompts under 200k tokens",
         "stale": false
       },
