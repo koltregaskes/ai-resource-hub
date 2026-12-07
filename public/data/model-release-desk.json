@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T18:02:22.424Z",
+  "generatedAt": "2026-12-07T19:08:41.807Z",
   "releaseWindowDays": 120,
   "relatedStoryWindowDays": 30,
   "newestVerifiedRelease": "2026-12-04",
@@ -79,6 +79,16 @@
     ],
     "amazon": [
       {
+        "title": "Introducing the new Amazon Bedrock console",
+        "date": "2026-12-07",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-new-console-runtime/"
+      },
+      {
+        "title": "Web Search on Amazon Bedrock now available for OpenAI GPT models on the bedrock-runtime endpoint",
+        "date": "2026-12-07",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/bedrock-web-search-runtime/"
+      },
+      {
         "title": "GLM 5.4 by Z.ai is now generally available on Amazon Bedrock",
         "date": "2026-12-04",
         "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-glm-5-4/"
@@ -127,16 +137,6 @@
         "title": "Amazon Ergo-1.0 is now available",
         "date": "2026-12-01",
         "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html"
-      },
-      {
-        "title": "Amazon Bedrock AgentCore runtime adds x86 support",
-        "date": "2026-11-29",
-        "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/agentcore-runtime-x86-support/"
-      },
-      {
-        "title": "Amazon Bedrock Guardrails announces stateful guardrails in gated preview",
-        "date": "2026-11-29",
-        "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/bedrock-guardrails-stateful-guardrails-preview/"
       }
     ],
     "anthropic": [
