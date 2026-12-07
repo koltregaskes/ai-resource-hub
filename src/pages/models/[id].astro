@@ -5,6 +5,7 @@ import { MODEL_PAGE_REVIEWS } from '../../../scripts/lib/model-field-reviews';
 import { modelReleaseDesk } from '../../data/model-release-desk.generated';
 import { formatReleaseDay } from '../../data/release-desk';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ModelPriceCitation from '../../components/ModelPriceCitation';
 import MiniPriceChart from '../../components/MiniPriceChart';
 import { getAllModelIds, getModelById, getModelBenchmarks, getModelPriceHistory, getProviderEndpoints, getModelMessageLimits } from '../../db/queries';
 import { getAvailabilityForModel, formatAvailabilityDate } from '../../data/model-availability';
@@ -258,13 +259,18 @@ const structuredData = {
             <dt class="text-sm text-(--color-text-muted)">API Available</dt>
             <dd class="text-sm text-(--color-text-primary)">{model.api_available ? 'Yes' : 'No'}</dd>
           </div>
-          {model.pricing_source && (
+          {model.token_price_citation ? (
+            <div class="flex justify-between">
+              <dt class="text-sm text-(--color-text-muted)">Price evidence</dt>
+              <dd><ModelPriceCitation citation={model.token_price_citation} /></dd>
+            </div>
+          ) : model.pricing_source && (
             <div class="flex justify-between">
               <dt class="text-sm text-(--color-text-muted)">Pricing Source</dt>
               <dd class="text-sm text-(--color-text-primary)">{model.pricing_source}</dd>
             </div>
           )}
-          {model.pricing_updated && (
+          {model.pricing_updated && !model.token_price_citation && (
             <div class="flex justify-between">
               <dt class="text-sm text-(--color-text-muted)">Price Updated</dt>
               <dd class="text-sm text-(--color-text-primary)">
@@ -275,6 +281,12 @@ const structuredData = {
         </dl>
       </div>
 
+      {model.model_verification && (
+        <p class="mt-4 text-sm text-(--color-text-muted)">
+          <a class="underline" href={model.model_verification.sourceUrl}>Official model source</a>
+          {' · Checked '}{model.model_verification.checkedAt}
+        </p>
+      )}
       {publicNotes && (
         <div class="p-5 rounded-xl bg-(--color-bg-card) border border-(--color-border)">
           <h2 class="text-lg font-semibold text-(--color-text-primary) mb-4">Notes</h2>

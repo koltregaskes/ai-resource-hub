@@ -1,5 +1,6 @@
 ---
 import { MODEL_FIELD_REVIEWS, MODEL_PAGE_REVIEWS } from '../../../scripts/lib/model-field-reviews';
+import ModelPriceCitation from '../../components/ModelPriceCitation';
 import ReleaseList from '../../components/ReleaseList.astro';
 import { modelReleaseDesk } from '../../data/model-release-desk.generated';
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -167,7 +168,7 @@ function formatPrice(value: number): string {
           <tbody id="model-directory-body">
             {models.map((model) => {
               const count = benchmarkCounts.get(model.id) ?? 0;
-              const modalities = model.modality.split(',').map((item: string) => item.trim()).filter(Boolean);
+              const modalities = (model.modality ?? '').split(',').map((item: string) => item.trim()).filter(Boolean);
 
               return (
                 <tr
@@ -197,7 +198,7 @@ function formatPrice(value: number): string {
                   </td>
                   <td>{formatDate(model.released)}</td>
                   <td>{model.context_window > 0 ? formatTokens(model.context_window) : 'Unknown'}</td>
-                  <td>{formatPrice(model.input_price)} / {formatPrice(model.output_price)}</td>
+                  <td>{formatPrice(model.input_price)} / {formatPrice(model.output_price)}<ModelPriceCitation citation={model.token_price_citation} /></td>
                   <td>{count > 0 ? `${count} rows` : 'No comparable evidence yet'}</td>
                 </tr>
               );

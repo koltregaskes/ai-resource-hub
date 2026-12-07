@@ -215,3 +215,52 @@ export function rateWindow(row: ModelPriceRow, todayIso = todayUtcIso()): 'curre
   if (row.effective_to && todayIso > row.effective_to) return 'ended';
   return 'current';
 }
+
+export interface TokenPriceCitation {
+  sourceUrl: string;
+  checkedAt: string;
+  tier: string;
+  stale: boolean;
+}
+
+const tokenPriceKey = (provider: string, id: string) =>
+  `${provider.toLowerCase()}:${id.toLowerCase().replace(/\./g, '-')}`;
+
+const BASE_TOKEN_TIER = /^(?:standard|paid tier|short context|prompts (?:up to|under) [\d,k]+ tokens)$/i;
+
+/** Select the current standard or lower-context rate from the official list. */
+export function getOfficialTokenPrice(
+  id: string,
+  providerId: string,
+  today = todayUtcIso(),
+  snapshot = SNAPSHOT,
+) {
+  const key = tokenPriceKey(providerId, id);
+  const row = snapshot.rows.filter(row =>
+    tokenPriceKey(row.provider, row.model_id) === key
+    && row.category === 'text' && row.unit === 'usd_per_1m_tokens' && row.currency === 'USD'
+    && row.status === 'verified' && row.checked_at <= today && rateWindow(row, today) === 'current'
+    && BASE_TOKEN_TIER.test(row.variant)
+    && row.rate_status.input === 'verified' && typeof row.prices.input === 'number'
+    && row.rate_status.output === 'verified' && typeof row.prices.output === 'number'
+    && safeSourceUrl(row.source_url, row.provider),
+  ).sort((a, b) =>
+    (b.effective_from ?? '').localeCompare(a.effective_from ?? '')
+    || b.checked_at.localeCompare(a.checked_at)
+    || a.id.localeCompare(b.id),
+  )[0];
+  if (!row) return null;
+
+  const citation: TokenPriceCitation = {
+    sourceUrl: new URL(row.source_url).href,
+    checkedAt: row.checked_at,
+    tier: row.variant,
+    stale: isStale(row, snapshot.stale_after_days, today),
+  };
+  return {
+    citation,
+    input: row.prices.input!,
+    output: row.prices.output!,
+    cachedInput: row.rate_status.cached_input === 'verified' ? row.prices.cached_input ?? null : null,
+  };
+}

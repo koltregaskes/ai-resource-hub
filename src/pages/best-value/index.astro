@@ -6,7 +6,8 @@ const rawBase = import.meta.env.BASE_URL;
 const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
 
 const valueModels = getMetaLeaderboard(250)
-  .filter(m => m.inputPrice > 0 || m.outputPrice > 0)
+  .filter((m): m is typeof m & { inputPrice: number; outputPrice: number } =>
+    m.inputPrice !== null && m.outputPrice !== null && (m.inputPrice > 0 || m.outputPrice > 0))
   .map(m => {
     const blendedPrice = (m.inputPrice + 3 * m.outputPrice) / 4;
     return { ...m, blendedPrice };

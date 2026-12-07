@@ -1,3 +1,5 @@
+import type { TokenPriceCitation } from '../data/model-prices';
+import type { ModelVerification } from '../data/model-verification';
 import { applyModelFieldEvidence } from '../../scripts/lib/public-model-fields';
 /**
  * Database query functions for The AI Resource Hub.
@@ -296,6 +298,8 @@ export interface CategoryModel {
 
 type CompatModel = DBModelDetail & CategoryModel & {
   field_states: ReturnType<typeof applyModelFieldEvidence>['field_states'];
+  model_verification?: ModelVerification;
+  token_price_citation?: TokenPriceCitation | null;
   provider_name: string;
   provider_colour: string;
   provider_website: string | null;

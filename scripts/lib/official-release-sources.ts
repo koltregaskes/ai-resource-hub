@@ -4,18 +4,19 @@ export type LabUpdate = { title: string; date: string; url: string; modelName?: 
 type ReleaseCandidate = { id: string; name: string; provider_id: string; released: string | null };
 
 const providerHosts: Record<string, readonly string[]> = {
-  alibaba: ['qwen.ai', 'qwenlm.github.io', 'qwencloud.com', 'docs.qwencloud.com', 'data.alibabagroup.com', 'platform.qianwenai.com'],
+  alibaba: ['alibabacloud.com', 'help.aliyun.com', 'qwen.ai', 'qwenlm.github.io', 'qwencloud.com', 'docs.qwencloud.com', 'data.alibabagroup.com', 'platform.qianwenai.com'],
   amazon: ['aws.amazon.com', 'docs.aws.amazon.com', 'amazon.science', 'aboutamazon.com'],
   anthropic: ['anthropic.com', 'claude.com', 'platform.claude.com', 'docs.anthropic.com', 'support.claude.com'],
   apple: ['machinelearning.apple.com', 'apple.com'],
   deepseek: ['deepseek.com'],
-  google: ['blog.google', 'deepmind.google', 'ai.google.dev', 'cloud.google.com', 'developers.googleblog.com'],
+  google: ['docs.cloud.google.com', 'blog.google', 'deepmind.google', 'ai.google.dev', 'cloud.google.com', 'developers.googleblog.com'],
   meta: ['ai.meta.com', 'about.fb.com', 'llama.com'],
   microsoft: ['microsoft.com', 'azure.com'],
   minimax: ['minimax.io', 'platform.minimax.io', 'ir.minimax.io'],
   mistral: ['mistral.ai', 'docs.mistral.ai'],
   moonshot: ['moonshot.ai', 'kimi.com'],
-  nvidia: ['nvidia.com'],
+  nvidia: ['blogs.nvidia.com', 'nvidia.com'],
+  cohere: ['cohere.com', 'docs.cohere.com'],
   openai: ['openai.com', 'help.openai.com', 'developers.openai.com', 'platform.openai.com'],
   xai: ['x.ai'],
   zhipu: ['z.ai', 'docs.z.ai', 'zcode.z.ai', 'autoclaw.z.ai', 'docs.bigmodel.cn'],
@@ -64,6 +65,8 @@ export function findOfficialRelease(model: ReleaseCandidate, updates: readonly L
   let closest: LabUpdate | null = null;
   for (const update of updates) {
     if (update.dateIsUpdate || !isCalendarDay(update.date) || !isOfficialLabUrl(model.provider_id, update.url)) continue;
+    const url = new URL(update.url);
+    if (!url.hash && /(?:^|\/)(?:api|blog|changelog|docs|models|news|pricing|release-notes)\/?$/i.test(url.pathname)) continue;
     const distance = Math.abs(Date.parse(update.date) - Date.parse(model.released));
     if (distance > 86_400_000) continue;
 

@@ -34,9 +34,9 @@ type HomeRow = {
   composite: number;
   benchmarkScore: number;
   valueScore: number;
-  inputPrice: number;
-  outputPrice: number;
-  blendedPrice: number;
+  inputPrice: number | null;
+  outputPrice: number | null;
+  blendedPrice: number | null;
   speed: number;
   contextWindow: number;
   released: string | null;
@@ -195,7 +195,8 @@ function getTags(model: {
 const rows: HomeRow[] = metaLeaderboardAll.map((model, index) => {
   const providerKey = slug(model.provider);
   const releasedDays = daysSince(model.released);
-  const blendedPrice = (model.inputPrice + 3 * model.outputPrice) / 4;
+  const blendedPrice = model.inputPrice === null || model.outputPrice === null
+    ? null : (model.inputPrice + 3 * model.outputPrice) / 4;
   const typeKeys = getTypeKeys(model);
   const trendKind: HomeRow['trendKind'] = releasedDays !== null && releasedDays <= 14
     ? 'new'
@@ -286,7 +287,7 @@ const contextOptions = [
 
 const viewCounts = {
   frontier: rows.length,
-  cheapest: rows.filter((row) => row.blendedPrice > 0).length,
+  cheapest: rows.filter((row) => (row.blendedPrice ?? 0) > 0).length,
   fastest: rows.filter((row) => row.speed > 0).length,
   open: rows.filter((row) => row.openSource).length,
   value: rows.filter((row) => row.valueScore > 0).length,
