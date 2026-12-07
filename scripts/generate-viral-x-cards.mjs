@@ -12,6 +12,10 @@ const { DEFAULT_WORKLOAD, formatDate, getLeaders, getPoints, monthlyCost, usd } 
 const { cardFrame, frontierCard, orange, svgText } =
   await tsImport('../src/lib/frontier-card.ts', import.meta.url);
 
+const { getWhichModelData } = await tsImport('../src/data/which-model-data.ts', import.meta.url);
+const { rankTask } = await tsImport('../src/lib/which-model.ts', import.meta.url);
+const { whichModelCard } = await tsImport('../src/lib/which-model-card.ts', import.meta.url);
+
 const { snapshot, models, historicOpus, speedAudit } = getFrontierData();
 const cost = getPoints(models, 'cost', DEFAULT_WORKLOAD, 'all');
 const speed = models.flatMap((model) => model.speed ? [{ model, x: model.speed.value }] : [])
@@ -21,6 +25,7 @@ const names = {
   pareto: '01-pareto-frontier',
   prices: '02-price-collapse',
   speed: '03-speed-kings',
+  objective: '04-objective-task-winners',
 };
 const list = new Intl.NumberFormat('en-GB');
 const money = (value) => usd(Number(value.toFixed(4)));
@@ -106,6 +111,28 @@ if (speed.length) {
   draft(names.speed, `0 recent first-party speed results`,
     'The AI Resource Hub speed comparison is waiting for recent direct API measurements.');
 }
+
+const objective = getWhichModelData();
+const objectiveRows = objective.tasks.map((task) => {
+  const { rankings } = rankTask(task, 'all');
+  const leader = rankings[0];
+  if (!leader) return { title: task.name, model: 'No eligible result', detail: 'Waiting for source-backed scores' };
+  const ties = rankings.filter((entry) => entry.index === leader.index && entry.independent === leader.independent);
+  const name = ties.length > 1 ? `${leader.model.name} + ${ties.length - 1} tied` : leader.model.name;
+  const evidence = leader.independent === leader.evidence.length
+    ? [...new Set(leader.evidence.map(({ result }) => result.source))].join(' + ')
+    : leader.independent === 0 ? 'Vendor reported' : 'Independent + vendor';
+  return {
+    title: task.name,
+    model: name,
+    detail: `${leader.index.toFixed(1)}/100 · ${leader.evidence.length}/${task.benchmarks.length} listed tests · ${evidence}`,
+  };
+});
+assets.set(names.objective, whichModelCard('Model winners by task',
+  `${objective.excludedCount} preference and judge scores removed, including LM Arena`, objectiveRows,
+  `Epoch AI + DuelLab (CC BY 4.0) and reviewed vendor reports · Evidence through ${objective.latest ? formatDate(objective.latest.slice(0, 10)) : 'none'}`));
+draft(names.objective, 'Model winners by task',
+  `We stripped out LM Arena and ${objective.excluded.length - 1} other preference or judge benchmarks. See who leads on coding, maths, facts and vision, with Epoch AI and DuelLab runs, vendor reports and the test setup. https://theairesourcehub.com/which-model/`);
 
 let sharp;
 try {
