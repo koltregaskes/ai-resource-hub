@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Results from '../components/WhichModelResults.astro';
 import { getWhichModelData } from '../data/which-model-data';
 import { formatDate } from '../lib/frontier';
-import { modelFilters, rankTask } from '../lib/which-model';
+import { modelFilters, rankTask, scoreLabel } from '../lib/which-model';
 import '../styles/frontier.css';
 import '../styles/which-model.css';
 
@@ -61,9 +61,9 @@ const initial = panels[0];
       <div id="router-results"><Results ranking={initial.ranking} /></div>
       <details class="frontier-method">
         <summary>How the ranking and price work</summary>
-        <p>The task index adds the model’s normalised scores and divides by the number of benchmarks with eligible results in the selected cohort. Each benchmark has equal weight. Missing results earn no index points. A score based on a single benchmark is labelled, and coverage appears beside every model. Indices can change when a filter changes which benchmarks have results.</p>
+        <p>The shortlist ranks models by their strongest independent result, normalised to a 100-point scale. Models with vendor reports alone follow, ordered by their strongest reported result. More independent tests break ties. Each row names the benchmark and shows coverage, since a high score on one test says little about performance on another.</p>
         <p>We keep one result per model and test, preferring a licensed independent run, then the newest result within that evidence tier. Benchmark leaders show the highest eligible independent result when available and the highest reviewed vendor result otherwise. Run configurations and prompts can differ. Follow each result link for the setup and its limitations.</p>
-        <p>The Hub computes the task index from cached results. Independent sources include <a href="https://epoch.ai/benchmarks/use-this-data">Epoch AI Capabilities &amp; benchmarking</a> and <a href="https://benchmarks.duellab.org/methodology">DuelLab GameBench 2</a>, both credited under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+        <p>The Hub selects and normalises scores from cached results for the shortlist. Independent sources include <a href="https://epoch.ai/benchmarks/use-this-data">Epoch AI Capabilities &amp; benchmarking</a> and <a href="https://benchmarks.duellab.org/methodology">DuelLab GameBench 2</a>, both credited under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
         <p>Blended USD per million tokens uses 80% input and 20% output at the cached API rates shown. The result can vary by host, token mix and pricing tier. Open weights describe model availability. Running or hosting those weights can still cost money.</p>
       </details>
     </section>
@@ -83,9 +83,9 @@ const initial = panels[0];
         data-description={task.description}
         data-coverage={`${ranking.populated} of ${task.benchmarks.length} benchmarks with eligible scores · ${ranking.rankings.length} models`}
         data-card={JSON.stringify(ranking.rankings.slice(0, 5).map((entry) => ({
-          title: `${entry.index.toFixed(1)} / 100 · ${entry.evidence.length} of ${ranking.populated} scored tests`,
+          title: `${scoreLabel(entry.best.result, entry.best.benchmark)} · ${entry.best.benchmark.name}`,
           model: entry.model.name,
-          detail: `${entry.independent} independent · ${entry.evidence.length - entry.independent} vendor reported`,
+          detail: `${entry.best.result.source} · ${entry.evidence.length} of ${ranking.populated} scored tests`,
         })))}>
         <Results {ranking} />
       </template>

@@ -1,6 +1,6 @@
 ---
 import { formatDate } from '../lib/frontier';
-import { blendedLabel, type TaskRanking } from '../lib/which-model';
+import { blendedLabel, evidenceTier, scoreLabel, type TaskRanking } from '../lib/which-model';
 import Evidence from './WhichModelEvidence.astro';
 
 interface Props { ranking: TaskRanking }
@@ -14,20 +14,24 @@ const withoutResults = benchmarks.filter(({ count }) => count === 0);
     <h3>Model shortlist</h3>
     {rankings.length > 0 ? (
       <ol class="router-ranked">
-        {rankings.slice(0, 5).map(({ model, index, evidence, independent }, position) => (
+        {rankings.slice(0, 5).map(({ model, best, evidence, independent }, position) => (
           <li class="router-model">
             <div class="router-line">
               <div>
-                <span class="router-position">#{rankings.findIndex((entry) => entry.index === index && entry.independent === independent) + 1}</span>
+                <span class="router-position">#{rankings.findIndex((entry) => entry.best.result.independent === best.result.independent && entry.best.normalised === best.normalised && entry.independent === independent) + 1}</span>
                 <strong>{model.name}</strong>
                 <p>{model.provider}{model.open ? ' · Open weights' : ''}</p>
               </div>
               <div class="router-index">
-                <strong>{index.toFixed(1)}</strong>
-                <small>{populated === 1 ? '/ 100 · one test' : '/ 100 · task index'}</small>
+                <strong>{scoreLabel(best.result, best.benchmark)}</strong>
+                <small>Best result</small>
               </div>
             </div>
-            <meter min="0" max="100" value={index} aria-label={`${model.name} task index`}></meter>
+            <p>
+              <strong>{best.benchmark.name}</strong>
+              <span class:list={['router-tier', { 'router-tier-verified': best.result.independent }]}>{evidenceTier(best.result)}</span>
+            </p>
+            <meter min="0" max="100" value={best.normalised} aria-label={`${model.name} normalised ${best.benchmark.name} score`}></meter>
             <p>{evidence.length} of {populated} scored tests · {independent} independent
               {evidence.length > independent && ` · ${evidence.length - independent} vendor reported`}</p>
             {model.price ? (

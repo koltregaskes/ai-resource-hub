@@ -1,4 +1,6 @@
 export const UNDER_BUDGET = 5;
+export const VALUE_PRICE_CEILING = 6;
+export const VALUE_MINIMUM_SCORE = 80;
 
 export const modelFilters = [
   { id: 'all', label: 'All models' },
@@ -44,24 +46,34 @@ export interface RouterTask {
 
 const meetsBudget = (model: RouterModel) => model.price !== null && model.price.blended < UNDER_BUDGET;
 
+export function normalisedScore(result: RouterResult, benchmark: RouterBenchmark) {
+  const distance = benchmark.higher ? result.score - benchmark.min : benchmark.max - result.score;
+  return 100 * distance / (benchmark.max - benchmark.min);
+}
+
 export function rankTask(task: RouterTask, filter: ModelFilter) {
-  const models = new Map<string, {
-    model: RouterModel;
-    points: number;
-    evidence: Array<{ benchmark: RouterBenchmark; result: RouterResult }>;
-  }>();
+  const valueModels = new Set<string>();
+  if (task.id === 'value') {
+    for (const benchmark of task.benchmarks) {
+      for (const result of benchmark.results) {
+        const { model } = result;
+        if (result.independent && (model.open || (model.price && model.price.blended <= VALUE_PRICE_CEILING
+          && normalisedScore(result, benchmark) >= VALUE_MINIMUM_SCORE))) valueModels.add(model.id);
+      }
+    }
+  }
+
+  type Evidence = { benchmark: RouterBenchmark; result: RouterResult; normalised: number };
+  const models = new Map<string, Evidence[]>();
   const benchmarks = task.benchmarks.map((benchmark) => {
-    const eligible = benchmark.results.filter(({ model }) =>
-      (task.id !== 'value' || model.open || meetsBudget(model))
+    const eligible = benchmark.results.filter(({ model, independent }) =>
+      (task.id !== 'value' || (independent && valueModels.has(model.id)))
       && (filter !== 'budget' || meetsBudget(model))
       && (filter !== 'open' || model.open));
     for (const result of eligible) {
-      const range = benchmark.max - benchmark.min;
-      const points = 100 * (benchmark.higher ? result.score - benchmark.min : benchmark.max - result.score) / range;
-      const entry = models.get(result.model.id) ?? { model: result.model, points: 0, evidence: [] };
-      entry.points += points;
-      entry.evidence.push({ benchmark, result });
-      models.set(result.model.id, entry);
+      const evidence = models.get(result.model.id) ?? [];
+      evidence.push({ benchmark, result, normalised: normalisedScore(result, benchmark) });
+      models.set(result.model.id, evidence);
     }
     const ordered = eligible.sort((a, b) => Number(b.independent) - Number(a.independent)
       || (benchmark.higher ? b.score - a.score : a.score - b.score)
@@ -74,12 +86,12 @@ export function rankTask(task: RouterTask, filter: ModelFilter) {
     };
   });
   const populated = benchmarks.filter(({ count }) => count > 0).length;
-  const rankings = [...models.values()].map(({ model, points, evidence }) => ({
-    model,
-    evidence,
-    index: points / populated,
-    independent: evidence.filter(({ result }) => result.independent).length,
-  })).sort((a, b) => b.index - a.index || b.independent - a.independent || a.model.name.localeCompare(b.model.name));
+  const rankings = [...models.values()].map((evidence) => {
+    evidence.sort((a, b) => Number(b.result.independent) - Number(a.result.independent) || b.normalised - a.normalised);
+    const best = evidence[0];
+    return { model: best.result.model, best, evidence, independent: evidence.filter(({ result }) => result.independent).length };
+  }).sort((a, b) => Number(b.best.result.independent) - Number(a.best.result.independent)
+    || b.best.normalised - a.best.normalised || b.independent - a.independent || a.model.name.localeCompare(b.model.name));
   return { benchmarks, populated, rankings };
 }
 

@@ -13,7 +13,7 @@ const { cardFrame, frontierCard, orange, svgText } =
   await tsImport('../src/lib/frontier-card.ts', import.meta.url);
 
 const { getWhichModelData } = await tsImport('../src/data/which-model-data.ts', import.meta.url);
-const { rankTask } = await tsImport('../src/lib/which-model.ts', import.meta.url);
+const { blendedLabel, rankTask, scoreLabel, VALUE_PRICE_CEILING } = await tsImport('../src/lib/which-model.ts', import.meta.url);
 const { whichModelCard } = await tsImport('../src/lib/which-model-card.ts', import.meta.url);
 
 const { snapshot, models, historicOpus, speedAudit } = getFrontierData();
@@ -113,26 +113,40 @@ if (speed.length) {
 }
 
 const objective = getWhichModelData();
-const objectiveRows = objective.tasks.map((task) => {
-  const { rankings } = rankTask(task, 'all');
-  const leader = rankings[0];
-  if (!leader) return { title: task.name, model: 'No eligible result', detail: 'Waiting for source-backed scores' };
-  const ties = rankings.filter((entry) => entry.index === leader.index && entry.independent === leader.independent);
-  const name = ties.length > 1 ? `${leader.model.name} + ${ties.length - 1} tied` : leader.model.name;
-  const evidence = leader.independent === leader.evidence.length
-    ? [...new Set(leader.evidence.map(({ result }) => result.source))].join(' + ')
-    : leader.independent === 0 ? 'Vendor reported' : 'Independent + vendor';
+const evidenceTask = {
+  ...objective.tasks.at(-1),
+  id: 'independent',
+  benchmarks: objective.tasks.at(-1).benchmarks.map((benchmark) => ({
+    ...benchmark, results: benchmark.results.filter(({ independent }) => independent),
+  })),
+};
+const benchmarks = rankTask(evidenceTask, 'all').benchmarks;
+const showcase = ['swe-bench-verified', 'duellab-gamebench-2', 'gpqa-diamond', 'frontiermath-tier-4-v2', 'simpleqa-verified'];
+const objectiveRows = showcase.map((id) => {
+  const { benchmark, leaders } = benchmarks.find((entry) => entry.benchmark.id === id) ?? {};
+  const leader = leaders?.[0];
+  if (!leader) throw new Error(`Objective share card needs a verified result for ${id}.`);
   return {
-    title: task.name,
-    model: name,
-    detail: `${leader.index.toFixed(1)}/100 · ${leader.evidence.length}/${task.benchmarks.length} listed tests · ${evidence}`,
+    title: benchmark.name,
+    model: leaders.length > 1 ? `${leader.model.name} + ${leaders.length - 1} tied` : leader.model.name,
+    detail: `${scoreLabel(leader, benchmark)} · ${leader.source}`,
   };
 });
-assets.set(names.objective, whichModelCard('Model winners by task',
+
+const value = rankTask(objective.tasks.find(({ id }) => id === 'value'), 'all').rankings
+  .find(({ model }) => model.price && model.price.blended <= VALUE_PRICE_CEILING);
+if (!value) throw new Error('Objective share card needs a verified value pick with a cached API price.');
+objectiveRows.push({
+  title: 'Best value pick · verified evidence',
+  model: value.model.name,
+  detail: `${scoreLabel(value.best.result, value.best.benchmark)} ${value.best.benchmark.name} · ${value.best.result.source} · ${blendedLabel(value.model.price)}`,
+});
+
+assets.set(names.objective, whichModelCard('Objective benchmark leaders',
   `${objective.excludedCount} preference and judge scores removed, including LM Arena`, objectiveRows,
-  `Epoch AI + DuelLab (CC BY 4.0) and reviewed vendor reports · Evidence through ${objective.latest ? formatDate(objective.latest.slice(0, 10)) : 'none'}`));
-draft(names.objective, 'Model winners by task',
-  `We stripped out LM Arena and ${objective.excluded.length - 1} other preference or judge benchmarks. See who leads on coding, maths, facts and vision, with Epoch AI and DuelLab runs, vendor reports and the test setup. https://theairesourcehub.com/which-model/`);
+  'Epoch AI and DuelLab · CC BY 4.0 · Exact runs and prices at the link below'));
+draft(names.objective, 'Objective benchmark leaders',
+  'We stripped out LM Arena and four other preference or judge benchmarks. Here are five benchmark leaders and one value pick, all backed by Epoch AI or DuelLab. Compare the scores and check the run settings. https://theairesourcehub.com/which-model/');
 
 let sharp;
 try {

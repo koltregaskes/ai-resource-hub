@@ -4,7 +4,7 @@ import { getAllBenchmarkScores, getBenchmarks, getModels } from '../db/pg-cache'
 import { assessBenchmarkProvenance } from './benchmark-provenance';
 import { isPubliclyVerifiedModel } from './model-verification';
 import { isBlockedSource } from './source-policy';
-import type { RouterBenchmark, RouterModel, RouterResult, RouterTask } from '../lib/which-model';
+import { VALUE_MINIMUM_SCORE, VALUE_PRICE_CEILING, type RouterBenchmark, type RouterModel, type RouterResult, type RouterTask } from '../lib/which-model';
 
 const taskDefinitions = [
   {
@@ -53,7 +53,7 @@ function cachedPrice(row: ReturnType<typeof getModels>[number], now: Date): Rout
   if (!row.api_available || input == null || output == null || ![input, output].every(Number.isFinite)
     || input < 0 || output < 0 || input + output === 0 || !source || !date
     || !Number.isFinite(Date.parse(date)) || date > now.toISOString().slice(0, 10) || isBlockedSource(source)) return null;
-  return { blended: 0.8 * input + 0.2 * output, source, date };
+  return { blended: (4 * input + output) / 5, source, date };
 }
 
 export function getWhichModelData(now = new Date()) {
@@ -93,7 +93,7 @@ export function getWhichModelData(now = new Date()) {
     if (previous && (Number(previous.independent) > Number(independent)
       || (previous.independent === independent && previous.date >= row.measuredAt))) return;
     byModel.set(model.id, {
-      model: { id: model.id, name: model.name, provider: model.provider_name, open: Boolean(model.open_source), price: cachedPrice(model, now) },
+      model: { id: model.id, name: model.name, provider: model.provider_name, open: [true, 1].includes(model.open_source), price: cachedPrice(model, now) },
       score: row.score, source: row.source, url: proof.effectiveSourceUrl,
       date: row.measuredAt, note: row.evidenceNote, independent,
     });
@@ -119,7 +119,7 @@ export function getWhichModelData(now = new Date()) {
   const tasks: RouterTask[] = taskDefinitions.map(({ tests, ...task }) => ({ ...task, benchmarks: tests.map(benchmarkFor) }));
   tasks.push({
     id: 'value', name: 'Value & Open-Weight Picks',
-    description: 'All task benchmarks, with one entry per benchmark. Eligible models have open weights or a cached blended API rate under $5 per million tokens.',
+    description: `Independent results across the task benchmarks. Open-weight models qualify with a verified result. Other models need a score of at least ${VALUE_MINIMUM_SCORE}/100 and a cached blended API rate of $${VALUE_PRICE_CEILING}/1M or less.`,
     benchmarks: [...ids].map(benchmarkFor),
   });
 
