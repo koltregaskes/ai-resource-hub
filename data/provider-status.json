@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T02:02:00.765Z",
+  "generatedAt": "2026-12-07T03:03:30.257Z",
   "providers": [
     {
       "id": "fireworks",
@@ -12,7 +12,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-07T02:02:00.760Z",
+      "lastCheckedAt": "2026-12-07T03:03:30.250Z",
       "overallStatus": "major_outage",
       "overallLabel": "Partial outage",
       "summary": "Official provider status page reports: Partial outage.",
@@ -100,7 +100,7 @@
       "sourceLabel": "Official status API",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-07T02:01:58.861Z",
+      "lastCheckedAt": "2026-12-07T03:03:28.459Z",
       "overallStatus": "operational",
       "overallLabel": "All Systems Operational",
       "summary": "No active incidents across 10 tracked components.",
@@ -190,7 +190,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-07T02:02:00.320Z",
+      "lastCheckedAt": "2026-12-07T03:03:29.539Z",
       "overallStatus": "operational",
       "overallLabel": "All systems operational",
       "summary": "Official provider status page reports all systems operational.",
@@ -210,7 +210,7 @@
       "sourceLabel": "Official incident feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-07T02:01:59.296Z",
+      "lastCheckedAt": "2026-12-07T03:03:28.789Z",
       "overallStatus": "operational",
       "overallLabel": "No active Gemini or Vertex AI incidents",
       "summary": "Filtered from the official Google Cloud public incident feed.",
@@ -253,10 +253,10 @@
       "sourceLabel": "Official status API",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-07T02:01:58.827Z",
+      "lastCheckedAt": "2026-12-07T03:03:28.503Z",
       "overallStatus": "operational",
       "overallLabel": "All Systems Operational",
-      "summary": "1 active incident across 25 tracked components.",
+      "summary": "2 active incidents across 25 tracked components.",
       "notes": null,
       "components": [
         {
@@ -286,6 +286,16 @@
       ],
       "activeIncidents": [
         {
+          "id": "01M9771AXPCZWVY3RR7NRE11N6",
+          "title": "Elevated errors with ChatGPT conversations",
+          "status": "monitoring",
+          "impact": "minor",
+          "startedAt": "2026-12-07T02:58:56.000Z",
+          "updatedAt": "2026-12-07T03:01:35.000Z",
+          "resolvedAt": null,
+          "summary": "We’ve applied a mitigation and are monitoring the affected services to confirm recovery."
+        },
+        {
           "id": "01M917EE0Y1DMFPWYC5PNV4KP1",
           "title": "Intermittent errors starting and resuming Codex Cloud tasks",
           "status": "monitoring",
@@ -297,6 +307,16 @@
         }
       ],
       "recentIncidents": [
+        {
+          "id": "01M9771AXPCZWVY3RR7NRE11N6",
+          "title": "Elevated errors with ChatGPT conversations",
+          "status": "monitoring",
+          "impact": "minor",
+          "startedAt": "2026-12-07T02:58:56.000Z",
+          "updatedAt": "2026-12-07T03:01:35.000Z",
+          "resolvedAt": null,
+          "summary": "We’ve applied a mitigation and are monitoring the affected services to confirm recovery."
+        },
         {
           "id": "01M94FTRJS73YW2AP7XEB4WSES",
           "title": "Delayed sign-in verification in ChatGPT",
@@ -326,16 +346,6 @@
           "updatedAt": "2026-12-05T19:20:24.000Z",
           "resolvedAt": "2026-12-05T19:20:24.000Z",
           "summary": "All affected services are operating normally again as of 4:30 PM PST 12/4. We’re sorry for the disruption, and we appreciate your patience."
-        },
-        {
-          "id": "01M917EE0Y1DMFPWYC5PNV4KP1",
-          "title": "Intermittent errors starting and resuming Codex Cloud tasks",
-          "status": "monitoring",
-          "impact": "none",
-          "startedAt": "2026-12-04T19:10:39.000Z",
-          "updatedAt": "2026-12-04T19:40:22.000Z",
-          "resolvedAt": null,
-          "summary": "Codex Cloud is currently operating normally. We’re monitoring for a recurrence of the intermittent errors that affected starting and resuming cloud tasks. We’re also working on ch..."
         }
       ]
     },
@@ -350,7 +360,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-07T02:02:00.050Z",
+      "lastCheckedAt": "2026-12-07T03:03:29.648Z",
       "overallStatus": "operational",
       "overallLabel": "All systems operational",
       "summary": "Official provider status page reports all systems operational.",
@@ -374,7 +384,7 @@
       "overallStatus": "unknown",
       "overallLabel": "Status unavailable",
       "summary": null,
-      "notes": "HTTP 404 for https://status.deepseek.com/api/v2/incidents.json",
+      "notes": "HTTP 404 for https://status.deepseek.com/api/v2/summary.json",
       "components": [],
       "activeIncidents": [],
       "recentIncidents": []
