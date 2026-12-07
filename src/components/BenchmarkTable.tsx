@@ -27,6 +27,10 @@ interface Props {
 
 type SortTarget = 'name' | 'provider' | string; // string = benchmark id
 
+function formatScore(score: number, benchmarkId: string) {
+  return score.toFixed(benchmarkId === 'chatbot-arena-elo' ? 0 : 1);
+}
+
 function getScoreColour(score: number, min: number, max: number): string {
   const ratio = (score - min) / (max - min);
   if (ratio >= 0.9) return 'var(--color-success)';
@@ -115,14 +119,15 @@ export default function BenchmarkTable({ benchmarks, models }: Props) {
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
           </svg>
           <input
-            type="text"
+            type="search"
+            aria-label="Search benchmark models"
             placeholder="Search models..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             className="w-full pl-10 pr-4 py-2.5 rounded-lg bg-[var(--color-bg-tertiary)] border border-[var(--color-border)] text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:border-[var(--color-accent)] focus:outline-none text-sm"
           />
         </div>
-        <select aria-label="Provider filter"
+        <select aria-label="Benchmark category"
           value={categoryFilter}
           onChange={(e) => setCategoryFilter(e.target.value)}
           className="px-4 py-2.5 rounded-lg bg-[var(--color-bg-tertiary)] border border-[var(--color-border)] text-[var(--color-text-primary)] text-sm focus:border-[var(--color-accent)] focus:outline-none min-w-[160px]"
@@ -141,8 +146,54 @@ export default function BenchmarkTable({ benchmarks, models }: Props) {
         {filteredBenchmarks.length} benchmark{filteredBenchmarks.length !== 1 ? 's' : ''}
       </div>
 
-      {/* Table */}
-      <div tabIndex={0} role="region" aria-label="Scrollable comparison table" data-airh-scroll-region="true" className="table-scroll-container rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-card)]">
+      <div className="space-y-2 min-[761px]:hidden">
+        <p className="mb-3 text-xs text-(--color-text-secondary)">
+          Each model’s top result is selected by its position on the benchmark’s scoring scale.
+        </p>
+        {sortedModels.map((model) => {
+          const results = filteredBenchmarks.flatMap((benchmark) => {
+            const score = model.scores[benchmark.id];
+            const date = model.evidence[benchmark.id]?.measuredAt;
+            const range = benchmark.scale_max - benchmark.scale_min;
+            if (score === undefined || !date || range <= 0) return [];
+            const position = (score - benchmark.scale_min) / range;
+            return [{ benchmark, score, date, position: benchmark.higher_is_better ? position : 1 - position }];
+          });
+          results.sort((a, b) => b.position - a.position);
+          const [top, ...otherResults] = results;
+          return (
+            <article key={model.id} className="airh-landing-card">
+              <h2 className="font-display text-lg font-semibold text-(--color-text-primary)">{model.name}</h2>
+              <p className="text-xs text-(--color-text-secondary)">{model.provider}</p>
+              {top ? (
+                <>
+                  <div className="mt-2 flex flex-wrap items-baseline justify-between gap-x-3 border-t border-(--color-border) pt-2">
+                    <div>
+                      <p className="text-xs text-(--color-text-secondary)">Top result · {top.benchmark.name}</p>
+                      <time className="text-xs text-(--color-text-secondary)" dateTime={top.date}>{scoreDate.format(new Date(top.date))}</time>
+                    </div>
+                    <strong className="text-lg tabular-nums text-(--color-text-primary)">{formatScore(top.score, top.benchmark.id)}</strong>
+                  </div>
+                  {otherResults.length > 0 && (
+                    <details className="mt-2">
+                      <summary className="min-h-6 cursor-pointer text-sm text-(--color-accent)">More results</summary>
+                      <ul className="mt-1 space-y-1 text-xs text-(--color-text-secondary)">
+                        {otherResults.map(({ benchmark, score, date }) => (
+                          <li key={benchmark.id}>
+                            {benchmark.name} · {formatScore(score, benchmark.id)} · <time dateTime={date}>{scoreDate.format(new Date(date))}</time>
+                          </li>
+                        ))}
+                      </ul>
+                    </details>
+                  )}
+                </>
+              ) : <p className="mt-2 text-sm text-(--color-text-secondary)">No dated result in this category.</p>}
+            </article>
+          );
+        })}
+      </div>
+
+      <div tabIndex={0} role="region" aria-label="Scrollable comparison table" data-airh-scroll-region="true" className="table-scroll-container hidden min-[761px]:block rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-card)]">
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b border-[var(--color-border)]">
@@ -208,7 +259,7 @@ export default function BenchmarkTable({ benchmarks, models }: Props) {
                             color: getScoreColour(score, b.scale_min, b.scale_max),
                           }}
                         >
-                          {b.id === 'chatbot-arena-elo' ? score.toFixed(0) : score.toFixed(1)}
+                          {formatScore(score, b.id)}
                           {isBest && <span className="ml-1 text-[0.6rem]" title="Best score">&#9733;</span>}
                         </span>
                         <div className="font-sans text-[10px] text-[var(--color-text-muted)]">
@@ -227,14 +278,13 @@ export default function BenchmarkTable({ benchmarks, models }: Props) {
           </tbody>
         </table>
 
-        {sortedModels.length === 0 && (
-          <div className="px-4 py-12 text-center text-[var(--color-text-muted)]">
-            No models match your search.
-          </div>
-        )}
       </div>
 
-      <div className="mt-4 flex flex-wrap gap-4 text-xs text-[var(--color-text-muted)]">
+      {sortedModels.length === 0 && (
+        <p className="airh-landing-card text-center text-(--color-text-secondary)">No models match your search.</p>
+      )}
+
+      <div className="mt-4 hidden flex-wrap gap-4 text-xs text-(--color-text-muted) min-[761px]:flex">
         <span>&#9733; = best score in column</span>
         <span>— = not yet measured</span>
         <span>Scores from official reports, each linked to its source</span>

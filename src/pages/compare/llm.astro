@@ -1,7 +1,7 @@
 ---
+import '../../styles/landing.css';
 import { serializeJsonLd } from '../../lib/json-ld';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Tooltip from '../../components/Tooltip.astro';
 import LLMComparisonTable from '../../components/LLMComparisonTable';
 import SpeedProbeTable from '../../components/SpeedProbeTable.astro';
 import { getRecentSpeedProbes } from '../../data/speed-provenance';
@@ -11,7 +11,6 @@ const models = getLLMModels();
 const probes = getRecentSpeedProbes();
 const rawBase = import.meta.env.BASE_URL;
 const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
-
 // Structured data for SEO
 const structuredData = {
   '@context': 'https://schema.org',
@@ -33,34 +32,23 @@ const structuredData = {
   title="LLM Comparison — The AI Resource Hub"
   description="Compare large language models by price, speed, quality, and value. GPT-4o, Claude Sonnet 4, Gemini 2.5 Pro, Llama 4, and more."
 >
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
-    <!-- Page header -->
-    <div class="mb-8">
-      <nav class="text-xs text-(--color-text-muted) mb-4" aria-label="Breadcrumb">
-        <a href={base} class="hover:text-(--color-text-secondary) transition-colors">Home</a>
-        <span class="mx-2">/</span>
-        <span class="text-(--color-text-secondary)">LLM Comparison</span>
-      </nav>
+  <section class="airh-landing max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <nav class="text-xs text-(--color-text-muted) mb-4" aria-label="Breadcrumb">
+      <a href={base} class="hover:text-(--color-text-secondary) transition-colors">Home</a>
+      <span class="mx-2">/</span>
+      <span class="text-(--color-text-secondary)">LLM Comparison</span>
+    </nav>
 
-      <h1 class="text-3xl sm:text-4xl font-extrabold text-(--color-text-primary) mb-3">
-        LLM Comparison Table
-      </h1>
-      <p class="text-(--color-text-secondary) max-w-2xl">
-        Compare {models.length} large language models across
-        <Tooltip term="pricing" tip="Cost per 1 million tokens for input and output. Input tokens are what you send; output tokens are what the model generates." />,
-        <Tooltip term="context window" tip="The maximum number of tokens (roughly ¾ of a word each) a model can process in a single request — including your prompt, conversation history, and the model's response." />,
-        <Tooltip term="speed" tip="Tokens generated per second. Higher means faster responses. Varies by provider load and prompt length." />, and
-        <Tooltip term="quality benchmarks" tip="Standardised tests like MMLU (knowledge), GPQA (reasoning), HumanEval (coding), and Chatbot Arena (human preference)." />.
-        Click any column header to sort.
-      </p>
-      <p class="text-xs text-(--color-text-muted) mt-2">
-        Check the <a href={`${base}model-prices/`} class="text-(--color-accent) underline">official price list</a> for vendor sources and verification dates.
-      </p>
-      <a href={`${base}compare/head-to-head/`} class="inline-flex items-center gap-1.5 mt-3 px-4 py-2 rounded-lg bg-(--color-accent)/10 text-(--color-accent) hover:bg-(--color-accent)/20 transition-colors text-sm font-medium">
-        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" /></svg>
-        Head-to-Head Compare
-      </a>
-    </div>
+    <header class="airh-landing-head">
+      <div>
+        <h1>Compare AI models</h1>
+        <p>Sort {models.length} language models by price, context window or speed.</p>
+      </div>
+      <div class="airh-landing-actions">
+        <a href={`${base}compare/head-to-head/`}>Head-to-head comparison &rarr;</a>
+        <a href={`${base}model-prices/`}>Official price list &rarr;</a>
+      </div>
+    </header>
 
     <!-- Interactive table (React island) -->
     <LLMComparisonTable client:load models={models} baseUrl={base} />

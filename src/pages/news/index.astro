@@ -1,4 +1,5 @@
 ---
+import '../../styles/landing.css';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import NewsFilter from '../../components/NewsFilter';
 import { loadNewsItems } from '../../data/news-digests';
@@ -28,34 +29,25 @@ const latestAvailable = news[0]?.date ?? null;
     'zh-Hans': `${base}zh-hans/news/`,
   }}
 >
-  <section class="max-w-[1400px] mx-auto px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+  <section class="airh-landing airh-news-landing max-w-[1400px] mx-auto px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
     <nav class="mb-4 text-xs text-(--color-text-muted)" aria-label="Breadcrumb">
       <a href={base} class="transition-colors hover:text-(--color-text-secondary)">Home</a>
       <span class="mx-2">/</span>
       <span class="text-(--color-text-secondary)">News</span>
     </nav>
 
-    <div class="mb-6">
-      <h1 class="mb-3 text-3xl font-extrabold text-(--color-text-primary) sm:text-4xl">
-        AI News
-      </h1>
-      <p class="max-w-2xl text-(--color-text-secondary)">
-        {news.length ? `${news.length} articles from ${sourceCount} sources in the central news feed.` : 'Browse past coverage in the edition archive.'}
-        {' '}Coverage spans model launches, research, infrastructure and open-source developments.
-      </p>
-      {latestAvailable && <p class="mt-1 text-xs text-(--color-text-muted)">
-        Latest available story: <time datetime={latestAvailable}>{news[0].dateLabel}</time>
-      </p>}
-      <p class="mt-1 text-xs text-(--color-text-muted)">
-        <a class="text-(--color-accent)" href={`${base}newsletter/archive/`}>Browse past daily editions</a>.
-      </p>
-      <p class="mt-2 text-xs text-(--color-text-muted)">
-        Need to inspect routing, source categories, or site filtering? Open the
-        <a href={`${base}news/pipeline/`} class="ml-1 text-(--color-accent) hover:text-(--color-accent-hover) transition-colors">
-          News Pipeline board
-        </a>.
-      </p>
-    </div>
+    <header class="airh-landing-head">
+      <div>
+        <h1>AI News</h1>
+        {latestAvailable ? (
+          <p>{news.length} articles · {sourceCount} sources · Latest story <time datetime={latestAvailable}>{news[0].dateLabel}</time></p>
+        ) : <p>Browse past coverage in the edition archive.</p>}
+      </div>
+      <div class="airh-landing-actions">
+        <a href={`${base}newsletter/archive/`}>Daily edition archive &rarr;</a>
+        <a href={`${base}news/pipeline/`}>News pipeline &rarr;</a>
+      </div>
+    </header>
 
     {news.length > 0 && <NewsFilter client:load news={news} baseUrl={base} />}
   </section>

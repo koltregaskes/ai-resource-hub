@@ -81,19 +81,7 @@
     link.textContent = site.name;
     link.title = site.desc;
     link.rel = 'noopener';
-    link.style.cssText = `
-      color: inherit;
-      opacity: 0.5;
-      text-decoration: none;
-      transition: opacity 0.15s;
-      white-space: nowrap;
-    `;
-    link.addEventListener('mouseenter', () => {
-      link.style.opacity = '0.9';
-    });
-    link.addEventListener('mouseleave', () => {
-      link.style.opacity = '0.5';
-    });
+    link.className = 'airh-estate-link';
     linksRow.appendChild(link);
   }
 

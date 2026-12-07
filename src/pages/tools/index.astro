@@ -1,4 +1,5 @@
 ---
+import '../../styles/landing.css';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { OFFICIAL_TOKEN_TOOLS } from '../../data/token-tools';
 import { BENCHMARK_RESOURCES } from '../../data/benchmark-resources';
@@ -141,38 +142,36 @@ const grouped = categoryOrder.map((category) => ({
   title="AI Tools Directory - The AI Resource Hub"
   description="Curated directory of important AI tools across chat, coding, local models, media generation, research, developer workflows, and official token counting resources."
 >
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+  <section class="airh-landing max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <nav class="text-xs text-(--color-text-muted) mb-4" aria-label="Breadcrumb">
       <a href={base} class="hover:text-(--color-text-secondary) transition-colors">Home</a>
       <span class="mx-2">/</span>
       <span class="text-(--color-text-secondary)">AI Tools</span>
     </nav>
 
-    <div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_360px] mb-8">
-      <div class="rounded-[2rem] border border-(--color-border) bg-(--color-bg-secondary) p-6 sm:p-8">
-        <p class="text-[11px] font-semibold uppercase tracking-[0.28em] text-(--color-text-muted)">Tool stack</p>
-        <h1 class="mt-3 text-4xl font-black font-display text-(--color-text-primary)">
-          Built-in utilities plus a curated map of the wider AI tool market.
-        </h1>
-        <p class="mt-4 max-w-2xl text-(--color-text-secondary)">
-          Use this page for three things: the working tools already built into this site, the official tokenizer and token-counting resources from major labs, and a curated shortlist of important external AI products.
-        </p>
+    <header class="airh-landing-head">
+      <div>
+        <h1>AI tools</h1>
+        <p>Calculators and reference tools from the Hub, plus a directory of external AI tools.</p>
       </div>
-
-      <div class="rounded-[2rem] border border-(--color-border) bg-(--color-bg-card) p-6">
-        <p class="text-[11px] font-semibold uppercase tracking-[0.28em] text-(--color-text-muted)">Use this site first</p>
-        <div class="mt-4 space-y-3">
-          {siteUtilities.map((tool) => (
-            <a href={tool.href} class="block rounded-2xl border border-(--color-border) bg-(--color-bg-primary)/70 p-4 transition-colors hover:border-(--color-border-hover) hover:bg-(--color-bg-tertiary)">
-              <p class="text-sm font-semibold text-(--color-text-primary)">{tool.name}</p>
-              <p class="mt-1 text-xs text-(--color-text-secondary)">{tool.description}</p>
-            </a>
-          ))}
-        </div>
+      <div class="airh-landing-actions">
+        <a href="#external-tools">Browse external tools &darr;</a>
       </div>
-    </div>
+    </header>
 
-    <div class="rounded-[1.75rem] border border-(--color-border) bg-(--color-bg-secondary) p-5 sm:p-6 mb-8">
+    <section class="mb-8" aria-labelledby="hub-tool-title">
+      <h2 id="hub-tool-title" class="mb-3 text-xl font-bold text-(--color-text-primary)">Hub utilities</h2>
+      <div class="airh-tools-utilities grid gap-(--airh-panel-gap)">
+        {siteUtilities.map((tool) => (
+          <a href={tool.href} class="airh-landing-card block">
+            <h3 class="font-semibold text-(--color-text-primary)">{tool.name} &rarr;</h3>
+            <p class="mt-1 text-sm text-(--color-text-secondary)">{tool.description}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <div class="border-t border-(--color-border-strong) pt-5 mb-8">
       <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <p class="text-sm font-semibold text-(--color-text-primary)">Official tokenizer and token-counting resources</p>
@@ -180,7 +179,7 @@ const grouped = categoryOrder.map((category) => ({
             Verified links for model-specific counting. Some are interactive tools, while others are API endpoints or docs-backed workflows.
           </p>
         </div>
-        <a href={`${base}tokenizer/`} class="text-xs text-(--color-accent) hover:text-(--color-accent-hover)">Open the tokenizer page</a>
+        <a href={`${base}tokenizer/`} class="airh-landing-link">Open the tokenizer page</a>
       </div>
       <div class="grid gap-3 mt-5 md:grid-cols-2 xl:grid-cols-3">
         {tokenTools.map((tool) => (
@@ -188,7 +187,7 @@ const grouped = categoryOrder.map((category) => ({
             href={tool.url}
             target="_blank"
             rel="noopener noreferrer"
-            class="rounded-2xl border border-(--color-border) bg-(--color-bg-card) p-4 transition-colors hover:border-(--color-border-hover) hover:bg-(--color-bg-tertiary)"
+            class="airh-landing-card"
           >
             <div class="flex items-start justify-between gap-3">
               <div>
@@ -204,7 +203,7 @@ const grouped = categoryOrder.map((category) => ({
       </div>
     </div>
 
-    <div class="rounded-[1.75rem] border border-(--color-border) bg-(--color-bg-secondary) p-5 sm:p-6 mb-8">
+    <div class="border-t border-(--color-border-strong) pt-5 mb-8">
       <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <p class="text-sm font-semibold text-(--color-text-primary)">Benchmark trackers and eval resources</p>
@@ -212,11 +211,11 @@ const grouped = categoryOrder.map((category) => ({
             External sources worth checking when you want deeper benchmark explorers, repeated agent measurements, and degradation tracking.
           </p>
         </div>
-        <a href={`${base}benchmarks/`} class="text-xs text-(--color-accent) hover:text-(--color-accent-hover)">Open benchmark desk</a>
+        <a href={`${base}benchmarks/`} class="airh-landing-link">Open benchmark desk</a>
       </div>
       <div class="grid gap-3 mt-5 lg:grid-cols-2">
         {benchmarkResources.map((resource) => (
-          <article class="rounded-2xl border border-(--color-border) bg-(--color-bg-card) p-5">
+          <article class="airh-landing-card">
             <div class="flex flex-wrap items-start justify-between gap-3">
               <div>
                 <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-(--color-text-muted)">{resource.category}</p>
@@ -250,15 +249,16 @@ const grouped = categoryOrder.map((category) => ({
       </div>
     </div>
 
-    <div class="rounded-[1.75rem] border border-(--color-border) bg-(--color-bg-secondary) p-5 sm:p-6 mb-8">
+    <div id="external-tools" class="border-t border-(--color-border-strong) pt-5 mb-8">
       <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div>
-          <p class="text-sm font-semibold text-(--color-text-primary)">Filter the external tool list</p>
+          <h2 class="text-xl font-bold text-(--color-text-primary)">External tool directory</h2>
           <p class="text-xs text-(--color-text-muted) mt-1">Search by name, category, or tag. Category chips jump you straight to the section.</p>
         </div>
         <div class="grid gap-3 w-full lg:w-auto lg:grid-cols-[minmax(0,320px)_220px]">
           <input
             id="tool-search"
+            aria-label="Search external tools"
             type="search"
             placeholder="Search tools, tags, or categories..."
             class="w-full rounded-full border border-(--color-border) bg-(--color-bg-primary) px-4 py-3 text-sm text-(--color-text-primary) placeholder:text-(--color-text-muted) focus:outline-none focus:border-(--color-border-hover)"
@@ -295,7 +295,7 @@ const grouped = categoryOrder.map((category) => ({
               href={tool.url}
               target="_blank"
               rel="noopener noreferrer"
-              class="p-4 rounded-xl bg-(--color-bg-card) border border-(--color-border) hover:border-(--color-border-hover) transition-colors group"
+              class="airh-landing-card group"
               data-tool-card
               data-tool-category={tool.category}
               data-tool-filter={`${tool.name} ${tool.category} ${tool.description} ${tool.tags.join(' ')}`.toLowerCase()}
@@ -368,4 +368,14 @@ const grouped = categoryOrder.map((category) => ({
     searchInput?.addEventListener('input', updateToolFilter);
     categoryFilter?.addEventListener('change', updateToolFilter);
   </script>
+  <style>
+    @media (min-width: 640px) and (max-width: 1099px) {
+      .airh-tools-utilities { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .airh-tools-utilities > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+    }
+
+    @media (min-width: 1100px) {
+      .airh-tools-utilities { grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); }
+    }
+  </style>
 </BaseLayout>
