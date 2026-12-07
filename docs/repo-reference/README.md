@@ -8,7 +8,7 @@ These files exist for people who prefer reading GitHub directly. They are rebuil
 
 | Metric | Value |
 | --- | --- |
-| Generated | 07 Dec 2026, 12:00 UTC |
+| Generated | 07 Dec 2026, 13:01 UTC |
 | Providers tracked | 40 |
 | Public models | 221 |
 | Active models | 125 |
@@ -19,7 +19,7 @@ These files exist for people who prefer reading GitHub directly. They are rebuil
 | Release-desk entries | 72 |
 | Configured news sources | 14 |
 | Availability rules | 4 |
-| Latest visible refresh | 07 Dec 2026, 12:00 UTC |
+| Latest visible refresh | 07 Dec 2026, 13:01 UTC |
 | Current evaluated composite leader | Claude Fable 5.2 (94.9) |
 | Latest tracked release | Qwen4 35B A3B (4 Dec 2026) |
 

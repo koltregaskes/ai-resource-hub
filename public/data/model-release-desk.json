@@ -1,11 +1,29 @@
 {
-  "generatedAt": "2026-12-07T12:00:36.720Z",
+  "generatedAt": "2026-12-07T13:01:48.039Z",
   "releaseWindowDays": 120,
   "relatedStoryWindowDays": 30,
   "newestVerifiedRelease": "2026-12-04",
   "newestCatalogueRelease": "2026-12-04",
   "labUpdates": {
     "alibaba": [
+      {
+        "title": "qwen3.8-omni-flash",
+        "date": "2026-12-07",
+        "url": "https://docs.qwencloud.com/changelog/models#december-7-2026",
+        "modelName": "qwen3.8-omni-flash"
+      },
+      {
+        "title": "qwen4-max",
+        "date": "2026-12-07",
+        "url": "https://docs.qwencloud.com/changelog/models#december-7-2026",
+        "modelName": "qwen4-max"
+      },
+      {
+        "title": "qwen-image-3.0",
+        "date": "2026-12-07",
+        "url": "https://docs.qwencloud.com/changelog/models#december-7-2026",
+        "modelName": "qwen-image-3.0"
+      },
       {
         "title": "qwen4-35b-a3b",
         "date": "2026-12-04",
@@ -57,24 +75,6 @@
         "date": "2026-10-27",
         "url": "https://docs.qwencloud.com/changelog/models#october-27-2026",
         "modelName": "qwen-audio-3.1-realtime-flash"
-      },
-      {
-        "title": "qwen3.8-flash",
-        "date": "2026-10-27",
-        "url": "https://docs.qwencloud.com/changelog/models#october-27-2026",
-        "modelName": "qwen3.8-flash"
-      },
-      {
-        "title": "glm-5.3",
-        "date": "2026-10-26",
-        "url": "https://docs.qwencloud.com/changelog/models#october-26-2026",
-        "modelName": "glm-5.3"
-      },
-      {
-        "title": "qwen-audio-3.1-tts-next",
-        "date": "2026-10-22",
-        "url": "https://docs.qwencloud.com/changelog/models#october-22-2026",
-        "modelName": "qwen-audio-3.1-tts-next"
       }
     ],
     "amazon": [
