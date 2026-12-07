@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-07T17:02:10.317Z",
+  "generated": "2026-12-07T18:02:25.847Z",
   "model_count": 239,
   "active_model_count": 127,
   "tracking_model_count": 111,
@@ -301,7 +301,7 @@
       "value_score": null,
       "pricing_source": "openrouter.ai/api/v1/models",
       "token_price_citation": null,
-      "last_updated": "2026-12-07 17:01:52"
+      "last_updated": "2026-12-07 18:02:07"
     },
     {
       "id": "claude-opus-4.5",
@@ -367,7 +367,7 @@
       "value_score": null,
       "pricing_source": "openrouter.ai/api/v1/models",
       "token_price_citation": null,
-      "last_updated": "2026-12-07 17:01:52"
+      "last_updated": "2026-12-07 18:02:07"
     },
     {
       "id": "claude-opus-4.6",
@@ -876,7 +876,7 @@
       "value_score": null,
       "pricing_source": "openrouter.ai/api/v1/models",
       "token_price_citation": null,
-      "last_updated": "2026-12-07 17:01:52"
+      "last_updated": "2026-12-07 18:02:07"
     },
     {
       "id": "claude-sonnet-4.6",
@@ -1092,7 +1092,7 @@
       "value_score": null,
       "pricing_source": "openrouter.ai/api/v1/models",
       "token_price_citation": null,
-      "last_updated": "2026-12-07 17:01:52"
+      "last_updated": "2026-12-07 18:02:07"
     },
     {
       "id": "command-r",
@@ -1120,7 +1120,7 @@
       "value_score": null,
       "pricing_source": "openrouter.ai/api/v1/models",
       "token_price_citation": null,
-      "last_updated": "2026-12-07 17:01:52"
+      "last_updated": "2026-12-07 18:02:07"
     },
     {
       "id": "command-r-plus",
@@ -1148,7 +1148,7 @@
       "value_score": null,
       "pricing_source": "openrouter.ai/api/v1/models",
       "token_price_citation": null,
-      "last_updated": "2026-12-07 17:01:52"
+      "last_updated": "2026-12-07 18:02:07"
     },
     {
       "id": "command-r7b",
@@ -1176,7 +1176,7 @@
       "value_score": null,
       "pricing_source": "openrouter.ai/api/v1/models",
       "token_price_citation": null,
-      "last_updated": "2026-12-07 17:01:52"
+      "last_updated": "2026-12-07 18:02:07"
     },
     {
       "id": "dall-e-3",
@@ -1262,7 +1262,7 @@
       "value_score": null,
       "pricing_source": "openrouter.ai/api/v1/models",
       "token_price_citation": null,
-      "last_updated": "2026-12-07 17:01:52"
+      "last_updated": "2026-12-07 18:02:07"
     },
     {
       "id": "deepseek-v3.2",
@@ -1290,7 +1290,7 @@
       "value_score": null,
       "pricing_source": "openrouter.ai/api/v1/models",
       "token_price_citation": null,
-      "last_updated": "2026-12-07 17:01:52"
+      "last_updated": "2026-12-07 18:02:07"
     },
     {
       "id": "deepgram-aura-2",
@@ -1679,7 +1679,7 @@
       "value_score": null,
       "pricing_source": "openrouter.ai/api/v1/models",
       "token_price_citation": null,
-      "last_updated": "2026-12-07 17:01:52"
+      "last_updated": "2026-12-07 18:02:07"
     },
     {
       "id": "gpt-4.1-mini",
@@ -1718,7 +1718,7 @@
       "value_score": null,
       "pricing_source": "openrouter.ai/api/v1/models",
       "token_price_citation": null,
-      "last_updated": "2026-12-07 17:01:52"
+      "last_updated": "2026-12-07 18:02:07"
     },
     {
       "id": "gpt-4.1-nano",
@@ -1746,7 +1746,7 @@
       "value_score": null,
       "pricing_source": "openrouter.ai/api/v1/models",
       "token_price_citation": null,
-      "last_updated": "2026-12-07 17:01:52"
+      "last_updated": "2026-12-07 18:02:07"
     },
     {
       "id": "gpt-4o",
@@ -1785,7 +1785,7 @@
       "value_score": null,
       "pricing_source": "openrouter.ai/api/v1/models",
       "token_price_citation": null,
-      "last_updated": "2026-12-07 17:01:52"
+      "last_updated": "2026-12-07 18:02:07"
     },
     {
       "id": "gpt-4o-mini-tts",
@@ -1900,7 +1900,7 @@
       "value_score": null,
       "pricing_source": "openrouter.ai/api/v1/models",
       "token_price_citation": null,
-      "last_updated": "2026-12-07 17:01:52"
+      "last_updated": "2026-12-07 18:02:07"
     },
     {
       "id": "gpt-5",
@@ -1939,7 +1939,7 @@
       "value_score": null,
       "pricing_source": "openrouter.ai/api/v1/models",
       "token_price_citation": null,
-      "last_updated": "2026-12-07 17:01:52"
+      "last_updated": "2026-12-07 18:02:07"
     },
     {
       "id": "gpt-5-nano",
@@ -1978,7 +1978,7 @@
       "value_score": null,
       "pricing_source": "openrouter.ai/api/v1/models",
       "token_price_citation": null,
-      "last_updated": "2026-12-07 17:01:52"
+      "last_updated": "2026-12-07 18:02:07"
     },
     {
       "id": "gpt-5-pro",
@@ -2006,7 +2006,7 @@
       "value_score": null,
       "pricing_source": "openrouter.ai/api/v1/models",
       "token_price_citation": null,
-      "last_updated": "2026-12-07 17:01:52"
+      "last_updated": "2026-12-07 18:02:07"
     },
     {
       "id": "gpt-5.2",
@@ -2081,7 +2081,7 @@
       "value_score": null,
       "pricing_source": "openrouter.ai/api/v1/models",
       "token_price_citation": null,
-      "last_updated": "2026-12-07 17:01:52"
+      "last_updated": "2026-12-07 18:02:07"
     },
     {
       "id": "gpt-5.2-pro",
@@ -2120,7 +2120,7 @@
       "value_score": null,
       "pricing_source": "openrouter.ai/api/v1/models",
       "token_price_citation": null,
-      "last_updated": "2026-12-07 17:01:52"
+      "last_updated": "2026-12-07 18:02:07"
     },
     {
       "id": "gpt-5.4",
@@ -2740,7 +2740,7 @@
       "value_score": null,
       "pricing_source": "openrouter.ai/api/v1/models",
       "token_price_citation": null,
-      "last_updated": "2026-12-07 17:01:52"
+      "last_updated": "2026-12-07 18:02:07"
     },
     {
       "id": "gemini-2.5-pro",
@@ -2797,7 +2797,7 @@
       "value_score": null,
       "pricing_source": "openrouter.ai/api/v1/models",
       "token_price_citation": null,
-      "last_updated": "2026-12-07 17:01:52"
+      "last_updated": "2026-12-07 18:02:07"
     },
     {
       "id": "gemini-3.5-flash",
@@ -3616,7 +3616,7 @@
       "value_score": null,
       "pricing_source": "openrouter.ai/api/v1/models",
       "token_price_citation": null,
-      "last_updated": "2026-12-07 17:01:52"
+      "last_updated": "2026-12-07 18:02:07"
     },
     {
       "id": "llama-3.1-8b",
@@ -3655,7 +3655,7 @@
       "value_score": null,
       "pricing_source": "openrouter.ai/api/v1/models",
       "token_price_citation": null,
-      "last_updated": "2026-12-07 17:01:52"
+      "last_updated": "2026-12-07 18:02:07"
     },
     {
       "id": "llama-3.3-70b",
@@ -3683,7 +3683,7 @@
       "value_score": null,
       "pricing_source": "openrouter.ai/api/v1/models",
       "token_price_citation": null,
-      "last_updated": "2026-12-07 17:01:52"
+      "last_updated": "2026-12-07 18:02:07"
     },
     {
       "id": "llama-4-maverick",
@@ -3711,7 +3711,7 @@
       "value_score": null,
       "pricing_source": "openrouter.ai/api/v1/models",
       "token_price_citation": null,
-      "last_updated": "2026-12-07 17:01:52"
+      "last_updated": "2026-12-07 18:02:07"
     },
     {
       "id": "llama-4-scout",
@@ -3739,7 +3739,7 @@
       "value_score": null,
       "pricing_source": "openrouter.ai/api/v1/models",
       "token_price_citation": null,
-      "last_updated": "2026-12-07 17:01:52"
+      "last_updated": "2026-12-07 18:02:07"
     },
     {
       "id": "midjourney-v6.1",
@@ -3910,7 +3910,7 @@
       "value_score": null,
       "pricing_source": "openrouter.ai/api/v1/models",
       "token_price_citation": null,
-      "last_updated": "2026-12-07 17:01:52"
+      "last_updated": "2026-12-07 18:02:07"
     },
     {
       "id": "mistral-small-3.1",
@@ -3938,7 +3938,7 @@
       "value_score": null,
       "pricing_source": "openrouter.ai/api/v1/models",
       "token_price_citation": null,
-      "last_updated": "2026-12-07 17:01:52"
+      "last_updated": "2026-12-07 18:02:07"
     },
     {
       "id": "muse-wonder",
@@ -4083,7 +4083,7 @@
       "value_score": null,
       "pricing_source": "openrouter.ai/api/v1/models",
       "token_price_citation": null,
-      "last_updated": "2026-12-07 17:01:52"
+      "last_updated": "2026-12-07 18:02:07"
     },
     {
       "id": "nova-micro",
@@ -4111,7 +4111,7 @@
       "value_score": null,
       "pricing_source": "openrouter.ai/api/v1/models",
       "token_price_citation": null,
-      "last_updated": "2026-12-07 17:01:52"
+      "last_updated": "2026-12-07 18:02:07"
     },
     {
       "id": "nova-pro",
@@ -4139,7 +4139,7 @@
       "value_score": null,
       "pricing_source": "openrouter.ai/api/v1/models",
       "token_price_citation": null,
-      "last_updated": "2026-12-07 17:01:52"
+      "last_updated": "2026-12-07 18:02:07"
     },
     {
       "id": "openai-tts-1",
@@ -4225,7 +4225,7 @@
       "value_score": null,
       "pricing_source": "openrouter.ai/api/v1/models",
       "token_price_citation": null,
-      "last_updated": "2026-12-07 17:01:52"
+      "last_updated": "2026-12-07 18:02:07"
     },
     {
       "id": "pika-2",
@@ -4340,7 +4340,7 @@
       "value_score": null,
       "pricing_source": "openrouter.ai/api/v1/models",
       "token_price_citation": null,
-      "last_updated": "2026-12-07 17:01:52"
+      "last_updated": "2026-12-07 18:02:07"
     },
     {
       "id": "qwen-2.5-coder-32b",
@@ -4368,7 +4368,7 @@
       "value_score": null,
       "pricing_source": "openrouter.ai/api/v1/models",
       "token_price_citation": null,
-      "last_updated": "2026-12-07 17:01:52"
+      "last_updated": "2026-12-07 18:02:07"
     },
     {
       "id": "qwen3-30b",
@@ -4407,7 +4407,7 @@
       "value_score": null,
       "pricing_source": "openrouter.ai/api/v1/models",
       "token_price_citation": null,
-      "last_updated": "2026-12-07 17:01:52"
+      "last_updated": "2026-12-07 18:02:07"
     },
     {
       "id": "qwen3-32b",
@@ -4446,7 +4446,7 @@
       "value_score": null,
       "pricing_source": "openrouter.ai/api/v1/models",
       "token_price_citation": null,
-      "last_updated": "2026-12-07 17:01:52"
+      "last_updated": "2026-12-07 18:02:07"
     },
     {
       "id": "deepseek-r1-0528",
@@ -4474,7 +4474,7 @@
       "value_score": null,
       "pricing_source": "openrouter.ai/api/v1/models",
       "token_price_citation": null,
-      "last_updated": "2026-12-07 17:01:52"
+      "last_updated": "2026-12-07 18:02:07"
     },
     {
       "id": "ray-2",
@@ -4560,7 +4560,7 @@
       "value_score": null,
       "pricing_source": "openrouter.ai/api/v1/models",
       "token_price_citation": null,
-      "last_updated": "2026-12-07 17:01:52"
+      "last_updated": "2026-12-07 18:02:07"
     },
     {
       "id": "resemble-v3",
@@ -4617,7 +4617,7 @@
       "value_score": null,
       "pricing_source": "openrouter.ai/api/v1/models",
       "token_price_citation": null,
-      "last_updated": "2026-12-07 17:01:52"
+      "last_updated": "2026-12-07 18:02:07"
     },
     {
       "id": "sora",
@@ -5075,7 +5075,7 @@
       "value_score": null,
       "pricing_source": "openrouter.ai/api/v1/models",
       "token_price_citation": null,
-      "last_updated": "2026-12-07 17:01:52"
+      "last_updated": "2026-12-07 18:02:07"
     },
     {
       "id": "o3-pro",
@@ -5103,7 +5103,7 @@
       "value_score": null,
       "pricing_source": "openrouter.ai/api/v1/models",
       "token_price_citation": null,
-      "last_updated": "2026-12-07 17:01:52"
+      "last_updated": "2026-12-07 18:02:07"
     },
     {
       "id": "ergo-1.0",
@@ -5407,8 +5407,8 @@
         "output_price": "verified",
         "cached_input_price": "verified"
       },
-      "speed_tps": 180,
-      "ttft_ms": 5740,
+      "speed_tps": 162,
+      "ttft_ms": 711,
       "open_source": null,
       "modality": null,
       "api_available": null,
@@ -5575,8 +5575,8 @@
         "output_price": "verified",
         "cached_input_price": "verified"
       },
-      "speed_tps": 95,
-      "ttft_ms": 6548,
+      "speed_tps": 96,
+      "ttft_ms": 1680,
       "open_source": null,
       "modality": null,
       "api_available": null,
@@ -5708,8 +5708,8 @@
         "output_price": "verified",
         "cached_input_price": "verified"
       },
-      "speed_tps": 123,
-      "ttft_ms": 591,
+      "speed_tps": 114,
+      "ttft_ms": 731,
       "open_source": null,
       "modality": null,
       "api_available": null,
@@ -5836,7 +5836,7 @@
       "value_score": null,
       "pricing_source": "openrouter.ai/api/v1/models",
       "token_price_citation": null,
-      "last_updated": "2026-12-07 17:01:52"
+      "last_updated": "2026-12-07 18:02:07"
     },
     {
       "id": "command-a-reasoning",
@@ -6886,8 +6886,8 @@
         "output_price": "verified",
         "cached_input_price": "verified"
       },
-      "speed_tps": 373,
-      "ttft_ms": 6165,
+      "speed_tps": 292,
+      "ttft_ms": 2168,
       "open_source": null,
       "modality": null,
       "api_available": null,
@@ -6982,8 +6982,8 @@
         "output_price": "unverified",
         "cached_input_price": "unverified"
       },
-      "speed_tps": 112,
-      "ttft_ms": 6952,
+      "speed_tps": 204,
+      "ttft_ms": 1876,
       "open_source": null,
       "modality": null,
       "api_available": null,
@@ -7292,8 +7292,8 @@
         "output_price": "verified",
         "cached_input_price": "verified"
       },
-      "speed_tps": 78,
-      "ttft_ms": 6535,
+      "speed_tps": 35,
+      "ttft_ms": 1155,
       "open_source": null,
       "modality": null,
       "api_available": null,
@@ -7605,7 +7605,7 @@
       "value_score": null,
       "pricing_source": "openrouter.ai/api/v1/models",
       "token_price_citation": null,
-      "last_updated": "2026-12-07 17:01:52"
+      "last_updated": "2026-12-07 18:02:07"
     },
     {
       "id": "gemini-3.1-pro",
@@ -7745,8 +7745,8 @@
         "output_price": "verified",
         "cached_input_price": "verified"
       },
-      "speed_tps": 74,
-      "ttft_ms": 7030,
+      "speed_tps": 62,
+      "ttft_ms": 2841,
       "open_source": null,
       "modality": null,
       "api_available": null,
@@ -8324,8 +8324,8 @@
         "output_price": "verified",
         "cached_input_price": "verified"
       },
-      "speed_tps": 3967,
-      "ttft_ms": 1149,
+      "speed_tps": 300,
+      "ttft_ms": 817,
       "open_source": null,
       "modality": null,
       "api_available": null,
@@ -9253,7 +9253,7 @@
       "value_score": null,
       "pricing_source": "openrouter.ai/api/v1/models",
       "token_price_citation": null,
-      "last_updated": "2026-12-07 17:01:52"
+      "last_updated": "2026-12-07 18:02:07"
     },
     {
       "id": "gemini-3-pro-image",
@@ -9281,7 +9281,7 @@
       "value_score": null,
       "pricing_source": "openrouter.ai/api/v1/models",
       "token_price_citation": null,
-      "last_updated": "2026-12-07 17:01:52"
+      "last_updated": "2026-12-07 18:02:07"
     },
     {
       "id": "nemotron-3.5-lightning",
@@ -9443,7 +9443,7 @@
       "value_score": null,
       "pricing_source": "openrouter.ai/api/v1/models",
       "token_price_citation": null,
-      "last_updated": "2026-12-07 17:01:52"
+      "last_updated": "2026-12-07 18:02:07"
     },
     {
       "id": "nova-premier",
@@ -9471,7 +9471,7 @@
       "value_score": null,
       "pricing_source": "openrouter.ai/api/v1/models",
       "token_price_citation": null,
-      "last_updated": "2026-12-07 17:01:52"
+      "last_updated": "2026-12-07 18:02:07"
     },
     {
       "id": "phi-4-multimodal",
@@ -9720,7 +9720,7 @@
       "value_score": null,
       "pricing_source": "openrouter.ai/api/v1/models",
       "token_price_citation": null,
-      "last_updated": "2026-12-07 17:01:52"
+      "last_updated": "2026-12-07 18:02:07"
     },
     {
       "id": "qwen3-max",
@@ -10204,7 +10204,7 @@
       "value_score": null,
       "pricing_source": "openrouter.ai/api/v1/models",
       "token_price_citation": null,
-      "last_updated": "2026-12-07 17:01:52"
+      "last_updated": "2026-12-07 18:02:07"
     },
     {
       "id": "yi-large",
