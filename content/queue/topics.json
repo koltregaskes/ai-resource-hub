@@ -1,0 +1,44 @@
+[
+  {
+    "day": 1,
+    "slug": "how-to-read-an-ai-benchmark-table-before-choosing-a-model",
+    "title": "How to read an AI benchmark table before choosing a model",
+    "source_to_consult": "src/data/news-feed-latest.json"
+  },
+  {
+    "day": 2,
+    "slug": "comparing-model-prices-for-cached-and-uncached-input",
+    "title": "Comparing model prices for cached and uncached input",
+    "source_to_consult": "src/data/news-feed-latest.json"
+  },
+  {
+    "day": 3,
+    "slug": "testing-tool-use-with-the-same-prompt-and-schemas",
+    "title": "Testing tool use with the same prompt and schemas",
+    "source_to_consult": "src/data/news-feed-latest.json"
+  },
+  {
+    "day": 4,
+    "slug": "a-checklist-for-starting-a-local-model-on-limited-ram",
+    "title": "A checklist for starting a local model on limited RAM",
+    "source_to_consult": "src/data/news-feed-latest.json"
+  },
+  {
+    "day": 5,
+    "slug": "comparing-model-versions-without-mixing-dates",
+    "title": "Comparing model versions without mixing dates",
+    "source_to_consult": "src/data/news-feed-latest.json"
+  },
+  {
+    "day": 6,
+    "slug": "a-guide-to-measuring-cost-per-accepted-answer",
+    "title": "A guide to measuring cost per accepted answer",
+    "source_to_consult": "src/data/news-feed-latest.json"
+  },
+  {
+    "day": 7,
+    "slug": "how-to-choose-a-model-when-latency-matters",
+    "title": "How to choose a model when latency matters",
+    "source_to_consult": "src/data/news-feed-latest.json"
+  }
+]
