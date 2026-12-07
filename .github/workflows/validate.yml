@@ -91,6 +91,9 @@ jobs:
           path: content-audit.json
           if-no-files-found: ignore
 
+      - name: Check chronology of published and queued articles
+        run: node scripts/check-article-chronology.mjs
+
       - name: Verify AI and jobs rendered evidence labels and exports
         run: node --test scripts/ai-and-jobs-built.test.mjs
 

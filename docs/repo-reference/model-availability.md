@@ -19,7 +19,7 @@ Repo-readable mirror of the regional availability layer. This tracks official co
 
 | Rule | Models | Surface | Coverage | Last verified | Source |
 | --- | --- | --- | --- | --- | --- |
-| Sora app and Sora 2 | Sora, Sora Turbo | Web + App | OpenAI currently lists Sora app / Sora 2 support for Argentina, Canada, Chile, Colombia, Costa Rica, the Dominican Republic, Japan, Korea, Mexico, Panama, Paraguay, Peru, Taiwan, Thailand, the United States, Uruguay, Vietnam, and a smaller set of nearby markets. | 09 Apr 2026, 20:49 UTC | [OpenAI Help Center](https://help.openai.com/en/articles/12461230-sora-app-and-sora-2-supported-countries) |
+| Sora app and Sora 2 | Sora, Sora Turbo | Web + App + API | Sora is no longer offered in any region. The API was discontinued on 24 September 2026. | 06 Dec 2026, 00:00 UTC | [OpenAI Help Center](https://help.openai.com/en/articles/20001152) |
 
 ## Provider Baselines
 

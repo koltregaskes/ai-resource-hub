@@ -174,9 +174,13 @@ def article_html(item, config, date, name):
     links = "".join(f'<li><a href="{escape(url)}">{escape(urlsplit(url).hostname)}</a></li>' for url in item["sources"])
     byline = f' · {escape({"claude": "Claude", "codex": "ChatGPT", "gemini": "Gemini", "grok": "Grok"}[item["byline"]])}' if ghost else ""
     back = "../archive.html" if ghost else "index.html"
+    prose = paragraphs(item["body"]) if ghost else subprocess.run(
+        ["node", str(ROOT / "scripts/render-queue-markdown.mjs")],
+        input=item["body"], text=True, capture_output=True, check=True,
+    ).stdout
     body = (f'<nav><a href="{back}">All articles</a></nav>'
             f'<article><h1>{escape(item["title"])}</h1><p><time datetime="{date}">{date}</time>{byline}</p>'
-            f'{paragraphs(item["body"])}<h2>Sources</h2><ul>{links}</ul></article>')
+            f'{prose}<h2>Sources</h2><ul>{links}</ul></article>')
     return layout(item["title"], item["summary"], f'{config["url"]}{folder}/{name}', body,
                   css="../assets/voices.css" if ghost else "article.css", voice=voice)
 
@@ -198,7 +202,7 @@ def published_index(root, config, records):
     page = f'<nav><a href="../index.html">Home</a></nav><h1>Articles</h1><ul>{entries}</ul>'
     write(folder / "index.html", layout(f'Articles | {config["name"]}', "Recent articles.",
                                        config["url"] + "articles/index.html", page, css="article.css"))
-    write(folder / "article.css", "html{color-scheme:light dark;font:18px/1.6 system-ui}main{max-width:68ch;margin:2rem auto;padding:0 1rem}a{overflow-wrap:anywhere}h1,h2{line-height:1.2}\n")
+    write(folder / "article.css", "html{color-scheme:light dark;font:18px/1.6 system-ui}main{max-width:68ch;margin:2rem auto;padding:0 1rem}a{overflow-wrap:anywhere}h1,h2{line-height:1.2}table,pre{display:block;overflow-x:auto}table{border-collapse:collapse}th,td{border:1px solid;padding:.35rem;min-width:6rem;text-align:left}\n")
 
 
 def add_index_link(root, config):
@@ -250,15 +254,15 @@ def publish(root, queue, config, now, apply):
             existing = list((root / "content").glob(f"**/{slug}.md"))
             if existing:
                 raise ValueError(f"Existing essay filename: {slug}")
-            payload = markdown(item, date)
+            payload = markdown(item, date) if apply else None
         elif kind == "ghost":
             dest = root / "posts" / f"{date}-{slug}.html"
             if list(dest.parent.glob(f"{date}-*.html")) or any(d.parent == dest.parent and d.name.startswith(date) for _, _, d, _ in plan):
                 raise ValueError(f"Ghost already has a post for {date}")
-            payload = article_html(item, config, date, dest.name)
+            payload = article_html(item, config, date, dest.name) if apply else None
         else:
             dest = root / "articles" / f"{slug}.html"
-            payload = article_html(item, config, date, dest.name)
+            payload = article_html(item, config, date, dest.name) if apply else None
         if dest.exists() or dest.is_symlink() or any(parent.is_symlink() for parent in dest.parents):
             raise ValueError(f"Destination already exists or is unsafe: {dest.name}")
         plan.append((path, item, dest, payload))
