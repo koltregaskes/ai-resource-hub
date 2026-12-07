@@ -5,7 +5,8 @@ import { spawnSync } from 'node:child_process';
 
 const steps = [
   ['scripts/check-model-prices.py'],
-  ['scripts/test_check_model_prices.py'],
+  ['-B', 'scripts/test_check_model_prices.py'],
+  ['scripts/test_recheck_model_prices.py'],
 ];
 
 function findPython() {

@@ -64,6 +64,7 @@ def check(data, rules, today):
 
     units, statuses = rules['units'], set(rules['statuses'])
     hosts = rules['source_hosts']
+    review_key = rules['review_field']
     ids = Counter(r.get('id') for r in rows if isinstance(r, dict))
     keys = Counter((r.get('provider'), r.get('model_id'), r.get('unit'), r.get('variant'), r.get('effective_from'))
                    for r in rows if isinstance(r, dict))
@@ -77,7 +78,7 @@ def check(data, rules, today):
             value = row.get(field)
             if value is None or (isinstance(value, str) and field != 'notes' and not value.strip()):
                 errors.append(f'{label}: missing {field}')
-        unknown = set(row) - set(REQUIRED) - OPTIONAL
+        unknown = set(row) - set(REQUIRED) - OPTIONAL - {review_key}
         if unknown:
             errors.append(f'{label}: unknown fields {sorted(unknown)}')
         if ids[row.get('id')] > 1:
@@ -145,6 +146,25 @@ def check(data, rules, today):
         if observations is not None and (not isinstance(observations, list) or not observations
                                          or not all(isinstance(o, str) and o.strip() for o in observations)):
             errors.append(f'{label}: unresolved_observations must be a non-empty list of strings')
+
+        if review_key in row:
+            review = row[review_key]
+            expected_keys = {'observed_at', 'prices'}
+            if isinstance(allowance, dict):
+                expected_keys.add('allowance_amount')
+            if not isinstance(review, dict) or set(review) != expected_keys:
+                errors.append(f'{label}: invalid {review_key} fields')
+            else:
+                observed = parse_date(review['observed_at'])
+                if observed is None or observed > today:
+                    errors.append(f'{label}: {review_key} needs a valid observation date')
+                values = review['prices']
+                if not isinstance(values, dict) or set(values) != set(prices) or not all(map(is_number, values.values())):
+                    errors.append(f'{label}: {review_key} must contain every observed price')
+                if 'allowance_amount' in review and not is_number(review['allowance_amount']):
+                    errors.append(f'{label}: {review_key} must contain the observed allowance')
+                if values == prices and review.get('allowance_amount') == (allowance.get('amount') if isinstance(allowance, dict) else None):
+                    errors.append(f'{label}: {review_key} must differ from the published prices or allowance')
 
         url = urlparse(str(row.get('source_url', '')))
         if url.scheme != 'https' or not url.netloc or url.username or url.password or url.port:

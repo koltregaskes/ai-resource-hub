@@ -75,6 +75,17 @@ class FixtureRuleTests(unittest.TestCase):
         self.assertTrue(errors_for(lambda d: row(d, 'anthropic:claude-opus-5-5').update(
             allowance={'amount': 1, 'unit': 'ElevenLabs credits', 'period': 'month', 'status': 'verified'})))
 
+    def test_source_review_preserves_the_published_rates_and_has_complete_evidence(self):
+        def review(data, **observation):
+            row(data, 'anthropic:claude-opus-5-5')['source_review'] = observation
+
+        prices = {'input': 5, 'cached_input': 0.2, 'output': 20}
+        self.assertEqual(errors_for(lambda d: review(d, observed_at='2026-11-25', prices=prices)), [])
+        self.assertTrue(errors_for(lambda d: review(d, observed_at='2026-11-26', prices=prices)))
+        self.assertTrue(errors_for(lambda d: review(d, observed_at='2026-11-25', prices={'input': 5})))
+        self.assertTrue(errors_for(lambda d: review(d, observed_at='2026-11-25', prices={**prices, 'input': 4})))
+        self.assertTrue(errors_for(lambda d: review(d, observed_at='2026-11-25', prices=prices, allowance_amount=10)))
+
     def test_allowance_unit_must_belong_to_provider(self):
         self.assertTrue(errors_for(lambda d: row(d, 'suno:pro')['allowance'].update(unit='Midjourney Fast GPU minutes')))
         self.assertTrue(errors_for(lambda d: row(d, 'midjourney:basic')['allowance'].update(unit='Suno song credits')))
