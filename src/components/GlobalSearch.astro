@@ -148,19 +148,22 @@ const typeColorsJSON = safeJson(typeColors);
     const searchItems = (query) => {
       const q = query.trim().toLowerCase();
       if (!q) return [];
-      return items
-        .filter((item) =>
-          item.title.toLowerCase().includes(q)
-          || item.description?.toLowerCase().includes(q)
-          || item.provider?.toLowerCase().includes(q)
-          || item.category?.toLowerCase().includes(q)
-        )
-        .slice(0, 12);
+      const sectionMatches = [];
+      const titleMatches = [];
+      const otherMatches = [];
+      for (const item of items) {
+        if (item.title.toLowerCase().includes(q)) {
+          const matches = item.type === 'page' ? sectionMatches : titleMatches;
+          matches.push(item);
+        }
+        else if ([item.description, item.provider, item.category].some(value => value?.toLowerCase().includes(q))) otherMatches.push(item);
+      }
+      return [...sectionMatches, ...titleMatches, ...otherMatches].slice(0, 12);
     };
 
     const renderResults = (matches) => {
       if (!input.value.trim()) {
-        results.innerHTML = `<div class="px-4 py-6 text-center text-sm text-[var(--color-text-muted)]">Start typing to search across ${items.length} items</div>`;
+        results.innerHTML = `<div class="px-4 py-6 text-center text-sm text-[var(--color-text-muted)]">Start typing to search the Hub</div>`;
         return;
       }
 
@@ -181,10 +184,9 @@ const typeColorsJSON = safeJson(typeColors);
 
         return `
           <li>
-            <button
-              type="button"
+            <a
               class="flex w-full items-center gap-3 px-4 py-2.5 text-left transition-colors hover:bg-[var(--color-bg-hover)]"
-              data-search-result="${escapeAttribute(item.url)}"
+              href="${escapeHtml(item.url)}"
             >
               <span
                 class="shrink-0 rounded px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider"
@@ -200,19 +202,10 @@ const typeColorsJSON = safeJson(typeColors);
               <svg class="h-4 w-4 shrink-0 text-[var(--color-text-muted)]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
               </svg>
-            </button>
+            </a>
           </li>
         `;
       }).join('')}</ul>`;
-
-      results.querySelectorAll('[data-search-result]').forEach((button) => {
-        button.addEventListener('click', () => {
-          const href = button.getAttribute('data-search-result');
-          if (!href) return;
-          closeSearch();
-          window.location.href = href;
-        });
-      });
     };
 
     const escapeHtml = (value) => value
@@ -221,8 +214,6 @@ const typeColorsJSON = safeJson(typeColors);
       .replaceAll('>', '&gt;')
       .replaceAll('"', '&quot;')
       .replaceAll("'", '&#39;');
-
-    const escapeAttribute = (value) => escapeHtml(value);
 
     trigger?.addEventListener('click', openSearch);
     backdrop?.addEventListener('click', closeSearch);

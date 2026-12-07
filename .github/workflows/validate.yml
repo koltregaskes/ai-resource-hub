@@ -77,6 +77,17 @@ jobs:
       - name: Build Astro site
         run: npm run build
 
+      - name: Check public page content
+        run: node scripts/launch/content.mjs --baseline=scripts/launch/content-exceptions.json --report=content-audit.json
+
+      - name: Upload public content report
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: public-content-audit
+          path: content-audit.json
+          if-no-files-found: ignore
+
       - name: Verify AI and jobs rendered evidence labels and exports
         run: node --test scripts/ai-and-jobs-built.test.mjs
 

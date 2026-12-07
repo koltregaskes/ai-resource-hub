@@ -14,8 +14,8 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
       <p>When email sign-ups are enabled, the form sends your email address and chosen categories to our Cloudflare Worker. It stores your subscription, preferences and confirmation status in Neon. Resend processes your email address to deliver the confirmation and editions. We send editions after you confirm. If Cloudflare Turnstile is enabled, it checks the sign-up for automated abuse. The sign-up service uses hashed rate-limit keys to limit repeat requests.</p>
       <p>Use the links in an edition to change your preferences or unsubscribe. Unsubscribing stops future editions. The service retains a record of your unsubscribe status. <a href={`${base}contact/`}>Contact us</a> to ask about your data or request deletion.</p>
 
-      <h2>Sign in and browser preferences</h2>
-      <p>Sign in is a placeholder for a future feature. The button opens no sign-in form, creates no account and sends no credentials. The site saves your chosen colour theme in your browser's local storage. You can clear it in your browser's site settings.</p>
+      <h2>Browser preferences</h2>
+      <p>The site saves your chosen colour theme in your browser's local storage. You can clear it in your browser's site settings.</p>
       <p>GitHub Pages hosts the site, and Google Fonts serves its typefaces. These services receive browser requests when pages load.</p>
 
       <h2>Optional visit counts</h2>

@@ -69,8 +69,8 @@ function anniversaryLabel(years: number): string {
             <p class="activity-summary-label">Tracking entries</p>
           </div>
           <div class="activity-summary-card">
-            <p class="activity-summary-value">{overview.nextMilestone ? `${overview.nextMilestone.daysUntil}d` : 'n/a'}</p>
-            <p class="activity-summary-label">Until the next exact anniversary</p>
+            <p class="activity-summary-value">{overview.nextMilestone?.nextOccurrenceLabel ?? 'No date recorded'}</p>
+            <p class="activity-summary-label">Next anniversary</p>
           </div>
         </div>
       </div>
@@ -110,7 +110,7 @@ function anniversaryLabel(years: number): string {
               <p class="hub-home-feed-title">No exact anniversary lands today.</p>
               <p class="hub-home-feed-copy mt-3">
                 {overview.nextMilestone
-                  ? `The next exact anniversary is ${overview.nextMilestone.title} in ${overview.nextMilestone.daysUntil} day${overview.nextMilestone.daysUntil === 1 ? '' : 's'}.`
+                  ? `The next anniversary is ${overview.nextMilestone.title} on ${overview.nextMilestone.nextOccurrenceLabel}.`
                   : 'The next exact anniversary will appear here once another day-level milestone is added.'}
               </p>
             </div>
