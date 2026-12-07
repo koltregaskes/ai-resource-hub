@@ -181,8 +181,15 @@ test('published price history gains a row only when a price changes', () => {
 });
 
 test('official list pricing normalizes dots and hyphens, selects the current base tier and retains stale rates', async () => {
-  const { getOfficialTokenPrice } = await import('../src/data/model-prices');
-  const fable = getOfficialTokenPrice('claude-fable-5.2', 'anthropic', '2026-12-06');
+  const { getModelPrices, getOfficialTokenPrice } = await import('../src/data/model-prices');
+  const original = getModelPrices();
+  const snapshot = {
+    ...original,
+    rows: original.rows.map(row => row.model_id === 'claude-fable-5-2'
+      ? { ...row, checked_at: '2026-11-25' }
+      : row),
+  };
+  const fable = getOfficialTokenPrice('claude-fable-5.2', 'anthropic', '2026-12-06', snapshot);
   assert.deepEqual(fable, {
     input: 8, output: 40, cachedInput: 0.2,
     citation: {
@@ -190,8 +197,8 @@ test('official list pricing normalizes dots and hyphens, selects the current bas
       checkedAt: '2026-11-25', tier: 'standard', stale: true,
     },
   });
-  assert.equal(getOfficialTokenPrice('claude-fable-5.2', 'anthropic', '2026-12-02')?.citation.stale, false);
-  assert.equal(getOfficialTokenPrice('claude-fable-5.2', 'anthropic', '2026-12-03')?.citation.stale, true);
+  assert.equal(getOfficialTokenPrice('claude-fable-5.2', 'anthropic', '2026-12-02', snapshot)?.citation.stale, false);
+  assert.equal(getOfficialTokenPrice('claude-fable-5.2', 'anthropic', '2026-12-03', snapshot)?.citation.stale, true);
   assert.equal(getOfficialTokenPrice('claude-fable-5.2', 'openai', '2026-12-06'), null);
   assert.equal(getOfficialTokenPrice('claude-fable-5.2-pro', 'anthropic', '2026-12-06'), null);
 
@@ -218,7 +225,11 @@ test('a verified price requires official text-token input and output rates in an
   }
 });
 
-test('promoted models get list prices and check dates without revealing OpenRouter figures', (t) => {
+test('promoted models get list prices and check dates without revealing OpenRouter figures', async (t) => {
+  const { getModelPrices } = await import('../src/data/model-prices');
+  const snapshot = getModelPrices();
+  const official = snapshot.rows.find(row => row.model_id === 'gpt-6.2-sol' && row.variant === 'standard');
+  assert.ok(official);
   t.mock.timers.enable({ apis: ['Date'], now: new Date('2026-12-06T12:00:00Z') });
   const model = {
     id: 'gpt-6.2-sol', provider_id: 'openai', notes: 'awaiting official verification',
@@ -231,7 +242,8 @@ test('promoted models get list prices and check dates without revealing OpenRout
   });
   assert.deepEqual([promoted.input_price, promoted.output_price], [2, 10]);
   assert.equal(promoted.field_states.input_price, 'verified');
-  assert.equal(promoted.pricing_updated, '2026-11-25');
+  assert.equal(promoted.pricing_updated, official.checked_at);
   assert.equal(promoted.token_price_citation?.tier, 'short context');
-  assert.equal(promoted.token_price_citation?.stale, true);
+  const ageDays = (Date.parse('2026-12-06') - Date.parse(official.checked_at)) / 86_400_000;
+  assert.equal(promoted.token_price_citation?.stale, ageDays > snapshot.stale_after_days);
 });
