@@ -1,6 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { scoreSnapshot, composite, rank, sensitivity, historyChanges } from '../src/lib/lab-standings.mjs';
 const model = (lab,eci,released='2026-10-01',extra={})=>({lab,eci,released,...extra});
 const input = {date:'2026-11-14',labs:[{id:'a'},{id:'b'}],models:[model('a',10,'2025-01-01'),model('a',20),model('b',15)]};
@@ -51,4 +55,36 @@ test('published snapshot reproduces exactly and maps every listed lab frontier',
  assert.ok(raw.includes('Claude Fable 5.2'));
  assert.equal(s.rows.find(r=>r.id==='anthropic').best,173.44);
  assert.equal(s.floor,151.23);
+});
+
+test('the builder warns about an unmapped frontier and freezes the mapped scores', t => {
+  const cwd = mkdtempSync(join(tmpdir(), 'lab-standings-'));
+  t.after(() => rmSync(cwd, { recursive: true, force: true }));
+  const data = 'data/lab-standings';
+  mkdirSync(join(cwd, data, 'raw'), { recursive: true });
+  for (const file of ['model-map.json', 'lab-map.json', 'historical-identities.json', 'licence-reviews.json']) {
+    copyFileSync(join(data, file), join(cwd, data, file));
+  }
+
+  const date = '2026-11-30';
+  writeFileSync(join(cwd, data, 'raw', `eci-${date}.csv`), [
+    'Model,eci,date,Organization,Model accessibility',
+    'GPT-5.1,145,2025-11-15,OpenAI,API access',
+    'GPT-6.2 Astra,171.38,2026-11-17,OpenAI,API access',
+    'Future OpenAI Model,180,2026-11-29,OpenAI,API access',
+    'Unreleased OpenAI Model,190,2026-11-30,OpenAI,Unreleased',
+  ].join('\n'));
+
+  const run = spawnSync(process.execPath, [
+    '--import', import.meta.resolve('tsx'),
+    fileURLToPath(new URL('build-lab-standings.ts', import.meta.url)), date,
+  ], { cwd, encoding: 'utf8' });
+  assert.ifError(run.error);
+  assert.equal(run.status, 0, run.stderr);
+
+  const snapshot = JSON.parse(readFileSync(join(cwd, data, 'snapshots', `${date}.json`), 'utf8'));
+  assert.match(run.stderr, /Unmapped frontier model for openai: Future OpenAI Model \(ECI 180\)/);
+  assert.deepEqual(snapshot.input.unmatched, ['Future OpenAI Model']);
+  assert.deepEqual(snapshot.input.models.map(model => model.id), ['gpt-5.1', 'gpt-6.2-astra']);
+  assert.equal(snapshot.rows.find(row => row.id === 'openai').best, 171.38);
 });
