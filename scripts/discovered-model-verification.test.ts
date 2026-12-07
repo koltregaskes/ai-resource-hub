@@ -52,7 +52,7 @@ test('release desk promotes exact model evidence into the composite without publ
     })) },
   });
 
-  const clock = "import { mock } from 'node:test'; mock.timers.enable({ apis: ['Date'], now: new Date('2026-01-02T12:00:00Z') });";
+  const clock = `await import('${fromRepo('src/data/model-prices.ts')}'); import { mock } from 'node:test'; mock.timers.enable({ apis: ['Date'], now: new Date('2026-01-02T12:00:00Z') });`;
   const check = `
     import assert from 'node:assert/strict';
     const { getMetaLeaderboard } = await import('${fromRepo('src/data/hub-dashboard.ts')}');
@@ -122,10 +122,13 @@ test('rerunning OpenRouter preserves the notes on an already reviewed model', (t
 
 test('verified model-specific official list prices can establish a discovered identity', async () => {
   const { verifyDiscoveredModel } = await import('./lib/discovered-model-verification');
+  const { getOfficialTokenPrice } = await import('../src/data/model-prices');
+  const price = getOfficialTokenPrice('grok-4.7', 'xai', '2026-12-06');
+  assert.ok(price);
   const grok = { id: 'grok-4.7', provider_id: 'xai', notes: discoveryNote };
   assert.deepEqual(verifyDiscoveredModel(grok, null, '2026-12-06'), {
     ...grok, notes: null,
-    model_verification: { sourceUrl: 'https://docs.x.ai/developers/models', checkedAt: '2026-11-25' },
+    model_verification: { sourceUrl: 'https://docs.x.ai/developers/models', checkedAt: price.citation.checkedAt },
   });
   for (const noMatch of [{ ...grok, id: 'grok-4.7-pro' }, { ...grok, provider_id: 'openai' }]) {
     assert.equal(verifyDiscoveredModel(noMatch, null, '2026-12-06'), noMatch);

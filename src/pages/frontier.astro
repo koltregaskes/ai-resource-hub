@@ -8,8 +8,10 @@ const { snapshot, models, creative, definitions } = getFrontierData();
 const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
 const initial = getPoints(models, 'cost', DEFAULT_WORKLOAD, 'all');
 const leaders = getLeaders(initial, 'cost');
+const providers = [...new Set(initial.map(({ model }) => model.provider))].sort();
+
 const defaultIds = [...new Set([
-  ...leaders.sort((a, b) => b.y - a.y).map(({ model }) => model.id),
+  ...[...leaders].sort((a, b) => b.y - a.y).map(({ model }) => model.id),
   ...initial.map(({ model }) => model.id),
   ...models.map(({ id }) => id),
 ])].slice(0, 2);
@@ -57,11 +59,15 @@ const payload = JSON.stringify({ snapshot, models, definitions, defaultIds }).re
           <p class="frontier-chart-label">Intelligence composite <span>/ 100</span></p>
           <div id="frontier-plot"></div>
           <p class="frontier-empty" id="frontier-empty" hidden></p>
-          <ul id="frontier-legend" aria-label="Providers"></ul>
+          <ul id="frontier-legend" aria-label="Providers">
+            {providers.length ? providers.map((provider) => <li>{provider}</li>) : <li>No providers plotted yet</li>}
+          </ul>
         </div>
         <aside class="frontier-rail" aria-label="Frontier leaders and model details">
           <p class="frontier-kicker">Pareto leaders</p>
-          <ol id="frontier-leaders"></ol>
+          <ol id="frontier-leaders">
+            {leaders.length ? leaders.map(({ model }) => <li>{model.name}</li>) : <li>No leaders in this snapshot</li>}
+          </ol>
           <p id="frontier-inspect" aria-live="polite"></p>
           <button id="frontier-add" type="button" hidden>Add to comparison</button>
           <button id="frontier-download" class="frontier-download" type="button" disabled>Download 16:9 X Share Card (PNG)</button>
@@ -72,7 +78,7 @@ const payload = JSON.stringify({ snapshot, models, definitions, defaultIds }).re
         <summary>How to read the frontier</summary>
         <p>A model is on the frontier when no other visible model offers equal or better intelligence and equal or better price or speed, with an improvement on at least one measure. The line updates when you filter the models or change the workload.</p>
         <p>AI Resource Hub measures speed from its own API client using a fixed counting prompt and a 60-token cap. Time to first token includes network and provider delay. Output speed uses the provider’s reported text token count and the interval between the first and last visible text. Results are single observations from the past 30 days.</p>
-        <p>The <a href={`${base}methodology/`}>AIRH evaluated composite</a> uses at least two source-backed benchmarks and adjusts for coverage. Models may have taken different tests. Price uses recorded provider list rates in USD. The workload sets the mix of input and output. Zero-cost points sit in a separate bucket when present. Speed uses dated observations within 90 days from sources permitted for reuse.</p>
+        <p>The <a href={`${base}methodology/`}>AIRH evaluated composite</a> uses at least two source-backed benchmarks and adjusts for coverage. Models may have taken different tests. Price uses recorded provider list rates in USD. The workload sets the mix of input and output. Zero-cost points sit in a separate bucket when present.</p>
       </details>
       <noscript><p>Enable JavaScript to use the matrix and workload calculator.</p></noscript>
     </section>
