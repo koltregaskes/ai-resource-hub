@@ -1,7 +1,7 @@
 ---
 import { serializeJsonLd } from '../../lib/json-ld';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getAllBenchmarkIds, getBenchmarkById, getScoresForBenchmark } from '../../db/queries';
+import { getAllBenchmarkIds, getAllModelIds, getBenchmarkById, getScoresForBenchmark } from '../../db/queries';
 
 export function getStaticPaths() {
   const ids = getAllBenchmarkIds();
@@ -16,6 +16,7 @@ if (!benchmark) {
 }
 
 const scores = getScoresForBenchmark(id);
+const publicModelIds = new Set(getAllModelIds());
 const rawBase = import.meta.env.BASE_URL;
 const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
 
@@ -361,12 +362,16 @@ const structuredData = {
                       )}
                     </td>
                     <td class="py-3 px-4">
-                      <a
-                        href={`${base}models/${s.model_id}/`}
-                        class="font-medium text-(--color-text-primary) hover:text-(--color-accent) transition-colors"
-                      >
-                        {s.model_name}
-                      </a>
+                      {publicModelIds.has(s.model_id) ? (
+                        <a
+                          href={`${base}models/${s.model_id}/`}
+                          class="font-medium text-(--color-text-primary) hover:text-(--color-accent) transition-colors"
+                        >
+                          {s.model_name}
+                        </a>
+                      ) : (
+                        <span class="font-medium text-(--color-text-primary)">{s.model_name}</span>
+                      )}
                     </td>
                     <td class="py-3 px-4">
                       <a
