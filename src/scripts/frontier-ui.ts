@@ -59,7 +59,7 @@ function inspectPoint(point: FrontierPoint) {
   if (mode === 'cost' && model.price) {
     inspect.append(link(`Rates recorded ${formatDate(model.price.date)}`, model.price.url));
   } else if (model.speed) {
-    inspect.append(labelled('span', `${model.speed.source} · ${formatDate(model.speed.date)}`));
+    inspect.append(labelled('span', `${model.speed.ttftMs} ms to first text · ${formatDate(model.speed.date)}`));
   }
   updatePickerOptions();
 }
@@ -224,7 +224,7 @@ function renderComparison() {
     const speed = model.speed;
     const baseSpeed = baseline.speed;
     if (speed) {
-      card.append(labelled('p', `${speed.value} tok/s · ${speed.source} · ${formatDate(speed.date)}`));
+      card.append(labelled('p', `${speed.value} tok/s · ${speed.ttftMs} ms to first text · ${formatDate(speed.date)}`));
       if (model.id !== baseline.id && baseSpeed) {
         card.append(labelled('small', baseSpeed.source === speed.source && baseSpeed.endpoint === speed.endpoint
           ? `${(speed.value / baseSpeed.value).toFixed(2)}× baseline output speed` : 'Speed ratio unavailable across measurement sources or endpoints'));

@@ -14,7 +14,8 @@ const { cardFrame, frontierCard, orange, svgText } =
 
 const { snapshot, models, historicOpus, speedAudit } = getFrontierData();
 const cost = getPoints(models, 'cost', DEFAULT_WORKLOAD, 'all');
-const speed = getPoints(models, 'speed', DEFAULT_WORKLOAD, 'all').sort((a, b) => b.x - a.x);
+const speed = models.flatMap((model) => model.speed ? [{ model, x: model.speed.value }] : [])
+  .sort((a, b) => b.x - a.x || a.model.name.localeCompare(b.model.name));
 const date = formatDate(snapshot);
 const names = {
   pareto: '01-pareto-frontier',
@@ -86,24 +87,24 @@ if (speed.length) {
     return svgText(72, y + 36, point.model.name, 27)
       + `<rect x="535" y="${y}" width="${770 * point.x / fastest.x}" height="44" rx="6" fill="${point.model.colour}"/>`
       + svgText(1340, y + 34, `${point.x} tok/s`, 28)
-      + svgText(535, y + 70, `${point.model.speed.source} · ${formatDate(point.model.speed.date)}`, 19, '#cbb9a5');
+      + svgText(535, y + 70, `${point.model.speed.ttftMs} ms to first text · ${formatDate(point.model.speed.date)}`, 19, '#cbb9a5');
   }).join('');
-  assets.set(names.speed, cardFrame('Output speed', 'The fastest evaluated models',
-    `Top ${top.length} of ${speed.length} evaluated models with permitted measurements from the last 90 days`, bars,
-    `AIRH speed history · Cache ${date} · Endpoint and test conditions can vary`));
+  assets.set(names.speed, cardFrame('Output speed', 'The fastest in our API probe',
+    `Top ${top.length} of ${speed.length} models probed directly in the last 30 days`, bars,
+    'AI Resource Hub · 60-token cap · One observation per model'));
   draft(names.speed, `${fastest.x} output tokens per second`,
-    `${fastest.model.name} recorded ${fastest.x} output tokens per second in the fastest dated observation shown on the AIRH card. Source: ${fastest.model.speed.source}, ${formatDate(fastest.model.speed.date)}.`);
+    `${fastest.model.name} recorded ${fastest.x} output tokens per second in the fastest dated observation shown on the AIRH card. Our direct API probe on ${formatDate(fastest.model.speed.date)} measured ${fastest.model.speed.ttftMs} ms to first text.`);
 } else {
   assets.set(names.speed, cardFrame('Output speed · evidence check', 'Speed rankings need evidence',
-    'The cache has no recent, reusable speed readings for evaluated models.',
+    'The AI Resource Hub cache has no recent direct API measurements.',
     svgText(70, 495, list.format(speedAudit.cached), 152, '#f6efe4', 'font-weight="700"')
-      + svgText(76, 566, 'cached speed rows', 37, '#cbb9a5')
+      + svgText(76, 566, 'first-party observations', 37, '#cbb9a5')
       + '<path d="M847 354V618" stroke="#6c5344" stroke-width="2"/>'
       + svgText(925, 495, '0', 152, orange, 'font-weight="700"')
-      + svgText(930, 566, 'evaluated models with eligible speed', 31, '#cbb9a5'),
-    `AIRH speed history · Cache ${date} · Rolling 90-day evidence window`));
-  draft(names.speed, `${list.format(speedAudit.cached)} cached rows. 0 rankable speed results.`,
-    `${list.format(speedAudit.cached)} cached speed rows, zero evaluated models with a recent measurement AIRH can republish. The speed view will show results as soon as usable measurements qualify.`);
+      + svgText(930, 566, 'models with a recent result', 31, '#cbb9a5'),
+    `AI Resource Hub · Cache ${date} · 30-day evidence window`));
+  draft(names.speed, `0 recent first-party speed results`,
+    'The AI Resource Hub speed comparison is waiting for recent direct API measurements.');
 }
 
 let sharp;

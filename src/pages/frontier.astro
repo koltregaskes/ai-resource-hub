@@ -71,6 +71,7 @@ const payload = JSON.stringify({ snapshot, models, definitions, defaultIds }).re
       <details class="frontier-method">
         <summary>How to read the frontier</summary>
         <p>A model is on the frontier when no other visible model offers equal or better intelligence and equal or better price or speed, with an improvement on at least one measure. The line updates when you filter the models or change the workload.</p>
+        <p>AI Resource Hub measures speed from its own API client using a fixed counting prompt and a 60-token cap. Time to first token includes network and provider delay. Output speed uses the provider’s reported text token count and the interval between the first and last visible text. Results are single observations from the past 30 days.</p>
         <p>The <a href={`${base}methodology/`}>AIRH evaluated composite</a> uses at least two source-backed benchmarks and adjusts for coverage. Models may have taken different tests. Price uses recorded provider list rates in USD. The workload sets the mix of input and output. Zero-cost points sit in a separate bucket when present. Speed uses dated observations within 90 days from sources permitted for reuse.</p>
       </details>
       <noscript><p>Enable JavaScript to use the matrix and workload calculator.</p></noscript>

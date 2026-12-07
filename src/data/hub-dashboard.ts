@@ -4,6 +4,7 @@ import { getRankableModelsByCategory } from '../db/pg-cache';
 import { loadNewsItems } from './news-digests';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
+import { getRecentSpeedProbes } from './speed-provenance';
 import { benchmarkFreshness } from './benchmark-freshness';
 import { COMPOSITE_MEASUREMENT_MAX_AGE_DAYS } from './benchmark-provenance';
 import { blogPostHref, blogPosts } from './blog-posts';
@@ -723,9 +724,7 @@ export function getDataPulse(basePath = '/', { currentCompositesOnly = false } =
       .sort().at(-1) ?? null
     : benchmarkRefresh.measuredAt;
   const speedDate = benchmarkFreshness(
-    getLLMModelsFromDB()
-      .filter((model) => model.speed > 0)
-      .map((model) => ({ measured_at: model.speed_updated })),
+    getRecentSpeedProbes().map((probe) => ({ measured_at: probe.measuredAt })),
     [],
   ).measuredAt;
 
@@ -823,7 +822,7 @@ function digestActivities(basePath: string): ActivityEntry[] {
 
   const summaryEntry: ActivityEntry = {
     id: `digest-${digest.digestDate}`,
-    date: digest.entries[0].publishedDate,
+    date: normaliseDateTime(digest.entries[0]?.publishedDate ?? digest.digestDate) ?? new Date(0).toISOString(),
     category: 'digest',
     title: `Published the ${digest.digestDate} daily digest`,
     detail: `${digest.storyCount ?? digest.entries.length} stories captured from ${digest.sourceCount ?? 'tracked'} sources.`,

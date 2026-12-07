@@ -116,7 +116,7 @@ function componentStatusClasses(status: string): string {
   return 'border-white/15 bg-white/5 text-(--color-text-secondary)';
 }
 
-function formatUkTime(value: string | null): string {
+function formatUkTime(value: string | null): string | null {
   if (!value) return null;
 
   const date = new Date(value);

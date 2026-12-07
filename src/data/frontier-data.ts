@@ -16,11 +16,22 @@ interface PriceRecord {
 
 interface SpeedRecord {
   model_id: string;
+  provider_id: string;
   speed: number;
+  ttft_ms: number;
+  output_tokens: number;
   source: string;
-  provider_endpoint: string | null;
+  protocol: string;
+  provider_endpoint: string;
   recorded_at: string;
 }
+
+const probeEndpoints: Record<string, string> = {
+  openai: 'https://api.openai.com/v1/chat/completions',
+  google: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-4-neon:streamGenerateContent',
+  xai: 'https://api.x.ai/v1/chat/completions',
+  minimax: 'https://api.minimax.io/v1/chat/completions',
+};
 
 interface CreativeRecord {
   model_name: string;
@@ -118,14 +129,19 @@ export function getFrontierData() {
     reviewed.set(row.model_id, rows);
   }
 
-  const measurements = readCache<SpeedRecord[]>('speed_history');
+  const measurements = readCache<SpeedRecord[]>('first_party_speed');
   const comparableSpeed = new Map<string, SpeedRecord>();
   let permittedSpeedRows = 0;
-  const earliest = new Date(Date.parse(today) - 90 * 864e5).toISOString().slice(0, 10);
+  const now = Date.now();
+  const earliest = now - 30 * 86_400_000;
   for (const row of measurements) {
-    const date = row.recorded_at.slice(0, 10);
-    if (!row.source || isBlockedSource(row.source) || !Number.isFinite(row.speed)
-      || row.speed <= 0 || !validDate(date) || date < earliest) continue;
+    const measuredAt = Date.parse(row.recorded_at);
+    if (row.source !== 'airh-first-party-probe' || row.protocol !== 'stream-text-60-v1'
+      || row.provider_id !== labs.get(row.model_id) || row.provider_endpoint !== probeEndpoints[row.provider_id]
+      || !Number.isFinite(row.speed) || row.speed <= 0
+      || !Number.isInteger(row.ttft_ms) || row.ttft_ms <= 0
+      || !Number.isInteger(row.output_tokens) || row.output_tokens < 2 || row.output_tokens > 60
+      || !Number.isFinite(measuredAt) || measuredAt < earliest || measuredAt > now) continue;
     permittedSpeedRows++;
     const previous = comparableSpeed.get(row.model_id);
     if (!previous || row.recorded_at > previous.recorded_at) comparableSpeed.set(row.model_id, row);
@@ -146,7 +162,7 @@ export function getFrontierData() {
       id: row.id, name: row.name, provider: row.provider_name,
       colour: /^#[0-9a-f]{6}$/i.test(row.provider_colour) ? row.provider_colour : '#edb583',
       open: Boolean(row.open_source), composite: composites.get(row.id) ?? null,
-      price, speed: speed ? { value: speed.speed, date: speed.recorded_at.slice(0, 10), source: speed.source, endpoint: speed.provider_endpoint } : null,
+      price, speed: speed ? { value: speed.speed, date: speed.recorded_at.slice(0, 10), source: speed.source, endpoint: speed.provider_endpoint, ttftMs: speed.ttft_ms } : null,
       scores: scores.get(row.id) ?? {},
     };
   }).sort((a, b) => (b.composite ?? -1) - (a.composite ?? -1) || a.name.localeCompare(b.name));

@@ -4598,7 +4598,7 @@
     "open_source": 0,
     "modality": "text",
     "api_available": 1,
-    "notes": "Auto-tracked from OpenRouter discovery (amazon/ergo-1.0); awaiting official verification.",
+    "notes": null,
     "category": "llm",
     "status": "tracking",
     "pricing_source": "openrouter.ai/api/v1/models",
@@ -4608,7 +4608,11 @@
     "provider_colour": "#ff9900",
     "provider_website": "https://aws.amazon.com/bedrock",
     "provider_status_url": "https://health.aws.amazon.com",
-    "provider_api_docs_url": "https://docs.aws.amazon.com/bedrock"
+    "provider_api_docs_url": "https://docs.aws.amazon.com/bedrock",
+    "model_verification": {
+      "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html",
+      "checkedAt": "2026-12-07"
+    }
   },
   {
     "id": "claude-fable-5",
@@ -4685,7 +4689,7 @@
     "open_source": 0,
     "modality": "text,vision",
     "api_available": 1,
-    "notes": "Auto-tracked from OpenRouter discovery (anthropic/claude-fable-5.2); awaiting official verification.",
+    "notes": null,
     "category": "llm",
     "status": "tracking",
     "pricing_source": "openrouter.ai/api/v1/models",
@@ -4695,7 +4699,11 @@
     "provider_colour": "#d97706",
     "provider_website": "https://anthropic.com",
     "provider_status_url": "https://status.claude.com",
-    "provider_api_docs_url": "https://docs.anthropic.com"
+    "provider_api_docs_url": "https://docs.anthropic.com",
+    "model_verification": {
+      "sourceUrl": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+      "checkedAt": "2026-12-07"
+    }
   },
   {
     "id": "claude-haiku-5.5",
@@ -4714,7 +4722,7 @@
     "open_source": 0,
     "modality": "text,vision",
     "api_available": 1,
-    "notes": "Auto-tracked from OpenRouter discovery (anthropic/claude-haiku-5.5); awaiting official verification.",
+    "notes": null,
     "category": "llm",
     "status": "tracking",
     "pricing_source": "openrouter.ai/api/v1/models",
@@ -4724,7 +4732,11 @@
     "provider_colour": "#d97706",
     "provider_website": "https://anthropic.com",
     "provider_status_url": "https://status.claude.com",
-    "provider_api_docs_url": "https://docs.anthropic.com"
+    "provider_api_docs_url": "https://docs.anthropic.com",
+    "model_verification": {
+      "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "checkedAt": "2026-12-06"
+    }
   },
   {
     "id": "claude-mythos-5",
@@ -4801,7 +4813,7 @@
     "open_source": 0,
     "modality": "text,vision",
     "api_available": 1,
-    "notes": "Auto-tracked from OpenRouter discovery (anthropic/claude-mythos-5.2); awaiting official verification.",
+    "notes": null,
     "category": "llm",
     "status": "tracking",
     "pricing_source": "openrouter.ai/api/v1/models",
@@ -4811,7 +4823,11 @@
     "provider_colour": "#d97706",
     "provider_website": "https://anthropic.com",
     "provider_status_url": "https://status.claude.com",
-    "provider_api_docs_url": "https://docs.anthropic.com"
+    "provider_api_docs_url": "https://docs.anthropic.com",
+    "model_verification": {
+      "sourceUrl": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+      "checkedAt": "2026-12-07"
+    }
   },
   {
     "id": "claude-mythos-preview",
@@ -5033,7 +5049,7 @@
     "open_source": 0,
     "modality": "text,vision",
     "api_available": 1,
-    "notes": "Auto-tracked from OpenRouter discovery (anthropic/claude-opus-5.5); awaiting official verification.",
+    "notes": null,
     "category": "llm",
     "status": "tracking",
     "pricing_source": "openrouter.ai/api/v1/models",
@@ -5043,7 +5059,11 @@
     "provider_colour": "#d97706",
     "provider_website": "https://anthropic.com",
     "provider_status_url": "https://status.claude.com",
-    "provider_api_docs_url": "https://docs.anthropic.com"
+    "provider_api_docs_url": "https://docs.anthropic.com",
+    "model_verification": {
+      "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "checkedAt": "2026-12-06"
+    }
   },
   {
     "id": "claude-sonnet-5",
@@ -5091,7 +5111,7 @@
     "open_source": 0,
     "modality": "text,vision",
     "api_available": 1,
-    "notes": "Auto-tracked from OpenRouter discovery (anthropic/claude-sonnet-5.5); awaiting official verification.",
+    "notes": null,
     "category": "llm",
     "status": "tracking",
     "pricing_source": "openrouter.ai/api/v1/models",
@@ -5101,7 +5121,11 @@
     "provider_colour": "#d97706",
     "provider_website": "https://anthropic.com",
     "provider_status_url": "https://status.claude.com",
-    "provider_api_docs_url": "https://docs.anthropic.com"
+    "provider_api_docs_url": "https://docs.anthropic.com",
+    "model_verification": {
+      "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "checkedAt": "2026-12-06"
+    }
   },
   {
     "id": "command-a-plus",
@@ -5642,7 +5666,7 @@
     "open_source": 0,
     "modality": "text",
     "api_available": 1,
-    "notes": "Auto-tracked from OpenRouter discovery (z-ai/glm-5.1); awaiting official verification.",
+    "notes": null,
     "category": "llm",
     "status": "tracking",
     "pricing_source": "openrouter.ai/api/v1/models",
@@ -5652,7 +5676,11 @@
     "provider_colour": "#00b4d8",
     "provider_website": "https://www.zhipuai.cn",
     "provider_status_url": null,
-    "provider_api_docs_url": "https://docs.bigmodel.cn/cn/guide/models/text/glm-5"
+    "provider_api_docs_url": "https://docs.bigmodel.cn/cn/guide/models/text/glm-5",
+    "model_verification": {
+      "sourceUrl": "https://docs.z.ai/release-notes/new-released#2026-04-07",
+      "checkedAt": "2026-12-07"
+    }
   },
   {
     "id": "glm-5.2",
@@ -5671,7 +5699,7 @@
     "open_source": 0,
     "modality": "text",
     "api_available": 1,
-    "notes": "Auto-tracked from OpenRouter discovery (z-ai/glm-5.2); awaiting official verification.",
+    "notes": null,
     "category": "llm",
     "status": "tracking",
     "pricing_source": "openrouter.ai/api/v1/models",
@@ -5681,7 +5709,11 @@
     "provider_colour": "#00b4d8",
     "provider_website": "https://www.zhipuai.cn",
     "provider_status_url": null,
-    "provider_api_docs_url": "https://docs.bigmodel.cn/cn/guide/models/text/glm-5"
+    "provider_api_docs_url": "https://docs.bigmodel.cn/cn/guide/models/text/glm-5",
+    "model_verification": {
+      "sourceUrl": "https://docs.z.ai/release-notes/new-released#2026-06-16",
+      "checkedAt": "2026-12-07"
+    }
   },
   {
     "id": "glm-5.3",
@@ -5700,7 +5732,7 @@
     "open_source": 0,
     "modality": "text",
     "api_available": 1,
-    "notes": "Auto-tracked from OpenRouter discovery (z-ai/glm-5.3); awaiting official verification.",
+    "notes": null,
     "category": "llm",
     "status": "tracking",
     "pricing_source": "openrouter.ai/api/v1/models",
@@ -5710,7 +5742,11 @@
     "provider_colour": "#00b4d8",
     "provider_website": "https://www.zhipuai.cn",
     "provider_status_url": null,
-    "provider_api_docs_url": "https://docs.bigmodel.cn/cn/guide/models/text/glm-5"
+    "provider_api_docs_url": "https://docs.bigmodel.cn/cn/guide/models/text/glm-5",
+    "model_verification": {
+      "sourceUrl": "https://docs.z.ai/release-notes/new-released#2026-08-18",
+      "checkedAt": "2026-12-07"
+    }
   },
   {
     "id": "glm-5.3-flash",
@@ -5729,7 +5765,7 @@
     "open_source": 0,
     "modality": "text,vision",
     "api_available": 1,
-    "notes": "Auto-tracked from OpenRouter discovery (z-ai/glm-5.3-flash); awaiting official verification.",
+    "notes": null,
     "category": "llm",
     "status": "tracking",
     "pricing_source": "openrouter.ai/api/v1/models",
@@ -5739,7 +5775,11 @@
     "provider_colour": "#00b4d8",
     "provider_website": "https://www.zhipuai.cn",
     "provider_status_url": null,
-    "provider_api_docs_url": "https://docs.bigmodel.cn/cn/guide/models/text/glm-5"
+    "provider_api_docs_url": "https://docs.bigmodel.cn/cn/guide/models/text/glm-5",
+    "model_verification": {
+      "sourceUrl": "https://docs.z.ai/release-notes/new-released#2026-08-26",
+      "checkedAt": "2026-12-07"
+    }
   },
   {
     "id": "glm-5.3-flashx",
@@ -5845,7 +5885,7 @@
     "open_source": 0,
     "modality": "text,vision",
     "api_available": 1,
-    "notes": "Auto-tracked from OpenRouter discovery (z-ai/glm-5.4); awaiting official verification.",
+    "notes": null,
     "category": "llm",
     "status": "tracking",
     "pricing_source": "openrouter.ai/api/v1/models",
@@ -5855,7 +5895,11 @@
     "provider_colour": "#00b4d8",
     "provider_website": "https://www.zhipuai.cn",
     "provider_status_url": null,
-    "provider_api_docs_url": "https://docs.bigmodel.cn/cn/guide/models/text/glm-5"
+    "provider_api_docs_url": "https://docs.bigmodel.cn/cn/guide/models/text/glm-5",
+    "model_verification": {
+      "sourceUrl": "https://z.ai/blog/glm-5.4",
+      "checkedAt": "2026-12-07"
+    }
   },
   {
     "id": "glm-5v-turbo",
@@ -6715,7 +6759,7 @@
     "open_source": 0,
     "modality": "text,vision",
     "api_available": 1,
-    "notes": "Auto-tracked from OpenRouter discovery (openai/gpt-6-astra); awaiting official verification.",
+    "notes": null,
     "category": "llm",
     "status": "tracking",
     "pricing_source": "openrouter.ai/api/v1/models",
@@ -6725,7 +6769,11 @@
     "provider_colour": "#10a37f",
     "provider_website": "https://openai.com",
     "provider_status_url": "https://status.openai.com",
-    "provider_api_docs_url": "https://platform.openai.com/docs/models"
+    "provider_api_docs_url": "https://platform.openai.com/docs/models",
+    "model_verification": {
+      "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-6-astra",
+      "checkedAt": "2026-11-17"
+    }
   },
   {
     "id": "gpt-6-astra-pro",
@@ -6773,7 +6821,7 @@
     "open_source": 0,
     "modality": "text,vision",
     "api_available": 1,
-    "notes": "Auto-tracked from OpenRouter discovery (openai/gpt-6-luna); awaiting official verification.",
+    "notes": null,
     "category": "llm",
     "status": "tracking",
     "pricing_source": "openrouter.ai/api/v1/models",
@@ -6783,7 +6831,11 @@
     "provider_colour": "#10a37f",
     "provider_website": "https://openai.com",
     "provider_status_url": "https://status.openai.com",
-    "provider_api_docs_url": "https://platform.openai.com/docs/models"
+    "provider_api_docs_url": "https://platform.openai.com/docs/models",
+    "model_verification": {
+      "sourceUrl": "https://developers.openai.com/api/docs/pricing.md",
+      "checkedAt": "2026-12-06"
+    }
   },
   {
     "id": "gpt-6-luna-pro",
@@ -6889,7 +6941,7 @@
     "open_source": 0,
     "modality": "text,vision",
     "api_available": 1,
-    "notes": "Auto-tracked from OpenRouter discovery (openai/gpt-6.1-sol); awaiting official verification.",
+    "notes": null,
     "category": "llm",
     "status": "tracking",
     "pricing_source": "openrouter.ai/api/v1/models",
@@ -6899,7 +6951,11 @@
     "provider_colour": "#10a37f",
     "provider_website": "https://openai.com",
     "provider_status_url": "https://status.openai.com",
-    "provider_api_docs_url": "https://platform.openai.com/docs/models"
+    "provider_api_docs_url": "https://platform.openai.com/docs/models",
+    "model_verification": {
+      "sourceUrl": "https://openai.com/index/introducing-gpt-6-1-sol",
+      "checkedAt": "2026-12-07"
+    }
   },
   {
     "id": "gpt-6.1-sol-pro",
@@ -6947,7 +7003,7 @@
     "open_source": 0,
     "modality": "text,vision",
     "api_available": 1,
-    "notes": "Auto-tracked from OpenRouter discovery (openai/gpt-6.1-terra); awaiting official verification.",
+    "notes": null,
     "category": "llm",
     "status": "tracking",
     "pricing_source": "openrouter.ai/api/v1/models",
@@ -6957,7 +7013,11 @@
     "provider_colour": "#10a37f",
     "provider_website": "https://openai.com",
     "provider_status_url": "https://status.openai.com",
-    "provider_api_docs_url": "https://platform.openai.com/docs/models"
+    "provider_api_docs_url": "https://platform.openai.com/docs/models",
+    "model_verification": {
+      "sourceUrl": "https://openai.com/index/introducing-gpt-6-1-terra",
+      "checkedAt": "2026-12-07"
+    }
   },
   {
     "id": "gpt-6.1-terra-pro",
@@ -7005,7 +7065,7 @@
     "open_source": 0,
     "modality": "text,vision",
     "api_available": 1,
-    "notes": "Auto-tracked from OpenRouter discovery (openai/gpt-6.2-astra); awaiting official verification.",
+    "notes": null,
     "category": "llm",
     "status": "tracking",
     "pricing_source": "openrouter.ai/api/v1/models",
@@ -7015,7 +7075,11 @@
     "provider_colour": "#10a37f",
     "provider_website": "https://openai.com",
     "provider_status_url": "https://status.openai.com",
-    "provider_api_docs_url": "https://platform.openai.com/docs/models"
+    "provider_api_docs_url": "https://platform.openai.com/docs/models",
+    "model_verification": {
+      "sourceUrl": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+      "checkedAt": "2026-12-07"
+    }
   },
   {
     "id": "gpt-6.2-astra-pro",
@@ -7063,7 +7127,7 @@
     "open_source": 0,
     "modality": "text,vision",
     "api_available": 1,
-    "notes": "Auto-tracked from OpenRouter discovery (openai/gpt-6.2-sol); awaiting official verification.",
+    "notes": null,
     "category": "llm",
     "status": "tracking",
     "pricing_source": "openrouter.ai/api/v1/models",
@@ -7073,7 +7137,11 @@
     "provider_colour": "#10a37f",
     "provider_website": "https://openai.com",
     "provider_status_url": "https://status.openai.com",
-    "provider_api_docs_url": "https://platform.openai.com/docs/models"
+    "provider_api_docs_url": "https://platform.openai.com/docs/models",
+    "model_verification": {
+      "sourceUrl": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+      "checkedAt": "2026-12-07"
+    }
   },
   {
     "id": "gpt-6.2-sol-pro",
@@ -7237,7 +7305,7 @@
     "open_source": 0,
     "modality": "text,vision,audio",
     "api_available": 1,
-    "notes": "Auto-tracked from OpenRouter discovery (google/gemini-3.7-flash); awaiting official verification.",
+    "notes": null,
     "category": "llm",
     "status": "tracking",
     "pricing_source": "openrouter.ai/api/v1/models",
@@ -7247,7 +7315,11 @@
     "provider_colour": "#4285f4",
     "provider_website": "https://deepmind.google",
     "provider_status_url": "https://status.cloud.google.com",
-    "provider_api_docs_url": "https://ai.google.dev/gemini-api/docs/models"
+    "provider_api_docs_url": "https://ai.google.dev/gemini-api/docs/models",
+    "model_verification": {
+      "sourceUrl": "https://deepmind.google/blog/introducing-gemini-3-7-flash/",
+      "checkedAt": "2026-12-07"
+    }
   },
   {
     "id": "gemini-3.8-flash",
@@ -7324,7 +7396,7 @@
     "open_source": 0,
     "modality": "text,vision,audio",
     "api_available": 1,
-    "notes": "Auto-tracked from OpenRouter discovery (google/gemini-4-carbon); awaiting official verification.",
+    "notes": null,
     "category": "llm",
     "status": "tracking",
     "pricing_source": "openrouter.ai/api/v1/models",
@@ -7334,7 +7406,11 @@
     "provider_colour": "#4285f4",
     "provider_website": "https://deepmind.google",
     "provider_status_url": "https://status.cloud.google.com",
-    "provider_api_docs_url": "https://ai.google.dev/gemini-api/docs/models"
+    "provider_api_docs_url": "https://ai.google.dev/gemini-api/docs/models",
+    "model_verification": {
+      "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/",
+      "checkedAt": "2026-12-07"
+    }
   },
   {
     "id": "gemini-4-hydrogen",
@@ -7353,7 +7429,7 @@
     "open_source": 0,
     "modality": "text,vision,audio",
     "api_available": 1,
-    "notes": "Auto-tracked from OpenRouter discovery (google/gemini-4-hydrogen); awaiting official verification.",
+    "notes": null,
     "category": "llm",
     "status": "tracking",
     "pricing_source": "openrouter.ai/api/v1/models",
@@ -7363,7 +7439,11 @@
     "provider_colour": "#4285f4",
     "provider_website": "https://deepmind.google",
     "provider_status_url": "https://status.cloud.google.com",
-    "provider_api_docs_url": "https://ai.google.dev/gemini-api/docs/models"
+    "provider_api_docs_url": "https://ai.google.dev/gemini-api/docs/models",
+    "model_verification": {
+      "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/",
+      "checkedAt": "2026-12-07"
+    }
   },
   {
     "id": "gemini-4-neon",
@@ -7382,7 +7462,7 @@
     "open_source": 0,
     "modality": "text,vision,audio",
     "api_available": 1,
-    "notes": "Auto-tracked from OpenRouter discovery (google/gemini-4-neon); awaiting official verification.",
+    "notes": null,
     "category": "llm",
     "status": "tracking",
     "pricing_source": "openrouter.ai/api/v1/models",
@@ -7392,7 +7472,11 @@
     "provider_colour": "#4285f4",
     "provider_website": "https://deepmind.google",
     "provider_status_url": "https://status.cloud.google.com",
-    "provider_api_docs_url": "https://ai.google.dev/gemini-api/docs/models"
+    "provider_api_docs_url": "https://ai.google.dev/gemini-api/docs/models",
+    "model_verification": {
+      "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
+      "checkedAt": "2026-12-07"
+    }
   },
   {
     "id": "gemini-omni-1.1-flash",
@@ -7759,7 +7843,7 @@
     "open_source": 0,
     "modality": "text,vision",
     "api_available": 1,
-    "notes": "Auto-tracked from OpenRouter discovery (x-ai/grok-4.7); awaiting official verification.",
+    "notes": null,
     "category": "llm",
     "status": "tracking",
     "pricing_source": "openrouter.ai/api/v1/models",
@@ -7769,7 +7853,11 @@
     "provider_colour": "#1da1f2",
     "provider_website": "https://x.ai",
     "provider_status_url": "https://status.x.ai",
-    "provider_api_docs_url": "https://docs.x.ai/developers/models"
+    "provider_api_docs_url": "https://docs.x.ai/developers/models",
+    "model_verification": {
+      "sourceUrl": "https://docs.x.ai/developers/models",
+      "checkedAt": "2026-12-06"
+    }
   },
   {
     "id": "kimi-k2.5",
@@ -8020,7 +8108,7 @@
     "open_source": 0,
     "modality": "text,vision",
     "api_available": 1,
-    "notes": "Auto-tracked from OpenRouter discovery (minimax/minimax-m3); awaiting official verification.",
+    "notes": null,
     "category": "llm",
     "status": "tracking",
     "pricing_source": "openrouter.ai/api/v1/models",
@@ -8030,7 +8118,11 @@
     "provider_colour": "#e040fb",
     "provider_website": "https://www.minimaxi.com",
     "provider_status_url": null,
-    "provider_api_docs_url": "https://platform.minimaxi.com/docs/api-reference/api-overview"
+    "provider_api_docs_url": "https://platform.minimaxi.com/docs/api-reference/api-overview",
+    "model_verification": {
+      "sourceUrl": "https://www.minimax.io/models/text/m3",
+      "checkedAt": "2026-12-07"
+    }
   },
   {
     "id": "minimax-m3.1-flash",
@@ -8078,7 +8170,7 @@
     "open_source": 0,
     "modality": "text,vision",
     "api_available": 1,
-    "notes": "Auto-tracked from OpenRouter discovery (minimax/minimax-m4); awaiting official verification.",
+    "notes": null,
     "category": "llm",
     "status": "tracking",
     "pricing_source": "openrouter.ai/api/v1/models",
@@ -8088,7 +8180,11 @@
     "provider_colour": "#e040fb",
     "provider_website": "https://www.minimaxi.com",
     "provider_status_url": null,
-    "provider_api_docs_url": "https://platform.minimaxi.com/docs/api-reference/api-overview"
+    "provider_api_docs_url": "https://platform.minimaxi.com/docs/api-reference/api-overview",
+    "model_verification": {
+      "sourceUrl": "https://platform.minimax.io/docs/release-notes/models",
+      "checkedAt": "2026-12-07"
+    }
   },
   {
     "id": "ministral-14b-2512",
@@ -9818,7 +9914,7 @@
     "open_source": 0,
     "modality": "text,vision",
     "api_available": 1,
-    "notes": "Auto-tracked from OpenRouter discovery (qwen/qwen3.8-max-0902); awaiting official verification.",
+    "notes": null,
     "category": "llm",
     "status": "tracking",
     "pricing_source": "openrouter.ai/api/v1/models",
@@ -9828,7 +9924,11 @@
     "provider_colour": "#ff6a00",
     "provider_website": "https://www.alibabacloud.com/solutions/generative-ai",
     "provider_status_url": null,
-    "provider_api_docs_url": "https://help.aliyun.com/zh/model-studio/model-pricing"
+    "provider_api_docs_url": "https://help.aliyun.com/zh/model-studio/model-pricing",
+    "model_verification": {
+      "sourceUrl": "https://docs.qwencloud.com/changelog/models#september-2-2026",
+      "checkedAt": "2026-12-07"
+    }
   },
   {
     "id": "qwen3.8-max-prime",
@@ -9905,7 +10005,7 @@
     "open_source": 0,
     "modality": "text,vision",
     "api_available": 1,
-    "notes": "Auto-tracked from OpenRouter discovery (qwen/qwen4-35b-a3b); awaiting official verification.",
+    "notes": null,
     "category": "llm",
     "status": "tracking",
     "pricing_source": "openrouter.ai/api/v1/models",
@@ -9915,7 +10015,11 @@
     "provider_colour": "#ff6a00",
     "provider_website": "https://www.alibabacloud.com/solutions/generative-ai",
     "provider_status_url": null,
-    "provider_api_docs_url": "https://help.aliyun.com/zh/model-studio/model-pricing"
+    "provider_api_docs_url": "https://help.aliyun.com/zh/model-studio/model-pricing",
+    "model_verification": {
+      "sourceUrl": "https://github.com/QwenLM/Qwen4",
+      "checkedAt": "2026-12-07"
+    }
   },
   {
     "id": "qwen4-max",
@@ -9934,7 +10038,7 @@
     "open_source": 0,
     "modality": "text,vision",
     "api_available": 1,
-    "notes": "Auto-tracked from OpenRouter discovery (qwen/qwen4-max); awaiting official verification.",
+    "notes": null,
     "category": "llm",
     "status": "tracking",
     "pricing_source": "openrouter.ai/api/v1/models",
@@ -9944,7 +10048,11 @@
     "provider_colour": "#ff6a00",
     "provider_website": "https://www.alibabacloud.com/solutions/generative-ai",
     "provider_status_url": null,
-    "provider_api_docs_url": "https://help.aliyun.com/zh/model-studio/model-pricing"
+    "provider_api_docs_url": "https://help.aliyun.com/zh/model-studio/model-pricing",
+    "model_verification": {
+      "sourceUrl": "https://data.alibabagroup.com/ecms-files/1532295521/cecc5998-4c9c-4267-9e18-dafbfe2aa10f/%5BPress%20Release%5D%20Alibaba%20Unveils%20Qwen4-Max.pdf",
+      "checkedAt": "2026-12-07"
+    }
   },
   {
     "id": "reka-edge",

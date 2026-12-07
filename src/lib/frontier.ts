@@ -11,7 +11,7 @@ export interface FrontierModel {
   open: boolean;
   composite: number | null;
   price: { input: number; output: number; date: string; url: string; variant?: string } | null;
-  speed: { value: number; date: string; source: string; endpoint: string | null } | null;
+  speed: { value: number; date: string; source: string; endpoint: string | null; ttftMs: number } | null;
   scores: Record<string, { value: number; date: string; url: string }>;
 }
 

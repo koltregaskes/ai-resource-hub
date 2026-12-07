@@ -492,7 +492,7 @@ export function getBenchmarkMatrix() {
     const model = modelMap.get(s.model_id)!;
     model.scores[s.benchmark_id] = s.score;
     model.evidence[s.benchmark_id] = {
-      source: s.source, sourceUrl: s.source_url, measuredAt: s.measured_at,
+      source: s.source, sourceUrl: s.source_url, measuredAt: s.measured_at ?? null,
     };
   }
 
@@ -574,8 +574,8 @@ export function getModelsWithPriceHistory(): CachedPriceHistory[] {
 
 export function getLLMModelsFromDB(): LLMModel[];
 export function getLLMModelsFromDB(models: CachedModel[]): LLMComparisonModel[];
-export function getLLMModelsFromDB(models = getModelsByCategory('llm')): LLMComparisonModel[] {
-  return models.map(m => {
+export function getLLMModelsFromDB(models?: CachedModel[]): LLMModel[] | LLMComparisonModel[] {
+  const rows = (models ?? getModelsByCategory('llm')).map(m => {
     return {
       id: m.id,
       name: m.name,
@@ -602,6 +602,8 @@ export function getLLMModelsFromDB(models = getModelsByCategory('llm')): LLMComp
       tokenPriceCitation: m.token_price_citation ?? null,
     };
   });
+  if (models) return rows;
+  return rows.map((model) => ({ ...model, inputPrice: model.inputPrice ?? 0, outputPrice: model.outputPrice ?? 0 }));
 }
 
 export function getGlossaryTerms(): CachedGlossaryTerm[] {

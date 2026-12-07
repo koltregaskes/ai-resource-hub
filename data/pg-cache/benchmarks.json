@@ -406,5 +406,77 @@
     "higher_is_better": 1,
     "weight": 0.8,
     "updated_at": "2026-12-06 23:19:32"
+  },
+  {
+    "id": "duellab-gamebench-2",
+    "name": "DuelLab GameBench 2",
+    "category": "coding",
+    "description": null,
+    "url": "https://benchmarks.duellab.org/methodology",
+    "scale_min": 0,
+    "scale_max": 100,
+    "higher_is_better": 1,
+    "weight": 1,
+    "updated_at": "2026-12-07 00:05:46"
+  },
+  {
+    "id": "ebr-bench",
+    "name": "EBR-bench",
+    "category": "reasoning",
+    "description": null,
+    "url": "https://epoch.ai/benchmarks",
+    "scale_min": 0,
+    "scale_max": 100,
+    "higher_is_better": 1,
+    "weight": 1,
+    "updated_at": "2026-12-07 00:05:46"
+  },
+  {
+    "id": "frontiermath-tier-4-v2",
+    "name": "FrontierMath Tier 4 v2",
+    "category": "reasoning",
+    "description": null,
+    "url": "https://epoch.ai/benchmarks",
+    "scale_min": 0,
+    "scale_max": 100,
+    "higher_is_better": 1,
+    "weight": 1,
+    "updated_at": "2026-12-07 00:05:46"
+  },
+  {
+    "id": "frontiermath-tiers-1-3-v2",
+    "name": "FrontierMath Tiers 1–3 v2",
+    "category": "reasoning",
+    "description": null,
+    "url": "https://epoch.ai/benchmarks",
+    "scale_min": 0,
+    "scale_max": 100,
+    "higher_is_better": 1,
+    "weight": 1,
+    "updated_at": "2026-12-07 00:05:46"
+  },
+  {
+    "id": "ship-sense",
+    "name": "Ship Sense",
+    "category": "reasoning",
+    "description": null,
+    "url": "https://dkships.github.io/ship-sense/",
+    "scale_min": 0,
+    "scale_max": 100,
+    "higher_is_better": 1,
+    "weight": 1,
+    "updated_at": "2026-12-07 00:05:46"
+  },
+  {
+    "id": "simpleqa-verified",
+    "name": "SimpleQA Verified",
+    "category": "knowledge",
+    "description": null,
+    "url": "https://epoch.ai/benchmarks",
+    "scale_min": 0,
+    "scale_max": 100,
+    "higher_is_better": 1,
+    "weight": 1,
+    "updated_at": "2026-12-07 00:05:46"
   }
 ]

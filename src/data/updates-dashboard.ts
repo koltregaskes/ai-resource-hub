@@ -109,7 +109,7 @@ export function getUpdatesDashboard(basePath = '/'): UpdateCategoryCard[] {
           date: milestoneOverview.nextMilestone.nextOccurrenceIso.slice(0, 10),
         }
       : null,
-  ].filter((item): item is { title: string; detail: string; href: string; date: string | null } => Boolean(item));
+  ].filter((item) => item !== null);
 
   const pricingUpdates = scrapeHighlights([
     {

@@ -1,0 +1,42 @@
+{
+  "generatedAt": "2026-12-07T00:05:46.348Z",
+  "newestMeasuredAt": "2026-12-03T23:55:06.000Z",
+  "sources": [
+    {
+      "id": "artificial-analysis",
+      "status": "error",
+      "rows": 0,
+      "newestMeasuredAt": null
+    },
+    {
+      "id": "arena",
+      "status": "error",
+      "rows": 0,
+      "newestMeasuredAt": null
+    },
+    {
+      "id": "open-llm-leaderboard-v2",
+      "status": "error",
+      "rows": 0,
+      "newestMeasuredAt": null
+    },
+    {
+      "id": "epoch-ai",
+      "status": "live",
+      "rows": 311,
+      "newestMeasuredAt": "2026-12-03T16:41:52.000Z"
+    },
+    {
+      "id": "duellab",
+      "status": "live",
+      "rows": 62,
+      "newestMeasuredAt": "2026-12-03T23:55:06.000Z"
+    },
+    {
+      "id": "ship-sense",
+      "status": "live",
+      "rows": 66,
+      "newestMeasuredAt": "2026-12-03T00:00:00.000Z"
+    }
+  ]
+}

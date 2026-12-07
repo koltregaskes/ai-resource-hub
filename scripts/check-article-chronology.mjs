@@ -19,10 +19,14 @@ function find(node, predicate) {
   }
 }
 
-function text(node) {
+function text(node, modificationDate) {
   if (node.nodeName === '#text') return node.value;
   if (['script', 'style', 'nav'].includes(node.tagName)) return '';
-  const result = (node.childNodes ?? []).map(text).join('');
+  if (modificationDate && node.tagName === 'time'
+    && node.attrs.some(({name, value}) => name === 'itemprop' && value === 'dateModified')
+    && node.attrs.some(({name, value}) => name === 'datetime' && value === modificationDate)
+    && calendarDay((node.childNodes ?? []).map(child => child.value ?? '').join('')) === modificationDate) return '';
+  const result = (node.childNodes ?? []).map(child => text(child, modificationDate)).join('');
   return ['p', 'li', 'tr', 'figcaption', 'h1', 'h2', 'h3'].includes(node.tagName) ? `${result}\n` : result;
 }
 
@@ -44,13 +48,17 @@ function publishedBlog(dist) {
     ) && node.childNodes.some(child => child.value?.includes('"datePublished"')));
     const time = article && find(article, node => node.tagName === 'time' &&
       node.attrs.some(attribute => attribute.name === 'datetime'));
-    const date = schema ? JSON.parse(schema.childNodes[0].value).datePublished :
+    const metadata = schema ? JSON.parse(schema.childNodes[0].value) : null;
+    const date = metadata ? metadata.datePublished :
       time?.attrs.find(attribute => attribute.name === 'datetime').value;
     const description = find(html, node => node.tagName === 'meta' && node.attrs.some(
       attribute => attribute.name === 'name' && attribute.value === 'description',
     ))?.attrs.find(attribute => attribute.name === 'content')?.value;
     if (!article || !date || !calendarDay(date)) throw new Error(`Published blog date missing: ${file}`);
-    return { file: `src/pages/blog/${file}`, date, body: `${description ?? ''}\n${text(article)}` };
+    const modificationDate = metadata?.dateModified;
+    const validModificationDate = modificationDate && calendarDay(modificationDate) === modificationDate
+      && modificationDate >= date && modificationDate <= londonDate.format(new Date());
+    return { file: `src/pages/blog/${file}`, date, body: `${description ?? ''}\n${text(article, validModificationDate ? modificationDate : null)}` };
   });
 }
 

@@ -1,5 +1,5 @@
 ---
-import { formatUkTime } from "../../lib/uk-date";
+import { formatUkTime } from '../../lib/uk-date';
 import InsightArticle from '../../layouts/InsightArticle.astro';
 import ColumnChart from '../../components/insights/ColumnChart.astro';
 import DataNote from '../../components/insights/DataNote.astro';
@@ -18,6 +18,8 @@ const dated = cov.withReleaseDateAndContext;
 const priced = insights.priceSpread.n;
 const removed = all - afterVariants;
 const missing = afterVariants - dated;
+const revisedAt = "2026-12-06";
+const revisionDate = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/London" }).format(new Date(revisedAt));
 const snapDate = new Date(insights.snapshotDate).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/London' });
 ---
 
@@ -25,13 +27,13 @@ const snapDate = new Date(insights.snapshotDate).toLocaleDateString('en-GB', { d
   title={article.title}
   description={article.description}
   date={article.date}
-  updatedDate="2026-12-06"
+  updatedDate={revisedAt}
   type="Analysis"
   readTime="5 min"
   snapshot={insights.snapshotDate}
   standfirst="Four different counts come out of the same catalogue, from 291 down to 65, and none of them is the number of AI models in the world. Where each count comes from, and what it can and cannot tell you."
 >
-  <p><strong>Editor's note, <time datetime="2026-12-06">6 December 2026</time>.</strong>
+  <p><strong>Editor's note, <time itemprop="dateModified" datetime={revisedAt}>{revisionDate}</time>.</strong>
     The original headline used the filtered count of {afterVariants}. It now states the full count of {all} entries
     in the {snapDate} snapshot. The analysis still uses that snapshot. See the <a href={`${base}models/`}>model directory</a>
     for today's catalogue.
