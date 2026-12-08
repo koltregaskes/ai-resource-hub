@@ -195184,11 +195184,11 @@
     "provider_colour": "#4285f4"
   },
   {
-    "id": 416,
+    "id": 415,
     "model_id": "gemma-3-4b-it",
-    "input_price": 0.04,
-    "output_price": 0.05,
-    "recorded_at": "2026-12-08 00:59:05",
+    "input_price": 0.05,
+    "output_price": 0.1,
+    "recorded_at": "2026-12-08 09:06:00",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "Gemma 3 4B",
     "provider_name": "Google",
