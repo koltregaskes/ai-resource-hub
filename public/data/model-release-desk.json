@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T00:59:33.831Z",
+  "generatedAt": "2026-12-08T01:59:37.919Z",
   "releaseWindowDays": 120,
   "relatedStoryWindowDays": 30,
   "newestVerifiedRelease": "2026-12-04",
@@ -89,6 +89,11 @@
         "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/bedrock-web-search-runtime/"
       },
       {
+        "title": "Claude Sonnet 5.5 on Amazon Bedrock cross-Region inference is now available in Japan",
+        "date": "2026-12-07",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/claude-sonnet-5-5-japan-cris/"
+      },
+      {
         "title": "GLM 5.4 by Z.ai is now generally available on Amazon Bedrock",
         "date": "2026-12-04",
         "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-glm-5-4/"
@@ -132,11 +137,6 @@
         "title": "Daybreak Red: GPT-6 Cyber and Daybreak Blue: GPT-6 Sol & GPT-6 Luna from OpenAI are now available on Amazon Bedrock",
         "date": "2026-12-01",
         "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/openai-daybreak-red-6-cyber-blue-6-sol-luna-on-amazon-bedrock/"
-      },
-      {
-        "title": "Amazon Ergo-1.0 is now available",
-        "date": "2026-12-01",
-        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html"
       }
     ],
     "anthropic": [
