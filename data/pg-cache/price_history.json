@@ -114796,11 +114796,11 @@
     "provider_colour": "#2563eb"
   },
   {
-    "id": 354,
+    "id": 355,
     "model_id": "deepseek-v4-pro",
-    "input_price": 0.798,
-    "output_price": 1.564,
-    "recorded_at": "2026-12-08 16:21:10",
+    "input_price": 0.727,
+    "output_price": 1.509,
+    "recorded_at": "2026-12-08 18:47:10",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "DeepSeek V4 Pro 0423",
     "provider_name": "DeepSeek",
@@ -183381,6 +183381,17 @@
     "provider_colour": "#4285f4"
   },
   {
+    "id": 285,
+    "model_id": "gemini-nano-banana-3",
+    "input_price": 1.5,
+    "output_price": 7.5,
+    "recorded_at": "2026-12-08 18:47:10",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "Nano Banana 3",
+    "provider_name": "Google",
+    "provider_colour": "#4285f4"
+  },
+  {
     "id": 337,
     "model_id": "gemini-omni-1.1-flash",
     "input_price": 1.5,
@@ -228877,11 +228888,11 @@
     "provider_colour": "#00b4d8"
   },
   {
-    "id": 358,
+    "id": 359,
     "model_id": "glm-5.1",
-    "input_price": 0.85,
-    "output_price": 2.671,
-    "recorded_at": "2026-12-08 16:21:10",
+    "input_price": 0.764,
+    "output_price": 2.402,
+    "recorded_at": "2026-12-08 18:47:10",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "GLM 5.1",
     "provider_name": "Zhipu AI",
@@ -232600,6 +232611,17 @@
     "input_price": 0.04,
     "output_price": 0.078,
     "recorded_at": "2026-12-07 21:02:56",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "GLM 5.3 Flash",
+    "provider_name": "Zhipu AI",
+    "provider_colour": "#00b4d8"
+  },
+  {
+    "id": 326,
+    "model_id": "glm-5.3-flash",
+    "input_price": 0.105,
+    "output_price": 0.34,
+    "recorded_at": "2026-12-08 18:47:10",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "GLM 5.3 Flash",
     "provider_name": "Zhipu AI",
@@ -662937,11 +662959,11 @@
     "provider_colour": "#ff6a00"
   },
   {
-    "id": 363,
+    "id": 364,
     "model_id": "qwen3.5-9b",
-    "input_price": 0.083,
-    "output_price": 0.122,
-    "recorded_at": "2026-12-08 14:58:08",
+    "input_price": 0.085,
+    "output_price": 0.125,
+    "recorded_at": "2026-12-08 18:47:10",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "Qwen3.5-9B",
     "provider_name": "Alibaba",
@@ -671874,6 +671896,17 @@
     "input_price": 0.25,
     "output_price": 2.43,
     "recorded_at": "2026-12-07 16:02:34",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "Qwen3.6 27B",
+    "provider_name": "Alibaba",
+    "provider_colour": "#ff6a00"
+  },
+  {
+    "id": 354,
+    "model_id": "qwen3.6-27b",
+    "input_price": 0.249,
+    "output_price": 2.43,
+    "recorded_at": "2026-12-08 18:47:10",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "Qwen3.6 27B",
     "provider_name": "Alibaba",

@@ -1,13 +1,13 @@
 # Provider Coverage Snapshot
 
-Generated: 08 Dec 2026, 16:21 UTC
+Generated: 08 Dec 2026, 18:47 UTC
 
 This table shows how much of each provider's public model surface is currently represented in the site cache.
 
 | Provider | Active | Tracking | Preview | Latest release | Status page | Docs |
 | --- | --- | --- | --- | --- | --- | --- |
 | OpenAI | 31 | 11 | 0 | GPT-6.2 Astra (17 Nov 2026) | [status](https://status.openai.com) | [docs](https://platform.openai.com/docs/models) |
-| Google | 13 | 14 | 1 | Gemini 4 Neon (18 Nov 2026) | [status](https://status.cloud.google.com) | [docs](https://ai.google.dev/gemini-api/docs/models) |
+| Google | 13 | 14 | 1 | Nano Banana 3 (8 Dec 2026) | [status](https://status.cloud.google.com) | [docs](https://ai.google.dev/gemini-api/docs/models) |
 | Anthropic | 12 | 12 | 1 | Claude Fable 5.2 (9 Nov 2026) | [status](https://status.claude.com) | [docs](https://docs.anthropic.com) |
 | Meta | 6 | 1 | 1 | Muse Ember (9 Nov 2026) | n/a | [docs](https://llama.meta.com/docs) |
 | Alibaba | 5 | 8 | 0 | Qwen4 35B A3B (4 Dec 2026) | n/a | [docs](https://help.aliyun.com/zh/model-studio/model-pricing) |

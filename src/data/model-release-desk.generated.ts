@@ -1,9 +1,9 @@
 export const modelReleaseDesk = {
-  "generatedAt": "2026-12-08T16:21:25.138Z",
+  "generatedAt": "2026-12-08T18:47:24.437Z",
   "releaseWindowDays": 120,
   "relatedStoryWindowDays": 30,
   "newestVerifiedRelease": "2026-12-04",
-  "newestCatalogueRelease": "2026-12-04",
+  "newestCatalogueRelease": "2026-12-08",
   "labUpdates": {
     "alibaba": [
       {
@@ -205,6 +205,21 @@ export const modelReleaseDesk = {
     ],
     "google": [
       {
+        "title": "Create and edit images in Search with Nano Banana 3, our best image model yet.",
+        "date": "2026-12-08",
+        "url": "https://blog.google/products-and-platforms/products/search/nano-banana-3-search/"
+      },
+      {
+        "title": "See what worked in 2026 before you plan 2027, with Ask Advisor in Google Analytics.",
+        "date": "2026-12-08",
+        "url": "https://blog.google/products/marketingplatform/analytics/end-of-year-analytics/"
+      },
+      {
+        "title": "Nano Banana 3 brings precise creative control to your images",
+        "date": "2026-12-08",
+        "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/"
+      },
+      {
         "title": "Join Google and Kaggle’s new AI Evaluation Intensive",
         "date": "2026-12-07",
         "url": "https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-ai-evaluation-intensive-course-january-2027/"
@@ -248,21 +263,6 @@ export const modelReleaseDesk = {
         "title": "We're rolling out a new model training control for Search Services History.",
         "date": "2026-11-30",
         "url": "https://blog.google/products-and-platforms/products/search/search-services-history-controls/"
-      },
-      {
-        "title": "How Gemini is changing the game for Golden State's organization and fans.",
-        "date": "2026-11-24",
-        "url": "https://blog.google/products-and-platforms/products/gemini/gemini-golden-state/"
-      },
-      {
-        "title": "From spectrum to structure: Identifying molecules with Mass Spec Skills for Google Antigravity",
-        "date": "2026-11-24",
-        "url": "https://deepmind.google/blog/interpreting-mass-spectra-with-google-antigravity/"
-      },
-      {
-        "title": "A more tailored Google Search that’s uniquely yours",
-        "date": "2026-11-23",
-        "url": "https://blog.google/products-and-platforms/products/search/google-search-personal-intelligence-apps/"
       }
     ],
     "minimax": [
@@ -400,6 +400,11 @@ export const modelReleaseDesk = {
     ],
     "openai": [
       {
+        "title": "Perplexity builds and secures AI search with Codex and Daybreak",
+        "date": "2026-12-08",
+        "url": "https://openai.com/business/customer-stories/perplexity-builds-and-secures-codex"
+      },
+      {
         "title": "Millennium expands access to OpenAI models and expertise",
         "date": "2026-12-08",
         "url": "https://openai.com/index/millennium-expands-openai-access"
@@ -453,11 +458,6 @@ export const modelReleaseDesk = {
         "title": "Bringing dots to more people in ChatGPT",
         "date": "2026-12-02",
         "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt"
-      },
-      {
-        "title": "Bringing dots to more people in ChatGPT",
-        "date": "2026-12-02",
-        "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/"
       }
     ],
     "zhipu": [
@@ -530,14 +530,94 @@ export const modelReleaseDesk = {
     ]
   },
   "stats": {
-    "totalReleases": 71,
-    "highPriority": 13,
+    "totalReleases": 72,
+    "highPriority": 14,
     "readyForEditor": 42,
     "officiallyVerified": 50,
-    "watchOnly": 21,
+    "watchOnly": 22,
     "openSource": 5
   },
   "releases": [
+    {
+      "id": "gemini-nano-banana-3",
+      "fileSlug": "2026-12-08-nano-banana-3-release-brief",
+      "modelName": "Nano Banana 3",
+      "providerId": "google",
+      "providerName": "Google",
+      "providerColour": "#4285f4",
+      "releaseDate": "2026-12-08",
+      "releaseDateLabel": "8 Dec 2026",
+      "catalogueReleaseDate": "2026-12-08",
+      "firstSeen": "2026-12-08",
+      "officialSourceDate": null,
+      "officialEvidence": null,
+      "ageDays": 0,
+      "status": "tracking",
+      "category": "llm",
+      "fieldStates": {
+        "released": "unverified",
+        "context_window": "unverified",
+        "max_output": "unverified",
+        "open_source": "unverified",
+        "modality": "unverified",
+        "api_available": "unverified",
+        "status": "unverified",
+        "category": "unverified",
+        "input_price": "unverified",
+        "output_price": "unverified",
+        "cached_input_price": "unverified"
+      },
+      "verificationState": "discovery_only",
+      "priority": "high",
+      "draftStatus": "watch_only",
+      "officialUrl": null,
+      "providerStatusUrl": "https://status.cloud.google.com",
+      "providerDocsUrl": "https://ai.google.dev/gemini-api/docs/models",
+      "openSource": null,
+      "openSourceState": "unverified",
+      "apiAvailable": null,
+      "apiAvailableState": "unverified",
+      "modality": null,
+      "contextWindow": null,
+      "contextWindowState": "unverified",
+      "maxOutput": null,
+      "maxOutputState": "unverified",
+      "qualityScore": null,
+      "qualityScoreState": "suppressed_untraceable",
+      "inputPrice": null,
+      "inputPriceState": "unverified",
+      "outputPrice": null,
+      "outputPriceState": "unverified",
+      "pricingSource": null,
+      "pricingUpdated": null,
+      "tokenPriceCitation": null,
+      "summary": "Nano Banana 3 is a currently tracked release from Google. Auto-tracked from OpenRouter discovery (google/gemini-nano-banana-3); awaiting official verification. This is a discovery-only record. It must stay on the watchlist until a model-level primary source confirms it.",
+      "dek": "Google's Nano Banana 3 is on the release desk with 0 related stories and 0 benchmark signals to review.",
+      "whyItMatters": [
+        "Benchmark coverage is still thin, so the first post should separate launch claims from verified performance.",
+        "This still needs outside coverage gathering, so the editor should expect a source-light draft first."
+      ],
+      "checklist": [
+        "Confirm the model exists using a model-level provider source before drafting any release claim.",
+        "Summarise the official launch post and link the primary docs first.",
+        "Cross-check any benchmark claims against tracked evals and note gaps clearly.",
+        "Confirm pricing, context window, API availability, and local/open-weight status.",
+        "Pull early external reactions from trusted analysts, benchmark trackers, or engineering write-ups."
+      ],
+      "threadPlan": [
+        "Lead with the hook: what Google actually launched with Nano Banana 3, and why it matters now.",
+        "Follow with the official facts only: availability, context window, pricing, access level, and any stated positioning against the previous family.",
+        "Be explicit that benchmark and eval coverage is still thin, so the first take should stay launch-first rather than overclaiming performance.",
+        "Flag the missing outside reaction lane so the editor knows to top up community or analyst feedback before publish.",
+        "Keep the chronology explicit: this release landed on 8 Dec 2026 and should be framed against the models it is replacing or competing with."
+      ],
+      "benchmarkHighlights": [],
+      "relatedStories": [],
+      "draftPath": "editorial/release-drafts/2026-12-08-nano-banana-3-release-brief.md",
+      "benchmarkCount": 0,
+      "storyCount": 0,
+      "sourceCount": 0
+    },
     {
       "id": "qwen4-35b-a3b",
       "fileSlug": "2026-12-04-qwen4-35b-a3b-release-brief",
@@ -1090,10 +1170,10 @@ export const modelReleaseDesk = {
       "outputPrice": 15,
       "outputPriceState": "verified",
       "pricingSource": "https://ai.google.dev/gemini-api/docs/pricing",
-      "pricingUpdated": "2026-12-07",
+      "pricingUpdated": "2026-12-08",
       "tokenPriceCitation": {
         "sourceUrl": "https://ai.google.dev/gemini-api/docs/pricing",
-        "checkedAt": "2026-12-07",
+        "checkedAt": "2026-12-08",
         "tier": "paid tier",
         "stale": false
       },
@@ -1236,10 +1316,10 @@ export const modelReleaseDesk = {
       "outputPrice": 40,
       "outputPriceState": "verified",
       "pricingSource": "https://developers.openai.com/api/docs/pricing",
-      "pricingUpdated": "2026-12-07",
+      "pricingUpdated": "2026-12-08",
       "tokenPriceCitation": {
         "sourceUrl": "https://developers.openai.com/api/docs/pricing",
-        "checkedAt": "2026-12-07",
+        "checkedAt": "2026-12-08",
         "tier": "short context",
         "stale": false
       },
@@ -1497,10 +1577,10 @@ export const modelReleaseDesk = {
       "outputPrice": 10,
       "outputPriceState": "verified",
       "pricingSource": "https://developers.openai.com/api/docs/pricing",
-      "pricingUpdated": "2026-12-07",
+      "pricingUpdated": "2026-12-08",
       "tokenPriceCitation": {
         "sourceUrl": "https://developers.openai.com/api/docs/pricing",
-        "checkedAt": "2026-12-07",
+        "checkedAt": "2026-12-08",
         "tier": "short context",
         "stale": false
       },
@@ -1913,10 +1993,10 @@ export const modelReleaseDesk = {
       "outputPrice": 7.5,
       "outputPriceState": "verified",
       "pricingSource": "https://ai.google.dev/gemini-api/docs/pricing",
-      "pricingUpdated": "2026-12-07",
+      "pricingUpdated": "2026-12-08",
       "tokenPriceCitation": {
         "sourceUrl": "https://ai.google.dev/gemini-api/docs/pricing",
-        "checkedAt": "2026-12-07",
+        "checkedAt": "2026-12-08",
         "tier": "paid tier",
         "stale": false
       },
@@ -2059,10 +2139,10 @@ export const modelReleaseDesk = {
       "outputPrice": 20,
       "outputPriceState": "verified",
       "pricingSource": "https://ai.google.dev/gemini-api/docs/pricing",
-      "pricingUpdated": "2026-12-07",
+      "pricingUpdated": "2026-12-08",
       "tokenPriceCitation": {
         "sourceUrl": "https://ai.google.dev/gemini-api/docs/pricing",
-        "checkedAt": "2026-12-07",
+        "checkedAt": "2026-12-08",
         "tier": "paid tier",
         "stale": false
       },
@@ -2205,10 +2285,10 @@ export const modelReleaseDesk = {
       "outputPrice": 40,
       "outputPriceState": "verified",
       "pricingSource": "https://platform.claude.com/docs/en/about-claude/pricing",
-      "pricingUpdated": "2026-12-07",
+      "pricingUpdated": "2026-12-08",
       "tokenPriceCitation": {
         "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
-        "checkedAt": "2026-12-07",
+        "checkedAt": "2026-12-08",
         "tier": "standard",
         "stale": false
       },
@@ -2945,10 +3025,10 @@ export const modelReleaseDesk = {
       "outputPrice": 5,
       "outputPriceState": "verified",
       "pricingSource": "https://developers.openai.com/api/docs/pricing.md",
-      "pricingUpdated": "2026-12-07",
+      "pricingUpdated": "2026-12-08",
       "tokenPriceCitation": {
         "sourceUrl": "https://developers.openai.com/api/docs/pricing.md",
-        "checkedAt": "2026-12-07",
+        "checkedAt": "2026-12-08",
         "tier": "short context",
         "stale": false
       },
@@ -3817,10 +3897,10 @@ export const modelReleaseDesk = {
       "outputPrice": 0.5,
       "outputPriceState": "verified",
       "pricingSource": "https://platform.claude.com/docs/en/about-claude/pricing",
-      "pricingUpdated": "2026-12-07",
+      "pricingUpdated": "2026-12-08",
       "tokenPriceCitation": {
         "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
-        "checkedAt": "2026-12-07",
+        "checkedAt": "2026-12-08",
         "tier": "prompts up to 100,000 tokens",
         "stale": false
       },
@@ -4237,10 +4317,10 @@ export const modelReleaseDesk = {
       "outputPrice": 10,
       "outputPriceState": "verified",
       "pricingSource": "https://platform.claude.com/docs/en/about-claude/pricing",
-      "pricingUpdated": "2026-12-07",
+      "pricingUpdated": "2026-12-08",
       "tokenPriceCitation": {
         "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
-        "checkedAt": "2026-12-07",
+        "checkedAt": "2026-12-08",
         "tier": "standard",
         "stale": false
       },
@@ -4575,10 +4655,10 @@ export const modelReleaseDesk = {
       "outputPrice": 20,
       "outputPriceState": "verified",
       "pricingSource": "https://platform.claude.com/docs/en/about-claude/pricing",
-      "pricingUpdated": "2026-12-07",
+      "pricingUpdated": "2026-12-08",
       "tokenPriceCitation": {
         "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
-        "checkedAt": "2026-12-07",
+        "checkedAt": "2026-12-08",
         "tier": "standard",
         "stale": false
       },
@@ -4739,10 +4819,10 @@ export const modelReleaseDesk = {
       "outputPrice": 0.5,
       "outputPriceState": "verified",
       "pricingSource": "https://developers.openai.com/api/docs/pricing.md",
-      "pricingUpdated": "2026-12-07",
+      "pricingUpdated": "2026-12-08",
       "tokenPriceCitation": {
         "sourceUrl": "https://developers.openai.com/api/docs/pricing.md",
-        "checkedAt": "2026-12-07",
+        "checkedAt": "2026-12-08",
         "tier": "short context",
         "stale": false
       },
@@ -5226,10 +5306,10 @@ export const modelReleaseDesk = {
       "outputPrice": 6,
       "outputPriceState": "verified",
       "pricingSource": "https://docs.x.ai/developers/models",
-      "pricingUpdated": "2026-12-07",
+      "pricingUpdated": "2026-12-08",
       "tokenPriceCitation": {
         "sourceUrl": "https://docs.x.ai/developers/models",
-        "checkedAt": "2026-12-07",
+        "checkedAt": "2026-12-08",
         "tier": "prompts under 200k tokens",
         "stale": false
       },
