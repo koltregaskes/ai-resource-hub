@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-08T09:06:01.501Z",
-  "newestMeasuredAt": "2026-12-03T23:55:06.000Z",
+  "generatedAt": "2026-12-08T10:50:57.569Z",
+  "newestMeasuredAt": "2026-12-07T23:35:32.000Z",
   "sources": [
     {
       "id": "artificial-analysis",
@@ -29,8 +29,8 @@
     {
       "id": "duellab",
       "status": "live",
-      "rows": 62,
-      "newestMeasuredAt": "2026-12-03T23:55:06.000Z"
+      "rows": 63,
+      "newestMeasuredAt": "2026-12-07T23:35:32.000Z"
     },
     {
       "id": "ship-sense",
