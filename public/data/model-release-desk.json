@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T20:23:29.734Z",
+  "generatedAt": "2026-12-08T21:24:01.850Z",
   "releaseWindowDays": 120,
   "relatedStoryWindowDays": 30,
   "newestVerifiedRelease": "2026-12-04",
@@ -410,6 +410,11 @@
         "url": "https://openai.com/index/millennium-expands-openai-access"
       },
       {
+        "title": "Scaling a coordinated response to critical vulnerabilities",
+        "date": "2026-12-08",
+        "url": "https://openai.com/index/vulnerability-response-with-ai"
+      },
+      {
         "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
         "date": "2026-12-05",
         "url": "https://openai.com/index/joint-statement-recent-advances-cryptography"
@@ -453,11 +458,6 @@
         "title": "Momentic builds software tests that adapt as products change",
         "date": "2026-12-02",
         "url": "https://openai.com/business/customer-stories/momentic"
-      },
-      {
-        "title": "Bringing dots to more people in ChatGPT",
-        "date": "2026-12-02",
-        "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt"
       }
     ],
     "zhipu": [

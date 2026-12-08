@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T20:23:17.907Z",
+  "generatedAt": "2026-12-08T21:23:35.633Z",
   "newestMeasuredAt": "2026-12-07T23:35:32.000Z",
   "sources": [
     {
@@ -22,7 +22,7 @@
     },
     {
       "id": "epoch-ai",
-      "status": "live",
+      "status": "cached",
       "rows": 311,
       "newestMeasuredAt": "2026-12-03T16:41:52.000Z"
     },
