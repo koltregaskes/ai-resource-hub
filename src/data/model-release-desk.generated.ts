@@ -1,11 +1,17 @@
 export const modelReleaseDesk = {
-  "generatedAt": "2026-12-08T10:51:08.056Z",
+  "generatedAt": "2026-12-08T11:47:30.731Z",
   "releaseWindowDays": 120,
   "relatedStoryWindowDays": 30,
   "newestVerifiedRelease": "2026-12-04",
   "newestCatalogueRelease": "2026-12-04",
   "labUpdates": {
     "alibaba": [
+      {
+        "title": "happywan-prime-us",
+        "date": "2026-12-08",
+        "url": "https://docs.qwencloud.com/changelog/models#december-8-2026",
+        "modelName": "happywan-prime-us"
+      },
       {
         "title": "happywan",
         "date": "2026-12-07",
@@ -70,11 +76,6 @@ export const modelReleaseDesk = {
         "date": "2026-11-20",
         "url": "https://docs.qwencloud.com/changelog/models#november-20-2026",
         "modelName": "qwen4-max"
-      },
-      {
-        "title": "Alibaba unveils Qwen4-Max",
-        "date": "2026-11-16",
-        "url": "https://data.alibabagroup.com/ecms-files/1532295521/cecc5998-4c9c-4267-9e18-dafbfe2aa10f/%5BPress%20Release%5D%20Alibaba%20Unveils%20Qwen4-Max.pdf"
       }
     ],
     "amazon": [
