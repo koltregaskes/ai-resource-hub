@@ -1,5 +1,5 @@
 export const modelReleaseDesk = {
-  "generatedAt": "2026-12-08T12:52:54.486Z",
+  "generatedAt": "2026-12-08T14:58:19.820Z",
   "releaseWindowDays": 120,
   "relatedStoryWindowDays": 30,
   "newestVerifiedRelease": "2026-12-04",
@@ -7,10 +7,52 @@ export const modelReleaseDesk = {
   "labUpdates": {
     "alibaba": [
       {
+        "title": "qwen-audio-3.1-understanding",
+        "date": "2026-12-08",
+        "url": "https://docs.qwencloud.com/changelog/models#december-8-2026",
+        "modelName": "qwen-audio-3.1-understanding"
+      },
+      {
+        "title": "qwen3.7-plus",
+        "date": "2026-12-08",
+        "url": "https://docs.qwencloud.com/changelog/models#december-8-2026",
+        "modelName": "qwen3.7-plus"
+      },
+      {
+        "title": "qwen3.8-flash",
+        "date": "2026-12-08",
+        "url": "https://docs.qwencloud.com/changelog/models#december-8-2026",
+        "modelName": "qwen3.8-flash"
+      },
+      {
+        "title": "qwen-image-3.0-pro",
+        "date": "2026-12-08",
+        "url": "https://docs.qwencloud.com/changelog/models#december-8-2026",
+        "modelName": "qwen-image-3.0-pro"
+      },
+      {
         "title": "happywan-prime-us",
         "date": "2026-12-08",
         "url": "https://docs.qwencloud.com/changelog/models#december-8-2026",
         "modelName": "happywan-prime-us"
+      },
+      {
+        "title": "deepseek-v4-pro-0813",
+        "date": "2026-12-08",
+        "url": "https://docs.qwencloud.com/changelog/models#december-8-2026",
+        "modelName": "deepseek-v4-pro-0813"
+      },
+      {
+        "title": "kimi-k3.1-pro",
+        "date": "2026-12-08",
+        "url": "https://docs.qwencloud.com/changelog/models#december-8-2026",
+        "modelName": "kimi-k3.1-pro"
+      },
+      {
+        "title": "qwen3.7-text-embedding",
+        "date": "2026-12-08",
+        "url": "https://docs.qwencloud.com/changelog/models#december-8-2026",
+        "modelName": "qwen3.7-text-embedding"
       },
       {
         "title": "happywan",
@@ -34,47 +76,6 @@ export const modelReleaseDesk = {
         "title": "qwen4-max",
         "date": "2026-12-07",
         "url": "https://docs.qwencloud.com/changelog/models#december-7-2026",
-        "modelName": "qwen4-max"
-      },
-      {
-        "title": "qwen-image-3.0",
-        "date": "2026-12-07",
-        "url": "https://docs.qwencloud.com/changelog/models#december-7-2026",
-        "modelName": "qwen-image-3.0"
-      },
-      {
-        "title": "qwen4-35b-a3b",
-        "date": "2026-12-04",
-        "url": "https://docs.qwencloud.com/changelog/models#december-4-2026",
-        "modelName": "qwen4-35b-a3b"
-      },
-      {
-        "title": "glm-5.4",
-        "date": "2026-12-04",
-        "url": "https://docs.qwencloud.com/changelog/models#december-4-2026",
-        "modelName": "glm-5.4"
-      },
-      {
-        "title": "Qwen4-35B-A3B is now available",
-        "date": "2026-12-04",
-        "url": "https://github.com/QwenLM/Qwen4"
-      },
-      {
-        "title": "decision-model",
-        "date": "2026-11-25",
-        "url": "https://docs.qwencloud.com/changelog/models#november-25-2026",
-        "modelName": "decision-model"
-      },
-      {
-        "title": "qwen-audio-3.1-live",
-        "date": "2026-11-23",
-        "url": "https://docs.qwencloud.com/changelog/models#november-23-2026",
-        "modelName": "qwen-audio-3.1-live"
-      },
-      {
-        "title": "qwen4-max",
-        "date": "2026-11-20",
-        "url": "https://docs.qwencloud.com/changelog/models#november-20-2026",
         "modelName": "qwen4-max"
       }
     ],
@@ -399,6 +400,11 @@ export const modelReleaseDesk = {
     ],
     "openai": [
       {
+        "title": "Millennium expands access to OpenAI models and expertise",
+        "date": "2026-12-08",
+        "url": "https://openai.com/index/millennium-expands-openai-access"
+      },
+      {
         "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
         "date": "2026-12-05",
         "url": "https://openai.com/index/joint-statement-recent-advances-cryptography"
@@ -452,11 +458,6 @@ export const modelReleaseDesk = {
         "title": "Bringing dots to more people in ChatGPT",
         "date": "2026-12-02",
         "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/"
-      },
-      {
-        "title": "OpenAI and Salesforce expand partnership to bring Salesforce workflows to ChatGPT and dots",
-        "date": "2026-12-02",
-        "url": "https://openai.com/index/expanding-our-salesforce-partnership"
       }
     ],
     "zhipu": [
