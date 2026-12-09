@@ -1,6 +1,6 @@
 # Latest Releases Snapshot
 
-Generated: 09 Dec 2026, 00:00 UTC
+Generated: 09 Dec 2026, 01:01 UTC
 
 This is the current release-desk view of the newest tracked launches. It is intended for quick repo-side review before editorial work or data promotion.
 
@@ -15,10 +15,10 @@ This is the current release-desk view of the newest tracked launches. It is inte
 | 23 Nov 2026 | GLM 5.4 | Zhipu AI | tracking | high | ready for editor | 5 | 0 | [official](https://z.ai/blog/glm-5.4) |
 | 20 Nov 2026 | Pixtral Large 2502 | Mistral | tracking | high | watch only | 0 | 0 | n/a |
 | 18 Nov 2026 | Gemini 4 Neon | Google | tracking | high | ready for editor | 5 | 0 | [official](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/) |
-| 17 Nov 2026 | GPT-6.2 Astra | OpenAI | tracking | high | ready for editor | 5 | 1 | [official](https://openai.com/index/introducing-gpt-6-2-astra-sol/) |
-| 17 Nov 2026 | GPT-6.2 Astra Pro | OpenAI | tracking | high | watch only | 1 | 1 | n/a |
-| 17 Nov 2026 | GPT-6.2 Sol | OpenAI | tracking | high | ready for editor | 5 | 1 | [official](https://openai.com/index/introducing-gpt-6-2-astra-sol/) |
-| 17 Nov 2026 | GPT-6.2 Sol Pro | OpenAI | tracking | high | watch only | 1 | 1 | n/a |
+| 17 Nov 2026 | GPT-6.2 Astra | OpenAI | tracking | watch | ready for editor | 5 | 1 | [official](https://openai.com/index/introducing-gpt-6-2-astra-sol/) |
+| 17 Nov 2026 | GPT-6.2 Astra Pro | OpenAI | tracking | watch | watch only | 1 | 1 | n/a |
+| 17 Nov 2026 | GPT-6.2 Sol | OpenAI | tracking | watch | ready for editor | 5 | 1 | [official](https://openai.com/index/introducing-gpt-6-2-astra-sol/) |
+| 17 Nov 2026 | GPT-6.2 Sol Pro | OpenAI | tracking | watch | watch only | 1 | 1 | n/a |
 | 16 Nov 2026 | Qwen4 Max | Alibaba | tracking | watch | ready for editor | 5 | 1 | [official](https://data.alibabagroup.com/ecms-files/1532295521/cecc5998-4c9c-4267-9e18-dafbfe2aa10f/%5BPress%20Release%5D%20Alibaba%20Unveils%20Qwen4-Max.pdf) |
 | 12 Nov 2026 | Gemini 4 Hydrogen | Google | tracking | watch | ready for editor | 5 | 0 | [official](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/) |
 | 10 Nov 2026 | Gemini 4 Carbon | Google | tracking | watch | ready for editor | 5 | 0 | [official](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/) |
