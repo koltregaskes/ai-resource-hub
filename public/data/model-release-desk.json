@@ -1,11 +1,17 @@
 {
-  "generatedAt": "2026-12-09T10:49:21.214Z",
+  "generatedAt": "2026-12-09T13:00:50.991Z",
   "releaseWindowDays": 120,
   "relatedStoryWindowDays": 30,
   "newestVerifiedRelease": "2026-12-04",
   "newestCatalogueRelease": "2026-12-08",
   "labUpdates": {
     "alibaba": [
+      {
+        "title": "qwen-audio-3.1-tts-flash",
+        "date": "2026-12-09",
+        "url": "https://docs.qwencloud.com/changelog/models#december-9-2026",
+        "modelName": "qwen-audio-3.1-tts-flash"
+      },
       {
         "title": "qwen-audio-3.1-understanding",
         "date": "2026-12-08",
@@ -71,12 +77,6 @@
         "date": "2026-12-07",
         "url": "https://docs.qwencloud.com/changelog/models#december-7-2026",
         "modelName": "qwen3.8-omni-flash"
-      },
-      {
-        "title": "qwen4-max",
-        "date": "2026-12-07",
-        "url": "https://docs.qwencloud.com/changelog/models#december-7-2026",
-        "modelName": "qwen4-max"
       }
     ],
     "amazon": [
