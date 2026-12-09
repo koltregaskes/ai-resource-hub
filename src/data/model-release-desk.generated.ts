@@ -1,5 +1,5 @@
 export const modelReleaseDesk = {
-  "generatedAt": "2026-12-09T15:47:37.399Z",
+  "generatedAt": "2026-12-09T16:39:16.645Z",
   "releaseWindowDays": 120,
   "relatedStoryWindowDays": 30,
   "newestVerifiedRelease": "2026-12-04",
@@ -205,6 +205,11 @@ export const modelReleaseDesk = {
     ],
     "google": [
       {
+        "title": "We’re co-designing an AI research assistant for policymakers.",
+        "date": "2026-12-09",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/google-research/policy-compass-south-africa-ai-research/"
+      },
+      {
         "title": "Create and edit images in Search with Nano Banana 3, our best image model yet.",
         "date": "2026-12-08",
         "url": "https://blog.google/products-and-platforms/products/search/nano-banana-3-search/"
@@ -258,11 +263,6 @@ export const modelReleaseDesk = {
         "title": "How agents are reshaping software engineering",
         "date": "2026-11-30",
         "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/"
-      },
-      {
-        "title": "We're rolling out a new model training control for Search Services History.",
-        "date": "2026-11-30",
-        "url": "https://blog.google/products-and-platforms/products/search/search-services-history-controls/"
       }
     ],
     "minimax": [
@@ -400,6 +400,11 @@ export const modelReleaseDesk = {
     ],
     "openai": [
       {
+        "title": "How Mazda and OpenAI are rethinking automotive design with Astra",
+        "date": "2026-12-09",
+        "url": "https://openai.com/index/mazda-openai-automotive-design-astra"
+      },
+      {
         "title": "Perplexity builds and secures AI search with Codex and Daybreak",
         "date": "2026-12-08",
         "url": "https://openai.com/business/customer-stories/perplexity-builds-and-secures-codex"
@@ -453,11 +458,6 @@ export const modelReleaseDesk = {
         "title": "How Leave a Nest’s CIO caught an outdated slide with his dot",
         "date": "2026-12-02",
         "url": "https://openai.com/business/customer-stories/leave-a-nest"
-      },
-      {
-        "title": "Momentic builds software tests that adapt as products change",
-        "date": "2026-12-02",
-        "url": "https://openai.com/business/customer-stories/momentic"
       }
     ],
     "zhipu": [
