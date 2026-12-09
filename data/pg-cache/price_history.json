@@ -232661,6 +232661,17 @@
     "provider_colour": "#00b4d8"
   },
   {
+    "id": 326,
+    "model_id": "glm-5.3-flash",
+    "input_price": 0.042,
+    "output_price": 0.184,
+    "recorded_at": "2026-12-09 02:59:25",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "GLM 5.3 Flash",
+    "provider_name": "Zhipu AI",
+    "provider_colour": "#00b4d8"
+  },
+  {
     "id": 346,
     "model_id": "glm-5.3-flashx",
     "input_price": 0.37,

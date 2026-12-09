@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T02:03:30.473Z",
+  "generatedAt": "2026-12-09T02:59:31.666Z",
   "providers": [
     {
       "id": "fireworks",
@@ -12,7 +12,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-09T02:03:30.467Z",
+      "lastCheckedAt": "2026-12-09T02:59:31.661Z",
       "overallStatus": "major_outage",
       "overallLabel": "Partial outage",
       "summary": "Official provider status page reports: Partial outage.",
@@ -100,15 +100,15 @@
       "sourceLabel": "Official status API",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-09T02:03:27.716Z",
-      "overallStatus": "degraded",
-      "overallLabel": "Partially Degraded Service",
-      "summary": "1 active incident across 10 tracked components.",
+      "lastCheckedAt": "2026-12-09T02:59:30.038Z",
+      "overallStatus": "operational",
+      "overallLabel": "All Systems Operational",
+      "summary": "No active incidents across 10 tracked components.",
       "notes": null,
       "components": [
         {
           "name": "claude.ai",
-          "status": "degraded_performance"
+          "status": "operational"
         },
         {
           "name": "Claude Platform on AWS",
@@ -131,30 +131,18 @@
           "status": "operational"
         }
       ],
-      "activeIncidents": [
-        {
-          "id": "9hy5kp9hjyd2",
-          "title": "Some users unable to make purchases in the Claude iOS app",
-          "status": "identified",
-          "impact": "minor",
-          "startedAt": "2026-12-09T01:17:10.351Z",
-          "updatedAt": "2026-12-09T01:17:10.465Z",
-          "resolvedAt": null,
-          "url": "https://stspg.io/w8qh6bxhn3vr",
-          "summary": "We have identified an issue with an upstream provider that is causing purchases in the Claude iOS app to fail, including new subscriptions, plan upgrades, and usage credits. We wi..."
-        }
-      ],
+      "activeIncidents": [],
       "recentIncidents": [
         {
           "id": "9hy5kp9hjyd2",
           "title": "Some users unable to make purchases in the Claude iOS app",
-          "status": "identified",
+          "status": "resolved",
           "impact": "minor",
           "startedAt": "2026-12-09T01:17:10.351Z",
-          "updatedAt": "2026-12-09T01:17:10.465Z",
-          "resolvedAt": null,
+          "updatedAt": "2026-12-09T02:12:08.747Z",
+          "resolvedAt": "2026-12-09T02:12:08.716Z",
           "url": "https://stspg.io/w8qh6bxhn3vr",
-          "summary": "We have identified an issue with an upstream provider that is causing purchases in the Claude iOS app to fail, including new subscriptions, plan upgrades, and usage credits. We wi..."
+          "summary": "The issue affecting purchases in the Claude iOS app has been resolved. Impact occurred from 4:18pm to 5:57pm PT on December 8 (00:18 to 01:57 UTC on December 9)."
         },
         {
           "id": "ghh37vs48662",
@@ -202,7 +190,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-09T02:03:28.696Z",
+      "lastCheckedAt": "2026-12-09T02:59:30.789Z",
       "overallStatus": "operational",
       "overallLabel": "All systems operational",
       "summary": "Official provider status page reports all systems operational.",
@@ -222,7 +210,7 @@
       "sourceLabel": "Official incident feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-09T02:03:28.136Z",
+      "lastCheckedAt": "2026-12-09T02:59:30.176Z",
       "overallStatus": "operational",
       "overallLabel": "No active Gemini or Vertex AI incidents",
       "summary": "Filtered from the official Google Cloud public incident feed.",
@@ -265,7 +253,7 @@
       "sourceLabel": "Official status API",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-09T02:03:27.743Z",
+      "lastCheckedAt": "2026-12-09T02:59:30.037Z",
       "overallStatus": "operational",
       "overallLabel": "All Systems Operational",
       "summary": "No active incidents across 25 tracked components.",
@@ -351,7 +339,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-09T02:03:28.766Z",
+      "lastCheckedAt": "2026-12-09T02:59:30.986Z",
       "overallStatus": "operational",
       "overallLabel": "All systems operational",
       "summary": "Official provider status page reports all systems operational.",
