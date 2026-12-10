@@ -1,5 +1,5 @@
 export const modelReleaseDesk = {
-  "generatedAt": "2026-12-10T16:37:55.017Z",
+  "generatedAt": "2026-12-10T17:38:23.613Z",
   "releaseWindowDays": 120,
   "relatedStoryWindowDays": 30,
   "newestVerifiedRelease": "2026-12-04",
@@ -210,6 +210,21 @@ export const modelReleaseDesk = {
         "url": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/american-farm-bureau-federation-partnership/"
       },
       {
+        "title": "New updates to SynthID Detector",
+        "date": "2026-12-10",
+        "url": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/"
+      },
+      {
+        "title": "Playground is expanding to more countries and languages around the world.",
+        "date": "2026-12-10",
+        "url": "https://blog.google/innovation-and-ai/technology/ai/playground-expansion/"
+      },
+      {
+        "title": "Accurate, robust transcription for real-world audio",
+        "date": "2026-12-10",
+        "url": "https://deepmind.google/blog/accurate-robust-transcription-for-real-world-audio/"
+      },
+      {
         "title": "AlphaFold Kinome: Mapping the internal wiring of the cell",
         "date": "2026-12-10",
         "url": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/"
@@ -223,6 +238,11 @@ export const modelReleaseDesk = {
         "title": "Try your Google AI Ultra plan in eligible coding agents",
         "date": "2026-12-09",
         "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/"
+      },
+      {
+        "title": "Search Live adds new visual responses for your voice conversations.",
+        "date": "2026-12-09",
+        "url": "https://blog.google/products-and-platforms/products/search/search-live-visual-responses-gemini-4-live/"
       },
       {
         "title": "Create and edit images in Search with Nano Banana 3, our best image model yet.",
@@ -243,26 +263,6 @@ export const modelReleaseDesk = {
         "title": "Join Google and Kaggle’s new AI Evaluation Intensive",
         "date": "2026-12-07",
         "url": "https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-ai-evaluation-intensive-course-january-2027/"
-      },
-      {
-        "title": "Release v0.73.0-nightly.20261205.g8ba1fdb29",
-        "date": "2026-12-05",
-        "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.73.0-nightly.20261205.g8ba1fdb29"
-      },
-      {
-        "title": "3 Gemini holiday trends — and prompts to try",
-        "date": "2026-12-03",
-        "url": "https://blog.google/innovation-and-ai/products/gemini-app/holiday-trends-tips-prompts-2026/"
-      },
-      {
-        "title": "The latest AI news we announced in November 2026",
-        "date": "2026-12-03",
-        "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-november-2026/"
-      },
-      {
-        "title": "Introducing mid-conversation instructions in the Gemini API",
-        "date": "2026-12-03",
-        "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/"
       }
     ],
     "minimax": [
