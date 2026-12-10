@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T15:39:52.073Z",
+  "generatedAt": "2026-12-10T16:37:55.017Z",
   "releaseWindowDays": 120,
   "relatedStoryWindowDays": 30,
   "newestVerifiedRelease": "2026-12-04",
@@ -205,6 +205,11 @@
     ],
     "google": [
       {
+        "title": "Our work with the Farm Bureau to support U.S. farmers",
+        "date": "2026-12-10",
+        "url": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/american-farm-bureau-federation-partnership/"
+      },
+      {
         "title": "AlphaFold Kinome: Mapping the internal wiring of the cell",
         "date": "2026-12-10",
         "url": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/"
@@ -258,11 +263,6 @@
         "title": "Introducing mid-conversation instructions in the Gemini API",
         "date": "2026-12-03",
         "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/"
-      },
-      {
-        "title": "CellGemma: Predicting cell responses to help accelerate cancer research",
-        "date": "2026-12-01",
-        "url": "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/"
       }
     ],
     "minimax": [
