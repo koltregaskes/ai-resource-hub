@@ -806152,6 +806152,16 @@
   {
     "id": 5,
     "model_id": "grok-4.3",
+    "speed": 1710,
+    "ttft": 2667,
+    "provider_endpoint": "OpenRouter",
+    "recorded_at": "2026-12-10T22:00:22.000Z",
+    "source": "llm-bench (OpenRouter)",
+    "model_name": "Grok 4.3"
+  },
+  {
+    "id": 5,
+    "model_id": "grok-4.3",
     "speed": 733,
     "ttft": 2256,
     "provider_endpoint": "OpenRouter",
@@ -806692,6 +806702,16 @@
   {
     "id": 6,
     "model_id": "grok-4.5",
+    "speed": 222,
+    "ttft": 1351,
+    "provider_endpoint": "OpenRouter",
+    "recorded_at": "2026-12-10T22:00:21.000Z",
+    "source": "llm-bench (OpenRouter)",
+    "model_name": "Grok 4.5"
+  },
+  {
+    "id": 6,
+    "model_id": "grok-4.5",
     "speed": 193,
     "ttft": 1660,
     "provider_endpoint": "OpenRouter",
@@ -807228,6 +807248,16 @@
     "recorded_at": "2026-12-06T22:00:04.000Z",
     "source": "llm-bench (OpenRouter)",
     "model_name": "Grok 4.5"
+  },
+  {
+    "id": 7,
+    "model_id": "grok-4.7",
+    "speed": 274,
+    "ttft": 1483,
+    "provider_endpoint": "OpenRouter",
+    "recorded_at": "2026-12-10T22:00:21.000Z",
+    "source": "llm-bench (OpenRouter)",
+    "model_name": "Grok 4.7"
   },
   {
     "id": 7,
