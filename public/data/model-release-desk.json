@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T13:48:00.137Z",
+  "generatedAt": "2026-12-10T14:49:13.785Z",
   "releaseWindowDays": 120,
   "relatedStoryWindowDays": 30,
   "newestVerifiedRelease": "2026-12-04",
@@ -205,6 +205,11 @@
     ],
     "google": [
       {
+        "title": "AlphaFold Kinome: Mapping the internal wiring of the cell",
+        "date": "2026-12-10",
+        "url": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/"
+      },
+      {
         "title": "We’re co-designing an AI research assistant for policymakers.",
         "date": "2026-12-09",
         "url": "https://blog.google/innovation-and-ai/models-and-research/google-research/policy-compass-south-africa-ai-research/"
@@ -258,11 +263,6 @@
         "title": "CellGemma: Predicting cell responses to help accelerate cancer research",
         "date": "2026-12-01",
         "url": "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/"
-      },
-      {
-        "title": "Accurate scientific data curation and citation verification with Google Antigravity",
-        "date": "2026-12-01",
-        "url": "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/"
       }
     ],
     "minimax": [
@@ -400,6 +400,11 @@
     ],
     "openai": [
       {
+        "title": "Honoring human rights defenders",
+        "date": "2026-12-10",
+        "url": "https://openai.com/index/honoring-human-rights-defenders"
+      },
+      {
         "title": "How much water and electricity does AI use?",
         "date": "2026-12-09",
         "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use"
@@ -453,11 +458,6 @@
         "title": "Pillsbury is rethinking access to its collective legal knowledge",
         "date": "2026-12-03",
         "url": "https://openai.com/business/customer-stories/pillsbury"
-      },
-      {
-        "title": "How we measure alignment",
-        "date": "2026-12-03",
-        "url": "https://openai.com/index/how-we-measure-alignment"
       }
     ],
     "zhipu": [
