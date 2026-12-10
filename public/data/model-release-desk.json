@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T14:49:13.785Z",
+  "generatedAt": "2026-12-10T15:39:52.073Z",
   "releaseWindowDays": 120,
   "relatedStoryWindowDays": 30,
   "newestVerifiedRelease": "2026-12-04",
@@ -405,6 +405,11 @@
         "url": "https://openai.com/index/honoring-human-rights-defenders"
       },
       {
+        "title": "Investing in San Francisco",
+        "date": "2026-12-10",
+        "url": "https://openai.com/index/investing-in-san-francisco-housing"
+      },
+      {
         "title": "How much water and electricity does AI use?",
         "date": "2026-12-09",
         "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use"
@@ -453,11 +458,6 @@
         "title": "Intuit and OpenAI build NightFalcon to secure complex workflows",
         "date": "2026-12-03",
         "url": "https://openai.com/business/customer-stories/intuit"
-      },
-      {
-        "title": "Pillsbury is rethinking access to its collective legal knowledge",
-        "date": "2026-12-03",
-        "url": "https://openai.com/business/customer-stories/pillsbury"
       }
     ],
     "zhipu": [
