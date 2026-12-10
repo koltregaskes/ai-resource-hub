@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T22:21:51.996Z",
+  "generatedAt": "2026-12-10T00:08:40.871Z",
   "releaseWindowDays": 120,
   "relatedStoryWindowDays": 30,
   "newestVerifiedRelease": "2026-12-04",
@@ -210,6 +210,11 @@
         "url": "https://blog.google/innovation-and-ai/models-and-research/google-research/policy-compass-south-africa-ai-research/"
       },
       {
+        "title": "Try your Google AI Ultra plan in eligible coding agents",
+        "date": "2026-12-09",
+        "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/"
+      },
+      {
         "title": "Create and edit images in Search with Nano Banana 3, our best image model yet.",
         "date": "2026-12-08",
         "url": "https://blog.google/products-and-platforms/products/search/nano-banana-3-search/"
@@ -258,11 +263,6 @@
         "title": "Accurate scientific data curation and citation verification with Google Antigravity",
         "date": "2026-12-01",
         "url": "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/"
-      },
-      {
-        "title": "How agents are reshaping software engineering",
-        "date": "2026-11-30",
-        "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/"
       }
     ],
     "minimax": [
@@ -530,17 +530,17 @@
     ]
   },
   "stats": {
-    "totalReleases": 72,
-    "highPriority": 10,
-    "readyForEditor": 42,
-    "officiallyVerified": 50,
+    "totalReleases": 71,
+    "highPriority": 9,
+    "readyForEditor": 41,
+    "officiallyVerified": 49,
     "watchOnly": 22,
-    "openSource": 5
+    "openSource": 4
   },
   "releases": [
     {
       "id": "gemini-nano-banana-3",
-      "fileSlug": "2026-12-09-nano-banana-3-release-brief",
+      "fileSlug": "2026-12-10-nano-banana-3-release-brief",
       "modelName": "Nano Banana 3",
       "providerId": "google",
       "providerName": "Google",
@@ -551,7 +551,7 @@
       "firstSeen": "2026-12-08",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 1,
+      "ageDays": 2,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -613,7 +613,7 @@
       ],
       "benchmarkHighlights": [],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-12-09-nano-banana-3-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-10-nano-banana-3-release-brief.md",
       "benchmarkCount": 0,
       "storyCount": 0,
       "sourceCount": 0
@@ -635,7 +635,7 @@
         "date": "2026-12-04",
         "url": "https://github.com/QwenLM/Qwen4"
       },
-      "ageDays": 5,
+      "ageDays": 6,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -729,7 +729,7 @@
         "date": "2026-12-03",
         "url": "https://platform.minimax.io/docs/release-notes/models"
       },
-      "ageDays": 6,
+      "ageDays": 7,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -834,7 +834,7 @@
         "date": "2026-12-01",
         "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html"
       },
-      "ageDays": 8,
+      "ageDays": 9,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -914,7 +914,7 @@
         "date": "2026-11-23",
         "url": "https://z.ai/blog/glm-5.4"
       },
-      "ageDays": 16,
+      "ageDays": 17,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -1040,7 +1040,7 @@
     },
     {
       "id": "pixtral-large-2502",
-      "fileSlug": "2026-12-09-pixtral-large-2502-release-brief",
+      "fileSlug": "2026-12-10-pixtral-large-2502-release-brief",
       "modelName": "Pixtral Large 2502",
       "providerId": "mistral",
       "providerName": "Mistral",
@@ -1051,7 +1051,7 @@
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 19,
+      "ageDays": 20,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -1113,7 +1113,7 @@
       ],
       "benchmarkHighlights": [],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-12-09-pixtral-large-2502-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-10-pixtral-large-2502-release-brief.md",
       "benchmarkCount": 0,
       "storyCount": 0,
       "sourceCount": 0
@@ -1135,7 +1135,7 @@
         "date": "2026-11-18",
         "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/"
       },
-      "ageDays": 21,
+      "ageDays": 22,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -1149,7 +1149,7 @@
         "cached_input_price": "verified"
       },
       "verificationState": "official",
-      "priority": "high",
+      "priority": "watch",
       "draftStatus": "ready_for_editor",
       "officialUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
       "providerStatusUrl": "https://status.cloud.google.com",
@@ -1281,7 +1281,7 @@
         "date": "2026-11-17",
         "url": "https://openai.com/index/introducing-gpt-6-2-astra-sol/"
       },
-      "ageDays": 22,
+      "ageDays": 23,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -1423,7 +1423,7 @@
     },
     {
       "id": "gpt-6.2-astra-pro",
-      "fileSlug": "2026-12-09-gpt-6-2-astra-pro-release-brief",
+      "fileSlug": "2026-12-10-gpt-6-2-astra-pro-release-brief",
       "modelName": "GPT-6.2 Astra Pro",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -1434,7 +1434,7 @@
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 22,
+      "ageDays": 23,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -1520,7 +1520,7 @@
           ]
         }
       ],
-      "draftPath": "editorial/release-drafts/2026-12-09-gpt-6-2-astra-pro-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-10-gpt-6-2-astra-pro-release-brief.md",
       "benchmarkCount": 1,
       "storyCount": 1,
       "sourceCount": 1
@@ -1542,7 +1542,7 @@
         "date": "2026-11-17",
         "url": "https://openai.com/index/introducing-gpt-6-2-astra-sol/"
       },
-      "ageDays": 22,
+      "ageDays": 23,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -1684,7 +1684,7 @@
     },
     {
       "id": "gpt-6.2-sol-pro",
-      "fileSlug": "2026-12-09-gpt-6-2-sol-pro-release-brief",
+      "fileSlug": "2026-12-10-gpt-6-2-sol-pro-release-brief",
       "modelName": "GPT-6.2 Sol Pro",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -1695,7 +1695,7 @@
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 22,
+      "ageDays": 23,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -1781,7 +1781,7 @@
           ]
         }
       ],
-      "draftPath": "editorial/release-drafts/2026-12-09-gpt-6-2-sol-pro-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-10-gpt-6-2-sol-pro-release-brief.md",
       "benchmarkCount": 1,
       "storyCount": 1,
       "sourceCount": 1
@@ -1803,7 +1803,7 @@
         "date": "2026-11-16",
         "url": "https://data.alibabagroup.com/ecms-files/1532295521/cecc5998-4c9c-4267-9e18-dafbfe2aa10f/%5BPress%20Release%5D%20Alibaba%20Unveils%20Qwen4-Max.pdf"
       },
-      "ageDays": 23,
+      "ageDays": 24,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -1958,7 +1958,7 @@
         "date": "2026-11-12",
         "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/"
       },
-      "ageDays": 27,
+      "ageDays": 28,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -2104,7 +2104,7 @@
         "date": "2026-11-10",
         "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/"
       },
-      "ageDays": 29,
+      "ageDays": 30,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -2250,7 +2250,7 @@
         "date": "2026-11-09",
         "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2"
       },
-      "ageDays": 30,
+      "ageDays": 31,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -2418,7 +2418,7 @@
         "date": "2026-11-09",
         "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2"
       },
-      "ageDays": 30,
+      "ageDays": 31,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -2516,7 +2516,7 @@
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 30,
+      "ageDays": 31,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -2612,7 +2612,7 @@
         "date": "2026-11-05",
         "url": "https://blog.google/innovation-and-ai/technology/developers-tools/introducing-gemini-omni-1-2-flash/"
       },
-      "ageDays": 34,
+      "ageDays": 35,
       "status": "active",
       "category": "llm",
       "fieldStates": {
@@ -2680,7 +2680,7 @@
     },
     {
       "id": "claude-mythos-5",
-      "fileSlug": "2026-12-09-claude-mythos-5-release-brief",
+      "fileSlug": "2026-12-10-claude-mythos-5-release-brief",
       "modelName": "Claude Mythos 5",
       "providerId": "anthropic",
       "providerName": "Anthropic",
@@ -2691,7 +2691,7 @@
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 41,
+      "ageDays": 42,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -2775,14 +2775,14 @@
           ]
         }
       ],
-      "draftPath": "editorial/release-drafts/2026-12-09-claude-mythos-5-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-10-claude-mythos-5-release-brief.md",
       "benchmarkCount": 0,
       "storyCount": 2,
       "sourceCount": 2
     },
     {
       "id": "claude-mythos-5.1",
-      "fileSlug": "2026-12-09-claude-mythos-5-1-release-brief",
+      "fileSlug": "2026-12-10-claude-mythos-5-1-release-brief",
       "modelName": "Claude Mythos 5.1",
       "providerId": "anthropic",
       "providerName": "Anthropic",
@@ -2793,7 +2793,7 @@
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 41,
+      "ageDays": 42,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -2877,14 +2877,14 @@
           ]
         }
       ],
-      "draftPath": "editorial/release-drafts/2026-12-09-claude-mythos-5-1-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-10-claude-mythos-5-1-release-brief.md",
       "benchmarkCount": 0,
       "storyCount": 2,
       "sourceCount": 2
     },
     {
       "id": "gpt-5.6-cyber",
-      "fileSlug": "2026-12-09-gpt-5-6-cyber-release-brief",
+      "fileSlug": "2026-12-10-gpt-5-6-cyber-release-brief",
       "modelName": "GPT-5.6 Cyber",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -2895,7 +2895,7 @@
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 41,
+      "ageDays": 42,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -2968,7 +2968,7 @@
           ]
         }
       ],
-      "draftPath": "editorial/release-drafts/2026-12-09-gpt-5-6-cyber-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-10-gpt-5-6-cyber-release-brief.md",
       "benchmarkCount": 0,
       "storyCount": 1,
       "sourceCount": 1
@@ -2990,7 +2990,7 @@
         "date": "2026-10-26",
         "url": "https://openai.com/index/introducing-gpt-6-1-terra"
       },
-      "ageDays": 44,
+      "ageDays": 45,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -3132,7 +3132,7 @@
     },
     {
       "id": "gpt-6.1-terra-pro",
-      "fileSlug": "2026-12-09-gpt-6-1-terra-pro-release-brief",
+      "fileSlug": "2026-12-10-gpt-6-1-terra-pro-release-brief",
       "modelName": "GPT-6.1 Terra Pro",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -3143,7 +3143,7 @@
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 44,
+      "ageDays": 45,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -3229,14 +3229,14 @@
           ]
         }
       ],
-      "draftPath": "editorial/release-drafts/2026-12-09-gpt-6-1-terra-pro-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-10-gpt-6-1-terra-pro-release-brief.md",
       "benchmarkCount": 1,
       "storyCount": 1,
       "sourceCount": 1
     },
     {
       "id": "kimi-k3.1-pro",
-      "fileSlug": "2026-12-09-kimi-k3-1-pro-release-brief",
+      "fileSlug": "2026-12-10-kimi-k3-1-pro-release-brief",
       "modelName": "Kimi K3.1 Pro",
       "providerId": "moonshot",
       "providerName": "Moonshot AI",
@@ -3247,7 +3247,7 @@
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 47,
+      "ageDays": 48,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -3334,7 +3334,7 @@
         }
       ],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-12-09-kimi-k3-1-pro-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-10-kimi-k3-1-pro-release-brief.md",
       "benchmarkCount": 2,
       "storyCount": 0,
       "sourceCount": 0
@@ -3357,7 +3357,7 @@
         "url": "https://www.minimax.io/blog/minimax-m31f",
         "modelName": "MiniMax M3.1 Flash"
       },
-      "ageDays": 51,
+      "ageDays": 52,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -3428,7 +3428,7 @@
     },
     {
       "id": "deepseek-v4.1-flash-1017",
-      "fileSlug": "2026-12-09-deepseek-v4-1-flash-1017-release-brief",
+      "fileSlug": "2026-12-10-deepseek-v4-1-flash-1017-release-brief",
       "modelName": "DeepSeek V4.1 Flash 1017",
       "providerId": "deepseek",
       "providerName": "DeepSeek",
@@ -3439,7 +3439,7 @@
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 53,
+      "ageDays": 54,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -3562,7 +3562,7 @@
         }
       ],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-12-09-deepseek-v4-1-flash-1017-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-10-deepseek-v4-1-flash-1017-release-brief.md",
       "benchmarkCount": 5,
       "storyCount": 0,
       "sourceCount": 0
@@ -3580,7 +3580,7 @@
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 55,
+      "ageDays": 56,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -3675,7 +3675,7 @@
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 55,
+      "ageDays": 56,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -3769,7 +3769,7 @@
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 58,
+      "ageDays": 59,
       "status": "active",
       "category": "llm",
       "fieldStates": {
@@ -3862,7 +3862,7 @@
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 63,
+      "ageDays": 64,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -4030,7 +4030,7 @@
         "date": "2026-09-29",
         "url": "https://openai.com/index/introducing-gpt-6-1-sol"
       },
-      "ageDays": 71,
+      "ageDays": 72,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -4167,7 +4167,7 @@
     },
     {
       "id": "gpt-6.1-sol-pro",
-      "fileSlug": "2026-12-09-gpt-6-1-sol-pro-release-brief",
+      "fileSlug": "2026-12-10-gpt-6-1-sol-pro-release-brief",
       "modelName": "GPT-6.1 Sol Pro",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -4178,7 +4178,7 @@
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 71,
+      "ageDays": 72,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -4264,7 +4264,7 @@
           ]
         }
       ],
-      "draftPath": "editorial/release-drafts/2026-12-09-gpt-6-1-sol-pro-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-10-gpt-6-1-sol-pro-release-brief.md",
       "benchmarkCount": 1,
       "storyCount": 1,
       "sourceCount": 1
@@ -4282,7 +4282,7 @@
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 72,
+      "ageDays": 73,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -4435,7 +4435,7 @@
     },
     {
       "id": "glm-5.3-prime",
-      "fileSlug": "2026-12-09-glm-5-3-prime-release-brief",
+      "fileSlug": "2026-12-10-glm-5-3-prime-release-brief",
       "modelName": "GLM 5.3 Prime",
       "providerId": "zhipu",
       "providerName": "Zhipu AI",
@@ -4446,7 +4446,7 @@
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 77,
+      "ageDays": 78,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -4508,14 +4508,14 @@
       ],
       "benchmarkHighlights": [],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-12-09-glm-5-3-prime-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-10-glm-5-3-prime-release-brief.md",
       "benchmarkCount": 0,
       "storyCount": 0,
       "sourceCount": 0
     },
     {
       "id": "qwen3.8-max-prime",
-      "fileSlug": "2026-12-09-qwen3-8-max-prime-release-brief",
+      "fileSlug": "2026-12-10-qwen3-8-max-prime-release-brief",
       "modelName": "Qwen3.8 Max Prime",
       "providerId": "alibaba",
       "providerName": "Alibaba",
@@ -4526,7 +4526,7 @@
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 77,
+      "ageDays": 78,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -4602,7 +4602,7 @@
           ]
         }
       ],
-      "draftPath": "editorial/release-drafts/2026-12-09-qwen3-8-max-prime-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-10-qwen3-8-max-prime-release-brief.md",
       "benchmarkCount": 0,
       "storyCount": 1,
       "sourceCount": 1
@@ -4620,7 +4620,7 @@
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 78,
+      "ageDays": 79,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -4784,7 +4784,7 @@
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 78,
+      "ageDays": 79,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -4926,7 +4926,7 @@
     },
     {
       "id": "gpt-6-luna-pro",
-      "fileSlug": "2026-12-09-gpt-6-luna-pro-release-brief",
+      "fileSlug": "2026-12-10-gpt-6-luna-pro-release-brief",
       "modelName": "GPT-6 Luna Pro",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -4937,7 +4937,7 @@
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 78,
+      "ageDays": 79,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -5010,14 +5010,14 @@
           ]
         }
       ],
-      "draftPath": "editorial/release-drafts/2026-12-09-gpt-6-luna-pro-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-10-gpt-6-luna-pro-release-brief.md",
       "benchmarkCount": 0,
       "storyCount": 1,
       "sourceCount": 1
     },
     {
       "id": "gpt-6-sol",
-      "fileSlug": "2026-12-09-gpt-6-sol-release-brief",
+      "fileSlug": "2026-12-10-gpt-6-sol-release-brief",
       "modelName": "GPT-6 Sol",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -5028,7 +5028,7 @@
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 78,
+      "ageDays": 79,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -5162,14 +5162,14 @@
           ]
         }
       ],
-      "draftPath": "editorial/release-drafts/2026-12-09-gpt-6-sol-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-10-gpt-6-sol-release-brief.md",
       "benchmarkCount": 5,
       "storyCount": 1,
       "sourceCount": 1
     },
     {
       "id": "gpt-6-sol-pro",
-      "fileSlug": "2026-12-09-gpt-6-sol-pro-release-brief",
+      "fileSlug": "2026-12-10-gpt-6-sol-pro-release-brief",
       "modelName": "GPT-6 Sol Pro",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -5180,7 +5180,7 @@
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 78,
+      "ageDays": 79,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -5253,7 +5253,7 @@
           ]
         }
       ],
-      "draftPath": "editorial/release-drafts/2026-12-09-gpt-6-sol-pro-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-10-gpt-6-sol-pro-release-brief.md",
       "benchmarkCount": 0,
       "storyCount": 1,
       "sourceCount": 1
@@ -5271,7 +5271,7 @@
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 79,
+      "ageDays": 80,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -5402,7 +5402,7 @@
     },
     {
       "id": "deepseek-v4.1-flash",
-      "fileSlug": "2026-12-09-deepseek-v4-1-flash-release-brief",
+      "fileSlug": "2026-12-10-deepseek-v4-1-flash-release-brief",
       "modelName": "DeepSeek V4.1 Flash",
       "providerId": "deepseek",
       "providerName": "DeepSeek",
@@ -5413,7 +5413,7 @@
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 90,
+      "ageDays": 91,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -5536,7 +5536,7 @@
         }
       ],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-12-09-deepseek-v4-1-flash-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-10-deepseek-v4-1-flash-release-brief.md",
       "benchmarkCount": 5,
       "storyCount": 0,
       "sourceCount": 0
@@ -5554,7 +5554,7 @@
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 96,
+      "ageDays": 97,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -5691,7 +5691,7 @@
     },
     {
       "id": "gpt-6-astra-pro",
-      "fileSlug": "2026-12-09-gpt-6-astra-pro-release-brief",
+      "fileSlug": "2026-12-10-gpt-6-astra-pro-release-brief",
       "modelName": "GPT-6 Astra Pro",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -5702,7 +5702,7 @@
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 96,
+      "ageDays": 97,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -5788,14 +5788,14 @@
           ]
         }
       ],
-      "draftPath": "editorial/release-drafts/2026-12-09-gpt-6-astra-pro-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-10-gpt-6-astra-pro-release-brief.md",
       "benchmarkCount": 1,
       "storyCount": 1,
       "sourceCount": 1
     },
     {
       "id": "gemini-3.8-flash",
-      "fileSlug": "2026-12-09-gemini-3-8-flash-release-brief",
+      "fileSlug": "2026-12-10-gemini-3-8-flash-release-brief",
       "modelName": "Gemini 3.8 Flash",
       "providerId": "google",
       "providerName": "Google",
@@ -5806,7 +5806,7 @@
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 98,
+      "ageDays": 99,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -5929,7 +5929,7 @@
         }
       ],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-12-09-gemini-3-8-flash-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-10-gemini-3-8-flash-release-brief.md",
       "benchmarkCount": 5,
       "storyCount": 0,
       "sourceCount": 0
@@ -5947,7 +5947,7 @@
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 98,
+      "ageDays": 99,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -6080,7 +6080,7 @@
         "url": "https://docs.qwencloud.com/changelog/models#september-2-2026",
         "modelName": "qwen3.8-max-0902"
       },
-      "ageDays": 98,
+      "ageDays": 99,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -6220,7 +6220,7 @@
     },
     {
       "id": "claude-fable-5.1",
-      "fileSlug": "2026-12-09-claude-fable-5-1-release-brief",
+      "fileSlug": "2026-12-10-claude-fable-5-1-release-brief",
       "modelName": "Claude Fable 5.1",
       "providerId": "anthropic",
       "providerName": "Anthropic",
@@ -6231,7 +6231,7 @@
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 99,
+      "ageDays": 100,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -6376,7 +6376,7 @@
           ]
         }
       ],
-      "draftPath": "editorial/release-drafts/2026-12-09-claude-fable-5-1-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-10-claude-fable-5-1-release-brief.md",
       "benchmarkCount": 5,
       "storyCount": 2,
       "sourceCount": 2
@@ -6394,7 +6394,7 @@
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 104,
+      "ageDays": 105,
       "status": "active",
       "category": "llm",
       "fieldStates": {
@@ -6479,7 +6479,7 @@
         "url": "https://docs.z.ai/release-notes/new-released#2026-08-26",
         "modelName": "GLM-5.3-Flash"
       },
-      "ageDays": 105,
+      "ageDays": 106,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -6609,7 +6609,7 @@
         "url": "https://docs.z.ai/release-notes/new-released#2026-08-18",
         "modelName": "GLM-5.3"
       },
-      "ageDays": 113,
+      "ageDays": 114,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -6735,7 +6735,7 @@
     },
     {
       "id": "qwen3.8-27b",
-      "fileSlug": "2026-12-09-qwen3-8-27b-release-brief",
+      "fileSlug": "2026-12-10-qwen3-8-27b-release-brief",
       "modelName": "Qwen3.8 27B",
       "providerId": "alibaba",
       "providerName": "Alibaba",
@@ -6746,7 +6746,7 @@
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 117,
+      "ageDays": 118,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -6847,7 +6847,7 @@
           ]
         }
       ],
-      "draftPath": "editorial/release-drafts/2026-12-09-qwen3-8-27b-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-10-qwen3-8-27b-release-brief.md",
       "benchmarkCount": 2,
       "storyCount": 1,
       "sourceCount": 1
@@ -6869,7 +6869,7 @@
         "date": "2026-08-13",
         "url": "https://deepmind.google/blog/introducing-gemini-3-7-flash/"
       },
-      "ageDays": 118,
+      "ageDays": 119,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -6983,7 +6983,7 @@
     },
     {
       "id": "grok-4.6",
-      "fileSlug": "2026-12-09-grok-4-6-release-brief",
+      "fileSlug": "2026-12-10-grok-4-6-release-brief",
       "modelName": "Grok 4.6",
       "providerId": "xai",
       "providerName": "xAI",
@@ -6994,7 +6994,7 @@
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 119,
+      "ageDays": 120,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -7117,104 +7117,10 @@
         }
       ],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-12-09-grok-4-6-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-10-grok-4-6-release-brief.md",
       "benchmarkCount": 5,
       "storyCount": 0,
       "sourceCount": 0
-    },
-    {
-      "id": "nemotron-3.5-lightning",
-      "fileSlug": "2026-08-11-nemotron-3-5-lightning-release-brief",
-      "modelName": "Nemotron 3.5 Lightning",
-      "providerId": "nvidia",
-      "providerName": "NVIDIA",
-      "providerColour": "#76b900",
-      "releaseDate": "2026-08-11",
-      "releaseDateLabel": "11 Aug 2026",
-      "catalogueReleaseDate": "2026-08-11",
-      "firstSeen": "2026-12-05",
-      "officialSourceDate": null,
-      "officialEvidence": null,
-      "ageDays": 120,
-      "status": "tracking",
-      "category": "llm",
-      "fieldStates": {
-        "released": "verified",
-        "context_window": "unverified",
-        "max_output": "unverified",
-        "open_source": "verified",
-        "modality": "unverified",
-        "api_available": "verified",
-        "status": "unverified",
-        "category": "verified",
-        "input_price": "unverified",
-        "output_price": "unverified",
-        "cached_input_price": "unverified"
-      },
-      "verificationState": "official",
-      "priority": "backfill",
-      "draftStatus": "ready_for_editor",
-      "officialUrl": "https://blogs.nvidia.com/blog/nemotron-lightning-switchyard-rtx-dgx/",
-      "providerStatusUrl": null,
-      "providerDocsUrl": "https://docs.api.nvidia.com",
-      "openSource": true,
-      "openSourceState": "verified",
-      "apiAvailable": true,
-      "apiAvailableState": "verified",
-      "modality": null,
-      "contextWindow": null,
-      "contextWindowState": "unverified",
-      "maxOutput": null,
-      "maxOutputState": "unverified",
-      "qualityScore": null,
-      "qualityScoreState": "suppressed_untraceable",
-      "inputPrice": null,
-      "inputPriceState": "unverified",
-      "outputPrice": null,
-      "outputPriceState": "unverified",
-      "pricingSource": null,
-      "pricingUpdated": null,
-      "tokenPriceCitation": null,
-      "summary": "Nemotron 3.5 Lightning is a currently tracked release from NVIDIA. It belongs in the open-weight / local-model conversation. Vendor field review checked 2026-11-13. See the model page for field sources, pricing scope and unverified values. A model-level official source is attached, so this can enter source-first editorial review.",
-      "dek": "NVIDIA's Nemotron 3.5 Lightning is on the release desk with 1 related story and 0 benchmark signals to review.",
-      "whyItMatters": [
-        "This release matters for open-weight and local-model coverage, not just hosted API buyers.",
-        "Benchmark coverage is still thin, so the first post should separate launch claims from verified performance.",
-        "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
-      ],
-      "checklist": [
-        "Summarise the official launch post and link the primary docs first.",
-        "Cross-check any benchmark claims against tracked evals and note gaps clearly.",
-        "Confirm pricing, context window, API availability, and local/open-weight status.",
-        "Pull early external reactions from trusted analysts, benchmark trackers, or engineering write-ups.",
-        "Add local-running context: LM Studio, Ollama, GGUF, MLX, or device notes where relevant."
-      ],
-      "threadPlan": [
-        "Lead with the hook: what NVIDIA actually launched with Nemotron 3.5 Lightning, and why it matters now.",
-        "Follow with the official facts only: availability, context window, pricing, access level, and any stated positioning against the previous family.",
-        "Be explicit that benchmark and eval coverage is still thin, so the first take should stay launch-first rather than overclaiming performance.",
-        "Close with early outside reaction and what to watch next, using summaries rather than a bare link dump.",
-        "Include the local-model angle: LM Studio, Ollama, GGUF, MLX, or on-device relevance where appropriate.",
-        "Keep the chronology explicit: this release landed on 11 Aug 2026 and should be framed against the models it is replacing or competing with."
-      ],
-      "benchmarkHighlights": [],
-      "relatedStories": [
-        {
-          "title": "Researchers link blacklisted Zhipu’s AI training to a cloud firm reliant on Nvidia chips",
-          "url": "https://superpowerdaily.com/posts/researchers-link-blacklisted-zhipu-s-ai-training-to-a-cloud-firm-reliant-on-nvidia-chips",
-          "source": "Superpower Daily",
-          "date": "2026-12-05",
-          "summary": "Business records connect the Chinese AI developer to Capital Online. The findings suggest Nvidia-powered training, but do not establish prohibited chip purchases or an export-control violation.",
-          "routingTags": [
-            "research_paper",
-            "hardware"
-          ]
-        }
-      ],
-      "draftPath": "editorial/release-drafts/2026-08-11-nemotron-3-5-lightning-release-brief.md",
-      "benchmarkCount": 0,
-      "storyCount": 1,
-      "sourceCount": 2
     },
     {
       "id": "claude-opus-5",
@@ -7229,7 +7135,7 @@
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 138,
+      "ageDays": 139,
       "status": "active",
       "category": "llm",
       "fieldStates": {
@@ -7385,7 +7291,7 @@
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 141,
+      "ageDays": 142,
       "status": "active",
       "category": "llm",
       "fieldStates": {
@@ -7519,7 +7425,7 @@
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 153,
+      "ageDays": 154,
       "status": "active",
       "category": "llm",
       "fieldStates": {
@@ -7664,7 +7570,7 @@
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 162,
+      "ageDays": 163,
       "status": "active",
       "category": "llm",
       "fieldStates": {
@@ -7820,7 +7726,7 @@
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 183,
+      "ageDays": 184,
       "status": "active",
       "category": "llm",
       "fieldStates": {
@@ -7976,7 +7882,7 @@
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 246,
+      "ageDays": 247,
       "status": "preview",
       "category": "llm",
       "fieldStates": {
@@ -8073,7 +7979,7 @@
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 251,
+      "ageDays": 252,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -8149,7 +8055,7 @@
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 251,
+      "ageDays": 252,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -8285,7 +8191,7 @@
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 253,
+      "ageDays": 254,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -8358,7 +8264,7 @@
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 256,
+      "ageDays": 257,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -8461,7 +8367,7 @@
         "url": "https://www.minimax.io/news/minimax-m27-en",
         "modelName": "MiniMax M2.7"
       },
-      "ageDays": 266,
+      "ageDays": 267,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -8534,7 +8440,7 @@
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 269,
+      "ageDays": 270,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -8611,7 +8517,7 @@
         "date": "2026-03-05",
         "url": "https://openai.com/index/introducing-gpt-5-4"
       },
-      "ageDays": 279,
+      "ageDays": 280,
       "status": "active",
       "category": "llm",
       "fieldStates": {
@@ -8720,7 +8626,7 @@
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 293,
+      "ageDays": 294,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -8806,7 +8712,7 @@
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 295,
+      "ageDays": 296,
       "status": "active",
       "category": "llm",
       "fieldStates": {
@@ -8955,7 +8861,7 @@
         "url": "https://docs.z.ai/release-notes/new-released#2026-02-12",
         "modelName": "GLM-5"
       },
-      "ageDays": 300,
+      "ageDays": 301,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -9053,7 +8959,7 @@
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 307,
+      "ageDays": 308,
       "status": "active",
       "category": "llm",
       "fieldStates": {
