@@ -1,17 +1,9 @@
 {
-  "generatedAt": "2026-12-10T22:31:51.191Z",
+  "generatedAt": "2026-12-10T23:24:31.170Z",
   "newestMeasuredAt": "2026-12-10T22:00:22.000Z",
   "status": "live",
   "source": "llm-bench (OpenRouter)",
   "rows": [
-    {
-      "modelId": "claude-sonnet-5.5",
-      "modelName": "Claude Sonnet 5.5",
-      "speed": 165.53551323818834,
-      "ttft": 6390,
-      "sourceUrl": "https://github.com/Jwrede/llm-bench-data/blob/main/data/2026-12/2026-12-10.jsonl#L261",
-      "measuredAt": "2026-12-10T17:00:16.000Z"
-    },
     {
       "modelId": "deepseek-v4-flash-0731",
       "modelName": "DeepSeek V4 Flash 0731",
@@ -19,22 +11,6 @@
       "ttft": 1072,
       "sourceUrl": "https://github.com/Jwrede/llm-bench-data/blob/main/data/2026-12/2026-12-10.jsonl#L282",
       "measuredAt": "2026-12-10T18:00:21.000Z"
-    },
-    {
-      "modelId": "deepseek-v4.1-flash",
-      "modelName": "DeepSeek V4.1 Flash",
-      "speed": 110.78348250181541,
-      "ttft": 332,
-      "sourceUrl": "https://github.com/Jwrede/llm-bench-data/blob/main/data/2026-12/2026-12-10.jsonl#L266",
-      "measuredAt": "2026-12-10T17:00:17.000Z"
-    },
-    {
-      "modelId": "gemini-4-hydrogen",
-      "modelName": "Gemini 4 Hydrogen",
-      "speed": 1007.3408453090631,
-      "ttft": 6715,
-      "sourceUrl": "https://github.com/Jwrede/llm-bench-data/blob/main/data/2026-12/2026-12-10.jsonl#L264",
-      "measuredAt": "2026-12-10T17:00:16.000Z"
     },
     {
       "modelId": "grok-4.3",

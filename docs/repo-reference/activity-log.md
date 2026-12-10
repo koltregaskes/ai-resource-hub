@@ -1,12 +1,12 @@
 # Recent Activity Snapshot
 
-Generated: 10 Dec 2026, 22:32 UTC
+Generated: 10 Dec 2026, 23:24 UTC
 
 This is the repo-readable mirror of the latest visible site and data activity.
 
 | Date | Category | Title | Detail | Route / source |
 | --- | --- | --- | --- | --- |
-| 10 Dec 2026, 22:31 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
+| 10 Dec 2026, 23:24 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
 | 10 Dec 2026, 12:00 UTC | jobs | Jobs market snapshot refreshed | 1,068 open roles across 10 tracked companies. | `/jobs/` |
 | 05 Dec 2026, 18:51 UTC | digest | Published the 2026-12-05 daily digest | 7 stories captured from 4 sources. | `/news/` |
 | 05 Dec 2026, 18:51 UTC | digest | YouTube says it’s cutting off ‘fully AI’ tracks from subscription payouts | TechCrunch AI featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/05/youtube-says-its-cutting-off-fully-ai-tracks-from-subscription-payouts/) |
