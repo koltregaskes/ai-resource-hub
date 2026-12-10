@@ -116030,9 +116030,9 @@
   {
     "id": 196,
     "model_id": "deepseek-v4-pro-0813",
-    "input_price": 0.297,
+    "input_price": 0.269,
     "output_price": 4.4,
-    "recorded_at": "2026-12-10 09:32:37",
+    "recorded_at": "2026-12-10 10:46:25",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "DeepSeek V4 Pro 0813",
     "provider_name": "DeepSeek",
