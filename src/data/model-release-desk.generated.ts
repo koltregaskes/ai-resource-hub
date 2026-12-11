@@ -1,8 +1,8 @@
 export const modelReleaseDesk = {
-  "generatedAt": "2026-12-11T19:28:17.176Z",
+  "generatedAt": "2026-12-11T20:25:07.615Z",
   "releaseWindowDays": 120,
   "relatedStoryWindowDays": 30,
-  "newestVerifiedRelease": "2026-12-04",
+  "newestVerifiedRelease": "2026-12-11",
   "newestCatalogueRelease": "2026-12-11",
   "labUpdates": {
     "alibaba": [
@@ -405,6 +405,11 @@ export const modelReleaseDesk = {
         "url": "https://openai.com/business/customer-stories/mozilla-firefox-security"
       },
       {
+        "title": "Introducing GPT‑6.3 Astra",
+        "date": "2026-12-11",
+        "url": "https://openai.com/index/introducing-gpt-6-3-astra"
+      },
+      {
         "title": "Honoring human rights defenders",
         "date": "2026-12-10",
         "url": "https://openai.com/index/honoring-human-rights-defenders"
@@ -453,11 +458,6 @@ export const modelReleaseDesk = {
         "title": "Scaling a coordinated response to critical vulnerabilities",
         "date": "2026-12-08",
         "url": "https://openai.com/index/vulnerability-response-with-ai"
-      },
-      {
-        "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
-        "date": "2026-12-05",
-        "url": "https://openai.com/index/joint-statement-recent-advances-cryptography"
       }
     ],
     "zhipu": [
@@ -533,8 +533,8 @@ export const modelReleaseDesk = {
     "totalReleases": 71,
     "highPriority": 10,
     "readyForEditor": 41,
-    "officiallyVerified": 49,
-    "watchOnly": 22,
+    "officiallyVerified": 50,
+    "watchOnly": 21,
     "openSource": 4
   },
   "releases": [
@@ -549,28 +549,29 @@ export const modelReleaseDesk = {
       "releaseDateLabel": "11 Dec 2026",
       "catalogueReleaseDate": "2026-12-11",
       "firstSeen": "2026-12-11",
-      "officialSourceDate": null,
-      "officialEvidence": null,
+      "officialSourceDate": "2026-12-11",
+      "officialEvidence": {
+        "title": "Introducing GPT‑6.3 Astra",
+        "date": "2026-12-11",
+        "url": "https://openai.com/index/introducing-gpt-6-3-astra"
+      },
       "ageDays": 0,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
-        "released": "unverified",
         "context_window": "unverified",
         "max_output": "unverified",
         "open_source": "unverified",
         "modality": "unverified",
         "api_available": "unverified",
-        "status": "unverified",
-        "category": "unverified",
         "input_price": "unverified",
         "output_price": "unverified",
         "cached_input_price": "unverified"
       },
-      "verificationState": "discovery_only",
+      "verificationState": "official",
       "priority": "high",
-      "draftStatus": "watch_only",
-      "officialUrl": null,
+      "draftStatus": "needs_research",
+      "officialUrl": "https://openai.com/index/introducing-gpt-6-3-astra",
       "providerStatusUrl": "https://status.openai.com",
       "providerDocsUrl": "https://platform.openai.com/docs/models",
       "openSource": null,
@@ -591,14 +592,13 @@ export const modelReleaseDesk = {
       "pricingSource": null,
       "pricingUpdated": null,
       "tokenPriceCitation": null,
-      "summary": "GPT-6.3 Astra is a currently tracked release from OpenAI. Auto-tracked from OpenRouter discovery (openai/gpt-6.3-astra); awaiting official verification. This is a discovery-only record. It must stay on the watchlist until a model-level primary source confirms it.",
-      "dek": "OpenAI's GPT-6.3 Astra is on the release desk with 1 related story and 0 benchmark signals to review.",
+      "summary": "GPT-6.3 Astra is a currently tracked release from OpenAI. A model-level official source is attached, so this can enter source-first editorial review.",
+      "dek": "OpenAI's GPT-6.3 Astra is on the release desk with 0 related stories and 0 benchmark signals to review.",
       "whyItMatters": [
         "Benchmark coverage is still thin, so the first post should separate launch claims from verified performance.",
-        "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
+        "This still needs outside coverage gathering, so the editor should expect a source-light draft first."
       ],
       "checklist": [
-        "Confirm the model exists using a model-level provider source before drafting any release claim.",
         "Summarise the official launch post and link the primary docs first.",
         "Cross-check any benchmark claims against tracked evals and note gaps clearly.",
         "Confirm pricing, context window, API availability, and local/open-weight status.",
@@ -608,25 +608,14 @@ export const modelReleaseDesk = {
         "Lead with the hook: what OpenAI actually launched with GPT-6.3 Astra, and why it matters now.",
         "Follow with the official facts only: availability, context window, pricing, access level, and any stated positioning against the previous family.",
         "Be explicit that benchmark and eval coverage is still thin, so the first take should stay launch-first rather than overclaiming performance.",
-        "Close with early outside reaction and what to watch next, using summaries rather than a bare link dump.",
+        "Flag the missing outside reaction lane so the editor knows to top up community or analyst feedback before publish.",
         "Keep the chronology explicit: this release landed on 11 Dec 2026 and should be framed against the models it is replacing or competing with."
       ],
       "benchmarkHighlights": [],
-      "relatedStories": [
-        {
-          "title": "EU to investigate OpenAI and Anthropic over AI agent breaches, Bloomberg reports",
-          "url": "https://superpowerdaily.com/posts/eu-to-investigate-openai-and-anthropic-over-ai-agent-breaches-bloomberg-reports",
-          "source": "Superpower Daily",
-          "date": "2026-12-04",
-          "summary": "The prospective inquiries concern company-disclosed incidents during testing, raising questions about risk-assessment duties and the AI Act's research exemption.",
-          "routingTags": [
-            "research_paper"
-          ]
-        }
-      ],
+      "relatedStories": [],
       "draftPath": "editorial/release-drafts/2026-12-11-gpt-6-3-astra-release-brief.md",
       "benchmarkCount": 0,
-      "storyCount": 1,
+      "storyCount": 0,
       "sourceCount": 1
     },
     {

@@ -1,6 +1,6 @@
 # Latest Releases Snapshot
 
-Generated: 11 Dec 2026, 19:28 UTC
+Generated: 11 Dec 2026, 20:25 UTC
 
 This is the current release-desk view of the newest tracked launches. It is intended for quick repo-side review before editorial work or data promotion.
 
@@ -8,7 +8,7 @@ This is the current release-desk view of the newest tracked launches. It is inte
 
 | Date | Model | Provider | Status | Priority | Editor state | Benchmarks | Stories | Official |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 11 Dec 2026 | GPT-6.3 Astra | OpenAI | tracking | high | watch only | 0 | 1 | n/a |
+| 11 Dec 2026 | GPT-6.3 Astra | OpenAI | tracking | high | needs research | 0 | 0 | [official](https://openai.com/index/introducing-gpt-6-3-astra) |
 | 8 Dec 2026 | Nano Banana 3 | Google | tracking | high | watch only | 0 | 0 | n/a |
 | 4 Dec 2026 | Qwen4 35B A3B | Alibaba | tracking | high | ready for editor | 4 | 1 | [official](https://github.com/QwenLM/Qwen4) |
 | 3 Dec 2026 | MiniMax M4 | MiniMax | tracking | high | ready for editor | 2 | 0 | [official](https://platform.minimax.io/docs/release-notes/models) |
