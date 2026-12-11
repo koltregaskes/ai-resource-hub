@@ -1,12 +1,9 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { WAITLIST_ENDPOINT } from '../../lib/site-services';
 
 const rawBase = import.meta.env.BASE_URL;
 const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
-
-// The waitlist Worker URL — replaced after `wrangler deploy`.
-// Update this constant once the Worker URL is known.
-const WAITLIST_ENDPOINT = 'https://llatos-waitlist.kolstregaskes.workers.dev/waitlist';
 ---
 
 <BaseLayout
@@ -65,6 +62,10 @@ const WAITLIST_ENDPOINT = 'https://llatos-waitlist.kolstregaskes.workers.dev/wai
           Join the waitlist
         </button>
         <div id="starter-pack-status" class="text-sm text-(--color-text-secondary) min-h-[1.5em]" aria-live="polite"></div>
+        <p class="text-sm text-(--color-text-muted)">
+          We keep your email and your answer to send you one launch email.
+          <a href={`${base}privacy/#waitlist`} class="underline hover:text-(--color-text-secondary)">How we handle it</a>.
+        </p>
       </form>
     </section>
 

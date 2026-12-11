@@ -30,9 +30,9 @@ The site is built from a mixture of structured data, editorial content, and sche
 
 Operational reference material lives in the generated [repo reference pack](docs/repo-reference/README.md) and the supporting notes under [docs](docs/).
 
-### Pages analytics
+### Sign-ups and page counts
 
-To enable visit counts, provision `ai-resource-hub.goatcounter.com` in the owner's GoatCounter account, set the GitHub Actions repository variable `PUBLIC_AIRH_GOATCOUNTER` to `1`, and redeploy Pages. The Pages build otherwise omits the analytics script and its CSP permission.
+The Starter Pack waitlist and the site's page counts run on one small Cloudflare Worker, `llatos-waitlist`, with a D1 database of the same name. The code and its tests are in [workers/waitlist](workers/waitlist/README.md). It sets no cookies and stores no IP addresses. Every page loads `public/visit-count.js`, which sends the page path and the referring site's name; the address it calls is set once in `src/lib/site-services.ts`.
 
 ## Repository Snapshots
 

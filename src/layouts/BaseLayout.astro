@@ -1,5 +1,6 @@
 ---
 import { serializeJsonLd } from '../lib/json-ld';
+import { PAGE_COUNT_ENDPOINT, SITE_SERVICES_ORIGIN } from '../lib/site-services';
 import '../styles/global.css';
 import routeStyles from '../styles/reference-routes.css?url';
 import GlobalSearch from '../components/GlobalSearch.astro';
@@ -70,16 +71,14 @@ const newsletterApiOrigin = (() => {
   }
 })();
 const turnstileOrigin = newsletterApiOrigin && import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ? 'https://challenges.cloudflare.com' : '';
-const goatCounterOrigin = import.meta.env.PUBLIC_AIRH_GOATCOUNTER === '1'
-  ? 'https://ai-resource-hub.goatcounter.com'
-  : '';
 const contentSecurityPolicy = [
   "default-src 'self'",
   "img-src 'self' data: https:",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' https://fonts.gstatic.com data:",
   `script-src 'self' 'unsafe-inline'${turnstileOrigin ? ` ${turnstileOrigin}` : ''}`,
-  `connect-src 'self'${newsletterApiOrigin ? ` ${newsletterApiOrigin}` : ''}${goatCounterOrigin ? ` ${goatCounterOrigin}` : ''}`,
+  // The Hub's own sign-up and page-count service is the only other address pages may call.
+  `connect-src 'self' ${SITE_SERVICES_ORIGIN}${newsletterApiOrigin ? ` ${newsletterApiOrigin}` : ''}`,
   ...(turnstileOrigin ? [`frame-src ${turnstileOrigin}`] : []),
   "object-src 'none'",
   "base-uri 'self'",
@@ -1053,7 +1052,7 @@ const routeTerminalStatusItems = routeTemplateTickerItems.slice(0, 4);
       });
     </script>
     <script src={`${base}cross-site-nav.js`} defer></script>
-    {goatCounterOrigin && <script is:inline src={`${base}goatcounter.js`} defer></script>}
+    <script is:inline src={`${base}visit-count.js`} data-endpoint={PAGE_COUNT_ENDPOINT} defer></script>
   <script>
  const markTables=()=>{document.querySelectorAll('table').forEach(table=>{if(table.parentElement?.hasAttribute('data-airh-scroll-region'))return;const region=document.createElement('div');region.className='airh-table-scroll';region.tabIndex=0;region.setAttribute('role','region');region.setAttribute('aria-label','Scrollable data table');region.dataset.airhScrollRegion='true';table.before(region);region.append(table);});};
  markTables();new MutationObserver(markTables).observe(document.body,{childList:true,subtree:true});
