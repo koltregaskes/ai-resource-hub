@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T14:11:38.682Z",
+  "generatedAt": "2026-12-11T15:08:51.984Z",
   "releaseWindowDays": 120,
   "relatedStoryWindowDays": 30,
   "newestVerifiedRelease": "2026-12-04",
@@ -205,6 +205,11 @@
     ],
     "google": [
       {
+        "title": "Easing power grid congestion",
+        "date": "2026-12-11",
+        "url": "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/"
+      },
+      {
         "title": "Our work with the Farm Bureau to support U.S. farmers",
         "date": "2026-12-10",
         "url": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/american-farm-bureau-federation-partnership/"
@@ -258,11 +263,6 @@
         "title": "Nano Banana 3 brings precise creative control to your images",
         "date": "2026-12-08",
         "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/"
-      },
-      {
-        "title": "Join Google and Kaggle’s new AI Evaluation Intensive",
-        "date": "2026-12-07",
-        "url": "https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-ai-evaluation-intensive-course-january-2027/"
       }
     ],
     "minimax": [
