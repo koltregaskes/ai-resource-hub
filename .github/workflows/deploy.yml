@@ -54,8 +54,6 @@ jobs:
         run: node scripts/validate-editorial.mjs
 
       - name: Build Astro site
-        env:
-          PUBLIC_AIRH_GOATCOUNTER: ${{ vars.PUBLIC_AIRH_GOATCOUNTER }}
         run: npm run build
 
       - name: Include published articles
