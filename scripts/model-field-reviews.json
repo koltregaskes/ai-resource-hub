@@ -489,22 +489,22 @@
         "checkedAt": "2026-11-13"
       },
       "inputPrice": {
-        "value": 2,
+        "value": 4,
         "verification": "verified",
         "sourceUrl": "https://ai.google.dev/gemini-api/docs/pricing#gemini-4-argon",
-        "checkedAt": "2026-11-13"
+        "checkedAt": "2026-12-11"
       },
       "outputPrice": {
-        "value": 10,
+        "value": 20,
         "verification": "verified",
         "sourceUrl": "https://ai.google.dev/gemini-api/docs/pricing#gemini-4-argon",
-        "checkedAt": "2026-11-13"
+        "checkedAt": "2026-12-11"
       },
       "cachedInputPrice": {
-        "value": 0.1,
+        "value": 0.2,
         "verification": "verified",
         "sourceUrl": "https://ai.google.dev/gemini-api/docs/pricing#gemini-4-argon",
-        "checkedAt": "2026-11-13"
+        "checkedAt": "2026-12-11"
       },
       "currency": {
         "value": "USD",
@@ -519,10 +519,10 @@
         "checkedAt": "2026-11-13"
       },
       "pricingConditions": {
-        "value": "Standard API pricing through 30 November 2026. From 1 December: USD 4 input, 20 output, 0.20 cached input per 1M tokens. Follow-up: https://github.com/koltregaskes/rooms-os-hub/issues/1535",
+        "value": "Standard API pricing: USD 4 input, 20 output, 0.20 cached input per 1M tokens, not available on the free tier (Google AI pricing page, re-read 11 Dec 2026). Google deprecates direct Argon selection on 15 Dec 2026; requests then route to Gemini 4 Carbon at Carbon rates. Follow-up: https://github.com/koltregaskes/rooms-os-hub/issues/1535",
         "verification": "verified",
         "sourceUrl": "https://ai.google.dev/gemini-api/docs/pricing#gemini-4-argon",
-        "checkedAt": "2026-11-13"
+        "checkedAt": "2026-12-11"
       }
     }
   },
