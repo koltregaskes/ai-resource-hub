@@ -1,40 +1,32 @@
 {
-  "generatedAt": "2026-12-10T23:24:31.170Z",
-  "newestMeasuredAt": "2026-12-10T22:00:22.000Z",
+  "generatedAt": "2026-12-11T00:14:51.330Z",
+  "newestMeasuredAt": "2026-12-10T23:00:23.000Z",
   "status": "live",
   "source": "llm-bench (OpenRouter)",
   "rows": [
     {
-      "modelId": "deepseek-v4-flash-0731",
-      "modelName": "DeepSeek V4 Flash 0731",
-      "speed": 686.7244220218238,
-      "ttft": 1072,
-      "sourceUrl": "https://github.com/Jwrede/llm-bench-data/blob/main/data/2026-12/2026-12-10.jsonl#L282",
-      "measuredAt": "2026-12-10T18:00:21.000Z"
-    },
-    {
       "modelId": "grok-4.3",
       "modelName": "Grok 4.3",
-      "speed": 1710.3278759621357,
-      "ttft": 2667,
-      "sourceUrl": "https://github.com/Jwrede/llm-bench-data/blob/main/data/2026-12/2026-12-10.jsonl#L345",
-      "measuredAt": "2026-12-10T22:00:22.000Z"
+      "speed": 998.9950172955882,
+      "ttft": 2955,
+      "sourceUrl": "https://github.com/Jwrede/llm-bench-data/blob/main/data/2026-12/2026-12-10.jsonl#L360",
+      "measuredAt": "2026-12-10T23:00:23.000Z"
     },
     {
       "modelId": "grok-4.5",
       "modelName": "Grok 4.5",
-      "speed": 221.96540670523783,
-      "ttft": 1351,
-      "sourceUrl": "https://github.com/Jwrede/llm-bench-data/blob/main/data/2026-12/2026-12-10.jsonl#L344",
-      "measuredAt": "2026-12-10T22:00:21.000Z"
+      "speed": 145.15255594500246,
+      "ttft": 1332,
+      "sourceUrl": "https://github.com/Jwrede/llm-bench-data/blob/main/data/2026-12/2026-12-10.jsonl#L359",
+      "measuredAt": "2026-12-10T23:00:21.000Z"
     },
     {
       "modelId": "grok-4.7",
       "modelName": "Grok 4.7",
-      "speed": 274.1950075964055,
-      "ttft": 1483,
-      "sourceUrl": "https://github.com/Jwrede/llm-bench-data/blob/main/data/2026-12/2026-12-10.jsonl#L343",
-      "measuredAt": "2026-12-10T22:00:21.000Z"
+      "speed": 526.8281087121713,
+      "ttft": 1454,
+      "sourceUrl": "https://github.com/Jwrede/llm-bench-data/blob/main/data/2026-12/2026-12-10.jsonl#L358",
+      "measuredAt": "2026-12-10T23:00:21.000Z"
     }
   ]
 }
