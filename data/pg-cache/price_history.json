@@ -114842,9 +114842,9 @@
   {
     "id": 355,
     "model_id": "deepseek-v4-pro",
-    "input_price": 0.563,
-    "output_price": 1.537,
-    "recorded_at": "2026-12-11 00:14:49",
+    "input_price": 0.543,
+    "output_price": 1.558,
+    "recorded_at": "2026-12-11 01:07:13",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "DeepSeek V4 Pro 0423",
     "provider_name": "DeepSeek",
@@ -465784,6 +465784,17 @@
     "provider_colour": "#e040fb"
   },
   {
+    "id": 180,
+    "model_id": "minimax-m3.1-flash",
+    "input_price": 0.15,
+    "output_price": 0.6,
+    "recorded_at": "2026-12-11 01:07:13",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "MiniMax M3.1 Flash",
+    "provider_name": "MiniMax",
+    "provider_colour": "#e040fb"
+  },
+  {
     "id": 288,
     "model_id": "minimax-m4",
     "input_price": 0.8,
@@ -663247,9 +663258,9 @@
   {
     "id": 364,
     "model_id": "qwen3.5-9b",
-    "input_price": 0.083,
-    "output_price": 0.122,
-    "recorded_at": "2026-12-11 00:14:49",
+    "input_price": 0.085,
+    "output_price": 0.125,
+    "recorded_at": "2026-12-11 01:07:13",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "Qwen3.5-9B",
     "provider_name": "Alibaba",
@@ -674500,9 +674511,9 @@
   {
     "id": 353,
     "model_id": "qwen3.6-35b-a3b",
-    "input_price": 0.116,
-    "output_price": 0.867,
-    "recorded_at": "2026-12-11 00:14:49",
+    "input_price": 0.12,
+    "output_price": 0.9,
+    "recorded_at": "2026-12-11 01:07:13",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "Qwen3.6 35B A3B",
     "provider_name": "Alibaba",

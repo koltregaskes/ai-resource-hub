@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T00:15:01.887Z",
+  "generatedAt": "2026-12-11T01:07:25.641Z",
   "releaseWindowDays": 120,
   "relatedStoryWindowDays": 30,
   "newestVerifiedRelease": "2026-12-04",
@@ -143,6 +143,11 @@
     ],
     "anthropic": [
       {
+        "title": "Updating the alignment and AI R&D risk assessments from our August Risk Report",
+        "date": "2026-12-10",
+        "url": "https://www.anthropic.com/news/risk-report-updates"
+      },
+      {
         "title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
         "date": "2026-12-05",
         "url": "https://www.anthropic.com/news/joint-statement-cryptography"
@@ -196,11 +201,6 @@
         "title": "MCP servers can now ship skills, run tasks, and more with Claude",
         "date": "2026-11-24",
         "url": "https://claude.com/resources/articles/skills-over-mcp-tasks-and-more"
-      },
-      {
-        "title": "The enterprise guide to securing coding agents",
-        "date": "2026-11-23",
-        "url": "https://claude.com/resources/articles/enterprise-guide-to-securing-coding-agents"
       }
     ],
     "google": [

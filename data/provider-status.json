@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T00:14:55.242Z",
+  "generatedAt": "2026-12-11T01:07:19.079Z",
   "providers": [
     {
       "id": "fireworks",
@@ -12,7 +12,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-11T00:14:55.238Z",
+      "lastCheckedAt": "2026-12-11T01:07:19.073Z",
       "overallStatus": "major_outage",
       "overallLabel": "Partial outage",
       "summary": "Official provider status page reports: Partial outage.",
@@ -100,15 +100,27 @@
       "sourceLabel": "Official status API",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-11T00:14:53.220Z",
-      "overallStatus": "operational",
-      "overallLabel": "All Systems Operational",
-      "summary": "No active incidents across 10 tracked components.",
+      "lastCheckedAt": "2026-12-11T01:07:17.729Z",
+      "overallStatus": "degraded",
+      "overallLabel": "Minor Service Outage",
+      "summary": "1 active incident across 10 tracked components.",
       "notes": null,
       "components": [
         {
           "name": "claude.ai",
-          "status": "operational"
+          "status": "partial_outage"
+        },
+        {
+          "name": "Claude API (api.anthropic.com)",
+          "status": "partial_outage"
+        },
+        {
+          "name": "Claude Code",
+          "status": "partial_outage"
+        },
+        {
+          "name": "Claude Cowork",
+          "status": "partial_outage"
         },
         {
           "name": "Claude Platform on AWS",
@@ -117,22 +129,33 @@
         {
           "name": "Claude Console (platform.claude.com)",
           "status": "operational"
-        },
-        {
-          "name": "Claude in Microsoft Foundry",
-          "status": "operational"
-        },
-        {
-          "name": "Claude API (api.anthropic.com)",
-          "status": "operational"
-        },
-        {
-          "name": "Claude Models on Google Cloud (Anthropic managed)",
-          "status": "operational"
         }
       ],
-      "activeIncidents": [],
+      "activeIncidents": [
+        {
+          "id": "ny2cxjf1b0hr",
+          "title": "Elevated errors for Claude Fable 5.2, Claude Mythos 5.2 and Claude Opus 5.5 fast mode",
+          "status": "monitoring",
+          "impact": "major",
+          "startedAt": "2026-12-11T00:49:32.191Z",
+          "updatedAt": "2026-12-11T00:52:35.315Z",
+          "resolvedAt": null,
+          "url": "https://stspg.io/pdz23zjf7lbg",
+          "summary": "A fix has been deployed for Claude Mythos 5.2 and Claude Fable 5.2 and we are monitoring for recovery."
+        }
+      ],
       "recentIncidents": [
+        {
+          "id": "ny2cxjf1b0hr",
+          "title": "Elevated errors for Claude Fable 5.2, Claude Mythos 5.2 and Claude Opus 5.5 fast mode",
+          "status": "monitoring",
+          "impact": "major",
+          "startedAt": "2026-12-11T00:49:32.191Z",
+          "updatedAt": "2026-12-11T00:52:35.315Z",
+          "resolvedAt": null,
+          "url": "https://stspg.io/pdz23zjf7lbg",
+          "summary": "A fix has been deployed for Claude Mythos 5.2 and Claude Fable 5.2 and we are monitoring for recovery."
+        },
         {
           "id": "9hy5kp9hjyd2",
           "title": "Some users unable to make purchases in the Claude iOS app",
@@ -165,19 +188,28 @@
           "resolvedAt": "2026-12-02T05:10:19.307Z",
           "url": "https://stspg.io/k6j638b4nthq",
           "summary": "The issue affecting purchased credits on claude.ai and platform.claude.com has been resolved. Impact occurred from 17:00 PT on December 1 / 01:00 UTC on December 2 to 20:30 PT on..."
-        },
-        {
-          "id": "3vbyqgnswwxq",
-          "title": "Claude for Microsoft 365 add-in missing for some users",
-          "status": "resolved",
-          "impact": "major",
-          "startedAt": "2026-11-24T00:10:40.018Z",
-          "updatedAt": "2026-11-30T20:45:25.209Z",
-          "resolvedAt": "2026-11-30T20:45:25.173Z",
-          "url": "https://stspg.io/ffdq2qfv8frk",
-          "summary": "The issue that caused the Claude add-in to disappear from Excel, Word, and PowerPoint on Mac for users signed in to Microsoft Office with a personal Microsoft account has been res..."
         }
       ]
+    },
+    {
+      "id": "together",
+      "providerId": null,
+      "name": "Together AI",
+      "colour": "#fb923c",
+      "websiteUrl": "https://www.together.ai",
+      "statusPageUrl": "https://status.together.ai",
+      "sourceKind": "betterstack_page_rss",
+      "sourceLabel": "Official status page and RSS feed",
+      "monitored": true,
+      "fetchState": "live",
+      "lastCheckedAt": "2026-12-11T01:07:18.533Z",
+      "overallStatus": "maintenance",
+      "overallLabel": "Under maintenance",
+      "summary": "Official provider status page reports: Under maintenance.",
+      "notes": null,
+      "components": [],
+      "activeIncidents": [],
+      "recentIncidents": []
     },
     {
       "id": "cohere",
@@ -190,7 +222,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-11T00:14:53.926Z",
+      "lastCheckedAt": "2026-12-11T01:07:18.475Z",
       "overallStatus": "operational",
       "overallLabel": "All systems operational",
       "summary": "Official provider status page reports all systems operational.",
@@ -210,7 +242,7 @@
       "sourceLabel": "Official incident feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-11T00:14:53.373Z",
+      "lastCheckedAt": "2026-12-11T01:07:17.972Z",
       "overallStatus": "operational",
       "overallLabel": "No active Gemini or Vertex AI incidents",
       "summary": "Filtered from the official Google Cloud public incident feed.",
@@ -253,7 +285,7 @@
       "sourceLabel": "Official status API",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-11T00:14:53.257Z",
+      "lastCheckedAt": "2026-12-11T01:07:17.805Z",
       "overallStatus": "operational",
       "overallLabel": "All Systems Operational",
       "summary": "No active incidents across 24 tracked components.",
@@ -327,26 +359,6 @@
           "summary": "All affected services are operating normally again. We’re sorry for the disruption, and we appreciate your patience."
         }
       ]
-    },
-    {
-      "id": "together",
-      "providerId": null,
-      "name": "Together AI",
-      "colour": "#fb923c",
-      "websiteUrl": "https://www.together.ai",
-      "statusPageUrl": "https://status.together.ai",
-      "sourceKind": "betterstack_page_rss",
-      "sourceLabel": "Official status page and RSS feed",
-      "monitored": true,
-      "fetchState": "live",
-      "lastCheckedAt": "2026-12-11T00:14:54.146Z",
-      "overallStatus": "operational",
-      "overallLabel": "All systems operational",
-      "summary": "Official provider status page reports all systems operational.",
-      "notes": null,
-      "components": [],
-      "activeIncidents": [],
-      "recentIncidents": []
     },
     {
       "id": "deepseek",
