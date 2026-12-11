@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T01:07:19.079Z",
+  "generatedAt": "2026-12-11T01:59:10.014Z",
   "providers": [
     {
       "id": "fireworks",
@@ -12,7 +12,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-11T01:07:19.073Z",
+      "lastCheckedAt": "2026-12-11T01:59:10.008Z",
       "overallStatus": "major_outage",
       "overallLabel": "Partial outage",
       "summary": "Official provider status page reports: Partial outage.",
@@ -100,27 +100,15 @@
       "sourceLabel": "Official status API",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-11T01:07:17.729Z",
-      "overallStatus": "degraded",
-      "overallLabel": "Minor Service Outage",
-      "summary": "1 active incident across 10 tracked components.",
+      "lastCheckedAt": "2026-12-11T01:59:07.862Z",
+      "overallStatus": "operational",
+      "overallLabel": "All Systems Operational",
+      "summary": "No active incidents across 10 tracked components.",
       "notes": null,
       "components": [
         {
           "name": "claude.ai",
-          "status": "partial_outage"
-        },
-        {
-          "name": "Claude API (api.anthropic.com)",
-          "status": "partial_outage"
-        },
-        {
-          "name": "Claude Code",
-          "status": "partial_outage"
-        },
-        {
-          "name": "Claude Cowork",
-          "status": "partial_outage"
+          "status": "operational"
         },
         {
           "name": "Claude Platform on AWS",
@@ -129,32 +117,32 @@
         {
           "name": "Claude Console (platform.claude.com)",
           "status": "operational"
-        }
-      ],
-      "activeIncidents": [
+        },
         {
-          "id": "ny2cxjf1b0hr",
-          "title": "Elevated errors for Claude Fable 5.2, Claude Mythos 5.2 and Claude Opus 5.5 fast mode",
-          "status": "monitoring",
-          "impact": "major",
-          "startedAt": "2026-12-11T00:49:32.191Z",
-          "updatedAt": "2026-12-11T00:52:35.315Z",
-          "resolvedAt": null,
-          "url": "https://stspg.io/pdz23zjf7lbg",
-          "summary": "A fix has been deployed for Claude Mythos 5.2 and Claude Fable 5.2 and we are monitoring for recovery."
+          "name": "Claude in Microsoft Foundry",
+          "status": "operational"
+        },
+        {
+          "name": "Claude API (api.anthropic.com)",
+          "status": "operational"
+        },
+        {
+          "name": "Claude Models on Google Cloud (Anthropic managed)",
+          "status": "operational"
         }
       ],
+      "activeIncidents": [],
       "recentIncidents": [
         {
           "id": "ny2cxjf1b0hr",
           "title": "Elevated errors for Claude Fable 5.2, Claude Mythos 5.2 and Claude Opus 5.5 fast mode",
-          "status": "monitoring",
+          "status": "resolved",
           "impact": "major",
           "startedAt": "2026-12-11T00:49:32.191Z",
-          "updatedAt": "2026-12-11T00:52:35.315Z",
-          "resolvedAt": null,
+          "updatedAt": "2026-12-11T01:17:31.820Z",
+          "resolvedAt": "2026-12-11T01:17:31.795Z",
           "url": "https://stspg.io/pdz23zjf7lbg",
-          "summary": "A fix has been deployed for Claude Mythos 5.2 and Claude Fable 5.2 and we are monitoring for recovery."
+          "summary": "The issue affecting Claude Mythos 5.2 and Claude Fable 5.2 has been resolved. Impact occurred from December 10 4:26pm PT / December 11 00:26 UTC to December 10 4:48pm PT / Decembe..."
         },
         {
           "id": "9hy5kp9hjyd2",
@@ -192,26 +180,6 @@
       ]
     },
     {
-      "id": "together",
-      "providerId": null,
-      "name": "Together AI",
-      "colour": "#fb923c",
-      "websiteUrl": "https://www.together.ai",
-      "statusPageUrl": "https://status.together.ai",
-      "sourceKind": "betterstack_page_rss",
-      "sourceLabel": "Official status page and RSS feed",
-      "monitored": true,
-      "fetchState": "live",
-      "lastCheckedAt": "2026-12-11T01:07:18.533Z",
-      "overallStatus": "maintenance",
-      "overallLabel": "Under maintenance",
-      "summary": "Official provider status page reports: Under maintenance.",
-      "notes": null,
-      "components": [],
-      "activeIncidents": [],
-      "recentIncidents": []
-    },
-    {
       "id": "cohere",
       "providerId": "cohere",
       "name": "Cohere",
@@ -222,7 +190,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-11T01:07:18.475Z",
+      "lastCheckedAt": "2026-12-11T01:59:08.834Z",
       "overallStatus": "operational",
       "overallLabel": "All systems operational",
       "summary": "Official provider status page reports all systems operational.",
@@ -242,7 +210,7 @@
       "sourceLabel": "Official incident feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-11T01:07:17.972Z",
+      "lastCheckedAt": "2026-12-11T01:59:08.215Z",
       "overallStatus": "operational",
       "overallLabel": "No active Gemini or Vertex AI incidents",
       "summary": "Filtered from the official Google Cloud public incident feed.",
@@ -285,7 +253,7 @@
       "sourceLabel": "Official status API",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-11T01:07:17.805Z",
+      "lastCheckedAt": "2026-12-11T01:59:07.904Z",
       "overallStatus": "operational",
       "overallLabel": "All Systems Operational",
       "summary": "No active incidents across 24 tracked components.",
@@ -359,6 +327,26 @@
           "summary": "All affected services are operating normally again. We’re sorry for the disruption, and we appreciate your patience."
         }
       ]
+    },
+    {
+      "id": "together",
+      "providerId": null,
+      "name": "Together AI",
+      "colour": "#fb923c",
+      "websiteUrl": "https://www.together.ai",
+      "statusPageUrl": "https://status.together.ai",
+      "sourceKind": "betterstack_page_rss",
+      "sourceLabel": "Official status page and RSS feed",
+      "monitored": true,
+      "fetchState": "live",
+      "lastCheckedAt": "2026-12-11T01:59:09.012Z",
+      "overallStatus": "operational",
+      "overallLabel": "All systems operational",
+      "summary": "Official provider status page reports all systems operational.",
+      "notes": null,
+      "components": [],
+      "activeIncidents": [],
+      "recentIncidents": []
     },
     {
       "id": "deepseek",
