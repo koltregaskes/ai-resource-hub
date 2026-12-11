@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T07:06:35.450Z",
+  "generatedAt": "2026-12-11T08:18:24.988Z",
   "releaseWindowDays": 120,
   "relatedStoryWindowDays": 30,
   "newestVerifiedRelease": "2026-12-04",
@@ -288,6 +288,12 @@
         "url": "https://platform.minimax.io/docs/release-notes/models"
       },
       {
+        "title": "MiniMax M4",
+        "date": "2026-12-03",
+        "url": "https://www.minimax.io/blog/m4",
+        "modelName": "MiniMax M4"
+      },
+      {
         "title": "MiniMax H3 Image",
         "date": "2026-11-10",
         "url": "https://www.minimax.io/blog/minimax-h3-image",
@@ -328,12 +334,6 @@
         "date": "2026-01-23",
         "url": "https://www.minimax.io/news/minimax-speech-28",
         "modelName": "Speech-2.8"
-      },
-      {
-        "title": "Music-2.5",
-        "date": "2026-01-16",
-        "url": "https://platform.minimax.io/docs/api-reference/music-generation",
-        "modelName": "Music-2.5"
       }
     ],
     "mistral": [

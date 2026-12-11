@@ -1,6 +1,6 @@
 # Latest Releases Snapshot
 
-Generated: 11 Dec 2026, 07:06 UTC
+Generated: 11 Dec 2026, 08:18 UTC
 
 This is the current release-desk view of the newest tracked launches. It is intended for quick repo-side review before editorial work or data promotion.
 
