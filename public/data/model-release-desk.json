@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T22:09:56.691Z",
+  "generatedAt": "2026-12-11T23:16:54.573Z",
   "releaseWindowDays": 120,
   "relatedStoryWindowDays": 30,
   "newestVerifiedRelease": "2026-12-11",
@@ -81,6 +81,11 @@
     ],
     "amazon": [
       {
+        "title": "OpenAI GPT-6.3 Astra is generally available on Amazon Bedrock",
+        "date": "2026-12-11",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/openai-gpt-6-3-astra-on-amazon-bedrock/"
+      },
+      {
         "title": "Introducing the new Amazon Bedrock console",
         "date": "2026-12-07",
         "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-new-console-runtime/"
@@ -134,11 +139,6 @@
         "title": "Claude Managed Agents for Amazon Bedrock is now available in preview",
         "date": "2026-12-01",
         "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/claude-managed-agents-amazon-bedrock-preview/"
-      },
-      {
-        "title": "Daybreak Red: GPT-6 Cyber and Daybreak Blue: GPT-6 Sol & GPT-6 Luna from OpenAI are now available on Amazon Bedrock",
-        "date": "2026-12-01",
-        "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/openai-daybreak-red-6-cyber-blue-6-sol-luna-on-amazon-bedrock/"
       }
     ],
     "anthropic": [
