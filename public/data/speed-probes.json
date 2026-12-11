@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T17:13:25.684Z",
+  "generatedAt": "2026-12-11T18:15:23.698Z",
   "newestMeasuredAt": "2026-12-11T15:00:14.000Z",
   "status": "live",
   "source": "llm-bench (OpenRouter)",
@@ -35,14 +35,6 @@
       "ttft": 758,
       "sourceUrl": "https://github.com/Jwrede/llm-bench-data/blob/main/data/2026-12/2026-12-11.jsonl#L220",
       "measuredAt": "2026-12-11T14:00:10.000Z"
-    },
-    {
-      "modelId": "gemini-3.8-flash",
-      "modelName": "Gemini 3.8 Flash",
-      "speed": 357.049514198431,
-      "ttft": 6867,
-      "sourceUrl": "https://github.com/Jwrede/llm-bench-data/blob/main/data/2026-12/2026-12-11.jsonl#L188",
-      "measuredAt": "2026-12-11T12:00:17.000Z"
     },
     {
       "modelId": "gemini-4-hydrogen",

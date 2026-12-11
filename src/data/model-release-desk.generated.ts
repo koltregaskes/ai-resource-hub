@@ -1,5 +1,5 @@
 export const modelReleaseDesk = {
-  "generatedAt": "2026-12-11T17:13:44.361Z",
+  "generatedAt": "2026-12-11T18:15:33.956Z",
   "releaseWindowDays": 120,
   "relatedStoryWindowDays": 30,
   "newestVerifiedRelease": "2026-12-04",
@@ -400,6 +400,11 @@ export const modelReleaseDesk = {
     ],
     "openai": [
       {
+        "title": "How Mozilla used GPT-6 Cyber to find 146 Firefox bugs",
+        "date": "2026-12-11",
+        "url": "https://openai.com/business/customer-stories/mozilla-firefox-security"
+      },
+      {
         "title": "Honoring human rights defenders",
         "date": "2026-12-10",
         "url": "https://openai.com/index/honoring-human-rights-defenders"
@@ -453,11 +458,6 @@ export const modelReleaseDesk = {
         "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
         "date": "2026-12-05",
         "url": "https://openai.com/index/joint-statement-recent-advances-cryptography"
-      },
-      {
-        "title": "Sierra completes 3 months of work in 2 days with Codex",
-        "date": "2026-12-04",
-        "url": "https://openai.com/business/customer-stories/sierra-internal-ai-codex"
       }
     ],
     "zhipu": [
