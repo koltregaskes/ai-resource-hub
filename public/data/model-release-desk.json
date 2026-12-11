@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-11T18:15:33.956Z",
+  "generatedAt": "2026-12-11T19:28:17.176Z",
   "releaseWindowDays": 120,
   "relatedStoryWindowDays": 30,
   "newestVerifiedRelease": "2026-12-04",
-  "newestCatalogueRelease": "2026-12-08",
+  "newestCatalogueRelease": "2026-12-11",
   "labUpdates": {
     "alibaba": [
       {
@@ -530,14 +530,105 @@
     ]
   },
   "stats": {
-    "totalReleases": 70,
-    "highPriority": 9,
+    "totalReleases": 71,
+    "highPriority": 10,
     "readyForEditor": 41,
     "officiallyVerified": 49,
-    "watchOnly": 21,
+    "watchOnly": 22,
     "openSource": 4
   },
   "releases": [
+    {
+      "id": "gpt-6.3-astra",
+      "fileSlug": "2026-12-11-gpt-6-3-astra-release-brief",
+      "modelName": "GPT-6.3 Astra",
+      "providerId": "openai",
+      "providerName": "OpenAI",
+      "providerColour": "#10a37f",
+      "releaseDate": "2026-12-11",
+      "releaseDateLabel": "11 Dec 2026",
+      "catalogueReleaseDate": "2026-12-11",
+      "firstSeen": "2026-12-11",
+      "officialSourceDate": null,
+      "officialEvidence": null,
+      "ageDays": 0,
+      "status": "tracking",
+      "category": "llm",
+      "fieldStates": {
+        "released": "unverified",
+        "context_window": "unverified",
+        "max_output": "unverified",
+        "open_source": "unverified",
+        "modality": "unverified",
+        "api_available": "unverified",
+        "status": "unverified",
+        "category": "unverified",
+        "input_price": "unverified",
+        "output_price": "unverified",
+        "cached_input_price": "unverified"
+      },
+      "verificationState": "discovery_only",
+      "priority": "high",
+      "draftStatus": "watch_only",
+      "officialUrl": null,
+      "providerStatusUrl": "https://status.openai.com",
+      "providerDocsUrl": "https://platform.openai.com/docs/models",
+      "openSource": null,
+      "openSourceState": "unverified",
+      "apiAvailable": null,
+      "apiAvailableState": "unverified",
+      "modality": null,
+      "contextWindow": null,
+      "contextWindowState": "unverified",
+      "maxOutput": null,
+      "maxOutputState": "unverified",
+      "qualityScore": null,
+      "qualityScoreState": "suppressed_untraceable",
+      "inputPrice": null,
+      "inputPriceState": "unverified",
+      "outputPrice": null,
+      "outputPriceState": "unverified",
+      "pricingSource": null,
+      "pricingUpdated": null,
+      "tokenPriceCitation": null,
+      "summary": "GPT-6.3 Astra is a currently tracked release from OpenAI. Auto-tracked from OpenRouter discovery (openai/gpt-6.3-astra); awaiting official verification. This is a discovery-only record. It must stay on the watchlist until a model-level primary source confirms it.",
+      "dek": "OpenAI's GPT-6.3 Astra is on the release desk with 1 related story and 0 benchmark signals to review.",
+      "whyItMatters": [
+        "Benchmark coverage is still thin, so the first post should separate launch claims from verified performance.",
+        "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
+      ],
+      "checklist": [
+        "Confirm the model exists using a model-level provider source before drafting any release claim.",
+        "Summarise the official launch post and link the primary docs first.",
+        "Cross-check any benchmark claims against tracked evals and note gaps clearly.",
+        "Confirm pricing, context window, API availability, and local/open-weight status.",
+        "Pull early external reactions from trusted analysts, benchmark trackers, or engineering write-ups."
+      ],
+      "threadPlan": [
+        "Lead with the hook: what OpenAI actually launched with GPT-6.3 Astra, and why it matters now.",
+        "Follow with the official facts only: availability, context window, pricing, access level, and any stated positioning against the previous family.",
+        "Be explicit that benchmark and eval coverage is still thin, so the first take should stay launch-first rather than overclaiming performance.",
+        "Close with early outside reaction and what to watch next, using summaries rather than a bare link dump.",
+        "Keep the chronology explicit: this release landed on 11 Dec 2026 and should be framed against the models it is replacing or competing with."
+      ],
+      "benchmarkHighlights": [],
+      "relatedStories": [
+        {
+          "title": "EU to investigate OpenAI and Anthropic over AI agent breaches, Bloomberg reports",
+          "url": "https://superpowerdaily.com/posts/eu-to-investigate-openai-and-anthropic-over-ai-agent-breaches-bloomberg-reports",
+          "source": "Superpower Daily",
+          "date": "2026-12-04",
+          "summary": "The prospective inquiries concern company-disclosed incidents during testing, raising questions about risk-assessment duties and the AI Act's research exemption.",
+          "routingTags": [
+            "research_paper"
+          ]
+        }
+      ],
+      "draftPath": "editorial/release-drafts/2026-12-11-gpt-6-3-astra-release-brief.md",
+      "benchmarkCount": 0,
+      "storyCount": 1,
+      "sourceCount": 1
+    },
     {
       "id": "gemini-nano-banana-3",
       "fileSlug": "2026-12-11-nano-banana-3-release-brief",
@@ -673,9 +764,9 @@
       "pricingUpdated": null,
       "tokenPriceCitation": null,
       "summary": "Qwen4 35B A3B is a currently tracked release from Alibaba. A model-level official source is attached, so this can enter source-first editorial review.",
-      "dek": "Alibaba's Qwen4 35B A3B is on the release desk with 1 related story and 0 benchmark signals to review.",
+      "dek": "Alibaba's Qwen4 35B A3B is on the release desk with 1 related story and 4 benchmark signals to review.",
       "whyItMatters": [
-        "Benchmark coverage is still thin, so the first post should separate launch claims from verified performance.",
+        "There are already 4 benchmark signal(s) attached, so we can compare claims against measured results quickly.",
         "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
       ],
       "checklist": [
@@ -687,11 +778,60 @@
       "threadPlan": [
         "Lead with the hook: what Alibaba actually launched with Qwen4 35B A3B, and why it matters now.",
         "Follow with the official facts only: availability, context window, pricing, access level, and any stated positioning against the previous family.",
-        "Be explicit that benchmark and eval coverage is still thin, so the first take should stay launch-first rather than overclaiming performance.",
+        "Add the benchmark and eval slide next so readers can separate launch claims from measured evidence.",
         "Close with early outside reaction and what to watch next, using summaries rather than a bare link dump.",
         "Keep the chronology explicit: this release landed on 4 Dec 2026 and should be framed against the models it is replacing or competing with."
       ],
-      "benchmarkHighlights": [],
+      "benchmarkHighlights": [
+        {
+          "benchmark_id": "gpqa-diamond",
+          "benchmark_name": "GPQA Diamond",
+          "category": "reasoning",
+          "score": 88.00505051,
+          "scale_max": 100,
+          "source": "Epoch AI",
+          "sourceUrl": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FSZGDApfMM5CeyBWBD56CvT.eval",
+          "measuredAt": "2026-12-08T21:46:51.000Z",
+          "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), gpqa_diamond.csv, run SZGDApfMM5CeyBWBD56CvT, Qwen4-35B-A3B_xhigh. Best score across scorers; date is the evaluation start.",
+          "evidenceState": "verified-row"
+        },
+        {
+          "benchmark_id": "frontiermath-tiers-1-3-v2",
+          "benchmark_name": "FrontierMath Tiers 1–3 v2",
+          "category": "reasoning",
+          "score": 49.47368421,
+          "scale_max": 100,
+          "source": "Epoch AI",
+          "sourceUrl": "https://epoch.ai/data/benchmark_data.zip#frontiermath_tiers_1_3_v2.csv/UvPaA6UADaEy2yTxoRSe3h",
+          "measuredAt": "2026-12-10T19:32:01.000Z",
+          "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), frontiermath_tiers_1_3_v2.csv, run UvPaA6UADaEy2yTxoRSe3h, Qwen4-35B-A3B_xhigh. Best score across scorers; date is the evaluation start.",
+          "evidenceState": "verified-row"
+        },
+        {
+          "benchmark_id": "frontiermath-tier-4-v2",
+          "benchmark_name": "FrontierMath Tier 4 v2",
+          "category": "reasoning",
+          "score": 14.63414634,
+          "scale_max": 100,
+          "source": "Epoch AI",
+          "sourceUrl": "https://epoch.ai/data/benchmark_data.zip#frontiermath_tier_4_v2.csv/AqJod9mLwNjcEtXEJjhRev",
+          "measuredAt": "2026-12-10T19:32:01.000Z",
+          "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), frontiermath_tier_4_v2.csv, run AqJod9mLwNjcEtXEJjhRev, Qwen4-35B-A3B_xhigh. Best score across scorers; date is the evaluation start.",
+          "evidenceState": "verified-row"
+        },
+        {
+          "benchmark_id": "simpleqa-verified",
+          "benchmark_name": "SimpleQA Verified",
+          "category": "knowledge",
+          "score": 12.9,
+          "scale_max": 100,
+          "source": "Epoch AI",
+          "sourceUrl": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F7RQ4abX6PfmL9cWTb8YQNV.eval",
+          "measuredAt": "2026-12-08T21:46:51.000Z",
+          "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), simpleqa_verified.csv, run 7RQ4abX6PfmL9cWTb8YQNV, Qwen4-35B-A3B_xhigh. Best score across scorers; date is the evaluation start.",
+          "evidenceState": "verified-row"
+        }
+      ],
       "relatedStories": [
         {
           "title": "Alibaba releases open Qwen4 model with million-token context and local builds",
@@ -708,7 +848,7 @@
         }
       ],
       "draftPath": "editorial/release-drafts/2026-12-04-qwen4-35b-a3b-release-brief.md",
-      "benchmarkCount": 0,
+      "benchmarkCount": 4,
       "storyCount": 1,
       "sourceCount": 2
     },

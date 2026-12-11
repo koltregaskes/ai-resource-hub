@@ -114840,11 +114840,11 @@
     "provider_colour": "#2563eb"
   },
   {
-    "id": 352,
+    "id": 353,
     "model_id": "deepseek-v4-pro",
-    "input_price": 0.614,
-    "output_price": 1.502,
-    "recorded_at": "2026-12-11 18:15:21",
+    "input_price": 0.583,
+    "output_price": 1.523,
+    "recorded_at": "2026-12-11 19:28:02",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "DeepSeek V4 Pro 0423",
     "provider_name": "DeepSeek",
@@ -342155,6 +342155,17 @@
     "provider_colour": "#10a37f"
   },
   {
+    "id": 282,
+    "model_id": "gpt-6.3-astra",
+    "input_price": 8,
+    "output_price": 40,
+    "recorded_at": "2026-12-11 19:28:02",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "GPT-6.3 Astra",
+    "provider_name": "OpenAI",
+    "provider_colour": "#10a37f"
+  },
+  {
     "id": 3737,
     "model_id": "gpt-audio",
     "input_price": 2.5,
@@ -522909,9 +522920,9 @@
   {
     "id": 197,
     "model_id": "nemotron-3.5-lightning",
-    "input_price": 0.025,
-    "output_price": 0.1,
-    "recorded_at": "2026-12-11 07:06:21",
+    "input_price": 0.05,
+    "output_price": 0.16,
+    "recorded_at": "2026-12-11 19:28:02",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "Nemotron 3.5 Lightning",
     "provider_name": "NVIDIA",
@@ -687929,11 +687940,11 @@
     "provider_colour": "#ff6a00"
   },
   {
-    "id": 325,
+    "id": 326,
     "model_id": "qwen3.8-27b",
-    "input_price": 0.06,
-    "output_price": 1.96,
-    "recorded_at": "2026-12-11 18:15:21",
+    "input_price": 0.04,
+    "output_price": 1.35,
+    "recorded_at": "2026-12-11 19:28:02",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "Qwen3.8 27B",
     "provider_name": "Alibaba",

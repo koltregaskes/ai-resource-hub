@@ -8,7 +8,7 @@ These files exist for people who prefer reading GitHub directly. They are rebuil
 
 | Metric | Value |
 | --- | --- |
-| Generated | 11 Dec 2026, 18:15 UTC |
+| Generated | 11 Dec 2026, 19:28 UTC |
 | Providers tracked | 40 |
 | Public models | 221 |
 | Active models | 122 |
@@ -16,12 +16,12 @@ These files exist for people who prefer reading GitHub directly. They are rebuil
 | Preview models | 3 |
 | Benchmarks | 40 |
 | Stories in central routed export | 10 |
-| Release-desk entries | 70 |
+| Release-desk entries | 71 |
 | Configured news sources | 14 |
 | Availability rules | 4 |
-| Latest visible refresh | 11 Dec 2026, 18:15 UTC |
+| Latest visible refresh | 11 Dec 2026, 19:28 UTC |
 | Current evaluated composite leader | Claude Fable 5.2 (94.9) |
-| Latest tracked release | Nano Banana 3 (8 Dec 2026) |
+| Latest tracked release | GPT-6.3 Astra (11 Dec 2026) |
 
 ## Reference Files
 

@@ -1,25 +1,9 @@
 {
-  "generatedAt": "2026-12-11T18:15:23.698Z",
+  "generatedAt": "2026-12-11T19:28:04.356Z",
   "newestMeasuredAt": "2026-12-11T15:00:14.000Z",
   "status": "live",
   "source": "llm-bench (OpenRouter)",
   "rows": [
-    {
-      "modelId": "claude-haiku-5.5",
-      "modelName": "Claude Haiku 5.5",
-      "speed": 338.053619360674,
-      "ttft": 879,
-      "sourceUrl": "https://github.com/Jwrede/llm-bench-data/blob/main/data/2026-12/2026-12-11.jsonl#L200",
-      "measuredAt": "2026-12-11T13:00:01.000Z"
-    },
-    {
-      "modelId": "claude-opus-5.5",
-      "modelName": "Claude Opus 5.5",
-      "speed": 90.59888791955821,
-      "ttft": 1372,
-      "sourceUrl": "https://github.com/Jwrede/llm-bench-data/blob/main/data/2026-12/2026-12-11.jsonl#L199",
-      "measuredAt": "2026-12-11T13:00:01.000Z"
-    },
     {
       "modelId": "claude-sonnet-5.5",
       "modelName": "Claude Sonnet 5.5",
@@ -51,30 +35,6 @@
       "ttft": 1396,
       "sourceUrl": "https://github.com/Jwrede/llm-bench-data/blob/main/data/2026-12/2026-12-11.jsonl#L217",
       "measuredAt": "2026-12-11T14:00:11.000Z"
-    },
-    {
-      "modelId": "gpt-6-luna",
-      "modelName": "GPT-6 Luna",
-      "speed": 268.06887059220554,
-      "ttft": 1056,
-      "sourceUrl": "https://github.com/Jwrede/llm-bench-data/blob/main/data/2026-12/2026-12-11.jsonl#L196",
-      "measuredAt": "2026-12-11T13:00:01.000Z"
-    },
-    {
-      "modelId": "gpt-6.1-sol",
-      "modelName": "GPT-6.1 Sol",
-      "speed": 78.97300630850734,
-      "ttft": 23985,
-      "sourceUrl": "https://github.com/Jwrede/llm-bench-data/blob/main/data/2026-12/2026-12-11.jsonl#L198",
-      "measuredAt": "2026-12-11T13:00:24.000Z"
-    },
-    {
-      "modelId": "gpt-6.2-sol",
-      "modelName": "GPT-6.2 Sol",
-      "speed": 85.66571614583962,
-      "ttft": 1186,
-      "sourceUrl": "https://github.com/Jwrede/llm-bench-data/blob/main/data/2026-12/2026-12-11.jsonl#L197",
-      "measuredAt": "2026-12-11T13:00:01.000Z"
     },
     {
       "modelId": "grok-4.3",
