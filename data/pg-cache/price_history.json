@@ -114842,9 +114842,9 @@
   {
     "id": 352,
     "model_id": "deepseek-v4-pro",
-    "input_price": 0.756,
-    "output_price": 1.579,
-    "recorded_at": "2026-12-11 13:14:50",
+    "input_price": 0.725,
+    "output_price": 1.509,
+    "recorded_at": "2026-12-11 14:11:26",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "DeepSeek V4 Pro 0423",
     "provider_name": "DeepSeek",
@@ -355663,11 +355663,11 @@
     "provider_colour": "#10a37f"
   },
   {
-    "id": 407,
+    "id": 403,
     "model_id": "gpt-oss-20b",
-    "input_price": 0.018,
-    "output_price": 0.09,
-    "recorded_at": "2026-12-11 12:19:50",
+    "input_price": 0.03,
+    "output_price": 0.13,
+    "recorded_at": "2026-12-11 14:11:26",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "gpt-oss-20b",
     "provider_name": "OpenAI",
