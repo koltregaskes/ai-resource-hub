@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T05:01:37.439Z",
+  "generatedAt": "2026-12-12T06:03:56.287Z",
   "newestMeasuredAt": "2026-12-12T02:00:22.000Z",
   "status": "live",
   "source": "llm-bench (OpenRouter)",
@@ -11,14 +11,6 @@
       "ttft": 907,
       "sourceUrl": "https://github.com/Jwrede/llm-bench-data/blob/main/data/2026-12/2026-12-12.jsonl#L42",
       "measuredAt": "2026-12-12T02:00:21.000Z"
-    },
-    {
-      "modelId": "deepseek-v4.1-flash",
-      "modelName": "DeepSeek V4.1 Flash",
-      "speed": 55.70875200478122,
-      "ttft": 474,
-      "sourceUrl": "https://github.com/Jwrede/llm-bench-data/blob/main/data/2026-12/2026-12-12.jsonl#L11",
-      "measuredAt": "2026-12-12T00:00:21.000Z"
     },
     {
       "modelId": "grok-4.3",
