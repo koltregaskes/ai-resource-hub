@@ -1,5 +1,6 @@
 import type { getFrontierData } from '../data/frontier-data';
-import { CARD_HEIGHT, CARD_WIDTH, frontierCard } from '../lib/frontier-card';
+import { frontierCard } from '../lib/frontier-card';
+import { downloadCardPng } from './download-card-png';
 import {
   formatDate, getLeaders, getPoints, monthlyCost, plotScales, usd,
   type FrontierMode, type FrontierModel, type FrontierPoint, type WeightFilter,
@@ -306,19 +307,7 @@ async function downloadCard() {
   downloadStatus.hidden = false;
   downloadStatus.textContent = 'Preparing PNG…';
   try {
-    const image = new Image();
-    image.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(markup)}`;
-    await image.decode();
-    const canvas = document.createElement('canvas');
-    canvas.width = CARD_WIDTH;
-    canvas.height = CARD_HEIGHT;
-    const context = canvas.getContext('2d');
-    if (!context) throw new Error('Canvas unavailable');
-    context.drawImage(image, 0, 0);
-    const anchor = document.createElement('a');
-    anchor.href = canvas.toDataURL('image/png');
-    anchor.download = `airh-frontier-${mode}-${snapshot}.png`;
-    anchor.click();
+    await downloadCardPng(markup, `airh-frontier-${mode}-${snapshot}.png`);
     downloadStatus.textContent = 'PNG ready.';
   } catch {
     downloadStatus.textContent = 'The PNG could not be generated. Try downloading it again.';

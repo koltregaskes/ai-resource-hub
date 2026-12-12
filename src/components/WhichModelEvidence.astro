@@ -1,0 +1,28 @@
+---
+import { formatDate } from '../lib/frontier';
+import { evidenceTier, scoreLabel, type RouterBenchmark, type RouterResult } from '../lib/which-model';
+
+interface Props {
+  result: RouterResult;
+  benchmark: RouterBenchmark;
+  showModel?: boolean;
+}
+
+const { result, benchmark, showModel = false } = Astro.props;
+const variant = /, run [\w-]+, ([\w.-]+)(?:\. Best score|\.$)/.exec(result.note)?.[1];
+---
+<div class="router-evidence">
+  <div class="router-line">
+    <strong>{showModel ? result.model.name : benchmark.name}</strong>
+    <span>{scoreLabel(result, benchmark)}</span>
+  </div>
+  <p>
+    <span class:list={['router-tier', { 'router-tier-verified': result.independent }]}>{evidenceTier(result)}</span>
+    <a href={result.url}>{result.source} result</a>
+    <time datetime={result.date}>{formatDate(result.date.slice(0, 10))}</time>
+  </p>
+  {variant && <p class="router-variant">Run configuration <code>{variant}</code></p>}
+  {result.note && <p class="router-note">{result.note}
+    {result.independent && <Fragment> <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0 licence</a></Fragment>}
+  </p>}
+</div>
