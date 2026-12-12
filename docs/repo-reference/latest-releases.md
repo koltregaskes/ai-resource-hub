@@ -1,6 +1,6 @@
 # Latest Releases Snapshot
 
-Generated: 11 Dec 2026, 23:16 UTC
+Generated: 12 Dec 2026, 00:07 UTC
 
 This is the current release-desk view of the newest tracked launches. It is intended for quick repo-side review before editorial work or data promotion.
 
@@ -8,13 +8,13 @@ This is the current release-desk view of the newest tracked launches. It is inte
 
 | Date | Model | Provider | Status | Priority | Editor state | Benchmarks | Stories | Official |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 11 Dec 2026 | GPT-6.3 Astra | OpenAI | tracking | high | needs research | 0 | 0 | [official](https://openai.com/index/introducing-gpt-6-3-astra) |
+| 11 Dec 2026 | GPT-6.3 Astra | OpenAI | tracking | high | ready for editor | 1 | 0 | [official](https://openai.com/index/introducing-gpt-6-3-astra) |
 | 8 Dec 2026 | Nano Banana 3 | Google | tracking | high | watch only | 0 | 0 | n/a |
 | 4 Dec 2026 | Qwen4 35B A3B | Alibaba | tracking | high | ready for editor | 4 | 1 | [official](https://github.com/QwenLM/Qwen4) |
 | 3 Dec 2026 | MiniMax M4 | MiniMax | tracking | high | ready for editor | 2 | 0 | [official](https://platform.minimax.io/docs/release-notes/models) |
 | 1 Dec 2026 | Amazon Ergo | Amazon | tracking | high | needs research | 0 | 0 | [official](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html) |
 | 23 Nov 2026 | GLM 5.4 | Zhipu AI | tracking | high | ready for editor | 5 | 0 | [official](https://z.ai/blog/glm-5.4) |
-| 20 Nov 2026 | Pixtral Large 2502 | Mistral | tracking | high | watch only | 0 | 0 | n/a |
+| 20 Nov 2026 | Pixtral Large 2502 | Mistral | tracking | watch | watch only | 0 | 0 | n/a |
 | 18 Nov 2026 | Gemini 4 Neon | Google | tracking | watch | ready for editor | 5 | 0 | [official](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/) |
 | 17 Nov 2026 | GPT-6.2 Astra | OpenAI | tracking | watch | ready for editor | 5 | 1 | [official](https://openai.com/index/introducing-gpt-6-2-astra-sol/) |
 | 17 Nov 2026 | GPT-6.2 Astra Pro | OpenAI | tracking | watch | watch only | 1 | 1 | n/a |

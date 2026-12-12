@@ -3861,6 +3861,15 @@
     "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, GPT-6.2 Sol. Date is the published scoring run, which may regrade saved responses."
   },
   {
+    "modelId": "gpt-6.3-astra",
+    "benchmarkId": "ship-sense",
+    "score": 94.09746167810682,
+    "source": "Ship Sense",
+    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/gpt-6.3-astra",
+    "measuredAt": "2026-12-03T00:00:00.000Z",
+    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, GPT-6.3 Astra. Date is the published scoring run, which may regrade saved responses."
+  },
+  {
     "modelId": "grok-4.3",
     "benchmarkId": "ship-sense",
     "score": 72.5838901242127,
