@@ -269230,7 +269230,7 @@
     "model_name": "DeepSeek V3 0324"
   },
   {
-    "id": 2,
+    "id": 1,
     "model_id": "deepseek-v4-flash-0731",
     "speed": 135,
     "ttft": 907,
@@ -269550,7 +269550,7 @@
     "model_name": "DeepSeek V4 Flash 0731"
   },
   {
-    "id": 3,
+    "id": 2,
     "model_id": "deepseek-v4.1-flash",
     "speed": 56,
     "ttft": 474,
@@ -806980,7 +806980,7 @@
     "model_name": "Grok 4"
   },
   {
-    "id": 6,
+    "id": 3,
     "model_id": "grok-4.3",
     "speed": 1191,
     "ttft": 2144,
@@ -807670,7 +807670,7 @@
     "model_name": "Grok 4.3"
   },
   {
-    "id": 7,
+    "id": 4,
     "model_id": "grok-4.5",
     "speed": 222,
     "ttft": 979,
@@ -808360,7 +808360,7 @@
     "model_name": "Grok 4.5"
   },
   {
-    "id": 8,
+    "id": 5,
     "model_id": "grok-4.7",
     "speed": 410,
     "ttft": 951,
