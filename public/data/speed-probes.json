@@ -1,40 +1,7 @@
 {
-  "generatedAt": "2026-12-12T07:01:04.359Z",
-  "newestMeasuredAt": "2026-12-12T02:00:22.000Z",
-  "status": "live",
+  "generatedAt": "2026-12-12T08:18:25.986Z",
+  "newestMeasuredAt": null,
+  "status": "error",
   "source": "llm-bench (OpenRouter)",
-  "rows": [
-    {
-      "modelId": "deepseek-v4-flash-0731",
-      "modelName": "DeepSeek V4 Flash 0731",
-      "speed": 134.94531631188892,
-      "ttft": 907,
-      "sourceUrl": "https://github.com/Jwrede/llm-bench-data/blob/main/data/2026-12/2026-12-12.jsonl#L42",
-      "measuredAt": "2026-12-12T02:00:21.000Z"
-    },
-    {
-      "modelId": "grok-4.3",
-      "modelName": "Grok 4.3",
-      "speed": 1190.5747163231458,
-      "ttft": 2144,
-      "sourceUrl": "https://github.com/Jwrede/llm-bench-data/blob/main/data/2026-12/2026-12-12.jsonl#L45",
-      "measuredAt": "2026-12-12T02:00:22.000Z"
-    },
-    {
-      "modelId": "grok-4.5",
-      "modelName": "Grok 4.5",
-      "speed": 222.0877927897019,
-      "ttft": 979,
-      "sourceUrl": "https://github.com/Jwrede/llm-bench-data/blob/main/data/2026-12/2026-12-12.jsonl#L44",
-      "measuredAt": "2026-12-12T02:00:21.000Z"
-    },
-    {
-      "modelId": "grok-4.7",
-      "modelName": "Grok 4.7",
-      "speed": 409.9591242511493,
-      "ttft": 951,
-      "sourceUrl": "https://github.com/Jwrede/llm-bench-data/blob/main/data/2026-12/2026-12-12.jsonl#L43",
-      "measuredAt": "2026-12-12T02:00:21.000Z"
-    }
-  ]
+  "rows": []
 }
