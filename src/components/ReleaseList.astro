@@ -12,7 +12,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 <ul class="space-y-2 text-sm">
   {releases.map(release => (
     <li class="break-words">
-      <a href={`${base}models/${release.id}/`} class="font-semibold text-(--color-accent) hover:underline">{release.modelName}</a>
+      <a href={`${base}models/${release.id}/`} class="inline-flex min-h-6 items-center font-semibold text-(--color-accent) hover:underline">{release.modelName}</a>
       {showProvider && <span> · {release.providerName}</span>}
       <span class="block text-xs text-(--color-text-secondary)">
         {release.officialUrl ? (

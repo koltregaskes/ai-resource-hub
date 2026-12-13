@@ -759,7 +759,8 @@ export function getDataPulse(basePath = '/', { currentCompositesOnly = false } =
       id: 'jobs',
       label: 'Jobs market',
       note: `${jobsOverview.total_open_roles.toLocaleString('en-GB')} live roles across tracked company boards.`,
-      updatedAt: jobsOverview.latest_snapshot_date ? normaliseDateTime(jobsOverview.latest_snapshot_date) : null,
+      // A date-only snapshot stays date-only: padding it to 12:00 UTC put a future time on the page before noon.
+      updatedAt: jobsOverview.latest_snapshot_date?.trim() || null,
       href: `${basePath}jobs/`,
     },
     {
@@ -847,7 +848,10 @@ function jobsActivities(basePath: string, jobsOverview: JobsOverview): ActivityE
   return [
     {
       id: `jobs-${jobsOverview.latest_snapshot_date}`,
-      date: normaliseDateTime(jobsOverview.latest_snapshot_date) ?? new Date(0).toISOString(),
+      // Snapshots store a day only. Count from the start of that day so the ticker never shows a future time before noon.
+      date: /^\d{4}-\d{2}-\d{2}$/.test(jobsOverview.latest_snapshot_date.trim())
+        ? `${jobsOverview.latest_snapshot_date.trim()}T00:00:00Z`
+        : normaliseDateTime(jobsOverview.latest_snapshot_date) ?? new Date(0).toISOString(),
       category: 'jobs',
       title: 'Jobs market snapshot refreshed',
       detail: `${jobsOverview.total_open_roles.toLocaleString('en-GB')} open roles across ${jobsOverview.tracked_companies} tracked companies.`,
