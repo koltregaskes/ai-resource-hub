@@ -1,6 +1,6 @@
 # Refresh Matrix
 
-Generated: 13 Dec 2026, 00:02 UTC
+Generated: 13 Dec 2026, 00:58 UTC
 
 This mirrors the public updates page in a repo-readable format so contributors can see what is automated, what is mixed, and where manual review still exists.
 
@@ -12,9 +12,9 @@ This mirrors the public updates page in a repo-readable format so contributors c
 | Regional availability | Manual review with official-source refresh | Mixed | 05 Dec 2026, 23:57 UTC |
 | Models and releases | Hourly automated refresh | Mixed | 05 Nov 2026, 12:00 UTC |
 | Benchmarks and evals | Hourly collection attempts; measurement dates vary | Automated | 12 Dec 2026, 16:38 UTC |
-| Pricing and value | Hourly automated refresh | Automated | 13 Dec 2026, 00:01 UTC |
+| Pricing and value | Hourly automated refresh | Automated | 13 Dec 2026, 00:58 UTC |
 | News and release watch | After each central news export | Mixed | 05 Dec 2026, 18:51 UTC |
-| Provider status | Hourly automated refresh | Automated | 13 Dec 2026, 00:01 UTC |
+| Provider status | Hourly automated refresh | Automated | 13 Dec 2026, 00:58 UTC |
 | Guides and learning | Manual editorial review | Manual | Not yet tracked |
 
 ## AI milestones
@@ -98,7 +98,7 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 - Cadence: Hourly automated refresh
 - Automation: Automated
-- Last refreshed: 13 Dec 2026, 00:01 UTC
+- Last refreshed: 13 Dec 2026, 00:58 UTC
 - Category route: `/compare/llm/`
 
 
@@ -110,7 +110,7 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 ### Last Visible Updates
 
-- 13 Dec 2026, 00:01 UTC: OpenRouter pricing refresh - Pulled live routed endpoint pricing and model discovery data. (`/compare/llm/`)
+- 13 Dec 2026, 00:58 UTC: OpenRouter pricing refresh - Pulled live routed endpoint pricing and model discovery data. (`/compare/llm/`)
 
 ## News and release watch
 
@@ -135,7 +135,7 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 - Cadence: Hourly automated refresh
 - Automation: Automated
-- Last refreshed: 13 Dec 2026, 00:01 UTC
+- Last refreshed: 13 Dec 2026, 00:58 UTC
 - Category route: `/status/`
 
 
@@ -146,9 +146,9 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 ### Last Visible Updates
 
-- 13 Dec 2026, 00:01 UTC: Fireworks AI - Partial outage ([source](https://status.fireworks.ai))
-- 13 Dec 2026, 00:01 UTC: Anthropic - All Systems Operational ([source](https://status.claude.com))
-- 13 Dec 2026, 00:01 UTC: Cohere - All systems operational ([source](https://status.cohere.io))
+- 13 Dec 2026, 00:58 UTC: Fireworks AI - Partial outage ([source](https://status.fireworks.ai))
+- 13 Dec 2026, 00:58 UTC: Anthropic - All Systems Operational ([source](https://status.claude.com))
+- 13 Dec 2026, 00:58 UTC: Cohere - All systems operational ([source](https://status.cohere.io))
 
 ## Guides and learning
 
