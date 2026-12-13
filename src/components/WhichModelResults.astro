@@ -1,0 +1,68 @@
+---
+import { formatDate } from '../lib/frontier';
+import { blendedLabel, evidenceTier, scoreLabel, type TaskRanking } from '../lib/which-model';
+import Evidence from './WhichModelEvidence.astro';
+
+interface Props { ranking: TaskRanking }
+const { ranking } = Astro.props;
+const { rankings, benchmarks, populated } = ranking;
+const withResults = benchmarks.filter(({ count }) => count > 0);
+const withoutResults = benchmarks.filter(({ count }) => count === 0);
+---
+<div class="router-grid">
+  <section aria-label="Ranked models">
+    <h3>Model shortlist</h3>
+    {rankings.length > 0 ? (
+      <ol class="router-ranked">
+        {rankings.slice(0, 5).map(({ model, best, evidence, independent }, position) => (
+          <li class="router-model">
+            <div class="router-line">
+              <div>
+                <span class="router-position">#{rankings.findIndex((entry) => entry.best.result.independent === best.result.independent && entry.best.normalised === best.normalised && entry.independent === independent) + 1}</span>
+                <strong>{model.name}</strong>
+                <p>{model.provider}{model.open ? ' · Open weights' : ''}</p>
+              </div>
+              <div class="router-index">
+                <strong>{scoreLabel(best.result, best.benchmark)}</strong>
+                <small>Best result</small>
+              </div>
+            </div>
+            <p>
+              <strong>{best.benchmark.name}</strong>
+              <span class:list={['router-tier', { 'router-tier-verified': best.result.independent }]}>{evidenceTier(best.result)}</span>
+            </p>
+            <meter min="0" max="100" value={best.normalised} aria-label={`${model.name} normalised ${best.benchmark.name} score`}></meter>
+            <p>{evidence.length} of {populated} scored tests · {independent} independent
+              {evidence.length > independent && ` · ${evidence.length - independent} vendor reported`}</p>
+            {model.price ? (
+              <p title={`Cached rate from ${model.price.source}, ${formatDate(model.price.date)}`}>
+                <strong>{blendedLabel(model.price)}</strong> blended · {model.price.source}
+                <small> · {formatDate(model.price.date)}</small>
+              </p>
+            ) : <p>Blended API rate unavailable</p>}
+            <details open={position === 0} class="router-receipts">
+              <summary>Run details for {model.name}</summary>
+              {evidence.map(({ benchmark, result }) => <Evidence {benchmark} {result} />)}
+            </details>
+          </li>
+        ))}
+      </ol>
+    ) : <p class="router-empty">This selection has no eligible results. Try another task or choose All models.</p>}
+  </section>
+  <section aria-label="Per-benchmark leaders">
+    <h3>Benchmark leaders</h3>
+    {withResults.length > 0 && <ul class="router-tests">
+      {withResults.map(({ benchmark, leaders, count }) => (
+        <li>
+          <h4>{benchmark.name}</h4>
+          <p>{count === 1 ? 'Only one eligible result' : `${count} eligible models`}{leaders.length > 1 && ` · ${leaders.length} tied leaders`}</p>
+          {leaders.map((result) => <Evidence {benchmark} {result} showModel />)}
+        </li>
+      ))}
+    </ul>}
+    {withoutResults.length > 0 && <div class="router-gaps">
+      <h4>Benchmarks with no eligible scores</h4>
+      <ul>{withoutResults.map(({ benchmark }) => <li>{benchmark.name}</li>)}</ul>
+    </div>}
+  </section>
+</div>

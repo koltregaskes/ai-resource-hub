@@ -1,0 +1,43 @@
+.router-tasks, .router-filters { flex-wrap: wrap; }
+.router-tasks { margin-top: 1rem; }
+#which-model .frontier-toggle label { border-radius: 999px; padding-inline: .85rem; }
+.router-controls { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem; margin-top: 1rem; }
+.router-filters legend { margin-bottom: .45rem; font-size: .85rem; font-weight: 700; }
+#which-model .router-export { background: var(--front-accent); border-color: var(--front-accent); color: #21140d; font-weight: 750; }
+#router-export-status:empty { display: none; }
+#which-model .router-coverage { color: var(--front-accent); font-size: .88rem; }
+.router-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(1rem, 2vw, 1.65rem); margin-top: 1.2rem; }
+.router-grid h3 { margin-bottom: .65rem; }
+.router-grid :is(ol, ul) { list-style: none; }
+.router-ranked, .router-tests { display: grid; gap: .6rem; padding: 0; }
+.router-model, .router-tests > li, .router-gaps, #which-model .router-empty { background: var(--front-plot); border: 1px solid var(--front-line); border-radius: 12px; padding: .85rem; overflow-wrap: anywhere; }
+.router-ranked > li:first-child { border-color: var(--front-accent); }
+.router-line { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; }
+.router-position { color: var(--front-accent); font: 700 .8rem var(--font-mono); margin-right: .3rem; }
+.router-index { text-align: right; flex: none; }
+.router-index strong { display: block; font: 700 1.3rem var(--font-mono); color: var(--front-accent); }
+.router-index small { font-size: .7rem; }
+.router-model meter { display: block; width: 100%; margin-top: .35rem; height: .65rem; background: none; }
+.router-model meter::-webkit-meter-bar { background: #45362e; border: 0; border-radius: 9px; }
+.router-model meter::-webkit-meter-optimum-value { background: var(--front-accent); border-radius: 9px; }
+.router-model meter::-moz-meter-bar { background: var(--front-accent); border-radius: 9px; }
+.router-grid p { font-size: .87rem; }
+.router-receipts { margin-top: .7rem; font-size: .88rem; }
+.router-evidence { padding-top: .55rem; margin-top: .55rem; border-top: 1px solid var(--front-line); }
+.router-evidence .router-line > span { flex: none; color: var(--front-accent); font: 700 .88rem var(--font-mono); }
+.router-evidence :is(time, a) { margin-right: .35rem; }
+.router-tier { display: inline-block; padding: .08rem .4rem; margin-right: .3rem; margin-bottom: .2rem; border: 1px solid #947d94; border-radius: 5px; color: #efc8ed; font-size: .72rem; font-weight: 700; }
+.router-tier-verified { color: #aee8c7; border-color: #668c76; }
+.router-variant code { color: var(--front-ink); font: .82rem var(--font-mono); }
+#which-model .router-note { font-size: .8rem; }
+.router-gaps { margin-top: .65rem; }
+.router-gaps ul { display: flex; gap: .1rem .75rem; flex-wrap: wrap; margin-top: .35rem; color: var(--front-muted); font-size: .84rem; padding: 0; }
+.router-transparency dl { max-width: 34rem; margin: .7rem 0; }
+.router-transparency dl div { display: flex; gap: 1rem; justify-content: space-between; padding: .35rem 0; border-bottom: 1px solid var(--front-line); }
+.router-transparency dd { white-space: nowrap; color: var(--front-accent); }
+@media (max-width: 760px) {
+  .router-grid { grid-template-columns: minmax(0, 1fr); }
+  .router-tasks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #which-model .frontier-toggle label { font-size: .83rem; padding-inline: .55rem; gap: .35rem; }
+  #which-model .router-export { width: 100%; }
+}

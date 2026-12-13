@@ -1,0 +1,98 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Results from '../components/WhichModelResults.astro';
+import { getWhichModelData } from '../data/which-model-data';
+import { formatDate } from '../lib/frontier';
+import { modelFilters, rankTask, scoreLabel } from '../lib/which-model';
+import '../styles/frontier.css';
+import '../styles/which-model.css';
+
+const { tasks, excluded, excludedCount, latest } = getWhichModelData();
+const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
+const panels = tasks.flatMap((task) => modelFilters.map((filter) => ({
+  task, filter, ranking: rankTask(task, filter.id),
+})));
+const initial = panels[0];
+---
+<BaseLayout title="Which Model? · Objective Task Router — The AI Resource Hub"
+  description="Find AI models for coding, reasoning, factual answers, tool use and vision using objective benchmarks with linked sources and run configurations.">
+  <div id="which-model" class="frontier-page" data-latest={latest.slice(0, 10)}>
+    <header class="frontier-intro">
+      <div>
+        <p class="frontier-kicker">Objective task router</p>
+        <h1>Which model?</h1>
+        <p>Find a model for the task in front of you. Check the benchmark, run configuration and API rate before you choose.</p>
+      </div>
+      {latest && <div class="frontier-snapshot">
+        <span>Latest eligible result</span>
+        <time datetime={latest}>{formatDate(latest.slice(0, 10))}</time>
+      </div>}
+    </header>
+
+    <section class="frontier-panel router-selection" aria-labelledby="router-task-title">
+      <h2 id="router-task-title">What are you working on?</h2>
+      <fieldset class="frontier-toggle router-tasks">
+        <legend class="sr-only">Task</legend>
+        {tasks.map(({ id, name }, i) => (
+          <label><input type="radio" name="router-task" value={id} checked={i === 0} disabled />{name}</label>
+        ))}
+      </fieldset>
+      <div class="router-controls">
+        <fieldset class="frontier-toggle router-filters">
+          <legend>Budget / Open-Weight Filter</legend>
+          {modelFilters.map(({ id, label }, i) => (
+            <label><input type="radio" name="router-filter" value={id} checked={i === 0} disabled />{label}</label>
+          ))}
+        </fieldset>
+        <button class="router-export" id="router-export" type="button" disabled>Export 1600×900 Share Card (PNG)</button>
+      </div>
+      <p id="router-export-status" role="status"></p>
+      <noscript><p>Enable JavaScript to switch tasks, apply filters and export a share card.</p></noscript>
+    </section>
+
+    <section class="frontier-panel" aria-labelledby="router-results-title">
+      <div class="router-heading">
+        <h2 id="router-results-title">{initial.task.name}</h2>
+        <p id="router-description">{initial.task.description}</p>
+        <p class="router-coverage" id="router-coverage" role="status">
+          {initial.ranking.populated} of {initial.task.benchmarks.length} benchmarks with eligible scores · {initial.ranking.rankings.length} models
+        </p>
+      </div>
+      <div id="router-results"><Results ranking={initial.ranking} /></div>
+      <details class="frontier-method">
+        <summary>How the ranking and price work</summary>
+        <p>The shortlist ranks models by their strongest independent result, normalised to a 100-point scale. Models with vendor reports alone follow, ordered by their strongest reported result. More independent tests break ties. Each row names the benchmark and shows coverage, since a high score on one test says little about performance on another.</p>
+        <p>We keep one result per model and test, preferring a licensed independent run, then the newest result within that evidence tier. Benchmark leaders show the highest eligible independent result when available and the highest reviewed vendor result otherwise. Run configurations and prompts can differ. Follow each result link for the setup and its limitations.</p>
+        <p>The Hub selects and normalises scores from cached results for the shortlist. Independent sources include <a href="https://epoch.ai/benchmarks/use-this-data">Epoch AI Capabilities &amp; benchmarking</a> and <a href="https://benchmarks.duellab.org/methodology">DuelLab GameBench 2</a>, both credited under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+        <p>Blended USD per million tokens uses 80% input and 20% output at the cached API rates shown. The result can vary by host, token mix and pricing tier. Open weights describe model availability. Running or hosting those weights can still cost money.</p>
+      </details>
+    </section>
+
+    <details class="frontier-panel router-transparency">
+      <summary>Why we stripped out LM Arena · {excludedCount} cached scores excluded</summary>
+      <p>Preference votes and judge ratings answer a different question from benchmark tasks with a defined answer or success condition. This router uses scored task outcomes. These are the rows in the two source caches that were removed before ranking:</p>
+      <dl>
+        {excluded.map(({ name, count }) => <div><dt>{name}</dt><dd>{count} rows</dd></div>)}
+      </dl>
+      <p>Only dated, source-backed results admitted by the Hub’s evidence policy can appear. <a href={`${base}frontier/`}>Compare intelligence and API cost in the Frontier Matrix</a>.</p>
+    </details>
+
+    {panels.map(({ task, filter, ranking }) => (
+      <template id={`router-${task.id}-${filter.id}`}
+        data-task={task.name}
+        data-description={task.description}
+        data-coverage={`${ranking.populated} of ${task.benchmarks.length} benchmarks with eligible scores · ${ranking.rankings.length} models`}
+        data-card={JSON.stringify(ranking.rankings.slice(0, 5).map((entry) => ({
+          title: `${scoreLabel(entry.best.result, entry.best.benchmark)} · ${entry.best.benchmark.name}`,
+          model: entry.model.name,
+          detail: `${entry.best.result.source} · ${entry.evidence.length} of ${ranking.populated} scored tests`,
+        })))}>
+        <Results {ranking} />
+      </template>
+    ))}
+  </div>
+</BaseLayout>
+
+<script>
+  import '../scripts/which-model-ui';
+</script>

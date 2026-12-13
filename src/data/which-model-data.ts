@@ -1,0 +1,129 @@
+import { readFileSync } from 'node:fs';
+import { findVerifiedBenchmarkScoreEvidence, type VerifiedBenchmarkScoreEvidence } from '../../scripts/benchmark-score-evidence';
+import { getAllBenchmarkScores, getBenchmarks, getModels } from '../db/pg-cache';
+import { assessBenchmarkProvenance } from './benchmark-provenance';
+import { isPubliclyVerifiedModel } from './model-verification';
+import { isBlockedSource } from './source-policy';
+import { VALUE_MINIMUM_SCORE, VALUE_PRICE_CEILING, type RouterBenchmark, type RouterModel, type RouterResult, type RouterTask } from '../lib/which-model';
+
+const taskDefinitions = [
+  {
+    id: 'software', name: 'Software Engineering',
+    description: 'Repository fixes, coding challenges and hands-on software tasks.',
+    tests: ['swe-bench-verified', 'aider-polyglot', 'livecodebench', 'bigcodebench', 'bfcl', 'duellab-gamebench-2'],
+  },
+  {
+    id: 'reasoning', name: 'Hard Reasoning & Math',
+    description: 'Graduate-level science questions, competition maths and research problems.',
+    tests: ['gpqa-diamond', 'frontiermath-tiers-1-3-v2', 'frontiermath-tier-4-v2', 'aime-2025', 'humanitys-last-exam', 'livebench', 'ebr-bench'],
+  },
+  {
+    id: 'factual', name: 'Factual Grounding & Citations',
+    description: 'Factual accuracy and domain question answering. Check each test to see what it measures, including whether it scores citations.',
+    tests: ['simpleqa-verified', 'simpleqa', 'mmlu-pro', 'finqa', 'financebench', 'medqa', 'legalbench'],
+  },
+  {
+    id: 'agents', name: 'Agentic Tool Use',
+    description: 'Function calls, web tasks and precise instruction following.',
+    tests: ['gaia', 'tau-bench', 'webarena', 'bfcl', 'ifeval'],
+  },
+  {
+    id: 'vision', name: 'Multimodal & Vision',
+    description: 'Reasoning over images, diagrams and visual maths problems.',
+    tests: ['mmmu-pro', 'mmmu', 'mathvista'],
+  },
+];
+
+const excludedTests = [
+  { id: 'chatbot-arena-elo', name: 'Chatbot Arena Elo (LM Arena)' },
+  { id: 'arena-hard', name: 'Arena-Hard' },
+  { id: 'mt-bench', name: 'MT-Bench' },
+  { id: 'wildbench-creative', name: 'WildBench Creative' },
+  { id: 'creative-writing-bench', name: 'Creative Writing Bench' },
+];
+
+function independentSource(row: VerifiedBenchmarkScoreEvidence, url: URL) {
+  return (row.source === 'Epoch AI' && ['epoch.ai', 'logs.epoch.ai'].includes(url.hostname))
+    || (row.source === 'DuelLab' && url.hostname === 'benchmarks.duellab.org');
+}
+
+function cachedPrice(row: ReturnType<typeof getModels>[number], now: Date): RouterModel['price'] {
+  const { input_price: input, output_price: output, pricing_source: source, pricing_updated: updated } = row;
+  const date = updated?.slice(0, 10);
+  if (!row.api_available || input == null || output == null || ![input, output].every(Number.isFinite)
+    || input < 0 || output < 0 || input + output === 0 || !source || !date
+    || !Number.isFinite(Date.parse(date)) || date > now.toISOString().slice(0, 10) || isBlockedSource(source)) return null;
+  return { blended: (4 * input + output) / 5, source, date };
+}
+
+export function getWhichModelData(now = new Date()) {
+  const raw = getAllBenchmarkScores();
+  const collected = JSON.parse(readFileSync('data/pg-cache/benchmark_live_evidence.json', 'utf8')) as VerifiedBenchmarkScoreEvidence[];
+  const ids = new Set(taskDefinitions.flatMap(({ tests }) => tests));
+  const excluded = excludedTests.map((test) => ({
+    ...test,
+    count: raw.filter((row) => row.benchmark_id === test.id).length
+      + collected.filter((row) => row.benchmarkId === test.id).length,
+  }));
+  const definitions = new Map(getBenchmarks().filter(({ id }) => ids.has(id)).map((row) => [row.id, row]));
+  const catalogue = new Map(getModels()
+    .filter((row) => row.category === 'llm' && isPubliclyVerifiedModel(row))
+    .map((row) => [row.id, row]));
+  const results = new Map<string, Map<string, RouterResult>>();
+
+  function admit(row: VerifiedBenchmarkScoreEvidence, collectedRow: boolean) {
+    const benchmark = definitions.get(row.benchmarkId);
+    const model = catalogue.get(row.modelId);
+    if (!benchmark || !model || !Number.isFinite(row.score) || benchmark.scale_max <= benchmark.scale_min
+      || row.score < benchmark.scale_min || row.score > benchmark.scale_max
+      || isBlockedSource(row.source, row.sourceUrl)) return;
+    const proof = assessBenchmarkProvenance({
+      benchmark_id: row.benchmarkId, source_url: row.sourceUrl, measured_at: row.measuredAt,
+    }, benchmark, { now });
+    if (!proof.rankable || !proof.effectiveSourceUrl?.startsWith('https://')) return;
+    const independent = independentSource(row, new URL(proof.effectiveSourceUrl));
+    if (independent) {
+      if (!row.evidenceNote.includes('CC BY 4.0')) return;
+    } else if (collectedRow || (row.source !== model.provider_name && row.source !== `${model.provider_name} evaluation`)) {
+      return;
+    }
+
+    const byModel = results.get(benchmark.id) ?? new Map<string, RouterResult>();
+    const previous = byModel.get(model.id);
+    if (previous && (Number(previous.independent) > Number(independent)
+      || (previous.independent === independent && previous.date >= row.measuredAt))) return;
+    byModel.set(model.id, {
+      model: { id: model.id, name: model.name, provider: model.provider_name, open: [true, 1].includes(model.open_source), price: cachedPrice(model, now) },
+      score: row.score, source: row.source, url: proof.effectiveSourceUrl,
+      date: row.measuredAt, note: row.evidenceNote, independent,
+    });
+    results.set(benchmark.id, byModel);
+  }
+
+  for (const row of collected) admit(row, true);
+  for (const row of raw) {
+    if (!ids.has(row.benchmark_id)) continue;
+    const evidence = findVerifiedBenchmarkScoreEvidence(row);
+    if (evidence) admit(evidence, false);
+  }
+
+  function benchmarkFor(id: string): RouterBenchmark {
+    const definition = definitions.get(id);
+    return {
+      id, name: definition?.name ?? id,
+      min: definition?.scale_min ?? 0, max: definition?.scale_max ?? 100,
+      higher: Boolean(definition?.higher_is_better),
+      results: [...(results.get(id)?.values() ?? [])],
+    };
+  }
+  const tasks: RouterTask[] = taskDefinitions.map(({ tests, ...task }) => ({ ...task, benchmarks: tests.map(benchmarkFor) }));
+  tasks.push({
+    id: 'value', name: 'Value & Open-Weight Picks',
+    description: `Independent results across the task benchmarks. Open-weight models qualify with a verified result. Other models need a score of at least ${VALUE_MINIMUM_SCORE}/100 and a cached blended API rate of $${VALUE_PRICE_CEILING}/1M or less.`,
+    benchmarks: [...ids].map(benchmarkFor),
+  });
+
+  const admitted = [...results.values()].flatMap((rows) => [...rows.values()]);
+  const latest = admitted.reduce((date, row) => row.date > date ? row.date : date, '');
+  return { tasks, excluded, excludedCount: excluded.reduce((total, row) => total + row.count, 0), latest };
+}
