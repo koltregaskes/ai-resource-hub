@@ -506649,6 +506649,17 @@
     "provider_colour": "#0a66ff"
   },
   {
+    "id": 329,
+    "model_id": "muse-glimmer-30b",
+    "input_price": 0.13,
+    "output_price": 0.9,
+    "recorded_at": "2026-12-13 21:00:12",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "Muse Glimmer 30B",
+    "provider_name": "Meta",
+    "provider_colour": "#0a66ff"
+  },
+  {
     "id": 250,
     "model_id": "muse-spark-1.1",
     "input_price": 1.25,
@@ -523066,6 +523077,17 @@
     "input_price": 0.05,
     "output_price": 0.16,
     "recorded_at": "2026-12-11 19:28:02",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "Nemotron 3.5 Lightning",
+    "provider_name": "NVIDIA",
+    "provider_colour": "#76b900"
+  },
+  {
+    "id": 197,
+    "model_id": "nemotron-3.5-lightning",
+    "input_price": 0.02,
+    "output_price": 0.09,
+    "recorded_at": "2026-12-13 21:00:12",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "Nemotron 3.5 Lightning",
     "provider_name": "NVIDIA",
@@ -688173,9 +688195,9 @@
   {
     "id": 326,
     "model_id": "qwen3.8-27b",
-    "input_price": 0.04,
-    "output_price": 1.35,
-    "recorded_at": "2026-12-13 19:37:07",
+    "input_price": 0.06,
+    "output_price": 1.96,
+    "recorded_at": "2026-12-13 21:00:12",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "Qwen3.8 27B",
     "provider_name": "Alibaba",
