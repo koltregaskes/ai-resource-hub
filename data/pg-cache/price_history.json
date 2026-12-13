@@ -688195,9 +688195,9 @@
   {
     "id": 326,
     "model_id": "qwen3.8-27b",
-    "input_price": 0.06,
-    "output_price": 1.96,
-    "recorded_at": "2026-12-13 21:00:12",
+    "input_price": 0.04,
+    "output_price": 1.35,
+    "recorded_at": "2026-12-13 22:02:14",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "Qwen3.8 27B",
     "provider_name": "Alibaba",
