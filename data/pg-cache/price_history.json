@@ -412656,9 +412656,9 @@
   {
     "id": 340,
     "model_id": "kimi-k2.7-code",
-    "input_price": 0.889,
-    "output_price": 4.3,
-    "recorded_at": "2026-12-13 02:32:23",
+    "input_price": 0.63,
+    "output_price": 3.5,
+    "recorded_at": "2026-12-13 04:18:12",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "Kimi K2.7 Code",
     "provider_name": "Moonshot AI",

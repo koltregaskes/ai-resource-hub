@@ -192250,7 +192250,7 @@
     "model_name": "Claude Sonnet 4.6"
   },
   {
-    "id": 3,
+    "id": 1,
     "model_id": "claude-sonnet-5.5",
     "speed": 127,
     "ttft": 10771,
@@ -461310,7 +461310,7 @@
     "model_name": "Gemini 4 Carbon"
   },
   {
-    "id": 6,
+    "id": 2,
     "model_id": "gemini-4-hydrogen",
     "speed": 1989,
     "ttft": 11182,
@@ -807300,7 +807300,7 @@
     "model_name": "Grok 4"
   },
   {
-    "id": 10,
+    "id": 3,
     "model_id": "grok-4.3",
     "speed": 661,
     "ttft": 3083,
@@ -808060,7 +808060,7 @@
     "model_name": "Grok 4.3"
   },
   {
-    "id": 11,
+    "id": 4,
     "model_id": "grok-4.5",
     "speed": 184,
     "ttft": 999,
@@ -808820,7 +808820,7 @@
     "model_name": "Grok 4.5"
   },
   {
-    "id": 12,
+    "id": 5,
     "model_id": "grok-4.7",
     "speed": 476,
     "ttft": 1416,
