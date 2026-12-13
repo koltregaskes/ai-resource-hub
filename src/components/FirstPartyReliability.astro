@@ -1,0 +1,153 @@
+---
+import history from '../data/reliability-floor/weeks.json';
+
+interface Props { base: string }
+const { base } = Astro.props;
+const allWeeks = [...history.weeks].sort((a, b) => b.weekOf.localeCompare(a.weekOf));
+const weeks = allWeeks.filter(week => week.results.length);
+const projects = [
+  { id: 'all', label: 'All four projects', cases: ['L1', 'L2', 'A1', 'A2', 'C1', 'C2', 'H1', 'H2'] },
+  { id: 'llm-os', label: 'LLM OS', cases: ['L1', 'L2'] },
+  { id: 'preparedness', label: 'AGI preparedness', cases: ['A1', 'A2'] },
+  { id: 'creative', label: 'Creative Hub', cases: ['C1', 'C2'] },
+  { id: 'human', label: 'HUMAN', cases: ['H1', 'H2'] },
+];
+const conditions = [
+  { id: 'prompt', label: 'Prompt alone' },
+  { id: 'retrieved', label: 'Automatic search' },
+  { id: 'supplied', label: 'Correct references' },
+];
+const models = [
+  { id: 'nemotron-3.5-bolt:e4b', label: 'Nemotron 3.5 Bolt E4B' },
+  { id: 'gpt-oss:20b', label: 'GPT-OSS 20B' },
+];
+const formatWeek = (date: string) => new Intl.DateTimeFormat('en-GB', {
+  day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
+}).format(new Date(date));
+type RealJobs = { unassisted: number; assisted: number; unsuccessful: number; unknown: number };
+const realJobWeeks = allWeeks.flatMap(week => {
+  const counts = week.realJobs as RealJobs | null;
+  if (!counts) return [];
+  const resolved = counts.unassisted + counts.assisted + counts.unsuccessful;
+  return [{ ...counts, weekOf: week.weekOf, resolved }];
+});
+---
+
+<section id="first-party" class="desk-section" aria-labelledby="first-party-title">
+  <header class="desk-section-head">
+    <div>
+      <p class="desk-kicker">AI Resource Hub benchmark</p>
+      <h2 id="first-party-title">Everyday tasks, tested by us</h2>
+    </div>
+    <p>Eight fictional tasks inspired by four real projects. Switch between projects to see when better references made a difference.</p>
+  </header>
+
+  <form id="floor-pilot-filters" class="pilot-filters" hidden>
+    <label for="floor-week">Week
+      <select id="floor-week">
+        {weeks.map(week => <option value={week.weekOf}>Week of {formatWeek(week.weekOf)}</option>)}
+      </select>
+    </label>
+    <label for="floor-project">Project
+      <select id="floor-project">
+        {projects.map(project => <option value={project.id}>{project.label}</option>)}
+      </select>
+    </label>
+  </form>
+  <p id="floor-selection" class="sr-only" aria-live="polite"></p>
+
+  {weeks.map((week, i) => (
+    <section data-floor-week={week.weekOf} hidden={i > 0} aria-label={`Week of ${formatWeek(week.weekOf)}`}>
+      <p class="pilot-date">Week of {formatWeek(week.weekOf)} · {week.kind === 'local-pilot' ? 'First local pilot' : 'Weekly local run'}</p>
+      {projects.map((project, j) => (
+        <div data-floor-project={project.id} hidden={j > 0} class="pilot-results">
+          {models.map(model => (
+            <section class="desk-panel pilot-model" aria-label={model.label}>
+              <h3>{model.label}</h3>
+              {conditions.map(condition => {
+                const rows = week.results.filter(row => row.model === model.id && row.condition === condition.id && project.cases.includes(row.case));
+                const passed = rows.filter(row => row.passed).length;
+                const total = project.cases.length;
+                const complete = rows.length === total;
+                return (
+                  <div class="pilot-score">
+                    <div><span>{condition.label}</span><strong>{complete ? `${passed}/${total}` : 'Incomplete run'}</strong></div>
+                    {complete && <span class="pilot-marks" style={`--parts:${total}`} aria-hidden="true">
+                      {project.cases.map((id, index) => <i class:list={{ filled: index < passed }}></i>)}
+                    </span>}
+                  </div>
+                );
+              })}
+            </section>
+          ))}
+        </div>
+      ))}
+    </section>
+  ))}
+
+  <details class="pilot-method">
+    <summary>How we scored the tasks</summary>
+    <p>Each model received the same tasks with no records, the top title match from a small set of notes, and the correct records supplied by hand. A pass required two correct answers and the expected follow-up. We record when a model said the answer was unknown. The tasks test what a model suggests in text. Real-job completion is measured below.</p>
+    <a href={`${base}data/reliability-floor/pilot.csv`}>Download the original 48 scored answers (CSV)</a>
+  </details>
+
+  <section id="unassisted-jobs" class="pilot-live" aria-labelledby="unassisted-title">
+    <h3 id="unassisted-title">Real jobs finished without a rescue prompt</h3>
+    <p>We count jobs that were delivered, accepted and verified without a person correcting, repeating or completing the work. A planned approval does not count as a rescue. Jobs with missing evidence are reported as unknown.</p>
+    {realJobWeeks.length === 0 ? (
+      <p class="pilot-empty">Awaiting the first audited week. A successful run alone cannot show whether someone had to step in.</p>
+    ) : (
+      <div class="pilot-job-weeks">
+        {realJobWeeks.map(week => (
+          <details>
+            <summary>{formatWeek(week.weekOf)} · {week.resolved ? `${week.unassisted}/${week.resolved} verified jobs finished without a rescue` : 'No verified jobs'}</summary>
+            <p>{week.assisted} finished with help · {week.unsuccessful} unsuccessful · {week.unknown} unknown</p>
+          </details>
+        ))}
+      </div>
+    )}
+  </section>
+</section>
+
+<script>
+  const filters = document.querySelector<HTMLFormElement>('#floor-pilot-filters');
+  const weekSelect = document.querySelector<HTMLSelectElement>('#floor-week');
+  const projectSelect = document.querySelector<HTMLSelectElement>('#floor-project');
+  const status = document.querySelector('#floor-selection');
+  if (filters && weekSelect && projectSelect && status) {
+    const update = () => {
+      document.querySelectorAll<HTMLElement>('[data-floor-week]').forEach(week => {
+        week.hidden = week.dataset.floorWeek !== weekSelect.value;
+      });
+      document.querySelectorAll<HTMLElement>('[data-floor-project]').forEach(project => {
+        project.hidden = project.dataset.floorProject !== projectSelect.value;
+      });
+      status.textContent = `${weekSelect.selectedOptions[0].textContent}. ${projectSelect.selectedOptions[0].textContent}.`;
+    };
+    filters.addEventListener('change', update);
+    filters.hidden = false;
+  }
+</script>
+
+<style>
+  [hidden] { display: none !important; }
+  .pilot-filters, .pilot-results { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem; margin: 1rem 0; }
+  .pilot-filters { grid-template-columns: repeat(2, minmax(0, 16rem)); }
+  .pilot-filters label { display: grid; gap: 0.35rem; font-size: 0.875rem; min-width: 0; }
+  .pilot-filters select { width: 100%; min-height: 44px; border: 1px solid currentColor; border-radius: 0.55rem; padding: 0.35rem 0.6rem; background: var(--color-bg-card, Canvas); color: inherit; font: inherit; }
+  .pilot-date, .pilot-live p, .pilot-method p { color: var(--color-text-secondary); }
+  .pilot-model { display: grid; gap: 0.8rem; min-width: 0; }
+  .pilot-model h3, .pilot-live h3 { font-size: 1.12rem; font-weight: 650; }
+  .pilot-score { display: grid; gap: 0.3rem; }
+  .pilot-score > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.2rem 0.75rem; }
+  .pilot-score strong { font-variant-numeric: tabular-nums; }
+  .pilot-marks { display: grid; grid-template-columns: repeat(var(--parts), 1fr); gap: 0.2rem; }
+  .pilot-marks i { height: 0.42rem; background: currentColor; opacity: 0.18; border-radius: 0.25rem; }
+  .pilot-marks .filled { opacity: 1; background: var(--color-accent, currentColor); }
+  .pilot-method summary, .pilot-job-weeks summary { cursor: pointer; padding: 0.75rem 0; min-height: 44px; }
+  .pilot-method p, .pilot-job-weeks p, .pilot-live p { margin: 0.3rem 0; }
+  .pilot-method a { display: inline-block; margin-top: 0.5rem; text-decoration: underline; }
+  .pilot-live { padding-top: 0.9rem; margin-top: 1rem; border-top: 1px solid var(--color-border, currentColor); }
+  .pilot-empty { font-weight: 550; }
+  @media (max-width: 560px) { .pilot-results { grid-template-columns: 1fr; } }
+</style>
