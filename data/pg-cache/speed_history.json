@@ -729350,7 +729350,7 @@
     "model_name": "GPT-5.6 Luna"
   },
   {
-    "id": 8,
+    "id": 6,
     "model_id": "gpt-6-luna",
     "speed": 87,
     "ttft": 927,
@@ -729970,7 +729970,7 @@
     "model_name": "GPT-6 Luna"
   },
   {
-    "id": 9,
+    "id": 7,
     "model_id": "gpt-6.1-sol",
     "speed": 124,
     "ttft": 1569,
@@ -730250,7 +730250,7 @@
     "model_name": "GPT-6.1 Sol"
   },
   {
-    "id": 10,
+    "id": 8,
     "model_id": "gpt-6.2-sol",
     "speed": 120,
     "ttft": 2536,
@@ -807280,7 +807280,7 @@
     "model_name": "Grok 4"
   },
   {
-    "id": 11,
+    "id": 9,
     "model_id": "grok-4.3",
     "speed": 630,
     "ttft": 1680,
@@ -808030,7 +808030,7 @@
     "model_name": "Grok 4.3"
   },
   {
-    "id": 12,
+    "id": 10,
     "model_id": "grok-4.5",
     "speed": 171,
     "ttft": 874,
@@ -808780,7 +808780,7 @@
     "model_name": "Grok 4.5"
   },
   {
-    "id": 13,
+    "id": 11,
     "model_id": "grok-4.7",
     "speed": 416,
     "ttft": 725,

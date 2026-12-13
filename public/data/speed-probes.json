@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T23:10:46.976Z",
+  "generatedAt": "2026-12-13T00:01:46.784Z",
   "newestMeasuredAt": "2026-12-12T22:00:05.000Z",
   "status": "live",
   "source": "llm-bench (OpenRouter)",
@@ -43,22 +43,6 @@
       "ttft": 1726,
       "sourceUrl": "https://github.com/Jwrede/llm-bench-data/blob/main/data/2026-12/2026-12-12.jsonl#L340",
       "measuredAt": "2026-12-12T22:00:03.000Z"
-    },
-    {
-      "modelId": "gemini-3.8-flash",
-      "modelName": "Gemini 3.8 Flash",
-      "speed": 64.44467997781555,
-      "ttft": 1240,
-      "sourceUrl": "https://github.com/Jwrede/llm-bench-data/blob/main/data/2026-12/2026-12-12.jsonl#L278",
-      "measuredAt": "2026-12-12T18:00:03.000Z"
-    },
-    {
-      "modelId": "gemini-4-hydrogen",
-      "modelName": "Gemini 4 Hydrogen",
-      "speed": 455.13987756964866,
-      "ttft": 845,
-      "sourceUrl": "https://github.com/Jwrede/llm-bench-data/blob/main/data/2026-12/2026-12-12.jsonl#L279",
-      "measuredAt": "2026-12-12T18:00:02.000Z"
     },
     {
       "modelId": "gpt-6-luna",
