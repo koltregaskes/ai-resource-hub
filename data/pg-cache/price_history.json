@@ -219903,9 +219903,9 @@
   {
     "id": 376,
     "model_id": "glm-4.7",
-    "input_price": 0.4,
-    "output_price": 1.75,
-    "recorded_at": "2026-12-13 07:15:47",
+    "input_price": 0.6,
+    "output_price": 2.2,
+    "recorded_at": "2026-12-13 16:15:29",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "GLM 4.7",
     "provider_name": "Zhipu AI",
