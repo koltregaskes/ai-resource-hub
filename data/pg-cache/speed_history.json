@@ -192750,7 +192750,7 @@
     "model_name": "Claude Sonnet 4.6"
   },
   {
-    "id": 3,
+    "id": 1,
     "model_id": "claude-sonnet-5.5",
     "speed": 124,
     "ttft": 824,
@@ -270550,7 +270550,7 @@
     "model_name": "DeepSeek V4.1 Flash"
   },
   {
-    "id": 4,
+    "id": 2,
     "model_id": "deepseek-v4.1-flash-1017",
     "speed": 112,
     "ttft": 1117,
@@ -461850,7 +461850,7 @@
     "model_name": "Gemini 3.1 Pro Preview"
   },
   {
-    "id": 5,
+    "id": 3,
     "model_id": "gemini-3.8-flash",
     "speed": 160,
     "ttft": 1402,
@@ -462180,7 +462180,7 @@
     "model_name": "Gemini 4 Carbon"
   },
   {
-    "id": 6,
+    "id": 4,
     "model_id": "gemini-4-hydrogen",
     "speed": 656,
     "ttft": 2840,
@@ -462370,7 +462370,7 @@
     "model_name": "Gemini 4 Hydrogen"
   },
   {
-    "id": 7,
+    "id": 5,
     "model_id": "gemini-4-neon",
     "speed": 596,
     "ttft": 2334,
@@ -808980,7 +808980,7 @@
     "model_name": "Grok 4"
   },
   {
-    "id": 11,
+    "id": 6,
     "model_id": "grok-4.3",
     "speed": 719,
     "ttft": 1699,
@@ -810000,7 +810000,7 @@
     "model_name": "Grok 4.3"
   },
   {
-    "id": 12,
+    "id": 7,
     "model_id": "grok-4.5",
     "speed": 151,
     "ttft": 3295,
@@ -811020,7 +811020,7 @@
     "model_name": "Grok 4.5"
   },
   {
-    "id": 13,
+    "id": 8,
     "model_id": "grok-4.7",
     "speed": 965,
     "ttft": 738,

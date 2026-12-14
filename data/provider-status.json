@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T13:42:50.753Z",
+  "generatedAt": "2026-12-14T14:51:17.803Z",
   "providers": [
     {
       "id": "fireworks",
@@ -12,7 +12,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-14T13:42:50.747Z",
+      "lastCheckedAt": "2026-12-14T14:51:17.797Z",
       "overallStatus": "major_outage",
       "overallLabel": "Partial outage",
       "summary": "Official provider status page reports: Partial outage.",
@@ -100,35 +100,35 @@
       "sourceLabel": "Official status API",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-14T13:42:49.323Z",
+      "lastCheckedAt": "2026-12-14T14:51:13.540Z",
       "overallStatus": "degraded",
       "overallLabel": "Partial System Degradation",
       "summary": "1 active incident across 24 tracked components.",
       "notes": null,
       "components": [
         {
-          "name": "ChatGPT Work",
+          "name": "Chat Completions",
           "status": "degraded_performance"
         },
         {
-          "name": "Chat Completions",
-          "status": "operational"
-        },
-        {
           "name": "Responses",
-          "status": "operational"
+          "status": "degraded_performance"
         },
         {
           "name": "Agents",
-          "status": "operational"
+          "status": "degraded_performance"
         },
         {
           "name": "Decisions",
-          "status": "operational"
+          "status": "degraded_performance"
         },
         {
           "name": "Fine-tuning",
-          "status": "operational"
+          "status": "degraded_performance"
+        },
+        {
+          "name": "Embeddings",
+          "status": "degraded_performance"
         }
       ],
       "activeIncidents": [
@@ -138,7 +138,7 @@
           "status": "monitoring",
           "impact": "minor",
           "startedAt": "2026-12-13T21:43:07.000Z",
-          "updatedAt": "2026-12-13T21:56:13.000Z",
+          "updatedAt": "2026-12-14T14:31:39.000Z",
           "resolvedAt": null,
           "summary": "We’ve applied a mitigation and are monitoring the affected services to confirm recovery."
         }
@@ -150,7 +150,7 @@
           "status": "monitoring",
           "impact": "minor",
           "startedAt": "2026-12-13T21:43:07.000Z",
-          "updatedAt": "2026-12-13T21:56:13.000Z",
+          "updatedAt": "2026-12-14T14:31:39.000Z",
           "resolvedAt": null,
           "summary": "We’ve applied a mitigation and are monitoring the affected services to confirm recovery."
         },
@@ -197,7 +197,7 @@
       "sourceLabel": "Official status API",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-14T13:42:49.313Z",
+      "lastCheckedAt": "2026-12-14T14:51:13.526Z",
       "overallStatus": "operational",
       "overallLabel": "All Systems Operational",
       "summary": "No active incidents across 10 tracked components.",
@@ -287,7 +287,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-14T13:42:50.120Z",
+      "lastCheckedAt": "2026-12-14T14:51:14.471Z",
       "overallStatus": "operational",
       "overallLabel": "All systems operational",
       "summary": "Official provider status page reports all systems operational.",
@@ -307,7 +307,7 @@
       "sourceLabel": "Official incident feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-14T13:42:49.527Z",
+      "lastCheckedAt": "2026-12-14T14:51:13.701Z",
       "overallStatus": "operational",
       "overallLabel": "No active Gemini or Vertex AI incidents",
       "summary": "Filtered from the official Google Cloud public incident feed.",
@@ -350,7 +350,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-14T13:42:50.324Z",
+      "lastCheckedAt": "2026-12-14T14:51:14.584Z",
       "overallStatus": "operational",
       "overallLabel": "All systems operational",
       "summary": "Official provider status page reports all systems operational.",
