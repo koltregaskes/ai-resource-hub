@@ -663608,6 +663608,17 @@
     "provider_colour": "#ff6a00"
   },
   {
+    "id": 362,
+    "model_id": "qwen3.5-9b",
+    "input_price": 0.083,
+    "output_price": 0.122,
+    "recorded_at": "2026-12-14 05:37:57",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "Qwen3.5-9B",
+    "provider_name": "Alibaba",
+    "provider_colour": "#ff6a00"
+  },
+  {
     "id": 3723,
     "model_id": "qwen3.5-flash-02-23",
     "input_price": 0.065,
@@ -674896,9 +674907,9 @@
   {
     "id": 351,
     "model_id": "qwen3.6-35b-a3b",
-    "input_price": 0.117,
-    "output_price": 0.878,
-    "recorded_at": "2026-12-14 03:48:54",
+    "input_price": 0.12,
+    "output_price": 0.9,
+    "recorded_at": "2026-12-14 05:37:57",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "Qwen3.6 35B A3B",
     "provider_name": "Alibaba",
