@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T16:04:21.250Z",
+  "generatedAt": "2026-12-14T17:19:29.517Z",
   "releaseWindowDays": 120,
   "relatedStoryWindowDays": 30,
   "newestVerifiedRelease": "2026-12-11",
@@ -400,6 +400,11 @@
     ],
     "openai": [
       {
+        "title": "OpenAI and NORAD bring more holiday magic to “NORAD Tracks Santa”",
+        "date": "2026-12-14",
+        "url": "https://openai.com/index/norad-tracks-santa-2026"
+      },
+      {
         "title": "How Mozilla used GPT-6 Cyber to find 146 Firefox bugs",
         "date": "2026-12-11",
         "url": "https://openai.com/business/customer-stories/mozilla-firefox-security"
@@ -453,11 +458,6 @@
         "title": "Millennium expands access to OpenAI models and expertise",
         "date": "2026-12-08",
         "url": "https://openai.com/index/millennium-expands-openai-access"
-      },
-      {
-        "title": "Scaling a coordinated response to critical vulnerabilities",
-        "date": "2026-12-08",
-        "url": "https://openai.com/index/vulnerability-response-with-ai"
       }
     ],
     "zhipu": [
