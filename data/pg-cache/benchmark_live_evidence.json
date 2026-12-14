@@ -1953,6 +1953,33 @@
     "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), simpleqa_verified.csv, run F59Jq8ubsUwmvwK7q7xUfq, gpt-6.2-sol_max. Best score across scorers; date is the evaluation start."
   },
   {
+    "modelId": "gpt-6.3-astra",
+    "benchmarkId": "ebr-bench",
+    "score": 100,
+    "source": "Epoch AI",
+    "sourceUrl": "https://epoch.ai/data/benchmark_data.zip#ebr_bench.csv/hdqPtpHmN8xhsy9xxHyKVy",
+    "measuredAt": "2026-12-11T23:12:07.000Z",
+    "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), ebr_bench.csv, run hdqPtpHmN8xhsy9xxHyKVy, gpt-6.3-astra_max. Best score across scorers; date is the evaluation start."
+  },
+  {
+    "modelId": "gpt-6.3-astra",
+    "benchmarkId": "gpqa-diamond",
+    "score": 96.52777778,
+    "source": "Epoch AI",
+    "sourceUrl": "https://epoch.ai/data/benchmark_data.zip#gpqa_diamond.csv/gvdQyWPUD5FSEbqUcERZfi",
+    "measuredAt": "2026-12-11T23:07:16.000Z",
+    "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), gpqa_diamond.csv, run gvdQyWPUD5FSEbqUcERZfi, gpt-6.3-astra_max. Best score across scorers; date is the evaluation start."
+  },
+  {
+    "modelId": "gpt-6.3-astra",
+    "benchmarkId": "simpleqa-verified",
+    "score": 76.4,
+    "source": "Epoch AI",
+    "sourceUrl": "https://epoch.ai/data/benchmark_data.zip#simpleqa_verified.csv/cnzrMBAd97Wsv2tLZjbGPD",
+    "measuredAt": "2026-12-11T23:07:13.000Z",
+    "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), simpleqa_verified.csv, run cnzrMBAd97Wsv2tLZjbGPD, gpt-6.3-astra_max. Best score across scorers; date is the evaluation start."
+  },
+  {
     "modelId": "gpt-oss-120b",
     "benchmarkId": "gpqa-diamond",
     "score": 75.75757576,

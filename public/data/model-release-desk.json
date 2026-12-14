@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T20:58:02.094Z",
+  "generatedAt": "2026-12-14T22:07:39.365Z",
   "releaseWindowDays": 120,
   "relatedStoryWindowDays": 30,
   "newestVerifiedRelease": "2026-12-11",
@@ -405,6 +405,11 @@
         "url": "https://openai.com/business/customer-stories/coderabbit-design-production-codex"
       },
       {
+        "title": "Is insurance the answer?",
+        "date": "2026-12-14",
+        "url": "https://openai.com/index/is-insurance-the-answer"
+      },
+      {
         "title": "Meet Skydive",
         "date": "2026-12-14",
         "url": "https://openai.com/index/meet-skydive"
@@ -453,11 +458,6 @@
         "title": "How Mazda and OpenAI are rethinking automotive design with Astra",
         "date": "2026-12-09",
         "url": "https://openai.com/index/mazda-openai-automotive-design-astra"
-      },
-      {
-        "title": "OpenAI and Moonshot partner to introduce earlier interventions to help prevent violence-related harm",
-        "date": "2026-12-09",
-        "url": "https://openai.com/index/violence-interventions-in-chatgpt"
       }
     ],
     "zhipu": [
@@ -673,9 +673,9 @@
       "pricingUpdated": null,
       "tokenPriceCitation": null,
       "summary": "GPT-6.3 Astra is a currently tracked release from OpenAI. A model-level official source is attached, so this can enter source-first editorial review.",
-      "dek": "OpenAI's GPT-6.3 Astra is on the release desk with 0 related stories and 2 benchmark signals to review.",
+      "dek": "OpenAI's GPT-6.3 Astra is on the release desk with 0 related stories and 5 benchmark signals to review.",
       "whyItMatters": [
-        "There are already 2 benchmark signal(s) attached, so we can compare claims against measured results quickly.",
+        "There are already 5 benchmark signal(s) attached, so we can compare claims against measured results quickly.",
         "This still needs outside coverage gathering, so the editor should expect a source-light draft first."
       ],
       "checklist": [
@@ -692,6 +692,30 @@
         "Keep the chronology explicit: this release landed on 11 Dec 2026 and should be framed against the models it is replacing or competing with."
       ],
       "benchmarkHighlights": [
+        {
+          "benchmark_id": "ebr-bench",
+          "benchmark_name": "EBR-bench",
+          "category": "reasoning",
+          "score": 100,
+          "scale_max": 100,
+          "source": "Epoch AI",
+          "sourceUrl": "https://epoch.ai/data/benchmark_data.zip#ebr_bench.csv/hdqPtpHmN8xhsy9xxHyKVy",
+          "measuredAt": "2026-12-11T23:12:07.000Z",
+          "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), ebr_bench.csv, run hdqPtpHmN8xhsy9xxHyKVy, gpt-6.3-astra_max. Best score across scorers; date is the evaluation start.",
+          "evidenceState": "verified-row"
+        },
+        {
+          "benchmark_id": "gpqa-diamond",
+          "benchmark_name": "GPQA Diamond",
+          "category": "reasoning",
+          "score": 96.52777778,
+          "scale_max": 100,
+          "source": "Epoch AI",
+          "sourceUrl": "https://epoch.ai/data/benchmark_data.zip#gpqa_diamond.csv/gvdQyWPUD5FSEbqUcERZfi",
+          "measuredAt": "2026-12-11T23:07:16.000Z",
+          "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), gpqa_diamond.csv, run gvdQyWPUD5FSEbqUcERZfi, gpt-6.3-astra_max. Best score across scorers; date is the evaluation start.",
+          "evidenceState": "verified-row"
+        },
         {
           "benchmark_id": "duellab-gamebench-2",
           "benchmark_name": "DuelLab GameBench 2",
@@ -715,11 +739,23 @@
           "measuredAt": "2026-12-03T00:00:00.000Z",
           "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, GPT-6.3 Astra. Date is the published scoring run, which may regrade saved responses.",
           "evidenceState": "verified-row"
+        },
+        {
+          "benchmark_id": "simpleqa-verified",
+          "benchmark_name": "SimpleQA Verified",
+          "category": "knowledge",
+          "score": 76.4,
+          "scale_max": 100,
+          "source": "Epoch AI",
+          "sourceUrl": "https://epoch.ai/data/benchmark_data.zip#simpleqa_verified.csv/cnzrMBAd97Wsv2tLZjbGPD",
+          "measuredAt": "2026-12-11T23:07:13.000Z",
+          "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), simpleqa_verified.csv, run cnzrMBAd97Wsv2tLZjbGPD, gpt-6.3-astra_max. Best score across scorers; date is the evaluation start.",
+          "evidenceState": "verified-row"
         }
       ],
       "relatedStories": [],
       "draftPath": "editorial/release-drafts/2026-12-11-gpt-6-3-astra-release-brief.md",
-      "benchmarkCount": 2,
+      "benchmarkCount": 5,
       "storyCount": 0,
       "sourceCount": 1
     },

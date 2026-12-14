@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T20:57:52.212Z",
+  "generatedAt": "2026-12-14T22:07:29.466Z",
   "providers": [
     {
       "id": "fireworks",
@@ -12,7 +12,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-14T20:57:52.205Z",
+      "lastCheckedAt": "2026-12-14T22:07:29.459Z",
       "overallStatus": "major_outage",
       "overallLabel": "Partial outage",
       "summary": "Official provider status page reports: Partial outage.",
@@ -20,15 +20,15 @@
       "components": [],
       "activeIncidents": [
         {
-          "id": "fireworks-feed-0-2026-12-14T19:55:26.000Z",
+          "id": "fireworks-feed-0-2026-12-14T21:08:25.000Z",
           "title": "Service Degradation for DeepSeek V4.1 Flash 1017 Flex",
           "status": "reported",
           "impact": "unknown",
-          "startedAt": "2026-12-14T19:55:26.000Z",
-          "updatedAt": "2026-12-14T19:55:26.000Z",
+          "startedAt": "2026-12-14T21:08:25.000Z",
+          "updatedAt": "2026-12-14T21:08:25.000Z",
           "resolvedAt": null,
           "url": "https://status.fireworks.ai//incidents/01M9V1ZM31EXKG9324N7RGW87P",
-          "summary": "Status: Investigating We are seeing impacted performance for DeepSeek V4.1 Flash 1017 Flex. We are actively investigating. Affected components DeepSeek V4.1 Flash 1017 Flex (Degra..."
+          "summary": "Status: Resolved Performance for DeepSeek V4.1 Flash 1017 Flex has recovered Affected components DeepSeek V4.1 Flash 1017 Flex (Operational)"
         },
         {
           "id": "fireworks-feed-1-2026-12-14T08:30:11.000Z",
@@ -44,15 +44,15 @@
       ],
       "recentIncidents": [
         {
-          "id": "fireworks-feed-0-2026-12-14T19:55:26.000Z",
+          "id": "fireworks-feed-0-2026-12-14T21:08:25.000Z",
           "title": "Service Degradation for DeepSeek V4.1 Flash 1017 Flex",
           "status": "reported",
           "impact": "unknown",
-          "startedAt": "2026-12-14T19:55:26.000Z",
-          "updatedAt": "2026-12-14T19:55:26.000Z",
+          "startedAt": "2026-12-14T21:08:25.000Z",
+          "updatedAt": "2026-12-14T21:08:25.000Z",
           "resolvedAt": null,
           "url": "https://status.fireworks.ai//incidents/01M9V1ZM31EXKG9324N7RGW87P",
-          "summary": "Status: Investigating We are seeing impacted performance for DeepSeek V4.1 Flash 1017 Flex. We are actively investigating. Affected components DeepSeek V4.1 Flash 1017 Flex (Degra..."
+          "summary": "Status: Resolved Performance for DeepSeek V4.1 Flash 1017 Flex has recovered Affected components DeepSeek V4.1 Flash 1017 Flex (Operational)"
         },
         {
           "id": "fireworks-feed-1-2026-12-14T08:30:11.000Z",
@@ -100,7 +100,7 @@
       "sourceLabel": "Official status API",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-14T20:57:50.372Z",
+      "lastCheckedAt": "2026-12-14T22:07:27.788Z",
       "overallStatus": "operational",
       "overallLabel": "All Systems Operational",
       "summary": "No active incidents across 10 tracked components.",
@@ -190,7 +190,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-14T20:57:51.066Z",
+      "lastCheckedAt": "2026-12-14T22:07:28.656Z",
       "overallStatus": "operational",
       "overallLabel": "All systems operational",
       "summary": "Official provider status page reports all systems operational.",
@@ -210,7 +210,7 @@
       "sourceLabel": "Official incident feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-14T20:57:50.539Z",
+      "lastCheckedAt": "2026-12-14T22:07:28.098Z",
       "overallStatus": "operational",
       "overallLabel": "No active Gemini or Vertex AI incidents",
       "summary": "Filtered from the official Google Cloud public incident feed.",
@@ -253,7 +253,7 @@
       "sourceLabel": "Official status API",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-14T20:57:50.382Z",
+      "lastCheckedAt": "2026-12-14T22:07:27.802Z",
       "overallStatus": "operational",
       "overallLabel": "All Systems Operational",
       "summary": "No active incidents across 24 tracked components.",
@@ -339,7 +339,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-14T20:57:51.198Z",
+      "lastCheckedAt": "2026-12-14T22:07:28.855Z",
       "overallStatus": "operational",
       "overallLabel": "All systems operational",
       "summary": "Official provider status page reports all systems operational.",
