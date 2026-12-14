@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T22:07:39.365Z",
+  "generatedAt": "2026-12-14T23:21:29.606Z",
   "releaseWindowDays": 120,
   "relatedStoryWindowDays": 30,
   "newestVerifiedRelease": "2026-12-11",
@@ -81,6 +81,11 @@
     ],
     "amazon": [
       {
+        "title": "Amazon Bedrock adds Claude Sonnet 5.5 and Claude Haiku 5.5 in-region support in the UK (London)",
+        "date": "2026-12-14",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/bedrock-claude-55-uk-london/"
+      },
+      {
         "title": "OpenAI GPT-6.3 Astra is generally available on Amazon Bedrock",
         "date": "2026-12-11",
         "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/openai-gpt-6-3-astra-on-amazon-bedrock/"
@@ -134,11 +139,6 @@
         "title": "Amazon Bedrock Gateway and smart routing are now available in gated preview",
         "date": "2026-12-01",
         "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-gateway-smart-routing-gated-preview/"
-      },
-      {
-        "title": "Claude Managed Agents for Amazon Bedrock is now available in preview",
-        "date": "2026-12-01",
-        "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/claude-managed-agents-amazon-bedrock-preview/"
       }
     ],
     "anthropic": [
@@ -420,6 +420,11 @@
         "url": "https://openai.com/index/norad-tracks-santa-2026"
       },
       {
+        "title": "Preserving human understanding in the age of superintelligence",
+        "date": "2026-12-14",
+        "url": "https://openai.com/index/preserving-human-understanding"
+      },
+      {
         "title": "How Mozilla used GPT-6 Cyber to find 146 Firefox bugs",
         "date": "2026-12-11",
         "url": "https://openai.com/business/customer-stories/mozilla-firefox-security"
@@ -453,11 +458,6 @@
         "title": "How much water and electricity does AI use?",
         "date": "2026-12-09",
         "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use"
-      },
-      {
-        "title": "How Mazda and OpenAI are rethinking automotive design with Astra",
-        "date": "2026-12-09",
-        "url": "https://openai.com/index/mazda-openai-automotive-design-astra"
       }
     ],
     "zhipu": [

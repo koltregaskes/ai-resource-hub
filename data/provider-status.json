@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T22:07:29.466Z",
+  "generatedAt": "2026-12-14T23:21:23.172Z",
   "providers": [
     {
       "id": "fireworks",
@@ -12,7 +12,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-14T22:07:29.459Z",
+      "lastCheckedAt": "2026-12-14T23:21:23.167Z",
       "overallStatus": "major_outage",
       "overallLabel": "Partial outage",
       "summary": "Official provider status page reports: Partial outage.",
@@ -100,7 +100,7 @@
       "sourceLabel": "Official status API",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-14T22:07:27.788Z",
+      "lastCheckedAt": "2026-12-14T23:21:21.974Z",
       "overallStatus": "operational",
       "overallLabel": "All Systems Operational",
       "summary": "No active incidents across 10 tracked components.",
@@ -190,7 +190,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-14T22:07:28.656Z",
+      "lastCheckedAt": "2026-12-14T23:21:22.731Z",
       "overallStatus": "operational",
       "overallLabel": "All systems operational",
       "summary": "Official provider status page reports all systems operational.",
@@ -210,7 +210,7 @@
       "sourceLabel": "Official incident feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-14T22:07:28.098Z",
+      "lastCheckedAt": "2026-12-14T23:21:22.133Z",
       "overallStatus": "operational",
       "overallLabel": "No active Gemini or Vertex AI incidents",
       "summary": "Filtered from the official Google Cloud public incident feed.",
@@ -253,7 +253,7 @@
       "sourceLabel": "Official status API",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-14T22:07:27.802Z",
+      "lastCheckedAt": "2026-12-14T23:21:21.973Z",
       "overallStatus": "operational",
       "overallLabel": "All Systems Operational",
       "summary": "No active incidents across 24 tracked components.",
@@ -287,6 +287,16 @@
       "activeIncidents": [],
       "recentIncidents": [
         {
+          "id": "01M9VARJQ2DT0ARA9MM5PCSP4H",
+          "title": "Elevated error rates for GPT-5.4 Scale Tier API requests in the US region",
+          "status": "resolved",
+          "impact": "minor",
+          "startedAt": "2026-12-14T22:28:52.000Z",
+          "updatedAt": "2026-12-14T22:29:51.000Z",
+          "resolvedAt": "2026-12-14T22:09:51.000Z",
+          "summary": "Customers using GPT-5.4 Scale Tier with US data residency experienced elevated rates of HTTP 503 (Service Unavailable) errors on API requests. Service has been restored, and the i..."
+        },
+        {
           "id": "01M9RNR3B60NGC52DM88NQ673R",
           "title": "Elevated error rates in ChatGPT, Codex",
           "status": "resolved",
@@ -315,16 +325,6 @@
           "updatedAt": "2026-12-11T06:27:21.000Z",
           "resolvedAt": "2026-12-11T06:27:21.000Z",
           "summary": "All affected services are operating normally again. We’re sorry for the disruption, and we appreciate your patience."
-        },
-        {
-          "id": "01M9FMQASSJSZ0Q3SJ4NW2ZMPN",
-          "title": "Elevated errors with ChatGPT web and Codex Web",
-          "status": "resolved",
-          "impact": "minor",
-          "startedAt": "2026-12-10T09:32:04.000Z",
-          "updatedAt": "2026-12-10T10:40:41.000Z",
-          "resolvedAt": "2026-12-10T10:40:41.000Z",
-          "summary": "The issue affecting ChatGPT and Codex Web is resolved. Error rates have returned to normal across the affected services. We’re sorry for the disruption."
         }
       ]
     },
@@ -339,7 +339,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-14T22:07:28.855Z",
+      "lastCheckedAt": "2026-12-14T23:21:22.838Z",
       "overallStatus": "operational",
       "overallLabel": "All systems operational",
       "summary": "Official provider status page reports all systems operational.",
