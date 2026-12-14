@@ -114862,11 +114862,11 @@
     "provider_colour": "#2563eb"
   },
   {
-    "id": 353,
+    "id": 354,
     "model_id": "deepseek-v4-pro",
-    "input_price": 0.813,
-    "output_price": 1.553,
-    "recorded_at": "2026-12-14 12:29:09",
+    "input_price": 0.789,
+    "output_price": 1.569,
+    "recorded_at": "2026-12-14 13:42:44",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "DeepSeek V4 Pro 0423",
     "provider_name": "DeepSeek",
@@ -117436,13 +117436,24 @@
     "provider_colour": "#2563eb"
   },
   {
-    "id": 305,
+    "id": 306,
     "model_id": "deepseek-v4.1-flash-1017",
-    "input_price": 0.15,
-    "output_price": 0.6,
-    "recorded_at": "2026-12-14 10:54:50",
+    "input_price": 0.026,
+    "output_price": 0.26,
+    "recorded_at": "2026-12-14 13:42:44",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "DeepSeek V4.1 Flash 1017",
+    "provider_name": "DeepSeek",
+    "provider_colour": "#2563eb"
+  },
+  {
+    "id": 282,
+    "model_id": "deepseek-v4.1-flash-1214",
+    "input_price": 0.15,
+    "output_price": 0.6,
+    "recorded_at": "2026-12-14 13:42:44",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "DeepSeek V4.1 Flash 1214",
     "provider_name": "DeepSeek",
     "provider_colour": "#2563eb"
   },
@@ -674916,11 +674927,11 @@
     "provider_colour": "#ff6a00"
   },
   {
-    "id": 351,
+    "id": 352,
     "model_id": "qwen3.6-35b-a3b",
-    "input_price": 0.12,
-    "output_price": 0.9,
-    "recorded_at": "2026-12-14 09:16:47",
+    "input_price": 0.117,
+    "output_price": 0.878,
+    "recorded_at": "2026-12-14 13:42:44",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "Qwen3.6 35B A3B",
     "provider_name": "Alibaba",

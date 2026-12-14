@@ -1,6 +1,6 @@
 # Provider Coverage Snapshot
 
-Generated: 14 Dec 2026, 12:29 UTC
+Generated: 14 Dec 2026, 13:43 UTC
 
 This table shows how much of each provider's public model surface is currently represented in the site cache.
 
@@ -16,7 +16,7 @@ This table shows how much of each provider's public model surface is currently r
 | Black Forest Labs | 4 | 0 | 0 | n/a | n/a | n/a |
 | Stability AI | 4 | 0 | 0 | n/a | n/a | [docs](https://platform.stability.ai/docs) |
 | Mistral | 3 | 7 | 0 | Pixtral Large 2502 (20 Nov 2026) | [status](https://status.mistral.ai) | [docs](https://docs.mistral.ai) |
-| DeepSeek | 3 | 2 | 0 | DeepSeek V4.1 Flash 1017 (17 Oct 2026) | [status](https://status.deepseek.com) | [docs](https://api-docs.deepseek.com) |
+| DeepSeek | 3 | 2 | 0 | DeepSeek V4.1 Flash 1214 (14 Dec 2026) | [status](https://status.deepseek.com) | [docs](https://api-docs.deepseek.com) |
 | Deepgram | 3 | 0 | 0 | n/a | [status](https://status.deepgram.com) | [docs](https://developers.deepgram.com) |
 | ElevenLabs | 3 | 0 | 0 | n/a | [status](https://status.elevenlabs.io) | [docs](https://elevenlabs.io/docs) |
 | Runway | 3 | 0 | 0 | n/a | n/a | [docs](https://docs.runwayml.com) |
