@@ -663665,9 +663665,9 @@
   {
     "id": 363,
     "model_id": "qwen3.5-9b",
-    "input_price": 0.079,
-    "output_price": 0.116,
-    "recorded_at": "2026-12-14 16:04:08",
+    "input_price": 0.085,
+    "output_price": 0.125,
+    "recorded_at": "2026-12-14 19:43:17",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "Qwen3.5-9B",
     "provider_name": "Alibaba",
