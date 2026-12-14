@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T14:51:11.236Z",
+  "generatedAt": "2026-12-14T16:04:10.273Z",
   "newestMeasuredAt": "2026-12-14T13:00:15.000Z",
   "status": "live",
   "source": "llm-bench (OpenRouter)",
@@ -21,28 +21,12 @@
       "measuredAt": "2026-12-14T11:00:11.000Z"
     },
     {
-      "modelId": "gemini-3.8-flash",
-      "modelName": "Gemini 3.8 Flash",
-      "speed": 160.09945057670924,
-      "ttft": 1402,
-      "sourceUrl": "https://github.com/Jwrede/llm-bench-data/blob/main/data/2026-12/2026-12-14.jsonl#L143",
-      "measuredAt": "2026-12-14T09:00:12.000Z"
-    },
-    {
       "modelId": "gemini-4-hydrogen",
       "modelName": "Gemini 4 Hydrogen",
       "speed": 655.6152016054442,
       "ttft": 2840,
       "sourceUrl": "https://github.com/Jwrede/llm-bench-data/blob/main/data/2026-12/2026-12-14.jsonl#L174",
       "measuredAt": "2026-12-14T11:00:13.000Z"
-    },
-    {
-      "modelId": "gemini-4-neon",
-      "modelName": "Gemini 4 Neon",
-      "speed": 595.5141231236169,
-      "ttft": 2334,
-      "sourceUrl": "https://github.com/Jwrede/llm-bench-data/blob/main/data/2026-12/2026-12-14.jsonl#L157",
-      "measuredAt": "2026-12-14T10:00:12.000Z"
     },
     {
       "modelId": "grok-4.3",

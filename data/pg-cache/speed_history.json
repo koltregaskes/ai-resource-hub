@@ -462180,7 +462180,7 @@
     "model_name": "Gemini 4 Carbon"
   },
   {
-    "id": 4,
+    "id": 3,
     "model_id": "gemini-4-hydrogen",
     "speed": 656,
     "ttft": 2840,
@@ -808980,7 +808980,7 @@
     "model_name": "Grok 4"
   },
   {
-    "id": 6,
+    "id": 4,
     "model_id": "grok-4.3",
     "speed": 719,
     "ttft": 1699,
@@ -810000,7 +810000,7 @@
     "model_name": "Grok 4.3"
   },
   {
-    "id": 7,
+    "id": 5,
     "model_id": "grok-4.5",
     "speed": 151,
     "ttft": 3295,
@@ -811020,7 +811020,7 @@
     "model_name": "Grok 4.5"
   },
   {
-    "id": 8,
+    "id": 6,
     "model_id": "grok-4.7",
     "speed": 965,
     "ttft": 738,
