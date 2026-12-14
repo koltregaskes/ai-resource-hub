@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T17:19:29.517Z",
+  "generatedAt": "2026-12-14T18:38:44.220Z",
   "releaseWindowDays": 120,
   "relatedStoryWindowDays": 30,
   "newestVerifiedRelease": "2026-12-11",
@@ -400,6 +400,11 @@
     ],
     "openai": [
       {
+        "title": "At CodeRabbit, a designer turns ideas into software with Codex",
+        "date": "2026-12-14",
+        "url": "https://openai.com/business/customer-stories/coderabbit-design-production-codex"
+      },
+      {
         "title": "OpenAI and NORAD bring more holiday magic to “NORAD Tracks Santa”",
         "date": "2026-12-14",
         "url": "https://openai.com/index/norad-tracks-santa-2026"
@@ -453,11 +458,6 @@
         "title": "Perplexity builds and secures AI search with Codex and Daybreak",
         "date": "2026-12-08",
         "url": "https://openai.com/business/customer-stories/perplexity-builds-and-secures-codex"
-      },
-      {
-        "title": "Millennium expands access to OpenAI models and expertise",
-        "date": "2026-12-08",
-        "url": "https://openai.com/index/millennium-expands-openai-access"
       }
     ],
     "zhipu": [

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T17:19:22.203Z",
+  "generatedAt": "2026-12-14T18:38:37.452Z",
   "providers": [
     {
       "id": "fireworks",
@@ -12,7 +12,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-14T17:19:22.196Z",
+      "lastCheckedAt": "2026-12-14T18:38:37.447Z",
       "overallStatus": "major_outage",
       "overallLabel": "Partial outage",
       "summary": "Official provider status page reports: Partial outage.",
@@ -90,103 +90,6 @@
       ]
     },
     {
-      "id": "openai",
-      "providerId": "openai",
-      "name": "OpenAI",
-      "colour": "#10a37f",
-      "websiteUrl": "https://openai.com",
-      "statusPageUrl": "https://status.openai.com",
-      "sourceKind": "statuspage_json",
-      "sourceLabel": "Official status API",
-      "monitored": true,
-      "fetchState": "live",
-      "lastCheckedAt": "2026-12-14T17:19:20.661Z",
-      "overallStatus": "degraded",
-      "overallLabel": "Partial System Degradation",
-      "summary": "1 active incident across 24 tracked components.",
-      "notes": null,
-      "components": [
-        {
-          "name": "Chat Completions",
-          "status": "degraded_performance"
-        },
-        {
-          "name": "Responses",
-          "status": "degraded_performance"
-        },
-        {
-          "name": "Agents",
-          "status": "degraded_performance"
-        },
-        {
-          "name": "Decisions",
-          "status": "degraded_performance"
-        },
-        {
-          "name": "Fine-tuning",
-          "status": "degraded_performance"
-        },
-        {
-          "name": "Embeddings",
-          "status": "degraded_performance"
-        }
-      ],
-      "activeIncidents": [
-        {
-          "id": "01M9RNR3B60NGC52DM88NQ673R",
-          "title": "Elevated error rates in ChatGPT, Codex",
-          "status": "monitoring",
-          "impact": "minor",
-          "startedAt": "2026-12-13T21:43:07.000Z",
-          "updatedAt": "2026-12-14T14:31:39.000Z",
-          "resolvedAt": null,
-          "summary": "We’ve applied a mitigation and are monitoring the affected services to confirm recovery."
-        }
-      ],
-      "recentIncidents": [
-        {
-          "id": "01M9RNR3B60NGC52DM88NQ673R",
-          "title": "Elevated error rates in ChatGPT, Codex",
-          "status": "monitoring",
-          "impact": "minor",
-          "startedAt": "2026-12-13T21:43:07.000Z",
-          "updatedAt": "2026-12-14T14:31:39.000Z",
-          "resolvedAt": null,
-          "summary": "We’ve applied a mitigation and are monitoring the affected services to confirm recovery."
-        },
-        {
-          "id": "01M9JGQ2Q4W0YCBJ9Y7MK83G1A",
-          "title": "Elevated errors with ChatGPT conversations on Business, Education and Team plans, and Work",
-          "status": "resolved",
-          "impact": "minor",
-          "startedAt": "2026-12-11T12:19:44.000Z",
-          "updatedAt": "2026-12-11T13:01:59.000Z",
-          "resolvedAt": "2026-12-11T13:01:59.000Z",
-          "summary": "All affected services are operating normally again. We’re sorry for the disruption, and we appreciate your patience."
-        },
-        {
-          "id": "01M9HNXJMJS7GX6CTBV93TCCWH",
-          "title": "Elevated errors with Codex and ChatGPT conversations",
-          "status": "resolved",
-          "impact": "none",
-          "startedAt": "2026-12-11T04:31:26.000Z",
-          "updatedAt": "2026-12-11T06:27:21.000Z",
-          "resolvedAt": "2026-12-11T06:27:21.000Z",
-          "summary": "All affected services are operating normally again. We’re sorry for the disruption, and we appreciate your patience."
-        },
-        {
-          "id": "01M9FMQASSJSZ0Q3SJ4NW2ZMPN",
-          "title": "Elevated errors with ChatGPT web and Codex Web",
-          "status": "resolved",
-          "impact": "minor",
-          "startedAt": "2026-12-10T09:32:04.000Z",
-          "updatedAt": "2026-12-10T10:40:41.000Z",
-          "resolvedAt": "2026-12-10T10:40:41.000Z",
-          "summary": "The issue affecting ChatGPT and Codex Web is resolved. Error rates have returned to normal across the affected services. We’re sorry for the disruption."
-        }
-      ]
-    },
-    {
       "id": "anthropic",
       "providerId": "anthropic",
       "name": "Anthropic",
@@ -197,7 +100,7 @@
       "sourceLabel": "Official status API",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-14T17:19:20.651Z",
+      "lastCheckedAt": "2026-12-14T18:38:36.195Z",
       "overallStatus": "operational",
       "overallLabel": "All Systems Operational",
       "summary": "No active incidents across 10 tracked components.",
@@ -287,7 +190,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-14T17:19:21.239Z",
+      "lastCheckedAt": "2026-12-14T18:38:36.922Z",
       "overallStatus": "operational",
       "overallLabel": "All systems operational",
       "summary": "Official provider status page reports all systems operational.",
@@ -307,7 +210,7 @@
       "sourceLabel": "Official incident feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-14T17:19:20.827Z",
+      "lastCheckedAt": "2026-12-14T18:38:36.494Z",
       "overallStatus": "operational",
       "overallLabel": "No active Gemini or Vertex AI incidents",
       "summary": "Filtered from the official Google Cloud public incident feed.",
@@ -340,6 +243,92 @@
       ]
     },
     {
+      "id": "openai",
+      "providerId": "openai",
+      "name": "OpenAI",
+      "colour": "#10a37f",
+      "websiteUrl": "https://openai.com",
+      "statusPageUrl": "https://status.openai.com",
+      "sourceKind": "statuspage_json",
+      "sourceLabel": "Official status API",
+      "monitored": true,
+      "fetchState": "live",
+      "lastCheckedAt": "2026-12-14T18:38:36.214Z",
+      "overallStatus": "operational",
+      "overallLabel": "All Systems Operational",
+      "summary": "No active incidents across 24 tracked components.",
+      "notes": null,
+      "components": [
+        {
+          "name": "Chat Completions",
+          "status": "operational"
+        },
+        {
+          "name": "Responses",
+          "status": "operational"
+        },
+        {
+          "name": "Agents",
+          "status": "operational"
+        },
+        {
+          "name": "Decisions",
+          "status": "operational"
+        },
+        {
+          "name": "Fine-tuning",
+          "status": "operational"
+        },
+        {
+          "name": "Embeddings",
+          "status": "operational"
+        }
+      ],
+      "activeIncidents": [],
+      "recentIncidents": [
+        {
+          "id": "01M9RNR3B60NGC52DM88NQ673R",
+          "title": "Elevated error rates in ChatGPT, Codex",
+          "status": "resolved",
+          "impact": "minor",
+          "startedAt": "2026-12-13T21:43:07.000Z",
+          "updatedAt": "2026-12-14T17:27:34.000Z",
+          "resolvedAt": "2026-12-14T17:27:34.000Z",
+          "summary": "All affected services are operating normally again. We’re sorry for the disruption, and we appreciate your patience."
+        },
+        {
+          "id": "01M9JGQ2Q4W0YCBJ9Y7MK83G1A",
+          "title": "Elevated errors with ChatGPT conversations on Business, Education and Team plans, and Work",
+          "status": "resolved",
+          "impact": "minor",
+          "startedAt": "2026-12-11T12:19:44.000Z",
+          "updatedAt": "2026-12-11T13:01:59.000Z",
+          "resolvedAt": "2026-12-11T13:01:59.000Z",
+          "summary": "All affected services are operating normally again. We’re sorry for the disruption, and we appreciate your patience."
+        },
+        {
+          "id": "01M9HNXJMJS7GX6CTBV93TCCWH",
+          "title": "Elevated errors with Codex and ChatGPT conversations",
+          "status": "resolved",
+          "impact": "none",
+          "startedAt": "2026-12-11T04:31:26.000Z",
+          "updatedAt": "2026-12-11T06:27:21.000Z",
+          "resolvedAt": "2026-12-11T06:27:21.000Z",
+          "summary": "All affected services are operating normally again. We’re sorry for the disruption, and we appreciate your patience."
+        },
+        {
+          "id": "01M9FMQASSJSZ0Q3SJ4NW2ZMPN",
+          "title": "Elevated errors with ChatGPT web and Codex Web",
+          "status": "resolved",
+          "impact": "minor",
+          "startedAt": "2026-12-10T09:32:04.000Z",
+          "updatedAt": "2026-12-10T10:40:41.000Z",
+          "resolvedAt": "2026-12-10T10:40:41.000Z",
+          "summary": "The issue affecting ChatGPT and Codex Web is resolved. Error rates have returned to normal across the affected services. We’re sorry for the disruption."
+        }
+      ]
+    },
+    {
       "id": "together",
       "providerId": null,
       "name": "Together AI",
@@ -350,7 +339,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-14T17:19:21.383Z",
+      "lastCheckedAt": "2026-12-14T18:38:37.090Z",
       "overallStatus": "operational",
       "overallLabel": "All systems operational",
       "summary": "Official provider status page reports all systems operational.",
@@ -374,7 +363,7 @@
       "overallStatus": "unknown",
       "overallLabel": "Status unavailable",
       "summary": null,
-      "notes": "HTTP 404 for https://status.deepseek.com/api/v2/incidents.json",
+      "notes": "HTTP 404 for https://status.deepseek.com/api/v2/summary.json",
       "components": [],
       "activeIncidents": [],
       "recentIncidents": []
