@@ -336,9 +336,13 @@ const baseJSON = safeJson(base);
         dot.href = `${base}models/${d.id}/`;
         const left = ((d.x - minX) / rangeX * 90 + 5);
         const bottom = ((d.y - minY) / rangeY * 85 + 5);
-        dot.className = 'absolute w-3 h-3 rounded-full hover:w-4 hover:h-4 transition-all cursor-pointer group';
-        dot.style.cssText = `left: ${left}%; bottom: ${bottom}%; background-color: ${d.colour}; opacity: 0.7; transform: translate(-50%, 50%);`;
+        dot.className = 'group absolute grid h-6 w-6 place-items-center rounded-full hover:z-10 focus-visible:z-10';
+        dot.style.cssText = `left: clamp(12px, ${left}%, calc(100% - 12px)); bottom: ${bottom}%; transform: translate(-50%, 50%);`;
         dot.title = `${d.name} (${d.provider}) - Evaluated composite: ${d.y}, Blended: $${d.price}/M`;
+        const marker = document.createElement('span');
+        marker.className = 'h-3 w-3 rounded-full opacity-70 transition-all group-hover:h-4 group-hover:w-4';
+        marker.style.backgroundColor = d.colour;
+        dot.appendChild(marker);
         chart.appendChild(dot);
       });
     }
