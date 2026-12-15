@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T12:47:37.799Z",
+  "generatedAt": "2026-12-15T13:57:02.489Z",
   "providers": [
     {
       "id": "fireworks",
@@ -12,7 +12,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-15T12:47:37.795Z",
+      "lastCheckedAt": "2026-12-15T13:57:02.483Z",
       "overallStatus": "major_outage",
       "overallLabel": "Partial outage",
       "summary": "Official provider status page reports: Partial outage.",
@@ -100,16 +100,12 @@
       "sourceLabel": "Official status API",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-15T12:47:34.714Z",
+      "lastCheckedAt": "2026-12-15T13:57:00.631Z",
       "overallStatus": "degraded",
       "overallLabel": "Partial System Degradation",
-      "summary": "2 active incidents across 24 tracked components.",
+      "summary": "1 active incident across 24 tracked components.",
       "notes": null,
       "components": [
-        {
-          "name": "Responses",
-          "status": "degraded_performance"
-        },
         {
           "name": "Conversations",
           "status": "degraded_performance"
@@ -123,6 +119,10 @@
           "status": "operational"
         },
         {
+          "name": "Responses",
+          "status": "operational"
+        },
+        {
           "name": "Agents",
           "status": "operational"
         },
@@ -132,16 +132,6 @@
         }
       ],
       "activeIncidents": [
-        {
-          "id": "01M9WHGEF3X6GW7EP189WBZ7A3",
-          "title": "Elevated errors with Responses API background mode",
-          "status": "monitoring",
-          "impact": "minor",
-          "startedAt": "2026-12-15T09:46:00.000Z",
-          "updatedAt": "2026-12-15T10:52:01.000Z",
-          "resolvedAt": null,
-          "summary": "We’ve applied a mitigation and are monitoring the affected services to confirm recovery."
-        },
         {
           "id": "01M9VE1PE09RNXST33PT0ZTXPT",
           "title": "Delays opening and sharing files in ChatGPT",
@@ -157,12 +147,12 @@
         {
           "id": "01M9WHGEF3X6GW7EP189WBZ7A3",
           "title": "Elevated errors with Responses API background mode",
-          "status": "monitoring",
+          "status": "resolved",
           "impact": "minor",
           "startedAt": "2026-12-15T09:46:00.000Z",
-          "updatedAt": "2026-12-15T10:52:01.000Z",
-          "resolvedAt": null,
-          "summary": "We’ve applied a mitigation and are monitoring the affected services to confirm recovery."
+          "updatedAt": "2026-12-15T13:48:25.000Z",
+          "resolvedAt": "2026-12-15T13:48:25.000Z",
+          "summary": "All affected services are operating normally again. We’re sorry for the disruption, and we appreciate your patience."
         },
         {
           "id": "01M9VJT5YX934SDTK57YZT3N62",
@@ -207,7 +197,7 @@
       "sourceLabel": "Official status API",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-15T12:47:34.642Z",
+      "lastCheckedAt": "2026-12-15T13:57:00.618Z",
       "overallStatus": "operational",
       "overallLabel": "All Systems Operational",
       "summary": "No active incidents across 10 tracked components.",
@@ -297,7 +287,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-15T12:47:35.793Z",
+      "lastCheckedAt": "2026-12-15T13:57:01.581Z",
       "overallStatus": "operational",
       "overallLabel": "All systems operational",
       "summary": "Official provider status page reports all systems operational.",
@@ -317,7 +307,7 @@
       "sourceLabel": "Official incident feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-15T12:47:35.267Z",
+      "lastCheckedAt": "2026-12-15T13:57:01.165Z",
       "overallStatus": "operational",
       "overallLabel": "No active Gemini or Vertex AI incidents",
       "summary": "Filtered from the official Google Cloud public incident feed.",
@@ -360,7 +350,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-15T12:47:35.869Z",
+      "lastCheckedAt": "2026-12-15T13:57:01.752Z",
       "overallStatus": "operational",
       "overallLabel": "All systems operational",
       "summary": "Official provider status page reports all systems operational.",
