@@ -1,5 +1,5 @@
 export const modelReleaseDesk = {
-  "generatedAt": "2026-12-15T21:13:06.541Z",
+  "generatedAt": "2026-12-15T22:27:51.532Z",
   "releaseWindowDays": 120,
   "relatedStoryWindowDays": 30,
   "newestVerifiedRelease": "2026-12-11",
@@ -86,6 +86,11 @@ export const modelReleaseDesk = {
         "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-cost-categories-amazon-bedrock/"
       },
       {
+        "title": "Amazon Bedrock now supports Claude Haiku 5.5 through India geographic cross-Region inference",
+        "date": "2026-12-15",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/bedrock-claude-haiku-india-cris/"
+      },
+      {
         "title": "Amazon Bedrock adds Claude Sonnet 5.5 and Claude Haiku 5.5 in-region support in the UK (London)",
         "date": "2026-12-14",
         "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/bedrock-claude-55-uk-london/"
@@ -134,11 +139,6 @@ export const modelReleaseDesk = {
         "title": "Amazon Bedrock AgentCore now brings third-party guardrails to AgentCore policy",
         "date": "2026-12-01",
         "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-policy-3-p-guardrails/"
-      },
-      {
-        "title": "Amazon Bedrock AgentCore runtime now supports Strands Box",
-        "date": "2026-12-01",
-        "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-runtime-strands-box/"
       }
     ],
     "anthropic": [
@@ -146,6 +146,11 @@ export const modelReleaseDesk = {
         "title": "Disrupting the use of Claude in a deceptive recruitment operation for Russia’s war in Ukraine",
         "date": "2026-12-15",
         "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia"
+      },
+      {
+        "title": "Policy principles for embedding independent evaluators in frontier AI companies",
+        "date": "2026-12-15",
+        "url": "https://www.anthropic.com/news/policy-principles-embedded-evaluators"
       },
       {
         "title": "Updating the alignment and AI R&D risk assessments from our August Risk Report",
@@ -196,11 +201,6 @@ export const modelReleaseDesk = {
         "title": "Migrating our Messages API to Rust",
         "date": "2026-11-25",
         "url": "https://www.anthropic.com/engineering/migrating-api-to-rust"
-      },
-      {
-        "title": "Turn artifacts into Mac and Windows apps",
-        "date": "2026-11-24",
-        "url": "https://claude.com/resources/articles/install-as-app"
       }
     ],
     "google": [
@@ -223,6 +223,11 @@ export const modelReleaseDesk = {
         "title": "How scientists really use AI, according to new data",
         "date": "2026-12-15",
         "url": "https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026/"
+      },
+      {
+        "title": "Gemini Decision 2: A frontier decision model",
+        "date": "2026-12-15",
+        "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/"
       },
       {
         "title": "How Gemini 4 is helping scientists accelerate their research",
@@ -258,11 +263,6 @@ export const modelReleaseDesk = {
         "title": "Search Live adds new visual responses for your voice conversations.",
         "date": "2026-12-10",
         "url": "https://blog.google/products-and-platforms/products/search/search-live-visual-responses-gemini-4-live/"
-      },
-      {
-        "title": "Accurate, robust transcription for real-world audio",
-        "date": "2026-12-10",
-        "url": "https://deepmind.google/blog/accurate-robust-transcription-for-real-world-audio/"
       }
     ],
     "minimax": [
