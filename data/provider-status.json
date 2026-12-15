@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T20:02:12.373Z",
+  "generatedAt": "2026-12-15T21:13:00.631Z",
   "providers": [
     {
       "id": "fireworks",
@@ -12,7 +12,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-15T20:02:12.367Z",
+      "lastCheckedAt": "2026-12-15T21:13:00.626Z",
       "overallStatus": "major_outage",
       "overallLabel": "Partial outage",
       "summary": "Official provider status page reports: Partial outage.",
@@ -100,10 +100,10 @@
       "sourceLabel": "Official status API",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-15T20:02:08.625Z",
+      "lastCheckedAt": "2026-12-15T21:12:58.468Z",
       "overallStatus": "degraded",
       "overallLabel": "Partial System Degradation",
-      "summary": "1 active incident across 24 tracked components.",
+      "summary": "2 active incidents across 24 tracked components.",
       "notes": null,
       "components": [
         {
@@ -133,6 +133,16 @@
       ],
       "activeIncidents": [
         {
+          "id": "01M9XP3AVEKE64AMNNWTR9T4TC",
+          "title": "Some private plugin skills may not load in ChatGPT",
+          "status": "identified",
+          "impact": "minor",
+          "startedAt": "2026-12-15T20:25:28.000Z",
+          "updatedAt": "2026-12-15T20:25:28.000Z",
+          "resolvedAt": null,
+          "summary": "We are aware of an issue that may prevent ChatGPT from loading instructions for some private plugin skills, even when they appear installed. We have identified the root cause and..."
+        },
+        {
           "id": "01M9VE1PE09RNXST33PT0ZTXPT",
           "title": "Delays opening and sharing files in ChatGPT",
           "status": "monitoring",
@@ -144,6 +154,16 @@
         }
       ],
       "recentIncidents": [
+        {
+          "id": "01M9XP3AVEKE64AMNNWTR9T4TC",
+          "title": "Some private plugin skills may not load in ChatGPT",
+          "status": "identified",
+          "impact": "minor",
+          "startedAt": "2026-12-15T20:25:28.000Z",
+          "updatedAt": "2026-12-15T20:25:28.000Z",
+          "resolvedAt": null,
+          "summary": "We are aware of an issue that may prevent ChatGPT from loading instructions for some private plugin skills, even when they appear installed. We have identified the root cause and..."
+        },
         {
           "id": "01M9WHGEF3X6GW7EP189WBZ7A3",
           "title": "Elevated errors with Responses API background mode",
@@ -173,16 +193,6 @@
           "updatedAt": "2026-12-15T01:35:11.000Z",
           "resolvedAt": null,
           "summary": "We’ve applied a mitigation and are monitoring the affected services to confirm recovery."
-        },
-        {
-          "id": "01M9VARJQ2DT0ARA9MM5PCSP4H",
-          "title": "Elevated error rates for GPT-5.4 Scale Tier API requests in the US region",
-          "status": "resolved",
-          "impact": "minor",
-          "startedAt": "2026-12-14T22:28:52.000Z",
-          "updatedAt": "2026-12-14T22:29:51.000Z",
-          "resolvedAt": "2026-12-14T22:09:51.000Z",
-          "summary": "Customers using GPT-5.4 Scale Tier with US data residency experienced elevated rates of HTTP 503 (Service Unavailable) errors on API requests. Service has been restored, and the i..."
         }
       ]
     },
@@ -197,7 +207,7 @@
       "sourceLabel": "Official status API",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-15T20:02:08.617Z",
+      "lastCheckedAt": "2026-12-15T21:12:58.423Z",
       "overallStatus": "operational",
       "overallLabel": "All Systems Operational",
       "summary": "No active incidents across 10 tracked components.",
@@ -287,7 +297,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-15T20:02:09.417Z",
+      "lastCheckedAt": "2026-12-15T21:12:59.657Z",
       "overallStatus": "operational",
       "overallLabel": "All systems operational",
       "summary": "Official provider status page reports all systems operational.",
@@ -307,7 +317,7 @@
       "sourceLabel": "Official incident feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-15T20:02:08.871Z",
+      "lastCheckedAt": "2026-12-15T21:12:58.883Z",
       "overallStatus": "operational",
       "overallLabel": "No active Gemini or Vertex AI incidents",
       "summary": "Filtered from the official Google Cloud public incident feed.",
@@ -350,7 +360,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-15T20:02:09.616Z",
+      "lastCheckedAt": "2026-12-15T21:12:59.748Z",
       "overallStatus": "operational",
       "overallLabel": "All systems operational",
       "summary": "Official provider status page reports all systems operational.",
@@ -374,7 +384,7 @@
       "overallStatus": "unknown",
       "overallLabel": "Status unavailable",
       "summary": null,
-      "notes": "HTTP 404 for https://status.deepseek.com/api/v2/summary.json",
+      "notes": "HTTP 404 for https://status.deepseek.com/api/v2/incidents.json",
       "components": [],
       "activeIncidents": [],
       "recentIncidents": []

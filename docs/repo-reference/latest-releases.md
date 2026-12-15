@@ -1,6 +1,6 @@
 # Latest Releases Snapshot
 
-Generated: 15 Dec 2026, 20:02 UTC
+Generated: 15 Dec 2026, 21:13 UTC
 
 This is the current release-desk view of the newest tracked launches. It is intended for quick repo-side review before editorial work or data promotion.
 
@@ -8,6 +8,7 @@ This is the current release-desk view of the newest tracked launches. It is inte
 
 | Date | Model | Provider | Status | Priority | Editor state | Benchmarks | Stories | Official |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 15 Dec 2026 | Qwen3.8 Flash Next | Alibaba | tracking | high | watch only | 0 | 1 | n/a |
 | 14 Dec 2026 | DeepSeek V4.1 Flash 1214 | DeepSeek | tracking | high | watch only | 0 | 0 | n/a |
 | 11 Dec 2026 | GPT-6.3 Astra | OpenAI | tracking | high | ready for editor | 5 | 0 | [official](https://openai.com/index/introducing-gpt-6-3-astra) |
 | 8 Dec 2026 | Nano Banana 3 | Google | tracking | high | watch only | 0 | 0 | n/a |
@@ -27,6 +28,5 @@ This is the current release-desk view of the newest tracked launches. It is inte
 | 9 Nov 2026 | Claude Fable 5.2 | Anthropic | tracking | watch | ready for editor | 5 | 2 | [official](https://www.anthropic.com/claude-fable-and-mythos-5-2) |
 | 9 Nov 2026 | Claude Mythos 5.2 | Anthropic | tracking | watch | ready for editor | 0 | 2 | [official](https://www.anthropic.com/claude-fable-and-mythos-5-2) |
 | 9 Nov 2026 | Muse Ember | Meta | tracking | watch | ready for editor | 1 | 0 | [official](https://dev.meta.ai/docs/models) |
-| 5 Nov 2026 | Gemini Omni 1.2 Flash | Google | active | watch | needs research | 0 | 0 | [official](https://blog.google/innovation-and-ai/technology/developers-tools/introducing-gemini-omni-1-2-flash/) |
 
 Raw export: [model-release-desk.json](../../public/data/model-release-desk.json)

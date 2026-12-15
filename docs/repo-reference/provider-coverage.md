@@ -1,6 +1,6 @@
 # Provider Coverage Snapshot
 
-Generated: 15 Dec 2026, 20:02 UTC
+Generated: 15 Dec 2026, 21:13 UTC
 
 This table shows how much of each provider's public model surface is currently represented in the site cache.
 
@@ -10,7 +10,7 @@ This table shows how much of each provider's public model surface is currently r
 | Google | 13 | 14 | 1 | Nano Banana 3 (8 Dec 2026) | [status](https://status.cloud.google.com) | [docs](https://ai.google.dev/gemini-api/docs/models) |
 | Anthropic | 12 | 12 | 1 | Claude Fable 5.2 (9 Nov 2026) | [status](https://status.claude.com) | [docs](https://docs.anthropic.com) |
 | Meta | 6 | 1 | 1 | Muse Ember (9 Nov 2026) | n/a | [docs](https://llama.meta.com/docs) |
-| Alibaba | 5 | 8 | 0 | Qwen4 35B A3B (4 Dec 2026) | n/a | [docs](https://help.aliyun.com/zh/model-studio/model-pricing) |
+| Alibaba | 5 | 8 | 0 | Qwen3.8 Flash Next (15 Dec 2026) | n/a | [docs](https://help.aliyun.com/zh/model-studio/model-pricing) |
 | Amazon | 4 | 3 | 0 | Amazon Ergo (1 Dec 2026) | [status](https://health.aws.amazon.com) | [docs](https://docs.aws.amazon.com/bedrock) |
 | Cohere | 4 | 1 | 0 | n/a | [status](https://status.cohere.com) | [docs](https://docs.cohere.com) |
 | Black Forest Labs | 4 | 0 | 0 | n/a | n/a | n/a |
