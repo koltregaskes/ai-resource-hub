@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T17:01:40.971Z",
+  "generatedAt": "2026-12-15T18:06:16.582Z",
   "releaseWindowDays": 120,
   "relatedStoryWindowDays": 30,
   "newestVerifiedRelease": "2026-12-11",
@@ -81,6 +81,11 @@
     ],
     "amazon": [
       {
+        "title": "AWS Cost Categories now supports Amazon Bedrock product attributes",
+        "date": "2026-12-15",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-cost-categories-amazon-bedrock/"
+      },
+      {
         "title": "Amazon Bedrock adds Claude Sonnet 5.5 and Claude Haiku 5.5 in-region support in the UK (London)",
         "date": "2026-12-14",
         "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/bedrock-claude-55-uk-london/"
@@ -134,14 +139,14 @@
         "title": "Amazon Bedrock AgentCore runtime now supports Strands Box",
         "date": "2026-12-01",
         "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-runtime-strands-box/"
-      },
-      {
-        "title": "Amazon Bedrock Gateway and smart routing are now available in gated preview",
-        "date": "2026-12-01",
-        "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-gateway-smart-routing-gated-preview/"
       }
     ],
     "anthropic": [
+      {
+        "title": "Disrupting the use of Claude in a deceptive recruitment operation for Russia’s war in Ukraine",
+        "date": "2026-12-15",
+        "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia"
+      },
       {
         "title": "Updating the alignment and AI R&D risk assessments from our August Risk Report",
         "date": "2026-12-10",
@@ -196,14 +201,14 @@
         "title": "Turn artifacts into Mac and Windows apps",
         "date": "2026-11-24",
         "url": "https://claude.com/resources/articles/install-as-app"
-      },
-      {
-        "title": "MCP servers can now ship skills, run tasks, and more with Claude",
-        "date": "2026-11-24",
-        "url": "https://claude.com/resources/articles/skills-over-mcp-tasks-and-more"
       }
     ],
     "google": [
+      {
+        "title": "How Gemini 4 is helping scientists accelerate their research",
+        "date": "2026-12-15",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/"
+      },
       {
         "title": "3 things we learned from 60 million AI interactions",
         "date": "2026-12-15",
@@ -213,6 +218,16 @@
         "title": "How scientists really use AI, according to new data",
         "date": "2026-12-15",
         "url": "https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026/"
+      },
+      {
+        "title": "How Gemini 4 is helping scientists accelerate their research",
+        "date": "2026-12-15",
+        "url": "https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research/"
+      },
+      {
+        "title": "Lyria 4: Evolving music generation into co-production",
+        "date": "2026-12-15",
+        "url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/"
       },
       {
         "title": "Easing power grid congestion",
@@ -248,21 +263,6 @@
         "title": "AlphaFold Kinome: Mapping the internal wiring of the cell",
         "date": "2026-12-10",
         "url": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/"
-      },
-      {
-        "title": "We’re co-designing an AI research assistant for policymakers.",
-        "date": "2026-12-09",
-        "url": "https://blog.google/innovation-and-ai/models-and-research/google-research/policy-compass-south-africa-ai-research/"
-      },
-      {
-        "title": "Try your Google AI Ultra plan in eligible coding agents",
-        "date": "2026-12-09",
-        "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/"
-      },
-      {
-        "title": "Create and edit images in Search with Nano Banana 3, our best image model yet.",
-        "date": "2026-12-08",
-        "url": "https://blog.google/products-and-platforms/products/search/nano-banana-3-search/"
       }
     ],
     "minimax": [
@@ -400,6 +400,11 @@
     ],
     "openai": [
       {
+        "title": "How Meesho lets AI clear low-risk pull requests",
+        "date": "2026-12-15",
+        "url": "https://openai.com/business/customer-stories/meesho-code-review-codex"
+      },
+      {
         "title": "AI use is accelerating. So is the gap between companies.",
         "date": "2026-12-15",
         "url": "https://openai.com/index/enterprise-ai-in-2027"
@@ -453,11 +458,6 @@
         "title": "Honoring human rights defenders",
         "date": "2026-12-10",
         "url": "https://openai.com/index/honoring-human-rights-defenders"
-      },
-      {
-        "title": "Investing in San Francisco",
-        "date": "2026-12-10",
-        "url": "https://openai.com/index/investing-in-san-francisco-housing"
       }
     ],
     "zhipu": [
