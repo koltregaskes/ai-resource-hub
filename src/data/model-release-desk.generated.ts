@@ -1,11 +1,17 @@
 export const modelReleaseDesk = {
-  "generatedAt": "2026-12-15T02:27:53.522Z",
+  "generatedAt": "2026-12-15T03:26:06.782Z",
   "releaseWindowDays": 120,
   "relatedStoryWindowDays": 30,
   "newestVerifiedRelease": "2026-12-11",
   "newestCatalogueRelease": "2026-12-14",
   "labUpdates": {
     "alibaba": [
+      {
+        "title": "deepseek-v4.1-flash-1214",
+        "date": "2026-12-15",
+        "url": "https://docs.qwencloud.com/changelog/models#december-15-2026",
+        "modelName": "deepseek-v4.1-flash-1214"
+      },
       {
         "title": "qwen-audio-3.1-tts-flash",
         "date": "2026-12-09",
@@ -71,12 +77,6 @@ export const modelReleaseDesk = {
         "date": "2026-12-07",
         "url": "https://docs.qwencloud.com/changelog/models#december-7-2026",
         "modelName": "happywan-prime"
-      },
-      {
-        "title": "qwen3.8-omni-flash",
-        "date": "2026-12-07",
-        "url": "https://docs.qwencloud.com/changelog/models#december-7-2026",
-        "modelName": "qwen3.8-omni-flash"
       }
     ],
     "amazon": [
