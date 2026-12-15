@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T18:06:16.582Z",
+  "generatedAt": "2026-12-15T19:06:07.853Z",
   "releaseWindowDays": 120,
   "relatedStoryWindowDays": 30,
   "newestVerifiedRelease": "2026-12-11",
@@ -210,6 +210,11 @@
         "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/"
       },
       {
+        "title": "A more helpful creative agent in Google Flow",
+        "date": "2026-12-15",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/"
+      },
+      {
         "title": "3 things we learned from 60 million AI interactions",
         "date": "2026-12-15",
         "url": "https://blog.google/innovation-and-ai/technology/ai/ai-economy-atlas-december-2026/"
@@ -258,11 +263,6 @@
         "title": "Accurate, robust transcription for real-world audio",
         "date": "2026-12-10",
         "url": "https://deepmind.google/blog/accurate-robust-transcription-for-real-world-audio/"
-      },
-      {
-        "title": "AlphaFold Kinome: Mapping the internal wiring of the cell",
-        "date": "2026-12-10",
-        "url": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/"
       }
     ],
     "minimax": [
@@ -405,9 +405,19 @@
         "url": "https://openai.com/business/customer-stories/meesho-code-review-codex"
       },
       {
+        "title": "Dynamic Weird Machine Programming",
+        "date": "2026-12-15",
+        "url": "https://openai.com/index/dynamic-weird-machine-programming"
+      },
+      {
         "title": "AI use is accelerating. So is the gap between companies.",
         "date": "2026-12-15",
         "url": "https://openai.com/index/enterprise-ai-in-2027"
+      },
+      {
+        "title": "The judgement bubble",
+        "date": "2026-12-15",
+        "url": "https://openai.com/index/the-judgement-bubble"
       },
       {
         "title": "At CodeRabbit, a designer turns ideas into software with Codex",
@@ -448,16 +458,6 @@
         "title": "How Mozilla used GPT-6 Cyber to find 146 Firefox bugs",
         "date": "2026-12-11",
         "url": "https://openai.com/business/customer-stories/mozilla-firefox-security"
-      },
-      {
-        "title": "Introducing GPT‑6.3 Astra",
-        "date": "2026-12-11",
-        "url": "https://openai.com/index/introducing-gpt-6-3-astra"
-      },
-      {
-        "title": "Honoring human rights defenders",
-        "date": "2026-12-10",
-        "url": "https://openai.com/index/honoring-human-rights-defenders"
       }
     ],
     "zhipu": [
