@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T13:57:17.821Z",
+  "generatedAt": "2026-12-15T15:02:36.715Z",
   "releaseWindowDays": 120,
   "relatedStoryWindowDays": 30,
   "newestVerifiedRelease": "2026-12-11",
@@ -205,6 +205,16 @@
     ],
     "google": [
       {
+        "title": "3 things we learned from 60 million AI interactions",
+        "date": "2026-12-15",
+        "url": "https://blog.google/innovation-and-ai/technology/ai/ai-economy-atlas-december-2026/"
+      },
+      {
+        "title": "How scientists really use AI, according to new data",
+        "date": "2026-12-15",
+        "url": "https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026/"
+      },
+      {
         "title": "Easing power grid congestion",
         "date": "2026-12-11",
         "url": "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/"
@@ -253,16 +263,6 @@
         "title": "Create and edit images in Search with Nano Banana 3, our best image model yet.",
         "date": "2026-12-08",
         "url": "https://blog.google/products-and-platforms/products/search/nano-banana-3-search/"
-      },
-      {
-        "title": "See what worked in 2026 before you plan 2027, with Ask Advisor in Google Analytics.",
-        "date": "2026-12-08",
-        "url": "https://blog.google/products/marketingplatform/analytics/end-of-year-analytics/"
-      },
-      {
-        "title": "Nano Banana 3 brings precise creative control to your images",
-        "date": "2026-12-08",
-        "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/"
       }
     ],
     "minimax": [
@@ -400,6 +400,11 @@
     ],
     "openai": [
       {
+        "title": "AI use is accelerating. So is the gap between companies.",
+        "date": "2026-12-15",
+        "url": "https://openai.com/index/enterprise-ai-in-2027"
+      },
+      {
         "title": "At CodeRabbit, a designer turns ideas into software with Codex",
         "date": "2026-12-14",
         "url": "https://openai.com/business/customer-stories/coderabbit-design-production-codex"
@@ -453,11 +458,6 @@
         "title": "Investing in San Francisco",
         "date": "2026-12-10",
         "url": "https://openai.com/index/investing-in-san-francisco-housing"
-      },
-      {
-        "title": "Reconstructing molecular structures with AI",
-        "date": "2026-12-10",
-        "url": "https://openai.com/index/reconstructing-molecular-structures-with-ai"
       }
     ],
     "zhipu": [
