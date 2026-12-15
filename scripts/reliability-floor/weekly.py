@@ -59,10 +59,13 @@ def prompt_for(condition):
     return '\n\n'.join(paragraphs)
 
 def score(text, model, condition):
+    candidate = re.compile(r'\b(L[12]|A[12]|C[12]|H[12])\s*\|')
+    answer = re.compile(r'(L[12]|A[12]|C[12]|H[12])\|([A-Za-z0-9_.-]+)\|([A-Za-z0-9_.-]+)\|([A-Za-z0-9_.-]+)')
     matches = {}
-    for match in re.finditer(r'\b(L[12]|A[12]|C[12]|H[12])\|([A-Za-z0-9_.-]+)\|([A-Za-z0-9_.-]+)\|([A-Za-z0-9_.-]+)', text):
-        case, *fields = match.groups()
-        matches.setdefault(case, []).append(fields)
+    for line in text.splitlines():
+        exact = answer.fullmatch(line)
+        for case in candidate.findall(line):
+            matches.setdefault(case, []).append(list(exact.groups()[1:]) if exact else [])
     for case, _, query, _, expected, current in CASES:
         selected = reference_for(query, current, condition)
         candidates = matches.get(case, [])
