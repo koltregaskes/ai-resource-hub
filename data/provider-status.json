@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T00:34:50.745Z",
+  "generatedAt": "2026-12-15T01:33:47.891Z",
   "providers": [
     {
       "id": "fireworks",
@@ -12,7 +12,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-15T00:34:50.741Z",
+      "lastCheckedAt": "2026-12-15T01:33:47.886Z",
       "overallStatus": "major_outage",
       "overallLabel": "Partial outage",
       "summary": "Official provider status page reports: Partial outage.",
@@ -100,10 +100,10 @@
       "sourceLabel": "Official status API",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-15T00:34:49.173Z",
+      "lastCheckedAt": "2026-12-15T01:33:46.274Z",
       "overallStatus": "degraded",
       "overallLabel": "Partial System Degradation",
-      "summary": "1 active incident across 24 tracked components.",
+      "summary": "2 active incidents across 24 tracked components.",
       "notes": null,
       "components": [
         {
@@ -111,27 +111,37 @@
           "status": "degraded_performance"
         },
         {
-          "name": "File uploads",
+          "name": "Login",
           "status": "degraded_performance"
         },
         {
-          "name": "Chat Completions",
-          "status": "operational"
+          "name": "ChatGPT Work",
+          "status": "degraded_performance"
         },
         {
-          "name": "Responses",
-          "status": "operational"
+          "name": "Codex in ChatGPT Desktop",
+          "status": "degraded_performance"
         },
         {
-          "name": "Agents",
-          "status": "operational"
+          "name": "Compliance API",
+          "status": "degraded_performance"
         },
         {
-          "name": "Decisions",
-          "status": "operational"
+          "name": "Search",
+          "status": "degraded_performance"
         }
       ],
       "activeIncidents": [
+        {
+          "id": "01M9VJT5YX934SDTK57YZT3N62",
+          "title": "Elevated error rates across ChatGPT, Codex",
+          "status": "monitoring",
+          "impact": "minor",
+          "startedAt": "2026-12-15T00:49:33.000Z",
+          "updatedAt": "2026-12-15T00:57:43.000Z",
+          "resolvedAt": null,
+          "summary": "We’ve applied a mitigation and are monitoring the affected services to confirm recovery."
+        },
         {
           "id": "01M9VE1PE09RNXST33PT0ZTXPT",
           "title": "Delays opening and sharing files in ChatGPT",
@@ -144,6 +154,16 @@
         }
       ],
       "recentIncidents": [
+        {
+          "id": "01M9VJT5YX934SDTK57YZT3N62",
+          "title": "Elevated error rates across ChatGPT, Codex",
+          "status": "monitoring",
+          "impact": "minor",
+          "startedAt": "2026-12-15T00:49:33.000Z",
+          "updatedAt": "2026-12-15T00:57:43.000Z",
+          "resolvedAt": null,
+          "summary": "We’ve applied a mitigation and are monitoring the affected services to confirm recovery."
+        },
         {
           "id": "01M9VE1PE09RNXST33PT0ZTXPT",
           "title": "Delays opening and sharing files in ChatGPT",
@@ -173,16 +193,6 @@
           "updatedAt": "2026-12-14T17:27:34.000Z",
           "resolvedAt": "2026-12-14T17:27:34.000Z",
           "summary": "All affected services are operating normally again. We’re sorry for the disruption, and we appreciate your patience."
-        },
-        {
-          "id": "01M9JGQ2Q4W0YCBJ9Y7MK83G1A",
-          "title": "Elevated errors with ChatGPT conversations on Business, Education and Team plans, and Work",
-          "status": "resolved",
-          "impact": "minor",
-          "startedAt": "2026-12-11T12:19:44.000Z",
-          "updatedAt": "2026-12-11T13:01:59.000Z",
-          "resolvedAt": "2026-12-11T13:01:59.000Z",
-          "summary": "All affected services are operating normally again. We’re sorry for the disruption, and we appreciate your patience."
         }
       ]
     },
@@ -197,7 +207,7 @@
       "sourceLabel": "Official status API",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-15T00:34:49.129Z",
+      "lastCheckedAt": "2026-12-15T01:33:46.233Z",
       "overallStatus": "operational",
       "overallLabel": "All Systems Operational",
       "summary": "No active incidents across 10 tracked components.",
@@ -287,7 +297,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-15T00:34:49.967Z",
+      "lastCheckedAt": "2026-12-15T01:33:47.144Z",
       "overallStatus": "operational",
       "overallLabel": "All systems operational",
       "summary": "Official provider status page reports all systems operational.",
@@ -307,7 +317,7 @@
       "sourceLabel": "Official incident feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-15T00:34:49.486Z",
+      "lastCheckedAt": "2026-12-15T01:33:46.475Z",
       "overallStatus": "operational",
       "overallLabel": "No active Gemini or Vertex AI incidents",
       "summary": "Filtered from the official Google Cloud public incident feed.",
@@ -350,7 +360,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-15T00:34:50.241Z",
+      "lastCheckedAt": "2026-12-15T01:33:47.305Z",
       "overallStatus": "operational",
       "overallLabel": "All systems operational",
       "summary": "Official provider status page reports all systems operational.",
@@ -374,7 +384,7 @@
       "overallStatus": "unknown",
       "overallLabel": "Status unavailable",
       "summary": null,
-      "notes": "HTTP 404 for https://status.deepseek.com/api/v2/summary.json",
+      "notes": "HTTP 404 for https://status.deepseek.com/api/v2/incidents.json",
       "components": [],
       "activeIncidents": [],
       "recentIncidents": []

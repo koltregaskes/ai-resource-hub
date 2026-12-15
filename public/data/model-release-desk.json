@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T00:34:56.564Z",
+  "generatedAt": "2026-12-15T01:33:53.141Z",
   "releaseWindowDays": 120,
   "relatedStoryWindowDays": 30,
   "newestVerifiedRelease": "2026-12-11",
@@ -410,6 +410,11 @@
         "url": "https://openai.com/business/customer-stories/mixi-codex"
       },
       {
+        "title": "Ollive AI keeps agents in check with the Decisions API and Codex",
+        "date": "2026-12-14",
+        "url": "https://openai.com/business/customer-stories/ollive-ai-decisions-api"
+      },
+      {
         "title": "Is insurance the answer?",
         "date": "2026-12-14",
         "url": "https://openai.com/index/is-insurance-the-answer"
@@ -453,11 +458,6 @@
         "title": "Reconstructing molecular structures with AI",
         "date": "2026-12-10",
         "url": "https://openai.com/index/reconstructing-molecular-structures-with-ai"
-      },
-      {
-        "title": "Additional privacy information for Australian users",
-        "date": "2026-12-10",
-        "url": "https://openai.com/policies/au-privacy-information"
       }
     ],
     "zhipu": [
@@ -705,6 +705,18 @@
           "evidenceState": "verified-row"
         },
         {
+          "benchmark_id": "frontiermath-tier-4-v2",
+          "benchmark_name": "FrontierMath Tier 4 v2",
+          "category": "reasoning",
+          "score": 100,
+          "scale_max": 100,
+          "source": "Epoch AI",
+          "sourceUrl": "https://epoch.ai/data/benchmark_data.zip#frontiermath_tier_4_v2.csv/GAtc4wCcYbhDpHebYv5aUp",
+          "measuredAt": "2026-12-11T23:06:52.000Z",
+          "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), frontiermath_tier_4_v2.csv, run GAtc4wCcYbhDpHebYv5aUp, gpt-6.3-astra_max. Best score across scorers; date is the evaluation start.",
+          "evidenceState": "verified-row"
+        },
+        {
           "benchmark_id": "gpqa-diamond",
           "benchmark_name": "GPQA Diamond",
           "category": "reasoning",
@@ -729,27 +741,15 @@
           "evidenceState": "verified-row"
         },
         {
-          "benchmark_id": "ship-sense",
-          "benchmark_name": "Ship Sense",
+          "benchmark_id": "frontiermath-tiers-1-3-v2",
+          "benchmark_name": "FrontierMath Tiers 1–3 v2",
           "category": "reasoning",
-          "score": 94.09746167810682,
-          "scale_max": 100,
-          "source": "Ship Sense",
-          "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/gpt-6.3-astra",
-          "measuredAt": "2026-12-03T00:00:00.000Z",
-          "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, GPT-6.3 Astra. Date is the published scoring run, which may regrade saved responses.",
-          "evidenceState": "verified-row"
-        },
-        {
-          "benchmark_id": "simpleqa-verified",
-          "benchmark_name": "SimpleQA Verified",
-          "category": "knowledge",
-          "score": 76.4,
+          "score": 94.38596491,
           "scale_max": 100,
           "source": "Epoch AI",
-          "sourceUrl": "https://epoch.ai/data/benchmark_data.zip#simpleqa_verified.csv/cnzrMBAd97Wsv2tLZjbGPD",
-          "measuredAt": "2026-12-11T23:07:13.000Z",
-          "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), simpleqa_verified.csv, run cnzrMBAd97Wsv2tLZjbGPD, gpt-6.3-astra_max. Best score across scorers; date is the evaluation start.",
+          "sourceUrl": "https://epoch.ai/data/benchmark_data.zip#frontiermath_tiers_1_3_v2.csv/UdTjpZ7cbxxUbK8jjzoKqu",
+          "measuredAt": "2026-12-11T23:06:43.000Z",
+          "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), frontiermath_tiers_1_3_v2.csv, run UdTjpZ7cbxxUbK8jjzoKqu, gpt-6.3-astra_max. Best score across scorers; date is the evaluation start.",
           "evidenceState": "verified-row"
         }
       ],

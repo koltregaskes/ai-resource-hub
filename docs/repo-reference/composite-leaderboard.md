@@ -1,6 +1,6 @@
 # Composite Leaderboard Snapshot
 
-Generated: 15 Dec 2026, 00:35 UTC
+Generated: 15 Dec 2026, 01:33 UTC
 
 This is the repo-readable top slice of the current benchmark-weighted leaderboard used on the website.
 
@@ -9,10 +9,10 @@ This is the repo-readable top slice of the current benchmark-weighted leaderboar
 | Rank | Model | Provider | Composite | Bench | Coverage | Best for | Price | Released |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | Claude Fable 5.2 | Anthropic | 94.9 | 94.9 / 7 | 100% | Coding | $8.00 / $40.00 | 09 Nov 2026 |
-| 2 | GPT-6.2 Astra | OpenAI | 92.7 | 92.7 / 7 | 100% | Reasoning | $8.00 / $40.00 | 17 Nov 2026 |
-| 3 | Gemini 4 Neon | Google | 92.2 | 92.2 / 7 | 100% | Reasoning | $3.00 / $15.00 | 18 Nov 2026 |
-| 4 | Gemini 4 Carbon | Google | 90.2 | 90.2 / 7 | 100% | Reasoning | $4.00 / $20.00 | 10 Nov 2026 |
-| 5 | GPT-6.3 Astra | OpenAI | 89.0 | 92.7 / 5 | 73% | Reasoning | Unverified | 11 Dec 2026 |
+| 2 | GPT-6.3 Astra | OpenAI | 93.9 | 93.9 / 7 | 100% | Reasoning | Unverified | 11 Dec 2026 |
+| 3 | GPT-6.2 Astra | OpenAI | 92.7 | 92.7 / 7 | 100% | Reasoning | $8.00 / $40.00 | 17 Nov 2026 |
+| 4 | Gemini 4 Neon | Google | 92.2 | 92.2 / 7 | 100% | Reasoning | $3.00 / $15.00 | 18 Nov 2026 |
+| 5 | Gemini 4 Carbon | Google | 90.2 | 90.2 / 7 | 100% | Reasoning | $4.00 / $20.00 | 10 Nov 2026 |
 | 6 | GPT-6.2 Sol | OpenAI | 87.1 | 87.1 / 7 | 100% | Coding | $2.00 / $10.00 | 17 Nov 2026 |
 | 7 | Gemini 4 Hydrogen | Google | 84.3 | 84.3 / 7 | 100% | Reasoning | $1.50 / $7.50 | 12 Nov 2026 |
 | 8 | GPT-6.1 Terra | OpenAI | 83.9 | 83.9 / 7 | 100% | Reasoning | $1.00 / $5.00 | 26 Oct 2026 |

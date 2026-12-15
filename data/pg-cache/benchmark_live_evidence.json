@@ -1963,6 +1963,24 @@
   },
   {
     "modelId": "gpt-6.3-astra",
+    "benchmarkId": "frontiermath-tier-4-v2",
+    "score": 100,
+    "source": "Epoch AI",
+    "sourceUrl": "https://epoch.ai/data/benchmark_data.zip#frontiermath_tier_4_v2.csv/GAtc4wCcYbhDpHebYv5aUp",
+    "measuredAt": "2026-12-11T23:06:52.000Z",
+    "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), frontiermath_tier_4_v2.csv, run GAtc4wCcYbhDpHebYv5aUp, gpt-6.3-astra_max. Best score across scorers; date is the evaluation start."
+  },
+  {
+    "modelId": "gpt-6.3-astra",
+    "benchmarkId": "frontiermath-tiers-1-3-v2",
+    "score": 94.38596491,
+    "source": "Epoch AI",
+    "sourceUrl": "https://epoch.ai/data/benchmark_data.zip#frontiermath_tiers_1_3_v2.csv/UdTjpZ7cbxxUbK8jjzoKqu",
+    "measuredAt": "2026-12-11T23:06:43.000Z",
+    "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), frontiermath_tiers_1_3_v2.csv, run UdTjpZ7cbxxUbK8jjzoKqu, gpt-6.3-astra_max. Best score across scorers; date is the evaluation start."
+  },
+  {
+    "modelId": "gpt-6.3-astra",
     "benchmarkId": "gpqa-diamond",
     "score": 96.52777778,
     "source": "Epoch AI",
