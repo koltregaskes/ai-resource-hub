@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T23:21:23.172Z",
+  "generatedAt": "2026-12-15T00:34:50.745Z",
   "providers": [
     {
       "id": "fireworks",
@@ -12,7 +12,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-14T23:21:23.167Z",
+      "lastCheckedAt": "2026-12-15T00:34:50.741Z",
       "overallStatus": "major_outage",
       "overallLabel": "Partial outage",
       "summary": "Official provider status page reports: Partial outage.",
@@ -90,6 +90,103 @@
       ]
     },
     {
+      "id": "openai",
+      "providerId": "openai",
+      "name": "OpenAI",
+      "colour": "#10a37f",
+      "websiteUrl": "https://openai.com",
+      "statusPageUrl": "https://status.openai.com",
+      "sourceKind": "statuspage_json",
+      "sourceLabel": "Official status API",
+      "monitored": true,
+      "fetchState": "live",
+      "lastCheckedAt": "2026-12-15T00:34:49.173Z",
+      "overallStatus": "degraded",
+      "overallLabel": "Partial System Degradation",
+      "summary": "1 active incident across 24 tracked components.",
+      "notes": null,
+      "components": [
+        {
+          "name": "Conversations",
+          "status": "degraded_performance"
+        },
+        {
+          "name": "File uploads",
+          "status": "degraded_performance"
+        },
+        {
+          "name": "Chat Completions",
+          "status": "operational"
+        },
+        {
+          "name": "Responses",
+          "status": "operational"
+        },
+        {
+          "name": "Agents",
+          "status": "operational"
+        },
+        {
+          "name": "Decisions",
+          "status": "operational"
+        }
+      ],
+      "activeIncidents": [
+        {
+          "id": "01M9VE1PE09RNXST33PT0ZTXPT",
+          "title": "Delays opening and sharing files in ChatGPT",
+          "status": "investigating",
+          "impact": "minor",
+          "startedAt": "2026-12-14T23:26:17.000Z",
+          "updatedAt": "2026-12-14T23:26:17.000Z",
+          "resolvedAt": null,
+          "summary": "We’ve identified an issue delaying access to some uploaded files in ChatGPT, including attachments in Pages and files in shared conversations. Affected files may remain in a proce..."
+        }
+      ],
+      "recentIncidents": [
+        {
+          "id": "01M9VE1PE09RNXST33PT0ZTXPT",
+          "title": "Delays opening and sharing files in ChatGPT",
+          "status": "investigating",
+          "impact": "minor",
+          "startedAt": "2026-12-14T23:26:17.000Z",
+          "updatedAt": "2026-12-14T23:26:17.000Z",
+          "resolvedAt": null,
+          "summary": "We’ve identified an issue delaying access to some uploaded files in ChatGPT, including attachments in Pages and files in shared conversations. Affected files may remain in a proce..."
+        },
+        {
+          "id": "01M9VARJQ2DT0ARA9MM5PCSP4H",
+          "title": "Elevated error rates for GPT-5.4 Scale Tier API requests in the US region",
+          "status": "resolved",
+          "impact": "minor",
+          "startedAt": "2026-12-14T22:28:52.000Z",
+          "updatedAt": "2026-12-14T22:29:51.000Z",
+          "resolvedAt": "2026-12-14T22:09:51.000Z",
+          "summary": "Customers using GPT-5.4 Scale Tier with US data residency experienced elevated rates of HTTP 503 (Service Unavailable) errors on API requests. Service has been restored, and the i..."
+        },
+        {
+          "id": "01M9RNR3B60NGC52DM88NQ673R",
+          "title": "Elevated error rates in ChatGPT, Codex",
+          "status": "resolved",
+          "impact": "minor",
+          "startedAt": "2026-12-13T21:43:07.000Z",
+          "updatedAt": "2026-12-14T17:27:34.000Z",
+          "resolvedAt": "2026-12-14T17:27:34.000Z",
+          "summary": "All affected services are operating normally again. We’re sorry for the disruption, and we appreciate your patience."
+        },
+        {
+          "id": "01M9JGQ2Q4W0YCBJ9Y7MK83G1A",
+          "title": "Elevated errors with ChatGPT conversations on Business, Education and Team plans, and Work",
+          "status": "resolved",
+          "impact": "minor",
+          "startedAt": "2026-12-11T12:19:44.000Z",
+          "updatedAt": "2026-12-11T13:01:59.000Z",
+          "resolvedAt": "2026-12-11T13:01:59.000Z",
+          "summary": "All affected services are operating normally again. We’re sorry for the disruption, and we appreciate your patience."
+        }
+      ]
+    },
+    {
       "id": "anthropic",
       "providerId": "anthropic",
       "name": "Anthropic",
@@ -100,7 +197,7 @@
       "sourceLabel": "Official status API",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-14T23:21:21.974Z",
+      "lastCheckedAt": "2026-12-15T00:34:49.129Z",
       "overallStatus": "operational",
       "overallLabel": "All Systems Operational",
       "summary": "No active incidents across 10 tracked components.",
@@ -190,7 +287,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-14T23:21:22.731Z",
+      "lastCheckedAt": "2026-12-15T00:34:49.967Z",
       "overallStatus": "operational",
       "overallLabel": "All systems operational",
       "summary": "Official provider status page reports all systems operational.",
@@ -210,7 +307,7 @@
       "sourceLabel": "Official incident feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-14T23:21:22.133Z",
+      "lastCheckedAt": "2026-12-15T00:34:49.486Z",
       "overallStatus": "operational",
       "overallLabel": "No active Gemini or Vertex AI incidents",
       "summary": "Filtered from the official Google Cloud public incident feed.",
@@ -243,92 +340,6 @@
       ]
     },
     {
-      "id": "openai",
-      "providerId": "openai",
-      "name": "OpenAI",
-      "colour": "#10a37f",
-      "websiteUrl": "https://openai.com",
-      "statusPageUrl": "https://status.openai.com",
-      "sourceKind": "statuspage_json",
-      "sourceLabel": "Official status API",
-      "monitored": true,
-      "fetchState": "live",
-      "lastCheckedAt": "2026-12-14T23:21:21.973Z",
-      "overallStatus": "operational",
-      "overallLabel": "All Systems Operational",
-      "summary": "No active incidents across 24 tracked components.",
-      "notes": null,
-      "components": [
-        {
-          "name": "Chat Completions",
-          "status": "operational"
-        },
-        {
-          "name": "Responses",
-          "status": "operational"
-        },
-        {
-          "name": "Agents",
-          "status": "operational"
-        },
-        {
-          "name": "Decisions",
-          "status": "operational"
-        },
-        {
-          "name": "Fine-tuning",
-          "status": "operational"
-        },
-        {
-          "name": "Embeddings",
-          "status": "operational"
-        }
-      ],
-      "activeIncidents": [],
-      "recentIncidents": [
-        {
-          "id": "01M9VARJQ2DT0ARA9MM5PCSP4H",
-          "title": "Elevated error rates for GPT-5.4 Scale Tier API requests in the US region",
-          "status": "resolved",
-          "impact": "minor",
-          "startedAt": "2026-12-14T22:28:52.000Z",
-          "updatedAt": "2026-12-14T22:29:51.000Z",
-          "resolvedAt": "2026-12-14T22:09:51.000Z",
-          "summary": "Customers using GPT-5.4 Scale Tier with US data residency experienced elevated rates of HTTP 503 (Service Unavailable) errors on API requests. Service has been restored, and the i..."
-        },
-        {
-          "id": "01M9RNR3B60NGC52DM88NQ673R",
-          "title": "Elevated error rates in ChatGPT, Codex",
-          "status": "resolved",
-          "impact": "minor",
-          "startedAt": "2026-12-13T21:43:07.000Z",
-          "updatedAt": "2026-12-14T17:27:34.000Z",
-          "resolvedAt": "2026-12-14T17:27:34.000Z",
-          "summary": "All affected services are operating normally again. We’re sorry for the disruption, and we appreciate your patience."
-        },
-        {
-          "id": "01M9JGQ2Q4W0YCBJ9Y7MK83G1A",
-          "title": "Elevated errors with ChatGPT conversations on Business, Education and Team plans, and Work",
-          "status": "resolved",
-          "impact": "minor",
-          "startedAt": "2026-12-11T12:19:44.000Z",
-          "updatedAt": "2026-12-11T13:01:59.000Z",
-          "resolvedAt": "2026-12-11T13:01:59.000Z",
-          "summary": "All affected services are operating normally again. We’re sorry for the disruption, and we appreciate your patience."
-        },
-        {
-          "id": "01M9HNXJMJS7GX6CTBV93TCCWH",
-          "title": "Elevated errors with Codex and ChatGPT conversations",
-          "status": "resolved",
-          "impact": "none",
-          "startedAt": "2026-12-11T04:31:26.000Z",
-          "updatedAt": "2026-12-11T06:27:21.000Z",
-          "resolvedAt": "2026-12-11T06:27:21.000Z",
-          "summary": "All affected services are operating normally again. We’re sorry for the disruption, and we appreciate your patience."
-        }
-      ]
-    },
-    {
       "id": "together",
       "providerId": null,
       "name": "Together AI",
@@ -339,7 +350,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-14T23:21:22.838Z",
+      "lastCheckedAt": "2026-12-15T00:34:50.241Z",
       "overallStatus": "operational",
       "overallLabel": "All systems operational",
       "summary": "Official provider status page reports all systems operational.",
