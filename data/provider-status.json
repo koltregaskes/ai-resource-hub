@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T09:33:38.943Z",
+  "generatedAt": "2026-12-15T10:31:13.108Z",
   "providers": [
     {
       "id": "fireworks",
@@ -12,7 +12,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-15T09:33:38.939Z",
+      "lastCheckedAt": "2026-12-15T10:31:13.103Z",
       "overallStatus": "major_outage",
       "overallLabel": "Partial outage",
       "summary": "Official provider status page reports: Partial outage.",
@@ -100,12 +100,16 @@
       "sourceLabel": "Official status API",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-15T09:33:36.113Z",
+      "lastCheckedAt": "2026-12-15T10:31:10.770Z",
       "overallStatus": "degraded",
       "overallLabel": "Partial System Degradation",
-      "summary": "1 active incident across 24 tracked components.",
+      "summary": "2 active incidents across 24 tracked components.",
       "notes": null,
       "components": [
+        {
+          "name": "Responses",
+          "status": "degraded_performance"
+        },
         {
           "name": "Conversations",
           "status": "degraded_performance"
@@ -119,10 +123,6 @@
           "status": "operational"
         },
         {
-          "name": "Responses",
-          "status": "operational"
-        },
-        {
           "name": "Agents",
           "status": "operational"
         },
@@ -132,6 +132,16 @@
         }
       ],
       "activeIncidents": [
+        {
+          "id": "01M9WHGEF3X6GW7EP189WBZ7A3",
+          "title": "Elevated errors with Responses API background mode",
+          "status": "identified",
+          "impact": "minor",
+          "startedAt": "2026-12-15T09:46:00.000Z",
+          "updatedAt": "2026-12-15T10:22:53.000Z",
+          "resolvedAt": null,
+          "summary": "We’re continuing to work on the mitigation. Thank you for your patience."
+        },
         {
           "id": "01M9VE1PE09RNXST33PT0ZTXPT",
           "title": "Delays opening and sharing files in ChatGPT",
@@ -144,6 +154,16 @@
         }
       ],
       "recentIncidents": [
+        {
+          "id": "01M9WHGEF3X6GW7EP189WBZ7A3",
+          "title": "Elevated errors with Responses API background mode",
+          "status": "identified",
+          "impact": "minor",
+          "startedAt": "2026-12-15T09:46:00.000Z",
+          "updatedAt": "2026-12-15T10:22:53.000Z",
+          "resolvedAt": null,
+          "summary": "We’re continuing to work on the mitigation. Thank you for your patience."
+        },
         {
           "id": "01M9VJT5YX934SDTK57YZT3N62",
           "title": "Elevated error rates across ChatGPT, Codex",
@@ -173,16 +193,6 @@
           "updatedAt": "2026-12-14T22:29:51.000Z",
           "resolvedAt": "2026-12-14T22:09:51.000Z",
           "summary": "Customers using GPT-5.4 Scale Tier with US data residency experienced elevated rates of HTTP 503 (Service Unavailable) errors on API requests. Service has been restored, and the i..."
-        },
-        {
-          "id": "01M9RNR3B60NGC52DM88NQ673R",
-          "title": "Elevated error rates in ChatGPT, Codex",
-          "status": "resolved",
-          "impact": "minor",
-          "startedAt": "2026-12-13T21:43:07.000Z",
-          "updatedAt": "2026-12-14T17:27:34.000Z",
-          "resolvedAt": "2026-12-14T17:27:34.000Z",
-          "summary": "All affected services are operating normally again. We’re sorry for the disruption, and we appreciate your patience."
         }
       ]
     },
@@ -197,7 +207,7 @@
       "sourceLabel": "Official status API",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-15T09:33:36.178Z",
+      "lastCheckedAt": "2026-12-15T10:31:10.863Z",
       "overallStatus": "operational",
       "overallLabel": "All Systems Operational",
       "summary": "No active incidents across 10 tracked components.",
@@ -287,7 +297,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-15T09:33:37.237Z",
+      "lastCheckedAt": "2026-12-15T10:31:11.587Z",
       "overallStatus": "operational",
       "overallLabel": "All systems operational",
       "summary": "Official provider status page reports all systems operational.",
@@ -307,7 +317,7 @@
       "sourceLabel": "Official incident feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-15T09:33:37.054Z",
+      "lastCheckedAt": "2026-12-15T10:31:10.951Z",
       "overallStatus": "operational",
       "overallLabel": "No active Gemini or Vertex AI incidents",
       "summary": "Filtered from the official Google Cloud public incident feed.",
@@ -350,7 +360,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-15T09:33:37.406Z",
+      "lastCheckedAt": "2026-12-15T10:31:11.777Z",
       "overallStatus": "operational",
       "overallLabel": "All systems operational",
       "summary": "Official provider status page reports all systems operational.",
@@ -374,7 +384,7 @@
       "overallStatus": "unknown",
       "overallLabel": "Status unavailable",
       "summary": null,
-      "notes": "HTTP 404 for https://status.deepseek.com/api/v2/summary.json",
+      "notes": "HTTP 404 for https://status.deepseek.com/api/v2/incidents.json",
       "components": [],
       "activeIncidents": [],
       "recentIncidents": []

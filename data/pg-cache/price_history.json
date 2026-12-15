@@ -521279,6 +521279,17 @@
     "provider_colour": "#76b900"
   },
   {
+    "id": 342,
+    "model_id": "nemotron-3-ultra-550b-a55b",
+    "input_price": 0.5,
+    "output_price": 2.2,
+    "recorded_at": "2026-12-15 10:31:06",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "Nemotron 3 Ultra",
+    "provider_name": "NVIDIA",
+    "provider_colour": "#76b900"
+  },
+  {
     "id": 371,
     "model_id": "nemotron-3.5-content-safety",
     "input_price": 0.2,
