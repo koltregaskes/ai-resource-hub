@@ -558,5 +558,19 @@
     "ceo": "Elon Musk",
     "funding": "$6B+",
     "updated_at": "2026-12-16 12:21:45"
+  },
+  {
+    "id": "bytedance",
+    "name": "ByteDance",
+    "colour": "#2563eb",
+    "website": "https://seed.bytedance.com/en/",
+    "status_url": null,
+    "api_docs_url": null,
+    "description": "ByteDance Seed develops the Seedance video and Seedream image model families.",
+    "founded": null,
+    "headquarters": null,
+    "ceo": null,
+    "funding": null,
+    "updated_at": "2026-12-16 12:46:50"
   }
 ]

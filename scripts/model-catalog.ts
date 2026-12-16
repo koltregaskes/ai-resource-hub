@@ -162,6 +162,13 @@ export const PROVIDER_CATALOG: ProviderCatalogEntry[] = [
     discoveryPrefixes: ['qwen', 'aliyun'],
   },
   {
+    id: 'bytedance',
+    name: 'ByteDance',
+    colour: '#2563eb',
+    website: 'https://seed.bytedance.com/en/',
+    description: 'ByteDance Seed develops the Seedance video and Seedream image model families.',
+  },
+  {
     id: 'minimax',
     name: 'MiniMax',
     colour: '#e040fb',

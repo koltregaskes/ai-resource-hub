@@ -34,9 +34,10 @@ export function applyModelFieldEvidence<T extends {
       result.field_states[column] = 'unverified';
       continue;
     }
-    if (evidence) {
-      values[column] = evidence.verification === 'verified' ? evidence.value : null;
-      result.field_states[column] = evidence.verification === 'verified' ? 'verified' : 'unverified';
+    if (review) {
+      const verified = evidence?.verification === 'verified';
+      values[column] = verified ? evidence.value : null;
+      result.field_states[column] = verified ? 'verified' : 'unverified';
     } else if (entry && ['contextWindow', 'maxOutput'].includes(field)) {
       values[column] = entry[field as 'contextWindow' | 'maxOutput'] ?? null;
       result.field_states[column] = values[column] === null ? 'unverified' : 'verified';
