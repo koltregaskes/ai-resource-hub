@@ -1,4 +1,5 @@
-import { getModelBenchmarks, getModels, getModelsByCategory, getPublicModelsByCategory } from '../src/db/pg-cache';
+import { getModelBenchmarks, getModels, getModelsByCategory, getPublicModelsByCategory, getRecentModels } from '../src/db/pg-cache';
+import { getLatestActivities } from '../src/data/hub-dashboard';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
@@ -9,10 +10,12 @@ const expected = ["command-a-plus","deepseek-v4-flash-vision-exp","deepseek-v4-p
 const creativeBatch = [
   { id: 'elevenlabs-v4', alias: 'eleven_v4', released: null },
   { id: 'ideogram-4', alias: 'ideogram-v4', released: null },
+  { id: 'ideogram-4.6', alias: 'ideogram-4-6', released: '2026-11-19' },
   { id: 'kling-4', alias: null, released: '2026-10-15' },
   { id: 'seedance-2.5', alias: 'doubao-seedance-2-5-260628', released: '2026-07-31' },
   { id: 'seedance-2.5-flash', alias: 'doubao-seedance-2-5-flash-261115', released: null },
   { id: 'seedream-5-pro', alias: 'doubao-seedream-5-0-pro-260628', released: '2026-07-08' },
+  { id: 'seedream-5.5', alias: 'doubao-seedream-5-5-261028', released: '2026-11-09' },
   { id: 'suno-v5.5', alias: null, released: '2026-03-26' },
 ];
 test('review covers the requested model IDs', () => {
@@ -91,6 +94,19 @@ test('creative catalogue routes, sitemap and export share the reviewed model IDs
   }
   for (const id of ['kling-4.5-preview', 'seedance-2', 'seedance-2.0']) {
     assert.ok(!sitemap.includes(`/models/${id}/`), id);
+  }
+});
+
+test('recent model activity describes the release recorded by the provider', () => {
+  const recentById = new Map(getRecentModels(8).map(model => [`model-${model.id}`, model]));
+  const activities = getLatestActivities(100).filter(entry => recentById.has(entry.id));
+  assert.ok(activities.length > 0);
+  for (const entry of activities) {
+    const model = recentById.get(entry.id)!;
+    assert.equal(entry.title, `${model.name} released`);
+    assert.equal(entry.date.slice(0, 10), model.released?.slice(0, 10));
+    assert.equal(entry.href, `/models/${model.id}/`);
+    assert.doesNotMatch(entry.detail, /ranking|comparison/);
   }
 });
 
