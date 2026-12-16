@@ -3826,6 +3826,62 @@
     }
   },
   {
+    "id": "seedance-2.5-flash",
+    "summary": "Volcengine documents joint video and audio generation at 480p or 720p for Seedance 2.5 Flash.",
+    "fields": {
+      "name": {
+        "value": "Seedance 2.5 Flash",
+        "verification": "verified",
+        "sourceUrl": "https://docs.volcengine.com/docs/lake-ai-service/video-generation-enhanced-edition-basic-edition?lang=en",
+        "checkedAt": "2026-12-16"
+      },
+      "providerId": {
+        "value": "bytedance",
+        "verification": "verified",
+        "sourceUrl": "https://docs.volcengine.com/docs/lake-ai-service/video-generation-enhanced-edition-basic-edition?lang=en",
+        "checkedAt": "2026-12-16"
+      },
+      "category": {
+        "value": "video",
+        "verification": "verified",
+        "sourceUrl": "https://docs.volcengine.com/docs/lake-ai-service/video-generation-enhanced-edition-basic-edition?lang=en",
+        "checkedAt": "2026-12-16"
+      },
+      "modality": {
+        "value": "video,audio",
+        "verification": "verified",
+        "sourceUrl": "https://docs.volcengine.com/docs/lake-ai-service/video-generation-enhanced-edition-basic-edition?lang=en",
+        "checkedAt": "2026-12-16"
+      },
+      "released": {
+        "value": null,
+        "verification": "unverified",
+        "sourceUrl": "https://docs.volcengine.com/docs/lake-ai-service/video-generation-enhanced-edition-basic-edition?lang=en",
+        "checkedAt": "2026-12-16",
+        "reason": "The provider documentation does not establish a launch date for Flash."
+      },
+      "status": {
+        "value": "active",
+        "verification": "verified",
+        "sourceUrl": "https://docs.volcengine.com/docs/lake-ai-service/video-generation-enhanced-edition-basic-edition?lang=en",
+        "checkedAt": "2026-12-16"
+      },
+      "apiId": {
+        "value": "doubao-seedance-2-5-flash-261115",
+        "verification": "verified",
+        "sourceUrl": "https://docs.volcengine.com/docs/lake-ai-service/video-generation-enhanced-edition-basic-edition?lang=en",
+        "checkedAt": "2026-12-16",
+        "reason": "Volcengine (China)."
+      },
+      "apiAvailable": {
+        "value": true,
+        "verification": "verified",
+        "sourceUrl": "https://docs.volcengine.com/docs/lake-ai-service/video-generation-enhanced-edition-basic-edition?lang=en",
+        "checkedAt": "2026-12-16"
+      }
+    }
+  },
+  {
     "id": "seedream-5-pro",
     "summary": "ByteDance Seed’s image generation and editing model supports multilingual text and edits to selected regions.",
     "fields": {

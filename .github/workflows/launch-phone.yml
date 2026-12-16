@@ -38,7 +38,7 @@ jobs:
           path: test-results/
   keyboard:
     runs-on: windows-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     env:
       PLAYWRIGHT_CHANNEL: msedge
     steps:

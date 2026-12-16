@@ -11,6 +11,7 @@ const creativeBatch = [
   { id: 'ideogram-4', alias: 'ideogram-v4', released: null },
   { id: 'kling-4', alias: null, released: '2026-10-15' },
   { id: 'seedance-2.5', alias: 'doubao-seedance-2-5-260628', released: '2026-07-31' },
+  { id: 'seedance-2.5-flash', alias: 'doubao-seedance-2-5-flash-261115', released: null },
   { id: 'seedream-5-pro', alias: 'doubao-seedream-5-0-pro-260628', released: '2026-07-08' },
   { id: 'suno-v5.5', alias: null, released: '2026-03-26' },
 ];
