@@ -1,5 +1,5 @@
 export const modelReleaseDesk = {
-  "generatedAt": "2026-12-16T18:06:01.627Z",
+  "generatedAt": "2026-12-16T18:56:24.368Z",
   "releaseWindowDays": 120,
   "relatedStoryWindowDays": 30,
   "newestVerifiedRelease": "2026-12-11",
@@ -4203,7 +4203,7 @@ export const modelReleaseDesk = {
           "benchmark_id": "frontiermath-tier-4-v2",
           "benchmark_name": "FrontierMath Tier 4 v2",
           "category": "reasoning",
-          "score": 46.34146341,
+          "score": 43.90243902,
           "scale_max": 100,
           "source": "Epoch AI",
           "sourceUrl": "https://epoch.ai/data/benchmark_data.zip#frontiermath_tier_4_v2.csv/jnCfi6VttQBv3t54B3xp9G",
