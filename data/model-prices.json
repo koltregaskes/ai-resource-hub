@@ -785,35 +785,24 @@
       "effective_from": null,
       "effective_to": null,
       "prices": {
-        "monthly_billing_per_month": null,
-        "annual_billing_per_year": null
+        "monthly_billing_per_month": 9,
+        "annual_billing_per_year": 63
       },
       "rate_status": {
-        "monthly_billing_per_month": "unverified",
-        "annual_billing_per_year": "unverified"
+        "monthly_billing_per_month": "verified",
+        "annual_billing_per_year": "verified"
       },
       "allowance": {
-        "amount": null,
+        "amount": 5000,
         "unit": "Krea compute units",
         "period": "month",
-        "status": "unverified"
+        "status": "verified"
       },
-      "unresolved_observations": [
-        "Page displayed $5.25/mo and 5,000 units/month; billing basis not stated."
-      ],
       "currency": "USD",
       "source_url": "https://www.krea.ai/pricing",
-      "checked_at": "2026-11-25",
-      "status": "unverified",
-      "notes": "Unverified: the pricing page did not state whether its displayed price is the monthly-billed or annual-billed rate, so no list price is recorded.",
-      "source_review": {
-        "observed_at": "2026-12-16",
-        "prices": {
-          "monthly_billing_per_month": 9,
-          "annual_billing_per_year": 63
-        },
-        "allowance_amount": 5000
-      }
+      "checked_at": "2026-12-16",
+      "status": "verified",
+      "notes": "The pricing FAQ lists $5.25 per month when billed yearly, or $63 per year."
     },
     {
       "id": "krea:pro",
@@ -826,35 +815,24 @@
       "effective_from": null,
       "effective_to": null,
       "prices": {
-        "monthly_billing_per_month": null,
-        "annual_billing_per_year": null
+        "monthly_billing_per_month": 35,
+        "annual_billing_per_year": 252
       },
       "rate_status": {
-        "monthly_billing_per_month": "unverified",
-        "annual_billing_per_year": "unverified"
+        "monthly_billing_per_month": "verified",
+        "annual_billing_per_year": "verified"
       },
       "allowance": {
-        "amount": null,
+        "amount": 20000,
         "unit": "Krea compute units",
         "period": "month",
-        "status": "unverified"
+        "status": "verified"
       },
-      "unresolved_observations": [
-        "Page displayed $21/mo and 20,000 units/month; billing basis not stated."
-      ],
       "currency": "USD",
       "source_url": "https://www.krea.ai/pricing",
-      "checked_at": "2026-11-25",
-      "status": "unverified",
-      "notes": "Unverified: the pricing page did not state whether its displayed price is the monthly-billed or annual-billed rate, so no list price is recorded.",
-      "source_review": {
-        "observed_at": "2026-12-16",
-        "prices": {
-          "monthly_billing_per_month": 35,
-          "annual_billing_per_year": 252
-        },
-        "allowance_amount": 20000
-      }
+      "checked_at": "2026-12-16",
+      "status": "verified",
+      "notes": "The pricing FAQ lists $21 per month when billed yearly, or $252 per year."
     },
     {
       "id": "krea:max",
@@ -1477,11 +1455,11 @@
       "effective_from": null,
       "effective_to": null,
       "prices": {
-        "monthly_billing_per_month": null,
+        "monthly_billing_per_month": 22,
         "annual_billing_per_year": 220
       },
       "rate_status": {
-        "monthly_billing_per_month": "unverified",
+        "monthly_billing_per_month": "verified",
         "annual_billing_per_year": "verified"
       },
       "allowance": {
@@ -1492,17 +1470,9 @@
       },
       "currency": "USD",
       "source_url": "https://elevenlabs.io/pricing",
-      "checked_at": "2026-11-25",
-      "status": "unverified",
-      "notes": "Unverified: a Black Friday sale was live on 25 Nov 2026 ($99 for the first year, then $220 a year) and today's read did not give a clear monthly-billed list price.",
-      "source_review": {
-        "observed_at": "2026-12-16",
-        "prices": {
-          "monthly_billing_per_month": 22,
-          "annual_billing_per_year": 220
-        },
-        "allowance_amount": 121000
-      }
+      "checked_at": "2026-12-16",
+      "status": "verified",
+      "notes": "The monthly rate is the regular charge after any introductory offer."
     },
     {
       "id": "elevenlabs:pro",
