@@ -1,7 +1,7 @@
 export const newsPipelineSnapshot = {
-  "generatedAt": "2026-12-16T08:31:19.886Z",
+  "generatedAt": "2026-12-16T09:27:10.441Z",
   "provenance": {
-    "sourceVerifiedAt": "2026-12-16T08:31:19.886Z",
+    "sourceVerifiedAt": "2026-12-16T09:27:10.441Z",
     "sourceEdition": {
       "siteFiltersSha256": "bad10f90faa07d54f4ce690f38214e0e06b7b46dbc1710c466d53bc45e7f5768",
       "sourcesSha256": "4299709f06121cfefd781c092a5bc01a1168cb636477b159e5774bd69d38bc8d",
