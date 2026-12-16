@@ -3,7 +3,7 @@ import { getLatestActivities } from '../src/data/hub-dashboard';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
-import { MODEL_FIELD_REVIEWS, getReviewedCatalogEntries } from './lib/model-field-reviews';
+import { MODEL_FIELD_REVIEWS, MODEL_PAGE_REVIEWS, getReviewedCatalogEntries } from './lib/model-field-reviews';
 import { findCatalogModelByAlias, VERIFIED_MODEL_CATALOG } from './model-catalog';
 // Critical #89 corrections; #91 extends this set with the remaining review records.
 const expected = ["command-a-plus","deepseek-v4-flash-vision-exp","deepseek-v4-pro-0813","gemini-4-argon","gemini-nano-banana-2.1","gemini-omni-1.1-flash","gemini-omni-1.2-flash","glm-5.3-flashx","glm-5.3-flashx-legal","glm-5.3-prime","minimax-m3.1-flash","mistral-large-4-0","muse-ember","muse-spark-1.1","muse-spark-1.2","muse-spark-1.2-contributor","muse-spark-1.3","muse-spark-1.3-contributor","muse-spark-open","muse-wonder","nemotron-3.5-lightning","nemotron-3.5-super-vl","qwen3.7-flash","qwen3.8-2.4t-a95b","qwen3.8-flash","qwen3.8-max-prime","qwen3.8-omni-flash"];
@@ -94,6 +94,29 @@ test('creative catalogue routes, sitemap and export share the reviewed model IDs
   }
   for (const id of ['kling-4.5-preview', 'seedance-2', 'seedance-2.0']) {
     assert.ok(!sitemap.includes(`/models/${id}/`), id);
+  }
+});
+
+test('Seedance 2.6 drafts distinguish announced specs from release and API access', () => {
+  const dist = new URL('../dist/', import.meta.url);
+  const { models } = JSON.parse(readFileSync(new URL('data/models-latest.json', dist), 'utf8'));
+  for (const [id, alias, resolution] of [
+    ['seedance-2.6', 'dreamina-seedance-2-6-261215', '720p, 1080p and 4K'],
+    ['seedance-2.6-flash', 'dreamina-seedance-2-6-flash-261215', '720p and 1080p'],
+  ]) {
+    const review = MODEL_PAGE_REVIEWS.find(row => row.id === id);
+    assert.ok(review?.pageOnly, id);
+    assert.equal(review.fields.released.value, null, id);
+    assert.equal(review.fields.apiAvailable.value, null, id);
+    assert.equal(review.fields.apiId.value, alias, id);
+    assert.equal(findCatalogModelByAlias(alias), null, id);
+    assert.ok(!models.some((model: { id: string }) => model.id === id), id);
+    const html = readFileSync(new URL(`models/${id}/index.html`, dist), 'utf8');
+    assert.ok(html.includes(`rel="canonical" href="https://theairesourcehub.com/models/${id}/"`), id);
+    assert.ok(html.includes(resolution), id);
+    assert.match(html, /Online trials and API access have been announced/);
+    assert.match(html, /No general availability date has been confirmed/);
+    assert.ok(!html.includes('"@type":"Offer"'), id);
   }
 });
 
