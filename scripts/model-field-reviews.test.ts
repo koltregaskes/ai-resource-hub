@@ -79,7 +79,7 @@ test('creative catalogue routes, sitemap and export share the reviewed model IDs
     const exported = models.filter((model: { id: string }) => model.id === id);
     assert.equal(exported.length, 1, id);
     assert.equal(exported[0].released ?? null, released, id);
-    for (const field of ['input_price', 'output_price', 'quality_score']) {
+    for (const field of ['input_price', 'output_price', 'quality_score', 'open_source']) {
       assert.equal(exported[0][field], null, id + ' ' + field);
     }
     assert.equal(getModelBenchmarks(id).length, 0, id);

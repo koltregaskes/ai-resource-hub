@@ -3882,7 +3882,7 @@
   },
   {
     "id": "ideogram-4",
-    "summary": "Ideogram’s image generation model supports text and layout control. Ideogram offers hosted generation and downloadable weights under its model licence.",
+    "summary": "Ideogram’s image generation model supports multilingual text and bounding-box layout control.",
     "fields": {
       "name": {
         "value": "Ideogram 4.0",
