@@ -100320,6 +100320,17 @@
     "provider_colour": "#2563eb"
   },
   {
+    "id": 263,
+    "model_id": "deepseek-v3",
+    "input_price": 0.257,
+    "output_price": 1.029,
+    "recorded_at": "2026-12-16 00:59:26",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "DeepSeek V3",
+    "provider_name": "DeepSeek",
+    "provider_colour": "#2563eb"
+  },
+  {
     "id": 3795,
     "model_id": "deepseek-v3.1-terminus",
     "input_price": 0.21,
@@ -114884,6 +114895,17 @@
     "provider_colour": "#2563eb"
   },
   {
+    "id": 355,
+    "model_id": "deepseek-v4-pro",
+    "input_price": 0.602,
+    "output_price": 1.524,
+    "recorded_at": "2026-12-16 00:59:26",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "DeepSeek V4 Pro 0423",
+    "provider_name": "DeepSeek",
+    "provider_colour": "#2563eb"
+  },
+  {
     "id": 338,
     "model_id": "deepseek-v4-pro-0813",
     "input_price": 0.435,
@@ -116077,6 +116099,17 @@
     "input_price": 0.55,
     "output_price": 2,
     "recorded_at": "2026-12-10 16:37:39",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "DeepSeek V4 Pro 0813",
+    "provider_name": "DeepSeek",
+    "provider_colour": "#2563eb"
+  },
+  {
+    "id": 196,
+    "model_id": "deepseek-v4-pro-0813",
+    "input_price": 0.66,
+    "output_price": 1.98,
+    "recorded_at": "2026-12-16 00:59:26",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "DeepSeek V4 Pro 0813",
     "provider_name": "DeepSeek",
@@ -219994,6 +220027,17 @@
     "input_price": 0.6,
     "output_price": 2.2,
     "recorded_at": "2026-12-15 22:27:36",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "GLM 4.7",
+    "provider_name": "Zhipu AI",
+    "provider_colour": "#00b4d8"
+  },
+  {
+    "id": 378,
+    "model_id": "glm-4.7",
+    "input_price": 0.4,
+    "output_price": 1.75,
+    "recorded_at": "2026-12-16 00:59:26",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "GLM 4.7",
     "provider_name": "Zhipu AI",
@@ -521323,6 +521367,17 @@
     "provider_colour": "#76b900"
   },
   {
+    "id": 343,
+    "model_id": "nemotron-3-ultra-550b-a55b",
+    "input_price": 0.5,
+    "output_price": 2.2,
+    "recorded_at": "2026-12-16 00:59:26",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "Nemotron 3 Ultra",
+    "provider_name": "NVIDIA",
+    "provider_colour": "#76b900"
+  },
+  {
     "id": 371,
     "model_id": "nemotron-3.5-content-safety",
     "input_price": 0.2,
@@ -658944,6 +658999,17 @@
     "provider_colour": "#ff6a00"
   },
   {
+    "id": 365,
+    "model_id": "qwen3.5-35b-a3b",
+    "input_price": 0.15,
+    "output_price": 1,
+    "recorded_at": "2026-12-16 00:59:26",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "Qwen3.5-35B-A3B",
+    "provider_name": "Alibaba",
+    "provider_colour": "#ff6a00"
+  },
+  {
     "id": 3729,
     "model_id": "qwen3.5-397b-a17b",
     "input_price": 0.39,
@@ -663778,6 +663844,17 @@
     "input_price": 0.074,
     "output_price": 0.109,
     "recorded_at": "2026-12-15 23:49:15",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "Qwen3.5-9B",
+    "provider_name": "Alibaba",
+    "provider_colour": "#ff6a00"
+  },
+  {
+    "id": 364,
+    "model_id": "qwen3.5-9b",
+    "input_price": 0.085,
+    "output_price": 0.125,
+    "recorded_at": "2026-12-16 00:59:26",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "Qwen3.5-9B",
     "provider_name": "Alibaba",
