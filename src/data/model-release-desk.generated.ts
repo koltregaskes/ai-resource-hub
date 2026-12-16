@@ -1,5 +1,5 @@
 export const modelReleaseDesk = {
-  "generatedAt": "2026-12-16T16:51:28.347Z",
+  "generatedAt": "2026-12-16T18:06:01.627Z",
   "releaseWindowDays": 120,
   "relatedStoryWindowDays": 30,
   "newestVerifiedRelease": "2026-12-11",
@@ -400,6 +400,11 @@ export const modelReleaseDesk = {
     ],
     "openai": [
       {
+        "title": "How Brex is testing Daybreak to speed up security reviews",
+        "date": "2026-12-16",
+        "url": "https://openai.com/business/customer-stories/brex-daybreak-security-reviews"
+      },
+      {
         "title": "How Deutsche Telekom turns conversation into connection",
         "date": "2026-12-16",
         "url": "https://openai.com/business/customer-stories/deutsche-telekom-iaw"
@@ -453,11 +458,6 @@ export const modelReleaseDesk = {
         "title": "OpenAI and NORAD bring more holiday magic to “NORAD Tracks Santa”",
         "date": "2026-12-14",
         "url": "https://openai.com/index/norad-tracks-santa-2026"
-      },
-      {
-        "title": "Preserving human understanding in the age of superintelligence",
-        "date": "2026-12-14",
-        "url": "https://openai.com/index/preserving-human-understanding"
       }
     ],
     "zhipu": [
