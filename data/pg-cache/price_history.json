@@ -114895,11 +114895,11 @@
     "provider_colour": "#2563eb"
   },
   {
-    "id": 355,
+    "id": 356,
     "model_id": "deepseek-v4-pro",
-    "input_price": 0.56,
-    "output_price": 1.503,
-    "recorded_at": "2026-12-16 07:36:08",
+    "input_price": 0.888,
+    "output_price": 1.508,
+    "recorded_at": "2026-12-16 08:30:55",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "DeepSeek V4 Pro 0423",
     "provider_name": "DeepSeek",
@@ -505820,6 +505820,17 @@
     "recorded_at": "2026-11-18 08:58:04",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "Muse Ember",
+    "provider_name": "Meta",
+    "provider_colour": "#0a66ff"
+  },
+  {
+    "id": 286,
+    "model_id": "muse-ember-1.1",
+    "input_price": 0.07,
+    "output_price": 0.35,
+    "recorded_at": "2026-12-16 08:30:55",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "Muse Ember 1.1",
     "provider_name": "Meta",
     "provider_colour": "#0a66ff"
   },
