@@ -1,6 +1,6 @@
 # Provider Coverage Snapshot
 
-Generated: 16 Dec 2026, 13:59 UTC
+Generated: 16 Dec 2026, 15:29 UTC
 
 This table shows how much of each provider's public model surface is currently represented in the site cache.
 
@@ -14,18 +14,18 @@ This table shows how much of each provider's public model surface is currently r
 | Amazon | 4 | 3 | 0 | Amazon Ergo (1 Dec 2026) | [status](https://health.aws.amazon.com) | [docs](https://docs.aws.amazon.com/bedrock) |
 | Cohere | 4 | 1 | 0 | n/a | [status](https://status.cohere.com) | [docs](https://docs.cohere.com) |
 | Black Forest Labs | 4 | 0 | 0 | n/a | n/a | n/a |
+| ByteDance | 4 | 0 | 0 | Seedream 5.5 (9 Nov 2026) | n/a | n/a |
 | ElevenLabs | 4 | 0 | 0 | n/a | [status](https://status.elevenlabs.io) | [docs](https://elevenlabs.io/docs) |
+| Ideogram | 4 | 0 | 0 | Ideogram 4.6 (19 Nov 2026) | n/a | [docs](https://developer.ideogram.ai/docs) |
 | Stability AI | 4 | 0 | 0 | n/a | n/a | [docs](https://platform.stability.ai/docs) |
 | Mistral | 3 | 7 | 0 | Pixtral Large 2502 (20 Nov 2026) | [status](https://status.mistral.ai) | [docs](https://docs.mistral.ai) |
 | DeepSeek | 3 | 2 | 0 | DeepSeek V4.1 Flash 1214 (14 Dec 2026) | [status](https://status.deepseek.com) | [docs](https://api-docs.deepseek.com) |
 | Deepgram | 3 | 0 | 0 | n/a | [status](https://status.deepgram.com) | [docs](https://developers.deepgram.com) |
-| Ideogram | 3 | 0 | 0 | n/a | n/a | [docs](https://developer.ideogram.ai/docs) |
 | Kling AI | 3 | 0 | 0 | Kling 4.0 (15 Oct 2026) | n/a | n/a |
 | Runway | 3 | 0 | 0 | n/a | n/a | [docs](https://docs.runwayml.com) |
 | Suno | 3 | 0 | 0 | n/a | n/a | n/a |
 | Reka | 2 | 1 | 0 | n/a | n/a | n/a |
 | AssemblyAI | 2 | 0 | 0 | n/a | n/a | [docs](https://www.assemblyai.com/docs) |
-| ByteDance | 2 | 0 | 0 | n/a | n/a | n/a |
 | Cartesia | 2 | 0 | 0 | n/a | n/a | [docs](https://docs.cartesia.ai) |
 | Luma AI | 2 | 0 | 0 | n/a | n/a | [docs](https://docs.lumalabs.ai) |
 | Midjourney | 2 | 0 | 0 | n/a | [status](https://status.midjourney.com) | n/a |
