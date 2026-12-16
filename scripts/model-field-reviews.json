@@ -3937,6 +3937,61 @@
     }
   },
   {
+    "id": "seedream-5.5",
+    "summary": "ByteDance Seed’s Seedream 5.5 generates images and supports multi-turn editing.",
+    "fields": {
+      "name": {
+        "value": "Seedream 5.5",
+        "verification": "verified",
+        "sourceUrl": "https://seed.bytedance.com/en/blog/more-realistic-images-more-stable-editing-across-100-rounds-introducing-seedream-5-5",
+        "checkedAt": "2026-12-16"
+      },
+      "providerId": {
+        "value": "bytedance",
+        "verification": "verified",
+        "sourceUrl": "https://seed.bytedance.com/en/blog/more-realistic-images-more-stable-editing-across-100-rounds-introducing-seedream-5-5",
+        "checkedAt": "2026-12-16"
+      },
+      "category": {
+        "value": "image",
+        "verification": "verified",
+        "sourceUrl": "https://seed.bytedance.com/en/blog/more-realistic-images-more-stable-editing-across-100-rounds-introducing-seedream-5-5",
+        "checkedAt": "2026-12-16"
+      },
+      "modality": {
+        "value": "image",
+        "verification": "verified",
+        "sourceUrl": "https://seed.bytedance.com/en/blog/more-realistic-images-more-stable-editing-across-100-rounds-introducing-seedream-5-5",
+        "checkedAt": "2026-12-16"
+      },
+      "released": {
+        "value": "2026-11-09",
+        "verification": "verified",
+        "sourceUrl": "https://seed.bytedance.com/en/blog/more-realistic-images-more-stable-editing-across-100-rounds-introducing-seedream-5-5",
+        "checkedAt": "2026-12-16"
+      },
+      "status": {
+        "value": "active",
+        "verification": "verified",
+        "sourceUrl": "https://seed.bytedance.com/en/blog/more-realistic-images-more-stable-editing-across-100-rounds-introducing-seedream-5-5",
+        "checkedAt": "2026-12-16"
+      },
+      "apiId": {
+        "value": "doubao-seedream-5-5-261028",
+        "verification": "verified",
+        "sourceUrl": "https://docs.volcengine.com/docs/ark/image-generation-api?lang=en",
+        "checkedAt": "2026-12-16",
+        "reason": "Volcengine (China)."
+      },
+      "apiAvailable": {
+        "value": true,
+        "verification": "verified",
+        "sourceUrl": "https://docs.volcengine.com/docs/ark/image-generation-api?lang=en",
+        "checkedAt": "2026-12-16"
+      }
+    }
+  },
+  {
     "id": "ideogram-4",
     "summary": "Ideogram’s image generation model supports multilingual text and bounding-box layout control.",
     "fields": {
@@ -3987,6 +4042,61 @@
         "value": true,
         "verification": "verified",
         "sourceUrl": "https://developer.ideogram.ai/v1/api-reference/generate-images/generate-v4",
+        "checkedAt": "2026-12-16"
+      }
+    }
+  },
+  {
+    "id": "ideogram-4.6",
+    "summary": "Ideogram 4.6 generates and edits images at up to 4K. Its API supports image generation and precise edits.",
+    "fields": {
+      "name": {
+        "value": "Ideogram 4.6",
+        "verification": "verified",
+        "sourceUrl": "https://ideogram.ai/models/4.6",
+        "checkedAt": "2026-12-16"
+      },
+      "providerId": {
+        "value": "ideogram",
+        "verification": "verified",
+        "sourceUrl": "https://ideogram.ai/models/4.6",
+        "checkedAt": "2026-12-16"
+      },
+      "category": {
+        "value": "image",
+        "verification": "verified",
+        "sourceUrl": "https://ideogram.ai/models/4.6",
+        "checkedAt": "2026-12-16"
+      },
+      "modality": {
+        "value": "image",
+        "verification": "verified",
+        "sourceUrl": "https://ideogram.ai/models/4.6",
+        "checkedAt": "2026-12-16"
+      },
+      "released": {
+        "value": "2026-11-19",
+        "verification": "verified",
+        "sourceUrl": "https://ideogram.ai/models/4.6",
+        "checkedAt": "2026-12-16"
+      },
+      "status": {
+        "value": "active",
+        "verification": "verified",
+        "sourceUrl": "https://ideogram.ai/models/4.6",
+        "checkedAt": "2026-12-16"
+      },
+      "apiId": {
+        "value": "ideogram-4-6",
+        "verification": "verified",
+        "sourceUrl": "https://developer.ideogram.ai/v2/ideogram-api/models",
+        "checkedAt": "2026-12-16",
+        "reason": "Ideogram v2 API (Generate and Precise Edit)."
+      },
+      "apiAvailable": {
+        "value": true,
+        "verification": "verified",
+        "sourceUrl": "https://developer.ideogram.ai/v2/ideogram-api/models",
         "checkedAt": "2026-12-16"
       }
     }

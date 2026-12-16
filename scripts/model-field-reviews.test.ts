@@ -9,10 +9,12 @@ const expected = ["command-a-plus","deepseek-v4-flash-vision-exp","deepseek-v4-p
 const creativeBatch = [
   { id: 'elevenlabs-v4', alias: 'eleven_v4', released: null },
   { id: 'ideogram-4', alias: 'ideogram-v4', released: null },
+  { id: 'ideogram-4.6', alias: 'ideogram-4-6', released: '2026-11-19' },
   { id: 'kling-4', alias: null, released: '2026-10-15' },
   { id: 'seedance-2.5', alias: 'doubao-seedance-2-5-260628', released: '2026-07-31' },
   { id: 'seedance-2.5-flash', alias: 'doubao-seedance-2-5-flash-261115', released: null },
   { id: 'seedream-5-pro', alias: 'doubao-seedream-5-0-pro-260628', released: '2026-07-08' },
+  { id: 'seedream-5.5', alias: 'doubao-seedream-5-5-261028', released: '2026-11-09' },
   { id: 'suno-v5.5', alias: null, released: '2026-03-26' },
 ];
 test('review covers the requested model IDs', () => {
