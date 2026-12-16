@@ -3713,5 +3713,337 @@
       }
     },
     "pageOnly": true
+  },
+  {
+    "id": "kling-4",
+    "summary": "Kling AI’s video generation model supports audio and reference-based creation.",
+    "fields": {
+      "name": {
+        "value": "Kling 4.0",
+        "verification": "verified",
+        "sourceUrl": "https://kuaishou.gcs-web.com/node/11766/pdf",
+        "checkedAt": "2026-12-16"
+      },
+      "providerId": {
+        "value": "kling",
+        "verification": "verified",
+        "sourceUrl": "https://kuaishou.gcs-web.com/node/11766/pdf",
+        "checkedAt": "2026-12-16"
+      },
+      "category": {
+        "value": "video",
+        "verification": "verified",
+        "sourceUrl": "https://kuaishou.gcs-web.com/node/11766/pdf",
+        "checkedAt": "2026-12-16"
+      },
+      "modality": {
+        "value": "video,audio",
+        "verification": "verified",
+        "sourceUrl": "https://kuaishou.gcs-web.com/node/11766/pdf",
+        "checkedAt": "2026-12-16"
+      },
+      "released": {
+        "value": "2026-10-15",
+        "verification": "verified",
+        "sourceUrl": "https://kuaishou.gcs-web.com/node/11766/pdf",
+        "checkedAt": "2026-12-16"
+      },
+      "status": {
+        "value": "active",
+        "verification": "verified",
+        "sourceUrl": "https://kuaishou.gcs-web.com/node/11766/pdf",
+        "checkedAt": "2026-12-16"
+      },
+      "apiId": {
+        "value": null,
+        "verification": "unverified",
+        "sourceUrl": "https://kuaishou.gcs-web.com/node/11766/pdf",
+        "checkedAt": "2026-12-16",
+        "reason": "No official public API model identifier was verified for this exact release."
+      },
+      "apiAvailable": {
+        "value": null,
+        "verification": "unverified",
+        "sourceUrl": "https://kuaishou.gcs-web.com/node/11766/pdf",
+        "checkedAt": "2026-12-16",
+        "reason": "Public API availability was not verified for this exact release."
+      }
+    }
+  },
+  {
+    "id": "seedance-2.5",
+    "summary": "ByteDance Seed’s standard Seedance 2.5 model generates video and audio together and accepts image, video and audio references.",
+    "fields": {
+      "name": {
+        "value": "Seedance 2.5",
+        "verification": "verified",
+        "sourceUrl": "https://seed.bytedance.com/en/blog/one-take-creation-flexible-referencing-introducing-seedance-2-5",
+        "checkedAt": "2026-12-16"
+      },
+      "providerId": {
+        "value": "bytedance",
+        "verification": "verified",
+        "sourceUrl": "https://seed.bytedance.com/en/blog/one-take-creation-flexible-referencing-introducing-seedance-2-5",
+        "checkedAt": "2026-12-16"
+      },
+      "category": {
+        "value": "video",
+        "verification": "verified",
+        "sourceUrl": "https://seed.bytedance.com/en/blog/one-take-creation-flexible-referencing-introducing-seedance-2-5",
+        "checkedAt": "2026-12-16"
+      },
+      "modality": {
+        "value": "video,audio",
+        "verification": "verified",
+        "sourceUrl": "https://seed.bytedance.com/en/blog/one-take-creation-flexible-referencing-introducing-seedance-2-5",
+        "checkedAt": "2026-12-16"
+      },
+      "released": {
+        "value": "2026-07-31",
+        "verification": "verified",
+        "sourceUrl": "https://seed.bytedance.com/en/blog/one-take-creation-flexible-referencing-introducing-seedance-2-5",
+        "checkedAt": "2026-12-16"
+      },
+      "status": {
+        "value": "active",
+        "verification": "verified",
+        "sourceUrl": "https://seed.bytedance.com/en/blog/one-take-creation-flexible-referencing-introducing-seedance-2-5",
+        "checkedAt": "2026-12-16"
+      },
+      "apiId": {
+        "value": "doubao-seedance-2-5-260628",
+        "verification": "verified",
+        "sourceUrl": "https://docs.volcengine.com/docs/lake-ai-service/video-generation-enhanced-edition-basic-edition?lang=en",
+        "checkedAt": "2026-12-16",
+        "reason": "Volcengine (China)."
+      },
+      "apiAvailable": {
+        "value": true,
+        "verification": "verified",
+        "sourceUrl": "https://docs.volcengine.com/docs/lake-ai-service/video-generation-enhanced-edition-basic-edition?lang=en",
+        "checkedAt": "2026-12-16"
+      }
+    }
+  },
+  {
+    "id": "seedream-5-pro",
+    "summary": "ByteDance Seed’s image generation and editing model supports multilingual text and edits to selected regions.",
+    "fields": {
+      "name": {
+        "value": "Seedream 5.0 Pro",
+        "verification": "verified",
+        "sourceUrl": "https://seed.bytedance.com/en/blog/beyond-generation-it-understands-design-introducing-seedream-5-0-pro",
+        "checkedAt": "2026-12-16"
+      },
+      "providerId": {
+        "value": "bytedance",
+        "verification": "verified",
+        "sourceUrl": "https://seed.bytedance.com/en/blog/beyond-generation-it-understands-design-introducing-seedream-5-0-pro",
+        "checkedAt": "2026-12-16"
+      },
+      "category": {
+        "value": "image",
+        "verification": "verified",
+        "sourceUrl": "https://seed.bytedance.com/en/blog/beyond-generation-it-understands-design-introducing-seedream-5-0-pro",
+        "checkedAt": "2026-12-16"
+      },
+      "modality": {
+        "value": "image",
+        "verification": "verified",
+        "sourceUrl": "https://seed.bytedance.com/en/blog/beyond-generation-it-understands-design-introducing-seedream-5-0-pro",
+        "checkedAt": "2026-12-16"
+      },
+      "released": {
+        "value": "2026-07-08",
+        "verification": "verified",
+        "sourceUrl": "https://seed.bytedance.com/en/blog/beyond-generation-it-understands-design-introducing-seedream-5-0-pro",
+        "checkedAt": "2026-12-16"
+      },
+      "status": {
+        "value": "active",
+        "verification": "verified",
+        "sourceUrl": "https://seed.bytedance.com/en/blog/beyond-generation-it-understands-design-introducing-seedream-5-0-pro",
+        "checkedAt": "2026-12-16"
+      },
+      "apiId": {
+        "value": "doubao-seedream-5-0-pro-260628",
+        "verification": "verified",
+        "sourceUrl": "https://docs.volcengine.com/docs/ark/seedream-5-0-pro?lang=en",
+        "checkedAt": "2026-12-16",
+        "reason": "Volcengine (China)."
+      },
+      "apiAvailable": {
+        "value": true,
+        "verification": "verified",
+        "sourceUrl": "https://docs.volcengine.com/docs/ark/seedream-5-0-pro?lang=en",
+        "checkedAt": "2026-12-16"
+      }
+    }
+  },
+  {
+    "id": "ideogram-4",
+    "summary": "Ideogram’s image generation model supports multilingual text and bounding-box layout control.",
+    "fields": {
+      "name": {
+        "value": "Ideogram 4.0",
+        "verification": "verified",
+        "sourceUrl": "https://ideogram.ai/models/4.0",
+        "checkedAt": "2026-12-16"
+      },
+      "providerId": {
+        "value": "ideogram",
+        "verification": "verified",
+        "sourceUrl": "https://ideogram.ai/models/4.0",
+        "checkedAt": "2026-12-16"
+      },
+      "category": {
+        "value": "image",
+        "verification": "verified",
+        "sourceUrl": "https://ideogram.ai/models/4.0",
+        "checkedAt": "2026-12-16"
+      },
+      "modality": {
+        "value": "image",
+        "verification": "verified",
+        "sourceUrl": "https://ideogram.ai/models/4.0",
+        "checkedAt": "2026-12-16"
+      },
+      "released": {
+        "value": null,
+        "verification": "unverified",
+        "sourceUrl": "https://ideogram.ai/models/4.0",
+        "checkedAt": "2026-12-16",
+        "reason": "The provider source does not establish a launch date."
+      },
+      "status": {
+        "value": "active",
+        "verification": "verified",
+        "sourceUrl": "https://ideogram.ai/models/4.0",
+        "checkedAt": "2026-12-16"
+      },
+      "apiId": {
+        "value": "ideogram-v4",
+        "verification": "verified",
+        "sourceUrl": "https://developer.ideogram.ai/v1/api-reference/generate-images/generate-v4",
+        "checkedAt": "2026-12-16"
+      },
+      "apiAvailable": {
+        "value": true,
+        "verification": "verified",
+        "sourceUrl": "https://developer.ideogram.ai/v1/api-reference/generate-images/generate-v4",
+        "checkedAt": "2026-12-16"
+      }
+    }
+  },
+  {
+    "id": "elevenlabs-v4",
+    "summary": "ElevenLabs’ text-to-speech model supports single-speaker narration and multi-speaker dialogue.",
+    "fields": {
+      "name": {
+        "value": "Eleven v4",
+        "verification": "verified",
+        "sourceUrl": "https://elevenlabs.io/docs/overview/models/#eleven-v4",
+        "checkedAt": "2026-12-16"
+      },
+      "providerId": {
+        "value": "elevenlabs",
+        "verification": "verified",
+        "sourceUrl": "https://elevenlabs.io/docs/overview/models/#eleven-v4",
+        "checkedAt": "2026-12-16"
+      },
+      "category": {
+        "value": "voice",
+        "verification": "verified",
+        "sourceUrl": "https://elevenlabs.io/docs/overview/models/#eleven-v4",
+        "checkedAt": "2026-12-16"
+      },
+      "modality": {
+        "value": "text-to-speech",
+        "verification": "verified",
+        "sourceUrl": "https://elevenlabs.io/docs/overview/models/#eleven-v4",
+        "checkedAt": "2026-12-16"
+      },
+      "released": {
+        "value": null,
+        "verification": "unverified",
+        "sourceUrl": "https://elevenlabs.io/docs/overview/models/#eleven-v4",
+        "checkedAt": "2026-12-16",
+        "reason": "The provider source does not establish a launch date."
+      },
+      "status": {
+        "value": "active",
+        "verification": "verified",
+        "sourceUrl": "https://elevenlabs.io/docs/overview/models/#eleven-v4",
+        "checkedAt": "2026-12-16"
+      },
+      "apiId": {
+        "value": "eleven_v4",
+        "verification": "verified",
+        "sourceUrl": "https://elevenlabs.io/docs/overview/models/#eleven-v4",
+        "checkedAt": "2026-12-16"
+      },
+      "apiAvailable": {
+        "value": true,
+        "verification": "verified",
+        "sourceUrl": "https://elevenlabs.io/docs/overview/models/#eleven-v4",
+        "checkedAt": "2026-12-16"
+      }
+    }
+  },
+  {
+    "id": "suno-v5.5",
+    "summary": "Suno’s music generation model powers Voices, Custom Models and My Taste in the Suno app.",
+    "fields": {
+      "name": {
+        "value": "Suno v5.5",
+        "verification": "verified",
+        "sourceUrl": "https://suno.com/release-notes/introducing-v5-5-voices-custom-models-and-my-taste",
+        "checkedAt": "2026-12-16"
+      },
+      "providerId": {
+        "value": "suno",
+        "verification": "verified",
+        "sourceUrl": "https://suno.com/release-notes/introducing-v5-5-voices-custom-models-and-my-taste",
+        "checkedAt": "2026-12-16"
+      },
+      "category": {
+        "value": "sound",
+        "verification": "verified",
+        "sourceUrl": "https://suno.com/release-notes/introducing-v5-5-voices-custom-models-and-my-taste",
+        "checkedAt": "2026-12-16"
+      },
+      "modality": {
+        "value": "music",
+        "verification": "verified",
+        "sourceUrl": "https://suno.com/release-notes/introducing-v5-5-voices-custom-models-and-my-taste",
+        "checkedAt": "2026-12-16"
+      },
+      "released": {
+        "value": "2026-03-26",
+        "verification": "verified",
+        "sourceUrl": "https://suno.com/release-notes/introducing-v5-5-voices-custom-models-and-my-taste",
+        "checkedAt": "2026-12-16"
+      },
+      "status": {
+        "value": "active",
+        "verification": "verified",
+        "sourceUrl": "https://suno.com/release-notes/introducing-v5-5-voices-custom-models-and-my-taste",
+        "checkedAt": "2026-12-16"
+      },
+      "apiId": {
+        "value": null,
+        "verification": "unverified",
+        "sourceUrl": "https://suno.com/release-notes/introducing-v5-5-voices-custom-models-and-my-taste",
+        "checkedAt": "2026-12-16",
+        "reason": "No official public API model identifier was verified for this exact release."
+      },
+      "apiAvailable": {
+        "value": null,
+        "verification": "unverified",
+        "sourceUrl": "https://suno.com/release-notes/introducing-v5-5-voices-custom-models-and-my-taste",
+        "checkedAt": "2026-12-16",
+        "reason": "Public API availability was not verified for this exact release."
+      }
+    }
   }
 ]
