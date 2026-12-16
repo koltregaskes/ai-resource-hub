@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T09:27:07.204Z",
+  "generatedAt": "2026-12-16T12:21:57.266Z",
   "releaseWindowDays": 120,
   "relatedStoryWindowDays": 30,
   "newestVerifiedRelease": "2026-12-11",
@@ -400,6 +400,11 @@
     ],
     "openai": [
       {
+        "title": "How Deutsche Telekom turns conversation into connection",
+        "date": "2026-12-16",
+        "url": "https://openai.com/business/customer-stories/deutsche-telekom-iaw"
+      },
+      {
         "title": "How Meesho lets AI clear low-risk pull requests",
         "date": "2026-12-15",
         "url": "https://openai.com/business/customer-stories/meesho-code-review-codex"
@@ -453,11 +458,6 @@
         "title": "Preserving human understanding in the age of superintelligence",
         "date": "2026-12-14",
         "url": "https://openai.com/index/preserving-human-understanding"
-      },
-      {
-        "title": "How Mozilla used GPT-6 Cyber to find 146 Firefox bugs",
-        "date": "2026-12-11",
-        "url": "https://openai.com/business/customer-stories/mozilla-firefox-security"
       }
     ],
     "zhipu": [
