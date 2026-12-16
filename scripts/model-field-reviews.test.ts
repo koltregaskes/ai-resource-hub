@@ -1,4 +1,5 @@
-import { getModelBenchmarks, getModels, getModelsByCategory, getPublicModelsByCategory } from '../src/db/pg-cache';
+import { getModelBenchmarks, getModels, getModelsByCategory, getPublicModelsByCategory, getRecentModels } from '../src/db/pg-cache';
+import { getLatestActivities } from '../src/data/hub-dashboard';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
@@ -93,6 +94,19 @@ test('creative catalogue routes, sitemap and export share the reviewed model IDs
   }
   for (const id of ['kling-4.5-preview', 'seedance-2', 'seedance-2.0']) {
     assert.ok(!sitemap.includes(`/models/${id}/`), id);
+  }
+});
+
+test('recent model activity describes the release recorded by the provider', () => {
+  const recentById = new Map(getRecentModels(8).map(model => [`model-${model.id}`, model]));
+  const activities = getLatestActivities(100).filter(entry => recentById.has(entry.id));
+  assert.ok(activities.length > 0);
+  for (const entry of activities) {
+    const model = recentById.get(entry.id)!;
+    assert.equal(entry.title, `${model.name} released`);
+    assert.equal(entry.date.slice(0, 10), model.released?.slice(0, 10));
+    assert.equal(entry.href, `/models/${model.id}/`);
+    assert.doesNotMatch(entry.detail, /ranking|comparison/);
   }
 });
 
