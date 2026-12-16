@@ -1,5 +1,5 @@
 export const modelReleaseDesk = {
-  "generatedAt": "2026-12-16T18:56:24.368Z",
+  "generatedAt": "2026-12-16T20:16:15.298Z",
   "releaseWindowDays": 120,
   "relatedStoryWindowDays": 30,
   "newestVerifiedRelease": "2026-12-11",
@@ -215,6 +215,11 @@ export const modelReleaseDesk = {
         "url": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/"
       },
       {
+        "title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
+        "date": "2026-12-16",
+        "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/"
+      },
+      {
         "title": "How Gemini 4 is helping scientists accelerate their research",
         "date": "2026-12-15",
         "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/"
@@ -258,11 +263,6 @@ export const modelReleaseDesk = {
         "title": "Our work with the Farm Bureau to support U.S. farmers",
         "date": "2026-12-10",
         "url": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/american-farm-bureau-federation-partnership/"
-      },
-      {
-        "title": "New updates to SynthID Detector",
-        "date": "2026-12-10",
-        "url": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/"
       }
     ],
     "minimax": [
