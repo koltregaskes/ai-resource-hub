@@ -1,5 +1,5 @@
 export const modelReleaseDesk = {
-  "generatedAt": "2026-12-16T15:29:01.720Z",
+  "generatedAt": "2026-12-16T16:51:28.347Z",
   "releaseWindowDays": 120,
   "relatedStoryWindowDays": 30,
   "newestVerifiedRelease": "2026-12-11",
@@ -143,6 +143,11 @@ export const modelReleaseDesk = {
     ],
     "anthropic": [
       {
+        "title": "Advancing the Model Hardware Standard with Arm",
+        "date": "2026-12-16",
+        "url": "https://www.anthropic.com/news/model-hardware-standard-arm"
+      },
+      {
         "title": "Disrupting the use of Claude in a deceptive recruitment operation for Russia’s war in Ukraine",
         "date": "2026-12-15",
         "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia"
@@ -196,14 +201,19 @@ export const modelReleaseDesk = {
         "title": "Claude projects are now in beta on Team and Enterprise plans",
         "date": "2026-11-30",
         "url": "https://claude.com/resources/articles/claude-projects-beta-on-team-and-enterprise"
-      },
-      {
-        "title": "Migrating our Messages API to Rust",
-        "date": "2026-11-25",
-        "url": "https://www.anthropic.com/engineering/migrating-api-to-rust"
       }
     ],
     "google": [
+      {
+        "title": "Advancing frontier cyber defense with Gemini Titanium",
+        "date": "2026-12-16",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
+      },
+      {
+        "title": "Advancing frontier cyber defense with Gemini Titanium",
+        "date": "2026-12-16",
+        "url": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/"
+      },
       {
         "title": "How Gemini 4 is helping scientists accelerate their research",
         "date": "2026-12-15",
@@ -253,16 +263,6 @@ export const modelReleaseDesk = {
         "title": "New updates to SynthID Detector",
         "date": "2026-12-10",
         "url": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/"
-      },
-      {
-        "title": "Playground is expanding to more countries and languages around the world.",
-        "date": "2026-12-10",
-        "url": "https://blog.google/innovation-and-ai/technology/ai/playground-expansion/"
-      },
-      {
-        "title": "Search Live adds new visual responses for your voice conversations.",
-        "date": "2026-12-10",
-        "url": "https://blog.google/products-and-platforms/products/search/search-live-visual-responses-gemini-4-live/"
       }
     ],
     "minimax": [
