@@ -8,7 +8,7 @@ These files exist for people who prefer reading GitHub directly. They are rebuil
 
 | Metric | Value |
 | --- | --- |
-| Generated | 17 Dec 2026, 11:03 UTC |
+| Generated | 17 Dec 2026, 12:13 UTC |
 | Providers tracked | 41 |
 | Public models | 231 |
 | Active models | 131 |
@@ -19,7 +19,7 @@ These files exist for people who prefer reading GitHub directly. They are rebuil
 | Release-desk entries | 73 |
 | Configured news sources | 14 |
 | Availability rules | 4 |
-| Latest visible refresh | 17 Dec 2026, 11:03 UTC |
+| Latest visible refresh | 17 Dec 2026, 12:13 UTC |
 | Current evaluated composite leader | Claude Fable 5.2 (94.9) |
 | Latest tracked release | DeepSeek V4.1 Flash 1214 (14 Dec 2026) |
 
