@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T09:43:37.162Z",
+  "generatedAt": "2026-12-17T10:38:51.689Z",
   "providers": [
     {
       "id": "fireworks",
@@ -12,7 +12,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-17T09:43:37.157Z",
+      "lastCheckedAt": "2026-12-17T10:38:51.682Z",
       "overallStatus": "major_outage",
       "overallLabel": "Partial outage",
       "summary": "Official provider status page reports: Partial outage.",
@@ -20,72 +20,72 @@
       "components": [],
       "activeIncidents": [
         {
-          "id": "fireworks-feed-0-2026-12-17T08:59:07.000Z",
+          "id": "fireworks-feed-0-2026-12-17T10:07:54.000Z",
           "title": "Service Degradation for Kimi K3 US",
           "status": "reported",
           "impact": "unknown",
-          "startedAt": "2026-12-17T08:59:07.000Z",
-          "updatedAt": "2026-12-17T08:59:07.000Z",
+          "startedAt": "2026-12-17T10:07:54.000Z",
+          "updatedAt": "2026-12-17T10:07:54.000Z",
           "resolvedAt": null,
           "url": "https://status.fireworks.ai//incidents/01MA1KM0Y0819CCEM0K5WNTD5A",
-          "summary": "Status: Investigating We are seeing impacted performance for Kimi K3 US. We are actively investigating. Affected components Kimi K3 US (Degraded performance)"
+          "summary": "Status: Resolved We've resolved the incident and the affected service is now operational."
         },
         {
-          "id": "fireworks-feed-1-2026-12-16T23:48:14.000Z",
+          "id": "fireworks-feed-1-2026-12-17T10:01:21.000Z",
           "title": "Service Degradation for Ember-1",
           "status": "reported",
           "impact": "unknown",
-          "startedAt": "2026-12-16T23:48:14.000Z",
-          "updatedAt": "2026-12-16T23:48:14.000Z",
+          "startedAt": "2026-12-17T10:01:21.000Z",
+          "updatedAt": "2026-12-17T10:01:21.000Z",
           "resolvedAt": null,
-          "url": "https://status.fireworks.ai//incidents/01MA0KMEDW3XGFAVJKT4FG5HKB",
+          "url": "https://status.fireworks.ai//incidents/01MA1PY6TPCPXBZM3DK3F7SHPH",
           "summary": "Status: Resolved We've resolved the incident and the affected service is now operational."
         }
       ],
       "recentIncidents": [
         {
-          "id": "fireworks-feed-0-2026-12-17T08:59:07.000Z",
+          "id": "fireworks-feed-0-2026-12-17T10:07:54.000Z",
           "title": "Service Degradation for Kimi K3 US",
           "status": "reported",
           "impact": "unknown",
-          "startedAt": "2026-12-17T08:59:07.000Z",
-          "updatedAt": "2026-12-17T08:59:07.000Z",
+          "startedAt": "2026-12-17T10:07:54.000Z",
+          "updatedAt": "2026-12-17T10:07:54.000Z",
           "resolvedAt": null,
           "url": "https://status.fireworks.ai//incidents/01MA1KM0Y0819CCEM0K5WNTD5A",
-          "summary": "Status: Investigating We are seeing impacted performance for Kimi K3 US. We are actively investigating. Affected components Kimi K3 US (Degraded performance)"
+          "summary": "Status: Resolved We've resolved the incident and the affected service is now operational."
         },
         {
-          "id": "fireworks-feed-1-2026-12-16T23:48:14.000Z",
+          "id": "fireworks-feed-1-2026-12-17T10:01:21.000Z",
           "title": "Service Degradation for Ember-1",
           "status": "reported",
           "impact": "unknown",
-          "startedAt": "2026-12-16T23:48:14.000Z",
-          "updatedAt": "2026-12-16T23:48:14.000Z",
+          "startedAt": "2026-12-17T10:01:21.000Z",
+          "updatedAt": "2026-12-17T10:01:21.000Z",
           "resolvedAt": null,
-          "url": "https://status.fireworks.ai//incidents/01MA0KMEDW3XGFAVJKT4FG5HKB",
+          "url": "https://status.fireworks.ai//incidents/01MA1PY6TPCPXBZM3DK3F7SHPH",
           "summary": "Status: Resolved We've resolved the incident and the affected service is now operational."
         },
         {
-          "id": "fireworks-feed-2-2026-12-16T17:10:25.000Z",
-          "title": "Service Degradation for Kimi K3.1 Pro",
+          "id": "fireworks-feed-2-2026-12-17T09:56:07.000Z",
+          "title": "Service Degradation for DeepSeek V4.1 Flash 1214",
           "status": "reported",
           "impact": "unknown",
-          "startedAt": "2026-12-16T17:10:25.000Z",
-          "updatedAt": "2026-12-16T17:10:25.000Z",
+          "startedAt": "2026-12-17T09:56:07.000Z",
+          "updatedAt": "2026-12-17T09:56:07.000Z",
           "resolvedAt": null,
-          "url": "https://status.fireworks.ai//incidents/01M9ZX16W9PDVNC3RNK1013H4S",
-          "summary": "Status: Resolved We've resolved the incident and the affected service is now operational."
+          "url": "https://status.fireworks.ai//incidents/01MA1PWD0968JJF2B7QAP8YSC6",
+          "summary": "Status: Investigating We are seeing impacted performance for DeepSeek V4.1 Flash 1214. We are actively investigating. Affected components DeepSeek V4.1 Flash 1214 (Degraded perfor..."
         },
         {
-          "id": "fireworks-feed-3-2026-12-16T04:38:59.000Z",
-          "title": "Serverless sampling availability issues",
+          "id": "fireworks-feed-3-2026-12-17T09:28:52.000Z",
+          "title": "Service Degradation for Ember-1",
           "status": "reported",
           "impact": "unknown",
-          "startedAt": "2026-12-16T04:38:59.000Z",
-          "updatedAt": "2026-12-16T04:38:59.000Z",
+          "startedAt": "2026-12-17T09:28:52.000Z",
+          "updatedAt": "2026-12-17T09:28:52.000Z",
           "resolvedAt": null,
-          "url": "https://status.fireworks.ai//incidents/01M9XYKP73MJ0H3YDHF2TW6VVD",
-          "summary": "Status: Resolved Serverless sampling has been restored. This incident is resolved."
+          "url": "https://status.fireworks.ai//incidents/01MA1MY49WF00BF72X1AJEQECC",
+          "summary": "Status: Resolved We've resolved the incident and the affected service is now operational."
         }
       ]
     },
@@ -100,7 +100,7 @@
       "sourceLabel": "Official status API",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-17T09:43:35.724Z",
+      "lastCheckedAt": "2026-12-17T10:38:50.131Z",
       "overallStatus": "operational",
       "overallLabel": "All Systems Operational",
       "summary": "No active incidents across 10 tracked components.",
@@ -190,7 +190,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-17T09:43:36.812Z",
+      "lastCheckedAt": "2026-12-17T10:38:50.997Z",
       "overallStatus": "operational",
       "overallLabel": "All systems operational",
       "summary": "Official provider status page reports all systems operational.",
@@ -210,7 +210,7 @@
       "sourceLabel": "Official incident feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-17T09:43:36.129Z",
+      "lastCheckedAt": "2026-12-17T10:38:50.404Z",
       "overallStatus": "operational",
       "overallLabel": "No active Gemini or Vertex AI incidents",
       "summary": "Filtered from the official Google Cloud public incident feed.",
@@ -253,7 +253,7 @@
       "sourceLabel": "Official status API",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-17T09:43:35.795Z",
+      "lastCheckedAt": "2026-12-17T10:38:50.191Z",
       "overallStatus": "operational",
       "overallLabel": "All Systems Operational",
       "summary": "No active incidents across 24 tracked components.",
@@ -339,7 +339,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-17T09:43:36.982Z",
+      "lastCheckedAt": "2026-12-17T10:38:51.182Z",
       "overallStatus": "operational",
       "overallLabel": "All systems operational",
       "summary": "Official provider status page reports all systems operational.",
@@ -363,7 +363,7 @@
       "overallStatus": "unknown",
       "overallLabel": "Status unavailable",
       "summary": null,
-      "notes": "HTTP 404 for https://status.deepseek.com/api/v2/incidents.json",
+      "notes": "HTTP 404 for https://status.deepseek.com/api/v2/summary.json",
       "components": [],
       "activeIncidents": [],
       "recentIncidents": []
