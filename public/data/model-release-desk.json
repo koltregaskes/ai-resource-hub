@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T18:10:13.172Z",
+  "generatedAt": "2026-12-17T19:29:50.798Z",
   "releaseWindowDays": 120,
   "relatedStoryWindowDays": 30,
   "newestVerifiedRelease": "2026-12-11",
@@ -338,6 +338,11 @@
     ],
     "mistral": [
       {
+        "title": "Mistral 5. Nano and Flash",
+        "date": "2026-12-17",
+        "url": "https://mistral.ai/news/mistral-5/"
+      },
+      {
         "title": "Mistral Vibe: The coding agent for chonky codebases",
         "date": "2026-12-05",
         "url": "https://mistral.ai/products/vibe/"
@@ -391,11 +396,6 @@
         "title": "Voxtral 3",
         "date": "2026-10-20",
         "url": "https://mistral.ai/news/voxtral-3/"
-      },
-      {
-        "title": "Introducing Timestral",
-        "date": "2026-10-15",
-        "url": "https://mistral.ai/news/timestral/"
       }
     ],
     "openai": [
