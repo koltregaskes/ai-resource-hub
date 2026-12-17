@@ -675367,11 +675367,11 @@
     "provider_colour": "#ff6a00"
   },
   {
-    "id": 354,
+    "id": 353,
     "model_id": "qwen3.6-35b-a3b",
-    "input_price": 0.12,
-    "output_price": 0.9,
-    "recorded_at": "2026-12-17 03:56:50",
+    "input_price": 0.117,
+    "output_price": 0.878,
+    "recorded_at": "2026-12-17 08:47:04",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "Qwen3.6 35B A3B",
     "provider_name": "Alibaba",
