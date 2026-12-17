@@ -1,6 +1,6 @@
 # Latest Releases Snapshot
 
-Generated: 17 Dec 2026, 15:28 UTC
+Generated: 17 Dec 2026, 16:32 UTC
 
 This is the current release-desk view of the newest tracked launches. It is intended for quick repo-side review before editorial work or data promotion.
 
@@ -8,6 +8,8 @@ This is the current release-desk view of the newest tracked launches. It is inte
 
 | Date | Model | Provider | Status | Priority | Editor state | Benchmarks | Stories | Official |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 17 Dec 2026 | Mistral 5 Flash | Mistral | tracking | high | watch only | 0 | 0 | n/a |
+| 17 Dec 2026 | Mistral 5 Nano | Mistral | tracking | high | watch only | 0 | 0 | n/a |
 | 14 Dec 2026 | DeepSeek V4.1 Flash 1214 | DeepSeek | tracking | high | watch only | 0 | 0 | n/a |
 | 11 Dec 2026 | GPT-6.3 Astra | OpenAI | tracking | high | ready for editor | 5 | 0 | [official](https://openai.com/index/introducing-gpt-6-3-astra) |
 | 8 Dec 2026 | Muse Ember 1.1 | Meta | tracking | high | watch only | 5 | 0 | n/a |
@@ -26,7 +28,5 @@ This is the current release-desk view of the newest tracked launches. It is inte
 | 16 Nov 2026 | Qwen4 Max | Alibaba | tracking | watch | ready for editor | 5 | 1 | [official](https://data.alibabagroup.com/ecms-files/1532295521/cecc5998-4c9c-4267-9e18-dafbfe2aa10f/%5BPress%20Release%5D%20Alibaba%20Unveils%20Qwen4-Max.pdf) |
 | 12 Nov 2026 | Gemini 4 Hydrogen | Google | tracking | watch | ready for editor | 5 | 0 | [official](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/) |
 | 10 Nov 2026 | Gemini 4 Carbon | Google | tracking | watch | ready for editor | 5 | 0 | [official](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/) |
-| 9 Nov 2026 | Claude Fable 5.2 | Anthropic | tracking | watch | ready for editor | 5 | 2 | [official](https://www.anthropic.com/claude-fable-and-mythos-5-2) |
-| 9 Nov 2026 | Claude Mythos 5.2 | Anthropic | tracking | watch | ready for editor | 0 | 2 | [official](https://www.anthropic.com/claude-fable-and-mythos-5-2) |
 
 Raw export: [model-release-desk.json](../../public/data/model-release-desk.json)

@@ -114906,11 +114906,11 @@
     "provider_colour": "#2563eb"
   },
   {
-    "id": 355,
+    "id": 357,
     "model_id": "deepseek-v4-pro",
-    "input_price": 0.865,
-    "output_price": 1.523,
-    "recorded_at": "2026-12-17 15:27:54",
+    "input_price": 0.845,
+    "output_price": 1.538,
+    "recorded_at": "2026-12-17 16:32:36",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "DeepSeek V4 Pro 0423",
     "provider_name": "DeepSeek",
@@ -473297,6 +473297,28 @@
     "provider_colour": "#111827"
   },
   {
+    "id": 282,
+    "model_id": "mistral-5-flash",
+    "input_price": 0.105,
+    "output_price": 0.3,
+    "recorded_at": "2026-12-17 16:32:36",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "Mistral 5 Flash",
+    "provider_name": "Mistral",
+    "provider_colour": "#111827"
+  },
+  {
+    "id": 283,
+    "model_id": "mistral-5-nano",
+    "input_price": 0.053,
+    "output_price": 0.15,
+    "recorded_at": "2026-12-17 16:32:36",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "Mistral 5 Nano",
+    "provider_name": "Mistral",
+    "provider_colour": "#111827"
+  },
+  {
     "id": 3944,
     "model_id": "mistral-7b-instruct-v0.1",
     "input_price": 0.11,
@@ -664048,11 +664070,11 @@
     "provider_colour": "#ff6a00"
   },
   {
-    "id": 364,
+    "id": 366,
     "model_id": "qwen3.5-9b",
-    "input_price": 0.085,
-    "output_price": 0.125,
-    "recorded_at": "2026-12-17 11:03:42",
+    "input_price": 0.076,
+    "output_price": 0.112,
+    "recorded_at": "2026-12-17 16:32:36",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "Qwen3.5-9B",
     "provider_name": "Alibaba",
