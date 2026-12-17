@@ -1,9 +1,9 @@
 export const modelReleaseDesk = {
-  "generatedAt": "2026-12-17T05:22:14.182Z",
+  "generatedAt": "2026-12-17T06:36:36.473Z",
   "releaseWindowDays": 120,
   "relatedStoryWindowDays": 30,
   "newestVerifiedRelease": "2026-12-11",
-  "newestCatalogueRelease": "2026-12-15",
+  "newestCatalogueRelease": "2026-12-14",
   "labUpdates": {
     "alibaba": [
       {
@@ -530,108 +530,14 @@ export const modelReleaseDesk = {
     ]
   },
   "stats": {
-    "totalReleases": 74,
-    "highPriority": 11,
+    "totalReleases": 73,
+    "highPriority": 10,
     "readyForEditor": 40,
     "officiallyVerified": 51,
-    "watchOnly": 23,
+    "watchOnly": 22,
     "openSource": 4
   },
   "releases": [
-    {
-      "id": "qwen3.8-flash-next",
-      "fileSlug": "2026-12-17-qwen3-8-flash-next-release-brief",
-      "modelName": "Qwen3.8 Flash Next",
-      "providerId": "alibaba",
-      "providerName": "Alibaba",
-      "providerColour": "#ff6a00",
-      "releaseDate": "2026-12-15",
-      "releaseDateLabel": "15 Dec 2026",
-      "catalogueReleaseDate": "2026-12-15",
-      "firstSeen": "2026-12-15",
-      "officialSourceDate": null,
-      "officialEvidence": null,
-      "ageDays": 2,
-      "status": "tracking",
-      "category": "llm",
-      "fieldStates": {
-        "released": "unverified",
-        "context_window": "unverified",
-        "max_output": "unverified",
-        "open_source": "unverified",
-        "modality": "unverified",
-        "api_available": "unverified",
-        "status": "unverified",
-        "category": "unverified",
-        "input_price": "unverified",
-        "output_price": "unverified",
-        "cached_input_price": "unverified"
-      },
-      "verificationState": "discovery_only",
-      "priority": "high",
-      "draftStatus": "watch_only",
-      "officialUrl": null,
-      "providerStatusUrl": null,
-      "providerDocsUrl": "https://help.aliyun.com/zh/model-studio/model-pricing",
-      "openSource": null,
-      "openSourceState": "unverified",
-      "apiAvailable": null,
-      "apiAvailableState": "unverified",
-      "modality": null,
-      "contextWindow": null,
-      "contextWindowState": "unverified",
-      "maxOutput": null,
-      "maxOutputState": "unverified",
-      "qualityScore": null,
-      "qualityScoreState": "suppressed_untraceable",
-      "inputPrice": null,
-      "inputPriceState": "unverified",
-      "outputPrice": null,
-      "outputPriceState": "unverified",
-      "pricingSource": null,
-      "pricingUpdated": null,
-      "tokenPriceCitation": null,
-      "summary": "Qwen3.8 Flash Next is a currently tracked release from Alibaba. Auto-tracked from OpenRouter discovery (qwen/qwen3.8-flash-next); awaiting official verification. This is a discovery-only record. It must stay on the watchlist until a model-level primary source confirms it.",
-      "dek": "Alibaba's Qwen3.8 Flash Next is on the release desk with 1 related story and 0 benchmark signals to review.",
-      "whyItMatters": [
-        "Benchmark coverage is still thin, so the first post should separate launch claims from verified performance.",
-        "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
-      ],
-      "checklist": [
-        "Confirm the model exists using a model-level provider source before drafting any release claim.",
-        "Summarise the official launch post and link the primary docs first.",
-        "Cross-check any benchmark claims against tracked evals and note gaps clearly.",
-        "Confirm pricing, context window, API availability, and local/open-weight status.",
-        "Pull early external reactions from trusted analysts, benchmark trackers, or engineering write-ups."
-      ],
-      "threadPlan": [
-        "Lead with the hook: what Alibaba actually launched with Qwen3.8 Flash Next, and why it matters now.",
-        "Follow with the official facts only: availability, context window, pricing, access level, and any stated positioning against the previous family.",
-        "Be explicit that benchmark and eval coverage is still thin, so the first take should stay launch-first rather than overclaiming performance.",
-        "Close with early outside reaction and what to watch next, using summaries rather than a bare link dump.",
-        "Keep the chronology explicit: this release landed on 15 Dec 2026 and should be framed against the models it is replacing or competing with."
-      ],
-      "benchmarkHighlights": [],
-      "relatedStories": [
-        {
-          "title": "Alibaba releases open Qwen4 model with million-token context and local builds",
-          "url": "https://superpowerdaily.com/posts/alibaba-releases-open-qwen4-model-with-million-token-context-and-local-builds",
-          "source": "Superpower Daily",
-          "date": "2026-12-04",
-          "summary": "The Apache 2.0 release offers downloadable weights and inexpensive API access. Independent testing shows better task economics than its dense predecessor, but not uniformly better performance.",
-          "routingTags": [
-            "model_release",
-            "evaluation",
-            "api_update",
-            "open_source"
-          ]
-        }
-      ],
-      "draftPath": "editorial/release-drafts/2026-12-17-qwen3-8-flash-next-release-brief.md",
-      "benchmarkCount": 0,
-      "storyCount": 1,
-      "sourceCount": 1
-    },
     {
       "id": "deepseek-v4.1-flash-1214",
       "fileSlug": "2026-12-17-deepseek-v4-1-flash-1214-release-brief",
