@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T16:32:54.576Z",
+  "generatedAt": "2026-12-17T18:10:13.172Z",
   "releaseWindowDays": 120,
   "relatedStoryWindowDays": 30,
   "newestVerifiedRelease": "2026-12-11",
@@ -143,6 +143,11 @@
     ],
     "anthropic": [
       {
+        "title": "Announcements",
+        "date": "2026-12-17",
+        "url": "https://www.anthropic.com/news/announcements"
+      },
+      {
         "title": "Advancing the Model Hardware Standard with Arm",
         "date": "2026-12-16",
         "url": "https://www.anthropic.com/news/model-hardware-standard-arm"
@@ -196,11 +201,6 @@
         "title": "Verified U.S. public sector cyber defenders can now find and fix hidden vulnerabilities with Claude Mythos in AWS GovCloud",
         "date": "2026-11-30",
         "url": "https://claude.com/resources/articles/claude-mythos-5-2-in-aws-govcloud"
-      },
-      {
-        "title": "Claude projects are now in beta on Team and Enterprise plans",
-        "date": "2026-11-30",
-        "url": "https://claude.com/resources/articles/claude-projects-beta-on-team-and-enterprise"
       }
     ],
     "google": [
@@ -208,6 +208,16 @@
         "title": "What artists taught us about creative tools in 2026",
         "date": "2026-12-17",
         "url": "https://blog.google/innovation-and-ai/technology/ai/ai-creativity-artists-lessons-2026/"
+      },
+      {
+        "title": "Introducing EmbeddingGemma for Biomedicine",
+        "date": "2026-12-17",
+        "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/"
+      },
+      {
+        "title": "Try the new Google Finance app on iOS for real-time market data and instant insights.",
+        "date": "2026-12-17",
+        "url": "https://blog.google/products-and-platforms/products/search/google-finance-ios-app/"
       },
       {
         "title": "Advancing frontier cyber defense with Gemini Titanium",
@@ -253,16 +263,6 @@
         "title": "How Gemini 4 is helping scientists accelerate their research",
         "date": "2026-12-15",
         "url": "https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research/"
-      },
-      {
-        "title": "Lyria 4: Evolving music generation into co-production",
-        "date": "2026-12-15",
-        "url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/"
-      },
-      {
-        "title": "Easing power grid congestion",
-        "date": "2026-12-11",
-        "url": "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/"
       }
     ],
     "minimax": [
@@ -405,6 +405,11 @@
         "url": "https://openai.com/business/customer-stories/perfectted"
       },
       {
+        "title": "Global post-election report",
+        "date": "2026-12-17",
+        "url": "https://openai.com/index/global-post-election-report"
+      },
+      {
         "title": "How Brex is testing Daybreak to speed up security reviews",
         "date": "2026-12-16",
         "url": "https://openai.com/business/customer-stories/brex-daybreak-security-reviews"
@@ -453,11 +458,6 @@
         "title": "Is insurance the answer?",
         "date": "2026-12-14",
         "url": "https://openai.com/index/is-insurance-the-answer"
-      },
-      {
-        "title": "Meet Skydive",
-        "date": "2026-12-14",
-        "url": "https://openai.com/index/meet-skydive"
       }
     ],
     "zhipu": [
