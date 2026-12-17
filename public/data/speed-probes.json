@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T14:19:28.041Z",
+  "generatedAt": "2026-12-17T15:27:57.562Z",
   "newestMeasuredAt": "2026-12-17T13:00:06.000Z",
   "status": "live",
   "source": "llm-bench (OpenRouter)",
@@ -27,14 +27,6 @@
       "ttft": 723,
       "sourceUrl": "https://github.com/Jwrede/llm-bench-data/blob/main/data/2026-12/2026-12-17.jsonl#L200",
       "measuredAt": "2026-12-17T13:00:01.000Z"
-    },
-    {
-      "modelId": "deepseek-v4.1-flash",
-      "modelName": "DeepSeek V4.1 Flash",
-      "speed": 304.8390191627752,
-      "ttft": 1090,
-      "sourceUrl": "https://github.com/Jwrede/llm-bench-data/blob/main/data/2026-12/2026-12-17.jsonl#L147",
-      "measuredAt": "2026-12-17T09:00:21.000Z"
     },
     {
       "modelId": "deepseek-v4.1-flash-1017",

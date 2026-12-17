@@ -1,5 +1,5 @@
 export const modelReleaseDesk = {
-  "generatedAt": "2026-12-17T14:19:47.696Z",
+  "generatedAt": "2026-12-17T15:28:09.229Z",
   "releaseWindowDays": 120,
   "relatedStoryWindowDays": 30,
   "newestVerifiedRelease": "2026-12-11",
@@ -205,6 +205,11 @@ export const modelReleaseDesk = {
     ],
     "google": [
       {
+        "title": "What artists taught us about creative tools in 2026",
+        "date": "2026-12-17",
+        "url": "https://blog.google/innovation-and-ai/technology/ai/ai-creativity-artists-lessons-2026/"
+      },
+      {
         "title": "Advancing frontier cyber defense with Gemini Titanium",
         "date": "2026-12-16",
         "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
@@ -258,11 +263,6 @@ export const modelReleaseDesk = {
         "title": "Easing power grid congestion",
         "date": "2026-12-11",
         "url": "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/"
-      },
-      {
-        "title": "Our work with the Farm Bureau to support U.S. farmers",
-        "date": "2026-12-10",
-        "url": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/american-farm-bureau-federation-partnership/"
       }
     ],
     "minimax": [
