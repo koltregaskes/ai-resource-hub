@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T08:47:17.164Z",
+  "generatedAt": "2026-12-17T09:43:42.677Z",
   "releaseWindowDays": 120,
   "relatedStoryWindowDays": 30,
   "newestVerifiedRelease": "2026-12-11",
@@ -400,6 +400,11 @@
     ],
     "openai": [
       {
+        "title": "PerfectTed is making AI everyone’s advantage",
+        "date": "2026-12-17",
+        "url": "https://openai.com/business/customer-stories/perfectted"
+      },
+      {
         "title": "How Brex is testing Daybreak to speed up security reviews",
         "date": "2026-12-16",
         "url": "https://openai.com/business/customer-stories/brex-daybreak-security-reviews"
@@ -453,11 +458,6 @@
         "title": "Meet Skydive",
         "date": "2026-12-14",
         "url": "https://openai.com/index/meet-skydive"
-      },
-      {
-        "title": "OpenAI and NORAD bring more holiday magic to “NORAD Tracks Santa”",
-        "date": "2026-12-14",
-        "url": "https://openai.com/index/norad-tracks-santa-2026"
       }
     ],
     "zhipu": [
