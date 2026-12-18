@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T10:06:52.382Z",
+  "generatedAt": "2026-12-18T11:47:01.453Z",
   "providers": [
     {
       "id": "fireworks",
@@ -12,7 +12,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-18T10:06:52.376Z",
+      "lastCheckedAt": "2026-12-18T11:47:01.446Z",
       "overallStatus": "major_outage",
       "overallLabel": "Partial outage",
       "summary": "Official provider status page reports: Partial outage.",
@@ -100,7 +100,7 @@
       "sourceLabel": "Official status API",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-18T10:06:50.427Z",
+      "lastCheckedAt": "2026-12-18T11:47:00.121Z",
       "overallStatus": "operational",
       "overallLabel": "All Systems Operational",
       "summary": "No active incidents across 10 tracked components.",
@@ -190,7 +190,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-18T10:06:51.527Z",
+      "lastCheckedAt": "2026-12-18T11:47:00.930Z",
       "overallStatus": "operational",
       "overallLabel": "All systems operational",
       "summary": "Official provider status page reports all systems operational.",
@@ -210,7 +210,7 @@
       "sourceLabel": "Official incident feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-18T10:06:50.701Z",
+      "lastCheckedAt": "2026-12-18T11:47:00.428Z",
       "overallStatus": "operational",
       "overallLabel": "No active Gemini or Vertex AI incidents",
       "summary": "Filtered from the official Google Cloud public incident feed.",
@@ -253,10 +253,10 @@
       "sourceLabel": "Official status API",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-18T10:06:50.594Z",
+      "lastCheckedAt": "2026-12-18T11:47:00.151Z",
       "overallStatus": "operational",
       "overallLabel": "All Systems Operational",
-      "summary": "1 active incident across 24 tracked components.",
+      "summary": "No active incidents across 24 tracked components.",
       "notes": null,
       "components": [
         {
@@ -284,28 +284,17 @@
           "status": "operational"
         }
       ],
-      "activeIncidents": [
-        {
-          "id": "01MA37A2APHTRAC9CNQQN6MNJP",
-          "title": "Issue creating new support requests",
-          "status": "monitoring",
-          "impact": "none",
-          "startedAt": "2026-12-18T00:02:26.000Z",
-          "updatedAt": "2026-12-18T04:06:59.000Z",
-          "resolvedAt": null,
-          "summary": "New support requests continue to be processed. We are working to identify and recover requests affected by the earlier disruption. Some customers may experience longer response ti..."
-        }
-      ],
+      "activeIncidents": [],
       "recentIncidents": [
         {
           "id": "01MA37A2APHTRAC9CNQQN6MNJP",
           "title": "Issue creating new support requests",
-          "status": "monitoring",
+          "status": "resolved",
           "impact": "none",
           "startedAt": "2026-12-18T00:02:26.000Z",
-          "updatedAt": "2026-12-18T04:06:59.000Z",
-          "resolvedAt": null,
-          "summary": "New support requests continue to be processed. We are working to identify and recover requests affected by the earlier disruption. Some customers may experience longer response ti..."
+          "updatedAt": "2026-12-18T11:08:05.000Z",
+          "resolvedAt": "2026-12-18T11:08:05.000Z",
+          "summary": "All affected services are operating normally again. We’re sorry for the disruption, and we appreciate your patience."
         },
         {
           "id": "01MA3JF2R6SXKN7GE5E1319J6Q",
@@ -350,7 +339,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-18T10:06:51.487Z",
+      "lastCheckedAt": "2026-12-18T11:47:01.083Z",
       "overallStatus": "operational",
       "overallLabel": "All systems operational",
       "summary": "Official provider status page reports all systems operational.",
@@ -374,7 +363,7 @@
       "overallStatus": "unknown",
       "overallLabel": "Status unavailable",
       "summary": null,
-      "notes": "HTTP 404 for https://status.deepseek.com/api/v2/incidents.json",
+      "notes": "HTTP 404 for https://status.deepseek.com/api/v2/summary.json",
       "components": [],
       "activeIncidents": [],
       "recentIncidents": []
