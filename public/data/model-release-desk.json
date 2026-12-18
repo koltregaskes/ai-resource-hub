@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T22:11:08.665Z",
+  "generatedAt": "2026-12-18T22:46:50.076Z",
   "releaseWindowDays": 120,
   "relatedStoryWindowDays": 30,
   "newestVerifiedRelease": "2026-12-11",
@@ -400,6 +400,11 @@
     ],
     "openai": [
       {
+        "title": "From better models to faster inference with Etched",
+        "date": "2026-12-18",
+        "url": "https://openai.com/index/faster-inference-with-etched"
+      },
+      {
         "title": "How we built Intelligent UI in ChatGPT",
         "date": "2026-12-18",
         "url": "https://openai.com/index/how-we-built-intelligent-ui"
@@ -453,11 +458,6 @@
         "title": "AI use is accelerating. So is the gap between companies.",
         "date": "2026-12-15",
         "url": "https://openai.com/index/enterprise-ai-in-2027"
-      },
-      {
-        "title": "The judgement bubble",
-        "date": "2026-12-15",
-        "url": "https://openai.com/index/the-judgement-bubble"
       }
     ],
     "zhipu": [
