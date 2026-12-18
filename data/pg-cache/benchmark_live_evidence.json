@@ -3726,6 +3726,15 @@
     "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, Gemini 4 Neon. Date is the published scoring run, which may regrade saved responses."
   },
   {
+    "modelId": "gemini-helium",
+    "benchmarkId": "ship-sense",
+    "score": 92.78074076461174,
+    "source": "Ship Sense",
+    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/gemini-helium",
+    "measuredAt": "2026-12-03T00:00:00.000Z",
+    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, Gemini Helium. Date is the published scoring run, which may regrade saved responses."
+  },
+  {
     "modelId": "glm-5.3",
     "benchmarkId": "ship-sense",
     "score": 89.15289012063207,

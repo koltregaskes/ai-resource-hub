@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T19:20:30.729Z",
+  "generatedAt": "2026-12-18T21:13:47.721Z",
   "providers": [
     {
       "id": "fireworks",
@@ -12,7 +12,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-18T19:20:30.722Z",
+      "lastCheckedAt": "2026-12-18T21:13:47.714Z",
       "overallStatus": "major_outage",
       "overallLabel": "Partial outage",
       "summary": "Official provider status page reports: Partial outage.",
@@ -100,7 +100,7 @@
       "sourceLabel": "Official status API",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-18T19:20:28.430Z",
+      "lastCheckedAt": "2026-12-18T21:13:46.063Z",
       "overallStatus": "operational",
       "overallLabel": "All Systems Operational",
       "summary": "No active incidents across 10 tracked components.",
@@ -190,7 +190,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-18T19:20:29.290Z",
+      "lastCheckedAt": "2026-12-18T21:13:46.641Z",
       "overallStatus": "operational",
       "overallLabel": "All systems operational",
       "summary": "Official provider status page reports all systems operational.",
@@ -210,7 +210,7 @@
       "sourceLabel": "Official incident feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-18T19:20:28.673Z",
+      "lastCheckedAt": "2026-12-18T21:13:46.193Z",
       "overallStatus": "operational",
       "overallLabel": "No active Gemini or Vertex AI incidents",
       "summary": "Filtered from the official Google Cloud public incident feed.",
@@ -253,7 +253,7 @@
       "sourceLabel": "Official status API",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-18T19:20:28.489Z",
+      "lastCheckedAt": "2026-12-18T21:13:46.020Z",
       "overallStatus": "operational",
       "overallLabel": "All Systems Operational",
       "summary": "No active incidents across 24 tracked components.",
@@ -287,14 +287,24 @@
       "activeIncidents": [],
       "recentIncidents": [
         {
+          "id": "01MA5BNV2RZZF6BR4WXDGV5ECD",
+          "title": "Issues with Codex reviews, ChatGPT Automations, and API webhooks",
+          "status": "resolved",
+          "impact": "minor",
+          "startedAt": "2026-12-18T19:57:15.000Z",
+          "updatedAt": "2026-12-18T20:47:26.000Z",
+          "resolvedAt": "2026-12-18T20:47:26.000Z",
+          "summary": "We’ve resolved the service disruption affecting Codex pull request reviews on GitHub, event-triggered ChatGPT Automations, API webhooks, Dots, mobile subscription updates, and the..."
+        },
+        {
           "id": "01MA4ZBEKATQ731FN6HPE08YQ9",
           "title": "Elevated errors across ChatGPT plans (Plus, Pro, Business, Team)",
           "status": "resolved",
           "impact": "minor",
           "startedAt": "2026-12-18T16:21:52.000Z",
-          "updatedAt": "2026-12-18T18:29:14.000Z",
+          "updatedAt": "2026-12-18T20:38:12.000Z",
           "resolvedAt": "2026-12-18T18:29:14.000Z",
-          "summary": "All affected services are operating normally again. We’re sorry for the disruption, and we appreciate your patience."
+          "summary": "ChatGPT conversations are operating normally again. We’re sorry for the disruption, and we appreciate your patience."
         },
         {
           "id": "01MA37A2APHTRAC9CNQQN6MNJP",
@@ -315,16 +325,6 @@
           "updatedAt": "2026-12-18T03:28:23.000Z",
           "resolvedAt": "2026-12-18T03:28:23.000Z",
           "summary": "On December 17, between 6:02 PM and 7:01 PM PST, some users experienced errors or timeouts during ChatGPT Work conversations.\n\nThe issue has been resolved, and error rates have re..."
-        },
-        {
-          "id": "01MA2FKGW2GF5JCKBP5WPB5PNC",
-          "title": "Elevated errors with ChatGPT conversations",
-          "status": "resolved",
-          "impact": "minor",
-          "startedAt": "2026-12-17T17:08:10.000Z",
-          "updatedAt": "2026-12-17T18:25:41.000Z",
-          "resolvedAt": "2026-12-17T18:25:41.000Z",
-          "summary": "All affected services are operating normally again."
         }
       ]
     },
@@ -339,7 +339,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-18T19:20:29.667Z",
+      "lastCheckedAt": "2026-12-18T21:13:46.780Z",
       "overallStatus": "operational",
       "overallLabel": "All systems operational",
       "summary": "Official provider status page reports all systems operational.",
@@ -363,7 +363,7 @@
       "overallStatus": "unknown",
       "overallLabel": "Status unavailable",
       "summary": null,
-      "notes": "HTTP 404 for https://status.deepseek.com/api/v2/incidents.json",
+      "notes": "HTTP 404 for https://status.deepseek.com/api/v2/summary.json",
       "components": [],
       "activeIncidents": [],
       "recentIncidents": []

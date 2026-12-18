@@ -1,5 +1,5 @@
 export const modelReleaseDesk = {
-  "generatedAt": "2026-12-18T18:56:13.383Z",
+  "generatedAt": "2026-12-18T21:13:55.045Z",
   "releaseWindowDays": 120,
   "relatedStoryWindowDays": 30,
   "newestVerifiedRelease": "2026-12-11",
@@ -81,6 +81,11 @@ export const modelReleaseDesk = {
     ],
     "amazon": [
       {
+        "title": "SageMaker AI Inference Recommendations adds numeric performance targets",
+        "date": "2026-12-18",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/sagemaker-ai-performance-targets/"
+      },
+      {
         "title": "Amazon SageMaker Flexible Training Plans now support training and inference on same capacity",
         "date": "2026-12-17",
         "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/sagemaker-training-plans-fungibility/"
@@ -134,11 +139,6 @@ export const modelReleaseDesk = {
         "title": "Amazon Ergo open weight foundation model is now available on Amazon Bedrock",
         "date": "2026-12-01",
         "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-ergo-open-weight-foundation-model-amazon-bedrock/"
-      },
-      {
-        "title": "Amazon Bedrock AgentCore adds cost visibility for every agent and fleet, plus lower-cost evaluations",
-        "date": "2026-12-01",
-        "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-agent-fleet-cost-visibility/"
       }
     ],
     "anthropic": [
@@ -205,6 +205,11 @@ export const modelReleaseDesk = {
     ],
     "google": [
       {
+        "title": "Google’s 2026 year in review: Research breakthroughs for the agentic era",
+        "date": "2026-12-18",
+        "url": "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/"
+      },
+      {
         "title": "What artists taught us about creative tools in 2026",
         "date": "2026-12-17",
         "url": "https://blog.google/innovation-and-ai/technology/ai/ai-creativity-artists-lessons-2026/"
@@ -258,11 +263,6 @@ export const modelReleaseDesk = {
         "title": "Gemini Decision 2: A frontier decision model",
         "date": "2026-12-15",
         "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/"
-      },
-      {
-        "title": "How Gemini 4 is helping scientists accelerate their research",
-        "date": "2026-12-15",
-        "url": "https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research/"
       }
     ],
     "minimax": [
@@ -405,6 +405,11 @@ export const modelReleaseDesk = {
         "url": "https://openai.com/index/how-we-built-intelligent-ui"
       },
       {
+        "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+        "date": "2026-12-18",
+        "url": "https://openai.com/index/human-oversight-of-ai-research"
+      },
+      {
         "title": "Introducing GPT-Live-1.2 with full-duplex video",
         "date": "2026-12-18",
         "url": "https://openai.com/index/introducing-gpt-live-1-2"
@@ -453,11 +458,6 @@ export const modelReleaseDesk = {
         "title": "The judgement bubble",
         "date": "2026-12-15",
         "url": "https://openai.com/index/the-judgement-bubble"
-      },
-      {
-        "title": "At CodeRabbit, a designer turns ideas into software with Codex",
-        "date": "2026-12-14",
-        "url": "https://openai.com/business/customer-stories/coderabbit-design-production-codex"
       }
     ],
     "zhipu": [
@@ -592,9 +592,9 @@ export const modelReleaseDesk = {
       "pricingUpdated": null,
       "tokenPriceCitation": null,
       "summary": "Gemini Helium is a currently tracked release from Google. Auto-tracked from OpenRouter discovery (google/gemini-helium); awaiting official verification. This is a discovery-only record. It must stay on the watchlist until a model-level primary source confirms it.",
-      "dek": "Google's Gemini Helium is on the release desk with 0 related stories and 0 benchmark signals to review.",
+      "dek": "Google's Gemini Helium is on the release desk with 0 related stories and 1 benchmark signal to review.",
       "whyItMatters": [
-        "Benchmark coverage is still thin, so the first post should separate launch claims from verified performance.",
+        "There are already 1 benchmark signal(s) attached, so we can compare claims against measured results quickly.",
         "This still needs outside coverage gathering, so the editor should expect a source-light draft first."
       ],
       "checklist": [
@@ -607,14 +607,27 @@ export const modelReleaseDesk = {
       "threadPlan": [
         "Lead with the hook: what Google actually launched with Gemini Helium, and why it matters now.",
         "Follow with the official facts only: availability, context window, pricing, access level, and any stated positioning against the previous family.",
-        "Be explicit that benchmark and eval coverage is still thin, so the first take should stay launch-first rather than overclaiming performance.",
+        "Add the benchmark and eval slide next so readers can separate launch claims from measured evidence.",
         "Flag the missing outside reaction lane so the editor knows to top up community or analyst feedback before publish.",
         "Keep the chronology explicit: this release landed on 18 Dec 2026 and should be framed against the models it is replacing or competing with."
       ],
-      "benchmarkHighlights": [],
+      "benchmarkHighlights": [
+        {
+          "benchmark_id": "ship-sense",
+          "benchmark_name": "Ship Sense",
+          "category": "reasoning",
+          "score": 92.78074076461174,
+          "scale_max": 100,
+          "source": "Ship Sense",
+          "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/gemini-helium",
+          "measuredAt": "2026-12-03T00:00:00.000Z",
+          "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, Gemini Helium. Date is the published scoring run, which may regrade saved responses.",
+          "evidenceState": "verified-row"
+        }
+      ],
       "relatedStories": [],
       "draftPath": "editorial/release-drafts/2026-12-18-gemini-helium-release-brief.md",
-      "benchmarkCount": 0,
+      "benchmarkCount": 1,
       "storyCount": 0,
       "sourceCount": 0
     },

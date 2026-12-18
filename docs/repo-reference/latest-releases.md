@@ -1,6 +1,6 @@
 # Latest Releases Snapshot
 
-Generated: 18 Dec 2026, 18:56 UTC
+Generated: 18 Dec 2026, 21:13 UTC
 
 This is the current release-desk view of the newest tracked launches. It is intended for quick repo-side review before editorial work or data promotion.
 
@@ -8,7 +8,7 @@ This is the current release-desk view of the newest tracked launches. It is inte
 
 | Date | Model | Provider | Status | Priority | Editor state | Benchmarks | Stories | Official |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 18 Dec 2026 | Gemini Helium | Google | tracking | high | watch only | 0 | 0 | n/a |
+| 18 Dec 2026 | Gemini Helium | Google | tracking | high | watch only | 1 | 0 | n/a |
 | 17 Dec 2026 | Mistral 5 Flash | Mistral | tracking | high | watch only | 0 | 0 | n/a |
 | 17 Dec 2026 | Mistral 5 Nano | Mistral | tracking | high | watch only | 0 | 0 | n/a |
 | 14 Dec 2026 | DeepSeek V4.1 Flash 1214 | DeepSeek | tracking | high | watch only | 0 | 0 | n/a |
