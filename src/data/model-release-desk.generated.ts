@@ -1,5 +1,5 @@
 export const modelReleaseDesk = {
-  "generatedAt": "2026-12-18T14:48:34.167Z",
+  "generatedAt": "2026-12-18T16:12:46.354Z",
   "releaseWindowDays": 120,
   "relatedStoryWindowDays": 30,
   "newestVerifiedRelease": "2026-12-11",
@@ -400,6 +400,11 @@ export const modelReleaseDesk = {
     ],
     "openai": [
       {
+        "title": "Introducing GPT-Live-1.2 with full-duplex video",
+        "date": "2026-12-18",
+        "url": "https://openai.com/index/introducing-gpt-live-1-2"
+      },
+      {
         "title": "PerfectTed is making AI everyone’s advantage",
         "date": "2026-12-17",
         "url": "https://openai.com/business/customer-stories/perfectted"
@@ -453,11 +458,6 @@ export const modelReleaseDesk = {
         "title": "Ollive AI keeps agents in check with the Decisions API and Codex",
         "date": "2026-12-14",
         "url": "https://openai.com/business/customer-stories/ollive-ai-decisions-api"
-      },
-      {
-        "title": "Is insurance the answer?",
-        "date": "2026-12-14",
-        "url": "https://openai.com/index/is-insurance-the-answer"
       }
     ],
     "zhipu": [

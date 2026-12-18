@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T14:48:28.269Z",
+  "generatedAt": "2026-12-18T16:12:39.260Z",
   "providers": [
     {
       "id": "fireworks",
@@ -12,7 +12,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-18T14:48:28.264Z",
+      "lastCheckedAt": "2026-12-18T16:12:39.254Z",
       "overallStatus": "major_outage",
       "overallLabel": "Partial outage",
       "summary": "Official provider status page reports: Partial outage.",
@@ -100,7 +100,7 @@
       "sourceLabel": "Official status API",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-18T14:48:26.839Z",
+      "lastCheckedAt": "2026-12-18T16:12:36.646Z",
       "overallStatus": "operational",
       "overallLabel": "All Systems Operational",
       "summary": "No active incidents across 10 tracked components.",
@@ -134,6 +134,17 @@
       "activeIncidents": [],
       "recentIncidents": [
         {
+          "id": "2bh29nlrjdcv",
+          "title": "Elevated errors for Claude Mythos 5.2 and Claude Fable 5.2",
+          "status": "resolved",
+          "impact": "major",
+          "startedAt": "2026-12-18T15:27:46.148Z",
+          "updatedAt": "2026-12-18T15:59:24.838Z",
+          "resolvedAt": "2026-12-18T15:59:24.811Z",
+          "url": "https://stspg.io/k6r9sjm5jcsg",
+          "summary": "The issue affecting Claude Fable 5.2 and Claude Mythos 5.2 has been resolved. Impact occurred from 07:08 PT / 15:08 UTC to 07:27 PT / 15:27 UTC."
+        },
+        {
           "id": "ny2cxjf1b0hr",
           "title": "Elevated errors for Claude Fable 5.2, Claude Mythos 5.2 and Claude Opus 5.5 fast mode",
           "status": "resolved",
@@ -165,17 +176,6 @@
           "resolvedAt": "2026-12-07T08:21:35.527Z",
           "url": "https://stspg.io/cqvbn61lxbwh",
           "summary": "The issue affecting claude.ai, the Claude API, Claude Code, and Claude Cowork has been resolved. Impact occurred from 23:16 PT on December 6 / 07:16 UTC on December 7 to 00:09 PT..."
-        },
-        {
-          "id": "fm226sc92blq",
-          "title": "Delays in the arrival of purchased Claude credits",
-          "status": "resolved",
-          "impact": "minor",
-          "startedAt": "2026-12-02T03:56:57.047Z",
-          "updatedAt": "2026-12-02T05:10:19.330Z",
-          "resolvedAt": "2026-12-02T05:10:19.307Z",
-          "url": "https://stspg.io/k6j638b4nthq",
-          "summary": "The issue affecting purchased credits on claude.ai and platform.claude.com has been resolved. Impact occurred from 17:00 PT on December 1 / 01:00 UTC on December 2 to 20:30 PT on..."
         }
       ]
     },
@@ -190,7 +190,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-18T14:48:27.720Z",
+      "lastCheckedAt": "2026-12-18T16:12:37.640Z",
       "overallStatus": "operational",
       "overallLabel": "All systems operational",
       "summary": "Official provider status page reports all systems operational.",
@@ -210,7 +210,7 @@
       "sourceLabel": "Official incident feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-18T14:48:27.034Z",
+      "lastCheckedAt": "2026-12-18T16:12:36.830Z",
       "overallStatus": "operational",
       "overallLabel": "No active Gemini or Vertex AI incidents",
       "summary": "Filtered from the official Google Cloud public incident feed.",
@@ -253,7 +253,7 @@
       "sourceLabel": "Official status API",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-18T14:48:26.885Z",
+      "lastCheckedAt": "2026-12-18T16:12:36.692Z",
       "overallStatus": "operational",
       "overallLabel": "All Systems Operational",
       "summary": "No active incidents across 24 tracked components.",
@@ -339,7 +339,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-18T14:48:27.885Z",
+      "lastCheckedAt": "2026-12-18T16:12:38.121Z",
       "overallStatus": "operational",
       "overallLabel": "All systems operational",
       "summary": "Official provider status page reports all systems operational.",
