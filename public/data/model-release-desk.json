@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T00:34:42.739Z",
+  "generatedAt": "2026-12-18T02:04:08.127Z",
   "releaseWindowDays": 120,
   "relatedStoryWindowDays": 30,
   "newestVerifiedRelease": "2026-12-11",
@@ -81,6 +81,16 @@
     ],
     "amazon": [
       {
+        "title": "Amazon SageMaker Flexible Training Plans now support training and inference on same capacity",
+        "date": "2026-12-17",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/sagemaker-training-plans-fungibility/"
+      },
+      {
+        "title": "Amazon SageMaker AI Flexible Training Plans now support cross-account sharing with AWS RAM",
+        "date": "2026-12-17",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/sagemaker-training-plans-ram-sharing/"
+      },
+      {
         "title": "AWS Cost Categories now supports Amazon Bedrock product attributes",
         "date": "2026-12-15",
         "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-cost-categories-amazon-bedrock/"
@@ -129,16 +139,6 @@
         "title": "Amazon Bedrock AgentCore adds cost visibility for every agent and fleet, plus lower-cost evaluations",
         "date": "2026-12-01",
         "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-agent-fleet-cost-visibility/"
-      },
-      {
-        "title": "Amazon Bedrock AgentCore harness now supports Amazon Ergo",
-        "date": "2026-12-01",
-        "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-harness-amazon-ergo/"
-      },
-      {
-        "title": "Amazon Bedrock AgentCore now brings third-party guardrails to AgentCore policy",
-        "date": "2026-12-01",
-        "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-policy-3-p-guardrails/"
       }
     ],
     "anthropic": [
