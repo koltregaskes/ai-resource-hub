@@ -1,5 +1,5 @@
 export const modelReleaseDesk = {
-  "generatedAt": "2026-12-18T21:13:55.045Z",
+  "generatedAt": "2026-12-18T22:11:08.665Z",
   "releaseWindowDays": 120,
   "relatedStoryWindowDays": 30,
   "newestVerifiedRelease": "2026-12-11",
@@ -81,6 +81,11 @@ export const modelReleaseDesk = {
     ],
     "amazon": [
       {
+        "title": "Amazon Bedrock adds Claude Opus 5.5 in-region support in South Korea (Seoul)",
+        "date": "2026-12-18",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/bedrock-claude-opus-5-5-seoul/"
+      },
+      {
         "title": "SageMaker AI Inference Recommendations adds numeric performance targets",
         "date": "2026-12-18",
         "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/sagemaker-ai-performance-targets/"
@@ -134,11 +139,6 @@ export const modelReleaseDesk = {
         "title": "GLM 5.4 by Z.ai is now generally available on Amazon Bedrock",
         "date": "2026-12-04",
         "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-glm-5-4/"
-      },
-      {
-        "title": "Amazon Ergo open weight foundation model is now available on Amazon Bedrock",
-        "date": "2026-12-01",
-        "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-ergo-open-weight-foundation-model-amazon-bedrock/"
       }
     ],
     "anthropic": [
