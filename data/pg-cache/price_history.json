@@ -199254,6 +199254,17 @@
     "provider_colour": "#4285f4"
   },
   {
+    "id": 213,
+    "model_id": "gemma-4",
+    "input_price": 0.084,
+    "output_price": 0.252,
+    "recorded_at": "2026-12-18 03:27:27",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "Gemma 4",
+    "provider_name": "Google",
+    "provider_colour": "#4285f4"
+  },
+  {
     "id": 93,
     "model_id": "gen-3-alpha",
     "input_price": 0.05,
@@ -473374,11 +473385,33 @@
     "provider_colour": "#111827"
   },
   {
+    "id": 280,
+    "model_id": "mistral-5-flash",
+    "input_price": 0.084,
+    "output_price": 0.24,
+    "recorded_at": "2026-12-18 03:27:27",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "Mistral 5 Flash",
+    "provider_name": "Mistral",
+    "provider_colour": "#111827"
+  },
+  {
     "id": 283,
     "model_id": "mistral-5-nano",
     "input_price": 0.053,
     "output_price": 0.15,
     "recorded_at": "2026-12-17 16:32:36",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "Mistral 5 Nano",
+    "provider_name": "Mistral",
+    "provider_colour": "#111827"
+  },
+  {
+    "id": 281,
+    "model_id": "mistral-5-nano",
+    "input_price": 0.042,
+    "output_price": 0.12,
+    "recorded_at": "2026-12-18 03:27:27",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "Mistral 5 Nano",
     "provider_name": "Mistral",
@@ -664147,6 +664180,17 @@
     "provider_colour": "#ff6a00"
   },
   {
+    "id": 364,
+    "model_id": "qwen3.5-9b",
+    "input_price": 0.085,
+    "output_price": 0.125,
+    "recorded_at": "2026-12-18 03:27:27",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "Qwen3.5-9B",
+    "provider_name": "Alibaba",
+    "provider_colour": "#ff6a00"
+  },
+  {
     "id": 3723,
     "model_id": "qwen3.5-flash-02-23",
     "input_price": 0.065,
@@ -688910,9 +688954,9 @@
   {
     "id": 328,
     "model_id": "qwen3.8-27b",
-    "input_price": 0.04,
-    "output_price": 1.35,
-    "recorded_at": "2026-12-18 02:03:56",
+    "input_price": 0.45,
+    "output_price": 3,
+    "recorded_at": "2026-12-18 03:27:27",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "Qwen3.8 27B",
     "provider_name": "Alibaba",
