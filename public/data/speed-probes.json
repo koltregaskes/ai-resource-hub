@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T17:32:20.316Z",
+  "generatedAt": "2026-12-18T18:51:42.397Z",
   "newestMeasuredAt": "2026-12-18T15:00:19.000Z",
   "status": "live",
   "source": "llm-bench (OpenRouter)",
@@ -29,28 +29,12 @@
       "measuredAt": "2026-12-18T14:00:01.000Z"
     },
     {
-      "modelId": "deepseek-v4.1-flash-1017",
-      "modelName": "DeepSeek V4.1 Flash 1017",
-      "speed": 27.897253759747294,
-      "ttft": 5901,
-      "sourceUrl": "https://github.com/Jwrede/llm-bench-data/blob/main/data/2026-12/2026-12-18.jsonl#L190",
-      "measuredAt": "2026-12-18T12:00:16.000Z"
-    },
-    {
       "modelId": "deepseek-v4.1-flash-1214",
       "modelName": "DeepSeek V4.1 Flash 1214",
       "speed": 7267.925156360325,
       "ttft": 412,
       "sourceUrl": "https://github.com/Jwrede/llm-bench-data/blob/main/data/2026-12/2026-12-18.jsonl#L221",
       "measuredAt": "2026-12-18T14:00:02.000Z"
-    },
-    {
-      "modelId": "gemini-4-hydrogen",
-      "modelName": "Gemini 4 Hydrogen",
-      "speed": 512.6394196593681,
-      "ttft": 6227,
-      "sourceUrl": "https://github.com/Jwrede/llm-bench-data/blob/main/data/2026-12/2026-12-18.jsonl#L189",
-      "measuredAt": "2026-12-18T12:00:16.000Z"
     },
     {
       "modelId": "gemini-4-neon",
