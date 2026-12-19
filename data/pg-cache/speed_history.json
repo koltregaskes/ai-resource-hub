@@ -38192,6 +38192,16 @@
   {
     "id": 1,
     "model_id": "claude-haiku-5.5",
+    "speed": 201,
+    "ttft": 5645,
+    "provider_endpoint": "OpenRouter",
+    "recorded_at": "2026-12-19T07:00:15.000Z",
+    "source": "llm-bench (OpenRouter)",
+    "model_name": "Claude Haiku 5.5"
+  },
+  {
+    "id": 1,
+    "model_id": "claude-haiku-5.5",
     "speed": 172,
     "ttft": 441,
     "provider_endpoint": "OpenRouter",
@@ -272342,6 +272352,16 @@
   {
     "id": 6,
     "model_id": "deepseek-v4.1-flash-1214",
+    "speed": 2124,
+    "ttft": 486,
+    "provider_endpoint": "OpenRouter",
+    "recorded_at": "2026-12-19T05:00:20.000Z",
+    "source": "llm-bench (OpenRouter)",
+    "model_name": "DeepSeek V4.1 Flash 1214"
+  },
+  {
+    "id": 6,
+    "model_id": "deepseek-v4.1-flash-1214",
     "speed": 2964,
     "ttft": 917,
     "provider_endpoint": "OpenRouter",
@@ -463840,6 +463860,16 @@
     "model_name": "Gemini 4 Carbon"
   },
   {
+    "id": 7,
+    "model_id": "gemini-4-hydrogen",
+    "speed": 874,
+    "ttft": 6211,
+    "provider_endpoint": "OpenRouter",
+    "recorded_at": "2026-12-19T06:00:16.000Z",
+    "source": "llm-bench (OpenRouter)",
+    "model_name": "Gemini 4 Hydrogen"
+  },
+  {
     "id": 8,
     "model_id": "gemini-4-hydrogen",
     "speed": 527,
@@ -464148,6 +464178,16 @@
     "recorded_at": "2026-12-08T05:00:02.000Z",
     "source": "llm-bench (OpenRouter)",
     "model_name": "Gemini 4 Hydrogen"
+  },
+  {
+    "id": 8,
+    "model_id": "gemini-4-neon",
+    "speed": 626,
+    "ttft": 11639,
+    "provider_endpoint": "OpenRouter",
+    "recorded_at": "2026-12-19T07:00:21.000Z",
+    "source": "llm-bench (OpenRouter)",
+    "model_name": "Gemini 4 Neon"
   },
   {
     "id": 5,
@@ -732270,7 +732310,7 @@
     "model_name": "GPT-5.6 Luna"
   },
   {
-    "id": 7,
+    "id": 9,
     "model_id": "gpt-6-luna",
     "speed": 140,
     "ttft": 682,
@@ -733460,7 +733500,7 @@
     "model_name": "GPT-6 Luna"
   },
   {
-    "id": 8,
+    "id": 10,
     "model_id": "gpt-6.1-sol",
     "speed": 198,
     "ttft": 1731,
@@ -734380,7 +734420,7 @@
     "model_name": "GPT-6.1 Sol"
   },
   {
-    "id": 9,
+    "id": 11,
     "model_id": "gpt-6.2-sol",
     "speed": 117,
     "ttft": 881,
@@ -812050,6 +812090,16 @@
     "model_name": "Grok 4"
   },
   {
+    "id": 12,
+    "model_id": "grok-4.3",
+    "speed": 1494,
+    "ttft": 2137,
+    "provider_endpoint": "OpenRouter",
+    "recorded_at": "2026-12-19T07:00:19.000Z",
+    "source": "llm-bench (OpenRouter)",
+    "model_name": "Grok 4.3"
+  },
+  {
     "id": 10,
     "model_id": "grok-4.3",
     "speed": 728,
@@ -813540,6 +813590,16 @@
     "model_name": "Grok 4.3"
   },
   {
+    "id": 13,
+    "model_id": "grok-4.5",
+    "speed": 245,
+    "ttft": 758,
+    "provider_endpoint": "OpenRouter",
+    "recorded_at": "2026-12-19T07:00:17.000Z",
+    "source": "llm-bench (OpenRouter)",
+    "model_name": "Grok 4.5"
+  },
+  {
     "id": 11,
     "model_id": "grok-4.5",
     "speed": 185,
@@ -815028,6 +815088,16 @@
     "recorded_at": "2026-12-06T22:00:04.000Z",
     "source": "llm-bench (OpenRouter)",
     "model_name": "Grok 4.5"
+  },
+  {
+    "id": 14,
+    "model_id": "grok-4.7",
+    "speed": 275,
+    "ttft": 806,
+    "provider_endpoint": "OpenRouter",
+    "recorded_at": "2026-12-19T07:00:17.000Z",
+    "source": "llm-bench (OpenRouter)",
+    "model_name": "Grok 4.7"
   },
   {
     "id": 12,

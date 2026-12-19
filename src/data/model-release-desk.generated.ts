@@ -1,5 +1,5 @@
 export const modelReleaseDesk = {
-  "generatedAt": "2026-12-19T05:58:43.785Z",
+  "generatedAt": "2026-12-19T07:38:23.213Z",
   "releaseWindowDays": 120,
   "relatedStoryWindowDays": 30,
   "newestVerifiedRelease": "2026-12-11",
@@ -616,12 +616,12 @@ export const modelReleaseDesk = {
           "benchmark_id": "ship-sense",
           "benchmark_name": "Ship Sense",
           "category": "reasoning",
-          "score": 92.78074076461174,
+          "score": 93.68212698751552,
           "scale_max": 100,
           "source": "Ship Sense",
-          "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/gemini-helium",
-          "measuredAt": "2026-12-03T00:00:00.000Z",
-          "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, Gemini Helium. Date is the published scoring run, which may regrade saved responses.",
+          "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/gemini-helium",
+          "measuredAt": "2026-12-18T00:00:00.000Z",
+          "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, Gemini Helium. Date is the published scoring run, which may regrade saved responses.",
           "evidenceState": "verified-row"
         }
       ],
@@ -982,6 +982,18 @@ export const modelReleaseDesk = {
           "evidenceState": "verified-row"
         },
         {
+          "benchmark_id": "ship-sense",
+          "benchmark_name": "Ship Sense",
+          "category": "reasoning",
+          "score": 94.88737329712121,
+          "scale_max": 100,
+          "source": "Ship Sense",
+          "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/gpt-6.3-astra",
+          "measuredAt": "2026-12-18T00:00:00.000Z",
+          "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, GPT-6.3 Astra. Date is the published scoring run, which may regrade saved responses.",
+          "evidenceState": "verified-row"
+        },
+        {
           "benchmark_id": "duellab-gamebench-2",
           "benchmark_name": "DuelLab GameBench 2",
           "category": "coding",
@@ -991,18 +1003,6 @@ export const modelReleaseDesk = {
           "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-88e46c0c7475/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-6-3-astra%3Aac9b3fe56049a9d3",
           "measuredAt": "2026-12-14T23:46:10.000Z",
           "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-88e46c0c7475, overall row for GPT-6.3 Astra. Date is the last measured match in the row.",
-          "evidenceState": "verified-row"
-        },
-        {
-          "benchmark_id": "frontiermath-tiers-1-3-v2",
-          "benchmark_name": "FrontierMath Tiers 1–3 v2",
-          "category": "reasoning",
-          "score": 94.38596491,
-          "scale_max": 100,
-          "source": "Epoch AI",
-          "sourceUrl": "https://epoch.ai/data/benchmark_data.zip#frontiermath_tiers_1_3_v2.csv/UdTjpZ7cbxxUbK8jjzoKqu",
-          "measuredAt": "2026-12-11T23:06:43.000Z",
-          "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), frontiermath_tiers_1_3_v2.csv, run UdTjpZ7cbxxUbK8jjzoKqu, gpt-6.3-astra_max. Best score across scorers; date is the evaluation start.",
           "evidenceState": "verified-row"
         }
       ],
@@ -1087,6 +1087,18 @@ export const modelReleaseDesk = {
       ],
       "benchmarkHighlights": [
         {
+          "benchmark_id": "ship-sense",
+          "benchmark_name": "Ship Sense",
+          "category": "reasoning",
+          "score": 92.4005575124331,
+          "scale_max": 100,
+          "source": "Ship Sense",
+          "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/muse-ember-1.1",
+          "measuredAt": "2026-12-18T00:00:00.000Z",
+          "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, Muse Ember 1.1. Date is the published scoring run, which may regrade saved responses.",
+          "evidenceState": "verified-row"
+        },
+        {
           "benchmark_id": "gpqa-diamond",
           "benchmark_name": "GPQA Diamond",
           "category": "reasoning",
@@ -1096,18 +1108,6 @@ export const modelReleaseDesk = {
           "sourceUrl": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FeWS7GkVRBou456gV4bfgt6.eval",
           "measuredAt": "2026-12-10T18:33:43.000Z",
           "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), gpqa_diamond.csv, run eWS7GkVRBou456gV4bfgt6, muse-ember-1.1_max. Best score across scorers; date is the evaluation start.",
-          "evidenceState": "verified-row"
-        },
-        {
-          "benchmark_id": "ship-sense",
-          "benchmark_name": "Ship Sense",
-          "category": "reasoning",
-          "score": 91.68999906903133,
-          "scale_max": 100,
-          "source": "Ship Sense",
-          "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/muse-ember-1.1",
-          "measuredAt": "2026-12-03T00:00:00.000Z",
-          "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, Muse Ember 1.1. Date is the published scoring run, which may regrade saved responses.",
           "evidenceState": "verified-row"
         },
         {
@@ -1454,12 +1454,12 @@ export const modelReleaseDesk = {
           "benchmark_id": "ship-sense",
           "benchmark_name": "Ship Sense",
           "category": "reasoning",
-          "score": 87.6674177077403,
+          "score": 88.46027835100453,
           "scale_max": 100,
           "source": "Ship Sense",
-          "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/minimax-m4",
-          "measuredAt": "2026-12-03T00:00:00.000Z",
-          "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, MiniMax M4. Date is the published scoring run, which may regrade saved responses.",
+          "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/minimax-m4",
+          "measuredAt": "2026-12-18T00:00:00.000Z",
+          "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, MiniMax M4. Date is the published scoring run, which may regrade saved responses.",
           "evidenceState": "verified-row"
         },
         {
@@ -1639,12 +1639,12 @@ export const modelReleaseDesk = {
           "benchmark_id": "ship-sense",
           "benchmark_name": "Ship Sense",
           "category": "reasoning",
-          "score": 90.6546634369215,
+          "score": 91.45640116384797,
           "scale_max": 100,
           "source": "Ship Sense",
-          "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/glm-5.4",
-          "measuredAt": "2026-12-03T00:00:00.000Z",
-          "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, GLM-5.4. Date is the published scoring run, which may regrade saved responses.",
+          "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/glm-5.4",
+          "measuredAt": "2026-12-18T00:00:00.000Z",
+          "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, GLM-5.4. Date is the published scoring run, which may regrade saved responses.",
           "evidenceState": "verified-row"
         },
         {
@@ -1980,12 +1980,12 @@ export const modelReleaseDesk = {
           "benchmark_id": "ship-sense",
           "benchmark_name": "Ship Sense",
           "category": "reasoning",
-          "score": 93.71218834928511,
+          "score": 94.58137645579829,
           "scale_max": 100,
           "source": "Ship Sense",
-          "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/gemini-4-neon",
-          "measuredAt": "2026-12-03T00:00:00.000Z",
-          "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, Gemini 4 Neon. Date is the published scoring run, which may regrade saved responses.",
+          "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/gemini-4-neon",
+          "measuredAt": "2026-12-18T00:00:00.000Z",
+          "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, Gemini 4 Neon. Date is the published scoring run, which may regrade saved responses.",
           "evidenceState": "verified-row"
         },
         {
@@ -2123,6 +2123,18 @@ export const modelReleaseDesk = {
           "evidenceState": "verified-row"
         },
         {
+          "benchmark_id": "ship-sense",
+          "benchmark_name": "Ship Sense",
+          "category": "reasoning",
+          "score": 92.71773474623845,
+          "scale_max": 100,
+          "source": "Ship Sense",
+          "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/gpt-6.2-astra",
+          "measuredAt": "2026-12-18T00:00:00.000Z",
+          "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, GPT-6.2 Astra. Date is the published scoring run, which may regrade saved responses.",
+          "evidenceState": "verified-row"
+        },
+        {
           "benchmark_id": "frontiermath-tiers-1-3-v2",
           "benchmark_name": "FrontierMath Tiers 1–3 v2",
           "category": "reasoning",
@@ -2132,18 +2144,6 @@ export const modelReleaseDesk = {
           "sourceUrl": "https://epoch.ai/data/benchmark_data.zip#frontiermath_tiers_1_3_v2.csv/9akcP9ojXwGgazjxrWQYmK",
           "measuredAt": "2026-10-27T18:46:38.000Z",
           "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), frontiermath_tiers_1_3_v2.csv, run 9akcP9ojXwGgazjxrWQYmK, gpt-6.2-astra_max. Best score across scorers; date is the evaluation start.",
-          "evidenceState": "verified-row"
-        },
-        {
-          "benchmark_id": "ebr-bench",
-          "benchmark_name": "EBR-bench",
-          "category": "reasoning",
-          "score": 92.38095238,
-          "scale_max": 100,
-          "source": "Epoch AI",
-          "sourceUrl": "https://epoch.ai/data/benchmark_data.zip#ebr_bench.csv/oXYpYLShvXTC3GT2GWfJ2z",
-          "measuredAt": "2026-10-27T19:09:20.000Z",
-          "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), ebr_bench.csv, run oXYpYLShvXTC3GT2GWfJ2z, gpt-6.2-astra_max. Best score across scorers; date is the evaluation start.",
           "evidenceState": "verified-row"
         }
       ],
@@ -2399,12 +2399,12 @@ export const modelReleaseDesk = {
           "benchmark_id": "ship-sense",
           "benchmark_name": "Ship Sense",
           "category": "reasoning",
-          "score": 90.38904643743354,
+          "score": 91.4176218798675,
           "scale_max": 100,
           "source": "Ship Sense",
-          "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/gpt-6.2-sol",
-          "measuredAt": "2026-12-03T00:00:00.000Z",
-          "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, GPT-6.2 Sol. Date is the published scoring run, which may regrade saved responses.",
+          "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/gpt-6.2-sol",
+          "measuredAt": "2026-12-18T00:00:00.000Z",
+          "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, GPT-6.2 Sol. Date is the published scoring run, which may regrade saved responses.",
           "evidenceState": "verified-row"
         }
       ],
@@ -2619,12 +2619,12 @@ export const modelReleaseDesk = {
           "benchmark_id": "ship-sense",
           "benchmark_name": "Ship Sense",
           "category": "reasoning",
-          "score": 91.19499675951289,
+          "score": 92.18919250140341,
           "scale_max": 100,
           "source": "Ship Sense",
-          "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/qwen4-max",
-          "measuredAt": "2026-12-03T00:00:00.000Z",
-          "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, Qwen 4 Max. Date is the published scoring run, which may regrade saved responses.",
+          "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/qwen4-max",
+          "measuredAt": "2026-12-18T00:00:00.000Z",
+          "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, Qwen 4 Max. Date is the published scoring run, which may regrade saved responses.",
           "evidenceState": "verified-row"
         },
         {
@@ -2779,12 +2779,12 @@ export const modelReleaseDesk = {
           "benchmark_id": "ship-sense",
           "benchmark_name": "Ship Sense",
           "category": "reasoning",
-          "score": 91.89009914816366,
+          "score": 92.93433786380133,
           "scale_max": 100,
           "source": "Ship Sense",
-          "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/gemini-4-hydrogen",
-          "measuredAt": "2026-12-03T00:00:00.000Z",
-          "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, Gemini 4 Hydrogen. Date is the published scoring run, which may regrade saved responses.",
+          "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/gemini-4-hydrogen",
+          "measuredAt": "2026-12-18T00:00:00.000Z",
+          "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, Gemini 4 Hydrogen. Date is the published scoring run, which may regrade saved responses.",
           "evidenceState": "verified-row"
         },
         {
@@ -2937,12 +2937,12 @@ export const modelReleaseDesk = {
           "benchmark_id": "ship-sense",
           "benchmark_name": "Ship Sense",
           "category": "reasoning",
-          "score": 90.8713732504055,
+          "score": 92.04741771231134,
           "scale_max": 100,
           "source": "Ship Sense",
-          "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/gemini-4-carbon",
-          "measuredAt": "2026-12-03T00:00:00.000Z",
-          "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, Gemini 4 Carbon. Date is the published scoring run, which may regrade saved responses.",
+          "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/gemini-4-carbon",
+          "measuredAt": "2026-12-18T00:00:00.000Z",
+          "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, Gemini 4 Carbon. Date is the published scoring run, which may regrade saved responses.",
           "evidenceState": "verified-row"
         },
         {
@@ -3071,12 +3071,12 @@ export const modelReleaseDesk = {
           "benchmark_id": "ship-sense",
           "benchmark_name": "Ship Sense",
           "category": "reasoning",
-          "score": 96.3224947095915,
+          "score": 96.76081174838114,
           "scale_max": 100,
           "source": "Ship Sense",
-          "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/claude-fable-5-2",
-          "measuredAt": "2026-12-03T00:00:00.000Z",
-          "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, Claude Fable 5.2. Date is the published scoring run, which may regrade saved responses.",
+          "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/claude-fable-5-2",
+          "measuredAt": "2026-12-18T00:00:00.000Z",
+          "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, Claude Fable 5.2. Date is the published scoring run, which may regrade saved responses.",
           "evidenceState": "verified-row"
         },
         {
@@ -3914,12 +3914,12 @@ export const modelReleaseDesk = {
           "benchmark_id": "ship-sense",
           "benchmark_name": "Ship Sense",
           "category": "reasoning",
-          "score": 86.84604374120504,
+          "score": 87.73751848162115,
           "scale_max": 100,
           "source": "Ship Sense",
-          "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/gpt-6.1-terra",
-          "measuredAt": "2026-12-03T00:00:00.000Z",
-          "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, GPT-6.1 Terra. Date is the published scoring run, which may regrade saved responses.",
+          "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/gpt-6.1-terra",
+          "measuredAt": "2026-12-18T00:00:00.000Z",
+          "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, GPT-6.1 Terra. Date is the published scoring run, which may regrade saved responses.",
           "evidenceState": "verified-row"
         },
         {
@@ -4134,12 +4134,12 @@ export const modelReleaseDesk = {
           "benchmark_id": "ship-sense",
           "benchmark_name": "Ship Sense",
           "category": "reasoning",
-          "score": 90.3310041213267,
+          "score": 91.31554057259423,
           "scale_max": 100,
           "source": "Ship Sense",
-          "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/kimi-k3.1-pro",
-          "measuredAt": "2026-12-03T00:00:00.000Z",
-          "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, Kimi K3.1 Pro. Date is the published scoring run, which may regrade saved responses.",
+          "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/kimi-k3.1-pro",
+          "measuredAt": "2026-12-18T00:00:00.000Z",
+          "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, Kimi K3.1 Pro. Date is the published scoring run, which may regrade saved responses.",
           "evidenceState": "verified-row"
         },
         {
@@ -4841,12 +4841,12 @@ export const modelReleaseDesk = {
           "benchmark_id": "ship-sense",
           "benchmark_name": "Ship Sense",
           "category": "reasoning",
-          "score": 83.70579689128076,
+          "score": 84.66541841599658,
           "scale_max": 100,
           "source": "Ship Sense",
-          "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/claude-haiku-5-5",
-          "measuredAt": "2026-12-03T00:00:00.000Z",
-          "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, Claude Haiku 5.5. Date is the published scoring run, which may regrade saved responses.",
+          "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/claude-haiku-5-5",
+          "measuredAt": "2026-12-18T00:00:00.000Z",
+          "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, Claude Haiku 5.5. Date is the published scoring run, which may regrade saved responses.",
           "evidenceState": "verified-row"
         },
         {
@@ -5028,12 +5028,12 @@ export const modelReleaseDesk = {
           "benchmark_id": "ship-sense",
           "benchmark_name": "Ship Sense",
           "category": "reasoning",
-          "score": 92.15833897285512,
+          "score": 92.99261179898322,
           "scale_max": 100,
           "source": "Ship Sense",
-          "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/gpt-6.1-sol",
-          "measuredAt": "2026-12-03T00:00:00.000Z",
-          "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, GPT-6.1 Sol. Date is the published scoring run, which may regrade saved responses.",
+          "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/gpt-6.1-sol",
+          "measuredAt": "2026-12-18T00:00:00.000Z",
+          "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, GPT-6.1 Sol. Date is the published scoring run, which may regrade saved responses.",
           "evidenceState": "verified-row"
         },
         {
@@ -5261,12 +5261,12 @@ export const modelReleaseDesk = {
           "benchmark_id": "ship-sense",
           "benchmark_name": "Ship Sense",
           "category": "reasoning",
-          "score": 92.0384454255422,
+          "score": 93.01498493797293,
           "scale_max": 100,
           "source": "Ship Sense",
-          "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/claude-sonnet-5-5",
-          "measuredAt": "2026-12-03T00:00:00.000Z",
-          "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, Claude Sonnet 5.5. Date is the published scoring run, which may regrade saved responses.",
+          "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/claude-sonnet-5-5",
+          "measuredAt": "2026-12-18T00:00:00.000Z",
+          "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, Claude Sonnet 5.5. Date is the published scoring run, which may regrade saved responses.",
           "evidenceState": "verified-row"
         },
         {
@@ -5584,6 +5584,18 @@ export const modelReleaseDesk = {
       ],
       "benchmarkHighlights": [
         {
+          "benchmark_id": "ship-sense",
+          "benchmark_name": "Ship Sense",
+          "category": "reasoning",
+          "score": 95.38265850708034,
+          "scale_max": 100,
+          "source": "Ship Sense",
+          "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/claude-opus-5-5",
+          "measuredAt": "2026-12-18T00:00:00.000Z",
+          "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, Claude Opus 5.5. Date is the published scoring run, which may regrade saved responses.",
+          "evidenceState": "verified-row"
+        },
+        {
           "benchmark_id": "frontiermath-tier-4-v2",
           "benchmark_name": "FrontierMath Tier 4 v2",
           "category": "reasoning",
@@ -5593,18 +5605,6 @@ export const modelReleaseDesk = {
           "sourceUrl": "https://epoch.ai/data/benchmark_data.zip#frontiermath_tier_4_v2.csv/9qKrTxPhpfW985gieKU56x",
           "measuredAt": "2026-09-22T18:27:39.000Z",
           "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), frontiermath_tier_4_v2.csv, run 9qKrTxPhpfW985gieKU56x, claude-opus-5-5_max. Best score across scorers; date is the evaluation start.",
-          "evidenceState": "verified-row"
-        },
-        {
-          "benchmark_id": "ship-sense",
-          "benchmark_name": "Ship Sense",
-          "category": "reasoning",
-          "score": 94.28688247236634,
-          "scale_max": 100,
-          "source": "Ship Sense",
-          "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/claude-opus-5-5",
-          "measuredAt": "2026-12-03T00:00:00.000Z",
-          "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, Claude Opus 5.5. Date is the published scoring run, which may regrade saved responses.",
           "evidenceState": "verified-row"
         },
         {
@@ -5763,12 +5763,12 @@ export const modelReleaseDesk = {
           "benchmark_id": "ship-sense",
           "benchmark_name": "Ship Sense",
           "category": "reasoning",
-          "score": 84.65721106850138,
+          "score": 85.76810161136018,
           "scale_max": 100,
           "source": "Ship Sense",
-          "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/gpt-6-luna",
-          "measuredAt": "2026-12-03T00:00:00.000Z",
-          "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, GPT-6 Luna. Date is the published scoring run, which may regrade saved responses.",
+          "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/gpt-6-luna",
+          "measuredAt": "2026-12-18T00:00:00.000Z",
+          "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, GPT-6 Luna. Date is the published scoring run, which may regrade saved responses.",
           "evidenceState": "verified-row"
         },
         {
@@ -6003,6 +6003,18 @@ export const modelReleaseDesk = {
           "evidenceState": "verified-row"
         },
         {
+          "benchmark_id": "ship-sense",
+          "benchmark_name": "Ship Sense",
+          "category": "reasoning",
+          "score": 90.61367135921947,
+          "scale_max": 100,
+          "source": "Ship Sense",
+          "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/gpt-6-sol",
+          "measuredAt": "2026-12-18T00:00:00.000Z",
+          "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, GPT-6 Sol. Date is the published scoring run, which may regrade saved responses.",
+          "evidenceState": "verified-row"
+        },
+        {
           "benchmark_id": "frontiermath-tier-4-v2",
           "benchmark_name": "FrontierMath Tier 4 v2",
           "category": "reasoning",
@@ -6024,18 +6036,6 @@ export const modelReleaseDesk = {
           "sourceUrl": "https://epoch.ai/data/benchmark_data.zip#frontiermath_tiers_1_3_v2.csv/RHjHEPHEsWZqFuMjBTeC6r",
           "measuredAt": "2026-09-22T19:59:24.000Z",
           "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), frontiermath_tiers_1_3_v2.csv, run RHjHEPHEsWZqFuMjBTeC6r, gpt-6-sol_max. Best score across scorers; date is the evaluation start.",
-          "evidenceState": "verified-row"
-        },
-        {
-          "benchmark_id": "ship-sense",
-          "benchmark_name": "Ship Sense",
-          "category": "reasoning",
-          "score": 89.57569312408023,
-          "scale_max": 100,
-          "source": "Ship Sense",
-          "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/gpt-6-sol",
-          "measuredAt": "2026-12-03T00:00:00.000Z",
-          "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, GPT-6 Sol. Date is the published scoring run, which may regrade saved responses.",
           "evidenceState": "verified-row"
         },
         {
@@ -6250,12 +6250,12 @@ export const modelReleaseDesk = {
           "benchmark_id": "ship-sense",
           "benchmark_name": "Ship Sense",
           "category": "reasoning",
-          "score": 87.43672098510807,
+          "score": 88.4472077927212,
           "scale_max": 100,
           "source": "Ship Sense",
-          "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/grok-4.7",
-          "measuredAt": "2026-12-03T00:00:00.000Z",
-          "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, Grok 4.7. Date is the published scoring run, which may regrade saved responses.",
+          "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/grok-4.7",
+          "measuredAt": "2026-12-18T00:00:00.000Z",
+          "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, Grok 4.7. Date is the published scoring run, which may regrade saved responses.",
           "evidenceState": "verified-row"
         },
         {
@@ -6540,12 +6540,12 @@ export const modelReleaseDesk = {
           "benchmark_id": "ship-sense",
           "benchmark_name": "Ship Sense",
           "category": "reasoning",
-          "score": 92.73370446757542,
+          "score": 93.51647186840295,
           "scale_max": 100,
           "source": "Ship Sense",
-          "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/gpt-6-astra",
-          "measuredAt": "2026-12-03T00:00:00.000Z",
-          "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, GPT-6 Astra. Date is the published scoring run, which may regrade saved responses.",
+          "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/gpt-6-astra",
+          "measuredAt": "2026-12-18T00:00:00.000Z",
+          "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, GPT-6 Astra. Date is the published scoring run, which may regrade saved responses.",
           "evidenceState": "verified-row"
         },
         {
@@ -6784,12 +6784,12 @@ export const modelReleaseDesk = {
           "benchmark_id": "ship-sense",
           "benchmark_name": "Ship Sense",
           "category": "reasoning",
-          "score": 87.65758435113273,
+          "score": 88.17959490658382,
           "scale_max": 100,
           "source": "Ship Sense",
-          "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/gemini-3.8-flash",
-          "measuredAt": "2026-12-03T00:00:00.000Z",
-          "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, Gemini 3.8 Flash. Date is the published scoring run, which may regrade saved responses.",
+          "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/gemini-3.8-flash",
+          "measuredAt": "2026-12-18T00:00:00.000Z",
+          "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, Gemini 3.8 Flash. Date is the published scoring run, which may regrade saved responses.",
           "evidenceState": "verified-row"
         },
         {
@@ -6912,12 +6912,12 @@ export const modelReleaseDesk = {
           "benchmark_id": "ship-sense",
           "benchmark_name": "Ship Sense",
           "category": "reasoning",
-          "score": 91.60743378485314,
+          "score": 92.25427350427351,
           "scale_max": 100,
           "source": "Ship Sense",
-          "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/muse-spark-1.3",
-          "measuredAt": "2026-12-03T00:00:00.000Z",
-          "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, Muse Spark 1.3. Date is the published scoring run, which may regrade saved responses.",
+          "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/muse-spark-1.3",
+          "measuredAt": "2026-12-18T00:00:00.000Z",
+          "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, Muse Spark 1.3. Date is the published scoring run, which may regrade saved responses.",
           "evidenceState": "verified-row"
         },
         {
@@ -7197,12 +7197,12 @@ export const modelReleaseDesk = {
           "benchmark_id": "ship-sense",
           "benchmark_name": "Ship Sense",
           "category": "reasoning",
-          "score": 93.09075333268882,
+          "score": 93.84133330566033,
           "scale_max": 100,
           "source": "Ship Sense",
-          "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/claude-fable-5-1",
-          "measuredAt": "2026-12-03T00:00:00.000Z",
-          "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, Claude Fable 5.1. Date is the published scoring run, which may regrade saved responses.",
+          "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/claude-fable-5-1",
+          "measuredAt": "2026-12-18T00:00:00.000Z",
+          "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, Claude Fable 5.1. Date is the published scoring run, which may regrade saved responses.",
           "evidenceState": "verified-row"
         },
         {
@@ -7560,6 +7560,18 @@ export const modelReleaseDesk = {
       ],
       "benchmarkHighlights": [
         {
+          "benchmark_id": "ship-sense",
+          "benchmark_name": "Ship Sense",
+          "category": "reasoning",
+          "score": 93.01005568206077,
+          "scale_max": 100,
+          "source": "Ship Sense",
+          "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/claude-opus-5",
+          "measuredAt": "2026-12-18T00:00:00.000Z",
+          "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, Claude Opus 5. Date is the published scoring run, which may regrade saved responses.",
+          "evidenceState": "verified-row"
+        },
+        {
           "benchmark_id": "gpqa-diamond",
           "benchmark_name": "GPQA Diamond",
           "category": "reasoning",
@@ -7569,18 +7581,6 @@ export const modelReleaseDesk = {
           "sourceUrl": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FmLmUnBuX6DYKtb6x46GteM.eval",
           "measuredAt": "2026-08-06T22:21:07.000Z",
           "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), gpqa_diamond.csv, run mLmUnBuX6DYKtb6x46GteM, claude-opus-5. Best score across scorers; date is the evaluation start.",
-          "evidenceState": "verified-row"
-        },
-        {
-          "benchmark_id": "ship-sense",
-          "benchmark_name": "Ship Sense",
-          "category": "reasoning",
-          "score": 92.56993006993007,
-          "scale_max": 100,
-          "source": "Ship Sense",
-          "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/claude-opus-5",
-          "measuredAt": "2026-12-03T00:00:00.000Z",
-          "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, Claude Opus 5. Date is the published scoring run, which may regrade saved responses.",
           "evidenceState": "verified-row"
         },
         {
@@ -7731,12 +7731,12 @@ export const modelReleaseDesk = {
           "benchmark_id": "ship-sense",
           "benchmark_name": "Ship Sense",
           "category": "reasoning",
-          "score": 83.98487265422749,
+          "score": 84.61960969188073,
           "scale_max": 100,
           "source": "Ship Sense",
-          "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/gemini-3.6-flash",
-          "measuredAt": "2026-12-03T00:00:00.000Z",
-          "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, Gemini 3.6 Flash. Date is the published scoring run, which may regrade saved responses.",
+          "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/gemini-3.6-flash",
+          "measuredAt": "2026-12-18T00:00:00.000Z",
+          "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, Gemini 3.6 Flash. Date is the published scoring run, which may regrade saved responses.",
           "evidenceState": "verified-row"
         },
         {
@@ -7853,12 +7853,12 @@ export const modelReleaseDesk = {
           "benchmark_id": "ship-sense",
           "benchmark_name": "Ship Sense",
           "category": "reasoning",
-          "score": 89.56666988925053,
+          "score": 90.01448880033523,
           "scale_max": 100,
           "source": "Ship Sense",
-          "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/gpt-5.6-sol",
-          "measuredAt": "2026-12-03T00:00:00.000Z",
-          "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, GPT-5.6 Sol. Date is the published scoring run, which may regrade saved responses.",
+          "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/gpt-5.6-sol",
+          "measuredAt": "2026-12-18T00:00:00.000Z",
+          "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, GPT-5.6 Sol. Date is the published scoring run, which may regrade saved responses.",
           "evidenceState": "verified-row"
         },
         {
@@ -7998,12 +7998,12 @@ export const modelReleaseDesk = {
           "benchmark_id": "ship-sense",
           "benchmark_name": "Ship Sense",
           "category": "reasoning",
-          "score": 82.86056685250233,
+          "score": 83.7622650758636,
           "scale_max": 100,
           "source": "Ship Sense",
-          "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/claude-sonnet-5",
-          "measuredAt": "2026-12-03T00:00:00.000Z",
-          "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, Claude Sonnet 5. Date is the published scoring run, which may regrade saved responses.",
+          "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/claude-sonnet-5",
+          "measuredAt": "2026-12-18T00:00:00.000Z",
+          "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, Claude Sonnet 5. Date is the published scoring run, which may regrade saved responses.",
           "evidenceState": "verified-row"
         },
         {
@@ -8154,12 +8154,12 @@ export const modelReleaseDesk = {
           "benchmark_id": "ship-sense",
           "benchmark_name": "Ship Sense",
           "category": "reasoning",
-          "score": 92.08337361563169,
+          "score": 92.89463202795764,
           "scale_max": 100,
           "source": "Ship Sense",
-          "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/claude-fable-5",
-          "measuredAt": "2026-12-03T00:00:00.000Z",
-          "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, Claude Fable 5. Date is the published scoring run, which may regrade saved responses.",
+          "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/claude-fable-5",
+          "measuredAt": "2026-12-18T00:00:00.000Z",
+          "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, Claude Fable 5. Date is the published scoring run, which may regrade saved responses.",
           "evidenceState": "verified-row"
         },
         {
@@ -8945,12 +8945,12 @@ export const modelReleaseDesk = {
           "benchmark_id": "ship-sense",
           "benchmark_name": "Ship Sense",
           "category": "reasoning",
-          "score": 83.73066449679352,
+          "score": 84.27783559461405,
           "scale_max": 100,
           "source": "Ship Sense",
-          "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/gpt-5.4",
-          "measuredAt": "2026-12-03T00:00:00.000Z",
-          "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, GPT-5.4. Date is the published scoring run, which may regrade saved responses.",
+          "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/gpt-5.4",
+          "measuredAt": "2026-12-18T00:00:00.000Z",
+          "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, GPT-5.4. Date is the published scoring run, which may regrade saved responses.",
           "evidenceState": "verified-row"
         },
         {
@@ -9054,12 +9054,12 @@ export const modelReleaseDesk = {
           "benchmark_id": "ship-sense",
           "benchmark_name": "Ship Sense",
           "category": "reasoning",
-          "score": 85.19531543725091,
+          "score": 86.01974074337626,
           "scale_max": 100,
           "source": "Ship Sense",
-          "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/gemini-3.1-pro",
-          "measuredAt": "2026-12-03T00:00:00.000Z",
-          "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, Gemini 3.1 Pro. Date is the published scoring run, which may regrade saved responses.",
+          "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/gemini-3.1-pro",
+          "measuredAt": "2026-12-18T00:00:00.000Z",
+          "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, Gemini 3.1 Pro. Date is the published scoring run, which may regrade saved responses.",
           "evidenceState": "verified-row"
         }
       ],
@@ -9140,12 +9140,12 @@ export const modelReleaseDesk = {
           "benchmark_id": "ship-sense",
           "benchmark_name": "Ship Sense",
           "category": "reasoning",
-          "score": 82.77261716777845,
+          "score": 83.51483866631878,
           "scale_max": 100,
           "source": "Ship Sense",
-          "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/claude-sonnet-4-6",
-          "measuredAt": "2026-12-03T00:00:00.000Z",
-          "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, Claude Sonnet 4.6. Date is the published scoring run, which may regrade saved responses.",
+          "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/claude-sonnet-4-6",
+          "measuredAt": "2026-12-18T00:00:00.000Z",
+          "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, Claude Sonnet 4.6. Date is the published scoring run, which may regrade saved responses.",
           "evidenceState": "verified-row"
         },
         {
@@ -9399,12 +9399,12 @@ export const modelReleaseDesk = {
           "benchmark_id": "ship-sense",
           "benchmark_name": "Ship Sense",
           "category": "reasoning",
-          "score": 82.70253939608779,
+          "score": 83.81904417403955,
           "scale_max": 100,
           "source": "Ship Sense",
-          "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/claude-opus-4-6",
-          "measuredAt": "2026-12-03T00:00:00.000Z",
-          "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, Claude Opus 4.6. Date is the published scoring run, which may regrade saved responses.",
+          "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/claude-opus-4-6",
+          "measuredAt": "2026-12-18T00:00:00.000Z",
+          "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, Claude Opus 4.6. Date is the published scoring run, which may regrade saved responses.",
           "evidenceState": "verified-row"
         },
         {

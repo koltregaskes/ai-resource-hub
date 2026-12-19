@@ -8,7 +8,7 @@ These files exist for people who prefer reading GitHub directly. They are rebuil
 
 | Metric | Value |
 | --- | --- |
-| Generated | 19 Dec 2026, 05:58 UTC |
+| Generated | 19 Dec 2026, 07:38 UTC |
 | Providers tracked | 41 |
 | Public models | 231 |
 | Active models | 131 |
@@ -19,8 +19,8 @@ These files exist for people who prefer reading GitHub directly. They are rebuil
 | Release-desk entries | 76 |
 | Configured news sources | 14 |
 | Availability rules | 4 |
-| Latest visible refresh | 19 Dec 2026, 05:58 UTC |
-| Current evaluated composite leader | Claude Fable 5.2 (94.9) |
+| Latest visible refresh | 19 Dec 2026, 07:38 UTC |
+| Current evaluated composite leader | Claude Fable 5.2 (95.0) |
 | Latest tracked release | Gemini Helium (18 Dec 2026) |
 
 ## Reference Files
