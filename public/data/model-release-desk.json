@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T11:55:18.918Z",
+  "generatedAt": "2026-12-19T13:19:35.185Z",
   "releaseWindowDays": 120,
   "relatedStoryWindowDays": 30,
   "newestVerifiedRelease": "2026-12-11",
@@ -3108,10 +3108,10 @@
       "outputPrice": 40,
       "outputPriceState": "verified",
       "pricingSource": "https://platform.claude.com/docs/en/about-claude/pricing",
-      "pricingUpdated": "2026-12-18",
+      "pricingUpdated": "2026-12-19",
       "tokenPriceCitation": {
         "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
-        "checkedAt": "2026-12-18",
+        "checkedAt": "2026-12-19",
         "tier": "standard",
         "stale": false
       },
@@ -3927,10 +3927,10 @@
       "outputPrice": 5,
       "outputPriceState": "verified",
       "pricingSource": "https://developers.openai.com/api/docs/pricing.md",
-      "pricingUpdated": "2026-12-18",
+      "pricingUpdated": "2026-12-19",
       "tokenPriceCitation": {
         "sourceUrl": "https://developers.openai.com/api/docs/pricing.md",
-        "checkedAt": "2026-12-18",
+        "checkedAt": "2026-12-19",
         "tier": "short context",
         "stale": false
       },
@@ -4878,10 +4878,10 @@
       "outputPrice": 0.5,
       "outputPriceState": "verified",
       "pricingSource": "https://platform.claude.com/docs/en/about-claude/pricing",
-      "pricingUpdated": "2026-12-18",
+      "pricingUpdated": "2026-12-19",
       "tokenPriceCitation": {
         "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
-        "checkedAt": "2026-12-18",
+        "checkedAt": "2026-12-19",
         "tier": "prompts up to 100,000 tokens",
         "stale": false
       },
@@ -5298,10 +5298,10 @@
       "outputPrice": 10,
       "outputPriceState": "verified",
       "pricingSource": "https://platform.claude.com/docs/en/about-claude/pricing",
-      "pricingUpdated": "2026-12-18",
+      "pricingUpdated": "2026-12-19",
       "tokenPriceCitation": {
         "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
-        "checkedAt": "2026-12-18",
+        "checkedAt": "2026-12-19",
         "tier": "standard",
         "stale": false
       },
@@ -5636,10 +5636,10 @@
       "outputPrice": 20,
       "outputPriceState": "verified",
       "pricingSource": "https://platform.claude.com/docs/en/about-claude/pricing",
-      "pricingUpdated": "2026-12-18",
+      "pricingUpdated": "2026-12-19",
       "tokenPriceCitation": {
         "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
-        "checkedAt": "2026-12-18",
+        "checkedAt": "2026-12-19",
         "tier": "standard",
         "stale": false
       },
@@ -5800,10 +5800,10 @@
       "outputPrice": 0.5,
       "outputPriceState": "verified",
       "pricingSource": "https://developers.openai.com/api/docs/pricing.md",
-      "pricingUpdated": "2026-12-18",
+      "pricingUpdated": "2026-12-19",
       "tokenPriceCitation": {
         "sourceUrl": "https://developers.openai.com/api/docs/pricing.md",
-        "checkedAt": "2026-12-18",
+        "checkedAt": "2026-12-19",
         "tier": "short context",
         "stale": false
       },
@@ -6287,10 +6287,10 @@
       "outputPrice": 6,
       "outputPriceState": "verified",
       "pricingSource": "https://docs.x.ai/developers/models",
-      "pricingUpdated": "2026-12-18",
+      "pricingUpdated": "2026-12-19",
       "tokenPriceCitation": {
         "sourceUrl": "https://docs.x.ai/developers/models",
-        "checkedAt": "2026-12-18",
+        "checkedAt": "2026-12-19",
         "tier": "prompts under 200k tokens",
         "stale": false
       },
