@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T01:24:43.301Z",
+  "generatedAt": "2026-12-19T02:05:48.952Z",
   "releaseWindowDays": 120,
   "relatedStoryWindowDays": 30,
   "newestVerifiedRelease": "2026-12-11",
@@ -143,6 +143,11 @@
     ],
     "anthropic": [
       {
+        "title": "Expanding our safeguards on AI research",
+        "date": "2026-12-18",
+        "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+      },
+      {
         "title": "Announcements",
         "date": "2026-12-17",
         "url": "https://www.anthropic.com/news/announcements"
@@ -196,11 +201,6 @@
         "title": "Joint statement on transition to post-quantum cryptography",
         "date": "2026-12-02",
         "url": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
-      },
-      {
-        "title": "Verified U.S. public sector cyber defenders can now find and fix hidden vulnerabilities with Claude Mythos in AWS GovCloud",
-        "date": "2026-11-30",
-        "url": "https://claude.com/resources/articles/claude-mythos-5-2-in-aws-govcloud"
       }
     ],
     "google": [
