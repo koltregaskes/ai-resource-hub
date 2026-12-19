@@ -100342,6 +100342,17 @@
     "provider_colour": "#2563eb"
   },
   {
+    "id": 261,
+    "model_id": "deepseek-v3",
+    "input_price": 0.32,
+    "output_price": 0.89,
+    "recorded_at": "2026-12-19 00:27:37",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "DeepSeek V3",
+    "provider_name": "DeepSeek",
+    "provider_colour": "#2563eb"
+  },
+  {
     "id": 3795,
     "model_id": "deepseek-v3.1-terminus",
     "input_price": 0.21,
@@ -117628,6 +117639,17 @@
     "input_price": 0.15,
     "output_price": 0.6,
     "recorded_at": "2026-12-18 22:46:39",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "DeepSeek V4.1 Flash 1214",
+    "provider_name": "DeepSeek",
+    "provider_colour": "#2563eb"
+  },
+  {
+    "id": 283,
+    "model_id": "deepseek-v4.1-flash-1214",
+    "input_price": 0.034,
+    "output_price": 0.6,
+    "recorded_at": "2026-12-19 00:27:37",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "DeepSeek V4.1 Flash 1214",
     "provider_name": "DeepSeek",
@@ -193253,6 +193275,17 @@
     "input_price": 0.08,
     "output_price": 0.16,
     "recorded_at": "2026-12-07 01:01:18",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "Gemma 3 27B",
+    "provider_name": "Google",
+    "provider_colour": "#4285f4"
+  },
+  {
+    "id": 418,
+    "model_id": "gemma-3-27b-it",
+    "input_price": 0.08,
+    "output_price": 0.45,
+    "recorded_at": "2026-12-19 00:27:37",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "Gemma 3 27B",
     "provider_name": "Google",
@@ -414815,6 +414848,17 @@
     "input_price": 0.207,
     "output_price": 8.1,
     "recorded_at": "2026-12-17 07:39:08",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "Kimi K3.1 Pro",
+    "provider_name": "Moonshot AI",
+    "provider_colour": "#f59e0b"
+  },
+  {
+    "id": 307,
+    "model_id": "kimi-k3.1-pro",
+    "input_price": 1.35,
+    "output_price": 6.75,
+    "recorded_at": "2026-12-19 00:27:37",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "Kimi K3.1 Pro",
     "provider_name": "Moonshot AI",
@@ -664246,6 +664290,17 @@
     "provider_colour": "#ff6a00"
   },
   {
+    "id": 365,
+    "model_id": "qwen3.5-9b",
+    "input_price": 0.06,
+    "output_price": 0.088,
+    "recorded_at": "2026-12-19 00:27:37",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "Qwen3.5-9B",
+    "provider_name": "Alibaba",
+    "provider_colour": "#ff6a00"
+  },
+  {
     "id": 3723,
     "model_id": "qwen3.5-flash-02-23",
     "input_price": 0.065,
@@ -675592,6 +675647,17 @@
     "input_price": 0.12,
     "output_price": 0.9,
     "recorded_at": "2026-12-18 18:51:39",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "Qwen3.6 35B A3B",
+    "provider_name": "Alibaba",
+    "provider_colour": "#ff6a00"
+  },
+  {
+    "id": 354,
+    "model_id": "qwen3.6-35b-a3b",
+    "input_price": 0.111,
+    "output_price": 0.835,
+    "recorded_at": "2026-12-19 00:27:37",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "Qwen3.6 35B A3B",
     "provider_name": "Alibaba",
@@ -689023,6 +689089,17 @@
     "input_price": 0.04,
     "output_price": 1.35,
     "recorded_at": "2026-12-18 04:54:51",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "Qwen3.8 27B",
+    "provider_name": "Alibaba",
+    "provider_colour": "#ff6a00"
+  },
+  {
+    "id": 329,
+    "model_id": "qwen3.8-27b",
+    "input_price": 0.06,
+    "output_price": 1.96,
+    "recorded_at": "2026-12-19 00:27:37",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "Qwen3.8 27B",
     "provider_name": "Alibaba",
