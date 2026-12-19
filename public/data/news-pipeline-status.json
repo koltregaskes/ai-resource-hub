@@ -2,14 +2,14 @@
   "schemaVersion": 1,
   "status": "fresh",
   "reason": "canonical_config_read",
-  "attemptedAt": "2026-12-19T20:54:44.327Z",
-  "sourceGeneratedAt": "2026-12-19T20:54:44.327Z",
-  "sourceVerifiedAt": "2026-12-19T20:54:44.327Z",
+  "attemptedAt": "2026-12-19T22:07:46.673Z",
+  "sourceGeneratedAt": "2026-12-19T22:07:46.673Z",
+  "sourceVerifiedAt": "2026-12-19T22:07:46.673Z",
   "sourceEdition": {
     "siteFiltersSha256": "bad10f90faa07d54f4ce690f38214e0e06b7b46dbc1710c466d53bc45e7f5768",
     "sourcesSha256": "4299709f06121cfefd781c092a5bc01a1168cb636477b159e5774bd69d38bc8d",
     "estateManifestSha256": "a0aaffd48032be4a810d6152fecef37730130d3b2d1e3d655ede268b63f3b63f"
   },
-  "snapshotSha256": "2a9baa0a3eaccf606a3ab79411fc3e4c4c94875fb1c6fe30bf2b6b713464e0e2",
+  "snapshotSha256": "6c317b3baed8fb097ca4c51c3e9f22b23f549c3c00112712a7c8a3ebbdca0606",
   "missingInputs": []
 }
