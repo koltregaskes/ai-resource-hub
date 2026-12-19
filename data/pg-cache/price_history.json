@@ -117645,11 +117645,11 @@
     "provider_colour": "#2563eb"
   },
   {
-    "id": 282,
+    "id": 283,
     "model_id": "deepseek-v4.1-flash-1214",
-    "input_price": 0.034,
-    "output_price": 0.75,
-    "recorded_at": "2026-12-19 07:38:11",
+    "input_price": 0.15,
+    "output_price": 0.6,
+    "recorded_at": "2026-12-19 08:57:28",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "DeepSeek V4.1 Flash 1214",
     "provider_name": "DeepSeek",
@@ -506172,6 +506172,17 @@
     "recorded_at": "2026-12-16 08:30:55",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "Muse Ember 1.1",
+    "provider_name": "Meta",
+    "provider_colour": "#0a66ff"
+  },
+  {
+    "id": 279,
+    "model_id": "muse-glimmer-1.5",
+    "input_price": 0.3,
+    "output_price": 1.2,
+    "recorded_at": "2026-12-19 08:57:28",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "Muse Glimmer 1.5",
     "provider_name": "Meta",
     "provider_colour": "#0a66ff"
   },
