@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T17:26:39.977Z",
+  "generatedAt": "2026-12-19T18:24:58.354Z",
   "providers": [
     {
       "id": "fireworks",
@@ -12,7 +12,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-19T17:26:39.972Z",
+      "lastCheckedAt": "2026-12-19T18:24:58.347Z",
       "overallStatus": "major_outage",
       "overallLabel": "Partial outage",
       "summary": "Official provider status page reports: Partial outage.",
@@ -20,42 +20,53 @@
       "components": [],
       "activeIncidents": [
         {
-          "id": "fireworks-feed-0-2026-12-19T15:42:18.000Z",
+          "id": "fireworks-feed-0-2026-12-19T18:15:00.000Z",
           "title": "Service Degradation for DeepSeek V4.1 Flash 1017 Flex",
           "status": "reported",
           "impact": "unknown",
-          "startedAt": "2026-12-19T15:42:18.000Z",
-          "updatedAt": "2026-12-19T15:42:18.000Z",
+          "startedAt": "2026-12-19T18:15:00.000Z",
+          "updatedAt": "2026-12-19T18:15:00.000Z",
           "resolvedAt": null,
-          "url": "https://status.fireworks.ai//incidents/01MA7FFQ4P4MPSEMSKN713T2T2",
-          "summary": "Status: Investigating We are seeing impacted performance for DeepSeek V4.1 Flash 1017 Flex. We are actively investigating. Affected components DeepSeek V4.1 Flash 1017 Flex (Degra..."
+          "url": "https://status.fireworks.ai//incidents/01MA7QHY060MG7BYJ9YNZ11V3M",
+          "summary": "Status: Resolved We've resolved the incident and the affected service is now operational."
         },
         {
-          "id": "fireworks-feed-1-2026-12-19T07:07:10.000Z",
-          "title": "Service Degradation for GLM 5.3 Fast",
+          "id": "fireworks-feed-1-2026-12-19T17:28:14.000Z",
+          "title": "Service Degradation for DeepSeek V4.1 Flash 1017 Flex",
           "status": "reported",
           "impact": "unknown",
-          "startedAt": "2026-12-19T07:07:10.000Z",
-          "updatedAt": "2026-12-19T07:07:10.000Z",
+          "startedAt": "2026-12-19T17:28:14.000Z",
+          "updatedAt": "2026-12-19T17:28:14.000Z",
           "resolvedAt": null,
-          "url": "https://status.fireworks.ai//incidents/01MA6HYT5STK9RGRQ3BZCNZYWY",
+          "url": "https://status.fireworks.ai//incidents/01MA7FFQ4P4MPSEMSKN713T2T2",
           "summary": "Status: Resolved We've resolved the incident and the affected service is now operational."
         }
       ],
       "recentIncidents": [
         {
-          "id": "fireworks-feed-0-2026-12-19T15:42:18.000Z",
+          "id": "fireworks-feed-0-2026-12-19T18:15:00.000Z",
           "title": "Service Degradation for DeepSeek V4.1 Flash 1017 Flex",
           "status": "reported",
           "impact": "unknown",
-          "startedAt": "2026-12-19T15:42:18.000Z",
-          "updatedAt": "2026-12-19T15:42:18.000Z",
+          "startedAt": "2026-12-19T18:15:00.000Z",
+          "updatedAt": "2026-12-19T18:15:00.000Z",
           "resolvedAt": null,
-          "url": "https://status.fireworks.ai//incidents/01MA7FFQ4P4MPSEMSKN713T2T2",
-          "summary": "Status: Investigating We are seeing impacted performance for DeepSeek V4.1 Flash 1017 Flex. We are actively investigating. Affected components DeepSeek V4.1 Flash 1017 Flex (Degra..."
+          "url": "https://status.fireworks.ai//incidents/01MA7QHY060MG7BYJ9YNZ11V3M",
+          "summary": "Status: Resolved We've resolved the incident and the affected service is now operational."
         },
         {
-          "id": "fireworks-feed-1-2026-12-19T07:07:10.000Z",
+          "id": "fireworks-feed-1-2026-12-19T17:28:14.000Z",
+          "title": "Service Degradation for DeepSeek V4.1 Flash 1017 Flex",
+          "status": "reported",
+          "impact": "unknown",
+          "startedAt": "2026-12-19T17:28:14.000Z",
+          "updatedAt": "2026-12-19T17:28:14.000Z",
+          "resolvedAt": null,
+          "url": "https://status.fireworks.ai//incidents/01MA7FFQ4P4MPSEMSKN713T2T2",
+          "summary": "Status: Resolved We've resolved the incident and the affected service is now operational."
+        },
+        {
+          "id": "fireworks-feed-2-2026-12-19T07:07:10.000Z",
           "title": "Service Degradation for GLM 5.3 Fast",
           "status": "reported",
           "impact": "unknown",
@@ -66,7 +77,7 @@
           "summary": "Status: Resolved We've resolved the incident and the affected service is now operational."
         },
         {
-          "id": "fireworks-feed-2-2026-12-18T23:45:16.000Z",
+          "id": "fireworks-feed-3-2026-12-18T23:45:16.000Z",
           "title": "Service Degradation for GLM 5.3 Fast",
           "status": "reported",
           "impact": "unknown",
@@ -74,17 +85,6 @@
           "updatedAt": "2026-12-18T23:45:16.000Z",
           "resolvedAt": null,
           "url": "https://status.fireworks.ai//incidents/01MA5RE5CA214RA50GWZH625VX",
-          "summary": "Status: Resolved We've resolved the incident and the affected service is now operational."
-        },
-        {
-          "id": "fireworks-feed-3-2026-12-18T23:31:08.000Z",
-          "title": "Service Degradation for Kimi K3.1 Pro",
-          "status": "reported",
-          "impact": "unknown",
-          "startedAt": "2026-12-18T23:31:08.000Z",
-          "updatedAt": "2026-12-18T23:31:08.000Z",
-          "resolvedAt": null,
-          "url": "https://status.fireworks.ai//incidents/01MA5QGVFX64HWDFZ6R0D91HFG",
           "summary": "Status: Resolved We've resolved the incident and the affected service is now operational."
         }
       ]
@@ -100,15 +100,15 @@
       "sourceLabel": "Official status API",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-19T17:26:38.645Z",
-      "overallStatus": "operational",
-      "overallLabel": "All Systems Operational",
-      "summary": "No active incidents across 10 tracked components.",
+      "lastCheckedAt": "2026-12-19T18:24:56.281Z",
+      "overallStatus": "degraded",
+      "overallLabel": "Partially Degraded Service",
+      "summary": "1 active incident across 10 tracked components.",
       "notes": null,
       "components": [
         {
           "name": "claude.ai",
-          "status": "operational"
+          "status": "degraded_performance"
         },
         {
           "name": "Claude Platform on AWS",
@@ -131,8 +131,31 @@
           "status": "operational"
         }
       ],
-      "activeIncidents": [],
+      "activeIncidents": [
+        {
+          "id": "km1ylh66ddcx",
+          "title": "Some users unable to sign in with Apple on the Claude iOS app",
+          "status": "investigating",
+          "impact": "minor",
+          "startedAt": "2026-12-19T17:55:43.013Z",
+          "updatedAt": "2026-12-19T17:55:43.142Z",
+          "resolvedAt": null,
+          "url": "https://stspg.io/l42xrw8rf59h",
+          "summary": "We are investigating an issue with Sign in with Apple on the Claude iOS app, which is causing some sign-in attempts to fail. Sign in with Apple on claude.ai in a web browser is no..."
+        }
+      ],
       "recentIncidents": [
+        {
+          "id": "km1ylh66ddcx",
+          "title": "Some users unable to sign in with Apple on the Claude iOS app",
+          "status": "investigating",
+          "impact": "minor",
+          "startedAt": "2026-12-19T17:55:43.013Z",
+          "updatedAt": "2026-12-19T17:55:43.142Z",
+          "resolvedAt": null,
+          "url": "https://stspg.io/l42xrw8rf59h",
+          "summary": "We are investigating an issue with Sign in with Apple on the Claude iOS app, which is causing some sign-in attempts to fail. Sign in with Apple on claude.ai in a web browser is no..."
+        },
         {
           "id": "2bh29nlrjdcv",
           "title": "Elevated errors for Claude Mythos 5.2 and Claude Fable 5.2",
@@ -165,17 +188,6 @@
           "resolvedAt": "2026-12-09T02:12:08.716Z",
           "url": "https://stspg.io/w8qh6bxhn3vr",
           "summary": "The issue affecting purchases in the Claude iOS app has been resolved. Impact occurred from 4:18pm to 5:57pm PT on December 8 (00:18 to 01:57 UTC on December 9)."
-        },
-        {
-          "id": "ghh37vs48662",
-          "title": "Elevated errors for multiple models",
-          "status": "resolved",
-          "impact": "critical",
-          "startedAt": "2026-12-07T07:30:15.950Z",
-          "updatedAt": "2026-12-07T08:21:35.557Z",
-          "resolvedAt": "2026-12-07T08:21:35.527Z",
-          "url": "https://stspg.io/cqvbn61lxbwh",
-          "summary": "The issue affecting claude.ai, the Claude API, Claude Code, and Claude Cowork has been resolved. Impact occurred from 23:16 PT on December 6 / 07:16 UTC on December 7 to 00:09 PT..."
         }
       ]
     },
@@ -190,7 +202,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-19T17:26:39.538Z",
+      "lastCheckedAt": "2026-12-19T18:24:57.123Z",
       "overallStatus": "operational",
       "overallLabel": "All systems operational",
       "summary": "Official provider status page reports all systems operational.",
@@ -210,7 +222,7 @@
       "sourceLabel": "Official incident feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-19T17:26:39.009Z",
+      "lastCheckedAt": "2026-12-19T18:24:56.583Z",
       "overallStatus": "operational",
       "overallLabel": "No active Gemini or Vertex AI incidents",
       "summary": "Filtered from the official Google Cloud public incident feed.",
@@ -253,7 +265,7 @@
       "sourceLabel": "Official status API",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-19T17:26:38.700Z",
+      "lastCheckedAt": "2026-12-19T18:24:56.310Z",
       "overallStatus": "operational",
       "overallLabel": "All Systems Operational",
       "summary": "No active incidents across 24 tracked components.",
@@ -339,7 +351,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-19T17:26:39.577Z",
+      "lastCheckedAt": "2026-12-19T18:24:57.198Z",
       "overallStatus": "operational",
       "overallLabel": "All systems operational",
       "summary": "Official provider status page reports all systems operational.",
@@ -363,7 +375,7 @@
       "overallStatus": "unknown",
       "overallLabel": "Status unavailable",
       "summary": null,
-      "notes": "HTTP 404 for https://status.deepseek.com/api/v2/summary.json",
+      "notes": "HTTP 404 for https://status.deepseek.com/api/v2/incidents.json",
       "components": [],
       "activeIncidents": [],
       "recentIncidents": []
