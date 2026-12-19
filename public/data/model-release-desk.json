@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T00:27:50.457Z",
+  "generatedAt": "2026-12-19T01:24:43.301Z",
   "releaseWindowDays": 120,
   "relatedStoryWindowDays": 30,
   "newestVerifiedRelease": "2026-12-11",
@@ -400,6 +400,11 @@
     ],
     "openai": [
       {
+        "title": "How a small wealth firm puts ChatGPT, Codex, and dots to work",
+        "date": "2026-12-18",
+        "url": "https://openai.com/business/customer-stories/abundance-wealth-counselors"
+      },
+      {
         "title": "Qodo reviews code 1.5x as fast with 50% fewer tokens",
         "date": "2026-12-18",
         "url": "https://openai.com/business/customer-stories/qodo"
@@ -453,11 +458,6 @@
         "title": "How Meesho lets AI clear low-risk pull requests",
         "date": "2026-12-15",
         "url": "https://openai.com/business/customer-stories/meesho-code-review-codex"
-      },
-      {
-        "title": "Dynamic Weird Machine Programming",
-        "date": "2026-12-15",
-        "url": "https://openai.com/index/dynamic-weird-machine-programming"
       }
     ],
     "zhipu": [
