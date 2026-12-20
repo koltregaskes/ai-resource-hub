@@ -130108,6 +130108,17 @@
     "provider_colour": "#ff9900"
   },
   {
+    "id": 290,
+    "model_id": "ergo-1.0",
+    "input_price": 1,
+    "output_price": 3,
+    "recorded_at": "2026-12-20 10:01:15",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "Amazon Ergo",
+    "provider_name": "Amazon",
+    "provider_colour": "#ff9900"
+  },
+  {
     "id": 80,
     "model_id": "flux-1-dev",
     "input_price": 0,
@@ -664424,9 +664435,9 @@
   {
     "id": 365,
     "model_id": "qwen3.5-9b",
-    "input_price": 0.043,
-    "output_price": 0.063,
-    "recorded_at": "2026-12-20 07:59:25",
+    "input_price": 0.085,
+    "output_price": 0.125,
+    "recorded_at": "2026-12-20 10:01:15",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "Qwen3.5-9B",
     "provider_name": "Alibaba",
@@ -675798,9 +675809,9 @@
   {
     "id": 354,
     "model_id": "qwen3.6-35b-a3b",
-    "input_price": 0.12,
-    "output_price": 0.9,
-    "recorded_at": "2026-12-20 06:13:09",
+    "input_price": 0.117,
+    "output_price": 0.878,
+    "recorded_at": "2026-12-20 10:01:15",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "Qwen3.6 35B A3B",
     "provider_name": "Alibaba",
