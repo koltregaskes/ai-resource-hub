@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T03:37:36.465Z",
+  "generatedAt": "2026-12-20T04:31:28.015Z",
   "providers": [
     {
       "id": "fireworks",
@@ -12,7 +12,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-20T03:37:36.461Z",
+      "lastCheckedAt": "2026-12-20T04:31:28.010Z",
       "overallStatus": "major_outage",
       "overallLabel": "Partial outage",
       "summary": "Official provider status page reports: Partial outage.",
@@ -90,103 +90,6 @@
       ]
     },
     {
-      "id": "openai",
-      "providerId": "openai",
-      "name": "OpenAI",
-      "colour": "#10a37f",
-      "websiteUrl": "https://openai.com",
-      "statusPageUrl": "https://status.openai.com",
-      "sourceKind": "statuspage_json",
-      "sourceLabel": "Official status API",
-      "monitored": true,
-      "fetchState": "live",
-      "lastCheckedAt": "2026-12-20T03:37:34.152Z",
-      "overallStatus": "partial_outage",
-      "overallLabel": "Partial System Outage",
-      "summary": "1 active incident across 24 tracked components.",
-      "notes": null,
-      "components": [
-        {
-          "name": "Chat Completions",
-          "status": "degraded_performance"
-        },
-        {
-          "name": "Moderations",
-          "status": "degraded_performance"
-        },
-        {
-          "name": "Realtime",
-          "status": "partial_outage"
-        },
-        {
-          "name": "Live",
-          "status": "partial_outage"
-        },
-        {
-          "name": "Responses",
-          "status": "operational"
-        },
-        {
-          "name": "Agents",
-          "status": "operational"
-        }
-      ],
-      "activeIncidents": [
-        {
-          "id": "01MA8FJX2WRMQ34T4AB3ATABZZ",
-          "title": "Elevated errors and latency across several APIs",
-          "status": "monitoring",
-          "impact": "major",
-          "startedAt": "2026-12-20T01:03:17.000Z",
-          "updatedAt": "2026-12-20T01:18:34.000Z",
-          "resolvedAt": null,
-          "summary": "We’ve implemented a mitigation, and error rates and latency have improved across the affected APIs. We’re continuing to monitor to confirm that the improvement holds."
-        }
-      ],
-      "recentIncidents": [
-        {
-          "id": "01MA8FJX2WRMQ34T4AB3ATABZZ",
-          "title": "Elevated errors and latency across several APIs",
-          "status": "monitoring",
-          "impact": "major",
-          "startedAt": "2026-12-20T01:03:17.000Z",
-          "updatedAt": "2026-12-20T01:18:34.000Z",
-          "resolvedAt": null,
-          "summary": "We’ve implemented a mitigation, and error rates and latency have improved across the affected APIs. We’re continuing to monitor to confirm that the improvement holds."
-        },
-        {
-          "id": "01MA5BNV2RZZF6BR4WXDGV5ECD",
-          "title": "Issues with Codex reviews, ChatGPT Automations, and API webhooks",
-          "status": "resolved",
-          "impact": "minor",
-          "startedAt": "2026-12-18T19:57:15.000Z",
-          "updatedAt": "2026-12-18T20:47:26.000Z",
-          "resolvedAt": "2026-12-18T20:47:26.000Z",
-          "summary": "We’ve resolved the service disruption affecting Codex pull request reviews on GitHub, event-triggered ChatGPT Automations, API webhooks, Dots, mobile subscription updates, and the..."
-        },
-        {
-          "id": "01MA4ZBEKATQ731FN6HPE08YQ9",
-          "title": "Elevated errors across ChatGPT plans (Plus, Pro, Business, Team)",
-          "status": "resolved",
-          "impact": "minor",
-          "startedAt": "2026-12-18T16:21:52.000Z",
-          "updatedAt": "2026-12-18T20:38:12.000Z",
-          "resolvedAt": "2026-12-18T18:29:14.000Z",
-          "summary": "ChatGPT conversations are operating normally again. We’re sorry for the disruption, and we appreciate your patience."
-        },
-        {
-          "id": "01MA37A2APHTRAC9CNQQN6MNJP",
-          "title": "Issue creating new support requests",
-          "status": "resolved",
-          "impact": "none",
-          "startedAt": "2026-12-18T00:02:26.000Z",
-          "updatedAt": "2026-12-18T11:08:05.000Z",
-          "resolvedAt": "2026-12-18T11:08:05.000Z",
-          "summary": "All affected services are operating normally again. We’re sorry for the disruption, and we appreciate your patience."
-        }
-      ]
-    },
-    {
       "id": "anthropic",
       "providerId": "anthropic",
       "name": "Anthropic",
@@ -197,7 +100,7 @@
       "sourceLabel": "Official status API",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-20T03:37:34.125Z",
+      "lastCheckedAt": "2026-12-20T04:31:26.738Z",
       "overallStatus": "degraded",
       "overallLabel": "Partially Degraded Service",
       "summary": "1 active incident across 10 tracked components.",
@@ -235,10 +138,10 @@
           "status": "investigating",
           "impact": "minor",
           "startedAt": "2026-12-19T17:55:43.013Z",
-          "updatedAt": "2026-12-20T00:09:11.979Z",
+          "updatedAt": "2026-12-20T04:11:30.598Z",
           "resolvedAt": null,
           "url": "https://stspg.io/l42xrw8rf59h",
-          "summary": "We are continuing to investigate an issue with Sign in with Apple on the Claude iOS app. Some sign-in attempts are still failing, and trying again often works. We will provide an..."
+          "summary": "Some attempts to sign in with Apple in the Claude iOS app are still failing, and trying again often works. We are continuing to investigate. We will post an update when this chang..."
         }
       ],
       "recentIncidents": [
@@ -248,10 +151,10 @@
           "status": "investigating",
           "impact": "minor",
           "startedAt": "2026-12-19T17:55:43.013Z",
-          "updatedAt": "2026-12-20T00:09:11.979Z",
+          "updatedAt": "2026-12-20T04:11:30.598Z",
           "resolvedAt": null,
           "url": "https://stspg.io/l42xrw8rf59h",
-          "summary": "We are continuing to investigate an issue with Sign in with Apple on the Claude iOS app. Some sign-in attempts are still failing, and trying again often works. We will provide an..."
+          "summary": "Some attempts to sign in with Apple in the Claude iOS app are still failing, and trying again often works. We are continuing to investigate. We will post an update when this chang..."
         },
         {
           "id": "2bh29nlrjdcv",
@@ -299,7 +202,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-20T03:37:35.650Z",
+      "lastCheckedAt": "2026-12-20T04:31:27.502Z",
       "overallStatus": "operational",
       "overallLabel": "All systems operational",
       "summary": "Official provider status page reports all systems operational.",
@@ -319,7 +222,7 @@
       "sourceLabel": "Official incident feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-20T03:37:35.013Z",
+      "lastCheckedAt": "2026-12-20T04:31:26.998Z",
       "overallStatus": "operational",
       "overallLabel": "No active Gemini or Vertex AI incidents",
       "summary": "Filtered from the official Google Cloud public incident feed.",
@@ -352,6 +255,92 @@
       ]
     },
     {
+      "id": "openai",
+      "providerId": "openai",
+      "name": "OpenAI",
+      "colour": "#10a37f",
+      "websiteUrl": "https://openai.com",
+      "statusPageUrl": "https://status.openai.com",
+      "sourceKind": "statuspage_json",
+      "sourceLabel": "Official status API",
+      "monitored": true,
+      "fetchState": "live",
+      "lastCheckedAt": "2026-12-20T04:31:26.819Z",
+      "overallStatus": "operational",
+      "overallLabel": "All Systems Operational",
+      "summary": "No active incidents across 24 tracked components.",
+      "notes": null,
+      "components": [
+        {
+          "name": "Chat Completions",
+          "status": "operational"
+        },
+        {
+          "name": "Responses",
+          "status": "operational"
+        },
+        {
+          "name": "Agents",
+          "status": "operational"
+        },
+        {
+          "name": "Decisions",
+          "status": "operational"
+        },
+        {
+          "name": "Fine-tuning",
+          "status": "operational"
+        },
+        {
+          "name": "Embeddings",
+          "status": "operational"
+        }
+      ],
+      "activeIncidents": [],
+      "recentIncidents": [
+        {
+          "id": "01MA8FJX2WRMQ34T4AB3ATABZZ",
+          "title": "Elevated errors and latency across several APIs",
+          "status": "resolved",
+          "impact": "major",
+          "startedAt": "2026-12-20T01:03:17.000Z",
+          "updatedAt": "2026-12-20T03:45:50.000Z",
+          "resolvedAt": "2026-12-20T03:45:50.000Z",
+          "summary": "All affected services are operating normally again. We’re sorry for the disruption, and we appreciate your patience."
+        },
+        {
+          "id": "01MA5BNV2RZZF6BR4WXDGV5ECD",
+          "title": "Issues with Codex reviews, ChatGPT Automations, and API webhooks",
+          "status": "resolved",
+          "impact": "minor",
+          "startedAt": "2026-12-18T19:57:15.000Z",
+          "updatedAt": "2026-12-18T20:47:26.000Z",
+          "resolvedAt": "2026-12-18T20:47:26.000Z",
+          "summary": "We’ve resolved the service disruption affecting Codex pull request reviews on GitHub, event-triggered ChatGPT Automations, API webhooks, Dots, mobile subscription updates, and the..."
+        },
+        {
+          "id": "01MA4ZBEKATQ731FN6HPE08YQ9",
+          "title": "Elevated errors across ChatGPT plans (Plus, Pro, Business, Team)",
+          "status": "resolved",
+          "impact": "minor",
+          "startedAt": "2026-12-18T16:21:52.000Z",
+          "updatedAt": "2026-12-18T20:38:12.000Z",
+          "resolvedAt": "2026-12-18T18:29:14.000Z",
+          "summary": "ChatGPT conversations are operating normally again. We’re sorry for the disruption, and we appreciate your patience."
+        },
+        {
+          "id": "01MA37A2APHTRAC9CNQQN6MNJP",
+          "title": "Issue creating new support requests",
+          "status": "resolved",
+          "impact": "none",
+          "startedAt": "2026-12-18T00:02:26.000Z",
+          "updatedAt": "2026-12-18T11:08:05.000Z",
+          "resolvedAt": "2026-12-18T11:08:05.000Z",
+          "summary": "All affected services are operating normally again. We’re sorry for the disruption, and we appreciate your patience."
+        }
+      ]
+    },
+    {
       "id": "together",
       "providerId": null,
       "name": "Together AI",
@@ -362,7 +351,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-20T03:37:35.635Z",
+      "lastCheckedAt": "2026-12-20T04:31:27.620Z",
       "overallStatus": "operational",
       "overallLabel": "All systems operational",
       "summary": "Official provider status page reports all systems operational.",
