@@ -1,6 +1,6 @@
 # Provider Coverage Snapshot
 
-Generated: 20 Dec 2026, 15:54 UTC
+Generated: 20 Dec 2026, 17:03 UTC
 
 This table shows how much of each provider's public model surface is currently represented in the site cache.
 
