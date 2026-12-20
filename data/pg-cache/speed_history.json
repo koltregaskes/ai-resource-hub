@@ -38192,6 +38192,16 @@
   {
     "id": 1,
     "model_id": "claude-haiku-5.5",
+    "speed": 445,
+    "ttft": 10639,
+    "provider_endpoint": "OpenRouter",
+    "recorded_at": "2026-12-20T01:00:20.000Z",
+    "source": "llm-bench (OpenRouter)",
+    "model_name": "Claude Haiku 5.5"
+  },
+  {
+    "id": 1,
+    "model_id": "claude-haiku-5.5",
     "speed": 154,
     "ttft": 452,
     "provider_endpoint": "OpenRouter",
@@ -272078,6 +272088,16 @@
     "recorded_at": "2026-12-07T05:00:02.000Z",
     "source": "llm-bench (OpenRouter)",
     "model_name": "DeepSeek V4.1 Flash"
+  },
+  {
+    "id": 4,
+    "model_id": "deepseek-v4.1-flash-1017",
+    "speed": 7913,
+    "ttft": 368,
+    "provider_endpoint": "OpenRouter",
+    "recorded_at": "2026-12-20T01:00:21.000Z",
+    "source": "llm-bench (OpenRouter)",
+    "model_name": "DeepSeek V4.1 Flash 1017"
   },
   {
     "id": 4,
@@ -812602,6 +812622,16 @@
   {
     "id": 8,
     "model_id": "grok-4.3",
+    "speed": 1101,
+    "ttft": 1210,
+    "provider_endpoint": "OpenRouter",
+    "recorded_at": "2026-12-20T01:00:23.000Z",
+    "source": "llm-bench (OpenRouter)",
+    "model_name": "Grok 4.3"
+  },
+  {
+    "id": 8,
+    "model_id": "grok-4.3",
     "speed": 738,
     "ttft": 1437,
     "provider_endpoint": "OpenRouter",
@@ -814182,6 +814212,16 @@
   {
     "id": 9,
     "model_id": "grok-4.5",
+    "speed": 187,
+    "ttft": 679,
+    "provider_endpoint": "OpenRouter",
+    "recorded_at": "2026-12-20T01:00:22.000Z",
+    "source": "llm-bench (OpenRouter)",
+    "model_name": "Grok 4.5"
+  },
+  {
+    "id": 9,
+    "model_id": "grok-4.5",
     "speed": 229,
     "ttft": 653,
     "provider_endpoint": "OpenRouter",
@@ -815758,6 +815798,16 @@
     "recorded_at": "2026-12-06T22:00:04.000Z",
     "source": "llm-bench (OpenRouter)",
     "model_name": "Grok 4.5"
+  },
+  {
+    "id": 10,
+    "model_id": "grok-4.7",
+    "speed": 781,
+    "ttft": 1150,
+    "provider_endpoint": "OpenRouter",
+    "recorded_at": "2026-12-20T01:00:22.000Z",
+    "source": "llm-bench (OpenRouter)",
+    "model_name": "Grok 4.7"
   },
   {
     "id": 10,
