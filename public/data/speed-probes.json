@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-20T01:46:41.010Z",
-  "newestMeasuredAt": "2026-12-20T01:00:23.000Z",
+  "generatedAt": "2026-12-20T02:46:15.847Z",
+  "newestMeasuredAt": "2026-12-20T02:00:22.000Z",
   "status": "live",
   "source": "llm-bench (OpenRouter)",
   "rows": [
@@ -63,26 +63,26 @@
     {
       "modelId": "grok-4.3",
       "modelName": "Grok 4.3",
-      "speed": 1101.3723956672989,
-      "ttft": 1210,
-      "sourceUrl": "https://github.com/Jwrede/llm-bench-data/blob/main/data/2026-12/2026-12-20.jsonl#L30",
-      "measuredAt": "2026-12-20T01:00:23.000Z"
+      "speed": 949.2333857546703,
+      "ttft": 2120,
+      "sourceUrl": "https://github.com/Jwrede/llm-bench-data/blob/main/data/2026-12/2026-12-20.jsonl#L45",
+      "measuredAt": "2026-12-20T02:00:22.000Z"
     },
     {
       "modelId": "grok-4.5",
       "modelName": "Grok 4.5",
-      "speed": 186.59706395539126,
-      "ttft": 679,
-      "sourceUrl": "https://github.com/Jwrede/llm-bench-data/blob/main/data/2026-12/2026-12-20.jsonl#L29",
-      "measuredAt": "2026-12-20T01:00:22.000Z"
+      "speed": 168.670198933375,
+      "ttft": 901,
+      "sourceUrl": "https://github.com/Jwrede/llm-bench-data/blob/main/data/2026-12/2026-12-20.jsonl#L44",
+      "measuredAt": "2026-12-20T02:00:21.000Z"
     },
     {
       "modelId": "grok-4.7",
       "modelName": "Grok 4.7",
-      "speed": 781.0679687392051,
-      "ttft": 1150,
-      "sourceUrl": "https://github.com/Jwrede/llm-bench-data/blob/main/data/2026-12/2026-12-20.jsonl#L28",
-      "measuredAt": "2026-12-20T01:00:22.000Z"
+      "speed": 442.7395242271264,
+      "ttft": 1344,
+      "sourceUrl": "https://github.com/Jwrede/llm-bench-data/blob/main/data/2026-12/2026-12-20.jsonl#L43",
+      "measuredAt": "2026-12-20T02:00:21.000Z"
     }
   ]
 }
