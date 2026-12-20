@@ -229548,6 +229548,17 @@
     "provider_colour": "#00b4d8"
   },
   {
+    "id": 360,
+    "model_id": "glm-5.1",
+    "input_price": 0.966,
+    "output_price": 3.036,
+    "recorded_at": "2026-12-20 14:54:35",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "GLM 5.1",
+    "provider_name": "Zhipu AI",
+    "provider_colour": "#00b4d8"
+  },
+  {
     "id": 248,
     "model_id": "glm-5.2",
     "input_price": 1.4,
