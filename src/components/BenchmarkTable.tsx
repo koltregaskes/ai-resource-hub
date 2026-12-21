@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useEffect, useState, useMemo } from 'react';
 
 interface Benchmark {
   id: string;
@@ -21,8 +21,8 @@ interface ModelEntry {
 }
 
 interface Props {
-  benchmarks: Benchmark[];
-  models: ModelEntry[];
+  benchmarks?: Benchmark[];
+  models?: ModelEntry[];
 }
 
 type SortTarget = 'name' | 'provider' | string; // string = benchmark id
@@ -41,11 +41,39 @@ function getScoreColour(score: number, min: number, max: number): string {
   return 'var(--color-text-secondary)';
 }
 
-export default function BenchmarkTable({ benchmarks, models }: Props) {
+export default function BenchmarkTable({ benchmarks: initialBenchmarks, models: initialModels }: Props) {
+  const [data, setData] = useState<{ benchmarks: Benchmark[]; models: ModelEntry[] } | null>(
+    initialBenchmarks && initialModels ? { benchmarks: initialBenchmarks, models: initialModels } : null,
+  );
+  const [loadFailed, setLoadFailed] = useState(false);
+
+  useEffect(() => {
+    if (data) return;
+    let cancelled = false;
+    fetch(`${import.meta.env.BASE_URL}benchmarks/data.json`)
+      .then((response) => {
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        return response.json();
+      })
+      .then((json) => {
+        if (!cancelled) setData({ benchmarks: json.benchmarks ?? [], models: json.models ?? [] });
+      })
+      .catch(() => {
+        if (!cancelled) setLoadFailed(true);
+      });
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const [sortBy, setSortBy] = useState<SortTarget>('name');
   const [sortDir, setSortDir] = useState<'asc' | 'desc'>('asc');
   const [search, setSearch] = useState('');
   const [categoryFilter, setCategoryFilter] = useState<string>('all');
+
+  const benchmarks = data?.benchmarks ?? [];
+  const models = data?.models ?? [];
 
   const categories = useMemo(() => {
     return [...new Set(benchmarks.map((b) => b.category))].sort();
@@ -106,6 +134,16 @@ export default function BenchmarkTable({ benchmarks, models }: Props) {
     }
     return bests;
   }, [filteredBenchmarks, models]);
+
+  if (!data) {
+    return (
+      <div className="airh-landing-card text-sm text-(--color-text-secondary)">
+        {loadFailed
+          ? 'Benchmark scores could not be loaded. Check your connection and reload.'
+          : 'Loading benchmark scores…'}
+      </div>
+    );
+  }
 
   return (
     <div>
