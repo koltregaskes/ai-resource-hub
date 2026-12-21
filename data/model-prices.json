@@ -26,7 +26,7 @@
       },
       "currency": "USD",
       "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
-      "checked_at": "2026-12-20",
+      "checked_at": "2026-12-21",
       "status": "verified",
       "notes": "Cached input = cache hits and refreshes. Cache writes: $10 (5 min), $16 (1 hour). Batch API halves input and output."
     },
@@ -52,7 +52,7 @@
       },
       "currency": "USD",
       "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
-      "checked_at": "2026-12-20",
+      "checked_at": "2026-12-21",
       "status": "verified",
       "notes": "Cache writes: $5 (5 min), $8 (1 hour). Fast mode: $8 input, $40 output."
     },
@@ -78,7 +78,7 @@
       },
       "currency": "USD",
       "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
-      "checked_at": "2026-12-20",
+      "checked_at": "2026-12-21",
       "status": "verified",
       "notes": "Cache writes: $2.50 (5 min), $4 (1 hour)."
     },
@@ -104,7 +104,7 @@
       },
       "currency": "USD",
       "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
-      "checked_at": "2026-12-20",
+      "checked_at": "2026-12-21",
       "status": "verified",
       "notes": "Cache writes: $0.125 (5 min), $0.20 (1 hour)."
     },
@@ -130,7 +130,7 @@
       },
       "currency": "USD",
       "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
-      "checked_at": "2026-12-20",
+      "checked_at": "2026-12-21",
       "status": "verified",
       "notes": "The whole request is billed at these rates once the prompt passes 100,000 tokens. Cache writes: $0.625 (5 min), $1 (1 hour)."
     },
@@ -208,7 +208,7 @@
       },
       "currency": "USD",
       "source_url": "https://developers.openai.com/api/docs/pricing.md",
-      "checked_at": "2026-12-20",
+      "checked_at": "2026-12-21",
       "status": "verified",
       "notes": "Standard rows for Terra are in the markdown version of the pricing page; the same figures appear on the GPT-6.1 Terra model page. Cache writes: $1.25 (30 min), $2.50 (12 hours)."
     },
@@ -234,7 +234,7 @@
       },
       "currency": "USD",
       "source_url": "https://developers.openai.com/api/docs/pricing.md",
-      "checked_at": "2026-12-20",
+      "checked_at": "2026-12-21",
       "status": "verified",
       "notes": "The token threshold for long context was not stated in the rows read today. Cache writes: $2.50 (30 min), $5 (12 hours)."
     },
@@ -260,7 +260,7 @@
       },
       "currency": "USD",
       "source_url": "https://developers.openai.com/api/docs/pricing.md",
-      "checked_at": "2026-12-20",
+      "checked_at": "2026-12-21",
       "status": "verified",
       "notes": "Same figures on the GPT-6 Luna model page. Cache writes: $0.125 (30 min), $0.25 (12 hours)."
     },
@@ -286,7 +286,7 @@
       },
       "currency": "USD",
       "source_url": "https://developers.openai.com/api/docs/pricing.md",
-      "checked_at": "2026-12-20",
+      "checked_at": "2026-12-21",
       "status": "verified",
       "notes": "The token threshold for long context was not stated in the rows read today. Cache writes: $0.25 (30 min), $0.50 (12 hours)."
     },
@@ -312,7 +312,7 @@
       },
       "currency": "USD",
       "source_url": "https://developers.openai.com/api/docs/pricing",
-      "checked_at": "2026-12-20",
+      "checked_at": "2026-12-21",
       "status": "verified",
       "notes": "Image tokens. Text tokens for this model: $5 input, $1.25 cached input. Batch halves the rates."
     },
@@ -338,7 +338,7 @@
       },
       "currency": "USD",
       "source_url": "https://developers.openai.com/api/docs/pricing",
-      "checked_at": "2026-12-20",
+      "checked_at": "2026-12-21",
       "status": "verified",
       "notes": "Image tokens. Text tokens for this model: $5 input, $1.25 cached input."
     },
@@ -568,7 +568,7 @@
       },
       "currency": "USD",
       "source_url": "https://docs.x.ai/developers/models",
-      "checked_at": "2026-12-20",
+      "checked_at": "2026-12-21",
       "status": "verified",
       "notes": "500k context window."
     },
@@ -594,7 +594,7 @@
       },
       "currency": "USD",
       "source_url": "https://docs.x.ai/developers/models",
-      "checked_at": "2026-12-20",
+      "checked_at": "2026-12-21",
       "status": "verified",
       "notes": "The higher rate applies to all tokens in the request."
     },
@@ -664,7 +664,7 @@
       },
       "currency": "USD",
       "source_url": "https://dev.meta.ai/docs/pricing-rate-limits",
-      "checked_at": "2026-12-20",
+      "checked_at": "2026-12-21",
       "status": "verified",
       "notes": "No long-context premium."
     },
@@ -690,7 +690,7 @@
       },
       "currency": "USD",
       "source_url": "https://dev.meta.ai/docs/pricing-rate-limits",
-      "checked_at": "2026-12-20",
+      "checked_at": "2026-12-21",
       "status": "verified",
       "notes": "Same rates for Spark 1.2 and 1.1. Contributor mode: $0.10 input, $0.002 cached, $0.20 output."
     },
@@ -770,7 +770,7 @@
       },
       "currency": "USD",
       "source_url": "https://www.krea.ai/pricing",
-      "checked_at": "2026-12-20",
+      "checked_at": "2026-12-21",
       "status": "verified",
       "notes": "Krea models draw compute units at different rates; the page lists approximate image counts per plan."
     },
@@ -800,7 +800,7 @@
       },
       "currency": "USD",
       "source_url": "https://www.krea.ai/pricing",
-      "checked_at": "2026-12-20",
+      "checked_at": "2026-12-21",
       "status": "verified",
       "notes": "The pricing FAQ lists $5.25 per month when billed yearly, or $63 per year."
     },
@@ -830,7 +830,7 @@
       },
       "currency": "USD",
       "source_url": "https://www.krea.ai/pricing",
-      "checked_at": "2026-12-20",
+      "checked_at": "2026-12-21",
       "status": "verified",
       "notes": "The pricing FAQ lists $21 per month when billed yearly, or $252 per year."
     },
@@ -920,7 +920,7 @@
       },
       "currency": "Flow credits",
       "source_url": "https://support.google.com/flow/answer/16526234?hl=en",
-      "checked_at": "2026-12-20",
+      "checked_at": "2026-12-21",
       "status": "verified",
       "notes": "0 credits in Lower Priority mode for Ultra 20x subscribers and family plan managers."
     },
@@ -990,7 +990,7 @@
       },
       "currency": "Flow credits",
       "source_url": "https://support.google.com/flow/answer/16526234?hl=en",
-      "checked_at": "2026-12-20",
+      "checked_at": "2026-12-21",
       "status": "verified",
       "notes": "Up to 15 s for Google AI Plus, Pro and Ultra subscribers: 2 credits per extra second from 11 to 15 s."
     },
@@ -1012,7 +1012,7 @@
       },
       "currency": "Flow credits",
       "source_url": "https://support.google.com/flow/answer/16526234?hl=en",
-      "checked_at": "2026-12-20",
+      "checked_at": "2026-12-21",
       "status": "verified",
       "notes": "Up to 15 s for subscribers: 6 credits per extra second from 11 to 15 s."
     },
@@ -1034,7 +1034,7 @@
       },
       "currency": "Flow credits",
       "source_url": "https://support.google.com/flow/answer/16526234?hl=en",
-      "checked_at": "2026-12-20",
+      "checked_at": "2026-12-21",
       "status": "verified",
       "notes": "Google's wording: 'Google AI Plus subscribers receive an extra 200 Google Flow credits each month.' Plan prices are not checked here; this row records Flow credits only. Everyone also gets 50 Flow credits per day."
     },
@@ -1056,7 +1056,7 @@
       },
       "currency": "Flow credits",
       "source_url": "https://support.google.com/flow/answer/16526234?hl=en",
-      "checked_at": "2026-12-20",
+      "checked_at": "2026-12-21",
       "status": "verified",
       "notes": "Google's wording: 'Google AI Pro subscribers receive an extra 1,000 Google Flow credits each month.' Plan prices are not checked here; this row records Flow credits only. Everyone also gets 50 Flow credits per day."
     },
@@ -1078,7 +1078,7 @@
       },
       "currency": "Flow credits",
       "source_url": "https://support.google.com/flow/answer/16526234?hl=en",
-      "checked_at": "2026-12-20",
+      "checked_at": "2026-12-21",
       "status": "verified",
       "notes": "Google's wording: 'Google AI Ultra $100 subscribers receive an extra 10,000 Google Flow credits each month.' The $100 is part of Google's tier name. Plan prices are not checked here; this row records Flow credits only. Everyone also gets 50 Flow credits per day."
     },
@@ -1100,7 +1100,7 @@
       },
       "currency": "Flow credits",
       "source_url": "https://support.google.com/flow/answer/16526234?hl=en",
-      "checked_at": "2026-12-20",
+      "checked_at": "2026-12-21",
       "status": "verified",
       "notes": "Google's wording: 'Google AI Ultra $200 subscribers receive an extra 25,000 Google Flow credits each month.' The $200 is part of Google's tier name. Plan prices are not checked here; this row records Flow credits only. Everyone also gets 50 Flow credits per day."
     },
@@ -1128,7 +1128,7 @@
       },
       "currency": "USD",
       "source_url": "https://suno.com/pricing",
-      "checked_at": "2026-12-20",
+      "checked_at": "2026-12-21",
       "status": "verified",
       "notes": ""
     },
@@ -1158,7 +1158,7 @@
       },
       "currency": "USD",
       "source_url": "https://suno.com/pricing",
-      "checked_at": "2026-12-20",
+      "checked_at": "2026-12-21",
       "status": "verified",
       "notes": "A Black Friday promotion showed $5.60/mo and $67.20 for the first year on 25 Nov 2026; list prices are shown here."
     },
@@ -1188,7 +1188,7 @@
       },
       "currency": "USD",
       "source_url": "https://suno.com/pricing",
-      "checked_at": "2026-12-20",
+      "checked_at": "2026-12-21",
       "status": "verified",
       "notes": "Promotion on 25 Nov 2026: $16.80/mo, $201.60 for the first year."
     },
@@ -1218,7 +1218,7 @@
       },
       "currency": "USD",
       "source_url": "https://suno.com/pricing",
-      "checked_at": "2026-12-20",
+      "checked_at": "2026-12-21",
       "status": "verified",
       "notes": "Promotion on 25 Nov 2026: $70/mo, $840 for the first year."
     },
@@ -1410,7 +1410,7 @@
       },
       "currency": "USD",
       "source_url": "https://elevenlabs.io/pricing",
-      "checked_at": "2026-12-20",
+      "checked_at": "2026-12-21",
       "status": "verified",
       "notes": ""
     },
@@ -1440,7 +1440,7 @@
       },
       "currency": "USD",
       "source_url": "https://elevenlabs.io/pricing",
-      "checked_at": "2026-12-20",
+      "checked_at": "2026-12-21",
       "status": "verified",
       "notes": ""
     },
@@ -1470,7 +1470,7 @@
       },
       "currency": "USD",
       "source_url": "https://elevenlabs.io/pricing",
-      "checked_at": "2026-12-20",
+      "checked_at": "2026-12-21",
       "status": "verified",
       "notes": "The monthly rate is the regular charge after any introductory offer."
     },
@@ -1500,7 +1500,7 @@
       },
       "currency": "USD",
       "source_url": "https://elevenlabs.io/pricing",
-      "checked_at": "2026-12-20",
+      "checked_at": "2026-12-21",
       "status": "verified",
       "notes": "Black Friday sale on 25 Nov 2026: $445.50 for the first year when billed yearly."
     },
@@ -1530,7 +1530,7 @@
       },
       "currency": "USD",
       "source_url": "https://elevenlabs.io/pricing",
-      "checked_at": "2026-12-20",
+      "checked_at": "2026-12-21",
       "status": "verified",
       "notes": ""
     },
@@ -1560,7 +1560,7 @@
       },
       "currency": "USD",
       "source_url": "https://elevenlabs.io/pricing",
-      "checked_at": "2026-12-20",
+      "checked_at": "2026-12-21",
       "status": "verified",
       "notes": ""
     }
