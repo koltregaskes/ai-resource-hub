@@ -193325,6 +193325,17 @@
     "provider_colour": "#4285f4"
   },
   {
+    "id": 416,
+    "model_id": "gemma-3-27b-it",
+    "input_price": 0.08,
+    "output_price": 0.16,
+    "recorded_at": "2026-12-21 00:46:28",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "Gemma 3 27B",
+    "provider_name": "Google",
+    "provider_colour": "#4285f4"
+  },
+  {
     "id": 3867,
     "model_id": "gemma-3-4b-it",
     "input_price": 0.04,
@@ -195695,6 +195706,17 @@
     "input_price": 0.04,
     "output_price": 0.05,
     "recorded_at": "2026-12-20 15:54:20",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "Gemma 3 4B",
+    "provider_name": "Google",
+    "provider_colour": "#4285f4"
+  },
+  {
+    "id": 414,
+    "model_id": "gemma-3-4b-it",
+    "input_price": 0.05,
+    "output_price": 0.1,
+    "recorded_at": "2026-12-21 00:46:28",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "Gemma 3 4B",
     "provider_name": "Google",
@@ -409189,6 +409211,17 @@
     "provider_colour": "#f59e0b"
   },
   {
+    "id": 229,
+    "model_id": "kimi-k2.5",
+    "input_price": 0.6,
+    "output_price": 3,
+    "recorded_at": "2026-12-21 00:46:28",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "Kimi K2.5",
+    "provider_name": "Moonshot AI",
+    "provider_colour": "#f59e0b"
+  },
+  {
     "id": 14685,
     "model_id": "kimi-k2.6",
     "input_price": 0.6,
@@ -523886,6 +523919,17 @@
     "provider_colour": "#76b900"
   },
   {
+    "id": 195,
+    "model_id": "nemotron-3.5-lightning",
+    "input_price": 0.025,
+    "output_price": 0.1,
+    "recorded_at": "2026-12-21 00:46:28",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "Nemotron 3.5 Lightning",
+    "provider_name": "NVIDIA",
+    "provider_colour": "#76b900"
+  },
+  {
     "id": 346,
     "model_id": "nemotron-3.5-super-vl",
     "input_price": 0.15,
@@ -607310,6 +607354,17 @@
     "provider_colour": "#ff6a00"
   },
   {
+    "id": 411,
+    "model_id": "qwen3-235b-a22b-2507",
+    "input_price": 0.14,
+    "output_price": 0.8,
+    "recorded_at": "2026-12-21 00:46:28",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "Qwen3 235B A22B Instruct 2507",
+    "provider_name": "Alibaba",
+    "provider_colour": "#ff6a00"
+  },
+  {
     "id": 3823,
     "model_id": "qwen3-235b-a22b-thinking-2507",
     "input_price": 0.15,
@@ -675834,6 +675889,17 @@
     "input_price": 0.111,
     "output_price": 0.835,
     "recorded_at": "2026-12-20 21:24:46",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "Qwen3.6 35B A3B",
+    "provider_name": "Alibaba",
+    "provider_colour": "#ff6a00"
+  },
+  {
+    "id": 354,
+    "model_id": "qwen3.6-35b-a3b",
+    "input_price": 0.117,
+    "output_price": 0.878,
+    "recorded_at": "2026-12-21 00:46:28",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "Qwen3.6 35B A3B",
     "provider_name": "Alibaba",

@@ -1,6 +1,6 @@
 # Composite Leaderboard Snapshot
 
-Generated: 20 Dec 2026, 23:26 UTC
+Generated: 21 Dec 2026, 00:46 UTC
 
 This is the repo-readable top slice of the current benchmark-weighted leaderboard used on the website.
 
