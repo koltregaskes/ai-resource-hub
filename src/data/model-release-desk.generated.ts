@@ -1,5 +1,5 @@
 export const modelReleaseDesk = {
-  "generatedAt": "2026-12-21T17:10:30.059Z",
+  "generatedAt": "2026-12-21T18:48:03.453Z",
   "releaseWindowDays": 120,
   "relatedStoryWindowDays": 30,
   "newestVerifiedRelease": "2026-12-11",
@@ -143,6 +143,11 @@ export const modelReleaseDesk = {
     ],
     "anthropic": [
       {
+        "title": "Updating Claude’s constitution",
+        "date": "2026-12-21",
+        "url": "https://www.anthropic.com/news/updating-claudes-constitution"
+      },
+      {
         "title": "Expanding our safeguards on AI research",
         "date": "2026-12-18",
         "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
@@ -196,11 +201,6 @@ export const modelReleaseDesk = {
         "title": "New ways to build with Claude on AWS",
         "date": "2026-12-02",
         "url": "https://claude.com/resources/articles/new-ways-to-build-with-claude-on-aws"
-      },
-      {
-        "title": "Joint statement on transition to post-quantum cryptography",
-        "date": "2026-12-02",
-        "url": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
       }
     ],
     "google": [
