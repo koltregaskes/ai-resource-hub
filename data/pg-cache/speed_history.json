@@ -38192,6 +38192,16 @@
   {
     "id": 1,
     "model_id": "claude-haiku-5.5",
+    "speed": 183,
+    "ttft": 700,
+    "provider_endpoint": "OpenRouter",
+    "recorded_at": "2026-12-21T09:00:00.000Z",
+    "source": "llm-bench (OpenRouter)",
+    "model_name": "Claude Haiku 5.5"
+  },
+  {
+    "id": 1,
+    "model_id": "claude-haiku-5.5",
     "speed": 433,
     "ttft": 794,
     "provider_endpoint": "OpenRouter",
@@ -116122,6 +116132,16 @@
   {
     "id": 2,
     "model_id": "claude-opus-5.5",
+    "speed": 75,
+    "ttft": 1374,
+    "provider_endpoint": "OpenRouter",
+    "recorded_at": "2026-12-21T09:00:01.000Z",
+    "source": "llm-bench (OpenRouter)",
+    "model_name": "Claude Opus 5.5"
+  },
+  {
+    "id": 2,
+    "model_id": "claude-opus-5.5",
     "speed": 121,
     "ttft": 1221,
     "provider_endpoint": "OpenRouter",
@@ -193998,6 +194018,16 @@
     "recorded_at": "2026-03-15 21:11:06",
     "source": "artificialanalysis.ai (validated)",
     "model_name": "Claude Sonnet 4.6"
+  },
+  {
+    "id": 3,
+    "model_id": "claude-sonnet-5.5",
+    "speed": 117,
+    "ttft": 471,
+    "provider_endpoint": "OpenRouter",
+    "recorded_at": "2026-12-21T09:00:01.000Z",
+    "source": "llm-bench (OpenRouter)",
+    "model_name": "Claude Sonnet 5.5"
   },
   {
     "id": 3,
@@ -465080,6 +465110,16 @@
     "model_name": "Gemini 4 Hydrogen"
   },
   {
+    "id": 7,
+    "model_id": "gemini-4-neon",
+    "speed": 745,
+    "ttft": 1618,
+    "provider_endpoint": "OpenRouter",
+    "recorded_at": "2026-12-21T09:00:02.000Z",
+    "source": "llm-bench (OpenRouter)",
+    "model_name": "Gemini 4 Neon"
+  },
+  {
     "id": 6,
     "model_id": "gemini-4-neon",
     "speed": 689,
@@ -733240,6 +733280,16 @@
     "model_name": "GPT-5.6 Luna"
   },
   {
+    "id": 8,
+    "model_id": "gpt-6-luna",
+    "speed": 280,
+    "ttft": 981,
+    "provider_endpoint": "OpenRouter",
+    "recorded_at": "2026-12-21T09:00:01.000Z",
+    "source": "llm-bench (OpenRouter)",
+    "model_name": "GPT-6 Luna"
+  },
+  {
     "id": 7,
     "model_id": "gpt-6-luna",
     "speed": 333,
@@ -734630,6 +734680,16 @@
     "model_name": "GPT-6 Luna"
   },
   {
+    "id": 9,
+    "model_id": "gpt-6.1-sol",
+    "speed": 82,
+    "ttft": 1457,
+    "provider_endpoint": "OpenRouter",
+    "recorded_at": "2026-12-21T09:00:01.000Z",
+    "source": "llm-bench (OpenRouter)",
+    "model_name": "GPT-6.1 Sol"
+  },
+  {
     "id": 8,
     "model_id": "gpt-6.1-sol",
     "speed": 157,
@@ -735758,6 +735818,16 @@
     "recorded_at": "2026-12-06T22:00:01.000Z",
     "source": "llm-bench (OpenRouter)",
     "model_name": "GPT-6.1 Sol"
+  },
+  {
+    "id": 10,
+    "model_id": "gpt-6.2-sol",
+    "speed": 102,
+    "ttft": 941,
+    "provider_endpoint": "OpenRouter",
+    "recorded_at": "2026-12-21T09:00:01.000Z",
+    "source": "llm-bench (OpenRouter)",
+    "model_name": "GPT-6.2 Sol"
   },
   {
     "id": 9,
@@ -813640,6 +813710,16 @@
     "model_name": "Grok 4"
   },
   {
+    "id": 11,
+    "model_id": "grok-4.3",
+    "speed": 532,
+    "ttft": 6101,
+    "provider_endpoint": "OpenRouter",
+    "recorded_at": "2026-12-21T09:00:09.000Z",
+    "source": "llm-bench (OpenRouter)",
+    "model_name": "Grok 4.3"
+  },
+  {
     "id": 10,
     "model_id": "grok-4.3",
     "speed": 1799,
@@ -815390,6 +815470,16 @@
     "model_name": "Grok 4.3"
   },
   {
+    "id": 12,
+    "model_id": "grok-4.5",
+    "speed": 149,
+    "ttft": 2514,
+    "provider_endpoint": "OpenRouter",
+    "recorded_at": "2026-12-21T09:00:05.000Z",
+    "source": "llm-bench (OpenRouter)",
+    "model_name": "Grok 4.5"
+  },
+  {
     "id": 11,
     "model_id": "grok-4.5",
     "speed": 178,
@@ -817138,6 +817228,16 @@
     "recorded_at": "2026-12-06T22:00:04.000Z",
     "source": "llm-bench (OpenRouter)",
     "model_name": "Grok 4.5"
+  },
+  {
+    "id": 13,
+    "model_id": "grok-4.7",
+    "speed": 338,
+    "ttft": 2171,
+    "provider_endpoint": "OpenRouter",
+    "recorded_at": "2026-12-21T09:00:04.000Z",
+    "source": "llm-bench (OpenRouter)",
+    "model_name": "Grok 4.7"
   },
   {
     "id": 12,
