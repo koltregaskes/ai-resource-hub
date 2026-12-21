@@ -1,6 +1,6 @@
 # Latest Releases Snapshot
 
-Generated: 21 Dec 2026, 20:15 UTC
+Generated: 21 Dec 2026, 21:43 UTC
 
 This is the current release-desk view of the newest tracked launches. It is intended for quick repo-side review before editorial work or data promotion.
 
@@ -10,6 +10,7 @@ This is the current release-desk view of the newest tracked launches. It is inte
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 21 Dec 2026 | Claude Opus 5.6 | Anthropic | tracking | high | watch only | 0 | 2 | n/a |
 | 21 Dec 2026 | Claude Sonnet 5.6 | Anthropic | tracking | high | watch only | 0 | 2 | n/a |
+| 21 Dec 2026 | GPT-6.2 Cyber | OpenAI | tracking | high | watch only | 0 | 1 | n/a |
 | 18 Dec 2026 | Gemini Helium | Google | tracking | high | watch only | 1 | 0 | n/a |
 | 18 Dec 2026 | Muse Glimmer 1.5 | Meta | tracking | high | watch only | 0 | 0 | n/a |
 | 17 Dec 2026 | Mistral 5 Flash | Mistral | tracking | high | watch only | 0 | 0 | n/a |
@@ -27,6 +28,5 @@ This is the current release-desk view of the newest tracked launches. It is inte
 | 18 Nov 2026 | Gemini 4 Neon | Google | tracking | watch | ready for editor | 5 | 0 | [official](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/) |
 | 17 Nov 2026 | GPT-6.2 Astra | OpenAI | tracking | watch | ready for editor | 5 | 1 | [official](https://openai.com/index/introducing-gpt-6-2-astra-sol/) |
 | 17 Nov 2026 | GPT-6.2 Astra Pro | OpenAI | tracking | watch | watch only | 1 | 1 | n/a |
-| 17 Nov 2026 | GPT-6.2 Sol | OpenAI | tracking | watch | ready for editor | 5 | 1 | [official](https://openai.com/index/introducing-gpt-6-2-astra-sol/) |
 
 Raw export: [model-release-desk.json](../../public/data/model-release-desk.json)

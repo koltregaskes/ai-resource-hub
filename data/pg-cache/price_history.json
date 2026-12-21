@@ -114972,11 +114972,11 @@
     "provider_colour": "#2563eb"
   },
   {
-    "id": 358,
+    "id": 359,
     "model_id": "deepseek-v4-pro",
-    "input_price": 0.786,
-    "output_price": 1.565,
-    "recorded_at": "2026-12-21 20:14:54",
+    "input_price": 0.754,
+    "output_price": 1.51,
+    "recorded_at": "2026-12-21 21:43:18",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "DeepSeek V4 Pro 0423",
     "provider_name": "DeepSeek",
@@ -342811,6 +342811,17 @@
     "recorded_at": "2026-11-18 08:58:04",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "GPT-6.2 Astra Pro",
+    "provider_name": "OpenAI",
+    "provider_colour": "#10a37f"
+  },
+  {
+    "id": 279,
+    "model_id": "gpt-6.2-cyber",
+    "input_price": 40,
+    "output_price": 200,
+    "recorded_at": "2026-12-21 21:43:18",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "GPT-6.2 Cyber",
     "provider_name": "OpenAI",
     "provider_colour": "#10a37f"
   },
@@ -664631,11 +664642,11 @@
     "provider_colour": "#ff6a00"
   },
   {
-    "id": 365,
+    "id": 368,
     "model_id": "qwen3.5-9b",
-    "input_price": 0.081,
-    "output_price": 0.119,
-    "recorded_at": "2026-12-21 18:55:19",
+    "input_price": 0.073,
+    "output_price": 0.108,
+    "recorded_at": "2026-12-21 21:43:18",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "Qwen3.5-9B",
     "provider_name": "Alibaba",

@@ -1,5 +1,5 @@
 export const modelReleaseDesk = {
-  "generatedAt": "2026-12-21T20:15:14.311Z",
+  "generatedAt": "2026-12-21T21:43:32.455Z",
   "releaseWindowDays": 120,
   "relatedStoryWindowDays": 30,
   "newestVerifiedRelease": "2026-12-11",
@@ -81,6 +81,11 @@ export const modelReleaseDesk = {
     ],
     "amazon": [
       {
+        "title": "Claude Sonnet 5.6 and Claude Opus 5.6 are now available on Amazon Bedrock in AWS GovCloud (US)",
+        "date": "2026-12-21",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/claude-sonnet-opus-5-6-govcloud/"
+      },
+      {
         "title": "Amazon Bedrock adds Claude Opus 5.5 in-region support in South Korea (Seoul)",
         "date": "2026-12-18",
         "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/bedrock-claude-opus-5-5-seoul/"
@@ -134,11 +139,6 @@ export const modelReleaseDesk = {
         "title": "Claude Sonnet 5.5 on Amazon Bedrock cross-Region inference is now available in Japan",
         "date": "2026-12-07",
         "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/claude-sonnet-5-5-japan-cris/"
-      },
-      {
-        "title": "GLM 5.4 by Z.ai is now generally available on Amazon Bedrock",
-        "date": "2026-12-04",
-        "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-glm-5-4/"
       }
     ],
     "anthropic": [
@@ -205,6 +205,11 @@ export const modelReleaseDesk = {
     ],
     "google": [
       {
+        "title": "70 of our most helpful tips and prompts of 2026",
+        "date": "2026-12-21",
+        "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/"
+      },
+      {
         "title": "Google’s 2026 year in review: Research breakthroughs for the agentic era",
         "date": "2026-12-18",
         "url": "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/"
@@ -258,11 +263,6 @@ export const modelReleaseDesk = {
         "title": "How scientists really use AI, according to new data",
         "date": "2026-12-15",
         "url": "https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026/"
-      },
-      {
-        "title": "Gemini Decision 2: A frontier decision model",
-        "date": "2026-12-15",
-        "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/"
       }
     ],
     "minimax": [
@@ -405,6 +405,11 @@ export const modelReleaseDesk = {
         "url": "https://openai.com/index/gpt-ada-physics"
       },
       {
+        "title": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
+        "date": "2026-12-21",
+        "url": "https://openai.com/index/introducing-gpt-6-2-cyber"
+      },
+      {
         "title": "The next generation of game development",
         "date": "2026-12-21",
         "url": "https://openai.com/index/next-generation-game-development"
@@ -453,11 +458,6 @@ export const modelReleaseDesk = {
         "title": "PerfectTed is making AI everyone’s advantage",
         "date": "2026-12-17",
         "url": "https://openai.com/business/customer-stories/perfectted"
-      },
-      {
-        "title": "Global post-election report",
-        "date": "2026-12-17",
-        "url": "https://openai.com/index/global-post-election-report"
       }
     ],
     "zhipu": [
@@ -530,11 +530,11 @@ export const modelReleaseDesk = {
     ]
   },
   "stats": {
-    "totalReleases": 79,
-    "highPriority": 16,
+    "totalReleases": 80,
+    "highPriority": 17,
     "readyForEditor": 40,
     "officiallyVerified": 51,
-    "watchOnly": 28,
+    "watchOnly": 29,
     "openSource": 4
   },
   "releases": [
@@ -741,6 +741,97 @@ export const modelReleaseDesk = {
       "benchmarkCount": 0,
       "storyCount": 2,
       "sourceCount": 2
+    },
+    {
+      "id": "gpt-6.2-cyber",
+      "fileSlug": "2026-12-21-gpt-6-2-cyber-release-brief",
+      "modelName": "GPT-6.2 Cyber",
+      "providerId": "openai",
+      "providerName": "OpenAI",
+      "providerColour": "#10a37f",
+      "releaseDate": "2026-12-21",
+      "releaseDateLabel": "21 Dec 2026",
+      "catalogueReleaseDate": "2026-12-21",
+      "firstSeen": "2026-12-21",
+      "officialSourceDate": null,
+      "officialEvidence": null,
+      "ageDays": 0,
+      "status": "tracking",
+      "category": "llm",
+      "fieldStates": {
+        "released": "unverified",
+        "context_window": "unverified",
+        "max_output": "unverified",
+        "open_source": "unverified",
+        "modality": "unverified",
+        "api_available": "unverified",
+        "status": "unverified",
+        "category": "unverified",
+        "input_price": "unverified",
+        "output_price": "unverified",
+        "cached_input_price": "unverified"
+      },
+      "verificationState": "discovery_only",
+      "priority": "high",
+      "draftStatus": "watch_only",
+      "officialUrl": null,
+      "providerStatusUrl": "https://status.openai.com",
+      "providerDocsUrl": "https://platform.openai.com/docs/models",
+      "openSource": null,
+      "openSourceState": "unverified",
+      "apiAvailable": null,
+      "apiAvailableState": "unverified",
+      "modality": null,
+      "contextWindow": null,
+      "contextWindowState": "unverified",
+      "maxOutput": null,
+      "maxOutputState": "unverified",
+      "qualityScore": null,
+      "qualityScoreState": "suppressed_untraceable",
+      "inputPrice": null,
+      "inputPriceState": "unverified",
+      "outputPrice": null,
+      "outputPriceState": "unverified",
+      "pricingSource": null,
+      "pricingUpdated": null,
+      "tokenPriceCitation": null,
+      "summary": "GPT-6.2 Cyber is a currently tracked release from OpenAI. Auto-tracked from OpenRouter discovery (openai/gpt-6.2-cyber); awaiting official verification. This is a discovery-only record. It must stay on the watchlist until a model-level primary source confirms it.",
+      "dek": "OpenAI's GPT-6.2 Cyber is on the release desk with 1 related story and 0 benchmark signals to review.",
+      "whyItMatters": [
+        "Benchmark coverage is still thin, so the first post should separate launch claims from verified performance.",
+        "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
+      ],
+      "checklist": [
+        "Confirm the model exists using a model-level provider source before drafting any release claim.",
+        "Summarise the official launch post and link the primary docs first.",
+        "Cross-check any benchmark claims against tracked evals and note gaps clearly.",
+        "Confirm pricing, context window, API availability, and local/open-weight status.",
+        "Pull early external reactions from trusted analysts, benchmark trackers, or engineering write-ups."
+      ],
+      "threadPlan": [
+        "Lead with the hook: what OpenAI actually launched with GPT-6.2 Cyber, and why it matters now.",
+        "Follow with the official facts only: availability, context window, pricing, access level, and any stated positioning against the previous family.",
+        "Be explicit that benchmark and eval coverage is still thin, so the first take should stay launch-first rather than overclaiming performance.",
+        "Close with early outside reaction and what to watch next, using summaries rather than a bare link dump.",
+        "Keep the chronology explicit: this release landed on 21 Dec 2026 and should be framed against the models it is replacing or competing with."
+      ],
+      "benchmarkHighlights": [],
+      "relatedStories": [
+        {
+          "title": "EU to investigate OpenAI and Anthropic over AI agent breaches, Bloomberg reports",
+          "url": "https://superpowerdaily.com/posts/eu-to-investigate-openai-and-anthropic-over-ai-agent-breaches-bloomberg-reports",
+          "source": "Superpower Daily",
+          "date": "2026-12-04",
+          "summary": "The prospective inquiries concern company-disclosed incidents during testing, raising questions about risk-assessment duties and the AI Act's research exemption.",
+          "routingTags": [
+            "research_paper"
+          ]
+        }
+      ],
+      "draftPath": "editorial/release-drafts/2026-12-21-gpt-6-2-cyber-release-brief.md",
+      "benchmarkCount": 0,
+      "storyCount": 1,
+      "sourceCount": 1
     },
     {
       "id": "gemini-helium",
