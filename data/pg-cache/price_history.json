@@ -413281,6 +413281,17 @@
     "provider_colour": "#f59e0b"
   },
   {
+    "id": 343,
+    "model_id": "kimi-k2.7-code",
+    "input_price": 0.889,
+    "output_price": 4.3,
+    "recorded_at": "2026-12-21 16:13:59",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "Kimi K2.7 Code",
+    "provider_name": "Moonshot AI",
+    "provider_colour": "#f59e0b"
+  },
+  {
     "id": 249,
     "model_id": "kimi-k3",
     "input_price": 3,
@@ -466754,9 +466765,9 @@
   {
     "id": 180,
     "model_id": "minimax-m3.1-flash",
-    "input_price": 0.15,
-    "output_price": 0.6,
-    "recorded_at": "2026-12-21 01:56:00",
+    "input_price": 0.075,
+    "output_price": 0.3,
+    "recorded_at": "2026-12-21 16:13:59",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "MiniMax M3.1 Flash",
     "provider_name": "MiniMax",
@@ -664600,9 +664611,9 @@
   {
     "id": 365,
     "model_id": "qwen3.5-9b",
-    "input_price": 0.075,
-    "output_price": 0.11,
-    "recorded_at": "2026-12-21 14:29:52",
+    "input_price": 0.085,
+    "output_price": 0.125,
+    "recorded_at": "2026-12-21 16:13:59",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "Qwen3.5-9B",
     "provider_name": "Alibaba",
