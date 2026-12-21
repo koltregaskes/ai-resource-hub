@@ -1,0 +1,26 @@
+# AI Resource Hub sign-up and page-count Worker.
+# LIVE since 11 December 2026, switched on with Kol's yes of that date.
+# No secrets. No account or database identifiers are kept in this public repo:
+# the D1 database is looked up by name in Kol's Cloudflare account at deploy time.
+
+name = "llatos-waitlist"
+main = "src/index.js"
+compatibility_date = "2026-08-01"
+workers_dev = true
+preview_urls = false
+
+[[d1_databases]]
+binding = "DB"
+database_name = "llatos-waitlist"
+database_id = ""   # filled at deploy time from the account, never committed
+
+# Per-visitor limits, keyed on the connecting IP address, which is not stored.
+[[ratelimits]]
+name = "SIGNUP_LIMIT"
+namespace_id = "1001"
+simple = { limit = 5, period = 60 }
+
+[[ratelimits]]
+name = "COUNT_LIMIT"
+namespace_id = "1002"
+simple = { limit = 60, period = 60 }

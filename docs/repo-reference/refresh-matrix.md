@@ -1,6 +1,6 @@
 # Refresh Matrix
 
-Generated: 08 Dec 2026, 05:59 UTC
+Generated: 21 Dec 2026, 11:27 UTC
 
 This mirrors the public updates page in a repo-readable format so contributors can see what is automated, what is mixed, and where manual review still exists.
 
@@ -10,11 +10,11 @@ This mirrors the public updates page in a repo-readable format so contributors c
 | --- | --- | --- | --- |
 | AI milestones | Curated updates as research lands | Mixed | Not yet tracked |
 | Regional availability | Manual review with official-source refresh | Mixed | 05 Dec 2026, 23:57 UTC |
-| Models and releases | Hourly automated refresh | Mixed | 05 Nov 2026, 12:00 UTC |
-| Benchmarks and evals | Hourly collection attempts; measurement dates vary | Automated | 03 Dec 2026, 23:55 UTC |
-| Pricing and value | Hourly automated refresh | Automated | 08 Dec 2026, 05:59 UTC |
+| Models and releases | Hourly automated refresh | Mixed | 19 Nov 2026, 12:00 UTC |
+| Benchmarks and evals | Hourly collection attempts; measurement dates vary | Automated | 18 Dec 2026, 00:00 UTC |
+| Pricing and value | Hourly automated refresh | Automated | 21 Dec 2026, 11:27 UTC |
 | News and release watch | After each central news export | Mixed | 05 Dec 2026, 18:51 UTC |
-| Provider status | Hourly automated refresh | Automated | 08 Dec 2026, 05:59 UTC |
+| Provider status | Hourly automated refresh | Automated | 21 Dec 2026, 11:27 UTC |
 | Guides and learning | Manual editorial review | Manual | Not yet tracked |
 
 ## AI milestones
@@ -33,7 +33,7 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 ### Last Visible Updates
 
-- 11 Dec 2026, 12:00 UTC: Mixtral 8x7B released - Upcoming anniversary. (`/milestones/`)
+- 26 Dec 2026, 12:00 UTC: DeepSeek-V3 released - Upcoming anniversary. (`/milestones/`)
 
 ## Regional availability
 
@@ -59,7 +59,7 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 - Cadence: Hourly automated refresh
 - Automation: Mixed
-- Last refreshed: 05 Nov 2026, 12:00 UTC
+- Last refreshed: 19 Nov 2026, 12:00 UTC
 - Category route: `/new/`
 
 
@@ -71,15 +71,15 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 ### Last Visible Updates
 
+- 19 Nov 2026, 12:00 UTC: Ideogram 4.6 - Ideogram is in the current tracked model set. (`/models/ideogram-4.6/`)
+- 09 Nov 2026, 12:00 UTC: Seedream 5.5 - ByteDance is in the current tracked model set. (`/models/seedream-5.5/`)
 - 05 Nov 2026, 12:00 UTC: Gemini Omni 1.2 Flash - Google is in the current tracked model set. (`/models/gemini-omni-1.2-flash/`)
-- 24 Jul 2026, 12:00 UTC: Claude Opus 5 - Anthropic is in the current tracked model set. (`/models/claude-opus-5/`)
-- 24 Jul 2026, 12:00 UTC: Claude Opus 5 Fast - Anthropic is in the current tracked model set. (`/models/claude-opus-5-fast/`)
 
 ## Benchmarks and evals
 
 - Cadence: Hourly collection attempts; measurement dates vary
 - Automation: Automated
-- Last refreshed: 03 Dec 2026, 23:55 UTC
+- Last refreshed: 18 Dec 2026, 00:00 UTC
 - Category route: `/benchmarks/`
 
 
@@ -92,13 +92,13 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 ### Last Visible Updates
 
-- 03 Dec 2026, 23:55 UTC: Latest dated benchmark result - The date the result was measured. (`/benchmarks/`)
+- 18 Dec 2026, 00:00 UTC: Latest dated benchmark result - The date the result was measured. (`/benchmarks/`)
 
 ## Pricing and value
 
 - Cadence: Hourly automated refresh
 - Automation: Automated
-- Last refreshed: 08 Dec 2026, 05:59 UTC
+- Last refreshed: 21 Dec 2026, 11:27 UTC
 - Category route: `/compare/llm/`
 
 
@@ -110,7 +110,7 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 ### Last Visible Updates
 
-- 08 Dec 2026, 05:59 UTC: OpenRouter pricing refresh - Pulled live routed endpoint pricing and model discovery data. (`/compare/llm/`)
+- 21 Dec 2026, 11:27 UTC: OpenRouter pricing refresh - Pulled live routed endpoint pricing and model discovery data. (`/compare/llm/`)
 
 ## News and release watch
 
@@ -135,7 +135,7 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 - Cadence: Hourly automated refresh
 - Automation: Automated
-- Last refreshed: 08 Dec 2026, 05:59 UTC
+- Last refreshed: 21 Dec 2026, 11:27 UTC
 - Category route: `/status/`
 
 
@@ -146,9 +146,9 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 ### Last Visible Updates
 
-- 08 Dec 2026, 05:59 UTC: Fireworks AI - Partial outage ([source](https://status.fireworks.ai))
-- 08 Dec 2026, 05:59 UTC: Anthropic - All Systems Operational ([source](https://status.claude.com))
-- 08 Dec 2026, 05:59 UTC: Cohere - All systems operational ([source](https://status.cohere.io))
+- 21 Dec 2026, 11:27 UTC: Fireworks AI - Partial outage ([source](https://status.fireworks.ai))
+- 21 Dec 2026, 11:27 UTC: Anthropic - Partially Degraded Service ([source](https://status.claude.com))
+- 21 Dec 2026, 11:27 UTC: Cohere - All systems operational ([source](https://status.cohere.io))
 
 ## Guides and learning
 

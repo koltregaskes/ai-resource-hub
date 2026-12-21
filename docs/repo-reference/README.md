@@ -8,20 +8,20 @@ These files exist for people who prefer reading GitHub directly. They are rebuil
 
 | Metric | Value |
 | --- | --- |
-| Generated | 08 Dec 2026, 05:59 UTC |
-| Providers tracked | 40 |
-| Public models | 221 |
-| Active models | 125 |
-| Tracking models | 93 |
+| Generated | 21 Dec 2026, 11:27 UTC |
+| Providers tracked | 41 |
+| Public models | 231 |
+| Active models | 131 |
+| Tracking models | 97 |
 | Preview models | 3 |
 | Benchmarks | 40 |
 | Stories in central routed export | 10 |
-| Release-desk entries | 71 |
+| Release-desk entries | 77 |
 | Configured news sources | 14 |
 | Availability rules | 4 |
-| Latest visible refresh | 08 Dec 2026, 05:59 UTC |
-| Current evaluated composite leader | Claude Fable 5.2 (94.9) |
-| Latest tracked release | Qwen4 35B A3B (4 Dec 2026) |
+| Latest visible refresh | 21 Dec 2026, 11:27 UTC |
+| Current evaluated composite leader | Claude Fable 5.2 (95.0) |
+| Latest tracked release | Gemini Helium (18 Dec 2026) |
 
 ## Reference Files
 

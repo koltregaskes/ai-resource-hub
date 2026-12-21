@@ -811,8 +811,8 @@ function recentModelActivities(basePath: string): ActivityEntry[] {
     id: `model-${model.id}`,
     date: normaliseDateTime(model.released) ?? new Date(0).toISOString(),
     category: 'models' as const,
-    title: `${model.name} added to the comparison layer`,
-    detail: `${model.provider} now appears in the live model index and ranking surfaces.`,
+    title: `${model.name} released`,
+    detail: `Model from ${model.provider}. View its catalogue entry.`,
     href: `${basePath}models/${model.id}/`,
   }));
 }

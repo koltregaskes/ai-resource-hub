@@ -668,7 +668,7 @@
   {
     "modelId": "deepseek-v4.1-flash-1017",
     "benchmarkId": "frontiermath-tier-4-v2",
-    "score": 46.34146341,
+    "score": 43.90243902,
     "source": "Epoch AI",
     "sourceUrl": "https://epoch.ai/data/benchmark_data.zip#frontiermath_tier_4_v2.csv/jnCfi6VttQBv3t54B3xp9G",
     "measuredAt": "2026-10-19T22:39:00.000Z",
@@ -1953,6 +1953,51 @@
     "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), simpleqa_verified.csv, run F59Jq8ubsUwmvwK7q7xUfq, gpt-6.2-sol_max. Best score across scorers; date is the evaluation start."
   },
   {
+    "modelId": "gpt-6.3-astra",
+    "benchmarkId": "ebr-bench",
+    "score": 100,
+    "source": "Epoch AI",
+    "sourceUrl": "https://epoch.ai/data/benchmark_data.zip#ebr_bench.csv/hdqPtpHmN8xhsy9xxHyKVy",
+    "measuredAt": "2026-12-11T23:12:07.000Z",
+    "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), ebr_bench.csv, run hdqPtpHmN8xhsy9xxHyKVy, gpt-6.3-astra_max. Best score across scorers; date is the evaluation start."
+  },
+  {
+    "modelId": "gpt-6.3-astra",
+    "benchmarkId": "frontiermath-tier-4-v2",
+    "score": 100,
+    "source": "Epoch AI",
+    "sourceUrl": "https://epoch.ai/data/benchmark_data.zip#frontiermath_tier_4_v2.csv/GAtc4wCcYbhDpHebYv5aUp",
+    "measuredAt": "2026-12-11T23:06:52.000Z",
+    "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), frontiermath_tier_4_v2.csv, run GAtc4wCcYbhDpHebYv5aUp, gpt-6.3-astra_max. Best score across scorers; date is the evaluation start."
+  },
+  {
+    "modelId": "gpt-6.3-astra",
+    "benchmarkId": "frontiermath-tiers-1-3-v2",
+    "score": 94.38596491,
+    "source": "Epoch AI",
+    "sourceUrl": "https://epoch.ai/data/benchmark_data.zip#frontiermath_tiers_1_3_v2.csv/UdTjpZ7cbxxUbK8jjzoKqu",
+    "measuredAt": "2026-12-11T23:06:43.000Z",
+    "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), frontiermath_tiers_1_3_v2.csv, run UdTjpZ7cbxxUbK8jjzoKqu, gpt-6.3-astra_max. Best score across scorers; date is the evaluation start."
+  },
+  {
+    "modelId": "gpt-6.3-astra",
+    "benchmarkId": "gpqa-diamond",
+    "score": 96.52777778,
+    "source": "Epoch AI",
+    "sourceUrl": "https://epoch.ai/data/benchmark_data.zip#gpqa_diamond.csv/gvdQyWPUD5FSEbqUcERZfi",
+    "measuredAt": "2026-12-11T23:07:16.000Z",
+    "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), gpqa_diamond.csv, run gvdQyWPUD5FSEbqUcERZfi, gpt-6.3-astra_max. Best score across scorers; date is the evaluation start."
+  },
+  {
+    "modelId": "gpt-6.3-astra",
+    "benchmarkId": "simpleqa-verified",
+    "score": 76.4,
+    "source": "Epoch AI",
+    "sourceUrl": "https://epoch.ai/data/benchmark_data.zip#simpleqa_verified.csv/cnzrMBAd97Wsv2tLZjbGPD",
+    "measuredAt": "2026-12-11T23:07:13.000Z",
+    "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), simpleqa_verified.csv, run cnzrMBAd97Wsv2tLZjbGPD, gpt-6.3-astra_max. Best score across scorers; date is the evaluation start."
+  },
+  {
     "modelId": "gpt-oss-120b",
     "benchmarkId": "gpqa-diamond",
     "score": 75.75757576,
@@ -2338,6 +2383,42 @@
     "sourceUrl": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FhvNNKdnzLvr9X8zVxWKcfk.eval",
     "measuredAt": "2026-10-09T14:12:09.000Z",
     "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), simpleqa_verified.csv, run hvNNKdnzLvr9X8zVxWKcfk, mistral-large-4-0_high. Best score across scorers; date is the evaluation start."
+  },
+  {
+    "modelId": "muse-ember-1.1",
+    "benchmarkId": "frontiermath-tier-4-v2",
+    "score": 65.85365854,
+    "source": "Epoch AI",
+    "sourceUrl": "https://epoch.ai/data/benchmark_data.zip#frontiermath_tier_4_v2.csv/fdv7xnsZkX6fHzTCRgeZdb",
+    "measuredAt": "2026-12-10T23:32:24.000Z",
+    "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), frontiermath_tier_4_v2.csv, run fdv7xnsZkX6fHzTCRgeZdb, muse-ember-1.1_max. Best score across scorers; date is the evaluation start."
+  },
+  {
+    "modelId": "muse-ember-1.1",
+    "benchmarkId": "frontiermath-tiers-1-3-v2",
+    "score": 80,
+    "source": "Epoch AI",
+    "sourceUrl": "https://epoch.ai/data/benchmark_data.zip#frontiermath_tiers_1_3_v2.csv/Zv6jrqFMeYSdS9GBVwGqqW",
+    "measuredAt": "2026-12-11T10:45:55.000Z",
+    "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), frontiermath_tiers_1_3_v2.csv, run Zv6jrqFMeYSdS9GBVwGqqW, muse-ember-1.1_max. Best score across scorers; date is the evaluation start."
+  },
+  {
+    "modelId": "muse-ember-1.1",
+    "benchmarkId": "gpqa-diamond",
+    "score": 92.2979798,
+    "source": "Epoch AI",
+    "sourceUrl": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FeWS7GkVRBou456gV4bfgt6.eval",
+    "measuredAt": "2026-12-10T18:33:43.000Z",
+    "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), gpqa_diamond.csv, run eWS7GkVRBou456gV4bfgt6, muse-ember-1.1_max. Best score across scorers; date is the evaluation start."
+  },
+  {
+    "modelId": "muse-ember-1.1",
+    "benchmarkId": "simpleqa-verified",
+    "score": 29.6,
+    "source": "Epoch AI",
+    "sourceUrl": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FZkBM4S2PAWdY6jtakf4GcL.eval",
+    "measuredAt": "2026-12-10T20:05:31.000Z",
+    "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), simpleqa_verified.csv, run ZkBM4S2PAWdY6jtakf4GcL, muse-ember-1.1_max. Best score across scorers; date is the evaluation start."
   },
   {
     "modelId": "muse-spark-1.1",
@@ -2754,6 +2835,42 @@
     "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), simpleqa_verified.csv, run nBcLJJomVoeg2zh5F8Mnsu, qwen3.8-max-0902_xhigh. Best score across scorers; date is the evaluation start."
   },
   {
+    "modelId": "qwen4-35b-a3b",
+    "benchmarkId": "frontiermath-tier-4-v2",
+    "score": 14.63414634,
+    "source": "Epoch AI",
+    "sourceUrl": "https://epoch.ai/data/benchmark_data.zip#frontiermath_tier_4_v2.csv/AqJod9mLwNjcEtXEJjhRev",
+    "measuredAt": "2026-12-10T19:32:01.000Z",
+    "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), frontiermath_tier_4_v2.csv, run AqJod9mLwNjcEtXEJjhRev, Qwen4-35B-A3B_xhigh. Best score across scorers; date is the evaluation start."
+  },
+  {
+    "modelId": "qwen4-35b-a3b",
+    "benchmarkId": "frontiermath-tiers-1-3-v2",
+    "score": 49.47368421,
+    "source": "Epoch AI",
+    "sourceUrl": "https://epoch.ai/data/benchmark_data.zip#frontiermath_tiers_1_3_v2.csv/UvPaA6UADaEy2yTxoRSe3h",
+    "measuredAt": "2026-12-10T19:32:01.000Z",
+    "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), frontiermath_tiers_1_3_v2.csv, run UvPaA6UADaEy2yTxoRSe3h, Qwen4-35B-A3B_xhigh. Best score across scorers; date is the evaluation start."
+  },
+  {
+    "modelId": "qwen4-35b-a3b",
+    "benchmarkId": "gpqa-diamond",
+    "score": 88.00505051,
+    "source": "Epoch AI",
+    "sourceUrl": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FSZGDApfMM5CeyBWBD56CvT.eval",
+    "measuredAt": "2026-12-08T21:46:51.000Z",
+    "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), gpqa_diamond.csv, run SZGDApfMM5CeyBWBD56CvT, Qwen4-35B-A3B_xhigh. Best score across scorers; date is the evaluation start."
+  },
+  {
+    "modelId": "qwen4-35b-a3b",
+    "benchmarkId": "simpleqa-verified",
+    "score": 12.9,
+    "source": "Epoch AI",
+    "sourceUrl": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F7RQ4abX6PfmL9cWTb8YQNV.eval",
+    "measuredAt": "2026-12-08T21:46:51.000Z",
+    "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), simpleqa_verified.csv, run 7RQ4abX6PfmL9cWTb8YQNV, Qwen4-35B-A3B_xhigh. Best score across scorers; date is the evaluation start."
+  },
+  {
     "modelId": "qwen4-max",
     "benchmarkId": "ebr-bench",
     "score": 40,
@@ -2801,1153 +2918,1198 @@
   {
     "modelId": "claude-fable-5",
     "benchmarkId": "duellab-gamebench-2",
-    "score": 65.64590070951344,
+    "score": 65.58318456281857,
     "source": "DuelLab",
-    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261204-ad26db28c7a6/leaderboard/overall.json#publication-row.v1%3Aoverall%3Aclaude-fable-5%3A97c251142efd5e20",
-    "measuredAt": "2026-12-03T23:41:27.000Z",
-    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261204-ad26db28c7a6, overall row for Claude Fable 5. Date is the last measured match in the row."
+    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Aclaude-fable-5%3A97c251142efd5e20",
+    "measuredAt": "2026-12-14T23:19:17.000Z",
+    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for Claude Fable 5. Date is the last measured match in the row."
   },
   {
     "modelId": "claude-fable-5.1",
     "benchmarkId": "duellab-gamebench-2",
-    "score": 86.9247165332473,
+    "score": 86.98751734739199,
     "source": "DuelLab",
-    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261204-ad26db28c7a6/leaderboard/overall.json#publication-row.v1%3Aoverall%3Aclaude-fable-5-1%3Acfba103f4a64b242",
-    "measuredAt": "2026-12-03T23:34:37.000Z",
-    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261204-ad26db28c7a6, overall row for Claude Fable 5.1. Date is the last measured match in the row."
+    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Aclaude-fable-5-1%3Acfba103f4a64b242",
+    "measuredAt": "2026-12-14T23:26:24.000Z",
+    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for Claude Fable 5.1. Date is the last measured match in the row."
   },
   {
     "modelId": "claude-fable-5.2",
     "benchmarkId": "duellab-gamebench-2",
-    "score": 95.02691527393979,
+    "score": 95.09873693524433,
     "source": "DuelLab",
-    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261204-ad26db28c7a6/leaderboard/overall.json#publication-row.v1%3Aoverall%3Aclaude-fable-5-2%3A0a772f23ef1f4bc1",
-    "measuredAt": "2026-12-03T23:40:02.000Z",
-    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261204-ad26db28c7a6, overall row for Claude Fable 5.2. Date is the last measured match in the row."
+    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Aclaude-fable-5-2%3A0a772f23ef1f4bc1",
+    "measuredAt": "2026-12-14T23:39:29.000Z",
+    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for Claude Fable 5.2. Date is the last measured match in the row."
   },
   {
     "modelId": "claude-haiku-5.5",
     "benchmarkId": "duellab-gamebench-2",
-    "score": 55.98407388525694,
+    "score": 55.87024353452433,
     "source": "DuelLab",
-    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261204-ad26db28c7a6/leaderboard/overall.json#publication-row.v1%3Aoverall%3Aclaude-haiku-5-5%3A45629d6faf4a5f7c",
-    "measuredAt": "2026-12-03T23:49:23.000Z",
-    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261204-ad26db28c7a6, overall row for Claude Haiku 5.5. Date is the last measured match in the row."
+    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Aclaude-haiku-5-5%3A45629d6faf4a5f7c",
+    "measuredAt": "2026-12-14T23:33:15.000Z",
+    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for Claude Haiku 5.5. Date is the last measured match in the row."
   },
   {
     "modelId": "claude-opus-4.5",
     "benchmarkId": "duellab-gamebench-2",
-    "score": 47.31842535479583,
+    "score": 46.77956826915647,
     "source": "DuelLab",
-    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261204-ad26db28c7a6/leaderboard/overall.json#publication-row.v1%3Aoverall%3Aclaude-opus-4-5%3A9725d1905fefa024",
-    "measuredAt": "2026-12-03T23:01:11.000Z",
-    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261204-ad26db28c7a6, overall row for Claude Opus 4.5. Date is the last measured match in the row."
+    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Aclaude-opus-4-5%3A9725d1905fefa024",
+    "measuredAt": "2026-12-14T23:19:35.000Z",
+    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for Claude Opus 4.5. Date is the last measured match in the row."
   },
   {
     "modelId": "claude-opus-4.8",
     "benchmarkId": "duellab-gamebench-2",
-    "score": 49.56524488449708,
+    "score": 49.5717113410419,
     "source": "DuelLab",
-    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261204-ad26db28c7a6/leaderboard/overall.json#publication-row.v1%3Aoverall%3Aclaude-opus-4-8%3A4ff5e69c57f5909e",
-    "measuredAt": "2026-12-03T23:14:07.000Z",
-    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261204-ad26db28c7a6, overall row for Claude Opus 4.8. Date is the last measured match in the row."
+    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Aclaude-opus-4-8%3A4ff5e69c57f5909e",
+    "measuredAt": "2026-12-14T21:39:59.000Z",
+    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for Claude Opus 4.8. Date is the last measured match in the row."
   },
   {
     "modelId": "claude-opus-5",
     "benchmarkId": "duellab-gamebench-2",
-    "score": 76.61552568380692,
+    "score": 76.96445544731425,
     "source": "DuelLab",
-    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261204-ad26db28c7a6/leaderboard/overall.json#publication-row.v1%3Aoverall%3Aclaude-opus-5%3A129a32a74685af92",
-    "measuredAt": "2026-12-03T23:39:39.000Z",
-    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261204-ad26db28c7a6, overall row for Claude Opus 5. Date is the last measured match in the row."
+    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Aclaude-opus-5%3A129a32a74685af92",
+    "measuredAt": "2026-12-14T23:19:13.000Z",
+    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for Claude Opus 5. Date is the last measured match in the row."
   },
   {
     "modelId": "claude-opus-5.5",
     "benchmarkId": "duellab-gamebench-2",
-    "score": 87.60318545474429,
+    "score": 87.77784146661442,
     "source": "DuelLab",
-    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261204-ad26db28c7a6/leaderboard/overall.json#publication-row.v1%3Aoverall%3Aclaude-opus-5-5%3Af772b77a0fdc4fa0",
-    "measuredAt": "2026-12-03T23:46:32.000Z",
-    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261204-ad26db28c7a6, overall row for Claude Opus 5.5. Date is the last measured match in the row."
+    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Aclaude-opus-5-5%3Af772b77a0fdc4fa0",
+    "measuredAt": "2026-12-14T23:32:54.000Z",
+    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for Claude Opus 5.5. Date is the last measured match in the row."
   },
   {
     "modelId": "claude-sonnet-5",
     "benchmarkId": "duellab-gamebench-2",
-    "score": 46.624962958589215,
+    "score": 46.59048870457237,
     "source": "DuelLab",
-    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261204-ad26db28c7a6/leaderboard/overall.json#publication-row.v1%3Aoverall%3Aclaude-sonnet-5%3A5abc14b0e89970da",
-    "measuredAt": "2026-12-03T23:23:10.000Z",
-    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261204-ad26db28c7a6, overall row for Claude Sonnet 5. Date is the last measured match in the row."
+    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Aclaude-sonnet-5%3A5abc14b0e89970da",
+    "measuredAt": "2026-12-14T23:16:24.000Z",
+    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for Claude Sonnet 5. Date is the last measured match in the row."
   },
   {
     "modelId": "claude-sonnet-5.5",
     "benchmarkId": "duellab-gamebench-2",
-    "score": 60.48050901386165,
+    "score": 60.84522330611327,
     "source": "DuelLab",
-    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261204-ad26db28c7a6/leaderboard/overall.json#publication-row.v1%3Aoverall%3Aclaude-sonnet-5-5%3A04e84f957aa330d1",
-    "measuredAt": "2026-12-03T23:44:30.000Z",
-    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261204-ad26db28c7a6, overall row for Claude Sonnet 5.5. Date is the last measured match in the row."
+    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Aclaude-sonnet-5-5%3A04e84f957aa330d1",
+    "measuredAt": "2026-12-14T22:33:31.000Z",
+    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for Claude Sonnet 5.5. Date is the last measured match in the row."
   },
   {
     "modelId": "deepseek-v4-flash",
     "benchmarkId": "duellab-gamebench-2",
-    "score": 34.12886345001423,
+    "score": 33.76743344009532,
     "source": "DuelLab",
-    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261204-ad26db28c7a6/leaderboard/overall.json#publication-row.v1%3Aoverall%3Adeepseek-deepseek-v4-flash%3A54ddea3c5943f892",
-    "measuredAt": "2026-12-03T23:12:10.000Z",
-    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261204-ad26db28c7a6, overall row for DeepSeek V4 Flash. Date is the last measured match in the row."
+    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Adeepseek-deepseek-v4-flash%3A54ddea3c5943f892",
+    "measuredAt": "2026-12-14T23:19:29.000Z",
+    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for DeepSeek V4 Flash. Date is the last measured match in the row."
   },
   {
     "modelId": "deepseek-v4-pro-0813",
     "benchmarkId": "duellab-gamebench-2",
-    "score": 41.87595570532316,
+    "score": 42.00370647568027,
     "source": "DuelLab",
-    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261204-ad26db28c7a6/leaderboard/overall.json#publication-row.v1%3Aoverall%3Adeepseek-deepseek-v4-pro-0813%3A8b8f63ee5274d87b",
-    "measuredAt": "2026-12-03T22:54:52.000Z",
-    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261204-ad26db28c7a6, overall row for DeepSeek V4 Pro 0813. Date is the last measured match in the row."
+    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Adeepseek-deepseek-v4-pro-0813%3A8b8f63ee5274d87b",
+    "measuredAt": "2026-12-14T21:20:44.000Z",
+    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for DeepSeek V4 Pro 0813. Date is the last measured match in the row."
   },
   {
     "modelId": "deepseek-v4-pro",
     "benchmarkId": "duellab-gamebench-2",
-    "score": 41.03513369910501,
+    "score": 41.05126075643947,
     "source": "DuelLab",
-    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261204-ad26db28c7a6/leaderboard/overall.json#publication-row.v1%3Aoverall%3Adeepseek-deepseek-v4-pro%3A1927571ab5d6dc7a",
-    "measuredAt": "2026-12-03T23:26:47.000Z",
-    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261204-ad26db28c7a6, overall row for DeepSeek V4 Pro. Date is the last measured match in the row."
+    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Adeepseek-deepseek-v4-pro%3A1927571ab5d6dc7a",
+    "measuredAt": "2026-12-14T23:26:01.000Z",
+    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for DeepSeek V4 Pro. Date is the last measured match in the row."
   },
   {
     "modelId": "deepseek-v4.1-flash-1017",
     "benchmarkId": "duellab-gamebench-2",
-    "score": 61.13001009162124,
+    "score": 61.30684864411749,
     "source": "DuelLab",
-    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261204-ad26db28c7a6/leaderboard/overall.json#publication-row.v1%3Aoverall%3Adeepseek-deepseek-v4-1-flash-1017%3A3747681a09283505",
-    "measuredAt": "2026-12-03T23:50:34.000Z",
-    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261204-ad26db28c7a6, overall row for DeepSeek V4.1 Flash 1017. Date is the last measured match in the row."
+    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Adeepseek-deepseek-v4-1-flash-1017%3A3747681a09283505",
+    "measuredAt": "2026-12-14T23:36:01.000Z",
+    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for DeepSeek V4.1 Flash 1017. Date is the last measured match in the row."
   },
   {
     "modelId": "deepseek-v4.1-flash",
     "benchmarkId": "duellab-gamebench-2",
-    "score": 52.865630838208226,
+    "score": 53.17489883965678,
     "source": "DuelLab",
-    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261204-ad26db28c7a6/leaderboard/overall.json#publication-row.v1%3Aoverall%3Adeepseek-deepseek-v4-1-flash%3Adebc9fa7834b967a",
-    "measuredAt": "2026-12-03T23:32:47.000Z",
-    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261204-ad26db28c7a6, overall row for DeepSeek V4.1 Flash. Date is the last measured match in the row."
+    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Adeepseek-deepseek-v4-1-flash%3Adebc9fa7834b967a",
+    "measuredAt": "2026-12-14T23:29:24.000Z",
+    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for DeepSeek V4.1 Flash. Date is the last measured match in the row."
   },
   {
     "modelId": "gemini-3.5-flash-lite",
     "benchmarkId": "duellab-gamebench-2",
-    "score": 30.962426221746995,
+    "score": 30.733173878631277,
     "source": "DuelLab",
-    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261204-ad26db28c7a6/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agoogle-gemini-3-5-flash-lite%3Ae0037818e2e55c61",
-    "measuredAt": "2026-12-03T23:12:24.000Z",
-    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261204-ad26db28c7a6, overall row for Gemini 3.5 Flash Lite. Date is the last measured match in the row."
+    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agoogle-gemini-3-5-flash-lite%3Ae0037818e2e55c61",
+    "measuredAt": "2026-12-14T23:26:06.000Z",
+    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for Gemini 3.5 Flash Lite. Date is the last measured match in the row."
   },
   {
     "modelId": "gemini-3.5-flash",
     "benchmarkId": "duellab-gamebench-2",
-    "score": 49.377208323593,
+    "score": 49.30050183881871,
     "source": "DuelLab",
-    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261204-ad26db28c7a6/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agoogle-gemini-3-5-flash%3A55fc6e4058481ea6",
-    "measuredAt": "2026-12-03T23:16:43.000Z",
-    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261204-ad26db28c7a6, overall row for Gemini 3.5 Flash. Date is the last measured match in the row."
+    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agoogle-gemini-3-5-flash%3A55fc6e4058481ea6",
+    "measuredAt": "2026-12-14T23:22:55.000Z",
+    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for Gemini 3.5 Flash. Date is the last measured match in the row."
   },
   {
     "modelId": "gemini-3.6-flash",
     "benchmarkId": "duellab-gamebench-2",
-    "score": 50.59152881955034,
+    "score": 50.71761569041875,
     "source": "DuelLab",
-    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261204-ad26db28c7a6/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agoogle-gemini-3-6-flash%3A763fe2a867097c3f",
-    "measuredAt": "2026-12-03T23:34:50.000Z",
-    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261204-ad26db28c7a6, overall row for Gemini 3.6 Flash. Date is the last measured match in the row."
+    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agoogle-gemini-3-6-flash%3A763fe2a867097c3f",
+    "measuredAt": "2026-12-14T23:26:25.000Z",
+    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for Gemini 3.6 Flash. Date is the last measured match in the row."
   },
   {
     "modelId": "gemini-3.8-flash",
     "benchmarkId": "duellab-gamebench-2",
-    "score": 58.95805158513454,
+    "score": 59.25606738823259,
     "source": "DuelLab",
-    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261204-ad26db28c7a6/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agoogle-gemini-3-8-flash%3A5c6e11b89a1a3b4e",
-    "measuredAt": "2026-12-03T23:26:03.000Z",
-    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261204-ad26db28c7a6, overall row for Gemini 3.8 Flash. Date is the last measured match in the row."
+    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agoogle-gemini-3-8-flash%3A5c6e11b89a1a3b4e",
+    "measuredAt": "2026-12-14T21:56:20.000Z",
+    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for Gemini 3.8 Flash. Date is the last measured match in the row."
   },
   {
     "modelId": "gemini-4-argon",
     "benchmarkId": "duellab-gamebench-2",
-    "score": 81.4570702185621,
+    "score": 81.46368013417715,
     "source": "DuelLab",
-    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261204-ad26db28c7a6/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agemini-4-argon%3A91e4531db3ba9659",
-    "measuredAt": "2026-12-03T23:48:25.000Z",
-    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261204-ad26db28c7a6, overall row for Gemini 4 Argon. Date is the last measured match in the row."
+    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agemini-4-argon%3A91e4531db3ba9659",
+    "measuredAt": "2026-12-14T23:36:24.000Z",
+    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for Gemini 4 Argon. Date is the last measured match in the row."
   },
   {
     "modelId": "gemini-4-carbon",
     "benchmarkId": "duellab-gamebench-2",
-    "score": 90.06253194986012,
+    "score": 90.1222706990133,
     "source": "DuelLab",
-    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261204-ad26db28c7a6/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agemini-4-carbon%3A403f68321eeaf81c",
-    "measuredAt": "2026-12-03T23:55:06.000Z",
-    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261204-ad26db28c7a6, overall row for Gemini 4 Carbon. Date is the last measured match in the row."
+    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agemini-4-carbon%3A403f68321eeaf81c",
+    "measuredAt": "2026-12-14T23:39:44.000Z",
+    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for Gemini 4 Carbon. Date is the last measured match in the row."
   },
   {
     "modelId": "gemini-4-hydrogen",
     "benchmarkId": "duellab-gamebench-2",
-    "score": 78.1956663386698,
+    "score": 78.29685221694723,
     "source": "DuelLab",
-    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261204-ad26db28c7a6/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agemini-4-hydrogen%3A20fb2be3834f9466",
-    "measuredAt": "2026-12-03T23:52:42.000Z",
-    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261204-ad26db28c7a6, overall row for Gemini 4 Hydrogen. Date is the last measured match in the row."
+    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agemini-4-hydrogen%3A20fb2be3834f9466",
+    "measuredAt": "2026-12-14T23:43:18.000Z",
+    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for Gemini 4 Hydrogen. Date is the last measured match in the row."
   },
   {
     "modelId": "gemini-4-neon",
     "benchmarkId": "duellab-gamebench-2",
-    "score": 91.46117573408583,
+    "score": 91.50562153484766,
     "source": "DuelLab",
-    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261204-ad26db28c7a6/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agemini-4-neon%3Ab0fffae9b4a8ef12",
-    "measuredAt": "2026-12-03T23:39:58.000Z",
-    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261204-ad26db28c7a6, overall row for Gemini 4 Neon. Date is the last measured match in the row."
+    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agemini-4-neon%3Ab0fffae9b4a8ef12",
+    "measuredAt": "2026-12-14T23:43:01.000Z",
+    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for Gemini 4 Neon. Date is the last measured match in the row."
   },
   {
     "modelId": "glm-5.2",
     "benchmarkId": "duellab-gamebench-2",
-    "score": 43.116047640633745,
+    "score": 43.10796210112981,
     "source": "DuelLab",
-    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261204-ad26db28c7a6/leaderboard/overall.json#publication-row.v1%3Aoverall%3Az-ai-glm-5-2%3A713dfe977fee7797",
-    "measuredAt": "2026-12-03T23:17:44.000Z",
-    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261204-ad26db28c7a6, overall row for GLM-5.2. Date is the last measured match in the row."
+    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Az-ai-glm-5-2%3A713dfe977fee7797",
+    "measuredAt": "2026-12-14T23:22:47.000Z",
+    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for GLM-5.2. Date is the last measured match in the row."
   },
   {
     "modelId": "glm-5.3-flash",
     "benchmarkId": "duellab-gamebench-2",
-    "score": 54.65233001170185,
+    "score": 54.6376755479641,
     "source": "DuelLab",
-    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261204-ad26db28c7a6/leaderboard/overall.json#publication-row.v1%3Aoverall%3Az-ai-glm-5-3-flash%3Ad63b491aff652325",
-    "measuredAt": "2026-12-03T23:38:35.000Z",
-    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261204-ad26db28c7a6, overall row for GLM-5.3 Flash. Date is the last measured match in the row."
+    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Az-ai-glm-5-3-flash%3Ad63b491aff652325",
+    "measuredAt": "2026-12-14T21:43:50.000Z",
+    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for GLM-5.3 Flash. Date is the last measured match in the row."
   },
   {
     "modelId": "glm-5.3-flashx-legal",
     "benchmarkId": "duellab-gamebench-2",
-    "score": 57.073568647153564,
+    "score": 57.387904485080035,
     "source": "DuelLab",
-    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261204-ad26db28c7a6/leaderboard/overall.json#publication-row.v1%3Aoverall%3Az-ai-glm-5-3-flashx-legal%3Aa9383d516fadf330",
-    "measuredAt": "2026-12-03T23:48:59.000Z",
-    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261204-ad26db28c7a6, overall row for GLM-5.3 FlashX Legal. Date is the last measured match in the row."
+    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Az-ai-glm-5-3-flashx-legal%3Aa9383d516fadf330",
+    "measuredAt": "2026-12-14T23:39:38.000Z",
+    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for GLM-5.3 FlashX Legal. Date is the last measured match in the row."
   },
   {
     "modelId": "glm-5.3-flashx",
     "benchmarkId": "duellab-gamebench-2",
-    "score": 56.10100785708986,
+    "score": 55.923127601680484,
     "source": "DuelLab",
-    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261204-ad26db28c7a6/leaderboard/overall.json#publication-row.v1%3Aoverall%3Az-ai-glm-5-3-flashx%3A383b6a37dc010918",
-    "measuredAt": "2026-12-03T23:22:05.000Z",
-    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261204-ad26db28c7a6, overall row for GLM-5.3 FlashX. Date is the last measured match in the row."
+    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Az-ai-glm-5-3-flashx%3A383b6a37dc010918",
+    "measuredAt": "2026-12-14T22:28:26.000Z",
+    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for GLM-5.3 FlashX. Date is the last measured match in the row."
   },
   {
     "modelId": "glm-5.3",
     "benchmarkId": "duellab-gamebench-2",
-    "score": 67.34624599587305,
+    "score": 67.60046438676434,
     "source": "DuelLab",
-    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261204-ad26db28c7a6/leaderboard/overall.json#publication-row.v1%3Aoverall%3Az-ai-glm-5-3%3A5717385f03f60f89",
-    "measuredAt": "2026-12-03T23:15:30.000Z",
-    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261204-ad26db28c7a6, overall row for GLM-5.3. Date is the last measured match in the row."
+    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Az-ai-glm-5-3%3A5717385f03f60f89",
+    "measuredAt": "2026-12-14T23:23:00.000Z",
+    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for GLM-5.3. Date is the last measured match in the row."
   },
   {
     "modelId": "glm-5.4",
     "benchmarkId": "duellab-gamebench-2",
-    "score": 57.337534586630774,
+    "score": 57.425132957890305,
     "source": "DuelLab",
-    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261204-ad26db28c7a6/leaderboard/overall.json#publication-row.v1%3Aoverall%3Az-ai-glm-5-4%3Ae290e39fa039c205",
-    "measuredAt": "2026-12-03T23:55:06.000Z",
-    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261204-ad26db28c7a6, overall row for GLM-5.4. Date is the last measured match in the row."
+    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Az-ai-glm-5-4%3Ae290e39fa039c205",
+    "measuredAt": "2026-12-14T23:45:59.000Z",
+    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for GLM-5.4. Date is the last measured match in the row."
   },
   {
     "modelId": "gpt-5.4",
     "benchmarkId": "duellab-gamebench-2",
-    "score": 53.395720362493854,
+    "score": 53.34504080430012,
     "source": "DuelLab",
-    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261204-ad26db28c7a6/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-5-4%3Abc91e486d26b3f6e",
-    "measuredAt": "2026-12-03T23:05:58.000Z",
-    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261204-ad26db28c7a6, overall row for GPT-5.4. Date is the last measured match in the row."
+    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-5-4%3Abc91e486d26b3f6e",
+    "measuredAt": "2026-12-14T21:43:17.000Z",
+    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for GPT-5.4. Date is the last measured match in the row."
   },
   {
     "modelId": "gpt-5.5",
     "benchmarkId": "duellab-gamebench-2",
-    "score": 49.47487672315273,
+    "score": 51.219213458804944,
     "source": "DuelLab",
-    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261204-ad26db28c7a6/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-5-5%3A2b10b38f1a8e19cc",
-    "measuredAt": "2026-12-03T23:12:10.000Z",
-    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261204-ad26db28c7a6, overall row for GPT-5.5. Date is the last measured match in the row."
+    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-5-5%3A2b10b38f1a8e19cc",
+    "measuredAt": "2026-12-14T23:16:34.000Z",
+    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for GPT-5.5. Date is the last measured match in the row."
   },
   {
     "modelId": "gpt-5.6-luna",
     "benchmarkId": "duellab-gamebench-2",
-    "score": 40.09835256709177,
+    "score": 39.98814345192162,
     "source": "DuelLab",
-    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261204-ad26db28c7a6/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-5-6-luna%3Af2f0d4b3b2c8f151",
-    "measuredAt": "2026-12-03T23:23:18.000Z",
-    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261204-ad26db28c7a6, overall row for GPT-5.6 Luna. Date is the last measured match in the row."
+    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-5-6-luna%3Af2f0d4b3b2c8f151",
+    "measuredAt": "2026-12-14T23:16:51.000Z",
+    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for GPT-5.6 Luna. Date is the last measured match in the row."
   },
   {
     "modelId": "gpt-5.6-sol",
     "benchmarkId": "duellab-gamebench-2",
-    "score": 66.92366684858284,
+    "score": 67.03770049118455,
     "source": "DuelLab",
-    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261204-ad26db28c7a6/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-5-6-sol%3A31bdae9dcb113efe",
-    "measuredAt": "2026-12-03T23:34:31.000Z",
-    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261204-ad26db28c7a6, overall row for GPT-5.6 Sol. Date is the last measured match in the row."
+    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-5-6-sol%3A31bdae9dcb113efe",
+    "measuredAt": "2026-12-14T21:06:32.000Z",
+    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for GPT-5.6 Sol. Date is the last measured match in the row."
   },
   {
     "modelId": "gpt-5.6-terra",
     "benchmarkId": "duellab-gamebench-2",
-    "score": 45.600664768087626,
+    "score": 45.99468209661194,
     "source": "DuelLab",
-    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261204-ad26db28c7a6/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-5-6-terra%3A25db9043c053a223",
-    "measuredAt": "2026-12-03T23:20:27.000Z",
-    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261204-ad26db28c7a6, overall row for GPT-5.6 Terra. Date is the last measured match in the row."
+    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-5-6-terra%3A25db9043c053a223",
+    "measuredAt": "2026-12-14T23:19:24.000Z",
+    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for GPT-5.6 Terra. Date is the last measured match in the row."
   },
   {
     "modelId": "gpt-6-astra-pro",
     "benchmarkId": "duellab-gamebench-2",
-    "score": 90.23499440451708,
+    "score": 90.53069911459112,
     "source": "DuelLab",
-    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261204-ad26db28c7a6/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-6-astra-pro%3A1873248f116f9628",
-    "measuredAt": "2026-12-03T23:55:00.000Z",
-    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261204-ad26db28c7a6, overall row for GPT-6 Astra Pro. Date is the last measured match in the row."
+    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-6-astra-pro%3A1873248f116f9628",
+    "measuredAt": "2026-12-14T23:43:12.000Z",
+    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for GPT-6 Astra Pro. Date is the last measured match in the row."
   },
   {
     "modelId": "gpt-6-astra",
     "benchmarkId": "duellab-gamebench-2",
-    "score": 88.77560803227549,
+    "score": 89.00483743634804,
     "source": "DuelLab",
-    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261204-ad26db28c7a6/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-6-astra%3Adcbdb4b356ae6277",
-    "measuredAt": "2026-12-03T22:59:56.000Z",
-    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261204-ad26db28c7a6, overall row for GPT-6 Astra. Date is the last measured match in the row."
+    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-6-astra%3Adcbdb4b356ae6277",
+    "measuredAt": "2026-12-14T23:19:08.000Z",
+    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for GPT-6 Astra. Date is the last measured match in the row."
   },
   {
     "modelId": "gpt-6-luna",
     "benchmarkId": "duellab-gamebench-2",
-    "score": 47.76244161378177,
+    "score": 47.266475034712364,
     "source": "DuelLab",
-    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261204-ad26db28c7a6/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-6-luna%3Ab49d67e22152b7bb",
-    "measuredAt": "2026-12-03T23:46:44.000Z",
-    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261204-ad26db28c7a6, overall row for GPT-6 Luna. Date is the last measured match in the row."
+    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-6-luna%3Ab49d67e22152b7bb",
+    "measuredAt": "2026-12-14T23:29:32.000Z",
+    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for GPT-6 Luna. Date is the last measured match in the row."
   },
   {
     "modelId": "gpt-6-sol",
     "benchmarkId": "duellab-gamebench-2",
-    "score": 73.08217017737576,
+    "score": 73.31796080481227,
     "source": "DuelLab",
-    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261204-ad26db28c7a6/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-6-sol%3A232cd52b3fc2d07d",
-    "measuredAt": "2026-12-03T23:32:39.000Z",
-    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261204-ad26db28c7a6, overall row for GPT-6 Sol. Date is the last measured match in the row."
+    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-6-sol%3A232cd52b3fc2d07d",
+    "measuredAt": "2026-12-14T23:29:47.000Z",
+    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for GPT-6 Sol. Date is the last measured match in the row."
   },
   {
     "modelId": "gpt-6.1-sol-pro",
     "benchmarkId": "duellab-gamebench-2",
-    "score": 82.85154606291599,
+    "score": 83.23377181128829,
     "source": "DuelLab",
-    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261204-ad26db28c7a6/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-6-1-sol-pro%3A0479841842004f5d",
-    "measuredAt": "2026-12-03T23:51:30.000Z",
-    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261204-ad26db28c7a6, overall row for GPT-6.1 Sol Pro. Date is the last measured match in the row."
+    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-6-1-sol-pro%3A0479841842004f5d",
+    "measuredAt": "2026-12-14T23:42:42.000Z",
+    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for GPT-6.1 Sol Pro. Date is the last measured match in the row."
   },
   {
     "modelId": "gpt-6.1-sol",
     "benchmarkId": "duellab-gamebench-2",
-    "score": 84.89833131339101,
+    "score": 85.22125737007292,
     "source": "DuelLab",
-    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261204-ad26db28c7a6/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-6-1-sol%3Ab9fa7ce2a6486a46",
-    "measuredAt": "2026-12-03T23:41:34.000Z",
-    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261204-ad26db28c7a6, overall row for GPT-6.1 Sol. Date is the last measured match in the row."
+    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-6-1-sol%3Ab9fa7ce2a6486a46",
+    "measuredAt": "2026-12-14T23:32:59.000Z",
+    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for GPT-6.1 Sol. Date is the last measured match in the row."
   },
   {
     "modelId": "gpt-6.1-terra-pro",
     "benchmarkId": "duellab-gamebench-2",
-    "score": 82.33091640877426,
+    "score": 83.07000123510916,
     "source": "DuelLab",
-    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261204-ad26db28c7a6/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-6-1-terra-pro%3A91aad66087f2ffc0",
-    "measuredAt": "2026-12-03T23:52:47.000Z",
-    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261204-ad26db28c7a6, overall row for GPT-6.1 Terra Pro. Date is the last measured match in the row."
+    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-6-1-terra-pro%3A91aad66087f2ffc0",
+    "measuredAt": "2026-12-14T23:36:38.000Z",
+    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for GPT-6.1 Terra Pro. Date is the last measured match in the row."
   },
   {
     "modelId": "gpt-6.1-terra",
     "benchmarkId": "duellab-gamebench-2",
-    "score": 81.24566522332879,
+    "score": 81.95459984156791,
     "source": "DuelLab",
-    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261204-ad26db28c7a6/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-6-1-terra%3Ae0c082ee66056555",
-    "measuredAt": "2026-12-03T23:40:07.000Z",
-    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261204-ad26db28c7a6, overall row for GPT-6.1 Terra. Date is the last measured match in the row."
+    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-6-1-terra%3Ae0c082ee66056555",
+    "measuredAt": "2026-12-14T23:36:16.000Z",
+    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for GPT-6.1 Terra. Date is the last measured match in the row."
   },
   {
     "modelId": "gpt-6.2-astra-pro",
     "benchmarkId": "duellab-gamebench-2",
-    "score": 92.23248513686342,
+    "score": 92.74698336304048,
     "source": "DuelLab",
-    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261204-ad26db28c7a6/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-6-2-astra-pro%3A272b0ef90cfba1d7",
-    "measuredAt": "2026-12-03T23:32:34.000Z",
-    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261204-ad26db28c7a6, overall row for GPT-6.2 Astra Pro. Date is the last measured match in the row."
+    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-6-2-astra-pro%3A272b0ef90cfba1d7",
+    "measuredAt": "2026-12-14T23:43:12.000Z",
+    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for GPT-6.2 Astra Pro. Date is the last measured match in the row."
   },
   {
     "modelId": "gpt-6.2-astra",
     "benchmarkId": "duellab-gamebench-2",
-    "score": 93.62734562420216,
+    "score": 94.26061212351688,
     "source": "DuelLab",
-    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261204-ad26db28c7a6/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-6-2-astra%3Ab492ca9f623a951b",
-    "measuredAt": "2026-12-03T23:46:57.000Z",
-    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261204-ad26db28c7a6, overall row for GPT-6.2 Astra. Date is the last measured match in the row."
+    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-6-2-astra%3Ab492ca9f623a951b",
+    "measuredAt": "2026-12-14T23:43:01.000Z",
+    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for GPT-6.2 Astra. Date is the last measured match in the row."
   },
   {
     "modelId": "gpt-6.2-sol-pro",
     "benchmarkId": "duellab-gamebench-2",
-    "score": 89.64321199345936,
+    "score": 89.79345866269834,
     "source": "DuelLab",
-    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261204-ad26db28c7a6/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-6-2-sol-pro%3A541d4f795f8a93fd",
-    "measuredAt": "2026-12-03T23:52:48.000Z",
-    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261204-ad26db28c7a6, overall row for GPT-6.2 Sol Pro. Date is the last measured match in the row."
+    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-6-2-sol-pro%3A541d4f795f8a93fd",
+    "measuredAt": "2026-12-14T23:43:01.000Z",
+    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for GPT-6.2 Sol Pro. Date is the last measured match in the row."
   },
   {
     "modelId": "gpt-6.2-sol",
     "benchmarkId": "duellab-gamebench-2",
-    "score": 91.47949370213549,
+    "score": 92.0758910244324,
     "source": "DuelLab",
-    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261204-ad26db28c7a6/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-6-2-sol%3A63030ed02022bf6c",
-    "measuredAt": "2026-12-03T23:38:12.000Z",
-    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261204-ad26db28c7a6, overall row for GPT-6.2 Sol. Date is the last measured match in the row."
+    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-6-2-sol%3A63030ed02022bf6c",
+    "measuredAt": "2026-12-14T23:42:57.000Z",
+    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for GPT-6.2 Sol. Date is the last measured match in the row."
+  },
+  {
+    "modelId": "gpt-6.3-astra",
+    "benchmarkId": "duellab-gamebench-2",
+    "score": 94.57094330395755,
+    "source": "DuelLab",
+    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-6-3-astra%3Aac9b3fe56049a9d3",
+    "measuredAt": "2026-12-14T23:46:10.000Z",
+    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for GPT-6.3 Astra. Date is the last measured match in the row."
   },
   {
     "modelId": "gpt-oss-120b",
     "benchmarkId": "duellab-gamebench-2",
-    "score": 28.44057990387223,
+    "score": 28.2440402533245,
     "source": "DuelLab",
-    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261204-ad26db28c7a6/leaderboard/overall.json#publication-row.v1%3Aoverall%3Aopenai-gpt-oss-120b%3Aea928fc639a2bec6",
-    "measuredAt": "2026-12-03T23:28:49.000Z",
-    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261204-ad26db28c7a6, overall row for GPT-OSS 120B. Date is the last measured match in the row."
+    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Aopenai-gpt-oss-120b%3Aea928fc639a2bec6",
+    "measuredAt": "2026-12-14T23:26:05.000Z",
+    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for GPT-OSS 120B. Date is the last measured match in the row."
   },
   {
     "modelId": "grok-4.5",
     "benchmarkId": "duellab-gamebench-2",
-    "score": 56.55396514784787,
+    "score": 56.69007285646825,
     "source": "DuelLab",
-    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261204-ad26db28c7a6/leaderboard/overall.json#publication-row.v1%3Aoverall%3Ax-ai-grok-4-5%3A3d82c3e33ec4316c",
-    "measuredAt": "2026-12-03T23:22:49.000Z",
-    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261204-ad26db28c7a6, overall row for Grok 4.5. Date is the last measured match in the row."
+    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Ax-ai-grok-4-5%3A3d82c3e33ec4316c",
+    "measuredAt": "2026-12-14T21:40:04.000Z",
+    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for Grok 4.5. Date is the last measured match in the row."
   },
   {
     "modelId": "grok-4.6",
     "benchmarkId": "duellab-gamebench-2",
-    "score": 59.431715946001844,
+    "score": 59.86150025097506,
     "source": "DuelLab",
-    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261204-ad26db28c7a6/leaderboard/overall.json#publication-row.v1%3Aoverall%3Ax-ai-grok-4-6%3Ae54ebdbc6fa7551c",
-    "measuredAt": "2026-12-03T23:26:54.000Z",
-    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261204-ad26db28c7a6, overall row for Grok 4.6. Date is the last measured match in the row."
+    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Ax-ai-grok-4-6%3Ae54ebdbc6fa7551c",
+    "measuredAt": "2026-12-14T23:16:07.000Z",
+    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for Grok 4.6. Date is the last measured match in the row."
   },
   {
     "modelId": "grok-4.7",
     "benchmarkId": "duellab-gamebench-2",
-    "score": 63.748610887782284,
+    "score": 63.94489214715356,
     "source": "DuelLab",
-    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261204-ad26db28c7a6/leaderboard/overall.json#publication-row.v1%3Aoverall%3Ax-ai-grok-4-7%3A3e25446fa18628a3",
-    "measuredAt": "2026-12-03T23:28:56.000Z",
-    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261204-ad26db28c7a6, overall row for Grok 4.7. Date is the last measured match in the row."
+    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Ax-ai-grok-4-7%3A3e25446fa18628a3",
+    "measuredAt": "2026-12-14T22:29:01.000Z",
+    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for Grok 4.7. Date is the last measured match in the row."
   },
   {
     "modelId": "kimi-k3",
     "benchmarkId": "duellab-gamebench-2",
-    "score": 47.84739483826712,
+    "score": 47.90094585713604,
     "source": "DuelLab",
-    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261204-ad26db28c7a6/leaderboard/overall.json#publication-row.v1%3Aoverall%3Amoonshotai-kimi-k3%3Ae6ef2f4bd8dc24bb",
-    "measuredAt": "2026-12-03T23:10:53.000Z",
-    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261204-ad26db28c7a6, overall row for Kimi K3. Date is the last measured match in the row."
+    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Amoonshotai-kimi-k3%3Ae6ef2f4bd8dc24bb",
+    "measuredAt": "2026-12-14T23:23:00.000Z",
+    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for Kimi K3. Date is the last measured match in the row."
   },
   {
     "modelId": "kimi-k3.1-pro",
     "benchmarkId": "duellab-gamebench-2",
-    "score": 78.27315482484653,
+    "score": 78.89355209381993,
     "source": "DuelLab",
-    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261204-ad26db28c7a6/leaderboard/overall.json#publication-row.v1%3Aoverall%3Amoonshotai-kimi-k3-1-pro%3A7e1926695a59c085",
-    "measuredAt": "2026-12-03T23:33:46.000Z",
-    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261204-ad26db28c7a6, overall row for Kimi K3.1 Pro. Date is the last measured match in the row."
+    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Amoonshotai-kimi-k3-1-pro%3A7e1926695a59c085",
+    "measuredAt": "2026-12-14T23:12:02.000Z",
+    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for Kimi K3.1 Pro. Date is the last measured match in the row."
+  },
+  {
+    "modelId": "minimax-m4",
+    "benchmarkId": "duellab-gamebench-2",
+    "score": 61.0675156102383,
+    "source": "DuelLab",
+    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Aminimax-minimax-m4%3A007d212fd2707b3d",
+    "measuredAt": "2026-12-14T23:46:02.000Z",
+    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for Minimax M4. Date is the last measured match in the row."
   },
   {
     "modelId": "muse-ember",
     "benchmarkId": "duellab-gamebench-2",
-    "score": 51.886120367412055,
+    "score": 51.990256300423034,
     "source": "DuelLab",
-    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261204-ad26db28c7a6/leaderboard/overall.json#publication-row.v1%3Aoverall%3Ameta-muse-ember%3Af00ce56478bee283",
-    "measuredAt": "2026-12-03T23:45:40.000Z",
-    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261204-ad26db28c7a6, overall row for Muse Ember. Date is the last measured match in the row."
+    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Ameta-muse-ember%3Af00ce56478bee283",
+    "measuredAt": "2026-12-14T23:39:29.000Z",
+    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for Muse Ember. Date is the last measured match in the row."
   },
   {
     "modelId": "muse-glimmer-30b",
     "benchmarkId": "duellab-gamebench-2",
-    "score": 28.703383504469866,
+    "score": 28.686371962336384,
     "source": "DuelLab",
-    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261204-ad26db28c7a6/leaderboard/overall.json#publication-row.v1%3Aoverall%3Ameta-muse-glimmer-30b%3Aa8e3cc22f50318d6",
-    "measuredAt": "2026-12-03T23:33:09.000Z",
-    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261204-ad26db28c7a6, overall row for Muse Glimmer 30B. Date is the last measured match in the row."
+    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Ameta-muse-glimmer-30b%3Aa8e3cc22f50318d6",
+    "measuredAt": "2026-12-14T23:29:36.000Z",
+    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for Muse Glimmer 30B. Date is the last measured match in the row."
   },
   {
     "modelId": "muse-spark-1.2",
     "benchmarkId": "duellab-gamebench-2",
-    "score": 51.380197785876334,
+    "score": 51.43140221430269,
     "source": "DuelLab",
-    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261204-ad26db28c7a6/leaderboard/overall.json#publication-row.v1%3Aoverall%3Ameta-muse-spark-1-2%3A212b6a3781600aec",
-    "measuredAt": "2026-12-03T23:21:08.000Z",
-    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261204-ad26db28c7a6, overall row for Muse Spark 1.2. Date is the last measured match in the row."
+    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Ameta-muse-spark-1-2%3A212b6a3781600aec",
+    "measuredAt": "2026-12-14T23:29:36.000Z",
+    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for Muse Spark 1.2. Date is the last measured match in the row."
   },
   {
     "modelId": "muse-spark-1.3",
     "benchmarkId": "duellab-gamebench-2",
-    "score": 57.65595898513021,
+    "score": 57.59996462172102,
     "source": "DuelLab",
-    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261204-ad26db28c7a6/leaderboard/overall.json#publication-row.v1%3Aoverall%3Ameta-muse-spark-1-3%3A252a4ca36a7f9b1f",
-    "measuredAt": "2026-12-03T23:21:35.000Z",
-    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261204-ad26db28c7a6, overall row for Muse Spark 1.3. Date is the last measured match in the row."
+    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Ameta-muse-spark-1-3%3A252a4ca36a7f9b1f",
+    "measuredAt": "2026-12-14T23:15:51.000Z",
+    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for Muse Spark 1.3. Date is the last measured match in the row."
   },
   {
     "modelId": "muse-spark-open",
     "benchmarkId": "duellab-gamebench-2",
-    "score": 55.15036478204073,
+    "score": 55.35552334280638,
     "source": "DuelLab",
-    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261204-ad26db28c7a6/leaderboard/overall.json#publication-row.v1%3Aoverall%3Ameta-muse-spark-open%3A4f3ab81569c32d19",
-    "measuredAt": "2026-12-03T23:52:47.000Z",
-    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261204-ad26db28c7a6, overall row for Muse Spark Open. Date is the last measured match in the row."
+    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Ameta-muse-spark-open%3A4f3ab81569c32d19",
+    "measuredAt": "2026-12-14T23:36:22.000Z",
+    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for Muse Spark Open. Date is the last measured match in the row."
   },
   {
     "modelId": "muse-wonder",
     "benchmarkId": "duellab-gamebench-2",
-    "score": 64.74108890351816,
+    "score": 65.04336892940029,
     "source": "DuelLab",
-    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261204-ad26db28c7a6/leaderboard/overall.json#publication-row.v1%3Aoverall%3Ameta-muse-wonder%3Aea765e58080b368f",
-    "measuredAt": "2026-12-03T23:45:05.000Z",
-    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261204-ad26db28c7a6, overall row for Muse Wonder. Date is the last measured match in the row."
+    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Ameta-muse-wonder%3Aea765e58080b368f",
+    "measuredAt": "2026-12-14T23:33:15.000Z",
+    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for Muse Wonder. Date is the last measured match in the row."
   },
   {
     "modelId": "o3",
     "benchmarkId": "duellab-gamebench-2",
-    "score": 34.13611805880132,
+    "score": 33.93765802937354,
     "source": "DuelLab",
-    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261204-ad26db28c7a6/leaderboard/overall.json#publication-row.v1%3Aoverall%3Ao3%3Aa308c41cc3c23d86",
-    "measuredAt": "2026-12-03T23:27:07.000Z",
-    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261204-ad26db28c7a6, overall row for o3. Date is the last measured match in the row."
+    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Ao3%3Aa308c41cc3c23d86",
+    "measuredAt": "2026-12-14T22:12:08.000Z",
+    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for o3. Date is the last measured match in the row."
   },
   {
     "modelId": "qwen3.8-2.4t-a95b",
     "benchmarkId": "duellab-gamebench-2",
-    "score": 52.876801939201165,
+    "score": 52.996958796344806,
     "source": "DuelLab",
-    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261204-ad26db28c7a6/leaderboard/overall.json#publication-row.v1%3Aoverall%3Aqwen-qwen3-8-2-4t-a95b%3A8fdd4e1808d44206",
-    "measuredAt": "2026-12-03T23:18:13.000Z",
-    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261204-ad26db28c7a6, overall row for Qwen3.8 2.4T A95B. Date is the last measured match in the row."
+    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Aqwen-qwen3-8-2-4t-a95b%3A8fdd4e1808d44206",
+    "measuredAt": "2026-12-14T21:38:13.000Z",
+    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for Qwen3.8 2.4T A95B. Date is the last measured match in the row."
   },
   {
     "modelId": "qwen3.8-max-0902",
     "benchmarkId": "duellab-gamebench-2",
-    "score": 54.323475255642244,
+    "score": 54.13871273234896,
     "source": "DuelLab",
-    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261204-ad26db28c7a6/leaderboard/overall.json#publication-row.v1%3Aoverall%3Aqwen-qwen3-8-max-0902%3Aa35c374153af26e0",
-    "measuredAt": "2026-12-03T23:27:12.000Z",
-    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261204-ad26db28c7a6, overall row for Qwen3.8 Max 0902. Date is the last measured match in the row."
+    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Aqwen-qwen3-8-max-0902%3Aa35c374153af26e0",
+    "measuredAt": "2026-12-14T23:30:05.000Z",
+    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for Qwen3.8 Max 0902. Date is the last measured match in the row."
   },
   {
     "modelId": "qwen4-max",
     "benchmarkId": "duellab-gamebench-2",
-    "score": 68.3195760543171,
+    "score": 68.51101835223984,
     "source": "DuelLab",
-    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261204-ad26db28c7a6/leaderboard/overall.json#publication-row.v1%3Aoverall%3Aqwen-qwen4-max%3A053d5871f6e6ba07",
-    "measuredAt": "2026-12-03T23:54:45.000Z",
-    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261204-ad26db28c7a6, overall row for Qwen4 Max. Date is the last measured match in the row."
+    "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Aqwen-qwen4-max%3A053d5871f6e6ba07",
+    "measuredAt": "2026-12-14T23:43:12.000Z",
+    "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for Qwen4 Max. Date is the last measured match in the row."
   },
   {
     "modelId": "claude-fable-5",
     "benchmarkId": "ship-sense",
-    "score": 92.08337361563169,
+    "score": 92.89463202795764,
     "source": "Ship Sense",
-    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/claude-fable-5",
-    "measuredAt": "2026-12-03T00:00:00.000Z",
-    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, Claude Fable 5. Date is the published scoring run, which may regrade saved responses."
+    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/claude-fable-5",
+    "measuredAt": "2026-12-18T00:00:00.000Z",
+    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, Claude Fable 5. Date is the published scoring run, which may regrade saved responses."
   },
   {
     "modelId": "claude-fable-5.1",
     "benchmarkId": "ship-sense",
-    "score": 93.09075333268882,
+    "score": 93.84133330566033,
     "source": "Ship Sense",
-    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/claude-fable-5-1",
-    "measuredAt": "2026-12-03T00:00:00.000Z",
-    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, Claude Fable 5.1. Date is the published scoring run, which may regrade saved responses."
+    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/claude-fable-5-1",
+    "measuredAt": "2026-12-18T00:00:00.000Z",
+    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, Claude Fable 5.1. Date is the published scoring run, which may regrade saved responses."
   },
   {
     "modelId": "claude-fable-5.2",
     "benchmarkId": "ship-sense",
-    "score": 96.3224947095915,
+    "score": 96.76081174838114,
     "source": "Ship Sense",
-    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/claude-fable-5-2",
-    "measuredAt": "2026-12-03T00:00:00.000Z",
-    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, Claude Fable 5.2. Date is the published scoring run, which may regrade saved responses."
+    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/claude-fable-5-2",
+    "measuredAt": "2026-12-18T00:00:00.000Z",
+    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, Claude Fable 5.2. Date is the published scoring run, which may regrade saved responses."
   },
   {
     "modelId": "claude-haiku-4.5",
     "benchmarkId": "ship-sense",
-    "score": 70.56894718185042,
+    "score": 71.13537688670667,
     "source": "Ship Sense",
-    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/claude-haiku-4-5",
-    "measuredAt": "2026-12-03T00:00:00.000Z",
-    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, Claude Haiku 4.5. Date is the published scoring run, which may regrade saved responses."
+    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/claude-haiku-4-5",
+    "measuredAt": "2026-12-18T00:00:00.000Z",
+    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, Claude Haiku 4.5. Date is the published scoring run, which may regrade saved responses."
   },
   {
     "modelId": "claude-haiku-5.5",
     "benchmarkId": "ship-sense",
-    "score": 83.70579689128076,
+    "score": 84.66541841599658,
     "source": "Ship Sense",
-    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/claude-haiku-5-5",
-    "measuredAt": "2026-12-03T00:00:00.000Z",
-    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, Claude Haiku 5.5. Date is the published scoring run, which may regrade saved responses."
+    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/claude-haiku-5-5",
+    "measuredAt": "2026-12-18T00:00:00.000Z",
+    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, Claude Haiku 5.5. Date is the published scoring run, which may regrade saved responses."
   },
   {
     "modelId": "claude-opus-4.5",
     "benchmarkId": "ship-sense",
-    "score": 82.65136744975456,
+    "score": 83.09635842880525,
     "source": "Ship Sense",
-    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/claude-opus-4-5",
-    "measuredAt": "2026-12-03T00:00:00.000Z",
-    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, Claude Opus 4.5. Date is the published scoring run, which may regrade saved responses."
+    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/claude-opus-4-5",
+    "measuredAt": "2026-12-18T00:00:00.000Z",
+    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, Claude Opus 4.5. Date is the published scoring run, which may regrade saved responses."
   },
   {
     "modelId": "claude-opus-4.6",
     "benchmarkId": "ship-sense",
-    "score": 82.70253939608779,
+    "score": 83.81904417403955,
     "source": "Ship Sense",
-    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/claude-opus-4-6",
-    "measuredAt": "2026-12-03T00:00:00.000Z",
-    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, Claude Opus 4.6. Date is the published scoring run, which may regrade saved responses."
+    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/claude-opus-4-6",
+    "measuredAt": "2026-12-18T00:00:00.000Z",
+    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, Claude Opus 4.6. Date is the published scoring run, which may regrade saved responses."
   },
   {
     "modelId": "claude-opus-4.7",
     "benchmarkId": "ship-sense",
-    "score": 86.47481550707357,
+    "score": 86.89796366137718,
     "source": "Ship Sense",
-    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/claude-opus-4-7",
-    "measuredAt": "2026-12-03T00:00:00.000Z",
-    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, Claude Opus 4.7. Date is the published scoring run, which may regrade saved responses."
+    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/claude-opus-4-7",
+    "measuredAt": "2026-12-18T00:00:00.000Z",
+    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, Claude Opus 4.7. Date is the published scoring run, which may regrade saved responses."
   },
   {
     "modelId": "claude-opus-4.8",
     "benchmarkId": "ship-sense",
-    "score": 86.45176060498642,
+    "score": 87.1390277481281,
     "source": "Ship Sense",
-    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/claude-opus-4-8",
-    "measuredAt": "2026-12-03T00:00:00.000Z",
-    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, Claude Opus 4.8. Date is the published scoring run, which may regrade saved responses."
+    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/claude-opus-4-8",
+    "measuredAt": "2026-12-18T00:00:00.000Z",
+    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, Claude Opus 4.8. Date is the published scoring run, which may regrade saved responses."
   },
   {
     "modelId": "claude-opus-5",
     "benchmarkId": "ship-sense",
-    "score": 92.56993006993007,
+    "score": 93.01005568206077,
     "source": "Ship Sense",
-    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/claude-opus-5",
-    "measuredAt": "2026-12-03T00:00:00.000Z",
-    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, Claude Opus 5. Date is the published scoring run, which may regrade saved responses."
+    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/claude-opus-5",
+    "measuredAt": "2026-12-18T00:00:00.000Z",
+    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, Claude Opus 5. Date is the published scoring run, which may regrade saved responses."
   },
   {
     "modelId": "claude-opus-5.5",
     "benchmarkId": "ship-sense",
-    "score": 94.28688247236634,
+    "score": 95.38265850708034,
     "source": "Ship Sense",
-    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/claude-opus-5-5",
-    "measuredAt": "2026-12-03T00:00:00.000Z",
-    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, Claude Opus 5.5. Date is the published scoring run, which may regrade saved responses."
+    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/claude-opus-5-5",
+    "measuredAt": "2026-12-18T00:00:00.000Z",
+    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, Claude Opus 5.5. Date is the published scoring run, which may regrade saved responses."
   },
   {
     "modelId": "claude-sonnet-4.5",
     "benchmarkId": "ship-sense",
-    "score": 79.36258633839279,
+    "score": 80.05840488784521,
     "source": "Ship Sense",
-    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/claude-sonnet-4-5",
-    "measuredAt": "2026-12-03T00:00:00.000Z",
-    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, Claude Sonnet 4.5. Date is the published scoring run, which may regrade saved responses."
+    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/claude-sonnet-4-5",
+    "measuredAt": "2026-12-18T00:00:00.000Z",
+    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, Claude Sonnet 4.5. Date is the published scoring run, which may regrade saved responses."
   },
   {
     "modelId": "claude-sonnet-4.6",
     "benchmarkId": "ship-sense",
-    "score": 82.77261716777845,
+    "score": 83.51483866631878,
     "source": "Ship Sense",
-    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/claude-sonnet-4-6",
-    "measuredAt": "2026-12-03T00:00:00.000Z",
-    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, Claude Sonnet 4.6. Date is the published scoring run, which may regrade saved responses."
+    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/claude-sonnet-4-6",
+    "measuredAt": "2026-12-18T00:00:00.000Z",
+    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, Claude Sonnet 4.6. Date is the published scoring run, which may regrade saved responses."
   },
   {
     "modelId": "claude-sonnet-5",
     "benchmarkId": "ship-sense",
-    "score": 82.86056685250233,
+    "score": 83.7622650758636,
     "source": "Ship Sense",
-    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/claude-sonnet-5",
-    "measuredAt": "2026-12-03T00:00:00.000Z",
-    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, Claude Sonnet 5. Date is the published scoring run, which may regrade saved responses."
+    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/claude-sonnet-5",
+    "measuredAt": "2026-12-18T00:00:00.000Z",
+    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, Claude Sonnet 5. Date is the published scoring run, which may regrade saved responses."
   },
   {
     "modelId": "claude-sonnet-5.5",
     "benchmarkId": "ship-sense",
-    "score": 92.0384454255422,
+    "score": 93.01498493797293,
     "source": "Ship Sense",
-    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/claude-sonnet-5-5",
-    "measuredAt": "2026-12-03T00:00:00.000Z",
-    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, Claude Sonnet 5.5. Date is the published scoring run, which may regrade saved responses."
+    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/claude-sonnet-5-5",
+    "measuredAt": "2026-12-18T00:00:00.000Z",
+    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, Claude Sonnet 5.5. Date is the published scoring run, which may regrade saved responses."
   },
   {
     "modelId": "deepseek-v4-pro",
     "benchmarkId": "ship-sense",
-    "score": 84.06745136583847,
+    "score": 84.86851858440664,
     "source": "Ship Sense",
-    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/deepseek-v4-pro",
-    "measuredAt": "2026-12-03T00:00:00.000Z",
-    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, DeepSeek V4 Pro. Date is the published scoring run, which may regrade saved responses."
+    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/deepseek-v4-pro",
+    "measuredAt": "2026-12-18T00:00:00.000Z",
+    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, DeepSeek V4 Pro. Date is the published scoring run, which may regrade saved responses."
   },
   {
     "modelId": "gemini-3-flash",
     "benchmarkId": "ship-sense",
-    "score": 81.6049944678977,
+    "score": 82.21594884840722,
     "source": "Ship Sense",
-    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/gemini-3-flash",
-    "measuredAt": "2026-12-03T00:00:00.000Z",
-    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, Gemini 3 Flash. Date is the published scoring run, which may regrade saved responses."
+    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/gemini-3-flash",
+    "measuredAt": "2026-12-18T00:00:00.000Z",
+    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, Gemini 3 Flash. Date is the published scoring run, which may regrade saved responses."
   },
   {
     "modelId": "gemini-3.1-flash-lite",
     "benchmarkId": "ship-sense",
-    "score": 71.71531425563683,
+    "score": 72.63878758588518,
     "source": "Ship Sense",
-    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/gemini-3.1-flash-lite",
-    "measuredAt": "2026-12-03T00:00:00.000Z",
-    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, Gemini 3.1 Flash-Lite. Date is the published scoring run, which may regrade saved responses."
+    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/gemini-3.1-flash-lite",
+    "measuredAt": "2026-12-18T00:00:00.000Z",
+    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, Gemini 3.1 Flash-Lite. Date is the published scoring run, which may regrade saved responses."
   },
   {
     "modelId": "gemini-3.1-pro",
     "benchmarkId": "ship-sense",
-    "score": 85.19531543725091,
+    "score": 86.01974074337626,
     "source": "Ship Sense",
-    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/gemini-3.1-pro",
-    "measuredAt": "2026-12-03T00:00:00.000Z",
-    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, Gemini 3.1 Pro. Date is the published scoring run, which may regrade saved responses."
+    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/gemini-3.1-pro",
+    "measuredAt": "2026-12-18T00:00:00.000Z",
+    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, Gemini 3.1 Pro. Date is the published scoring run, which may regrade saved responses."
   },
   {
     "modelId": "gemini-3.5-flash-lite",
     "benchmarkId": "ship-sense",
-    "score": 72.4925880571042,
+    "score": 73.15587764969123,
     "source": "Ship Sense",
-    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/gemini-3.5-flash-lite",
-    "measuredAt": "2026-12-03T00:00:00.000Z",
-    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, Gemini 3.5 Flash-Lite. Date is the published scoring run, which may regrade saved responses."
+    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/gemini-3.5-flash-lite",
+    "measuredAt": "2026-12-18T00:00:00.000Z",
+    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, Gemini 3.5 Flash-Lite. Date is the published scoring run, which may regrade saved responses."
   },
   {
     "modelId": "gemini-3.6-flash",
     "benchmarkId": "ship-sense",
-    "score": 83.98487265422749,
+    "score": 84.61960969188073,
     "source": "Ship Sense",
-    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/gemini-3.6-flash",
-    "measuredAt": "2026-12-03T00:00:00.000Z",
-    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, Gemini 3.6 Flash. Date is the published scoring run, which may regrade saved responses."
+    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/gemini-3.6-flash",
+    "measuredAt": "2026-12-18T00:00:00.000Z",
+    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, Gemini 3.6 Flash. Date is the published scoring run, which may regrade saved responses."
   },
   {
     "modelId": "gemini-3.8-flash",
     "benchmarkId": "ship-sense",
-    "score": 87.65758435113273,
+    "score": 88.17959490658382,
     "source": "Ship Sense",
-    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/gemini-3.8-flash",
-    "measuredAt": "2026-12-03T00:00:00.000Z",
-    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, Gemini 3.8 Flash. Date is the published scoring run, which may regrade saved responses."
+    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/gemini-3.8-flash",
+    "measuredAt": "2026-12-18T00:00:00.000Z",
+    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, Gemini 3.8 Flash. Date is the published scoring run, which may regrade saved responses."
   },
   {
     "modelId": "gemini-4-argon",
     "benchmarkId": "ship-sense",
-    "score": 93.4112124434705,
+    "score": 94.47014081611677,
     "source": "Ship Sense",
-    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/gemini-4-argon",
-    "measuredAt": "2026-12-03T00:00:00.000Z",
-    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, Gemini 4 Argon. Date is the published scoring run, which may regrade saved responses."
+    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/gemini-4-argon",
+    "measuredAt": "2026-12-18T00:00:00.000Z",
+    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, Gemini 4 Argon. Date is the published scoring run, which may regrade saved responses."
   },
   {
     "modelId": "gemini-4-carbon",
     "benchmarkId": "ship-sense",
-    "score": 90.8713732504055,
+    "score": 92.04741771231134,
     "source": "Ship Sense",
-    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/gemini-4-carbon",
-    "measuredAt": "2026-12-03T00:00:00.000Z",
-    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, Gemini 4 Carbon. Date is the published scoring run, which may regrade saved responses."
+    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/gemini-4-carbon",
+    "measuredAt": "2026-12-18T00:00:00.000Z",
+    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, Gemini 4 Carbon. Date is the published scoring run, which may regrade saved responses."
   },
   {
     "modelId": "gemini-4-hydrogen",
     "benchmarkId": "ship-sense",
-    "score": 91.89009914816366,
+    "score": 92.93433786380133,
     "source": "Ship Sense",
-    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/gemini-4-hydrogen",
-    "measuredAt": "2026-12-03T00:00:00.000Z",
-    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, Gemini 4 Hydrogen. Date is the published scoring run, which may regrade saved responses."
+    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/gemini-4-hydrogen",
+    "measuredAt": "2026-12-18T00:00:00.000Z",
+    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, Gemini 4 Hydrogen. Date is the published scoring run, which may regrade saved responses."
   },
   {
     "modelId": "gemini-4-neon",
     "benchmarkId": "ship-sense",
-    "score": 93.71218834928511,
+    "score": 94.58137645579829,
     "source": "Ship Sense",
-    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/gemini-4-neon",
-    "measuredAt": "2026-12-03T00:00:00.000Z",
-    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, Gemini 4 Neon. Date is the published scoring run, which may regrade saved responses."
+    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/gemini-4-neon",
+    "measuredAt": "2026-12-18T00:00:00.000Z",
+    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, Gemini 4 Neon. Date is the published scoring run, which may regrade saved responses."
+  },
+  {
+    "modelId": "gemini-helium",
+    "benchmarkId": "ship-sense",
+    "score": 93.68212698751552,
+    "source": "Ship Sense",
+    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/gemini-helium",
+    "measuredAt": "2026-12-18T00:00:00.000Z",
+    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, Gemini Helium. Date is the published scoring run, which may regrade saved responses."
   },
   {
     "modelId": "glm-5.3",
     "benchmarkId": "ship-sense",
-    "score": 89.15289012063207,
+    "score": 90.00664399456028,
     "source": "Ship Sense",
-    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/glm-5.3",
-    "measuredAt": "2026-12-03T00:00:00.000Z",
-    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, GLM-5.3. Date is the published scoring run, which may regrade saved responses."
+    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/glm-5.3",
+    "measuredAt": "2026-12-18T00:00:00.000Z",
+    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, GLM-5.3. Date is the published scoring run, which may regrade saved responses."
   },
   {
     "modelId": "glm-5.4",
     "benchmarkId": "ship-sense",
-    "score": 90.6546634369215,
+    "score": 91.45640116384797,
     "source": "Ship Sense",
-    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/glm-5.4",
-    "measuredAt": "2026-12-03T00:00:00.000Z",
-    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, GLM-5.4. Date is the published scoring run, which may regrade saved responses."
+    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/glm-5.4",
+    "measuredAt": "2026-12-18T00:00:00.000Z",
+    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, GLM-5.4. Date is the published scoring run, which may regrade saved responses."
   },
   {
     "modelId": "gpt-4.1-mini",
     "benchmarkId": "ship-sense",
-    "score": 64.08595436821244,
+    "score": 64.5530659724693,
     "source": "Ship Sense",
-    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/gpt-4.1-mini",
-    "measuredAt": "2026-12-03T00:00:00.000Z",
-    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, GPT-4.1 mini. Date is the published scoring run, which may regrade saved responses."
+    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/gpt-4.1-mini",
+    "measuredAt": "2026-12-18T00:00:00.000Z",
+    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, GPT-4.1 mini. Date is the published scoring run, which may regrade saved responses."
   },
   {
     "modelId": "gpt-4.1",
     "benchmarkId": "ship-sense",
-    "score": 70.22735329186943,
+    "score": 70.77405872213922,
     "source": "Ship Sense",
-    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/gpt-4.1",
-    "measuredAt": "2026-12-03T00:00:00.000Z",
-    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, GPT-4.1. Date is the published scoring run, which may regrade saved responses."
+    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/gpt-4.1",
+    "measuredAt": "2026-12-18T00:00:00.000Z",
+    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, GPT-4.1. Date is the published scoring run, which may regrade saved responses."
   },
   {
     "modelId": "gpt-4o-mini",
     "benchmarkId": "ship-sense",
-    "score": 51.95868647481551,
+    "score": 52.49405524324581,
     "source": "Ship Sense",
-    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/gpt-4o-mini",
-    "measuredAt": "2026-12-03T00:00:00.000Z",
-    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, GPT-4o mini. Date is the published scoring run, which may regrade saved responses."
+    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/gpt-4o-mini",
+    "measuredAt": "2026-12-18T00:00:00.000Z",
+    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, GPT-4o mini. Date is the published scoring run, which may regrade saved responses."
   },
   {
     "modelId": "gpt-4o",
     "benchmarkId": "ship-sense",
-    "score": 56.221614407098286,
+    "score": 56.62007716818077,
     "source": "Ship Sense",
-    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/gpt-4o",
-    "measuredAt": "2026-12-03T00:00:00.000Z",
-    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, GPT-4o. Date is the published scoring run, which may regrade saved responses."
+    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/gpt-4o",
+    "measuredAt": "2026-12-18T00:00:00.000Z",
+    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, GPT-4o. Date is the published scoring run, which may regrade saved responses."
   },
   {
     "modelId": "gpt-5-mini",
     "benchmarkId": "ship-sense",
-    "score": 71.46035416196706,
+    "score": 72.38525828806819,
     "source": "Ship Sense",
-    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/gpt-5-mini",
-    "measuredAt": "2026-12-03T00:00:00.000Z",
-    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, GPT-5 mini. Date is the published scoring run, which may regrade saved responses."
+    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/gpt-5-mini",
+    "measuredAt": "2026-12-18T00:00:00.000Z",
+    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, GPT-5 mini. Date is the published scoring run, which may regrade saved responses."
   },
   {
     "modelId": "gpt-5-nano",
     "benchmarkId": "ship-sense",
-    "score": 58.808906147615836,
+    "score": 59.50628622200084,
     "source": "Ship Sense",
-    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/gpt-5-nano",
-    "measuredAt": "2026-12-03T00:00:00.000Z",
-    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, GPT-5 nano. Date is the published scoring run, which may regrade saved responses."
+    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/gpt-5-nano",
+    "measuredAt": "2026-12-18T00:00:00.000Z",
+    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, GPT-5 nano. Date is the published scoring run, which may regrade saved responses."
   },
   {
     "modelId": "gpt-5",
     "benchmarkId": "ship-sense",
-    "score": 81.6346690943465,
+    "score": 82.05837326154163,
     "source": "Ship Sense",
-    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/gpt-5",
-    "measuredAt": "2026-12-03T00:00:00.000Z",
-    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, GPT-5. Date is the published scoring run, which may regrade saved responses."
+    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/gpt-5",
+    "measuredAt": "2026-12-18T00:00:00.000Z",
+    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, GPT-5. Date is the published scoring run, which may regrade saved responses."
   },
   {
     "modelId": "gpt-5.1",
     "benchmarkId": "ship-sense",
-    "score": 76.73416637126316,
+    "score": 77.36974904528097,
     "source": "Ship Sense",
-    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/gpt-5.1",
-    "measuredAt": "2026-12-03T00:00:00.000Z",
-    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, GPT-5.1. Date is the published scoring run, which may regrade saved responses."
+    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/gpt-5.1",
+    "measuredAt": "2026-12-18T00:00:00.000Z",
+    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, GPT-5.1. Date is the published scoring run, which may regrade saved responses."
   },
   {
     "modelId": "gpt-5.2",
     "benchmarkId": "ship-sense",
-    "score": 78.43471045083948,
+    "score": 78.90343945934833,
     "source": "Ship Sense",
-    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/gpt-5.2",
-    "measuredAt": "2026-12-03T00:00:00.000Z",
-    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, GPT-5.2. Date is the published scoring run, which may regrade saved responses."
+    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/gpt-5.2",
+    "measuredAt": "2026-12-18T00:00:00.000Z",
+    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, GPT-5.2. Date is the published scoring run, which may regrade saved responses."
   },
   {
     "modelId": "gpt-5.4-mini",
     "benchmarkId": "ship-sense",
-    "score": 73.34332334332333,
+    "score": 74.21348100840468,
     "source": "Ship Sense",
-    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/gpt-5.4-mini",
-    "measuredAt": "2026-12-03T00:00:00.000Z",
-    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, GPT-5.4 mini. Date is the published scoring run, which may regrade saved responses."
+    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/gpt-5.4-mini",
+    "measuredAt": "2026-12-18T00:00:00.000Z",
+    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, GPT-5.4 mini. Date is the published scoring run, which may regrade saved responses."
   },
   {
     "modelId": "gpt-5.4-nano",
     "benchmarkId": "ship-sense",
-    "score": 57.99429065558098,
+    "score": 58.76132616997557,
     "source": "Ship Sense",
-    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/gpt-5.4-nano",
-    "measuredAt": "2026-12-03T00:00:00.000Z",
-    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, GPT-5.4 nano. Date is the published scoring run, which may regrade saved responses."
+    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/gpt-5.4-nano",
+    "measuredAt": "2026-12-18T00:00:00.000Z",
+    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, GPT-5.4 nano. Date is the published scoring run, which may regrade saved responses."
   },
   {
     "modelId": "gpt-5.4",
     "benchmarkId": "ship-sense",
-    "score": 83.73066449679352,
+    "score": 84.27783559461405,
     "source": "Ship Sense",
-    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/gpt-5.4",
-    "measuredAt": "2026-12-03T00:00:00.000Z",
-    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, GPT-5.4. Date is the published scoring run, which may regrade saved responses."
+    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/gpt-5.4",
+    "measuredAt": "2026-12-18T00:00:00.000Z",
+    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, GPT-5.4. Date is the published scoring run, which may regrade saved responses."
   },
   {
     "modelId": "gpt-5.5",
     "benchmarkId": "ship-sense",
-    "score": 89.34949459143007,
+    "score": 90.33406271496003,
     "source": "Ship Sense",
-    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/gpt-5.5",
-    "measuredAt": "2026-12-03T00:00:00.000Z",
-    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, GPT-5.5. Date is the published scoring run, which may regrade saved responses."
+    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/gpt-5.5",
+    "measuredAt": "2026-12-18T00:00:00.000Z",
+    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, GPT-5.5. Date is the published scoring run, which may regrade saved responses."
   },
   {
     "modelId": "gpt-5.6-luna",
     "benchmarkId": "ship-sense",
-    "score": 81.07397978365721,
+    "score": 81.87449595578643,
     "source": "Ship Sense",
-    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/gpt-5.6-luna",
-    "measuredAt": "2026-12-03T00:00:00.000Z",
-    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, GPT-5.6 Luna. Date is the published scoring run, which may regrade saved responses."
+    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/gpt-5.6-luna",
+    "measuredAt": "2026-12-18T00:00:00.000Z",
+    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, GPT-5.6 Luna. Date is the published scoring run, which may regrade saved responses."
   },
   {
     "modelId": "gpt-5.6-sol",
     "benchmarkId": "ship-sense",
-    "score": 89.56666988925053,
+    "score": 90.01448880033523,
     "source": "Ship Sense",
-    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/gpt-5.6-sol",
-    "measuredAt": "2026-12-03T00:00:00.000Z",
-    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, GPT-5.6 Sol. Date is the published scoring run, which may regrade saved responses."
+    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/gpt-5.6-sol",
+    "measuredAt": "2026-12-18T00:00:00.000Z",
+    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, GPT-5.6 Sol. Date is the published scoring run, which may regrade saved responses."
   },
   {
     "modelId": "gpt-5.6-terra",
     "benchmarkId": "ship-sense",
-    "score": 87.62811113617565,
+    "score": 88.66272375609795,
     "source": "Ship Sense",
-    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/gpt-5.6-terra",
-    "measuredAt": "2026-12-03T00:00:00.000Z",
-    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, GPT-5.6 Terra. Date is the published scoring run, which may regrade saved responses."
+    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/gpt-5.6-terra",
+    "measuredAt": "2026-12-18T00:00:00.000Z",
+    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, GPT-5.6 Terra. Date is the published scoring run, which may regrade saved responses."
   },
   {
     "modelId": "gpt-6-astra",
     "benchmarkId": "ship-sense",
-    "score": 92.73370446757542,
+    "score": 93.51647186840295,
     "source": "Ship Sense",
-    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/gpt-6-astra",
-    "measuredAt": "2026-12-03T00:00:00.000Z",
-    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, GPT-6 Astra. Date is the published scoring run, which may regrade saved responses."
+    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/gpt-6-astra",
+    "measuredAt": "2026-12-18T00:00:00.000Z",
+    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, GPT-6 Astra. Date is the published scoring run, which may regrade saved responses."
   },
   {
     "modelId": "gpt-6-luna",
     "benchmarkId": "ship-sense",
-    "score": 84.65721106850138,
+    "score": 85.76810161136018,
     "source": "Ship Sense",
-    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/gpt-6-luna",
-    "measuredAt": "2026-12-03T00:00:00.000Z",
-    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, GPT-6 Luna. Date is the published scoring run, which may regrade saved responses."
+    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/gpt-6-luna",
+    "measuredAt": "2026-12-18T00:00:00.000Z",
+    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, GPT-6 Luna. Date is the published scoring run, which may regrade saved responses."
   },
   {
     "modelId": "gpt-6-sol",
     "benchmarkId": "ship-sense",
-    "score": 89.57569312408023,
+    "score": 90.61367135921947,
     "source": "Ship Sense",
-    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/gpt-6-sol",
-    "measuredAt": "2026-12-03T00:00:00.000Z",
-    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, GPT-6 Sol. Date is the published scoring run, which may regrade saved responses."
+    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/gpt-6-sol",
+    "measuredAt": "2026-12-18T00:00:00.000Z",
+    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, GPT-6 Sol. Date is the published scoring run, which may regrade saved responses."
   },
   {
     "modelId": "gpt-6.1-sol",
     "benchmarkId": "ship-sense",
-    "score": 92.15833897285512,
+    "score": 92.99261179898322,
     "source": "Ship Sense",
-    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/gpt-6.1-sol",
-    "measuredAt": "2026-12-03T00:00:00.000Z",
-    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, GPT-6.1 Sol. Date is the published scoring run, which may regrade saved responses."
+    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/gpt-6.1-sol",
+    "measuredAt": "2026-12-18T00:00:00.000Z",
+    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, GPT-6.1 Sol. Date is the published scoring run, which may regrade saved responses."
   },
   {
     "modelId": "gpt-6.1-terra",
     "benchmarkId": "ship-sense",
-    "score": 86.84604374120504,
+    "score": 87.73751848162115,
     "source": "Ship Sense",
-    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/gpt-6.1-terra",
-    "measuredAt": "2026-12-03T00:00:00.000Z",
-    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, GPT-6.1 Terra. Date is the published scoring run, which may regrade saved responses."
+    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/gpt-6.1-terra",
+    "measuredAt": "2026-12-18T00:00:00.000Z",
+    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, GPT-6.1 Terra. Date is the published scoring run, which may regrade saved responses."
   },
   {
     "modelId": "gpt-6.2-astra",
     "benchmarkId": "ship-sense",
-    "score": 92.01105346266637,
+    "score": 92.71773474623845,
     "source": "Ship Sense",
-    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/gpt-6.2-astra",
-    "measuredAt": "2026-12-03T00:00:00.000Z",
-    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, GPT-6.2 Astra. Date is the published scoring run, which may regrade saved responses."
+    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/gpt-6.2-astra",
+    "measuredAt": "2026-12-18T00:00:00.000Z",
+    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, GPT-6.2 Astra. Date is the published scoring run, which may regrade saved responses."
   },
   {
     "modelId": "gpt-6.2-sol",
     "benchmarkId": "ship-sense",
-    "score": 90.38904643743354,
+    "score": 91.4176218798675,
     "source": "Ship Sense",
-    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/gpt-6.2-sol",
-    "measuredAt": "2026-12-03T00:00:00.000Z",
-    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, GPT-6.2 Sol. Date is the published scoring run, which may regrade saved responses."
+    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/gpt-6.2-sol",
+    "measuredAt": "2026-12-18T00:00:00.000Z",
+    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, GPT-6.2 Sol. Date is the published scoring run, which may regrade saved responses."
+  },
+  {
+    "modelId": "gpt-6.3-astra",
+    "benchmarkId": "ship-sense",
+    "score": 94.88737329712121,
+    "source": "Ship Sense",
+    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/gpt-6.3-astra",
+    "measuredAt": "2026-12-18T00:00:00.000Z",
+    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, GPT-6.3 Astra. Date is the published scoring run, which may regrade saved responses."
   },
   {
     "modelId": "grok-4.3",
     "benchmarkId": "ship-sense",
-    "score": 72.5838901242127,
+    "score": 73.16745337096863,
     "source": "Ship Sense",
-    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/grok-4.3",
-    "measuredAt": "2026-12-03T00:00:00.000Z",
-    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, Grok 4.3. Date is the published scoring run, which may regrade saved responses."
+    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/grok-4.3",
+    "measuredAt": "2026-12-18T00:00:00.000Z",
+    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, Grok 4.3. Date is the published scoring run, which may regrade saved responses."
   },
   {
     "modelId": "grok-4.5",
     "benchmarkId": "ship-sense",
-    "score": 86.28455326035971,
+    "score": 87.3930141448643,
     "source": "Ship Sense",
-    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/grok-4.5",
-    "measuredAt": "2026-12-03T00:00:00.000Z",
-    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, Grok 4.5. Date is the published scoring run, which may regrade saved responses."
+    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/grok-4.5",
+    "measuredAt": "2026-12-18T00:00:00.000Z",
+    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, Grok 4.5. Date is the published scoring run, which may regrade saved responses."
   },
   {
     "modelId": "grok-4.6",
     "benchmarkId": "ship-sense",
-    "score": 87.34967541419154,
+    "score": 88.2766234176965,
     "source": "Ship Sense",
-    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/grok-4.6",
-    "measuredAt": "2026-12-03T00:00:00.000Z",
-    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, Grok 4.6. Date is the published scoring run, which may regrade saved responses."
+    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/grok-4.6",
+    "measuredAt": "2026-12-18T00:00:00.000Z",
+    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, Grok 4.6. Date is the published scoring run, which may regrade saved responses."
   },
   {
     "modelId": "grok-4.7",
     "benchmarkId": "ship-sense",
-    "score": 87.43672098510807,
+    "score": 88.4472077927212,
     "source": "Ship Sense",
-    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/grok-4.7",
-    "measuredAt": "2026-12-03T00:00:00.000Z",
-    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, Grok 4.7. Date is the published scoring run, which may regrade saved responses."
+    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/grok-4.7",
+    "measuredAt": "2026-12-18T00:00:00.000Z",
+    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, Grok 4.7. Date is the published scoring run, which may regrade saved responses."
   },
   {
     "modelId": "kimi-k3",
     "benchmarkId": "ship-sense",
-    "score": 88.47513597513598,
+    "score": 89.37845418534594,
     "source": "Ship Sense",
-    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/kimi-k3",
-    "measuredAt": "2026-12-03T00:00:00.000Z",
-    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, Kimi K3. Date is the published scoring run, which may regrade saved responses."
+    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/kimi-k3",
+    "measuredAt": "2026-12-18T00:00:00.000Z",
+    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, Kimi K3. Date is the published scoring run, which may regrade saved responses."
   },
   {
     "modelId": "kimi-k3.1-pro",
     "benchmarkId": "ship-sense",
-    "score": 90.3310041213267,
+    "score": 91.31554057259423,
     "source": "Ship Sense",
-    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/kimi-k3.1-pro",
-    "measuredAt": "2026-12-03T00:00:00.000Z",
-    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, Kimi K3.1 Pro. Date is the published scoring run, which may regrade saved responses."
+    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/kimi-k3.1-pro",
+    "measuredAt": "2026-12-18T00:00:00.000Z",
+    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, Kimi K3.1 Pro. Date is the published scoring run, which may regrade saved responses."
   },
   {
     "modelId": "minimax-m3",
     "benchmarkId": "ship-sense",
-    "score": 81.20137479008447,
+    "score": 81.78806719798857,
     "source": "Ship Sense",
-    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/minimax-m3",
-    "measuredAt": "2026-12-03T00:00:00.000Z",
-    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, MiniMax M3. Date is the published scoring run, which may regrade saved responses."
+    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/minimax-m3",
+    "measuredAt": "2026-12-18T00:00:00.000Z",
+    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, MiniMax M3. Date is the published scoring run, which may regrade saved responses."
   },
   {
     "modelId": "minimax-m4",
     "benchmarkId": "ship-sense",
-    "score": 87.6674177077403,
+    "score": 88.46027835100453,
     "source": "Ship Sense",
-    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/minimax-m4",
-    "measuredAt": "2026-12-03T00:00:00.000Z",
-    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, MiniMax M4. Date is the published scoring run, which may regrade saved responses."
+    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/minimax-m4",
+    "measuredAt": "2026-12-18T00:00:00.000Z",
+    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, MiniMax M4. Date is the published scoring run, which may regrade saved responses."
   },
   {
     "modelId": "mistral-large-4-0",
     "benchmarkId": "ship-sense",
-    "score": 81.39454183809023,
+    "score": 81.66231557911715,
     "source": "Ship Sense",
-    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/mistral-large-4",
-    "measuredAt": "2026-12-03T00:00:00.000Z",
-    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, Mistral Large 4. Date is the published scoring run, which may regrade saved responses."
+    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/mistral-large-4",
+    "measuredAt": "2026-12-18T00:00:00.000Z",
+    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, Mistral Large 4. Date is the published scoring run, which may regrade saved responses."
   },
   {
     "modelId": "mistral-medium-3-5",
     "benchmarkId": "ship-sense",
-    "score": 70.32081717565588,
+    "score": 70.6550029847324,
     "source": "Ship Sense",
-    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/mistral-medium-3-5",
-    "measuredAt": "2026-12-03T00:00:00.000Z",
-    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, Mistral Medium 3.5. Date is the published scoring run, which may regrade saved responses."
+    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/mistral-medium-3-5",
+    "measuredAt": "2026-12-18T00:00:00.000Z",
+    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, Mistral Medium 3.5. Date is the published scoring run, which may regrade saved responses."
+  },
+  {
+    "modelId": "muse-ember-1.1",
+    "benchmarkId": "ship-sense",
+    "score": 92.4005575124331,
+    "source": "Ship Sense",
+    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/muse-ember-1.1",
+    "measuredAt": "2026-12-18T00:00:00.000Z",
+    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, Muse Ember 1.1. Date is the published scoring run, which may regrade saved responses."
   },
   {
     "modelId": "muse-spark-1.1",
     "benchmarkId": "ship-sense",
-    "score": 91.77000418935903,
+    "score": 92.05847456454534,
     "source": "Ship Sense",
-    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/muse-spark-1.1",
-    "measuredAt": "2026-12-03T00:00:00.000Z",
-    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, Muse Spark 1.1. Date is the published scoring run, which may regrade saved responses."
+    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/muse-spark-1.1",
+    "measuredAt": "2026-12-18T00:00:00.000Z",
+    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, Muse Spark 1.1. Date is the published scoring run, which may regrade saved responses."
   },
   {
     "modelId": "muse-spark-1.2",
     "benchmarkId": "ship-sense",
-    "score": 91.86363815396072,
+    "score": 92.43597650165643,
     "source": "Ship Sense",
-    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/muse-spark-1.2",
-    "measuredAt": "2026-12-03T00:00:00.000Z",
-    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, Muse Spark 1.2. Date is the published scoring run, which may regrade saved responses."
+    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/muse-spark-1.2",
+    "measuredAt": "2026-12-18T00:00:00.000Z",
+    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, Muse Spark 1.2. Date is the published scoring run, which may regrade saved responses."
   },
   {
     "modelId": "muse-spark-1.3",
     "benchmarkId": "ship-sense",
-    "score": 91.60743378485314,
+    "score": 92.25427350427351,
     "source": "Ship Sense",
-    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/muse-spark-1.3",
-    "measuredAt": "2026-12-03T00:00:00.000Z",
-    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, Muse Spark 1.3. Date is the published scoring run, which may regrade saved responses."
+    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/muse-spark-1.3",
+    "measuredAt": "2026-12-18T00:00:00.000Z",
+    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, Muse Spark 1.3. Date is the published scoring run, which may regrade saved responses."
   },
   {
     "modelId": "o3",
     "benchmarkId": "ship-sense",
-    "score": 78.4329648845778,
+    "score": 79.30713192912545,
     "source": "Ship Sense",
-    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/o3",
-    "measuredAt": "2026-12-03T00:00:00.000Z",
-    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, o3. Date is the published scoring run, which may regrade saved responses."
+    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/o3",
+    "measuredAt": "2026-12-18T00:00:00.000Z",
+    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, o3. Date is the published scoring run, which may regrade saved responses."
   },
   {
     "modelId": "qwen4-max",
     "benchmarkId": "ship-sense",
-    "score": 91.19499675951289,
+    "score": 92.18919250140341,
     "source": "Ship Sense",
-    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-03-v4.11/qwen4-max",
-    "measuredAt": "2026-12-03T00:00:00.000Z",
-    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-03-v4.11, Qwen 4 Max. Date is the published scoring run, which may regrade saved responses."
+    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/qwen4-max",
+    "measuredAt": "2026-12-18T00:00:00.000Z",
+    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, Qwen 4 Max. Date is the published scoring run, which may regrade saved responses."
   }
 ]

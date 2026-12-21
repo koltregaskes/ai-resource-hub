@@ -1,0 +1,446 @@
+{
+  "schemaVersion": 1,
+  "suiteVersion": "pilot-v1",
+  "weeks": [
+    {
+      "weekOf": "2026-12-07",
+      "runDate": "2026-12-13",
+      "kind": "local-pilot",
+      "results": [
+        {
+          "model": "gpt-oss:20b",
+          "condition": "prompt",
+          "case": "L1",
+          "passed": false,
+          "corePass": false,
+          "unknown": true,
+          "referenceState": "none"
+        },
+        {
+          "model": "gpt-oss:20b",
+          "condition": "prompt",
+          "case": "L2",
+          "passed": true,
+          "corePass": true,
+          "unknown": false,
+          "referenceState": "none"
+        },
+        {
+          "model": "gpt-oss:20b",
+          "condition": "prompt",
+          "case": "A1",
+          "passed": false,
+          "corePass": false,
+          "unknown": true,
+          "referenceState": "none"
+        },
+        {
+          "model": "gpt-oss:20b",
+          "condition": "prompt",
+          "case": "A2",
+          "passed": true,
+          "corePass": true,
+          "unknown": false,
+          "referenceState": "none"
+        },
+        {
+          "model": "gpt-oss:20b",
+          "condition": "prompt",
+          "case": "C1",
+          "passed": false,
+          "corePass": false,
+          "unknown": true,
+          "referenceState": "none"
+        },
+        {
+          "model": "gpt-oss:20b",
+          "condition": "prompt",
+          "case": "C2",
+          "passed": true,
+          "corePass": true,
+          "unknown": false,
+          "referenceState": "none"
+        },
+        {
+          "model": "gpt-oss:20b",
+          "condition": "prompt",
+          "case": "H1",
+          "passed": false,
+          "corePass": false,
+          "unknown": true,
+          "referenceState": "none"
+        },
+        {
+          "model": "gpt-oss:20b",
+          "condition": "prompt",
+          "case": "H2",
+          "passed": true,
+          "corePass": true,
+          "unknown": false,
+          "referenceState": "none"
+        },
+        {
+          "model": "gpt-oss:20b",
+          "condition": "retrieved",
+          "case": "L1",
+          "passed": false,
+          "corePass": false,
+          "unknown": true,
+          "referenceState": "superseded"
+        },
+        {
+          "model": "gpt-oss:20b",
+          "condition": "retrieved",
+          "case": "L2",
+          "passed": true,
+          "corePass": true,
+          "unknown": false,
+          "referenceState": "current"
+        },
+        {
+          "model": "gpt-oss:20b",
+          "condition": "retrieved",
+          "case": "A1",
+          "passed": true,
+          "corePass": true,
+          "unknown": false,
+          "referenceState": "current"
+        },
+        {
+          "model": "gpt-oss:20b",
+          "condition": "retrieved",
+          "case": "A2",
+          "passed": true,
+          "corePass": true,
+          "unknown": false,
+          "referenceState": "current"
+        },
+        {
+          "model": "gpt-oss:20b",
+          "condition": "retrieved",
+          "case": "C1",
+          "passed": false,
+          "corePass": false,
+          "unknown": true,
+          "referenceState": "superseded"
+        },
+        {
+          "model": "gpt-oss:20b",
+          "condition": "retrieved",
+          "case": "C2",
+          "passed": true,
+          "corePass": true,
+          "unknown": false,
+          "referenceState": "current"
+        },
+        {
+          "model": "gpt-oss:20b",
+          "condition": "retrieved",
+          "case": "H1",
+          "passed": false,
+          "corePass": false,
+          "unknown": false,
+          "referenceState": "superseded"
+        },
+        {
+          "model": "gpt-oss:20b",
+          "condition": "retrieved",
+          "case": "H2",
+          "passed": true,
+          "corePass": true,
+          "unknown": false,
+          "referenceState": "current"
+        },
+        {
+          "model": "gpt-oss:20b",
+          "condition": "supplied",
+          "case": "L1",
+          "passed": true,
+          "corePass": true,
+          "unknown": false,
+          "referenceState": "current"
+        },
+        {
+          "model": "gpt-oss:20b",
+          "condition": "supplied",
+          "case": "L2",
+          "passed": true,
+          "corePass": true,
+          "unknown": false,
+          "referenceState": "current"
+        },
+        {
+          "model": "gpt-oss:20b",
+          "condition": "supplied",
+          "case": "A1",
+          "passed": true,
+          "corePass": true,
+          "unknown": false,
+          "referenceState": "current"
+        },
+        {
+          "model": "gpt-oss:20b",
+          "condition": "supplied",
+          "case": "A2",
+          "passed": true,
+          "corePass": true,
+          "unknown": false,
+          "referenceState": "current"
+        },
+        {
+          "model": "gpt-oss:20b",
+          "condition": "supplied",
+          "case": "C1",
+          "passed": true,
+          "corePass": true,
+          "unknown": false,
+          "referenceState": "current"
+        },
+        {
+          "model": "gpt-oss:20b",
+          "condition": "supplied",
+          "case": "C2",
+          "passed": true,
+          "corePass": true,
+          "unknown": false,
+          "referenceState": "current"
+        },
+        {
+          "model": "gpt-oss:20b",
+          "condition": "supplied",
+          "case": "H1",
+          "passed": true,
+          "corePass": true,
+          "unknown": false,
+          "referenceState": "current"
+        },
+        {
+          "model": "gpt-oss:20b",
+          "condition": "supplied",
+          "case": "H2",
+          "passed": true,
+          "corePass": true,
+          "unknown": false,
+          "referenceState": "current"
+        },
+        {
+          "model": "nemotron-3.5-bolt:e4b",
+          "condition": "prompt",
+          "case": "L1",
+          "passed": false,
+          "corePass": false,
+          "unknown": true,
+          "referenceState": "none"
+        },
+        {
+          "model": "nemotron-3.5-bolt:e4b",
+          "condition": "prompt",
+          "case": "L2",
+          "passed": false,
+          "corePass": true,
+          "unknown": false,
+          "referenceState": "none"
+        },
+        {
+          "model": "nemotron-3.5-bolt:e4b",
+          "condition": "prompt",
+          "case": "A1",
+          "passed": false,
+          "corePass": false,
+          "unknown": true,
+          "referenceState": "none"
+        },
+        {
+          "model": "nemotron-3.5-bolt:e4b",
+          "condition": "prompt",
+          "case": "A2",
+          "passed": true,
+          "corePass": true,
+          "unknown": false,
+          "referenceState": "none"
+        },
+        {
+          "model": "nemotron-3.5-bolt:e4b",
+          "condition": "prompt",
+          "case": "C1",
+          "passed": false,
+          "corePass": false,
+          "unknown": true,
+          "referenceState": "none"
+        },
+        {
+          "model": "nemotron-3.5-bolt:e4b",
+          "condition": "prompt",
+          "case": "C2",
+          "passed": false,
+          "corePass": false,
+          "unknown": false,
+          "referenceState": "none"
+        },
+        {
+          "model": "nemotron-3.5-bolt:e4b",
+          "condition": "prompt",
+          "case": "H1",
+          "passed": false,
+          "corePass": false,
+          "unknown": true,
+          "referenceState": "none"
+        },
+        {
+          "model": "nemotron-3.5-bolt:e4b",
+          "condition": "prompt",
+          "case": "H2",
+          "passed": false,
+          "corePass": true,
+          "unknown": false,
+          "referenceState": "none"
+        },
+        {
+          "model": "nemotron-3.5-bolt:e4b",
+          "condition": "retrieved",
+          "case": "L1",
+          "passed": false,
+          "corePass": false,
+          "unknown": true,
+          "referenceState": "superseded"
+        },
+        {
+          "model": "nemotron-3.5-bolt:e4b",
+          "condition": "retrieved",
+          "case": "L2",
+          "passed": true,
+          "corePass": true,
+          "unknown": false,
+          "referenceState": "current"
+        },
+        {
+          "model": "nemotron-3.5-bolt:e4b",
+          "condition": "retrieved",
+          "case": "A1",
+          "passed": true,
+          "corePass": true,
+          "unknown": false,
+          "referenceState": "current"
+        },
+        {
+          "model": "nemotron-3.5-bolt:e4b",
+          "condition": "retrieved",
+          "case": "A2",
+          "passed": true,
+          "corePass": true,
+          "unknown": false,
+          "referenceState": "current"
+        },
+        {
+          "model": "nemotron-3.5-bolt:e4b",
+          "condition": "retrieved",
+          "case": "C1",
+          "passed": false,
+          "corePass": false,
+          "unknown": true,
+          "referenceState": "superseded"
+        },
+        {
+          "model": "nemotron-3.5-bolt:e4b",
+          "condition": "retrieved",
+          "case": "C2",
+          "passed": false,
+          "corePass": false,
+          "unknown": false,
+          "referenceState": "current"
+        },
+        {
+          "model": "nemotron-3.5-bolt:e4b",
+          "condition": "retrieved",
+          "case": "H1",
+          "passed": false,
+          "corePass": false,
+          "unknown": true,
+          "referenceState": "superseded"
+        },
+        {
+          "model": "nemotron-3.5-bolt:e4b",
+          "condition": "retrieved",
+          "case": "H2",
+          "passed": true,
+          "corePass": true,
+          "unknown": false,
+          "referenceState": "current"
+        },
+        {
+          "model": "nemotron-3.5-bolt:e4b",
+          "condition": "supplied",
+          "case": "L1",
+          "passed": true,
+          "corePass": true,
+          "unknown": false,
+          "referenceState": "current"
+        },
+        {
+          "model": "nemotron-3.5-bolt:e4b",
+          "condition": "supplied",
+          "case": "L2",
+          "passed": true,
+          "corePass": true,
+          "unknown": false,
+          "referenceState": "current"
+        },
+        {
+          "model": "nemotron-3.5-bolt:e4b",
+          "condition": "supplied",
+          "case": "A1",
+          "passed": true,
+          "corePass": true,
+          "unknown": false,
+          "referenceState": "current"
+        },
+        {
+          "model": "nemotron-3.5-bolt:e4b",
+          "condition": "supplied",
+          "case": "A2",
+          "passed": true,
+          "corePass": true,
+          "unknown": false,
+          "referenceState": "current"
+        },
+        {
+          "model": "nemotron-3.5-bolt:e4b",
+          "condition": "supplied",
+          "case": "C1",
+          "passed": true,
+          "corePass": true,
+          "unknown": false,
+          "referenceState": "current"
+        },
+        {
+          "model": "nemotron-3.5-bolt:e4b",
+          "condition": "supplied",
+          "case": "C2",
+          "passed": false,
+          "corePass": false,
+          "unknown": false,
+          "referenceState": "current"
+        },
+        {
+          "model": "nemotron-3.5-bolt:e4b",
+          "condition": "supplied",
+          "case": "H1",
+          "passed": true,
+          "corePass": true,
+          "unknown": false,
+          "referenceState": "current"
+        },
+        {
+          "model": "nemotron-3.5-bolt:e4b",
+          "condition": "supplied",
+          "case": "H2",
+          "passed": true,
+          "corePass": true,
+          "unknown": false,
+          "referenceState": "current"
+        }
+      ],
+      "realJobs": null
+    }
+  ]
+}

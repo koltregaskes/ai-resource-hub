@@ -4,11 +4,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
 
-<BaseLayout title="Privacy - The AI Resource Hub" description="How the AI Resource Hub handles newsletter sign-ups, site preferences and optional readership counts.">
+<BaseLayout title="Privacy - The AI Resource Hub" description="How the AI Resource Hub handles newsletter and waitlist sign-ups, site preferences and page counts.">
   <article class="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
     <h1 class="mb-5 text-4xl font-extrabold">Privacy</h1>
     <div class="insight-prose">
-      <p>Updated <time datetime="2026-12-06">6 December 2026</time>. Kol Tregaskes operates the AI Resource Hub.</p>
+      <p>Updated <time datetime="2026-12-11">11 December 2026</time>. Kol Tregaskes operates the AI Resource Hub.</p>
 
       <h2 id="newsletter">Newsletter</h2>
       <p>When email sign-ups are enabled, the form sends your email address and chosen categories to our Cloudflare Worker. It stores your subscription, preferences and confirmation status in Neon. Resend processes your email address to deliver the confirmation and editions. We send editions after you confirm. If Cloudflare Turnstile is enabled, it checks the sign-up for automated abuse. The sign-up service uses hashed rate-limit keys to limit repeat requests.</p>
@@ -18,8 +18,11 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
       <p>The site saves your chosen colour theme in your browser's local storage. You can clear it in your browser's site settings.</p>
       <p>GitHub Pages hosts the site, and Google Fonts serves its typefaces. These services receive browser requests when pages load.</p>
 
-      <h2>Optional visit counts</h2>
-      <p>When the site owner enables it, <a href="https://www.goatcounter.com/help/privacy">GoatCounter</a> counts visits by page. The request includes the page path and omits cookies, query strings and referrers. GoatCounter receives the connection's IP address and browser information when handling the request. The site skips counting when your browser sends Global Privacy Control or Do Not Track.</p>
+      <h2 id="waitlist">Starter Pack waitlist</h2>
+      <p>The waitlist form sends your email address and, if you write one, your answer to the optional question to our own sign-up service, a Cloudflare Worker. It stores them in a Cloudflare D1 database with the date and the page you signed up from. We use them to send you one email when the pack is ready and to decide what to cover. The service uses your IP address for a moment to limit repeat requests and does not store it or your browser details. <a href={`${base}contact/`}>Contact us</a> to be removed from the list.</p>
+
+      <h2 id="visit-counts">Visit counts</h2>
+      <p>The site counts page views with our own counting service, a Cloudflare Worker. When a page loads, your browser sends the page path and the name of the website you arrived from, such as x.com, or a note that you came directly or from another page here. The service keeps daily totals in a Cloudflare D1 database. It sets no cookies and stores no IP address, browser details or full web addresses, so the totals cannot identify you. Cloudflare receives the connection's IP address and browser information when handling the request, and the service uses the IP address for a moment to limit repeat requests. The site skips counting when your browser sends Global Privacy Control or Do Not Track.</p>
 
       <h2>Contact</h2>
       <p>For privacy questions or requests, use the <a href={`${base}contact/`}>contact page</a> to reach us by email.</p>
