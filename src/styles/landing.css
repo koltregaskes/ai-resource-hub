@@ -94,3 +94,9 @@ a.airh-landing-card:focus-visible {
   align-items: center;
   min-block-size: 1.5rem;
 }
+
+/* Skip layout and paint for below-fold card grids until they approach the viewport. */
+.airh-deferred > * {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 9rem;
+}
