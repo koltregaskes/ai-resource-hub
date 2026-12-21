@@ -1,0 +1,19 @@
+{
+  "site_id": "ai-resource-hub",
+  "site_name": "AI Resource Hub",
+  "repo": "koltregaskes/ai-resource-hub",
+  "live_url": "https://theairesourcehub.com/",
+  "release_route": "GitHub Pages deploy on push to main (.github/workflows/deploy.yml)",
+  "journeys": [
+    { "path": "/", "must_contain": ["AI Resource Hub"], "min_bytes": 20000 },
+    { "path": "/models/", "must_contain": ["AI Model Directory"] },
+    { "path": "/benchmarks/", "must_contain": ["AI Benchmarks"] },
+    { "path": "/about/", "must_contain": ["About"] },
+    { "path": "/data/news-pipeline-status.json", "expect_status": 200, "must_contain": ["\"status\""] }
+  ],
+  "freshness": [
+    { "name": "news pipeline status", "path": "/data/news-pipeline-status.json", "kind": "json_timestamp", "pointer": "sourceGeneratedAt", "max_age_hours": 96 },
+    { "name": "model prices", "path": "/data/model-prices-freshness.json", "kind": "json_timestamp", "pointer": "lastSuccessfulRunAt", "max_age_hours": 240 },
+    { "name": "speed probes", "path": "/data/speed-probes.json", "kind": "json_timestamp", "pointer": "generatedAt", "max_age_hours": 96 }
+  ]
+}
