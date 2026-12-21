@@ -1,5 +1,5 @@
 export const modelReleaseDesk = {
-  "generatedAt": "2026-12-21T13:03:58.498Z",
+  "generatedAt": "2026-12-21T14:30:04.033Z",
   "releaseWindowDays": 120,
   "relatedStoryWindowDays": 30,
   "newestVerifiedRelease": "2026-12-11",
@@ -400,6 +400,21 @@ export const modelReleaseDesk = {
     ],
     "openai": [
       {
+        "title": "GPT-Ada helps physicists make progress on decades-old problems",
+        "date": "2026-12-21",
+        "url": "https://openai.com/index/gpt-ada-physics"
+      },
+      {
+        "title": "The next generation of game development",
+        "date": "2026-12-21",
+        "url": "https://openai.com/index/next-generation-game-development"
+      },
+      {
+        "title": "Introducing OpenAI Voyager",
+        "date": "2026-12-21",
+        "url": "https://openai.com/index/voyager"
+      },
+      {
         "title": "How a small wealth firm puts ChatGPT, Codex, and dots to work",
         "date": "2026-12-18",
         "url": "https://openai.com/business/customer-stories/abundance-wealth-counselors"
@@ -443,21 +458,6 @@ export const modelReleaseDesk = {
         "title": "Global post-election report",
         "date": "2026-12-17",
         "url": "https://openai.com/index/global-post-election-report"
-      },
-      {
-        "title": "How Brex is testing Daybreak to speed up security reviews",
-        "date": "2026-12-16",
-        "url": "https://openai.com/business/customer-stories/brex-daybreak-security-reviews"
-      },
-      {
-        "title": "How Deutsche Telekom turns conversation into connection",
-        "date": "2026-12-16",
-        "url": "https://openai.com/business/customer-stories/deutsche-telekom-iaw"
-      },
-      {
-        "title": "How Meesho lets AI clear low-risk pull requests",
-        "date": "2026-12-15",
-        "url": "https://openai.com/business/customer-stories/meesho-code-review-codex"
       }
     ],
     "zhipu": [
