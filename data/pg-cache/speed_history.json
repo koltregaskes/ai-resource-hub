@@ -194100,7 +194100,7 @@
     "model_name": "Claude Sonnet 4.6"
   },
   {
-    "id": 3,
+    "id": 1,
     "model_id": "claude-sonnet-5.5",
     "speed": 119,
     "ttft": 5695,
@@ -814050,7 +814050,7 @@
     "model_name": "Grok 4"
   },
   {
-    "id": 8,
+    "id": 2,
     "model_id": "grok-4.3",
     "speed": 13650,
     "ttft": 2337,
@@ -815870,7 +815870,7 @@
     "model_name": "Grok 4.3"
   },
   {
-    "id": 9,
+    "id": 3,
     "model_id": "grok-4.5",
     "speed": 157,
     "ttft": 7762,
@@ -817690,7 +817690,7 @@
     "model_name": "Grok 4.5"
   },
   {
-    "id": 10,
+    "id": 4,
     "model_id": "grok-4.7",
     "speed": 2176,
     "ttft": 2905,
