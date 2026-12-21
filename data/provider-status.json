@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T16:14:06.941Z",
+  "generatedAt": "2026-12-21T17:10:22.538Z",
   "providers": [
     {
       "id": "fireworks",
@@ -12,7 +12,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-21T16:14:06.934Z",
+      "lastCheckedAt": "2026-12-21T17:10:22.531Z",
       "overallStatus": "major_outage",
       "overallLabel": "Partial outage",
       "summary": "Official provider status page reports: Partial outage.",
@@ -100,15 +100,15 @@
       "sourceLabel": "Official status API",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-21T16:14:05.364Z",
-      "overallStatus": "degraded",
-      "overallLabel": "Partially Degraded Service",
-      "summary": "1 active incident across 10 tracked components.",
+      "lastCheckedAt": "2026-12-21T17:10:21.395Z",
+      "overallStatus": "operational",
+      "overallLabel": "All Systems Operational",
+      "summary": "No active incidents across 10 tracked components.",
       "notes": null,
       "components": [
         {
           "name": "claude.ai",
-          "status": "degraded_performance"
+          "status": "operational"
         },
         {
           "name": "Claude Platform on AWS",
@@ -131,30 +131,18 @@
           "status": "operational"
         }
       ],
-      "activeIncidents": [
-        {
-          "id": "km1ylh66ddcx",
-          "title": "Some users unable to sign in with Apple on the Claude iOS app",
-          "status": "investigating",
-          "impact": "minor",
-          "startedAt": "2026-12-19T17:55:43.013Z",
-          "updatedAt": "2026-12-20T04:11:30.598Z",
-          "resolvedAt": null,
-          "url": "https://stspg.io/l42xrw8rf59h",
-          "summary": "Some attempts to sign in with Apple in the Claude iOS app are still failing, and trying again often works. We are continuing to investigate. We will post an update when this chang..."
-        }
-      ],
+      "activeIncidents": [],
       "recentIncidents": [
         {
           "id": "km1ylh66ddcx",
           "title": "Some users unable to sign in with Apple on the Claude iOS app",
-          "status": "investigating",
+          "status": "resolved",
           "impact": "minor",
           "startedAt": "2026-12-19T17:55:43.013Z",
-          "updatedAt": "2026-12-20T04:11:30.598Z",
-          "resolvedAt": null,
+          "updatedAt": "2026-12-21T16:37:47.821Z",
+          "resolvedAt": "2026-12-21T16:37:47.783Z",
           "url": "https://stspg.io/l42xrw8rf59h",
-          "summary": "Some attempts to sign in with Apple in the Claude iOS app are still failing, and trying again often works. We are continuing to investigate. We will post an update when this chang..."
+          "summary": "The issue affecting Sign in with Apple on the Claude iOS app has been resolved. Impact occurred from 07:17 PT / 15:17 UTC on December 18 to 07:50 PT / 15:50 UTC on December 21."
         },
         {
           "id": "2bh29nlrjdcv",
@@ -202,7 +190,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-21T16:14:06.151Z",
+      "lastCheckedAt": "2026-12-21T17:10:22.026Z",
       "overallStatus": "operational",
       "overallLabel": "All systems operational",
       "summary": "Official provider status page reports all systems operational.",
@@ -222,7 +210,7 @@
       "sourceLabel": "Official incident feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-21T16:14:05.499Z",
+      "lastCheckedAt": "2026-12-21T17:10:21.602Z",
       "overallStatus": "operational",
       "overallLabel": "No active Gemini or Vertex AI incidents",
       "summary": "Filtered from the official Google Cloud public incident feed.",
@@ -265,10 +253,10 @@
       "sourceLabel": "Official status API",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-21T16:14:05.408Z",
+      "lastCheckedAt": "2026-12-21T17:10:21.442Z",
       "overallStatus": "operational",
       "overallLabel": "All Systems Operational",
-      "summary": "No active incidents across 24 tracked components.",
+      "summary": "No active incidents across 36 tracked components.",
       "notes": null,
       "components": [
         {
@@ -351,7 +339,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-21T16:14:06.297Z",
+      "lastCheckedAt": "2026-12-21T17:10:22.231Z",
       "overallStatus": "operational",
       "overallLabel": "All systems operational",
       "summary": "Official provider status page reports all systems operational.",
@@ -375,7 +363,7 @@
       "overallStatus": "unknown",
       "overallLabel": "Status unavailable",
       "summary": null,
-      "notes": "HTTP 404 for https://status.deepseek.com/api/v2/summary.json",
+      "notes": "HTTP 404 for https://status.deepseek.com/api/v2/incidents.json",
       "components": [],
       "activeIncidents": [],
       "recentIncidents": []
