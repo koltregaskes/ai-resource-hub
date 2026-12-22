@@ -13,9 +13,17 @@ const panels = tasks.flatMap((task) => modelFilters.map((filter) => ({
   task, filter, ranking: rankTask(task, filter.id),
 })));
 const initial = panels[0];
+const uncoveredTasks = panels
+  .filter(({ filter, ranking }) => filter.id === initial.filter.id && ranking.populated === 0)
+  .map(({ task }) => task.name);
+
+function coverageLabel(task: typeof initial.task, ranking: typeof initial.ranking) {
+  const modelCount = ranking.rankings.length;
+  return `${ranking.populated} of ${task.benchmarks.length} benchmarks with eligible scores · ${modelCount} ${modelCount === 1 ? 'model' : 'models'}`;
+}
 ---
 <BaseLayout title="Which Model? · Objective Task Router — The AI Resource Hub"
-  description="Find AI models for coding, reasoning, factual answers, tool use and vision using objective benchmarks with linked sources and run configurations.">
+  description="Compare AI models by task where eligible benchmark results are available. See source links, run configurations and gaps in coverage.">
   <div id="which-model" class="frontier-page" data-latest={latest.slice(0, 10)}>
     <header class="frontier-intro">
       <div>
@@ -31,7 +39,8 @@ const initial = panels[0];
 
     <section class="frontier-panel router-selection" aria-labelledby="router-task-title">
       <h2 id="router-task-title">What are you working on?</h2>
-      <fieldset class="frontier-toggle router-tasks">
+      {uncoveredTasks.length > 0 && <p id="router-task-gaps">No eligible results yet for {new Intl.ListFormat('en-GB', { type: 'conjunction' }).format(uncoveredTasks)}.</p>}
+      <fieldset class="frontier-toggle router-tasks" aria-describedby={uncoveredTasks.length > 0 ? 'router-task-gaps' : undefined}>
         <legend class="sr-only">Task</legend>
         {tasks.map(({ id, name }, i) => (
           <label><input type="radio" name="router-task" value={id} checked={i === 0} disabled />{name}</label>
@@ -55,7 +64,7 @@ const initial = panels[0];
         <h2 id="router-results-title">{initial.task.name}</h2>
         <p id="router-description">{initial.task.description}</p>
         <p class="router-coverage" id="router-coverage" role="status">
-          {initial.ranking.populated} of {initial.task.benchmarks.length} benchmarks with eligible scores · {initial.ranking.rankings.length} models
+          {coverageLabel(initial.task, initial.ranking)}
         </p>
       </div>
       <div id="router-results"><Results ranking={initial.ranking} /></div>
@@ -81,7 +90,7 @@ const initial = panels[0];
       <template id={`router-${task.id}-${filter.id}`}
         data-task={task.name}
         data-description={task.description}
-        data-coverage={`${ranking.populated} of ${task.benchmarks.length} benchmarks with eligible scores · ${ranking.rankings.length} models`}
+        data-coverage={coverageLabel(task, ranking)}
         data-card={JSON.stringify(ranking.rankings.slice(0, 5).map((entry) => ({
           title: `${scoreLabel(entry.best.result, entry.best.benchmark)} · ${entry.best.benchmark.name}`,
           model: entry.model.name,
