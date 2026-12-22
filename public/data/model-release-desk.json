@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T17:04:27.375Z",
+  "generatedAt": "2026-12-22T20:15:41.535Z",
   "releaseWindowDays": 120,
   "relatedStoryWindowDays": 30,
   "newestVerifiedRelease": "2026-12-11",
@@ -400,6 +400,16 @@
     ],
     "openai": [
       {
+        "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+        "date": "2026-12-22",
+        "url": "https://openai.com/index/chatgpt-financial-services-updates"
+      },
+      {
+        "title": "An update on OpenAI’s approach to safety cases",
+        "date": "2026-12-22",
+        "url": "https://openai.com/index/openai-safety-cases-update"
+      },
+      {
         "title": "Opening an OpenAI Office in Canada",
         "date": "2026-12-22",
         "url": "https://openai.com/index/opening-an-openai-office-in-canada"
@@ -448,16 +458,6 @@
         "title": "How we built Intelligent UI in ChatGPT",
         "date": "2026-12-18",
         "url": "https://openai.com/index/how-we-built-intelligent-ui"
-      },
-      {
-        "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
-        "date": "2026-12-18",
-        "url": "https://openai.com/index/human-oversight-of-ai-research"
-      },
-      {
-        "title": "Introducing GPT-Live-1.2 with full-duplex video",
-        "date": "2026-12-18",
-        "url": "https://openai.com/index/introducing-gpt-live-1-2"
       }
     ],
     "zhipu": [
@@ -619,9 +619,9 @@
           "score": 97.57625476280343,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-8a999b68ce87/leaderboard/overall.json#publication-row.v1%3Aoverall%3Aclaude-opus-5-6%3Af7eccf11f826fa96",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Aclaude-opus-5-6%3Af7eccf11f826fa96",
           "measuredAt": "2026-12-22T08:53:09.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-8a999b68ce87, overall row for Claude Opus 5.6. Date is the last measured match in the row.",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for Claude Opus 5.6. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         },
         {
@@ -745,9 +745,9 @@
           "score": 97.50086779334494,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-8a999b68ce87/leaderboard/overall.json#publication-row.v1%3Aoverall%3Aclaude-sonnet-5-6%3A078dd937fbc15f7e",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Aclaude-sonnet-5-6%3A078dd937fbc15f7e",
           "measuredAt": "2026-12-22T08:56:05.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-8a999b68ce87, overall row for Claude Sonnet 5.6. Date is the last measured match in the row.",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for Claude Sonnet 5.6. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         },
         {
@@ -1008,9 +1008,9 @@
           "score": 75.30921220806175,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-8a999b68ce87/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agemini-helium%3Af5549a422bccd237",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agemini-helium%3Af5549a422bccd237",
           "measuredAt": "2026-12-22T08:51:12.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-8a999b68ce87, overall row for Gemini Helium. Date is the last measured match in the row.",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for Gemini Helium. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         }
       ],
@@ -1101,9 +1101,9 @@
           "score": 43.97279504551818,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-8a999b68ce87/leaderboard/overall.json#publication-row.v1%3Aoverall%3Ameta-muse-glimmer-1-5%3A7efc327468c19205",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Ameta-muse-glimmer-1-5%3A7efc327468c19205",
           "measuredAt": "2026-12-22T08:51:37.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-8a999b68ce87, overall row for Muse Glimmer 1.5. Date is the last measured match in the row.",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for Muse Glimmer 1.5. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         }
       ],
@@ -1194,9 +1194,9 @@
           "score": 68.29138269617835,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-8a999b68ce87/leaderboard/overall.json#publication-row.v1%3Aoverall%3Amistralai-mistral-5-flash%3A11d90d71184d7cf9",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Amistralai-mistral-5-flash%3A11d90d71184d7cf9",
           "measuredAt": "2026-12-22T08:52:16.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-8a999b68ce87, overall row for Mistral 5 Flash. Date is the last measured match in the row.",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for Mistral 5 Flash. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         }
       ],
@@ -1287,9 +1287,9 @@
           "score": 51.862225755670664,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-8a999b68ce87/leaderboard/overall.json#publication-row.v1%3Aoverall%3Amistralai-mistral-5-nano%3Aad10be09f55d4fd3",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Amistralai-mistral-5-nano%3Aad10be09f55d4fd3",
           "measuredAt": "2026-12-22T08:52:34.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-8a999b68ce87, overall row for Mistral 5 Nano. Date is the last measured match in the row.",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for Mistral 5 Nano. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         }
       ],
@@ -1380,9 +1380,9 @@
           "score": 64.72870455239996,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-8a999b68ce87/leaderboard/overall.json#publication-row.v1%3Aoverall%3Adeepseek-deepseek-v4-1-flash-1214%3A2b7b999e485a907e",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Adeepseek-deepseek-v4-1-flash-1214%3A2b7b999e485a907e",
           "measuredAt": "2026-12-22T08:48:36.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-8a999b68ce87, overall row for DeepSeek V4.1 Flash 1214. Date is the last measured match in the row.",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for DeepSeek V4.1 Flash 1214. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         }
       ],
@@ -1521,9 +1521,9 @@
           "score": 94.62737136513461,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-8a999b68ce87/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-6-3-astra%3Aac9b3fe56049a9d3",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-6-3-astra%3Aac9b3fe56049a9d3",
           "measuredAt": "2026-12-22T08:13:07.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-8a999b68ce87, overall row for GPT-6.3 Astra. Date is the last measured match in the row.",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for GPT-6.3 Astra. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         }
       ],
@@ -1671,9 +1671,9 @@
           "score": 58.379118053018836,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-8a999b68ce87/leaderboard/overall.json#publication-row.v1%3Aoverall%3Ameta-muse-ember-1-1%3Ab6d1ad480f2e6a0e",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Ameta-muse-ember-1-1%3Ab6d1ad480f2e6a0e",
           "measuredAt": "2026-12-22T08:55:45.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-8a999b68ce87, overall row for Muse Ember 1.1. Date is the last measured match in the row.",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for Muse Ember 1.1. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         }
       ],
@@ -1985,9 +1985,9 @@
           "score": 61.105630419719574,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-8a999b68ce87/leaderboard/overall.json#publication-row.v1%3Aoverall%3Aminimax-minimax-m4%3A007d212fd2707b3d",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Aminimax-minimax-m4%3A007d212fd2707b3d",
           "measuredAt": "2026-12-22T08:29:29.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-8a999b68ce87, overall row for Minimax M4. Date is the last measured match in the row.",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for Minimax M4. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         }
       ],
@@ -2194,9 +2194,9 @@
           "score": 57.39341124051922,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-8a999b68ce87/leaderboard/overall.json#publication-row.v1%3Aoverall%3Az-ai-glm-5-4%3Ae290e39fa039c205",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Az-ai-glm-5-4%3Ae290e39fa039c205",
           "measuredAt": "2026-12-22T08:29:16.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-8a999b68ce87, overall row for GLM-5.4. Date is the last measured match in the row.",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for GLM-5.4. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         },
         {
@@ -2511,9 +2511,9 @@
           "score": 91.52602702951481,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-8a999b68ce87/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agemini-4-neon%3Ab0fffae9b4a8ef12",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agemini-4-neon%3Ab0fffae9b4a8ef12",
           "measuredAt": "2026-12-22T08:27:21.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-8a999b68ce87, overall row for Gemini 4 Neon. Date is the last measured match in the row.",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for Gemini 4 Neon. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         }
       ],
@@ -2633,9 +2633,9 @@
           "score": 94.15736613287139,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-8a999b68ce87/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-6-2-astra%3Ab492ca9f623a951b",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-6-2-astra%3Ab492ca9f623a951b",
           "measuredAt": "2026-12-22T08:50:28.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-8a999b68ce87, overall row for GPT-6.2 Astra. Date is the last measured match in the row.",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for GPT-6.2 Astra. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         },
         {
@@ -2750,9 +2750,9 @@
           "score": 92.68741885450034,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-8a999b68ce87/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-6-2-astra-pro%3A272b0ef90cfba1d7",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-6-2-astra-pro%3A272b0ef90cfba1d7",
           "measuredAt": "2026-12-22T08:24:31.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-8a999b68ce87, overall row for GPT-6.2 Astra Pro. Date is the last measured match in the row.",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for GPT-6.2 Astra Pro. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         }
       ],
@@ -2884,9 +2884,9 @@
           "score": 92.07328830214749,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-8a999b68ce87/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-6-2-sol%3A63030ed02022bf6c",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-6-2-sol%3A63030ed02022bf6c",
           "measuredAt": "2026-12-22T08:48:55.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-8a999b68ce87, overall row for GPT-6.2 Sol. Date is the last measured match in the row.",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for GPT-6.2 Sol. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         },
         {
@@ -2989,9 +2989,9 @@
           "score": 89.79944454726939,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-8a999b68ce87/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-6-2-sol-pro%3A541d4f795f8a93fd",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-6-2-sol-pro%3A541d4f795f8a93fd",
           "measuredAt": "2026-12-22T08:22:44.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-8a999b68ce87, overall row for GPT-6.2 Sol Pro. Date is the last measured match in the row.",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for GPT-6.2 Sol Pro. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         }
       ],
@@ -3118,9 +3118,9 @@
           "score": 68.502112517771,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-8a999b68ce87/leaderboard/overall.json#publication-row.v1%3Aoverall%3Aqwen-qwen4-max%3A053d5871f6e6ba07",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Aqwen-qwen4-max%3A053d5871f6e6ba07",
           "measuredAt": "2026-12-22T08:50:01.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-8a999b68ce87, overall row for Qwen4 Max. Date is the last measured match in the row.",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for Qwen4 Max. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         },
         {
@@ -3276,9 +3276,9 @@
           "score": 78.26571682197611,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-8a999b68ce87/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agemini-4-hydrogen%3A20fb2be3834f9466",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agemini-4-hydrogen%3A20fb2be3834f9466",
           "measuredAt": "2026-12-22T08:50:18.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-8a999b68ce87, overall row for Gemini 4 Hydrogen. Date is the last measured match in the row.",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for Gemini 4 Hydrogen. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         }
       ],
@@ -3422,9 +3422,9 @@
           "score": 90.13164007615477,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-8a999b68ce87/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agemini-4-carbon%3A403f68321eeaf81c",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agemini-4-carbon%3A403f68321eeaf81c",
           "measuredAt": "2026-12-22T08:50:28.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-8a999b68ce87, overall row for Gemini 4 Carbon. Date is the last measured match in the row.",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for Gemini 4 Carbon. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         }
       ],
@@ -3544,9 +3544,9 @@
           "score": 95.10954008224776,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-8a999b68ce87/leaderboard/overall.json#publication-row.v1%3Aoverall%3Aclaude-fable-5-2%3A0a772f23ef1f4bc1",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Aclaude-fable-5-2%3A0a772f23ef1f4bc1",
           "measuredAt": "2026-12-22T08:50:03.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-8a999b68ce87, overall row for Claude Fable 5.2. Date is the last measured match in the row.",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for Claude Fable 5.2. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         },
         {
@@ -3740,9 +3740,9 @@
           "score": 51.97803561115594,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-8a999b68ce87/leaderboard/overall.json#publication-row.v1%3Aoverall%3Ameta-muse-ember%3Af00ce56478bee283",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Ameta-muse-ember%3Af00ce56478bee283",
           "measuredAt": "2026-12-22T08:19:22.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-8a999b68ce87, overall row for Muse Ember. Date is the last measured match in the row.",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for Muse Ember. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         }
       ],
@@ -4288,9 +4288,9 @@
           "score": 81.9845072197021,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-8a999b68ce87/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-6-1-terra%3Ae0c082ee66056555",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-6-1-terra%3Ae0c082ee66056555",
           "measuredAt": "2026-12-22T08:34:21.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-8a999b68ce87, overall row for GPT-6.1 Terra. Date is the last measured match in the row.",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for GPT-6.1 Terra. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         }
       ],
@@ -4381,9 +4381,9 @@
           "score": 83.1055354186325,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-8a999b68ce87/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-6-1-terra-pro%3A91aad66087f2ffc0",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-6-1-terra-pro%3A91aad66087f2ffc0",
           "measuredAt": "2026-12-22T08:36:21.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-8a999b68ce87, overall row for GPT-6.1 Terra Pro. Date is the last measured match in the row.",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for GPT-6.1 Terra Pro. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         }
       ],
@@ -4486,9 +4486,9 @@
           "score": 78.96660293909825,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-8a999b68ce87/leaderboard/overall.json#publication-row.v1%3Aoverall%3Amoonshotai-kimi-k3-1-pro%3A7e1926695a59c085",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Amoonshotai-kimi-k3-1-pro%3A7e1926695a59c085",
           "measuredAt": "2026-12-22T08:37:23.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-8a999b68ce87, overall row for Kimi K3.1 Pro. Date is the last measured match in the row.",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for Kimi K3.1 Pro. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         }
       ],
@@ -4690,9 +4690,9 @@
           "score": 61.2588095073361,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-8a999b68ce87/leaderboard/overall.json#publication-row.v1%3Aoverall%3Adeepseek-deepseek-v4-1-flash-1017%3A3747681a09283505",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Adeepseek-deepseek-v4-1-flash-1017%3A3747681a09283505",
           "measuredAt": "2026-12-22T08:42:19.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-8a999b68ce87, overall row for DeepSeek V4.1 Flash 1017. Date is the last measured match in the row.",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for DeepSeek V4.1 Flash 1017. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         },
         {
@@ -4888,9 +4888,9 @@
           "score": 55.369082679573516,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-8a999b68ce87/leaderboard/overall.json#publication-row.v1%3Aoverall%3Ameta-muse-spark-open%3A4f3ab81569c32d19",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Ameta-muse-spark-open%3A4f3ab81569c32d19",
           "measuredAt": "2026-12-22T08:15:37.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-8a999b68ce87, overall row for Muse Spark Open. Date is the last measured match in the row.",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for Muse Spark Open. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         }
       ],
@@ -5063,9 +5063,9 @@
           "score": 65.05219396940426,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-8a999b68ce87/leaderboard/overall.json#publication-row.v1%3Aoverall%3Ameta-muse-wonder%3Aea765e58080b368f",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Ameta-muse-wonder%3Aea765e58080b368f",
           "measuredAt": "2026-12-22T07:59:25.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-8a999b68ce87, overall row for Muse Wonder. Date is the last measured match in the row.",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for Muse Wonder. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         }
       ],
@@ -5193,9 +5193,9 @@
           "score": 55.91819227795792,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-8a999b68ce87/leaderboard/overall.json#publication-row.v1%3Aoverall%3Aclaude-haiku-5-5%3A45629d6faf4a5f7c",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Aclaude-haiku-5-5%3A45629d6faf4a5f7c",
           "measuredAt": "2026-12-22T08:43:24.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-8a999b68ce87, overall row for Claude Haiku 5.5. Date is the last measured match in the row.",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for Claude Haiku 5.5. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         },
         {
@@ -5346,9 +5346,9 @@
           "score": 85.1380246767892,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-8a999b68ce87/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-6-1-sol%3Ab9fa7ce2a6486a46",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-6-1-sol%3Ab9fa7ce2a6486a46",
           "measuredAt": "2026-12-22T08:07:34.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-8a999b68ce87, overall row for GPT-6.1 Sol. Date is the last measured match in the row.",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for GPT-6.1 Sol. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         }
       ],
@@ -5439,9 +5439,9 @@
           "score": 83.21347693263967,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-8a999b68ce87/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-6-1-sol-pro%3A0479841842004f5d",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-6-1-sol-pro%3A0479841842004f5d",
           "measuredAt": "2026-12-22T08:49:38.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-8a999b68ce87, overall row for GPT-6.1 Sol Pro. Date is the last measured match in the row.",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for GPT-6.1 Sol Pro. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         }
       ],
@@ -5581,9 +5581,9 @@
           "score": 60.80954318039497,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-8a999b68ce87/leaderboard/overall.json#publication-row.v1%3Aoverall%3Aclaude-sonnet-5-5%3A04e84f957aa330d1",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Aclaude-sonnet-5-5%3A04e84f957aa330d1",
           "measuredAt": "2026-12-22T08:34:10.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-8a999b68ce87, overall row for Claude Sonnet 5.5. Date is the last measured match in the row.",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for Claude Sonnet 5.5. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         }
       ],
@@ -5883,9 +5883,9 @@
           "score": 87.73709637121924,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-8a999b68ce87/leaderboard/overall.json#publication-row.v1%3Aoverall%3Aclaude-opus-5-5%3Af772b77a0fdc4fa0",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Aclaude-opus-5-5%3Af772b77a0fdc4fa0",
           "measuredAt": "2026-12-22T08:25:57.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-8a999b68ce87, overall row for Claude Opus 5.5. Date is the last measured match in the row.",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for Claude Opus 5.5. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         }
       ],
@@ -6025,9 +6025,9 @@
           "score": 47.220980947712654,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-8a999b68ce87/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-6-luna%3Ab49d67e22152b7bb",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-6-luna%3Ab49d67e22152b7bb",
           "measuredAt": "2026-12-22T08:33:42.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-8a999b68ce87, overall row for GPT-6 Luna. Date is the last measured match in the row.",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for GPT-6 Luna. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         }
       ],
@@ -6246,9 +6246,9 @@
           "score": 73.23409853895086,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-8a999b68ce87/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-6-sol%3A232cd52b3fc2d07d",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-6-sol%3A232cd52b3fc2d07d",
           "measuredAt": "2026-12-22T08:18:22.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-8a999b68ce87, overall row for GPT-6 Sol. Date is the last measured match in the row.",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for GPT-6 Sol. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         }
       ],
@@ -6444,9 +6444,9 @@
           "score": 63.9444543662862,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-8a999b68ce87/leaderboard/overall.json#publication-row.v1%3Aoverall%3Ax-ai-grok-4-7%3A3e25446fa18628a3",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Ax-ai-grok-4-7%3A3e25446fa18628a3",
           "measuredAt": "2026-12-22T08:33:48.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-8a999b68ce87, overall row for Grok 4.7. Date is the last measured match in the row.",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for Grok 4.7. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         },
         {
@@ -6585,9 +6585,9 @@
           "score": 53.26236187192527,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-8a999b68ce87/leaderboard/overall.json#publication-row.v1%3Aoverall%3Adeepseek-deepseek-v4-1-flash%3Adebc9fa7834b967a",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Adeepseek-deepseek-v4-1-flash%3Adebc9fa7834b967a",
           "measuredAt": "2026-12-22T08:43:38.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-8a999b68ce87, overall row for DeepSeek V4.1 Flash. Date is the last measured match in the row.",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for DeepSeek V4.1 Flash. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         },
         {
@@ -6734,9 +6734,9 @@
           "score": 88.9898355854455,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-8a999b68ce87/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-6-astra%3Adcbdb4b356ae6277",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-6-astra%3Adcbdb4b356ae6277",
           "measuredAt": "2026-12-22T08:20:29.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-8a999b68ce87, overall row for GPT-6 Astra. Date is the last measured match in the row.",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for GPT-6 Astra. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         },
         {
@@ -6839,9 +6839,9 @@
           "score": 90.53289103899772,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-8a999b68ce87/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-6-astra-pro%3A1873248f116f9628",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-6-astra-pro%3A1873248f116f9628",
           "measuredAt": "2026-12-22T08:53:09.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-8a999b68ce87, overall row for GPT-6 Astra Pro. Date is the last measured match in the row.",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for GPT-6 Astra Pro. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         }
       ],
@@ -6980,9 +6980,9 @@
           "score": 59.24868326536836,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-8a999b68ce87/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agoogle-gemini-3-8-flash%3A5c6e11b89a1a3b4e",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agoogle-gemini-3-8-flash%3A5c6e11b89a1a3b4e",
           "measuredAt": "2026-12-22T08:46:00.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-8a999b68ce87, overall row for Gemini 3.8 Flash. Date is the last measured match in the row.",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for Gemini 3.8 Flash. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         }
       ],
@@ -7096,9 +7096,9 @@
           "score": 57.485829235276015,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-8a999b68ce87/leaderboard/overall.json#publication-row.v1%3Aoverall%3Ameta-muse-spark-1-3%3A252a4ca36a7f9b1f",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Ameta-muse-spark-1-3%3A252a4ca36a7f9b1f",
           "measuredAt": "2026-12-22T08:35:21.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-8a999b68ce87, overall row for Muse Spark 1.3. Date is the last measured match in the row.",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for Muse Spark 1.3. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         },
         {
@@ -7226,9 +7226,9 @@
           "score": 54.207671735381474,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-8a999b68ce87/leaderboard/overall.json#publication-row.v1%3Aoverall%3Aqwen-qwen3-8-max-0902%3Aa35c374153af26e0",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Aqwen-qwen3-8-max-0902%3Aa35c374153af26e0",
           "measuredAt": "2026-12-22T08:09:21.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-8a999b68ce87, overall row for Qwen3.8 Max 0902. Date is the last measured match in the row.",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for Qwen3.8 Max 0902. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         },
         {
@@ -7379,9 +7379,9 @@
           "score": 87.00635368643931,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-8a999b68ce87/leaderboard/overall.json#publication-row.v1%3Aoverall%3Aclaude-fable-5-1%3Acfba103f4a64b242",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Aclaude-fable-5-1%3Acfba103f4a64b242",
           "measuredAt": "2026-12-22T08:46:18.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-8a999b68ce87, overall row for Claude Fable 5.1. Date is the last measured match in the row.",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for Claude Fable 5.1. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         },
         {
@@ -7589,9 +7589,9 @@
           "score": 54.62446398751603,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-8a999b68ce87/leaderboard/overall.json#publication-row.v1%3Aoverall%3Az-ai-glm-5-3-flash%3Ad63b491aff652325",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Az-ai-glm-5-3-flash%3Ad63b491aff652325",
           "measuredAt": "2026-12-22T08:34:28.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-8a999b68ce87, overall row for GLM-5.3 Flash. Date is the last measured match in the row.",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for GLM-5.3 Flash. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         },
         {
@@ -7723,9 +7723,9 @@
           "score": 76.91603195564947,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-8a999b68ce87/leaderboard/overall.json#publication-row.v1%3Aoverall%3Aclaude-opus-5%3A129a32a74685af92",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Aclaude-opus-5%3A129a32a74685af92",
           "measuredAt": "2026-12-22T08:41:15.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-8a999b68ce87, overall row for Claude Opus 5. Date is the last measured match in the row.",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for Claude Opus 5. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         },
         {
@@ -7878,9 +7878,9 @@
           "score": 50.69010274895489,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-8a999b68ce87/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agoogle-gemini-3-6-flash%3A763fe2a867097c3f",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agoogle-gemini-3-6-flash%3A763fe2a867097c3f",
           "measuredAt": "2026-12-22T08:48:36.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-8a999b68ce87, overall row for Gemini 3.6 Flash. Date is the last measured match in the row.",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for Gemini 3.6 Flash. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         }
       ],
@@ -8134,9 +8134,9 @@
           "score": 46.59731527200059,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-8a999b68ce87/leaderboard/overall.json#publication-row.v1%3Aoverall%3Aclaude-sonnet-5%3A5abc14b0e89970da",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Aclaude-sonnet-5%3A5abc14b0e89970da",
           "measuredAt": "2026-12-22T08:46:52.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-8a999b68ce87, overall row for Claude Sonnet 5. Date is the last measured match in the row.",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for Claude Sonnet 5. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         },
         {
@@ -8986,9 +8986,9 @@
           "score": 53.40541874177965,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-8a999b68ce87/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-5-4%3Abc91e486d26b3f6e",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-5-4%3Abc91e486d26b3f6e",
           "measuredAt": "2026-12-22T08:00:38.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-8a999b68ce87, overall row for GPT-5.4. Date is the last measured match in the row.",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for GPT-5.4. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         }
       ],
