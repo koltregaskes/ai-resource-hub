@@ -1,6 +1,6 @@
 # Composite Leaderboard Snapshot
 
-Generated: 22 Dec 2026, 12:28 UTC
+Generated: 22 Dec 2026, 16:35 UTC
 
 This is the repo-readable top slice of the current benchmark-weighted leaderboard used on the website.
 
@@ -20,7 +20,7 @@ This is the repo-readable top slice of the current benchmark-weighted leaderboar
 | 10 | GLM 5.4 | Zhipu AI | 64.9 | 66.2 / 6 | 87% | Reasoning | Unverified | 02 Dec 2026 |
 | 11 | Claude Opus 5.5 | Anthropic | 63.5 | 91.6 / 2 | 27% | Reasoning | $4.00 / $20.00 | 22 Sept 2026 |
 | 12 | GPT-6 Astra | OpenAI | 63.3 | 91.3 / 2 | 27% | Reasoning | Unverified | 04 Sept 2026 |
-| 13 | GPT-6.1 Sol | OpenAI | 61.8 | 89.1 / 2 | 27% | Reasoning | Unverified | 29 Sept 2026 |
+| 13 | GPT-6.1 Sol | OpenAI | 61.7 | 89.1 / 2 | 27% | Reasoning | Unverified | 29 Sept 2026 |
 | 14 | Claude Opus 5 | Anthropic | 58.9 | 85.0 / 2 | 27% | Reasoning | $5.00 / $25.00 | 24 Jul 2026 |
 | 15 | Claude Fable 5 | Anthropic | 54.9 | 79.2 / 2 | 27% | Reasoning | $10.00 / $50.00 | 09 Jun 2026 |
 | 16 | GLM 5.3 | Zhipu AI | 54.6 | 78.8 / 2 | 27% | Reasoning | Unverified | 18 Aug 2026 |

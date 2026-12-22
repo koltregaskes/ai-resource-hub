@@ -1,6 +1,6 @@
 # Refresh Matrix
 
-Generated: 22 Dec 2026, 12:28 UTC
+Generated: 22 Dec 2026, 16:35 UTC
 
 This mirrors the public updates page in a repo-readable format so contributors can see what is automated, what is mixed, and where manual review still exists.
 
@@ -11,10 +11,10 @@ This mirrors the public updates page in a repo-readable format so contributors c
 | AI milestones | Curated updates as research lands | Mixed | Not yet tracked |
 | Regional availability | Manual review with official-source refresh | Mixed | 05 Dec 2026, 23:57 UTC |
 | Models and releases | Hourly automated refresh | Mixed | 19 Nov 2026, 12:00 UTC |
-| Benchmarks and evals | Hourly collection attempts; measurement dates vary | Automated | 21 Dec 2026, 23:14 UTC |
-| Pricing and value | Hourly automated refresh | Automated | 22 Dec 2026, 12:27 UTC |
-| News and release watch | After each central news export | Mixed | 05 Dec 2026, 18:51 UTC |
-| Provider status | Hourly automated refresh | Automated | 22 Dec 2026, 12:28 UTC |
+| Benchmarks and evals | Hourly collection attempts; measurement dates vary | Automated | 22 Dec 2026, 08:56 UTC |
+| Pricing and value | Hourly automated refresh | Automated | 22 Dec 2026, 16:35 UTC |
+| News and release watch | After each central news export | Mixed | 22 Dec 2026, 10:00 UTC |
+| Provider status | Hourly automated refresh | Automated | 22 Dec 2026, 16:35 UTC |
 | Guides and learning | Manual editorial review | Manual | Not yet tracked |
 
 ## AI milestones
@@ -79,7 +79,7 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 - Cadence: Hourly collection attempts; measurement dates vary
 - Automation: Automated
-- Last refreshed: 21 Dec 2026, 23:14 UTC
+- Last refreshed: 22 Dec 2026, 08:56 UTC
 - Category route: `/benchmarks/`
 
 
@@ -92,13 +92,13 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 ### Last Visible Updates
 
-- 21 Dec 2026, 23:14 UTC: Latest dated benchmark result - The date the result was measured. (`/benchmarks/`)
+- 22 Dec 2026, 08:56 UTC: Latest dated benchmark result - The date the result was measured. (`/benchmarks/`)
 
 ## Pricing and value
 
 - Cadence: Hourly automated refresh
 - Automation: Automated
-- Last refreshed: 22 Dec 2026, 12:27 UTC
+- Last refreshed: 22 Dec 2026, 16:35 UTC
 - Category route: `/compare/llm/`
 
 
@@ -110,13 +110,13 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 ### Last Visible Updates
 
-- 22 Dec 2026, 12:27 UTC: OpenRouter pricing refresh - Pulled live routed endpoint pricing and model discovery data. (`/compare/llm/`)
+- 22 Dec 2026, 16:35 UTC: OpenRouter pricing refresh - Pulled live routed endpoint pricing and model discovery data. (`/compare/llm/`)
 
 ## News and release watch
 
 - Cadence: After each central news export
 - Automation: Mixed
-- Last refreshed: 05 Dec 2026, 18:51 UTC
+- Last refreshed: 22 Dec 2026, 10:00 UTC
 - Category route: `/news/`
 
 
@@ -127,15 +127,15 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 ### Last Visible Updates
 
-- 05 Dec 2026, 18:51 UTC: YouTube says it’s cutting off ‘fully AI’ tracks from subscription payouts - TechCrunch AI (Tools) ([source](https://techcrunch.com/2026/12/05/youtube-says-its-cutting-off-fully-ai-tracks-from-subscription-payouts/))
-- 05 Dec 2026, 15:18 UTC: Sakana AI Introduces HilbNets, a Unified Geometric Deep Learning Framework - MarkTechPost (Research) ([source](https://www.marktechpost.com/2026/12/05/sakana-ai-hilbnets-geometric-deep-learning-framework/))
-- 05 Dec 2026, 06:29 UTC: Researchers link blacklisted Zhipu’s AI training to a cloud firm reliant on Nvidia chips - Superpower Daily (Research) ([source](https://superpowerdaily.com/posts/researchers-link-blacklisted-zhipu-s-ai-training-to-a-cloud-firm-reliant-on-nvidia-chips))
+- 22 Dec 2026, 10:00 UTC: AI in science: 5 existential questions, answered - MIT Technology Review AI (Research) ([source](https://www.technologyreview.com/2026/12/22/1151371/ai-science-5-existential-questions-answered/))
+- 21 Dec 2026, 23:05 UTC: Nvidia scandal propels Congress to crack down on chip exports - The Verge AI (Policy) ([source](https://www.theverge.com/policy/1060680/congress-chip-export-controls-nvidia))
+- 21 Dec 2026, 21:55 UTC: Microsoft CEO blasts AI labs for creating a cybersecurity crisis —then cashing in on it - TechCrunch AI (Tools) ([source](https://techcrunch.com/2026/12/21/microsoft-ceo-blasts-ai-labs-for-creating-a-cybersecurity-crises-then-cashing-in-on-it/))
 
 ## Provider status
 
 - Cadence: Hourly automated refresh
 - Automation: Automated
-- Last refreshed: 22 Dec 2026, 12:28 UTC
+- Last refreshed: 22 Dec 2026, 16:35 UTC
 - Category route: `/status/`
 
 
@@ -146,9 +146,9 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 ### Last Visible Updates
 
-- 22 Dec 2026, 12:28 UTC: Fireworks AI - Partial outage ([source](https://status.fireworks.ai))
-- 22 Dec 2026, 12:27 UTC: Anthropic - All Systems Operational ([source](https://status.claude.com))
-- 22 Dec 2026, 12:28 UTC: Cohere - All systems operational ([source](https://status.cohere.io))
+- 22 Dec 2026, 16:35 UTC: Fireworks AI - Partial outage ([source](https://status.fireworks.ai))
+- 22 Dec 2026, 16:35 UTC: Anthropic - All Systems Operational ([source](https://status.claude.com))
+- 22 Dec 2026, 16:35 UTC: Cohere - All systems operational ([source](https://status.cohere.io))
 
 ## Guides and learning
 
