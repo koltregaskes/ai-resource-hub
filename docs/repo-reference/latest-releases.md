@@ -1,6 +1,6 @@
 # Latest Releases Snapshot
 
-Generated: 22 Dec 2026, 11:15 UTC
+Generated: 22 Dec 2026, 12:28 UTC
 
 This is the current release-desk view of the newest tracked launches. It is intended for quick repo-side review before editorial work or data promotion.
 
@@ -11,7 +11,7 @@ This is the current release-desk view of the newest tracked launches. It is inte
 | 21 Dec 2026 | Claude Opus 5.6 | Anthropic | tracking | high | watch only | 2 | 2 | n/a |
 | 21 Dec 2026 | Claude Sonnet 5.6 | Anthropic | tracking | high | watch only | 2 | 2 | n/a |
 | 21 Dec 2026 | GPT-6.2 Cyber | OpenAI | tracking | high | watch only | 0 | 1 | n/a |
-| 18 Dec 2026 | Gemini Helium | Google | tracking | high | watch only | 1 | 0 | n/a |
+| 18 Dec 2026 | Gemini Helium | Google | tracking | high | watch only | 5 | 0 | n/a |
 | 18 Dec 2026 | Muse Glimmer 1.5 | Meta | tracking | high | watch only | 0 | 0 | n/a |
 | 17 Dec 2026 | Mistral 5 Flash | Mistral | tracking | high | watch only | 0 | 0 | n/a |
 | 17 Dec 2026 | Mistral 5 Nano | Mistral | tracking | high | watch only | 0 | 0 | n/a |

@@ -1,5 +1,5 @@
 export const modelReleaseDesk = {
-  "generatedAt": "2026-12-22T11:15:45.561Z",
+  "generatedAt": "2026-12-22T12:28:08.908Z",
   "releaseWindowDays": 120,
   "relatedStoryWindowDays": 30,
   "newestVerifiedRelease": "2026-12-11",
@@ -937,9 +937,9 @@ export const modelReleaseDesk = {
       "pricingUpdated": null,
       "tokenPriceCitation": null,
       "summary": "Gemini Helium is a currently tracked release from Google. Auto-tracked from OpenRouter discovery (google/gemini-helium); awaiting official verification. This is a discovery-only record. It must stay on the watchlist until a model-level primary source confirms it.",
-      "dek": "Google's Gemini Helium is on the release desk with 0 related stories and 1 benchmark signal to review.",
+      "dek": "Google's Gemini Helium is on the release desk with 0 related stories and 5 benchmark signals to review.",
       "whyItMatters": [
-        "There are already 1 benchmark signal(s) attached, so we can compare claims against measured results quickly.",
+        "There are already 5 benchmark signal(s) attached, so we can compare claims against measured results quickly.",
         "This still needs outside coverage gathering, so the editor should expect a source-light draft first."
       ],
       "checklist": [
@@ -968,11 +968,59 @@ export const modelReleaseDesk = {
           "measuredAt": "2026-12-18T00:00:00.000Z",
           "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, Gemini Helium. Date is the published scoring run, which may regrade saved responses.",
           "evidenceState": "verified-row"
+        },
+        {
+          "benchmark_id": "gpqa-diamond",
+          "benchmark_name": "GPQA Diamond",
+          "category": "reasoning",
+          "score": 93.62373737,
+          "scale_max": 100,
+          "source": "Epoch AI",
+          "sourceUrl": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F2xXWrBVNs7hQ9AHubDvMSt.eval",
+          "measuredAt": "2026-12-21T14:01:12.000Z",
+          "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), gpqa_diamond.csv, run 2xXWrBVNs7hQ9AHubDvMSt, gemini-helium_xhigh. Best score across scorers; date is the evaluation start.",
+          "evidenceState": "verified-row"
+        },
+        {
+          "benchmark_id": "frontiermath-tiers-1-3-v2",
+          "benchmark_name": "FrontierMath Tiers 1–3 v2",
+          "category": "reasoning",
+          "score": 88.77192982,
+          "scale_max": 100,
+          "source": "Epoch AI",
+          "sourceUrl": "https://epoch.ai/data/benchmark_data.zip#frontiermath_tiers_1_3_v2.csv/KV7uL4J6xCtWdSt5gs9MpN",
+          "measuredAt": "2026-12-21T14:01:34.000Z",
+          "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), frontiermath_tiers_1_3_v2.csv, run KV7uL4J6xCtWdSt5gs9MpN, gemini-helium_xhigh. Best score across scorers; date is the evaluation start.",
+          "evidenceState": "verified-row"
+        },
+        {
+          "benchmark_id": "frontiermath-tier-4-v2",
+          "benchmark_name": "FrontierMath Tier 4 v2",
+          "category": "reasoning",
+          "score": 87.80487805,
+          "scale_max": 100,
+          "source": "Epoch AI",
+          "sourceUrl": "https://epoch.ai/data/benchmark_data.zip#frontiermath_tier_4_v2.csv/HLRhMCYMkNcR7uhet4imxV",
+          "measuredAt": "2026-12-21T14:01:06.000Z",
+          "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), frontiermath_tier_4_v2.csv, run HLRhMCYMkNcR7uhet4imxV, gemini-helium_xhigh. Best score across scorers; date is the evaluation start.",
+          "evidenceState": "verified-row"
+        },
+        {
+          "benchmark_id": "simpleqa-verified",
+          "benchmark_name": "SimpleQA Verified",
+          "category": "knowledge",
+          "score": 72.7,
+          "scale_max": 100,
+          "source": "Epoch AI",
+          "sourceUrl": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FkMhLupVGjSzXSGmQnomweN.eval",
+          "measuredAt": "2026-12-21T14:01:41.000Z",
+          "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), simpleqa_verified.csv, run kMhLupVGjSzXSGmQnomweN, gemini-helium_xhigh. Best score across scorers; date is the evaluation start.",
+          "evidenceState": "verified-row"
         }
       ],
       "relatedStories": [],
       "draftPath": "editorial/release-drafts/2026-12-22-gemini-helium-release-brief.md",
-      "benchmarkCount": 1,
+      "benchmarkCount": 5,
       "storyCount": 0,
       "sourceCount": 0
     },
