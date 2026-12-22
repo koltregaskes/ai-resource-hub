@@ -607,6 +607,13 @@ const tableLinks = [
     })();
   </script>
 
+  <script is:inline>
+    // Browsers leave a partly visible link where it is on Tab; bring the whole of it into view.
+    document.querySelector('.airh-ticker-window')?.addEventListener('focusin', (event) => {
+      if (event.target.matches('a:focus-visible')) event.target.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    });
+  </script>
+
   <style is:global>
     .airh-home {
       .airh-meta-grid {
