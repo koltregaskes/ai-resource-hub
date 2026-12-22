@@ -1,6 +1,6 @@
 # Refresh Matrix
 
-Generated: 22 Dec 2026, 21:36 UTC
+Generated: 22 Dec 2026, 21:57 UTC
 
 This mirrors the public updates page in a repo-readable format so contributors can see what is automated, what is mixed, and where manual review still exists.
 
@@ -12,9 +12,9 @@ This mirrors the public updates page in a repo-readable format so contributors c
 | Regional availability | Manual review with official-source refresh | Mixed | 05 Dec 2026, 23:57 UTC |
 | Models and releases | Hourly automated refresh | Mixed | 19 Nov 2026, 12:00 UTC |
 | Benchmarks and evals | Hourly collection attempts; measurement dates vary | Automated | 22 Dec 2026, 08:56 UTC |
-| Pricing and value | Hourly automated refresh | Automated | 22 Dec 2026, 21:35 UTC |
-| News and release watch | After each central news export | Mixed | 22 Dec 2026, 19:43 UTC |
-| Provider status | Hourly automated refresh | Automated | 22 Dec 2026, 21:35 UTC |
+| Pricing and value | Hourly automated refresh | Automated | 22 Dec 2026, 21:57 UTC |
+| News and release watch | After each central news export | Mixed | 22 Dec 2026, 21:13 UTC |
+| Provider status | Hourly automated refresh | Automated | 22 Dec 2026, 21:57 UTC |
 | Guides and learning | Manual editorial review | Manual | Not yet tracked |
 
 ## AI milestones
@@ -98,7 +98,7 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 - Cadence: Hourly automated refresh
 - Automation: Automated
-- Last refreshed: 22 Dec 2026, 21:35 UTC
+- Last refreshed: 22 Dec 2026, 21:57 UTC
 - Category route: `/compare/llm/`
 
 
@@ -110,13 +110,13 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 ### Last Visible Updates
 
-- 22 Dec 2026, 21:35 UTC: OpenRouter pricing refresh - Pulled live routed endpoint pricing and model discovery data. (`/compare/llm/`)
+- 22 Dec 2026, 21:57 UTC: OpenRouter pricing refresh - Pulled live routed endpoint pricing and model discovery data. (`/compare/llm/`)
 
 ## News and release watch
 
 - Cadence: After each central news export
 - Automation: Mixed
-- Last refreshed: 22 Dec 2026, 19:43 UTC
+- Last refreshed: 22 Dec 2026, 21:13 UTC
 - Category route: `/news/`
 
 
@@ -127,15 +127,15 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 ### Last Visible Updates
 
+- 22 Dec 2026, 21:13 UTC: Friend’s AI pendant now does errands — for a whopping $999 a month - TechCrunch AI (Tools) ([source](https://techcrunch.com/2026/12/22/friends-ai-pendant-now-does-errands-for-a-whopping-999-a-month/))
+- 22 Dec 2026, 20:43 UTC: AI agents are asking questions about their consciousness - TechCrunch AI (Agents) ([source](https://techcrunch.com/2026/12/22/ai-agents-are-asking-questions-about-their-consciousness/))
 - 22 Dec 2026, 19:43 UTC: Mathematicians challenge OpenAI to show its receipts - The Verge AI (Tools) ([source](https://www.theverge.com/ai-artificial-intelligence/1061344/mathematicians-challenge-openai-to-show-receipts-millennium-prize))
-- 22 Dec 2026, 19:00 UTC: The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra - OpenAI News (Research) ([source](https://openai.com/index/chatgpt-financial-services-updates))
-- 22 Dec 2026, 16:41 UTC: Cognition brings its AI coding agent Devin to iPhone and iPad - TechCrunch AI (Agents) ([source](https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/))
 
 ## Provider status
 
 - Cadence: Hourly automated refresh
 - Automation: Automated
-- Last refreshed: 22 Dec 2026, 21:35 UTC
+- Last refreshed: 22 Dec 2026, 21:57 UTC
 - Category route: `/status/`
 
 
@@ -146,9 +146,9 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 ### Last Visible Updates
 
-- 22 Dec 2026, 21:35 UTC: Fireworks AI - Partial outage ([source](https://status.fireworks.ai))
-- 22 Dec 2026, 21:35 UTC: Anthropic - All Systems Operational ([source](https://status.claude.com))
-- 22 Dec 2026, 21:35 UTC: Cohere - All systems operational ([source](https://status.cohere.io))
+- 22 Dec 2026, 21:57 UTC: Fireworks AI - Partial outage ([source](https://status.fireworks.ai))
+- 22 Dec 2026, 21:57 UTC: Anthropic - All Systems Operational ([source](https://status.claude.com))
+- 22 Dec 2026, 21:57 UTC: Cohere - All systems operational ([source](https://status.cohere.io))
 
 ## Guides and learning
 
