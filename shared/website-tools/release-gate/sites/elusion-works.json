@@ -1,0 +1,16 @@
+{
+  "site_id": "elusion-works",
+  "site_name": "Elusion Works",
+  "repo": "koltregaskes/elusion-works",
+  "live_url": "https://elusionworks.com/",
+  "release_route": "GitHub Pages deploy on push to main (.github/workflows/pages.yml)",
+  "journeys": [
+    { "path": "/", "must_contain": ["Elusion Works"], "min_bytes": 10000 },
+    { "path": "/demos/", "must_contain": ["Demos"] },
+    { "path": "/about/", "must_contain": ["About"] },
+    { "path": "/contact/", "must_contain": ["Contact"] }
+  ],
+  "freshness": [
+    { "name": "orbit census catalogue", "path": "/demos/orbit-census/data/catalog.json", "kind": "json_timestamp", "pointer": "generated", "max_age_hours": 96 }
+  ]
+}

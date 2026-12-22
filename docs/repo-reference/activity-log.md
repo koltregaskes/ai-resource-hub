@@ -1,17 +1,17 @@
 # Recent Activity Snapshot
 
-Generated: 22 Dec 2026, 12:28 UTC
+Generated: 22 Dec 2026, 17:04 UTC
 
 This is the repo-readable mirror of the latest visible site and data activity.
 
 | Date | Category | Title | Detail | Route / source |
 | --- | --- | --- | --- | --- |
-| 22 Dec 2026, 12:27 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
-| 22 Dec 2026, 12:00 UTC | jobs | Jobs market snapshot refreshed | 1,093 open roles across 10 tracked companies. | `/jobs/` |
-| 05 Dec 2026, 18:51 UTC | digest | Published the 2026-12-05 daily digest | 7 stories captured from 4 sources. | `/news/` |
-| 05 Dec 2026, 18:51 UTC | digest | YouTube says it’s cutting off ‘fully AI’ tracks from subscription payouts | TechCrunch AI featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/05/youtube-says-its-cutting-off-fully-ai-tracks-from-subscription-payouts/) |
-| 05 Dec 2026, 15:18 UTC | digest | Sakana AI Introduces HilbNets, a Unified Geometric Deep Learning Framework | MarkTechPost featured in the latest daily brief. | [open](https://www.marktechpost.com/2026/12/05/sakana-ai-hilbnets-geometric-deep-learning-framework/) |
-| 05 Dec 2026, 06:29 UTC | digest | Researchers link blacklisted Zhipu’s AI training to a cloud firm reliant on Nvidia chips | Superpower Daily featured in the latest daily brief. | [open](https://superpowerdaily.com/posts/researchers-link-blacklisted-zhipu-s-ai-training-to-a-cloud-firm-reliant-on-nvidia-chips) |
+| 22 Dec 2026, 17:04 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
+| 22 Dec 2026, 13:33 UTC | digest | Indian nonprofit asks competition regulator to block Muse on WhatsApp unless rival AI assistants are allowed | TechCrunch AI featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/22/indian-nonprofit-asks-competition-regulator-to-block-muse-on-whatsapp-unless-rival-ai-assistants-are-allowed/) |
+| 22 Dec 2026, 13:33 UTC | digest | Published the 2026-12-22 daily digest | 4 stories captured from 4 sources. | `/news/` |
+| 22 Dec 2026, 13:27 UTC | digest | Google admits AI search is making ‘far fewer people’ visit websites | The Verge AI featured in the latest daily brief. | [open](https://www.theverge.com/tech/1060907/google-admits-ai-reducing-search-traffic-websites) |
+| 22 Dec 2026, 10:00 UTC | digest | AI in science: 5 existential questions, answered | MIT Technology Review AI featured in the latest daily brief. | [open](https://www.technologyreview.com/2026/12/22/1151371/ai-science-5-existential-questions-answered/) |
+| 22 Dec 2026, 00:00 UTC | jobs | Jobs market snapshot refreshed | 1,092 open roles across 10 tracked companies. | `/jobs/` |
 | 19 Nov 2026, 12:00 UTC | models | Ideogram 4.6 released | Model from Ideogram. View its catalogue entry. | `/models/ideogram-4.6/` |
 | 14 Nov 2026, 12:00 UTC | blog | An embedding upgrade is an index migration | Explainer · 5 min read. | `/blog/embedding-upgrade-reindex-plan/` |
 | 14 Nov 2026, 12:00 UTC | blog | Find out whether your RAG system found the answer first | Explainer · 5 min read. | `/blog/rag-retrieval-before-answer-quality/` |

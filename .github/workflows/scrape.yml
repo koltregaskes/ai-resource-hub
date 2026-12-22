@@ -100,13 +100,17 @@ jobs:
         run: npm run verify:publish
         timeout-minutes: 1
 
+      - name: Refresh routed AI news feed (fallback when central Mac export is stale)
+        run: node scripts/refresh-routed-feed.mjs || echo "::warning::Routed news feed fallback failed; keeping the existing feed."
+        timeout-minutes: 2
+
       - name: Freeze closed daily editions
         run: npm run snapshot:editions
 
       - name: Check for changes
         id: changes
         run: |
-          git add data/pg-cache data/provider-status.json data/events-source-status.json public/data src/data/model-release-desk.generated.ts src/data/news-pipeline.generated.ts src/data/newsletter-archive src/data/news-archive docs/repo-reference
+          git add data/pg-cache data/provider-status.json data/events-source-status.json public/data src/data/model-release-desk.generated.ts src/data/news-pipeline.generated.ts src/data/newsletter-archive src/data/news-archive src/data/news-feed-latest.json docs/repo-reference
           git diff --cached --quiet || echo "changed=true" >> "$GITHUB_OUTPUT"
 
       - name: Commit updated data
@@ -114,7 +118,7 @@ jobs:
         run: |
           git config user.name "The AI Resource Hub Bot"
           git config user.email "bot@theairesourcehub.com"
-          git add data/pg-cache data/provider-status.json data/events-source-status.json public/data src/data/model-release-desk.generated.ts src/data/news-pipeline.generated.ts src/data/newsletter-archive src/data/news-archive docs/repo-reference
+          git add data/pg-cache data/provider-status.json data/events-source-status.json public/data src/data/model-release-desk.generated.ts src/data/news-pipeline.generated.ts src/data/newsletter-archive src/data/news-archive src/data/news-feed-latest.json docs/repo-reference
           git diff --staged --quiet || git commit -m "chore: update pricing & benchmark data $(date +%Y-%m-%d) [automated]"
           bash scripts/push-generated-data.sh
 
