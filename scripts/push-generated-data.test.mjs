@@ -1,16 +1,41 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, writeFileSync, readFileSync } from 'node:fs';
+import { mkdtempSync, writeFileSync, readFileSync, mkdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
 
 const script = resolve('scripts/push-generated-data.sh');
+
+// Fake `gh` for the gated publish path: answers the api calls
+// publish-via-gate.sh makes and simulates the squash merge with a real
+// `git push origin HEAD:main` inside the fixture remote.
+const FAKE_GH = `#!/usr/bin/env bash
+args="$*"
+case "$args" in
+  *check-runs*)
+    if [ "\${FAKE_GH_GATE:-success}" = "fail" ]; then echo "completed/failure"; else echo "completed/success"; fi
+    exit 0;;
+  *update-branch*) echo "{}"; exit 0;;
+  *".merged"*) git push origin HEAD:main >/dev/null 2>&1; echo "true"; exit 0;;
+  *".mergeable_state"*) echo "clean"; exit 0;;
+  *".head.sha"*) git rev-parse HEAD; exit 0;;
+  *"pulls?head="*) exit 0;;
+  *"-X POST"*) echo "1"; exit 0;;
+esac
+echo "fake gh: unhandled: $args" >&2
+exit 1
+`;
+
 function fixture() {
   const root = mkdtempSync(join(tmpdir(), 'data-push-'));
   const remote = join(root, 'remote.git');
   const writer = join(root, 'writer');
   const peer = join(root, 'peer');
+  const bin = join(root, 'bin');
+  mkdirSync(bin);
+  writeFileSync(join(bin, 'gh'), FAKE_GH);
+  execFileSync('chmod', ['+x', join(bin, 'gh')]);
   const git = (cwd, ...args) => execFileSync('git', args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
   git(root, 'init', '--bare', '--initial-branch=main', remote);
   git(root, 'clone', remote, writer);
@@ -21,9 +46,19 @@ function fixture() {
   git(writer, 'push', 'origin', 'HEAD:main');
   git(root, 'clone', remote, peer);
   identity(peer);
-  const run = () => spawnSync('bash', [script], { cwd: writer, encoding: 'utf8', timeout: 20000 });
+  const env = {
+    ...process.env,
+    PATH: `${bin}:${process.env.PATH}`,
+    GITHUB_REPOSITORY: 'fixture/repo',
+    GITHUB_REPOSITORY_OWNER: 'fixture',
+    GH_TOKEN: 'fixture-token'
+  };
+  const run = (extraEnv = {}) => spawnSync('bash', [script, 'fixture publish', 'generated-data'], {
+    cwd: writer, encoding: 'utf8', timeout: 30000, env: { ...env, ...extraEnv }
+  });
   return { root, remote, writer, peer, git, commit, run };
 }
+
 test('rebases generated data over an unrelated concurrent merge and preserves both', () => {
   const f = fixture();
   f.commit(f.writer, 'data.json', 'generated\n');
@@ -32,7 +67,6 @@ test('rebases generated data over an unrelated concurrent merge and preserves bo
   assert.equal(f.run().status, 0);
   assert.equal(f.git(f.root, '--git-dir=' + f.remote, 'show', 'main:data.json'), 'generated');
   assert.equal(f.git(f.root, '--git-dir=' + f.remote, 'show', 'main:reviewed.txt'), 'reviewed change');
-  assert.equal(f.git(f.writer, 'rev-parse', 'HEAD'), f.git(f.root, '--git-dir=' + f.remote, 'rev-parse', 'main'));
 });
 test('conflicting data fails without overwriting the remote', () => {
   const f = fixture();
@@ -58,14 +92,12 @@ test('an unchanged refresh is a successful no-op', () => {
   assert.equal(f.run().status, 0);
   assert.equal(f.git(f.writer, 'rev-parse', 'HEAD'), before);
 });
-test('a persistent push rejection fails after three attempts', () => {
+test('a failed release gate does not promote', () => {
   const f = fixture();
-  f.git(f.root, '--git-dir=' + f.remote, 'config', 'receive.denyNonFastForwards', 'true');
-  f.git(f.root, '--git-dir=' + f.remote, 'config', 'receive.denyDeletes', 'true');
-  // A bad push URL exercises rejection without contacting any external service.
-  f.git(f.writer, 'remote', 'set-url', '--push', 'origin', join(f.root, 'missing.git'));
-  const result = f.run();
+  f.commit(f.writer, 'data.json', 'generated\n');
+  const before = f.git(f.root, '--git-dir=' + f.remote, 'rev-parse', 'main');
+  const result = f.run({ FAKE_GH_GATE: 'fail' });
   assert.notEqual(result.status, 0);
-  assert.match(result.stderr, /three attempts/);
-  assert.equal((result.stderr.match(/does not appear to be a git repository/g) || []).length, 3);
+  assert.match(result.stderr + result.stdout, /not promoting/);
+  assert.equal(f.git(f.root, '--git-dir=' + f.remote, 'rev-parse', 'main'), before);
 });

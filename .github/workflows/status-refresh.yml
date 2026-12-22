@@ -10,6 +10,7 @@ env:
 
 permissions:
   contents: write
+  pull-requests: write
 
 concurrency:
   group: ai-resource-hub-data-writers-main
@@ -50,4 +51,4 @@ jobs:
           git config user.email "bot@theairesourcehub.com"
           git add data/provider-status.json
           git commit -m "chore: refresh provider status $(date +%Y-%m-%dT%H:%MZ) [automated]"
-          bash scripts/push-generated-data.sh
+          bash scripts/push-generated-data.sh "chore: refresh provider status" provider-status
