@@ -195822,6 +195822,17 @@
     "provider_colour": "#4285f4"
   },
   {
+    "id": 417,
+    "model_id": "gemma-3-4b-it",
+    "input_price": 0.04,
+    "output_price": 0.05,
+    "recorded_at": "2026-12-22 02:47:09",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "Gemma 3 4B",
+    "provider_name": "Google",
+    "provider_colour": "#4285f4"
+  },
+  {
     "id": 3843,
     "model_id": "gemma-3n-e4b-it",
     "input_price": 0.02,
@@ -413382,9 +413393,9 @@
   {
     "id": 346,
     "model_id": "kimi-k2.7-code",
-    "input_price": 0.889,
-    "output_price": 4.3,
-    "recorded_at": "2026-12-22 01:23:39",
+    "input_price": 0.63,
+    "output_price": 3.5,
+    "recorded_at": "2026-12-22 02:47:09",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "Kimi K2.7 Code",
     "provider_name": "Moonshot AI",
