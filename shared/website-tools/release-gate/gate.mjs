@@ -165,10 +165,52 @@ function parseJsonPointer(body, pointer) {
   return node;
 }
 
+// Only real timestamps count. new Date() also turns false, true and null into
+// 1970, which would read as merely stale data and pass with --stale warn.
+const ISO_DATE = /^(\d{4})-(\d{2})-(\d{2})(?:[T ](?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z|[+-]\d{2}:?\d{2})?)?$/;
+const RFC822_DATE = /^(?:(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun), )?\d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{4} \d{2}:\d{2}(?::\d{2})? (?:GMT|UT|UTC|Z|[+-]\d{4}|[ECMP][SD]T)$/;
+const EPOCH_MS_FLOOR = Date.UTC(2000, 0, 1);
+
 function toTime(value) {
-  if (value == null) return NaN;
-  if (typeof value === 'number') return value;
-  return new Date(value).getTime();
+  if (typeof value === 'number') return Number.isFinite(value) && value >= EPOCH_MS_FLOOR ? value : NaN;
+  if (typeof value !== 'string') return NaN;
+  const text = value.trim();
+  const iso = ISO_DATE.exec(text);
+  if (iso) {
+    const [, year, month, day] = iso.map(Number);
+    // Date accepts 30 February and rolls it over; reject days that do not exist.
+    if (new Date(Date.UTC(year, month - 1, day)).getUTCDate() !== day) return NaN;
+  } else if (!RFC822_DATE.test(text)) {
+    return NaN;
+  }
+  return new Date(text).getTime();
+}
+
+// Structural well-formedness: one root, matched tags, no stray markup. A feed
+// cut off part-way can still hold an intact date that readers never reach.
+function isWellFormedXml(body) {
+  const token = /<!--[\s\S]*?-->|<!\[CDATA\[[\s\S]*?\]\]>|<\?[\s\S]*?\?>|<!DOCTYPE[^>\[]*(?:\[[\s\S]*?\])?\s*>|<\/([^\s<>\/]+)\s*>|<([^\s<>\/!?]+)(?:\s+[^\s<>\/=]+\s*=\s*(?:"[^"<]*"|'[^'<]*'))*\s*(\/?)>|[^<]+|</y;
+  const text = body.replace(/^\uFEFF/, '').trim();
+  const open = [];
+  let roots = 0;
+  while (token.lastIndex < text.length) {
+    const match = token.exec(text);
+    if (!match) return false;
+    const [all, closing, opening, selfClosing] = match;
+    if (closing) {
+      if (open.pop() !== closing) return false;
+    } else if (opening) {
+      if (!open.length) roots += 1;
+      if (!selfClosing) open.push(opening);
+      if (/&(?!(?:amp|lt|gt|quot|apos|#\d+|#x[0-9a-fA-F]+);)/.test(all)) return false;
+    } else if (all === '<') {
+      return false;
+    } else if (!all.startsWith('<')) {
+      if (!open.length && all.trim()) return false;
+      if (/&(?!(?:amp|lt|gt|quot|apos|#\d+|#x[0-9a-fA-F]+);)/.test(all)) return false;
+    }
+  }
+  return roots === 1 && open.length === 0;
 }
 
 async function runFreshness(source, probe, now, stale) {
@@ -193,14 +235,16 @@ async function runFreshness(source, probe, now, stale) {
     try { JSON.parse(res.body); } catch { return { name, ok: false, detail: 'not valid JSON' }; }
     const matches = res.body.match(/\d{4}-\d{2}-\d{2}(?:[T ][0-9:.]+Z?)?/g) || [];
     for (const m of matches) {
-      const t = new Date(m.length === 10 ? `${m}T00:00:00Z` : m).getTime();
+      const t = toTime(m.length === 10 ? `${m}T00:00:00Z` : m);
       if (Number.isFinite(t) && t > newest) newest = t;
     }
     seen = matches.length;
   } else if (probe.kind === 'rss') {
-    const matches = res.body.matchAll(/<(pubDate|lastBuildDate|updated|dc:date)>([^<]+)<\/\1>/g);
+    if (!isWellFormedXml(res.body)) return { name, ok: false, detail: 'not well-formed XML' };
+    const live = res.body.replace(/<!--[\s\S]*?-->|<!\[CDATA\[[\s\S]*?\]\]>/g, '');
+    const matches = live.matchAll(/<(pubDate|lastBuildDate|updated|dc:date)>([^<]+)<\/\1>/g);
     for (const [, , date] of matches) {
-      const t = new Date(date.trim()).getTime();
+      const t = toTime(date);
       if (Number.isFinite(t) && t > newest) newest = t;
       seen += 1;
     }

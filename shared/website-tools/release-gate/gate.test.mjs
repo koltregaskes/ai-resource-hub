@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import path from 'node:path';
-import { mkdtemp, writeFile } from 'node:fs/promises';
+import { mkdtemp, readFile, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { runGate } from './gate.mjs';
@@ -96,4 +96,49 @@ test('stale=warn still holds unreadable, missing and future data', async () => {
   for (const body of ['{"generated":', '{}', '{"generated":"2027-06-01T00:00:00Z"}']) {
     assert.equal((await probeOne(probe, body, { stale: 'warn' })).verdict, 'HELD', body);
   }
+});
+
+test('non-timestamps are HELD, not read as merely stale', async () => {
+  const probe = { kind: 'json_timestamp', pointer: 'generated' };
+  for (const value of ['false', 'true', 'null', '0', '1', '[]', '{}', '""', '"0"', '"yesterday"', '"2026-02-30"']) {
+    const report = await probeOne(probe, `{"generated":${value}}`, { stale: 'warn' });
+    assert.equal(report.verdict, 'HELD', value);
+  }
+});
+
+test('supported timestamp types and formats are accepted', async () => {
+  const probe = { kind: 'json_timestamp', pointer: 'generated' };
+  for (const value of [`${NOW - 3_600_000}`, '"2026-12-21"', '"2026-12-21T12:00:00.123+00:00"', '"Mon, 21 Dec 2026 12:00:00 GMT"']) {
+    assert.equal((await probeOne(probe, `{"generated":${value}}`)).verdict, 'PASS', value);
+  }
+});
+
+test('a truncated or malformed feed is HELD despite an intact date', async () => {
+  const date = '<pubDate>Mon, 21 Dec 2026 12:00:00 GMT</pubDate>';
+  for (const body of [
+    `<rss><channel>${date}<item><title>Cut`,
+    `<rss><channel>${date}</channel>`,
+    `<rss><channel>${date}</item></channel></rss>`,
+    `<rss>${date}</rss><rss></rss>`,
+    `<rss>${date}<title>A & B</title></rss>`,
+    `<rss>${date}<!-- unclosed</rss>`,
+  ]) {
+    assert.equal((await probeOne({ kind: 'rss' }, body, { stale: 'warn' })).verdict, 'HELD', body);
+  }
+});
+
+test('a well-formed feed with a declaration, CDATA and attributes passes', async () => {
+  const body = `<?xml version="1.0"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
+    <atom:link href="https://x.invalid/?a=1&amp;b=2" rel="self"/><!-- note -->
+    <title><![CDATA[A & <b>]]></title><pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate></channel></rss>\n`;
+  assert.equal((await probeOne({ kind: 'rss' }, body)).verdict, 'PASS');
+});
+
+test('the production deploy gates before upload and rehearsals cannot publish', async () => {
+  const yml = await readFile(path.join(HERE, '../../../.github/workflows/deploy.yml'), 'utf8');
+  const order = ['article-queue.py copy-public', 'Gate the Pages artifact', 'actions/upload-pages-artifact'].map((s) => yml.indexOf(s));
+  assert.ok(order[0] > 0 && order[0] < order[1] && order[1] < order[2]);
+  assert.match(yml, /skip_gate:\n(.*\n){1,3}\s+default: false/);
+  assert.match(yml, /group: \$\{\{ github\.ref == 'refs\/heads\/main' && inputs\.gate_probe != 'broken' && 'pages'/);
+  assert.match(yml, /\n {2}deploy:\n {4}if: github\.ref == 'refs\/heads\/main' && inputs\.gate_probe != 'broken'/);
 });
