@@ -10,6 +10,7 @@ env:
 
 permissions:
   contents: write
+  actions: write
   pull-requests: write
 
 concurrency:
@@ -46,6 +47,8 @@ jobs:
 
       - name: Commit updated provider status
         if: steps.changes.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "The AI Resource Hub Bot"
           git config user.email "bot@theairesourcehub.com"
