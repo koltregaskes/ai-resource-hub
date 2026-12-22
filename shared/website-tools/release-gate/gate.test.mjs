@@ -106,6 +106,31 @@ test('non-timestamps are HELD, not read as merely stale', async () => {
   }
 });
 
+test('impossible calendar dates are held in JSON and XML even with stale warnings', async () => {
+  for (const date of [
+    '2026-02-30',
+    '2026-04-31T23:59:00-05:00',
+    '30 Feb 2026 12:00:00 GMT',
+    'Sun, 29 Feb 2026 12:00 +0100',
+    '31 Apr 2026 12:00 UTC',
+  ]) {
+    const options = { stale: 'warn' };
+    const json = await probeOne({ kind: 'json_timestamp', pointer: 'generated' }, JSON.stringify({ generated: date }), options);
+    const rss = await probeOne({ kind: 'rss' }, `<rss><channel><pubDate>${date}</pubDate></channel></rss>`, options);
+    assert.equal(json.verdict, 'HELD', date);
+    assert.equal(rss.verdict, 'HELD', date);
+  }
+});
+
+test('valid leap days stay valid when the offset moves the UTC date', async () => {
+  for (const date of ['2024-02-29T23:59:00-05:00', 'Thu, 29 Feb 2024 23:59 -0500']) {
+    const probe = { kind: 'json_timestamp', pointer: 'generated' };
+    const report = await probeOne(probe, JSON.stringify({ generated: date }), { stale: 'warn' });
+    assert.equal(report.verdict, 'PASS', date);
+    assert.match(report.checks[0].detail, /^WARN /);
+  }
+});
+
 test('supported timestamp types and formats are accepted', async () => {
   const probe = { kind: 'json_timestamp', pointer: 'generated' };
   for (const value of [`${NOW - 3_600_000}`, '"2026-12-21"', '"2026-12-21T12:00:00.123+00:00"', '"Mon, 21 Dec 2026 12:00:00 GMT"']) {

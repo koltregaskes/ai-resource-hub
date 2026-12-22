@@ -168,7 +168,8 @@ function parseJsonPointer(body, pointer) {
 // Only real timestamps count. new Date() also turns false, true and null into
 // 1970, which would read as merely stale data and pass with --stale warn.
 const ISO_DATE = /^(\d{4})-(\d{2})-(\d{2})(?:[T ](?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z|[+-]\d{2}:?\d{2})?)?$/;
-const RFC822_DATE = /^(?:(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun), )?\d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{4} \d{2}:\d{2}(?::\d{2})? (?:GMT|UT|UTC|Z|[+-]\d{4}|[ECMP][SD]T)$/;
+const RFC822_DATE = /^(?:(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun), )?(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{4}) \d{2}:\d{2}(?::\d{2})? (?:GMT|UT|UTC|Z|[+-]\d{4}|[ECMP][SD]T)$/;
+const RFC_MONTHS = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
 const EPOCH_MS_FLOOR = Date.UTC(2000, 0, 1);
 
 function toTime(value) {
@@ -176,13 +177,17 @@ function toTime(value) {
   if (typeof value !== 'string') return NaN;
   const text = value.trim();
   const iso = ISO_DATE.exec(text);
-  if (iso) {
-    const [, year, month, day] = iso.map(Number);
-    // Date accepts 30 February and rolls it over; reject days that do not exist.
-    if (new Date(Date.UTC(year, month - 1, day)).getUTCDate() !== day) return NaN;
-  } else if (!RFC822_DATE.test(text)) {
-    return NaN;
-  }
+  const rfc = iso ? null : RFC822_DATE.exec(text);
+  if (!iso && !rfc) return NaN;
+
+  const year = Number(iso ? iso[1] : rfc[3]);
+  const month = iso ? Number(iso[2]) : RFC_MONTHS.indexOf(rfc[2]) + 1;
+  const day = Number(iso ? iso[3] : rfc[1]);
+  // Check the written calendar date before parsing applies the time zone.
+  const calendar = new Date(0);
+  calendar.setUTCFullYear(year, month - 1, day);
+  if (calendar.getUTCMonth() !== month - 1 || calendar.getUTCDate() !== day) return NaN;
+
   return new Date(text).getTime();
 }
 
