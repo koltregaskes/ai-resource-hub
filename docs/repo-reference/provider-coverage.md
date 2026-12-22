@@ -1,34 +1,35 @@
 # Provider Coverage Snapshot
 
-Generated: 09 Dec 2026, 05:08 UTC
+Generated: 22 Dec 2026, 12:28 UTC
 
 This table shows how much of each provider's public model surface is currently represented in the site cache.
 
 | Provider | Active | Tracking | Preview | Latest release | Status page | Docs |
 | --- | --- | --- | --- | --- | --- | --- |
-| OpenAI | 31 | 11 | 0 | GPT-6.2 Astra (17 Nov 2026) | [status](https://status.openai.com) | [docs](https://platform.openai.com/docs/models) |
-| Google | 13 | 14 | 1 | Nano Banana 3 (8 Dec 2026) | [status](https://status.cloud.google.com) | [docs](https://ai.google.dev/gemini-api/docs/models) |
-| Anthropic | 12 | 12 | 1 | Claude Fable 5.2 (9 Nov 2026) | [status](https://status.claude.com) | [docs](https://docs.anthropic.com) |
-| Meta | 6 | 1 | 1 | Muse Ember (9 Nov 2026) | n/a | [docs](https://llama.meta.com/docs) |
+| OpenAI | 28 | 15 | 0 | GPT-6.2 Cyber (21 Dec 2026) | [status](https://status.openai.com) | [docs](https://platform.openai.com/docs/models) |
+| Google | 13 | 14 | 1 | Gemini Helium (18 Dec 2026) | [status](https://status.cloud.google.com) | [docs](https://ai.google.dev/gemini-api/docs/models) |
+| Anthropic | 12 | 12 | 1 | Claude Opus 5.6 (21 Dec 2026) | [status](https://status.claude.com) | [docs](https://docs.anthropic.com) |
+| Meta | 6 | 1 | 1 | Muse Glimmer 1.5 (18 Dec 2026) | n/a | [docs](https://llama.meta.com/docs) |
 | Alibaba | 5 | 8 | 0 | Qwen4 35B A3B (4 Dec 2026) | n/a | [docs](https://help.aliyun.com/zh/model-studio/model-pricing) |
 | Amazon | 4 | 3 | 0 | Amazon Ergo (1 Dec 2026) | [status](https://health.aws.amazon.com) | [docs](https://docs.aws.amazon.com/bedrock) |
 | Cohere | 4 | 1 | 0 | n/a | [status](https://status.cohere.com) | [docs](https://docs.cohere.com) |
 | Black Forest Labs | 4 | 0 | 0 | n/a | n/a | n/a |
+| ByteDance | 4 | 0 | 0 | Seedream 5.5 (9 Nov 2026) | n/a | n/a |
+| ElevenLabs | 4 | 0 | 0 | n/a | [status](https://status.elevenlabs.io) | [docs](https://elevenlabs.io/docs) |
+| Ideogram | 4 | 0 | 0 | Ideogram 4.6 (19 Nov 2026) | n/a | [docs](https://developer.ideogram.ai/docs) |
 | Stability AI | 4 | 0 | 0 | n/a | n/a | [docs](https://platform.stability.ai/docs) |
-| Mistral | 3 | 7 | 0 | Pixtral Large 2502 (20 Nov 2026) | [status](https://status.mistral.ai) | [docs](https://docs.mistral.ai) |
-| DeepSeek | 3 | 2 | 0 | DeepSeek V4.1 Flash 1017 (17 Oct 2026) | [status](https://status.deepseek.com) | [docs](https://api-docs.deepseek.com) |
+| Mistral | 3 | 7 | 0 | Mistral 5 Flash (17 Dec 2026) | [status](https://status.mistral.ai) | [docs](https://docs.mistral.ai) |
+| DeepSeek | 3 | 2 | 0 | DeepSeek V4.1 Flash 1214 (14 Dec 2026) | [status](https://status.deepseek.com) | [docs](https://api-docs.deepseek.com) |
 | Deepgram | 3 | 0 | 0 | n/a | [status](https://status.deepgram.com) | [docs](https://developers.deepgram.com) |
-| ElevenLabs | 3 | 0 | 0 | n/a | [status](https://status.elevenlabs.io) | [docs](https://elevenlabs.io/docs) |
+| Kling AI | 3 | 0 | 0 | Kling 4.0 (15 Oct 2026) | n/a | n/a |
 | Runway | 3 | 0 | 0 | n/a | n/a | [docs](https://docs.runwayml.com) |
+| Suno | 3 | 0 | 0 | n/a | n/a | n/a |
 | Reka | 2 | 1 | 0 | n/a | n/a | n/a |
 | AssemblyAI | 2 | 0 | 0 | n/a | n/a | [docs](https://www.assemblyai.com/docs) |
 | Cartesia | 2 | 0 | 0 | n/a | n/a | [docs](https://docs.cartesia.ai) |
-| Ideogram | 2 | 0 | 0 | n/a | n/a | [docs](https://developer.ideogram.ai/docs) |
-| Kling AI | 2 | 0 | 0 | n/a | n/a | n/a |
 | Luma AI | 2 | 0 | 0 | n/a | n/a | [docs](https://docs.lumalabs.ai) |
 | Midjourney | 2 | 0 | 0 | n/a | [status](https://status.midjourney.com) | n/a |
 | Pika | 2 | 0 | 0 | n/a | n/a | n/a |
-| Suno | 2 | 0 | 0 | n/a | n/a | n/a |
 | Udio | 2 | 0 | 0 | n/a | n/a | n/a |
 | Zhipu AI | 1 | 9 | 0 | GLM 5.4 (23 Nov 2026) | n/a | [docs](https://docs.bigmodel.cn/cn/guide/models/text/glm-5) |
 | Microsoft | 1 | 2 | 0 | n/a | n/a | [docs](https://learn.microsoft.com/azure/ai-foundry/model-inference/concepts/models) |

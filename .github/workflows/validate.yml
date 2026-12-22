@@ -122,6 +122,20 @@ jobs:
       - name: Test Worker in Miniflare (no network, no deploy)
         run: npm test
 
+  waitlist-worker:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22
+
+      - name: Test sign-up and page-count Worker (no network, no deploy)
+        run: node --test workers/waitlist/test/worker.test.mjs
+
   generated-data-push:
     runs-on: ubuntu-latest
     permissions:
