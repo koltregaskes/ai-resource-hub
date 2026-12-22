@@ -414,6 +414,15 @@
     "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), simpleqa_verified.csv, run CgLfiGcNwMPVzxr8GdNUAK, claude-opus-5-5_max. Best score across scorers; date is the evaluation start."
   },
   {
+    "modelId": "claude-opus-5.6",
+    "benchmarkId": "simpleqa-verified",
+    "score": 89.1,
+    "source": "Epoch AI",
+    "sourceUrl": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2Fd5tsuHzE7Gu3UkKXDm6C5f.eval",
+    "measuredAt": "2026-12-21T23:14:58.000Z",
+    "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), simpleqa_verified.csv, run d5tsuHzE7Gu3UkKXDm6C5f, claude-opus-5-6_max. Best score across scorers; date is the evaluation start."
+  },
+  {
     "modelId": "claude-sonnet-4.6",
     "benchmarkId": "gpqa-diamond",
     "score": 78.78787879,
@@ -511,6 +520,15 @@
     "sourceUrl": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FGtJ5yd3ZPQ7HVcm6Q9ssQz.eval",
     "measuredAt": "2026-09-29T15:15:14.000Z",
     "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), simpleqa_verified.csv, run GtJ5yd3ZPQ7HVcm6Q9ssQz, claude-sonnet-5-5_max. Best score across scorers; date is the evaluation start."
+  },
+  {
+    "modelId": "claude-sonnet-5.6",
+    "benchmarkId": "simpleqa-verified",
+    "score": 72.4,
+    "source": "Epoch AI",
+    "sourceUrl": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FPNnhoWpMf4AsU8n93S8T5X.eval",
+    "measuredAt": "2026-12-21T23:14:56.000Z",
+    "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), simpleqa_verified.csv, run PNnhoWpMf4AsU8n93S8T5X, claude-sonnet-5-6_max. Best score across scorers; date is the evaluation start."
   },
   {
     "modelId": "deepseek-r1-0528",
@@ -1159,6 +1177,51 @@
     "sourceUrl": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FoNv3qiZwkezTmFHngNKsne.eval",
     "measuredAt": "2026-11-19T21:24:50.000Z",
     "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), simpleqa_verified.csv, run oNv3qiZwkezTmFHngNKsne, gemini-4-neon_xhigh. Best score across scorers; date is the evaluation start."
+  },
+  {
+    "modelId": "gemini-helium",
+    "benchmarkId": "ebr-bench",
+    "score": 60.95238095,
+    "source": "Epoch AI",
+    "sourceUrl": "https://epoch.ai/data/benchmark_data.zip#ebr_bench.csv/FcH4uF2BrAaJ3KKnDeaSGN",
+    "measuredAt": "2026-12-21T14:01:05.000Z",
+    "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), ebr_bench.csv, run FcH4uF2BrAaJ3KKnDeaSGN, gemini-helium_xhigh. Best score across scorers; date is the evaluation start."
+  },
+  {
+    "modelId": "gemini-helium",
+    "benchmarkId": "frontiermath-tier-4-v2",
+    "score": 87.80487805,
+    "source": "Epoch AI",
+    "sourceUrl": "https://epoch.ai/data/benchmark_data.zip#frontiermath_tier_4_v2.csv/HLRhMCYMkNcR7uhet4imxV",
+    "measuredAt": "2026-12-21T14:01:06.000Z",
+    "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), frontiermath_tier_4_v2.csv, run HLRhMCYMkNcR7uhet4imxV, gemini-helium_xhigh. Best score across scorers; date is the evaluation start."
+  },
+  {
+    "modelId": "gemini-helium",
+    "benchmarkId": "frontiermath-tiers-1-3-v2",
+    "score": 88.77192982,
+    "source": "Epoch AI",
+    "sourceUrl": "https://epoch.ai/data/benchmark_data.zip#frontiermath_tiers_1_3_v2.csv/KV7uL4J6xCtWdSt5gs9MpN",
+    "measuredAt": "2026-12-21T14:01:34.000Z",
+    "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), frontiermath_tiers_1_3_v2.csv, run KV7uL4J6xCtWdSt5gs9MpN, gemini-helium_xhigh. Best score across scorers; date is the evaluation start."
+  },
+  {
+    "modelId": "gemini-helium",
+    "benchmarkId": "gpqa-diamond",
+    "score": 93.62373737,
+    "source": "Epoch AI",
+    "sourceUrl": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F2xXWrBVNs7hQ9AHubDvMSt.eval",
+    "measuredAt": "2026-12-21T14:01:12.000Z",
+    "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), gpqa_diamond.csv, run 2xXWrBVNs7hQ9AHubDvMSt, gemini-helium_xhigh. Best score across scorers; date is the evaluation start."
+  },
+  {
+    "modelId": "gemini-helium",
+    "benchmarkId": "simpleqa-verified",
+    "score": 72.7,
+    "source": "Epoch AI",
+    "sourceUrl": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FkMhLupVGjSzXSGmQnomweN.eval",
+    "measuredAt": "2026-12-21T14:01:41.000Z",
+    "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), simpleqa_verified.csv, run kMhLupVGjSzXSGmQnomweN, gemini-helium_xhigh. Best score across scorers; date is the evaluation start."
   },
   {
     "modelId": "gemma-2-27b-it",
@@ -3591,6 +3654,15 @@
     "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, Claude Opus 5.5. Date is the published scoring run, which may regrade saved responses."
   },
   {
+    "modelId": "claude-opus-5.6",
+    "benchmarkId": "ship-sense",
+    "score": 97.09194903025846,
+    "source": "Ship Sense",
+    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/claude-opus-5-6",
+    "measuredAt": "2026-12-18T00:00:00.000Z",
+    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, Claude Opus 5.6. Date is the published scoring run, which may regrade saved responses."
+  },
+  {
     "modelId": "claude-sonnet-4.5",
     "benchmarkId": "ship-sense",
     "score": 80.05840488784521,
@@ -3625,6 +3697,15 @@
     "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/claude-sonnet-5-5",
     "measuredAt": "2026-12-18T00:00:00.000Z",
     "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, Claude Sonnet 5.5. Date is the published scoring run, which may regrade saved responses."
+  },
+  {
+    "modelId": "claude-sonnet-5.6",
+    "benchmarkId": "ship-sense",
+    "score": 95.33056158431967,
+    "source": "Ship Sense",
+    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/claude-sonnet-5-6",
+    "measuredAt": "2026-12-18T00:00:00.000Z",
+    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, Claude Sonnet 5.6. Date is the published scoring run, which may regrade saved responses."
   },
   {
     "modelId": "deepseek-v4-pro",
