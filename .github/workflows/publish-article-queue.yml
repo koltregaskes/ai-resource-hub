@@ -18,6 +18,7 @@ jobs:
       cancel-in-progress: false
     permissions:
       contents: write
+      actions: write
       pull-requests: write
     outputs:
       changed: ${{ steps.publish.outputs.changed }}

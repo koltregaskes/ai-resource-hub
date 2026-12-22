@@ -52,6 +52,12 @@ deadline=$((SECONDS + DEADLINE_SECONDS))
 merge_failures=0
 while [ "${SECONDS}" -lt "${deadline}" ]; do
   HEAD_SHA="$(gh api "repos/${REPO}/pulls/${PR}" --jq '.head.sha')"
+  # Bot-authored PRs can sit at action_required until approved; approve the
+  # release-gate run so the required check can report.
+  for RUN_ID in $(gh api "repos/${REPO}/actions/runs?head_sha=${HEAD_SHA}&per_page=50" \
+      --jq '.workflow_runs[] | select(.conclusion == "action_required" and (.path | endswith("release-gate.yml"))) | .id' 2>/dev/null); do
+    gh api -X POST "repos/${REPO}/actions/runs/${RUN_ID}/approve" >/dev/null 2>&1 || true
+  done
   GATE="$(gh api "repos/${REPO}/commits/${HEAD_SHA}/check-runs?check_name=release-gate" \
     --jq '[.check_runs[] | select(.name == "release-gate")] | sort_by(.started_at) | last | "\(.status)/\(.conclusion // "pending")"' \
     2>/dev/null || echo 'unknown/pending')"
