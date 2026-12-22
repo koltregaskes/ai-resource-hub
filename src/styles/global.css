@@ -3165,6 +3165,73 @@ a {
   color: #ea580c;
 }
 
+/* Homepage "What's new" strip: no scrollbar; touch, wheel, trackpad and arrow keys still scroll it. */
+.airh-ticker-window {
+  scrollbar-width: none;
+  scroll-padding-inline: 2.5rem;
+}
+
+.airh-ticker-window::-webkit-scrollbar {
+  display: none;
+}
+
+/* Fade the cut-off edge so it reads as "more this way". Lifted on keyboard focus so the outline stays whole. */
+.airh-ticker-window:not(:focus-visible) {
+  mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+}
+
+.airh-ticker-window .airh-ticker-stream {
+  padding-right: 2.5rem;
+}
+
+/* Phones: one whole, wrapped story per swipe, so nothing is cut mid-word. */
+@media (max-width: 760px) {
+  .airh-ticker-inner {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.2rem 0.85rem;
+  }
+
+  .airh-ticker-stamp {
+    justify-self: start;
+  }
+
+  .airh-ticker-inner::after {
+    content: "Swipe \2192" / "";
+    grid-area: 1 / 2;
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+  }
+
+  .airh-ticker-window {
+    grid-column: 1 / -1;
+    scroll-padding-inline: 0;
+    scroll-snap-type: x mandatory;
+  }
+
+  .airh-ticker-window:not(:focus-visible) {
+    mask-image: none;
+  }
+
+  .airh-ticker-window .airh-ticker-stream {
+    display: flex;
+    gap: 1rem;
+    padding-right: 0;
+    white-space: normal;
+  }
+
+  .airh-ticker-item {
+    flex: 0 0 100%;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    row-gap: 0.15rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    scroll-snap-align: start;
+  }
+}
+
 .airh-spreadsheet-wrap {
   width: min(100%, 1440px);
   margin: 0 auto;
