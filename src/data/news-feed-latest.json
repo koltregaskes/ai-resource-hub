@@ -1,9 +1,29 @@
 {
   "site": "AI Resource Hub",
-  "generated": "2026-12-22T20:15:48.941Z",
+  "generated": "2026-12-22T21:36:03.173Z",
   "provenance": "automated-rss-fallback",
-  "article_count": 35,
+  "article_count": 36,
   "articles": [
+    {
+      "title": "Friend’s AI pendant now does errands — for a whopping $999 a month",
+      "url": "https://techcrunch.com/2026/12/22/friends-ai-pendant-now-does-errands-for-a-whopping-999-a-month/",
+      "source": "TechCrunch AI",
+      "summary": "The AI companion is adding web browsing and shopping capabilities, as the startup shifts to a premium subscription model.",
+      "category": "ai_tools",
+      "tags": [],
+      "importance": 0.5,
+      "date": "2026-12-22T21:13:30.000Z"
+    },
+    {
+      "title": "AI agents are asking questions about their consciousness",
+      "url": "https://techcrunch.com/2026/12/22/ai-agents-are-asking-questions-about-their-consciousness/",
+      "source": "TechCrunch AI",
+      "summary": "AI agents are ultimately made up of math and do not have feelings -- but it sure is unsettling when they try to persuade us otherwise.",
+      "category": "ai_tools",
+      "tags": [],
+      "importance": 0.5,
+      "date": "2026-12-22T20:43:51.000Z"
+    },
     {
       "title": "Mathematicians challenge OpenAI to show its receipts",
       "url": "https://www.theverge.com/ai-artificial-intelligence/1061344/mathematicians-challenge-openai-to-show-receipts-millennium-prize",
@@ -343,16 +363,6 @@
       "tags": [],
       "importance": 0.5,
       "date": "2026-12-20T11:59:15.000Z"
-    },
-    {
-      "title": "FAA whistleblower says AI rollout is leaving air traffic controllers ‘confused and frustrated’",
-      "url": "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/",
-      "source": "TechCrunch AI",
-      "summary": "An air traffic controller with the Federal Aviation Administration said the “hasty integration” of an AI tool called the SMART system has left his colleagues “confused and frustrated.”",
-      "category": "ai_tools",
-      "tags": [],
-      "importance": 0.5,
-      "date": "2026-12-19T20:43:28.000Z"
     }
   ]
 }

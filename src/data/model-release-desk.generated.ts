@@ -1,5 +1,5 @@
 export const modelReleaseDesk = {
-  "generatedAt": "2026-12-22T20:15:41.535Z",
+  "generatedAt": "2026-12-22T21:35:55.358Z",
   "releaseWindowDays": 120,
   "relatedStoryWindowDays": 30,
   "newestVerifiedRelease": "2026-12-11",
@@ -1447,7 +1447,7 @@ export const modelReleaseDesk = {
       "pricingUpdated": null,
       "tokenPriceCitation": null,
       "summary": "GPT-6.3 Astra is a currently tracked release from OpenAI. A model-level official source is attached, so this can enter source-first editorial review.",
-      "dek": "OpenAI's GPT-6.3 Astra is on the release desk with 1 related story and 5 benchmark signals to review.",
+      "dek": "OpenAI's GPT-6.3 Astra is on the release desk with 2 related stories and 5 benchmark signals to review.",
       "whyItMatters": [
         "There are already 5 benchmark signal(s) attached, so we can compare claims against measured results quickly.",
         "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
@@ -1529,6 +1529,14 @@ export const modelReleaseDesk = {
       ],
       "relatedStories": [
         {
+          "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+          "url": "https://openai.com/index/chatgpt-financial-services-updates",
+          "source": "OpenAI News",
+          "date": "2026-12-22",
+          "summary": "Explore the new ChatGPT for Financial Services with GPT-6.3 Astra: stronger financial reasoning, improved financial search, company screening tools, and expanded financial data.",
+          "routingTags": []
+        },
+        {
           "title": "Hebbia gets the right answer in 40% fewer steps with GPT-6.3",
           "url": "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra",
           "source": "OpenAI News",
@@ -1539,8 +1547,8 @@ export const modelReleaseDesk = {
       ],
       "draftPath": "editorial/release-drafts/2026-12-11-gpt-6-3-astra-release-brief.md",
       "benchmarkCount": 5,
-      "storyCount": 1,
-      "sourceCount": 2
+      "storyCount": 2,
+      "sourceCount": 3
     },
     {
       "id": "muse-ember-1.1",
