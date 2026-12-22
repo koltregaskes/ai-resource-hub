@@ -1,15 +1,17 @@
 # Recent Activity Snapshot
 
-Generated: 22 Dec 2026, 16:35 UTC
+Generated: 22 Dec 2026, 17:04 UTC
 
 This is the repo-readable mirror of the latest visible site and data activity.
 
 | Date | Category | Title | Detail | Route / source |
 | --- | --- | --- | --- | --- |
-| 22 Dec 2026, 16:35 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
+| 22 Dec 2026, 17:04 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
+| 22 Dec 2026, 13:33 UTC | digest | Indian nonprofit asks competition regulator to block Muse on WhatsApp unless rival AI assistants are allowed | TechCrunch AI featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/22/indian-nonprofit-asks-competition-regulator-to-block-muse-on-whatsapp-unless-rival-ai-assistants-are-allowed/) |
+| 22 Dec 2026, 13:33 UTC | digest | Published the 2026-12-22 daily digest | 4 stories captured from 4 sources. | `/news/` |
+| 22 Dec 2026, 13:27 UTC | digest | Google admits AI search is making ‘far fewer people’ visit websites | The Verge AI featured in the latest daily brief. | [open](https://www.theverge.com/tech/1060907/google-admits-ai-reducing-search-traffic-websites) |
 | 22 Dec 2026, 10:00 UTC | digest | AI in science: 5 existential questions, answered | MIT Technology Review AI featured in the latest daily brief. | [open](https://www.technologyreview.com/2026/12/22/1151371/ai-science-5-existential-questions-answered/) |
-| 22 Dec 2026, 10:00 UTC | digest | Published the 2026-12-22 daily digest | 1 stories captured from 1 sources. | `/news/` |
-| 22 Dec 2026, 00:00 UTC | jobs | Jobs market snapshot refreshed | 1,093 open roles across 10 tracked companies. | `/jobs/` |
+| 22 Dec 2026, 00:00 UTC | jobs | Jobs market snapshot refreshed | 1,092 open roles across 10 tracked companies. | `/jobs/` |
 | 19 Nov 2026, 12:00 UTC | models | Ideogram 4.6 released | Model from Ideogram. View its catalogue entry. | `/models/ideogram-4.6/` |
 | 14 Nov 2026, 12:00 UTC | blog | An embedding upgrade is an index migration | Explainer · 5 min read. | `/blog/embedding-upgrade-reindex-plan/` |
 | 14 Nov 2026, 12:00 UTC | blog | Find out whether your RAG system found the answer first | Explainer · 5 min read. | `/blog/rag-retrieval-before-answer-quality/` |
@@ -24,5 +26,3 @@ This is the repo-readable mirror of the latest visible site and data activity.
 | 02 Apr 2026, 16:33 UTC | data | Google I/O appears in the events watchlist | Tracked as a tech_conference signal date in the hub calendar. | `/events/` |
 | 02 Apr 2026, 16:33 UTC | data | AAAI-26 appears in the events watchlist | Tracked as a conference signal date in the hub calendar. | `/events/` |
 | 02 Apr 2026, 16:33 UTC | data | The State of AI is tracked in the reports index | McKinsey is now part of the recurring reports watchlist. | `/reports/` |
-| 02 Apr 2026, 16:33 UTC | data | AI Index is tracked in the reports index | Stanford HAI is now part of the recurring reports watchlist. | `/reports/` |
-| 24 Feb 2026, 10:00 UTC | site | Shipped specialist leaderboards and provider comparison routes | Added fastest, cheapest, best value, multimodal, context, reasoning, and provider comparison pages. | `/leaderboard/` |

@@ -1,6 +1,6 @@
 # Refresh Matrix
 
-Generated: 22 Dec 2026, 16:35 UTC
+Generated: 22 Dec 2026, 17:04 UTC
 
 This mirrors the public updates page in a repo-readable format so contributors can see what is automated, what is mixed, and where manual review still exists.
 
@@ -12,9 +12,9 @@ This mirrors the public updates page in a repo-readable format so contributors c
 | Regional availability | Manual review with official-source refresh | Mixed | 05 Dec 2026, 23:57 UTC |
 | Models and releases | Hourly automated refresh | Mixed | 19 Nov 2026, 12:00 UTC |
 | Benchmarks and evals | Hourly collection attempts; measurement dates vary | Automated | 22 Dec 2026, 08:56 UTC |
-| Pricing and value | Hourly automated refresh | Automated | 22 Dec 2026, 16:35 UTC |
-| News and release watch | After each central news export | Mixed | 22 Dec 2026, 10:00 UTC |
-| Provider status | Hourly automated refresh | Automated | 22 Dec 2026, 16:35 UTC |
+| Pricing and value | Hourly automated refresh | Automated | 22 Dec 2026, 17:04 UTC |
+| News and release watch | After each central news export | Mixed | 22 Dec 2026, 13:33 UTC |
+| Provider status | Hourly automated refresh | Automated | 22 Dec 2026, 17:04 UTC |
 | Guides and learning | Manual editorial review | Manual | Not yet tracked |
 
 ## AI milestones
@@ -98,7 +98,7 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 - Cadence: Hourly automated refresh
 - Automation: Automated
-- Last refreshed: 22 Dec 2026, 16:35 UTC
+- Last refreshed: 22 Dec 2026, 17:04 UTC
 - Category route: `/compare/llm/`
 
 
@@ -110,13 +110,13 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 ### Last Visible Updates
 
-- 22 Dec 2026, 16:35 UTC: OpenRouter pricing refresh - Pulled live routed endpoint pricing and model discovery data. (`/compare/llm/`)
+- 22 Dec 2026, 17:04 UTC: OpenRouter pricing refresh - Pulled live routed endpoint pricing and model discovery data. (`/compare/llm/`)
 
 ## News and release watch
 
 - Cadence: After each central news export
 - Automation: Mixed
-- Last refreshed: 22 Dec 2026, 10:00 UTC
+- Last refreshed: 22 Dec 2026, 13:33 UTC
 - Category route: `/news/`
 
 
@@ -127,15 +127,15 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 ### Last Visible Updates
 
+- 22 Dec 2026, 13:33 UTC: Indian nonprofit asks competition regulator to block Muse on WhatsApp unless rival AI assistants are allowed - TechCrunch AI (Policy) ([source](https://techcrunch.com/2026/12/22/indian-nonprofit-asks-competition-regulator-to-block-muse-on-whatsapp-unless-rival-ai-assistants-are-allowed/))
+- 22 Dec 2026, 13:27 UTC: Google admits AI search is making ‘far fewer people’ visit websites - The Verge AI (Tools) ([source](https://www.theverge.com/tech/1060907/google-admits-ai-reducing-search-traffic-websites))
 - 22 Dec 2026, 10:00 UTC: AI in science: 5 existential questions, answered - MIT Technology Review AI (Research) ([source](https://www.technologyreview.com/2026/12/22/1151371/ai-science-5-existential-questions-answered/))
-- 21 Dec 2026, 23:05 UTC: Nvidia scandal propels Congress to crack down on chip exports - The Verge AI (Policy) ([source](https://www.theverge.com/policy/1060680/congress-chip-export-controls-nvidia))
-- 21 Dec 2026, 21:55 UTC: Microsoft CEO blasts AI labs for creating a cybersecurity crisis —then cashing in on it - TechCrunch AI (Tools) ([source](https://techcrunch.com/2026/12/21/microsoft-ceo-blasts-ai-labs-for-creating-a-cybersecurity-crises-then-cashing-in-on-it/))
 
 ## Provider status
 
 - Cadence: Hourly automated refresh
 - Automation: Automated
-- Last refreshed: 22 Dec 2026, 16:35 UTC
+- Last refreshed: 22 Dec 2026, 17:04 UTC
 - Category route: `/status/`
 
 
@@ -146,9 +146,9 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 ### Last Visible Updates
 
-- 22 Dec 2026, 16:35 UTC: Fireworks AI - Partial outage ([source](https://status.fireworks.ai))
-- 22 Dec 2026, 16:35 UTC: Anthropic - All Systems Operational ([source](https://status.claude.com))
-- 22 Dec 2026, 16:35 UTC: Cohere - All systems operational ([source](https://status.cohere.io))
+- 22 Dec 2026, 17:04 UTC: Fireworks AI - Partial outage ([source](https://status.fireworks.ai))
+- 22 Dec 2026, 17:04 UTC: Anthropic - All Systems Operational ([source](https://status.claude.com))
+- 22 Dec 2026, 17:04 UTC: Cohere - All systems operational ([source](https://status.cohere.io))
 
 ## Guides and learning
 
