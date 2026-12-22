@@ -37,7 +37,7 @@ const scoredBenchmarks = matrix.benchmarks.filter((benchmark) =>
     </header>
 
     {scoredBenchmarks.length > 0 ? (
-      <BenchmarkTable client:idle />
+      <BenchmarkTable client:load benchmarks={scoredBenchmarks} models={matrix.models} />
     ) : (
       <p class="mb-6 text-sm text-(--color-text-secondary)">No current benchmark scores with verified sources are available. Historical scores are in the archive.</p>
     )}

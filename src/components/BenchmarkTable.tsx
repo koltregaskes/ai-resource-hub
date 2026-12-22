@@ -1,4 +1,4 @@
-import { useEffect, useState, useMemo } from 'react';
+import { useState, useMemo } from 'react';
 
 interface Benchmark {
   id: string;
@@ -21,13 +21,14 @@ interface ModelEntry {
 }
 
 interface Props {
-  benchmarks?: Benchmark[];
-  models?: ModelEntry[];
+  benchmarks: Benchmark[];
+  models: ModelEntry[];
 }
 
 type SortTarget = 'name' | 'provider' | string; // string = benchmark id
 
 const scoreDate = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZone: 'UTC' });
+const MODELS_PER_PAGE = 12;
 
 function formatScore(score: number, benchmarkId: string) {
   return score.toFixed(benchmarkId === 'chatbot-arena-elo' ? 0 : 1);
@@ -41,39 +42,12 @@ function getScoreColour(score: number, min: number, max: number): string {
   return 'var(--color-text-secondary)';
 }
 
-export default function BenchmarkTable({ benchmarks: initialBenchmarks, models: initialModels }: Props) {
-  const [data, setData] = useState<{ benchmarks: Benchmark[]; models: ModelEntry[] } | null>(
-    initialBenchmarks && initialModels ? { benchmarks: initialBenchmarks, models: initialModels } : null,
-  );
-  const [loadFailed, setLoadFailed] = useState(false);
-
-  useEffect(() => {
-    if (data) return;
-    let cancelled = false;
-    fetch(`${import.meta.env.BASE_URL}benchmarks/data.json`)
-      .then((response) => {
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        return response.json();
-      })
-      .then((json) => {
-        if (!cancelled) setData({ benchmarks: json.benchmarks ?? [], models: json.models ?? [] });
-      })
-      .catch(() => {
-        if (!cancelled) setLoadFailed(true);
-      });
-    return () => {
-      cancelled = true;
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
+export default function BenchmarkTable({ benchmarks, models }: Props) {
   const [sortBy, setSortBy] = useState<SortTarget>('name');
   const [sortDir, setSortDir] = useState<'asc' | 'desc'>('asc');
   const [search, setSearch] = useState('');
   const [categoryFilter, setCategoryFilter] = useState<string>('all');
-
-  const benchmarks = data?.benchmarks ?? [];
-  const models = data?.models ?? [];
+  const [pageIndex, setPageIndex] = useState(0);
 
   const categories = useMemo(() => {
     return [...new Set(benchmarks.map((b) => b.category))].sort();
@@ -85,6 +59,7 @@ export default function BenchmarkTable({ benchmarks: initialBenchmarks, models: 
   }, [benchmarks, categoryFilter]);
 
   const handleSort = (target: SortTarget) => {
+    setPageIndex(0);
     if (sortBy === target) {
       setSortDir((d) => (d === 'asc' ? 'desc' : 'asc'));
     } else {
@@ -120,6 +95,9 @@ export default function BenchmarkTable({ benchmarks: initialBenchmarks, models: 
     return result;
   }, [models, search, sortBy, sortDir]);
 
+  const firstModel = pageIndex * MODELS_PER_PAGE;
+  const visibleModels = sortedModels.slice(firstModel, firstModel + MODELS_PER_PAGE);
+
   // Find best score per benchmark for highlighting
   const bestScores = useMemo(() => {
     const bests: Record<string, number> = {};
@@ -134,16 +112,6 @@ export default function BenchmarkTable({ benchmarks: initialBenchmarks, models: 
     }
     return bests;
   }, [filteredBenchmarks, models]);
-
-  if (!data) {
-    return (
-      <div className="airh-landing-card text-sm text-(--color-text-secondary)">
-        {loadFailed
-          ? 'Benchmark scores could not be loaded. Check your connection and reload.'
-          : 'Loading benchmark scores…'}
-      </div>
-    );
-  }
 
   return (
     <div>
@@ -163,13 +131,19 @@ export default function BenchmarkTable({ benchmarks: initialBenchmarks, models: 
             aria-label="Search benchmark models"
             placeholder="Search models..."
             value={search}
-            onChange={(e) => setSearch(e.target.value)}
+            onChange={(e) => {
+              setSearch(e.target.value);
+              setPageIndex(0);
+            }}
             className="w-full pl-10 pr-4 py-2.5 rounded-lg bg-[var(--color-bg-tertiary)] border border-[var(--color-border)] text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:border-[var(--color-accent)] focus:outline-none text-sm"
           />
         </div>
         <select aria-label="Benchmark category"
           value={categoryFilter}
-          onChange={(e) => setCategoryFilter(e.target.value)}
+          onChange={(e) => {
+            setCategoryFilter(e.target.value);
+            setPageIndex(0);
+          }}
           className="px-4 py-2.5 rounded-lg bg-[var(--color-bg-tertiary)] border border-[var(--color-border)] text-[var(--color-text-primary)] text-sm focus:border-[var(--color-accent)] focus:outline-none min-w-[160px]"
         >
           <option value="all">All Categories</option>
@@ -181,16 +155,31 @@ export default function BenchmarkTable({ benchmarks: initialBenchmarks, models: 
         </select>
       </div>
 
-      <div className="text-xs text-[var(--color-text-muted)] mb-3">
-        {sortedModels.length} model{sortedModels.length !== 1 ? 's' : ''} &middot;{' '}
-        {filteredBenchmarks.length} benchmark{filteredBenchmarks.length !== 1 ? 's' : ''}
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs text-(--color-text-secondary)">
+        <p aria-live="polite">
+          {sortedModels.length > MODELS_PER_PAGE && `${firstModel + 1}–${firstModel + visibleModels.length} of `}
+          {sortedModels.length} model{sortedModels.length !== 1 ? 's' : ''} &middot;{' '}
+          {filteredBenchmarks.length} benchmark{filteredBenchmarks.length !== 1 ? 's' : ''}
+        </p>
+        {sortedModels.length > MODELS_PER_PAGE && (
+          <div className="flex gap-2" role="group" aria-label="Benchmark results pages">
+            <button type="button" className="min-h-8 rounded border border-(--color-border) px-3 disabled:opacity-60"
+              disabled={pageIndex === 0} onClick={() => setPageIndex(pageIndex - 1)}>
+              Previous
+            </button>
+            <button type="button" className="min-h-8 rounded border border-(--color-border) px-3 disabled:opacity-60"
+              disabled={firstModel + visibleModels.length === sortedModels.length} onClick={() => setPageIndex(pageIndex + 1)}>
+              Next
+            </button>
+          </div>
+        )}
       </div>
 
       <div className="space-y-2 min-[761px]:hidden">
         <p className="mb-3 text-xs text-(--color-text-secondary)">
           Each model’s top result is selected by its position on the benchmark’s scoring scale.
         </p>
-        {sortedModels.map((model) => {
+        {visibleModels.map((model) => {
           const results = filteredBenchmarks.flatMap((benchmark) => {
             const score = model.scores[benchmark.id];
             const date = model.evidence[benchmark.id]?.measuredAt;
@@ -265,7 +254,7 @@ export default function BenchmarkTable({ benchmarks: initialBenchmarks, models: 
             </tr>
           </thead>
           <tbody>
-            {sortedModels.map((model) => (
+            {visibleModels.map((model) => (
               <tr
                 key={model.id}
                 className="border-b border-[var(--color-border)] last:border-b-0 hover:bg-[var(--color-bg-hover)] transition-colors"
