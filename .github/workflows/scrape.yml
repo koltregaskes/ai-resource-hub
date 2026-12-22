@@ -116,6 +116,8 @@ jobs:
 
       - name: Commit updated data
         if: steps.changes.outputs.changed == 'true' || inputs.force_rebuild == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "The AI Resource Hub Bot"
           git config user.email "bot@theairesourcehub.com"
