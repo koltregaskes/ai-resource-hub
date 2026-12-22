@@ -100,3 +100,10 @@ a.airh-landing-card:focus-visible {
   content-visibility: auto;
   contain-intrinsic-size: auto 9rem;
 }
+
+@media print {
+  .airh-deferred > * {
+    content-visibility: visible;
+    contain-intrinsic-size: none;
+  }
+}
