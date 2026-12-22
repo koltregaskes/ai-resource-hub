@@ -1,20 +1,14 @@
 #!/usr/bin/env bash
+# Publish generated data to main through the release gate.
+#
+# main is protected by a required "release-gate" check, so a direct bot push
+# is rejected (GH006). This delegates to publish-via-gate.sh, which pushes to
+# a bot branch, opens or reuses a pull request, waits for the required check,
+# and squash-merges.
+#
+# Usage: push-generated-data.sh ["<pr title>"] [<branch-slug>]
 set -euo pipefail
 
-# Scheduled writers share a queue, but reviewed PR merges can still advance main.
-# Never force-push or resolve generated-data conflicts automatically.
-if [[ -n "$(git status --porcelain)" ]]; then
-  echo "Refusing to publish with uncommitted changes." >&2
-  exit 1
-fi
-for attempt in 1 2 3; do
-  git fetch --no-tags origin main
-  git rebase origin/main
-  if git push origin HEAD:main; then
-    exit 0
-  fi
-  if [[ "$attempt" == 3 ]]; then
-    echo "Push failed after three attempts; no remote history was overwritten." >&2
-    exit 1
-  fi
-done
+exec bash "$(dirname "$0")/publish-via-gate.sh" \
+  "${1:-chore: publish generated data}" \
+  "${2:-generated-data}"
