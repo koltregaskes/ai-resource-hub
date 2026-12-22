@@ -29,15 +29,18 @@ export function getReviewedCatalogEntries(): CatalogModelEntry[] {
     const entry: CatalogModelEntry = { id: row.id, name: String(fields.name.value), providerId: String(fields.providerId.value), officialUrl: fields.name.sourceUrl,
       notes: 'Vendor field review checked ' + fields.name.checkedAt + '. See the model page for field sources, pricing scope and unverified values.', status: 'tracking' };
     for (const key of ['released', 'contextWindow', 'maxOutput', 'modality', 'openSource', 'apiAvailable', 'status', 'category'] as const) {
-      if (fields[key].verification === 'verified') (entry as unknown as Record<string, unknown>)[key] = fields[key].value;
+      if (fields[key]?.verification === 'verified') (entry as unknown as Record<string, unknown>)[key] = fields[key].value;
+    }
+    if (fields.apiId?.verification === 'verified' && typeof fields.apiId.value === 'string') {
+      entry.aliases = [fields.apiId.value];
     }
     // Conditional, regional, non-USD or multimodal prices cannot be represented
     // honestly by the legacy global USD input/output columns. Keep them in evidence.
-    if (fields.inputPrice.verification === 'verified' && fields.outputPrice.verification === 'verified'
-      && fields.currency.value === 'USD' && fields.pricingUnit.value === 'per 1M tokens'
-      && fields.pricingConditions.value === null) {
+    if (fields.inputPrice?.verification === 'verified' && fields.outputPrice?.verification === 'verified'
+      && fields.currency?.value === 'USD' && fields.pricingUnit?.value === 'per 1M tokens'
+      && fields.pricingConditions?.value === null) {
       entry.officialPricing = { inputPrice: Number(fields.inputPrice.value), outputPrice: Number(fields.outputPrice.value),
-        ...(fields.cachedInputPrice.verification === 'verified' ? { cachedInputPrice: Number(fields.cachedInputPrice.value) } : {}),
+        ...(fields.cachedInputPrice?.verification === 'verified' ? { cachedInputPrice: Number(fields.cachedInputPrice.value) } : {}),
         source: 'Vendor (official, checked ' + fields.inputPrice.checkedAt + ')', sourceUrl: fields.inputPrice.sourceUrl,
         // Hub #2121: freshness is the older of the two dated price checks.
         checkedAt: [fields.inputPrice.checkedAt, fields.outputPrice.checkedAt].sort()[0] };

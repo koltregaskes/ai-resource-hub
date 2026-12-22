@@ -1,16 +1,16 @@
 # Source Registry Snapshot
 
-Document built: 2026-12-09T04:00:12.580Z
+Document built: 2026-12-22T12:28:14.665Z
 
 Sync status: fresh
 
-Last sync attempted: 2026-12-09T04:00:11.677Z
+Last sync attempted: 2026-12-22T12:28:13.603Z
 
-Source edition generated: 2026-12-09T04:00:11.677Z
+Source edition generated: 2026-12-22T12:28:13.603Z
 
-Canonical configuration last verified: 2026-12-09T04:00:11.677Z
+Canonical configuration last verified: 2026-12-22T12:28:13.603Z
 
-Canonical source edition (SHA-256): {"siteFiltersSha256":"bad10f90faa07d54f4ce690f38214e0e06b7b46dbc1710c466d53bc45e7f5768","sourcesSha256":"4299709f06121cfefd781c092a5bc01a1168cb636477b159e5774bd69d38bc8d","estateManifestSha256":"a0aaffd48032be4a810d6152fecef37730130d3b2d1e3d655ede268b63f3b63f"}
+Canonical source edition (SHA-256): {"siteFiltersSha256":"bad10f90faa07d54f4ce690f38214e0e06b7b46dbc1710c466d53bc45e7f5768","sourcesSha256":"3beeccf3a16e9aef10b0755eb8aea0523cf504a0896ffc11e1c1403761eec10f","estateManifestSha256":"a0aaffd48032be4a810d6152fecef37730130d3b2d1e3d655ede268b63f3b63f"}
 
 Verification means the canonical configuration was read; it does not establish collector or whole-pipeline health.
 
@@ -25,7 +25,7 @@ Canonical config:
 
 | Metric | Value |
 | --- | --- |
-| Source edition generated | 09 Dec 2026, 04:00 UTC |
+| Source edition generated | 22 Dec 2026, 12:28 UTC |
 | Configured sources | 14 |
 | AI Resource Hub routed sources | 14 |
 | Automated sources | 14 |
@@ -40,7 +40,7 @@ Canonical config:
 | [Anthropic News](https://www.anthropic.com/news) | anthropic.com | Official lab / provider | Automated public source | Official-first | Kol's Korner, AI Resource Hub, Axy Lusion, Ghost in the Model | Provider Blog, Official Lab | Active |
 | [Ars Technica AI](https://arstechnica.com/tag/artificial-intelligence/) | arstechnica.com | Media / analysis | Automated public source | Cross-check before promotion | Kol's Korner, AI Resource Hub, Axy Lusion, Ghost in the Model | Industry Media, Technical Analysis | Active |
 | [arXiv cs.AI](https://export.arxiv.org/rss/cs.AI) | export.arxiv.org | Research / open source | Automated public source | Cross-check before promotion | Kol's Korner, AI Resource Hub, Axy Lusion, Ghost in the Model | Research Feed, Academic | Active |
-| [arXiv cs.LG](https://export.arxiv.org/rss/cs.LG) | export.arxiv.org | Research / open source | Automated public source | Cross-check before promotion | Kol's Korner, AI Resource Hub, Axy Lusion, Ghost in the Model | Research Feed, Academic | Active |
+| [arXiv cs.LG](https://rss.arxiv.org/rss/cs.LG) | rss.arxiv.org | Research / open source | Automated public source | Cross-check before promotion | Kol's Korner, AI Resource Hub, Axy Lusion, Ghost in the Model | Research Feed, Academic | Active |
 | [Ben's Bites](https://www.bensbites.co/) | bensbites.co | Digest / newsletter | Automated public source | Cross-check before promotion | Kol's Korner, AI Resource Hub, Axy Lusion, Ghost in the Model | Newsletter, Curated Digest | Partial |
 | [Digg AI](https://www.digg.com/ai) | digg.com | Research / open source | Automated public source | Cross-check before promotion | Kol's Korner, AI Resource Hub, Axy Lusion, Ghost in the Model | Industry Media, Curated Digest, Open Source | Active |
 | [Google DeepMind Blog](https://deepmind.google/blog/) | deepmind.google | Official lab / provider | Automated public source | Official-first | Kol's Korner, AI Resource Hub, Axy Lusion, Ghost in the Model | Provider Blog, Research Lab | Active |

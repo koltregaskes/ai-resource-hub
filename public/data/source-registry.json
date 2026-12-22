@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-09T04:00:11.677Z",
+  "generatedAt": "2026-12-22T12:28:13.603Z",
   "provenance": {
-    "sourceVerifiedAt": "2026-12-09T04:00:11.677Z",
+    "sourceVerifiedAt": "2026-12-22T12:28:13.603Z",
     "sourceEdition": {
       "siteFiltersSha256": "bad10f90faa07d54f4ce690f38214e0e06b7b46dbc1710c466d53bc45e7f5768",
-      "sourcesSha256": "4299709f06121cfefd781c092a5bc01a1168cb636477b159e5774bd69d38bc8d",
+      "sourcesSha256": "3beeccf3a16e9aef10b0755eb8aea0523cf504a0896ffc11e1c1403761eec10f",
       "estateManifestSha256": "a0aaffd48032be4a810d6152fecef37730130d3b2d1e3d655ede268b63f3b63f"
     }
   },
@@ -2255,8 +2255,8 @@
       "id": "arxiv-cs-lg",
       "name": "arXiv cs.LG",
       "adapter": "rss",
-      "url": "https://export.arxiv.org/rss/cs.LG",
-      "host": "export.arxiv.org",
+      "url": "https://rss.arxiv.org/rss/cs.LG",
+      "host": "rss.arxiv.org",
       "listingUrl": null,
       "section": "Research & Products",
       "status": "active",
