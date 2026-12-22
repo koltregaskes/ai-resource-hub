@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T23:09:03.618Z",
+  "generatedAt": "2026-12-22T00:47:32.751Z",
   "providers": [
     {
       "id": "fireworks",
@@ -12,7 +12,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-21T23:09:03.611Z",
+      "lastCheckedAt": "2026-12-22T00:47:32.746Z",
       "overallStatus": "major_outage",
       "overallLabel": "Partial outage",
       "summary": "Official provider status page reports: Partial outage.",
@@ -20,15 +20,15 @@
       "components": [],
       "activeIncidents": [
         {
-          "id": "fireworks-feed-0-2026-12-21T22:18:15.000Z",
+          "id": "fireworks-feed-0-2026-12-21T23:52:57.000Z",
           "title": "Service Degradation for Qwen4 Max",
           "status": "reported",
           "impact": "unknown",
-          "startedAt": "2026-12-21T22:18:15.000Z",
-          "updatedAt": "2026-12-21T22:18:15.000Z",
+          "startedAt": "2026-12-21T23:52:57.000Z",
+          "updatedAt": "2026-12-21T23:52:57.000Z",
           "resolvedAt": null,
           "url": "https://status.fireworks.ai//incidents/01MADAY5R10GNGC3P2T03XAAG9",
-          "summary": "Status: Investigating We are seeing impacted performance for Qwen4 Max. We are actively investigating. Affected components Qwen4 Max (Degraded performance)"
+          "summary": "Status: Resolved Performance for Qwen4 Max has recovered and is now operating normally. We will continue to monitor to ensure latency remains stable. Affected components Qwen4 Max..."
         },
         {
           "id": "fireworks-feed-1-2026-12-21T18:33:16.000Z",
@@ -44,15 +44,15 @@
       ],
       "recentIncidents": [
         {
-          "id": "fireworks-feed-0-2026-12-21T22:18:15.000Z",
+          "id": "fireworks-feed-0-2026-12-21T23:52:57.000Z",
           "title": "Service Degradation for Qwen4 Max",
           "status": "reported",
           "impact": "unknown",
-          "startedAt": "2026-12-21T22:18:15.000Z",
-          "updatedAt": "2026-12-21T22:18:15.000Z",
+          "startedAt": "2026-12-21T23:52:57.000Z",
+          "updatedAt": "2026-12-21T23:52:57.000Z",
           "resolvedAt": null,
           "url": "https://status.fireworks.ai//incidents/01MADAY5R10GNGC3P2T03XAAG9",
-          "summary": "Status: Investigating We are seeing impacted performance for Qwen4 Max. We are actively investigating. Affected components Qwen4 Max (Degraded performance)"
+          "summary": "Status: Resolved Performance for Qwen4 Max has recovered and is now operating normally. We will continue to monitor to ensure latency remains stable. Affected components Qwen4 Max..."
         },
         {
           "id": "fireworks-feed-1-2026-12-21T18:33:16.000Z",
@@ -100,7 +100,7 @@
       "sourceLabel": "Official status API",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-21T23:09:02.141Z",
+      "lastCheckedAt": "2026-12-22T00:47:30.911Z",
       "overallStatus": "operational",
       "overallLabel": "All Systems Operational",
       "summary": "No active incidents across 10 tracked components.",
@@ -190,7 +190,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-21T23:09:02.894Z",
+      "lastCheckedAt": "2026-12-22T00:47:31.709Z",
       "overallStatus": "operational",
       "overallLabel": "All systems operational",
       "summary": "Official provider status page reports all systems operational.",
@@ -210,7 +210,7 @@
       "sourceLabel": "Official incident feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-21T23:09:02.354Z",
+      "lastCheckedAt": "2026-12-22T00:47:31.180Z",
       "overallStatus": "operational",
       "overallLabel": "No active Gemini or Vertex AI incidents",
       "summary": "Filtered from the official Google Cloud public incident feed.",
@@ -253,7 +253,7 @@
       "sourceLabel": "Official status API",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-21T23:09:02.168Z",
+      "lastCheckedAt": "2026-12-22T00:47:30.959Z",
       "overallStatus": "operational",
       "overallLabel": "All Systems Operational",
       "summary": "No active incidents across 36 tracked components.",
@@ -339,7 +339,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-21T23:09:02.886Z",
+      "lastCheckedAt": "2026-12-22T00:47:31.836Z",
       "overallStatus": "operational",
       "overallLabel": "All systems operational",
       "summary": "Official provider status page reports all systems operational.",

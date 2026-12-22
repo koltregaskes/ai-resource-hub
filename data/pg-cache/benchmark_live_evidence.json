@@ -3591,6 +3591,15 @@
     "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, Claude Opus 5.5. Date is the published scoring run, which may regrade saved responses."
   },
   {
+    "modelId": "claude-opus-5.6",
+    "benchmarkId": "ship-sense",
+    "score": 97.09194903025846,
+    "source": "Ship Sense",
+    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/claude-opus-5-6",
+    "measuredAt": "2026-12-18T00:00:00.000Z",
+    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, Claude Opus 5.6. Date is the published scoring run, which may regrade saved responses."
+  },
+  {
     "modelId": "claude-sonnet-4.5",
     "benchmarkId": "ship-sense",
     "score": 80.05840488784521,
@@ -3625,6 +3634,15 @@
     "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/claude-sonnet-5-5",
     "measuredAt": "2026-12-18T00:00:00.000Z",
     "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, Claude Sonnet 5.5. Date is the published scoring run, which may regrade saved responses."
+  },
+  {
+    "modelId": "claude-sonnet-5.6",
+    "benchmarkId": "ship-sense",
+    "score": 95.33056158431967,
+    "source": "Ship Sense",
+    "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/claude-sonnet-5-6",
+    "measuredAt": "2026-12-18T00:00:00.000Z",
+    "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, Claude Sonnet 5.6. Date is the published scoring run, which may regrade saved responses."
   },
   {
     "modelId": "deepseek-v4-pro",
