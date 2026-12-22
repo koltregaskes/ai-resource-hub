@@ -1,6 +1,6 @@
 # Refresh Matrix
 
-Generated: 22 Dec 2026, 00:47 UTC
+Generated: 22 Dec 2026, 01:23 UTC
 
 This mirrors the public updates page in a repo-readable format so contributors can see what is automated, what is mixed, and where manual review still exists.
 
@@ -11,10 +11,10 @@ This mirrors the public updates page in a repo-readable format so contributors c
 | AI milestones | Curated updates as research lands | Mixed | Not yet tracked |
 | Regional availability | Manual review with official-source refresh | Mixed | 05 Dec 2026, 23:57 UTC |
 | Models and releases | Hourly automated refresh | Mixed | 19 Nov 2026, 12:00 UTC |
-| Benchmarks and evals | Hourly collection attempts; measurement dates vary | Automated | 18 Dec 2026, 00:00 UTC |
-| Pricing and value | Hourly automated refresh | Automated | 22 Dec 2026, 00:47 UTC |
+| Benchmarks and evals | Hourly collection attempts; measurement dates vary | Automated | 21 Dec 2026, 23:14 UTC |
+| Pricing and value | Hourly automated refresh | Automated | 22 Dec 2026, 01:23 UTC |
 | News and release watch | After each central news export | Mixed | 05 Dec 2026, 18:51 UTC |
-| Provider status | Hourly automated refresh | Automated | 22 Dec 2026, 00:47 UTC |
+| Provider status | Hourly automated refresh | Automated | 22 Dec 2026, 01:23 UTC |
 | Guides and learning | Manual editorial review | Manual | Not yet tracked |
 
 ## AI milestones
@@ -79,7 +79,7 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 - Cadence: Hourly collection attempts; measurement dates vary
 - Automation: Automated
-- Last refreshed: 18 Dec 2026, 00:00 UTC
+- Last refreshed: 21 Dec 2026, 23:14 UTC
 - Category route: `/benchmarks/`
 
 
@@ -92,13 +92,13 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 ### Last Visible Updates
 
-- 18 Dec 2026, 00:00 UTC: Latest dated benchmark result - The date the result was measured. (`/benchmarks/`)
+- 21 Dec 2026, 23:14 UTC: Latest dated benchmark result - The date the result was measured. (`/benchmarks/`)
 
 ## Pricing and value
 
 - Cadence: Hourly automated refresh
 - Automation: Automated
-- Last refreshed: 22 Dec 2026, 00:47 UTC
+- Last refreshed: 22 Dec 2026, 01:23 UTC
 - Category route: `/compare/llm/`
 
 
@@ -110,7 +110,7 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 ### Last Visible Updates
 
-- 22 Dec 2026, 00:47 UTC: OpenRouter pricing refresh - Pulled live routed endpoint pricing and model discovery data. (`/compare/llm/`)
+- 22 Dec 2026, 01:23 UTC: OpenRouter pricing refresh - Pulled live routed endpoint pricing and model discovery data. (`/compare/llm/`)
 
 ## News and release watch
 
@@ -135,7 +135,7 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 - Cadence: Hourly automated refresh
 - Automation: Automated
-- Last refreshed: 22 Dec 2026, 00:47 UTC
+- Last refreshed: 22 Dec 2026, 01:23 UTC
 - Category route: `/status/`
 
 
@@ -146,9 +146,9 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 ### Last Visible Updates
 
-- 22 Dec 2026, 00:47 UTC: Fireworks AI - Partial outage ([source](https://status.fireworks.ai))
-- 22 Dec 2026, 00:47 UTC: Anthropic - All Systems Operational ([source](https://status.claude.com))
-- 22 Dec 2026, 00:47 UTC: Cohere - All systems operational ([source](https://status.cohere.io))
+- 22 Dec 2026, 01:23 UTC: Fireworks AI - Partial outage ([source](https://status.fireworks.ai))
+- 22 Dec 2026, 01:23 UTC: Anthropic - All Systems Operational ([source](https://status.claude.com))
+- 22 Dec 2026, 01:23 UTC: Cohere - All systems operational ([source](https://status.cohere.io))
 
 ## Guides and learning
 

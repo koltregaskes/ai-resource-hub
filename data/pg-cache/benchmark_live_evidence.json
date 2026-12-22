@@ -414,6 +414,15 @@
     "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), simpleqa_verified.csv, run CgLfiGcNwMPVzxr8GdNUAK, claude-opus-5-5_max. Best score across scorers; date is the evaluation start."
   },
   {
+    "modelId": "claude-opus-5.6",
+    "benchmarkId": "simpleqa-verified",
+    "score": 89.1,
+    "source": "Epoch AI",
+    "sourceUrl": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2Fd5tsuHzE7Gu3UkKXDm6C5f.eval",
+    "measuredAt": "2026-12-21T23:14:58.000Z",
+    "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), simpleqa_verified.csv, run d5tsuHzE7Gu3UkKXDm6C5f, claude-opus-5-6_max. Best score across scorers; date is the evaluation start."
+  },
+  {
     "modelId": "claude-sonnet-4.6",
     "benchmarkId": "gpqa-diamond",
     "score": 78.78787879,
@@ -511,6 +520,15 @@
     "sourceUrl": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FGtJ5yd3ZPQ7HVcm6Q9ssQz.eval",
     "measuredAt": "2026-09-29T15:15:14.000Z",
     "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), simpleqa_verified.csv, run GtJ5yd3ZPQ7HVcm6Q9ssQz, claude-sonnet-5-5_max. Best score across scorers; date is the evaluation start."
+  },
+  {
+    "modelId": "claude-sonnet-5.6",
+    "benchmarkId": "simpleqa-verified",
+    "score": 72.4,
+    "source": "Epoch AI",
+    "sourceUrl": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FPNnhoWpMf4AsU8n93S8T5X.eval",
+    "measuredAt": "2026-12-21T23:14:56.000Z",
+    "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), simpleqa_verified.csv, run PNnhoWpMf4AsU8n93S8T5X, claude-sonnet-5-6_max. Best score across scorers; date is the evaluation start."
   },
   {
     "modelId": "deepseek-r1-0528",
