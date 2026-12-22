@@ -14,6 +14,6 @@
   "freshness": [
     { "name": "news pipeline status", "path": "/data/news-pipeline-status.json", "kind": "json_timestamp", "pointer": "sourceGeneratedAt", "max_age_hours": 96 },
     { "name": "model prices", "path": "/data/model-prices-freshness.json", "kind": "json_timestamp", "pointer": "lastSuccessfulRunAt", "max_age_hours": 240 },
-    { "name": "speed probes", "path": "/data/speed-probes.json", "kind": "json_timestamp", "pointer": "generatedAt", "max_age_hours": 96 }
+    { "name": "speed probes", "path": "/data/speed-probes.json", "kind": "json_timestamp", "pointer": "newestMeasuredAt", "max_age_hours": 96 }
   ]
 }

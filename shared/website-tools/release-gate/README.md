@@ -33,6 +33,11 @@ node gate.mjs --site axylusion --base https://axylusion.com/ \
 node gate.mjs --site gametrackdaily --dir dist --report release-gate.json
 ```
 
+`--stale warn` reports data older than its cadence as a warning instead of
+holding. Use it where the gate blocks the deploy itself: holding a release
+because data is old leaves even older data live, and stops the refresh or fix
+that would replace it. Missing, unreadable and future-dated data still hold.
+
 Exit codes: `0` PASS, `2` HELD (a check failed — do not promote), `1` the
 gate itself could not run. The JSON report lists every check and its detail.
 

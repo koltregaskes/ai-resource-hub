@@ -39,7 +39,7 @@ const FAILURE_MARKERS = [
 ];
 
 function parseArgs(argv) {
-  const args = { site: null, base: null, dir: null, report: null };
+  const args = { site: null, base: null, dir: null, report: null, stale: null };
   for (let i = 2; i < argv.length; i += 1) {
     const a = argv[i];
     if (a === '--site') args.site = argv[++i];
@@ -47,6 +47,10 @@ function parseArgs(argv) {
     else if (a === '--dir') args.dir = argv[++i];
     else if (a === '--report') args.report = argv[++i];
     else if (a === '--manifest') args.manifest = argv[++i];
+    else if (a === '--stale') {
+      args.stale = argv[++i];
+      if (!['warn', 'fail'].includes(args.stale)) throw new Error('--stale must be warn or fail');
+    }
     else if (a === '--help' || a === '-h') args.help = true;
     else throw new Error(`unknown argument: ${a}`);
   }
@@ -167,7 +171,7 @@ function toTime(value) {
   return new Date(value).getTime();
 }
 
-async function runFreshness(source, probe, now) {
+async function runFreshness(source, probe, now, stale) {
   const name = `freshness ${probe.name || probe.path}`;
   let res;
   try {
@@ -186,20 +190,20 @@ async function runFreshness(source, probe, now) {
     seen = 1;
   } else if (probe.kind === 'json_dates') {
     // Newest ISO date or datetime found anywhere in the JSON document.
-    const text = res.body;
-    const matches = text.match(/\d{4}-\d{2}-\d{2}(?:[T ][0-9:.]+Z?)?/g) || [];
+    try { JSON.parse(res.body); } catch { return { name, ok: false, detail: 'not valid JSON' }; }
+    const matches = res.body.match(/\d{4}-\d{2}-\d{2}(?:[T ][0-9:.]+Z?)?/g) || [];
     for (const m of matches) {
       const t = new Date(m.length === 10 ? `${m}T00:00:00Z` : m).getTime();
       if (Number.isFinite(t) && t > newest) newest = t;
     }
     seen = matches.length;
   } else if (probe.kind === 'rss') {
-    const matches = res.body.match(/<(?:pubDate|lastBuildDate|updated|dc:date)>([^<]+)</g) || [];
-    for (const m of matches) {
-      const t = new Date(m.replace(/<\/?[^>]+>/g, '')).getTime();
+    const matches = res.body.matchAll(/<(pubDate|lastBuildDate|updated|dc:date)>([^<]+)<\/\1>/g);
+    for (const [, , date] of matches) {
+      const t = new Date(date.trim()).getTime();
       if (Number.isFinite(t) && t > newest) newest = t;
+      seen += 1;
     }
-    seen = matches.length;
   } else {
     return { name, ok: false, detail: `unknown freshness kind "${probe.kind}"` };
   }
@@ -211,21 +215,21 @@ async function runFreshness(source, probe, now) {
   const maxHours = probe.max_age_hours;
   const detail = `newest ${new Date(newest).toISOString()} is ${ageHours.toFixed(1)}h old (max ${maxHours}h)`;
   if (ageHours > maxHours) {
-    if ((probe.severity || 'fail') === 'warn') return { name, ok: true, detail: `WARN ${detail}` };
+    if ((stale || probe.severity || 'fail') === 'warn') return { name, ok: true, detail: `WARN ${detail}` };
     return { name, ok: false, detail };
   }
   if (ageHours < -24) return { name, ok: false, detail: `timestamp ${detail} is in the future` };
   return { name, ok: true, detail };
 }
 
-export async function runGate({ siteId, base, dir, manifest: manifestPath, now = Date.now(), log = () => {} }) {
+export async function runGate({ siteId, base, dir, manifest: manifestPath, stale, now = Date.now(), log = () => {} }) {
   const manifest = await loadManifest(siteId, manifestPath);
   if (!dir && !base) throw new Error('one of --base or --dir is required');
   const source = dir ? { dir: path.resolve(dir) } : { base: base.replace(/\/+$/, '') };
 
   const checks = [];
   for (const j of manifest.journeys || []) checks.push({ fn: checkJourney(source, j), kind: 'journey' });
-  for (const p of manifest.freshness || []) checks.push({ fn: () => runFreshness(source, p, now), kind: 'freshness' });
+  for (const p of manifest.freshness || []) checks.push({ fn: () => runFreshness(source, p, now, stale), kind: 'freshness' });
 
   const results = [];
   // Journeys first (they are the visitor path), then freshness probes.
@@ -251,14 +255,17 @@ export async function runGate({ siteId, base, dir, manifest: manifestPath, now =
 async function main() {
   const args = parseArgs(process.argv);
   if (args.help || (!args.site)) {
-    console.log('usage: node gate.mjs --site <id> --base <url> | --dir <dir> [--report <file>]');
+    console.log('usage: node gate.mjs --site <id> --base <url> | --dir <dir> [--report <file>] [--stale warn|fail]');
     process.exit(args.help ? 0 : 1);
   }
   try {
-    const report = await runGate({ siteId: args.site, base: args.base, dir: args.dir, manifest: args.manifest });
+    const report = await runGate({ siteId: args.site, base: args.base, dir: args.dir, manifest: args.manifest, stale: args.stale });
     const out = JSON.stringify(report, null, 2);
     if (args.report) await (await import('node:fs/promises')).writeFile(args.report, out);
     console.log(out);
+    for (const c of report.checks.filter((r) => r.ok && r.detail.startsWith('WARN '))) {
+      console.log(`::warning title=Release gate::${c.name}: ${c.detail}`);
+    }
     console.log(`\n${report.verdict}: ${report.checks.length - report.failed.length}/${report.checks.length} checks passed for ${args.site}`);
     process.exit(report.verdict === 'PASS' ? 0 : 2);
   } catch (err) {
