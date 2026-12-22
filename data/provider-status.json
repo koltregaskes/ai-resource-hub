@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T11:27:19.015Z",
+  "generatedAt": "2026-12-22T12:28:01.325Z",
   "providers": [
     {
       "id": "fireworks",
@@ -12,7 +12,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-21T11:27:19.010Z",
+      "lastCheckedAt": "2026-12-22T12:28:01.318Z",
       "overallStatus": "major_outage",
       "overallLabel": "Partial outage",
       "summary": "Official provider status page reports: Partial outage.",
@@ -20,31 +20,53 @@
       "components": [],
       "activeIncidents": [
         {
-          "id": "fireworks-feed-0-2026-12-21T01:15:06.000Z",
-          "title": "Service Degradation for GLM 5.3",
-          "status": "reported",
-          "impact": "unknown",
-          "startedAt": "2026-12-21T01:15:06.000Z",
-          "updatedAt": "2026-12-21T01:15:06.000Z",
-          "resolvedAt": null,
-          "url": "https://status.fireworks.ai//incidents/01MAB1D8QDXSA6760EP1DNA9BW",
-          "summary": "Status: Resolved We've resolved the incident and the affected service is now operational."
-        },
-        {
-          "id": "fireworks-feed-1-2026-12-20T15:40:10.000Z",
+          "id": "fireworks-feed-0-2026-12-21T23:52:57.000Z",
           "title": "Service Degradation for Qwen4 Max",
           "status": "reported",
           "impact": "unknown",
-          "startedAt": "2026-12-20T15:40:10.000Z",
-          "updatedAt": "2026-12-20T15:40:10.000Z",
+          "startedAt": "2026-12-21T23:52:57.000Z",
+          "updatedAt": "2026-12-21T23:52:57.000Z",
           "resolvedAt": null,
-          "url": "https://status.fireworks.ai//incidents/01MAA1PVWKKVG451NRSNAXHRKB",
+          "url": "https://status.fireworks.ai//incidents/01MADAY5R10GNGC3P2T03XAAG9",
+          "summary": "Status: Resolved Performance for Qwen4 Max has recovered and is now operating normally. We will continue to monitor to ensure latency remains stable. Affected components Qwen4 Max..."
+        },
+        {
+          "id": "fireworks-feed-1-2026-12-21T18:33:16.000Z",
+          "title": "Service Degradation for Kimi K3",
+          "status": "reported",
+          "impact": "unknown",
+          "startedAt": "2026-12-21T18:33:16.000Z",
+          "updatedAt": "2026-12-21T18:33:16.000Z",
+          "resolvedAt": null,
+          "url": "https://status.fireworks.ai//incidents/01MACY0BCF2MS2MSG8RHGYMVEY",
           "summary": "Status: Resolved We've resolved the incident and the affected service is now operational."
         }
       ],
       "recentIncidents": [
         {
-          "id": "fireworks-feed-0-2026-12-21T01:15:06.000Z",
+          "id": "fireworks-feed-0-2026-12-21T23:52:57.000Z",
+          "title": "Service Degradation for Qwen4 Max",
+          "status": "reported",
+          "impact": "unknown",
+          "startedAt": "2026-12-21T23:52:57.000Z",
+          "updatedAt": "2026-12-21T23:52:57.000Z",
+          "resolvedAt": null,
+          "url": "https://status.fireworks.ai//incidents/01MADAY5R10GNGC3P2T03XAAG9",
+          "summary": "Status: Resolved Performance for Qwen4 Max has recovered and is now operating normally. We will continue to monitor to ensure latency remains stable. Affected components Qwen4 Max..."
+        },
+        {
+          "id": "fireworks-feed-1-2026-12-21T18:33:16.000Z",
+          "title": "Service Degradation for Kimi K3",
+          "status": "reported",
+          "impact": "unknown",
+          "startedAt": "2026-12-21T18:33:16.000Z",
+          "updatedAt": "2026-12-21T18:33:16.000Z",
+          "resolvedAt": null,
+          "url": "https://status.fireworks.ai//incidents/01MACY0BCF2MS2MSG8RHGYMVEY",
+          "summary": "Status: Resolved We've resolved the incident and the affected service is now operational."
+        },
+        {
+          "id": "fireworks-feed-2-2026-12-21T01:15:06.000Z",
           "title": "Service Degradation for GLM 5.3",
           "status": "reported",
           "impact": "unknown",
@@ -55,7 +77,7 @@
           "summary": "Status: Resolved We've resolved the incident and the affected service is now operational."
         },
         {
-          "id": "fireworks-feed-1-2026-12-20T15:40:10.000Z",
+          "id": "fireworks-feed-3-2026-12-20T15:40:10.000Z",
           "title": "Service Degradation for Qwen4 Max",
           "status": "reported",
           "impact": "unknown",
@@ -63,28 +85,6 @@
           "updatedAt": "2026-12-20T15:40:10.000Z",
           "resolvedAt": null,
           "url": "https://status.fireworks.ai//incidents/01MAA1PVWKKVG451NRSNAXHRKB",
-          "summary": "Status: Resolved We've resolved the incident and the affected service is now operational."
-        },
-        {
-          "id": "fireworks-feed-2-2026-12-20T08:02:05.000Z",
-          "title": "Service Degradation for Qwen4 Max",
-          "status": "reported",
-          "impact": "unknown",
-          "startedAt": "2026-12-20T08:02:05.000Z",
-          "updatedAt": "2026-12-20T08:02:05.000Z",
-          "resolvedAt": null,
-          "url": "https://status.fireworks.ai//incidents/01MA96H39XT9JFW8TNS6Y603G1",
-          "summary": "Status: Resolved We've resolved the incident and the affected service is now operational."
-        },
-        {
-          "id": "fireworks-feed-3-2026-12-20T05:57:16.000Z",
-          "title": "Service Degradation for Qwen4 Max",
-          "status": "reported",
-          "impact": "unknown",
-          "startedAt": "2026-12-20T05:57:16.000Z",
-          "updatedAt": "2026-12-20T05:57:16.000Z",
-          "resolvedAt": null,
-          "url": "https://status.fireworks.ai//incidents/01MA909HFXQHGDVH6CKSBJTRX7",
           "summary": "Status: Resolved We've resolved the incident and the affected service is now operational."
         }
       ]
@@ -100,15 +100,15 @@
       "sourceLabel": "Official status API",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-21T11:27:17.077Z",
-      "overallStatus": "degraded",
-      "overallLabel": "Partially Degraded Service",
-      "summary": "1 active incident across 10 tracked components.",
+      "lastCheckedAt": "2026-12-22T12:27:59.470Z",
+      "overallStatus": "operational",
+      "overallLabel": "All Systems Operational",
+      "summary": "No active incidents across 10 tracked components.",
       "notes": null,
       "components": [
         {
           "name": "claude.ai",
-          "status": "degraded_performance"
+          "status": "operational"
         },
         {
           "name": "Claude Platform on AWS",
@@ -131,30 +131,18 @@
           "status": "operational"
         }
       ],
-      "activeIncidents": [
-        {
-          "id": "km1ylh66ddcx",
-          "title": "Some users unable to sign in with Apple on the Claude iOS app",
-          "status": "investigating",
-          "impact": "minor",
-          "startedAt": "2026-12-19T17:55:43.013Z",
-          "updatedAt": "2026-12-20T04:11:30.598Z",
-          "resolvedAt": null,
-          "url": "https://stspg.io/l42xrw8rf59h",
-          "summary": "Some attempts to sign in with Apple in the Claude iOS app are still failing, and trying again often works. We are continuing to investigate. We will post an update when this chang..."
-        }
-      ],
+      "activeIncidents": [],
       "recentIncidents": [
         {
           "id": "km1ylh66ddcx",
           "title": "Some users unable to sign in with Apple on the Claude iOS app",
-          "status": "investigating",
+          "status": "resolved",
           "impact": "minor",
           "startedAt": "2026-12-19T17:55:43.013Z",
-          "updatedAt": "2026-12-20T04:11:30.598Z",
-          "resolvedAt": null,
+          "updatedAt": "2026-12-21T16:37:47.821Z",
+          "resolvedAt": "2026-12-21T16:37:47.783Z",
           "url": "https://stspg.io/l42xrw8rf59h",
-          "summary": "Some attempts to sign in with Apple in the Claude iOS app are still failing, and trying again often works. We are continuing to investigate. We will post an update when this chang..."
+          "summary": "The issue affecting Sign in with Apple on the Claude iOS app has been resolved. Impact occurred from 07:17 PT / 15:17 UTC on December 18 to 07:50 PT / 15:50 UTC on December 21."
         },
         {
           "id": "2bh29nlrjdcv",
@@ -202,7 +190,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-21T11:27:17.991Z",
+      "lastCheckedAt": "2026-12-22T12:28:00.284Z",
       "overallStatus": "operational",
       "overallLabel": "All systems operational",
       "summary": "Official provider status page reports all systems operational.",
@@ -222,7 +210,7 @@
       "sourceLabel": "Official incident feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-21T11:27:17.530Z",
+      "lastCheckedAt": "2026-12-22T12:27:59.677Z",
       "overallStatus": "operational",
       "overallLabel": "No active Gemini or Vertex AI incidents",
       "summary": "Filtered from the official Google Cloud public incident feed.",
@@ -265,10 +253,10 @@
       "sourceLabel": "Official status API",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-21T11:27:17.021Z",
+      "lastCheckedAt": "2026-12-22T12:27:59.497Z",
       "overallStatus": "operational",
       "overallLabel": "All Systems Operational",
-      "summary": "No active incidents across 24 tracked components.",
+      "summary": "No active incidents across 36 tracked components.",
       "notes": null,
       "components": [
         {
@@ -351,7 +339,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-21T11:27:18.126Z",
+      "lastCheckedAt": "2026-12-22T12:28:00.299Z",
       "overallStatus": "operational",
       "overallLabel": "All systems operational",
       "summary": "Official provider status page reports all systems operational.",
