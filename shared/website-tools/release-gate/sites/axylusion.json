@@ -1,0 +1,17 @@
+{
+  "site_id": "axylusion",
+  "site_name": "Axy Lusion",
+  "repo": "koltregaskes/axylusion",
+  "live_url": "https://axylusion.com/",
+  "release_route": "GitHub Pages deploy on push to main (.github/workflows/pages.yml, allowlisted build)",
+  "journeys": [
+    { "path": "/", "must_contain": ["Axy Lusion"], "min_bytes": 10000 },
+    { "path": "/gallery.html", "must_contain": ["Gallery"] },
+    { "path": "/news.html", "must_contain": ["News"] },
+    { "path": "/store.html", "must_contain": ["Store"] },
+    { "path": "/about.html", "must_contain": ["About"] }
+  ],
+  "freshness": [
+    { "name": "news digest index", "path": "/news-digests/index.json", "kind": "json_dates", "max_age_hours": 120 }
+  ]
+}
