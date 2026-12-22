@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T10:23:32.483Z",
+  "generatedAt": "2026-12-22T11:15:32.671Z",
   "newestMeasuredAt": "2026-12-22T09:00:22.000Z",
   "status": "live",
   "source": "llm-bench (OpenRouter)",
@@ -43,14 +43,6 @@
       "ttft": 1006,
       "sourceUrl": "https://github.com/Jwrede/llm-bench-data/blob/main/data/2026-12/2026-12-22.jsonl#L114",
       "measuredAt": "2026-12-22T07:00:02.000Z"
-    },
-    {
-      "modelId": "gemini-4-neon",
-      "modelName": "Gemini 4 Neon",
-      "speed": 926.8160125631764,
-      "ttft": 1387,
-      "sourceUrl": "https://github.com/Jwrede/llm-bench-data/blob/main/data/2026-12/2026-12-22.jsonl#L82",
-      "measuredAt": "2026-12-22T05:00:02.000Z"
     },
     {
       "modelId": "gpt-6-luna",
