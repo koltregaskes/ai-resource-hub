@@ -4,6 +4,16 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      gate_probe:
+        description: Rehearsal that never publishes. "broken" empties the built home page.
+        type: choice
+        options: [none, broken]
+        default: none
+      skip_gate:
+        description: Emergency only. Deploy without the release gate.
+        type: boolean
+        default: false
   workflow_run:
     workflows:
       - "Update data (scrape + rebuild)"
@@ -19,8 +29,9 @@ permissions:
   pages: write
   id-token: write
 
+# Only real deploys share "pages": rehearsals must not take its pending slot.
 concurrency:
-  group: pages
+  group: ${{ github.ref == 'refs/heads/main' && inputs.gate_probe != 'broken' && 'pages' || format('pages-rehearsal-{0}-{1}', github.ref, inputs.gate_probe) }}
   cancel-in-progress: false
 
 jobs:
@@ -34,7 +45,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v6
         with:
-          ref: main
+          ref: ${{ github.ref == 'refs/heads/main' && 'main' || github.ref }}
 
       - name: Setup Node
         uses: actions/setup-node@v6
@@ -59,6 +70,35 @@ jobs:
       - name: Include published articles
         run: python3 scripts/article-queue.py copy-public dist
 
+      - name: Break the artifact for a rehearsal
+        if: inputs.gate_probe == 'broken'
+        run: ': > dist/index.html'
+
+      - name: Record that the release gate was skipped
+        if: inputs.skip_gate
+        run: echo "::warning title=Release gate::Skipped by ${{ github.actor }} for this run"
+
+      # Stale data warns here: holding the deploy would keep even older data live.
+      - name: Gate the Pages artifact
+        if: ${{ !inputs.skip_gate }}
+        timeout-minutes: 5
+        run: >
+          node shared/website-tools/release-gate/gate.mjs
+          --site ai-resource-hub
+          --dir dist
+          --stale warn
+          --report release-gate-report.json
+
+      - name: Upload release gate report
+        if: always() && !inputs.skip_gate
+        continue-on-error: true
+        uses: actions/upload-artifact@v6
+        with:
+          name: release-gate-report
+          path: release-gate-report.json
+          if-no-files-found: ignore
+          overwrite: true
+
       - name: Plan IndexNow and WebSub pings
         id: seo_plan
         # Pings are best effort: a planning failure must never block the deploy.
@@ -72,6 +112,7 @@ jobs:
           path: ./dist
 
   deploy:
+    if: github.ref == 'refs/heads/main' && inputs.gate_probe != 'broken'
     needs: build
     runs-on: ubuntu-latest
     environment:
@@ -81,6 +122,25 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+
+  # Other branches never publish. This stands in for deploy and proves the
+  # artifact that passed the gate is complete and servable.
+  rehearse:
+    if: github.ref != 'refs/heads/main' || inputs.gate_probe == 'broken'
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+      - name: Serve the deployable artifact
+        run: |
+          mkdir site
+          tar -xf artifact.tar -C site
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory site &
+          sleep 2
+          curl -sf -o /dev/null http://127.0.0.1:8765/
+          echo "Rehearsal deploy OK: $(find site -type f | wc -l) files, not published."
 
   # Tell search engines and feed readers about new pages once they are live.
   # New URLs and any overflow retained by the previous deployment are sent.
