@@ -1,6 +1,6 @@
 # Latest Releases Snapshot
 
-Generated: 22 Dec 2026, 23:48 UTC
+Generated: 23 Dec 2026, 01:37 UTC
 
 This is the current release-desk view of the newest tracked launches. It is intended for quick repo-side review before editorial work or data promotion.
 
@@ -21,7 +21,7 @@ This is the current release-desk view of the newest tracked launches. It is inte
 | 8 Dec 2026 | Nano Banana 3 | Google | tracking | high | watch only | 0 | 0 | n/a |
 | 4 Dec 2026 | Qwen4 35B A3B | Alibaba | tracking | high | ready for editor | 4 | 0 | [official](https://github.com/QwenLM/Qwen4) |
 | 3 Dec 2026 | MiniMax M4 | MiniMax | tracking | high | ready for editor | 2 | 0 | [official](https://platform.minimax.io/docs/release-notes/models) |
-| 1 Dec 2026 | Amazon Ergo | Amazon | tracking | high | needs research | 0 | 0 | [official](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html) |
+| 1 Dec 2026 | Amazon Ergo | Amazon | tracking | watch | needs research | 0 | 0 | [official](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html) |
 | 23 Nov 2026 | GLM 5.4 | Zhipu AI | tracking | watch | ready for editor | 5 | 0 | [official](https://z.ai/blog/glm-5.4) |
 | 20 Nov 2026 | Pixtral Large 2502 | Mistral | tracking | watch | watch only | 0 | 0 | n/a |
 | 19 Nov 2026 | Ideogram 4.6 | Ideogram | active | watch | needs research | 0 | 0 | [official](https://ideogram.ai/models/4.6) |
