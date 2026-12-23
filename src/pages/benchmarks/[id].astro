@@ -1,6 +1,8 @@
 ---
 import { serializeJsonLd } from '../../lib/json-ld';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import BenchmarkScoreDetail from '../../components/BenchmarkScoreDetail.astro';
+import BenchmarkSourceStatus from '../../components/BenchmarkSourceStatus.astro';
 import { getAllBenchmarkIds, getAllModelIds, getBenchmarkById, getScoresForBenchmark } from '../../db/queries';
 
 export function getStaticPaths() {
@@ -27,6 +29,30 @@ const avgScore = scores.length > 0
 
 // Extended descriptions for each benchmark
 const benchmarkInfo: Record<string, { what: string; how: string; why: string; limitations: string }> = {
+  'frontiermath-tiers-1-3-v2': {
+    what: 'FrontierMath is a set of original, very hard mathematics problems written and checked by expert mathematicians. Tiers 1–3 is the main set of 295 problems.',
+    how: 'The model can reason and run Python, then submits an answer as code. Each answer is right or wrong, and the score is the percentage solved on Epoch AI’s private problems.',
+    why: 'A typical problem takes a specialist hours, so it shows how far models can go in research-level mathematics.',
+    limitations: 'OpenAI funded FrontierMath and has access to part of it. Version 2 (June 2026) corrected many problems, so version 1 scores are not comparable.',
+  },
+  'frontiermath-tier-4-v2': {
+    what: 'FrontierMath Tier 4 is an expansion set of 43 exceptionally difficult research-level mathematics problems.',
+    how: 'The model can reason and run Python, then submits an answer as code. Each answer is right or wrong, and the score is the percentage solved on Epoch AI’s private problems.',
+    why: 'These problems can take an expert several days, so they separate the strongest models.',
+    limitations: 'With so few problems, a single answer moves the score by more than two points. OpenAI funded FrontierMath and has access to part of it.',
+  },
+  'simpleqa-verified': {
+    what: 'SimpleQA Verified is 1,000 short factual questions on politics, science, the arts, sport, geography, music and more.',
+    how: 'Questions have no answer choices and models are told to give their best guess. A grading model marks each answer, and the score is the percentage correct.',
+    why: 'It shows how often a model gets plain facts right.',
+    limitations: 'It relies on a grading model and does not test reasoning. Some models may have seen the questions in training.',
+  },
+  'ebr-bench': {
+    what: 'EBR-bench asks whether a model gets better at an unfamiliar task by practising. The task is Earthborne Rangers, a little-known card-based board game.',
+    how: 'Each sample is ten playthroughs: eight to learn from and two that count. The score is the better of those two, as a percentage of 21 objectives, taken over several samples.',
+    why: 'Learning on the job is something most question-and-answer tests do not measure.',
+    limitations: 'It is one game. Older models were run under slightly different settings.',
+  },
   'mmlu': {
     what: 'MMLU (Massive Multitask Language Understanding) tests a model across 57 academic subjects including STEM, humanities, social sciences, and more. It measures breadth of knowledge from elementary to professional level.',
     how: 'The model is given multiple-choice questions (4 options) across 57 subjects. Questions range from elementary mathematics to professional medicine and law. The test uses a few-shot format where the model sees examples before answering.',
@@ -41,7 +67,7 @@ const benchmarkInfo: Record<string, { what: string; how: string; why: string; li
   },
   'gpqa-diamond': {
     what: 'GPQA Diamond (Graduate-Level Google-Proof Q&A) contains extremely difficult science questions that even domain experts find challenging. "Diamond" refers to the hardest subset where expert validators achieved less than 65% accuracy.',
-    how: 'Models answer open-ended graduate-level questions in physics, chemistry, and biology. Questions are designed to be "Google-proof" — they cannot be answered by simply searching the internet. Expert validators with PhDs in the relevant field verify question difficulty.',
+    how: 'Models pick one of four answers to graduate-level questions in physics, chemistry, and biology, so random guessing scores about 25. Questions are designed to be "Google-proof" — they cannot be answered by simply searching the internet. Expert validators with PhDs in the relevant field verify question difficulty.',
     why: 'GPQA Diamond is one of the most reliable indicators of deep scientific reasoning. Because even domain experts struggle with these questions, high scores genuinely indicate advanced reasoning capabilities rather than memorisation.',
     limitations: 'Small dataset size (~200 questions) means scores can be noisy. Heavy STEM focus doesn\'t capture humanities or creative reasoning. Expert disagreement on some answers.',
   },
@@ -329,19 +355,20 @@ const structuredData = {
       <h2 class="text-xl font-bold text-(--color-text-primary) mb-4">
         Leaderboard — {benchmark.name}
       </h2>
+      <BenchmarkSourceStatus scores={scores.map((s) => ({ source: s.source, measuredAt: s.measured_at }))} />
 
       {scores.length > 0 ? (
         <div class="rounded-xl border border-(--color-border) bg-(--color-bg-card) overflow-x-auto">
-          <table class="w-full text-sm">
+          <table class="w-full text-sm max-sm:min-w-0!">
             <thead>
               <tr class="border-b border-(--color-border)">
-                <th class="text-left py-3 px-4 text-(--color-text-muted) font-medium w-12">#</th>
-                <th class="text-left py-3 px-4 text-(--color-text-muted) font-medium">Model</th>
-                <th class="text-left py-3 px-4 text-(--color-text-muted) font-medium">Provider</th>
-                <th class="text-right py-3 px-4 text-(--color-text-muted) font-medium">Score</th>
-                <th class="text-left py-3 px-4 text-(--color-text-muted) font-medium ">Source</th>
-                <th class="text-left py-3 px-4 text-(--color-text-muted) font-medium ">Measured</th>
-                <th class="py-3 px-4 w-24"></th>
+                <th class="text-left py-3 px-2 sm:px-4 text-(--color-text-muted) font-medium w-12">#</th>
+                <th class="text-left py-3 px-2 sm:px-4 text-(--color-text-muted) font-medium">Model</th>
+                <th class="hidden sm:table-cell text-left py-3 px-4 text-(--color-text-muted) font-medium">Provider</th>
+                <th class="text-right py-3 px-2 sm:px-4 text-(--color-text-muted) font-medium">Score</th>
+                <th class="hidden sm:table-cell text-left py-3 px-4 text-(--color-text-muted) font-medium">Source</th>
+                <th class="hidden sm:table-cell text-left py-3 px-4 text-(--color-text-muted) font-medium">Tested</th>
+                <th class="hidden sm:table-cell py-3 px-4 w-24"></th>
               </tr>
             </thead>
             <tbody>
@@ -350,7 +377,7 @@ const structuredData = {
                 const barWidth = Math.max(0, Math.min(100, ratio * 100));
                 return (
                   <tr class="border-b border-(--color-border)/50 hover:bg-(--color-bg-hover) transition-colors">
-                    <td class="py-3 px-4 text-(--color-text-muted) font-mono">
+                    <td class="py-3 px-2 sm:px-4 text-(--color-text-muted) font-mono">
                       {i === 0 ? (
                         <span class="text-(--color-warning) font-bold" title="Best score">🥇</span>
                       ) : i === 1 ? (
@@ -361,7 +388,7 @@ const structuredData = {
                         <span>{i + 1}</span>
                       )}
                     </td>
-                    <td class="py-3 px-4">
+                    <td class="py-3 px-2 sm:px-4">
                       {publicModelIds.has(s.model_id) ? (
                         <a
                           href={`${base}models/${s.model_id}/`}
@@ -372,8 +399,12 @@ const structuredData = {
                       ) : (
                         <span class="font-medium text-(--color-text-primary)">{s.model_name}</span>
                       )}
+                      <span class="block sm:hidden mt-1 text-xs text-(--color-text-muted)">
+                        {s.source_url ? <a href={s.source_url} class="underline">{s.source ?? 'Source'}</a> : s.source}
+                        {s.measured_at && <span class="block whitespace-nowrap">Tested {s.measured_at.slice(0, 10)}</span>}
+                      </span>
                     </td>
-                    <td class="py-3 px-4">
+                    <td class="hidden sm:table-cell py-3 px-4">
                       <a
                         href={`${base}labs/${s.provider_id}/`}
                         class="inline-flex items-center gap-1.5 text-xs text-(--color-text-secondary) hover:text-(--color-text-primary) transition-colors"
@@ -382,18 +413,19 @@ const structuredData = {
                         {s.provider}
                       </a>
                     </td>
-                    <td class="py-3 px-4 text-right">
+                    <td class="py-3 px-2 sm:px-4 text-right">
                       <span class={`font-bold font-mono ${i === 0 ? 'text-(--color-success)' : 'text-(--color-accent)'}`}>
                         {id === 'chatbot-arena-elo' ? s.score.toFixed(0) : s.score.toFixed(1)}
                       </span>
+                      <BenchmarkScoreDetail modelVersion={s.model_version} stderr={s.stderr} />
                     </td>
-                    <td class="py-3 px-4 text-xs text-(--color-text-muted)">
-                      {s.source_url ? <a href={s.source_url} class="underline">{s.source ?? 'Source'}</a> : s.source}
+                    <td class="hidden sm:table-cell py-3 px-4 text-xs text-(--color-text-muted)">
+                      {s.source_url ? <a href={s.source_url} class="underline">{s.source ?? 'Source'}{s.source_url.includes('.zip#') && ' (data file)'}</a> : s.source}
                     </td>
-                    <td class="py-3 px-4 text-xs text-(--color-text-muted) whitespace-nowrap">
+                    <td class="hidden sm:table-cell py-3 px-4 text-xs text-(--color-text-muted) whitespace-nowrap">
                       {s.measured_at && <time datetime={s.measured_at}>{s.measured_at.slice(0, 10)}</time>}
                     </td>
-                    <td class="py-3 px-4">
+                    <td class="hidden sm:table-cell py-3 px-4">
                       <div class="w-full h-1.5 bg-(--color-bg-tertiary) rounded-full overflow-hidden">
                         <div class="h-full rounded-full bg-(--color-accent)" style={`width: ${barWidth}%`}></div>
                       </div>

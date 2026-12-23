@@ -25,8 +25,16 @@ function normaliseName(name: string): string {
   return name.normalize('NFKC').trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 }
 
-export function createBenchmarkModelMatcher(models: { id: string; name: string }[]) {
+// Epoch appends the setting it ran: an effort level, or a thinking budget such as _32K.
+const SETTING_SUFFIX = /_(?:none|minimal|low|medium|high|xhigh|max|default|\d+K)$/i;
+const SNAPSHOT_SUFFIX = /^(.+)-(\d{4})-?(\d{2})-?(\d{2})$/;
+const SNAPSHOT_WINDOW_MS = 31 * 86_400_000;
+// The vendor re-points these names at newer snapshots, so a dated result cannot be tied to the entry.
+const ROLLING_NAMES = new Set(['qwen-plus', 'qwen3-max']);
+
+export function createBenchmarkModelMatcher(models: { id: string; name: string; released?: string | null }[]) {
   const ids = new Set(models.map(({ id }) => id));
+  const released = new Map(models.map((model) => [model.id, Date.parse(model.released ?? '')]));
   const names = new Map<string, Set<string>>();
   for (const { id, name } of models) {
     for (const alias of [id, name]) {
@@ -37,17 +45,27 @@ export function createBenchmarkModelMatcher(models: { id: string; name: string }
     }
   }
 
+  const lookup = (candidate: string): string | null => {
+    const key = normaliseName(candidate);
+    const override = MODEL_OVERRIDES[key];
+    if (override && ids.has(override)) return override;
+    const matches = names.get(key);
+    return matches?.size === 1 ? [...matches][0] : null;
+  };
+
   return (rawName: string): string | null => {
     const name = rawName.trim().split('/').at(-1) ?? '';
-    const bareName = name.replace(/_(?:none|minimal|low|medium|high|xhigh|max|default)$/i, '');
-    for (const candidate of [name, bareName]) {
-      const key = normaliseName(candidate);
-      const override = MODEL_OVERRIDES[key];
-      if (override && ids.has(override)) return override;
-      const matches = names.get(key);
-      if (matches?.size === 1) return [...matches][0];
-    }
-    return null;
+    const bareName = name.replace(SETTING_SUFFIX, '');
+    const exact = lookup(name) ?? lookup(bareName);
+    if (exact) return exact;
+    // A dated snapshot is the catalogue model only if it is dated around that model's release.
+    // A later or earlier snapshot of the same family stays unmatched.
+    const dated = SNAPSHOT_SUFFIX.exec(bareName);
+    if (!dated) return null;
+    const [, family, year, month, day] = dated;
+    const id = lookup(family);
+    const gap = Math.abs(Date.parse(`${year}-${month}-${day}`) - (released.get(id ?? '') ?? Number.NaN));
+    return id && !ROLLING_NAMES.has(id) && gap <= SNAPSHOT_WINDOW_MS ? id : null;
   };
 }
 
@@ -86,20 +104,53 @@ export type BenchmarkResult = { scores: VerifiedBenchmarkScoreEvidence[]; unmapp
 type MatchModel = ReturnType<typeof createBenchmarkModelMatcher>;
 type EpochTrack = typeof EPOCH_TRACKS[number];
 
+function preferred(a: VerifiedBenchmarkScoreEvidence, b: VerifiedBenchmarkScoreEvidence): boolean {
+  return a.measuredAt > b.measuredAt || (a.measuredAt === b.measuredAt && a.sourceUrl < b.sourceUrl);
+}
+
+/**
+ * Epoch tests one model at several effort settings. A later run of the same
+ * setting replaces an earlier one; across settings the highest score is shown,
+ * so a low-effort rerun cannot stand in for the model.
+ */
+export function bestRunPerModel(rows: VerifiedBenchmarkScoreEvidence[]): VerifiedBenchmarkScoreEvidence[] {
+  const settings = new Map<string, VerifiedBenchmarkScoreEvidence>();
+  for (const row of rows) {
+    const key = JSON.stringify([row.modelId, row.benchmarkId, row.modelVersion]);
+    const previous = settings.get(key);
+    if (!previous || preferred(row, previous)) settings.set(key, row);
+  }
+  const best = new Map<string, VerifiedBenchmarkScoreEvidence>();
+  for (const row of settings.values()) {
+    const key = JSON.stringify([row.modelId, row.benchmarkId]);
+    const previous = best.get(key);
+    if (!previous || row.score > previous.score || (row.score === previous.score && preferred(row, previous))) {
+      best.set(key, row);
+    }
+  }
+  return [...best.values()];
+}
+
 export function parseEpochResults(csv: string, [benchmarkId, file]: EpochTrack, matchModel: MatchModel, now: Date): BenchmarkResult {
   const [columns, ...records] = parseBenchmarkCsv(csv);
-  const required = ['Model version', 'Best score (across scorers)', 'Started at', 'id', 'Log viewer'];
+  const required = ['Model version', 'Best score (across scorers)', 'Started at', 'id', 'Log viewer', 'stderr'];
   const indexes = required.map((column) => columns?.indexOf(column) ?? -1);
   if (indexes.includes(-1)) throw new Error(`Unexpected Epoch AI CSV columns in ${file}`);
   const scores: VerifiedBenchmarkScoreEvidence[] = [];
   const unmapped = new Set<string>();
   let rejected = 0;
+  let unreadable = 0;
   for (const record of records) {
-    const [name, rawScore, startedAt, runId, logViewer] = indexes.map((index) => record[index]?.trim() ?? '');
+    const [name, rawScore, startedAt, runId, logViewer, rawStderr] = indexes.map((index) => record[index]?.trim() ?? '');
     const timestamp = Date.parse(startedAt);
     const score = Number(rawScore);
     if (!name || !rawScore || !Number.isFinite(score) || score < 0 || score > 1 ||
-        !Number.isFinite(timestamp) || timestamp > now.getTime() || !/^[a-zA-Z0-9_-]+$/.test(runId)) {
+        !Number.isFinite(timestamp) || !/^[a-zA-Z0-9_-]+$/.test(runId)) {
+      rejected++;
+      unreadable++;
+      continue;
+    }
+    if (timestamp > now.getTime()) {
       rejected++;
       continue;
     }
@@ -108,10 +159,13 @@ export function parseEpochResults(csv: string, [benchmarkId, file]: EpochTrack, 
       unmapped.add(name);
       continue;
     }
+    const stderr = Number(rawStderr);
     scores.push({
       modelId,
       benchmarkId,
       score: Number((100 * score).toFixed(8)),
+      modelVersion: name,
+      ...(rawStderr && stderr > 0 && stderr <= 1 ? { stderr: Number((100 * stderr).toFixed(8)) } : {}),
       source: 'Epoch AI',
       sourceUrl: logViewer.startsWith('https://logs.epoch.ai/inspect-viewer/')
         ? logViewer
@@ -120,7 +174,11 @@ export function parseEpochResults(csv: string, [benchmarkId, file]: EpochTrack, 
       evidenceNote: `Epoch AI, Capabilities & benchmarking (CC BY 4.0), ${file}, run ${runId}, ${name}. Best score across scorers; date is the evaluation start.`,
     });
   }
-  return { scores, unmapped: [...unmapped].sort(), rejected };
+  // A few rows lack a start time. Many unreadable rows means the file has changed.
+  if (unreadable > records.length / 10) {
+    throw new Error(`Unexpected Epoch AI data in ${file}: ${unreadable} of ${records.length} rows unreadable`);
+  }
+  return { scores: bestRunPerModel(scores), unmapped: [...unmapped].sort(), rejected };
 }
 
 export async function fetchBenchmarkData(url: string): Promise<Response> {
@@ -138,10 +196,14 @@ export async function collectEpochResults(matchModel: MatchModel, now: Date): Pr
     const archive = path.join(temp, 'benchmarks.zip');
     const response = await fetchBenchmarkData(EPOCH_DATA_URL);
     writeFileSync(archive, new Uint8Array(await response.arrayBuffer()));
-    const batches = EPOCH_TRACKS.map((track) => parseEpochResults(
-      execFileSync('unzip', ['-p', archive, track[1]], { encoding: 'utf8', maxBuffer: 4 * 1024 * 1024 }),
-      track, matchModel, now,
-    ));
+    const batches = EPOCH_TRACKS.map((track) => {
+      const batch = parseEpochResults(
+        execFileSync('unzip', ['-p', archive, track[1]], { encoding: 'utf8', maxBuffer: 4 * 1024 * 1024 }),
+        track, matchModel, now,
+      );
+      if (!batch.scores.length) throw new Error(`No usable Epoch AI rows in ${track[1]}`);
+      return batch;
+    });
     return {
       scores: batches.flatMap(({ scores }) => scores),
       unmapped: [...new Set(batches.flatMap(({ unmapped }) => unmapped))].sort(),

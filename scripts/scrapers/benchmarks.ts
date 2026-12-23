@@ -8,9 +8,14 @@ import {
   collectDuelLabResults, collectEpochResults, collectShipSenseResults, createBenchmarkModelMatcher, DUELLAB_BENCHMARK_ID,
   DUELLAB_INDEX, EPOCH_DATA_URL, EPOCH_TRACKS, SHIP_SENSE_BENCHMARK_ID, SHIP_SENSE_URL,
 } from './benchmark-sources';
-import { createBenchmarkFreshness, type BenchmarkSourceFreshness } from '../../src/data/benchmark-freshness';
+import {
+  createBenchmarkFreshness, lastSuccessfulCheck, type BenchmarkFreshnessFile, type BenchmarkSourceFreshness,
+} from '../../src/data/benchmark-freshness';
 import { blockedSourceById, isBlockedSource } from '../../src/data/source-policy';
-import { benchmarkScoreKey, type VerifiedBenchmarkScoreEvidence } from '../benchmark-score-evidence';
+import {
+  benchmarkScoreKey, findVerifiedBenchmarkScoreEvidence, type BenchmarkScoreEvidenceCandidate,
+  type VerifiedBenchmarkScoreEvidence,
+} from '../benchmark-score-evidence';
 
 const evidencePath = 'data/pg-cache/benchmark_live_evidence.json';
 const freshnessPath = 'public/data/benchmarks-latest.json';
@@ -18,6 +23,11 @@ const freshnessPath = 'public/data/benchmarks-latest.json';
 function readPreviousScores(): VerifiedBenchmarkScoreEvidence[] {
   if (!fs.existsSync(evidencePath)) return [];
   return JSON.parse(fs.readFileSync(evidencePath, 'utf8'));
+}
+
+function readPreviousFreshness(): BenchmarkFreshnessFile | null {
+  if (!fs.existsSync(freshnessPath)) return null;
+  return JSON.parse(fs.readFileSync(freshnessPath, 'utf8'));
 }
 
 function writeJson(file: string, data: unknown) {
@@ -39,27 +49,36 @@ export function newestScorePerModel(scores: VerifiedBenchmarkScoreEvidence[]): V
   return [...unique.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([, score]) => score);
 }
 
-function storeScores(db: Database.Database, scores: VerifiedBenchmarkScoreEvidence[]): number {
+export function storeScores(db: Database.Database, scores: VerifiedBenchmarkScoreEvidence[]): number {
   const upsert = db.prepare(`
     INSERT INTO benchmark_scores (model_id, benchmark_id, score, source, source_url, measured_at, updated_at)
     VALUES (@modelId, @benchmarkId, @score, @source, @sourceUrl, @measuredAt, datetime('now'))
     ON CONFLICT(model_id, benchmark_id) DO UPDATE SET
       score = excluded.score, source = excluded.source, source_url = excluded.source_url,
       measured_at = excluded.measured_at, updated_at = datetime('now')
-    WHERE (benchmark_scores.measured_at IS NULL OR benchmark_scores.measured_at <= excluded.measured_at)
+    WHERE (benchmark_scores.source IS excluded.source
+        OR benchmark_scores.measured_at IS NULL OR benchmark_scores.measured_at <= excluded.measured_at)
       AND (benchmark_scores.score IS NOT excluded.score OR benchmark_scores.source IS NOT excluded.source
         OR benchmark_scores.source_url IS NOT excluded.source_url OR benchmark_scores.measured_at IS NOT excluded.measured_at)
   `);
-  return db.transaction(() => scores.reduce((total, score) => total + upsert.run(score).changes, 0))();
+  const current = db.prepare('SELECT * FROM benchmark_scores WHERE model_id = @modelId AND benchmark_id = @benchmarkId');
+  const remove = db.prepare('DELETE FROM benchmark_scores WHERE model_id = @modelId AND benchmark_id = @benchmarkId');
+  return db.transaction(() => scores.reduce((total, score) => {
+    // A row with no verified evidence is never shown, so its date must not keep a checked result off the page.
+    const row = current.get(score) as (BenchmarkScoreEvidenceCandidate & { source?: string }) | undefined;
+    if (row && row.source !== score.source && !findVerifiedBenchmarkScoreEvidence(row)) remove.run(score);
+    return total + upsert.run(score).changes;
+  }, 0))();
 }
 
 async function main() {
   const db = getDB();
   const now = new Date();
   const sources: BenchmarkSourceFreshness[] = [];
-  const catalogue = db.prepare('SELECT id, name FROM models').all() as { id: string; name: string }[];
+  const catalogue = db.prepare('SELECT id, name, released FROM models').all() as { id: string; name: string; released: string | null }[];
   const matchModel = createBenchmarkModelMatcher(catalogue);
   const previous = readPreviousScores();
+  const previousFreshness = readPreviousFreshness();
   const evidence: VerifiedBenchmarkScoreEvidence[] = [];
   const insertBenchmark = db.prepare(`
     INSERT OR IGNORE INTO benchmarks (id, name, category, url) VALUES (?, ?, ?, ?)
@@ -83,7 +102,7 @@ async function main() {
   let totalUpdated = 0;
   const collected = await Promise.all(collectors.map(async ({ id, name, url, collect }) => {
     let status: BenchmarkSourceFreshness['status'] = 'live';
-    let diagnostics: object;
+    let diagnostics: { error?: string; reason?: string; unmapped?: string[]; rejected?: number };
     let scores: VerifiedBenchmarkScoreEvidence[] = [];
     try {
       if (isBlockedSource(name, url)) throw new Error('Publisher is blocked by source policy');
@@ -97,7 +116,9 @@ async function main() {
       scores = previous.filter((row) => row.source === name &&
         matchModel(row.modelId) === row.modelId && !isBlockedSource(row.source, row.sourceUrl));
       status = scores.length ? 'cached' : 'error';
-      diagnostics = { ...diagnostics, reason: 'No dated permitted scores matched the catalogue' };
+      diagnostics.reason = diagnostics.error
+        ? 'Collection failed; keeping the last dated scores'
+        : 'No dated permitted scores matched the catalogue';
     }
     return { id, status, scores, diagnostics };
   }));
@@ -107,7 +128,8 @@ async function main() {
     totalUpdated += updated;
     evidence.push(...scores);
     const newestMeasuredAt = scores.map((row) => row.measuredAt).sort().at(-1) ?? null;
-    sources.push({ id, status, rows: scores.length, newestMeasuredAt });
+    const lastLiveAt = status === 'live' ? now.toISOString() : lastSuccessfulCheck(previousFreshness, id);
+    sources.push({ id, status, rows: scores.length, newestMeasuredAt, lastLiveAt });
     logScrapeRun(db, `benchmarks:${id}`, status, updated, JSON.stringify({ ...diagnostics, rows: scores.length, newestMeasuredAt }));
     console.log(`  ${id}: ${status}, ${scores.length} matched rows, ${updated} changed, newest ${newestMeasuredAt ?? 'none'}`);
   }
