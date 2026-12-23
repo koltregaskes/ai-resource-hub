@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T17:00:18.981Z",
+  "generatedAt": "2026-12-23T18:55:24.743Z",
   "newestMeasuredAt": "2026-12-22T08:56:05.000Z",
   "sources": [
     {
@@ -23,20 +23,23 @@
     {
       "id": "epoch-ai",
       "status": "live",
-      "rows": 333,
-      "newestMeasuredAt": "2026-12-22T05:04:54.000Z"
+      "rows": 432,
+      "newestMeasuredAt": "2026-12-22T05:04:54.000Z",
+      "lastLiveAt": "2026-12-23T18:55:24.743Z"
     },
     {
       "id": "duellab",
       "status": "live",
       "rows": 72,
-      "newestMeasuredAt": "2026-12-22T08:56:05.000Z"
+      "newestMeasuredAt": "2026-12-22T08:56:05.000Z",
+      "lastLiveAt": "2026-12-23T18:55:24.743Z"
     },
     {
       "id": "ship-sense",
       "status": "live",
       "rows": 71,
-      "newestMeasuredAt": "2026-12-18T00:00:00.000Z"
+      "newestMeasuredAt": "2026-12-18T00:00:00.000Z",
+      "lastLiveAt": "2026-12-23T18:55:24.743Z"
     }
   ]
 }

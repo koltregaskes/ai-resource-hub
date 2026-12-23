@@ -1,17 +1,17 @@
 # Recent Activity Snapshot
 
-Generated: 23 Dec 2026, 17:00 UTC
+Generated: 23 Dec 2026, 18:55 UTC
 
 This is the repo-readable mirror of the latest visible site and data activity.
 
 | Date | Category | Title | Detail | Route / source |
 | --- | --- | --- | --- | --- |
-| 23 Dec 2026, 17:00 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
-| 23 Dec 2026, 00:00 UTC | jobs | Jobs market snapshot refreshed | 1,100 open roles across 10 tracked companies. | `/jobs/` |
-| 22 Dec 2026, 22:54 UTC | digest | Grammarly settles lawsuit from authors over its AI ‘expert review’ feature | The Verge AI featured in the latest daily brief. | [open](https://www.theverge.com/ai-artificial-intelligence/1061790/grammarly-expert-review-ai-lawsuit-settlement) |
-| 22 Dec 2026, 22:54 UTC | digest | Published the 2026-12-22 daily digest | 11 stories captured from 4 sources. | `/news/` |
-| 22 Dec 2026, 21:13 UTC | digest | Friend’s AI pendant now does errands — for a whopping $999 a month | TechCrunch AI featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/22/friends-ai-pendant-now-does-errands-for-a-whopping-999-a-month/) |
-| 22 Dec 2026, 20:43 UTC | digest | AI agents are asking questions about their consciousness | TechCrunch AI featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/22/ai-agents-are-asking-questions-about-their-consciousness/) |
+| 23 Dec 2026, 18:55 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
+| 23 Dec 2026, 16:43 UTC | digest | Cloudflare reports 3,000% jump in cyberattack response calls in December as AI hacking takes off | TechCrunch AI featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/) |
+| 23 Dec 2026, 16:43 UTC | digest | Published the 2026-12-23 daily digest | 3 stories captured from 2 sources. | `/news/` |
+| 23 Dec 2026, 16:07 UTC | digest | Anthropic’s AI models could get better at evading oversight, safety researchers warn | The Verge AI featured in the latest daily brief. | [open](https://www.theverge.com/ai-artificial-intelligence/1062107/anthropic-metr-evaluation-cheating-safeguards) |
+| 23 Dec 2026, 14:03 UTC | digest | Friend’s AI pendant is now $999 per month | The Verge AI featured in the latest daily brief. | [open](https://www.theverge.com/ai-artificial-intelligence/1061968/friend-ai-pendant-999) |
+| 23 Dec 2026, 00:00 UTC | jobs | Jobs market snapshot refreshed | 1,096 open roles across 10 tracked companies. | `/jobs/` |
 | 19 Nov 2026, 12:00 UTC | models | Ideogram 4.6 released | Model from Ideogram. View its catalogue entry. | `/models/ideogram-4.6/` |
 | 14 Nov 2026, 12:00 UTC | blog | An embedding upgrade is an index migration | Explainer · 5 min read. | `/blog/embedding-upgrade-reindex-plan/` |
 | 14 Nov 2026, 12:00 UTC | blog | Find out whether your RAG system found the answer first | Explainer · 5 min read. | `/blog/rag-retrieval-before-answer-quality/` |

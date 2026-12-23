@@ -1,5 +1,5 @@
 export const modelReleaseDesk = {
-  "generatedAt": "2026-12-23T17:00:30.664Z",
+  "generatedAt": "2026-12-23T18:55:36.280Z",
   "releaseWindowDays": 120,
   "relatedStoryWindowDays": 30,
   "newestVerifiedRelease": "2026-12-11",
@@ -400,6 +400,11 @@ export const modelReleaseDesk = {
     ],
     "openai": [
       {
+        "title": "Animating worlds",
+        "date": "2026-12-23",
+        "url": "https://openai.com/index/animating-worlds"
+      },
+      {
         "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
         "date": "2026-12-22",
         "url": "https://openai.com/index/chatgpt-financial-services-updates"
@@ -453,11 +458,6 @@ export const modelReleaseDesk = {
         "title": "From better models to faster inference with Etched",
         "date": "2026-12-18",
         "url": "https://openai.com/index/faster-inference-with-etched"
-      },
-      {
-        "title": "How we built Intelligent UI in ChatGPT",
-        "date": "2026-12-18",
-        "url": "https://openai.com/index/how-we-built-intelligent-ui"
       }
     ],
     "zhipu": [
@@ -6724,6 +6724,18 @@ export const modelReleaseDesk = {
       ],
       "benchmarkHighlights": [
         {
+          "benchmark_id": "frontiermath-tier-4-v2",
+          "benchmark_name": "FrontierMath Tier 4 v2",
+          "category": "reasoning",
+          "score": 97.6,
+          "scale_max": 100,
+          "source": "Epoch AI",
+          "sourceUrl": "https://epoch.ai/data/benchmark_data.zip#frontiermath_tier_4_v2.csv/AfKJ2DGMhkjZmeFZxGoY3w",
+          "measuredAt": "2026-08-30T02:22:12.000Z",
+          "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), frontiermath_tier_4_v2.csv, run AfKJ2DGMhkjZmeFZxGoY3w, gpt-6-astra_xhigh. Best score across scorers; date is the evaluation start.",
+          "evidenceState": "verified-row"
+        },
+        {
           "benchmark_id": "gpqa-diamond",
           "benchmark_name": "GPQA Diamond",
           "category": "reasoning",
@@ -6769,18 +6781,6 @@ export const modelReleaseDesk = {
           "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-6-astra%3Adcbdb4b356ae6277",
           "measuredAt": "2026-12-22T08:20:29.000Z",
           "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for GPT-6 Astra. Date is the last measured match in the row.",
-          "evidenceState": "verified-row"
-        },
-        {
-          "benchmark_id": "frontiermath-tier-4-v2",
-          "benchmark_name": "FrontierMath Tier 4 v2",
-          "category": "reasoning",
-          "score": 82.92682927,
-          "scale_max": 100,
-          "source": "Epoch AI",
-          "sourceUrl": "https://epoch.ai/data/benchmark_data.zip#frontiermath_tier_4_v2.csv/4BCZTu7HQKmhdwRR2W4bzT",
-          "measuredAt": "2026-08-30T02:22:12.000Z",
-          "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), frontiermath_tier_4_v2.csv, run 4BCZTu7HQKmhdwRR2W4bzT, gpt-6-astra_none. Best score across scorers; date is the evaluation start.",
           "evidenceState": "verified-row"
         }
       ],
@@ -7113,12 +7113,12 @@ export const modelReleaseDesk = {
           "benchmark_id": "frontiermath-tiers-1-3-v2",
           "benchmark_name": "FrontierMath Tiers 1–3 v2",
           "category": "reasoning",
-          "score": 74.03508772,
+          "score": 74.38596491,
           "scale_max": 100,
           "source": "Epoch AI",
-          "sourceUrl": "https://epoch.ai/data/benchmark_data.zip#frontiermath_tiers_1_3_v2.csv/6735DShGR4Zu5KZ2U6n4pC",
-          "measuredAt": "2026-09-18T16:34:54.000Z",
-          "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), frontiermath_tiers_1_3_v2.csv, run 6735DShGR4Zu5KZ2U6n4pC, muse-spark-1.3_max. Best score across scorers; date is the evaluation start.",
+          "sourceUrl": "https://epoch.ai/data/benchmark_data.zip#frontiermath_tiers_1_3_v2.csv/JeYksd3f2RkegmxCcZyBMQ",
+          "measuredAt": "2026-09-16T22:00:25.000Z",
+          "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), frontiermath_tiers_1_3_v2.csv, run JeYksd3f2RkegmxCcZyBMQ, muse-spark-1.3_xhigh. Best score across scorers; date is the evaluation start.",
           "evidenceState": "verified-row"
         },
         {
@@ -7713,6 +7713,18 @@ export const modelReleaseDesk = {
       ],
       "benchmarkHighlights": [
         {
+          "benchmark_id": "gpqa-diamond",
+          "benchmark_name": "GPQA Diamond",
+          "category": "reasoning",
+          "score": 93.87626263,
+          "scale_max": 100,
+          "source": "Epoch AI",
+          "sourceUrl": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FD3mtasTumfvjR4fjmnHWRy.eval",
+          "measuredAt": "2026-07-24T18:40:39.000Z",
+          "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), gpqa_diamond.csv, run D3mtasTumfvjR4fjmnHWRy, claude-opus-5_max. Best score across scorers; date is the evaluation start.",
+          "evidenceState": "verified-row"
+        },
+        {
           "benchmark_id": "ship-sense",
           "benchmark_name": "Ship Sense",
           "category": "reasoning",
@@ -7722,18 +7734,6 @@ export const modelReleaseDesk = {
           "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/claude-opus-5",
           "measuredAt": "2026-12-18T00:00:00.000Z",
           "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, Claude Opus 5. Date is the published scoring run, which may regrade saved responses.",
-          "evidenceState": "verified-row"
-        },
-        {
-          "benchmark_id": "gpqa-diamond",
-          "benchmark_name": "GPQA Diamond",
-          "category": "reasoning",
-          "score": 92.92929293,
-          "scale_max": 100,
-          "source": "Epoch AI",
-          "sourceUrl": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FmLmUnBuX6DYKtb6x46GteM.eval",
-          "measuredAt": "2026-08-06T22:21:07.000Z",
-          "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), gpqa_diamond.csv, run mLmUnBuX6DYKtb6x46GteM, claude-opus-5. Best score across scorers; date is the evaluation start.",
           "evidenceState": "verified-row"
         },
         {
@@ -7859,12 +7859,12 @@ export const modelReleaseDesk = {
           "benchmark_id": "gpqa-diamond",
           "benchmark_name": "GPQA Diamond",
           "category": "reasoning",
-          "score": 85.85858586,
+          "score": 94.12878788,
           "scale_max": 100,
           "source": "Epoch AI",
-          "sourceUrl": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FaPmR8fV49N98a6NVKpASAf.eval",
-          "measuredAt": "2026-08-07T00:17:01.000Z",
-          "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), gpqa_diamond.csv, run aPmR8fV49N98a6NVKpASAf, gemini-3.6-flash_minimal. Best score across scorers; date is the evaluation start.",
+          "sourceUrl": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F86SY5JbPB49xXhHFQW6tHu.eval",
+          "measuredAt": "2026-08-02T00:21:27.000Z",
+          "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), gpqa_diamond.csv, run 86SY5JbPB49xXhHFQW6tHu, gemini-3.6-flash_high. Best score across scorers; date is the evaluation start.",
           "evidenceState": "verified-row"
         },
         {
@@ -7990,6 +7990,18 @@ export const modelReleaseDesk = {
       ],
       "benchmarkHighlights": [
         {
+          "benchmark_id": "gpqa-diamond",
+          "benchmark_name": "GPQA Diamond",
+          "category": "reasoning",
+          "score": 93.49747475,
+          "scale_max": 100,
+          "source": "Epoch AI",
+          "sourceUrl": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FnuKCgZReCBsXKCkNj9bK37.eval",
+          "measuredAt": "2026-07-09T02:07:13.000Z",
+          "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), gpqa_diamond.csv, run nuKCgZReCBsXKCkNj9bK37, gpt-5.6-sol_max. Best score across scorers; date is the evaluation start.",
+          "evidenceState": "verified-row"
+        },
+        {
           "benchmark_id": "ship-sense",
           "benchmark_name": "Ship Sense",
           "category": "reasoning",
@@ -8023,18 +8035,6 @@ export const modelReleaseDesk = {
           "sourceUrl": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FQJ5rJMVypB4PMxPcBGftc8.eval",
           "measuredAt": "2026-07-09T02:45:09.000Z",
           "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), frontiermath_tier_4_v2.csv, run QJ5rJMVypB4PMxPcBGftc8, gpt-5.6-sol_max. Best score across scorers; date is the evaluation start.",
-          "evidenceState": "verified-row"
-        },
-        {
-          "benchmark_id": "gpqa-diamond",
-          "benchmark_name": "GPQA Diamond",
-          "category": "reasoning",
-          "score": 82.82828283,
-          "scale_max": 100,
-          "source": "Epoch AI",
-          "sourceUrl": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FDDfYPyKQW7vgDtGgkwcKSi.eval",
-          "measuredAt": "2026-08-07T01:00:09.000Z",
-          "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), gpqa_diamond.csv, run DDfYPyKQW7vgDtGgkwcKSi, gpt-5.6-sol_none. Best score across scorers; date is the evaluation start.",
           "evidenceState": "verified-row"
         },
         {
@@ -8124,6 +8124,18 @@ export const modelReleaseDesk = {
       ],
       "benchmarkHighlights": [
         {
+          "benchmark_id": "gpqa-diamond",
+          "benchmark_name": "GPQA Diamond",
+          "category": "reasoning",
+          "score": 90.53030303,
+          "scale_max": 100,
+          "source": "Epoch AI",
+          "sourceUrl": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FHhiYxEx3Bf8YDPUh34K4DC.eval",
+          "measuredAt": "2026-07-01T01:22:14.000Z",
+          "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), gpqa_diamond.csv, run HhiYxEx3Bf8YDPUh34K4DC, claude-sonnet-5_xhigh. Best score across scorers; date is the evaluation start.",
+          "evidenceState": "verified-row"
+        },
+        {
           "benchmark_id": "ship-sense",
           "benchmark_name": "Ship Sense",
           "category": "reasoning",
@@ -8133,18 +8145,6 @@ export const modelReleaseDesk = {
           "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/claude-sonnet-5",
           "measuredAt": "2026-12-18T00:00:00.000Z",
           "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, Claude Sonnet 5. Date is the published scoring run, which may regrade saved responses.",
-          "evidenceState": "verified-row"
-        },
-        {
-          "benchmark_id": "gpqa-diamond",
-          "benchmark_name": "GPQA Diamond",
-          "category": "reasoning",
-          "score": 80.3030303,
-          "scale_max": 100,
-          "source": "Epoch AI",
-          "sourceUrl": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FFNXAt76ZUS3sWhQDFMga7U.eval",
-          "measuredAt": "2026-08-06T22:21:47.000Z",
-          "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), gpqa_diamond.csv, run FNXAt76ZUS3sWhQDFMga7U, claude-sonnet-5_max. Best score across scorers; date is the evaluation start.",
           "evidenceState": "verified-row"
         },
         {
@@ -8175,12 +8175,12 @@ export const modelReleaseDesk = {
           "benchmark_id": "simpleqa-verified",
           "benchmark_name": "SimpleQA Verified",
           "category": "knowledge",
-          "score": 32.9,
+          "score": 33.7,
           "scale_max": 100,
           "source": "Epoch AI",
-          "sourceUrl": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FQw4tGw38pk4sdsEehhrLSR.eval",
-          "measuredAt": "2026-08-27T19:28:11.000Z",
-          "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), simpleqa_verified.csv, run Qw4tGw38pk4sdsEehhrLSR, claude-sonnet-5_xhigh. Best score across scorers; date is the evaluation start.",
+          "sourceUrl": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FLPo74T9L3CawnKX5LLUrSZ.eval",
+          "measuredAt": "2026-08-27T19:27:42.000Z",
+          "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), simpleqa_verified.csv, run LPo74T9L3CawnKX5LLUrSZ, claude-sonnet-5_max. Best score across scorers; date is the evaluation start.",
           "evidenceState": "verified-row"
         }
       ],
@@ -8980,9 +8980,9 @@ export const modelReleaseDesk = {
       "pricingUpdated": null,
       "tokenPriceCitation": null,
       "summary": "GPT-5.4 is a currently tracked release from OpenAI. It is positioned as an API-available model rather than a local-only release. Tracked context window: 1.1M tokens. Current tracked pricing: $2.50 in / $15.00 out per million tokens. Official GPT-5.4 API model; superseded as the current flagship by GPT-5.6. A model-level official source is attached, so this can enter source-first editorial review.",
-      "dek": "OpenAI's GPT-5.4 is on the release desk with 0 related stories and 2 benchmark signals to review.",
+      "dek": "OpenAI's GPT-5.4 is on the release desk with 0 related stories and 5 benchmark signals to review.",
       "whyItMatters": [
-        "There are already 2 benchmark signal(s) attached, so we can compare claims against measured results quickly.",
+        "There are already 5 benchmark signal(s) attached, so we can compare claims against measured results quickly.",
         "This still needs outside coverage gathering, so the editor should expect a source-light draft first."
       ],
       "checklist": [
@@ -9000,6 +9000,18 @@ export const modelReleaseDesk = {
       ],
       "benchmarkHighlights": [
         {
+          "benchmark_id": "gpqa-diamond",
+          "benchmark_name": "GPQA Diamond",
+          "category": "reasoning",
+          "score": 93.3,
+          "scale_max": 100,
+          "source": "Epoch AI",
+          "sourceUrl": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FfFatyce8UvpN7ZivdmrhAy.eval",
+          "measuredAt": "2026-03-06T02:57:02.864Z",
+          "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), gpqa_diamond.csv, run fFatyce8UvpN7ZivdmrhAy, gpt-5.4-2026-03-05_xhigh. Best score across scorers; date is the evaluation start.",
+          "evidenceState": "verified-row"
+        },
+        {
           "benchmark_id": "ship-sense",
           "benchmark_name": "Ship Sense",
           "category": "reasoning",
@@ -9009,6 +9021,30 @@ export const modelReleaseDesk = {
           "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/gpt-5.4",
           "measuredAt": "2026-12-18T00:00:00.000Z",
           "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, GPT-5.4. Date is the published scoring run, which may regrade saved responses.",
+          "evidenceState": "verified-row"
+        },
+        {
+          "benchmark_id": "frontiermath-tiers-1-3-v2",
+          "benchmark_name": "FrontierMath Tiers 1–3 v2",
+          "category": "reasoning",
+          "score": 78.59649123,
+          "scale_max": 100,
+          "source": "Epoch AI",
+          "sourceUrl": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FPaYEQ37A2n6giYBwZGBnXY.eval",
+          "measuredAt": "2026-06-11T17:55:45.000Z",
+          "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), frontiermath_tiers_1_3_v2.csv, run PaYEQ37A2n6giYBwZGBnXY, gpt-5.4-2026-03-05_xhigh. Best score across scorers; date is the evaluation start.",
+          "evidenceState": "verified-row"
+        },
+        {
+          "benchmark_id": "swe-bench-verified",
+          "benchmark_name": "SWE-bench Verified",
+          "category": "coding",
+          "score": 76.85950413,
+          "scale_max": 100,
+          "source": "Epoch AI",
+          "sourceUrl": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2Fi9HTMbAxcwsrTf2w2FuJ6N.eval",
+          "measuredAt": "2026-03-06T11:07:43.396Z",
+          "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), swe_bench_verified.csv, run i9HTMbAxcwsrTf2w2FuJ6N, gpt-5.4-2026-03-05_high. Best score across scorers; date is the evaluation start.",
           "evidenceState": "verified-row"
         },
         {
@@ -9026,7 +9062,7 @@ export const modelReleaseDesk = {
       ],
       "relatedStories": [],
       "draftPath": "editorial/release-drafts/2026-03-05-gpt-5-4-release-brief.md",
-      "benchmarkCount": 2,
+      "benchmarkCount": 5,
       "storyCount": 0,
       "sourceCount": 1
     },
@@ -9184,6 +9220,18 @@ export const modelReleaseDesk = {
       ],
       "benchmarkHighlights": [
         {
+          "benchmark_id": "gpqa-diamond",
+          "benchmark_name": "GPQA Diamond",
+          "category": "reasoning",
+          "score": 87.37373737,
+          "scale_max": 100,
+          "source": "Epoch AI",
+          "sourceUrl": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F58eQmyCfPa3FufhXJFvAL2.eval",
+          "measuredAt": "2026-02-20T17:51:37.062Z",
+          "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), gpqa_diamond.csv, run 58eQmyCfPa3FufhXJFvAL2, claude-sonnet-4-6_32K. Best score across scorers; date is the evaluation start.",
+          "evidenceState": "verified-row"
+        },
+        {
           "benchmark_id": "ship-sense",
           "benchmark_name": "Ship Sense",
           "category": "reasoning",
@@ -9193,18 +9241,6 @@ export const modelReleaseDesk = {
           "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/claude-sonnet-4-6",
           "measuredAt": "2026-12-18T00:00:00.000Z",
           "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, Claude Sonnet 4.6. Date is the published scoring run, which may regrade saved responses.",
-          "evidenceState": "verified-row"
-        },
-        {
-          "benchmark_id": "gpqa-diamond",
-          "benchmark_name": "GPQA Diamond",
-          "category": "reasoning",
-          "score": 78.78787879,
-          "scale_max": 100,
-          "source": "Epoch AI",
-          "sourceUrl": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FSEePRKRcv8oqn5HpD2KFxB.eval",
-          "measuredAt": "2026-08-06T22:21:09.000Z",
-          "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), gpqa_diamond.csv, run SEePRKRcv8oqn5HpD2KFxB, claude-sonnet-4-6_max. Best score across scorers; date is the evaluation start.",
           "evidenceState": "verified-row"
         },
         {
@@ -9223,12 +9259,12 @@ export const modelReleaseDesk = {
           "benchmark_id": "simpleqa-verified",
           "benchmark_name": "SimpleQA Verified",
           "category": "knowledge",
-          "score": 32.8,
+          "score": 35.5,
           "scale_max": 100,
           "source": "Epoch AI",
-          "sourceUrl": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FZs5fCvNzaz8LhqgwDSAztU.eval",
-          "measuredAt": "2026-08-27T19:27:37.000Z",
-          "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), simpleqa_verified.csv, run Zs5fCvNzaz8LhqgwDSAztU, claude-sonnet-4-6_max. Best score across scorers; date is the evaluation start.",
+          "sourceUrl": "https://epoch.ai/data/benchmark_data.zip#simpleqa_verified.csv/LJyKf8Xy4dymxNHbGLwNdA",
+          "measuredAt": "2026-08-10T22:42:23.000Z",
+          "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), simpleqa_verified.csv, run LJyKf8Xy4dymxNHbGLwNdA, claude-sonnet-4-6_high. Best score across scorers; date is the evaluation start.",
           "evidenceState": "verified-row"
         }
       ],
@@ -9412,12 +9448,12 @@ export const modelReleaseDesk = {
           "benchmark_id": "gpqa-diamond",
           "benchmark_name": "GPQA Diamond",
           "category": "reasoning",
-          "score": 88.38383838,
+          "score": 90.53030303,
           "scale_max": 100,
           "source": "Epoch AI",
-          "sourceUrl": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FJcQMgXdZKU54u52B8TGQKp.eval",
-          "measuredAt": "2026-08-06T23:57:58.000Z",
-          "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), gpqa_diamond.csv, run JcQMgXdZKU54u52B8TGQKp, claude-opus-4-6_max. Best score across scorers; date is the evaluation start.",
+          "sourceUrl": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FDiXCMhdfhcjaCUSzYWgACy.eval",
+          "measuredAt": "2026-02-06T02:17:07.741Z",
+          "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), gpqa_diamond.csv, run DiXCMhdfhcjaCUSzYWgACy, claude-opus-4-6_32K. Best score across scorers; date is the evaluation start.",
           "evidenceState": "verified-row"
         },
         {
