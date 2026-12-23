@@ -1,13 +1,13 @@
 # Recent Activity Snapshot
 
-Generated: 23 Dec 2026, 03:12 UTC
+Generated: 23 Dec 2026, 04:24 UTC
 
 This is the repo-readable mirror of the latest visible site and data activity.
 
 | Date | Category | Title | Detail | Route / source |
 | --- | --- | --- | --- | --- |
-| 23 Dec 2026, 03:12 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
-| 23 Dec 2026, 00:00 UTC | jobs | Jobs market snapshot refreshed | 1,099 open roles across 10 tracked companies. | `/jobs/` |
+| 23 Dec 2026, 04:23 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
+| 23 Dec 2026, 00:00 UTC | jobs | Jobs market snapshot refreshed | 1,100 open roles across 10 tracked companies. | `/jobs/` |
 | 22 Dec 2026, 22:54 UTC | digest | Grammarly settles lawsuit from authors over its AI ‘expert review’ feature | The Verge AI featured in the latest daily brief. | [open](https://www.theverge.com/ai-artificial-intelligence/1061790/grammarly-expert-review-ai-lawsuit-settlement) |
 | 22 Dec 2026, 22:54 UTC | digest | Published the 2026-12-22 daily digest | 11 stories captured from 4 sources. | `/news/` |
 | 22 Dec 2026, 21:13 UTC | digest | Friend’s AI pendant now does errands — for a whopping $999 a month | TechCrunch AI featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/22/friends-ai-pendant-now-does-errands-for-a-whopping-999-a-month/) |
