@@ -392,15 +392,15 @@ const structuredData = {
                       {publicModelIds.has(s.model_id) ? (
                         <a
                           href={`${base}models/${s.model_id}/`}
-                          class="font-medium text-(--color-text-primary) hover:text-(--color-accent) transition-colors"
+                          class="font-medium text-(--color-text-primary) hover:text-(--color-accent) transition-colors max-sm:inline-flex max-sm:min-h-6 max-sm:items-center"
                         >
                           {s.model_name}
                         </a>
                       ) : (
                         <span class="font-medium text-(--color-text-primary)">{s.model_name}</span>
                       )}
-                      <span class="block sm:hidden mt-1 text-xs text-(--color-text-muted)">
-                        {s.source_url ? <a href={s.source_url} class="underline">{s.source ?? 'Source'}</a> : s.source}
+                      <span class="block sm:hidden text-xs text-(--color-text-muted)">
+                        {s.source_url ? <a href={s.source_url} class="inline-flex min-h-6 items-center underline">{s.source ?? 'Source'}</a> : s.source}
                         {s.measured_at && <span class="block whitespace-nowrap">Tested {s.measured_at.slice(0, 10)}</span>}
                       </span>
                     </td>
