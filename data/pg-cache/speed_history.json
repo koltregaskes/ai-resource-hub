@@ -194262,6 +194262,16 @@
   {
     "id": 3,
     "model_id": "claude-sonnet-5.5",
+    "speed": 120,
+    "ttft": 788,
+    "provider_endpoint": "OpenRouter",
+    "recorded_at": "2026-12-23T06:00:11.000Z",
+    "source": "llm-bench (OpenRouter)",
+    "model_name": "Claude Sonnet 5.5"
+  },
+  {
+    "id": 3,
+    "model_id": "claude-sonnet-5.5",
     "speed": 1528,
     "ttft": 5938,
     "provider_endpoint": "OpenRouter",
@@ -814672,6 +814682,16 @@
   {
     "id": 9,
     "model_id": "grok-4.3",
+    "speed": 1240,
+    "ttft": 2306,
+    "provider_endpoint": "OpenRouter",
+    "recorded_at": "2026-12-23T06:00:14.000Z",
+    "source": "llm-bench (OpenRouter)",
+    "model_name": "Grok 4.3"
+  },
+  {
+    "id": 9,
+    "model_id": "grok-4.3",
     "speed": 772,
     "ttft": 2367,
     "provider_endpoint": "OpenRouter",
@@ -816602,6 +816622,16 @@
   {
     "id": 10,
     "model_id": "grok-4.5",
+    "speed": 173,
+    "ttft": 4219,
+    "provider_endpoint": "OpenRouter",
+    "recorded_at": "2026-12-23T06:00:16.000Z",
+    "source": "llm-bench (OpenRouter)",
+    "model_name": "Grok 4.5"
+  },
+  {
+    "id": 10,
+    "model_id": "grok-4.5",
     "speed": 276,
     "ttft": 1304,
     "provider_endpoint": "OpenRouter",
@@ -818528,6 +818558,16 @@
     "recorded_at": "2026-12-06T22:00:04.000Z",
     "source": "llm-bench (OpenRouter)",
     "model_name": "Grok 4.5"
+  },
+  {
+    "id": 11,
+    "model_id": "grok-4.7",
+    "speed": 178,
+    "ttft": 1532,
+    "provider_endpoint": "OpenRouter",
+    "recorded_at": "2026-12-23T06:00:13.000Z",
+    "source": "llm-bench (OpenRouter)",
+    "model_name": "Grok 4.7"
   },
   {
     "id": 11,
