@@ -1,8 +1,8 @@
 {
   "site": "AI Resource Hub",
-  "generated": "2026-12-23T09:55:19.235Z",
+  "generated": "2026-12-23T15:35:08.896Z",
   "provenance": "automated-rss-fallback",
-  "article_count": 37,
+  "article_count": 36,
   "articles": [
     {
       "title": "Grammarly settles lawsuit from authors over its AI ‘expert review’ feature",
@@ -363,16 +363,6 @@
       "tags": [],
       "importance": 0.5,
       "date": "2026-12-20T16:10:00.000Z"
-    },
-    {
-      "title": "OpenAI claims to have solved another prestigious Millennium Prize problem in mathematics",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem",
-      "source": "The Verge AI",
-      "summary": "OpenAI says it has solved one of mathematics' most fiendish open problems, overcoming a challenge that has eluded some of the world's best mathematicians for decades. If verified, it would add to a growing series of groundbreaking AI achievements that has rapidly upended the field and left mathematicians struggling to",
-      "category": "ai_tools",
-      "tags": [],
-      "importance": 0.5,
-      "date": "2026-12-20T11:59:15.000Z"
     }
   ]
 }
