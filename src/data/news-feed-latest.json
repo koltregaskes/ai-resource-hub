@@ -1,9 +1,99 @@
 {
   "site": "AI Resource Hub",
-  "generated": "2026-12-22T12:42:31.583Z",
+  "generated": "2026-12-23T09:55:19.235Z",
   "provenance": "automated-rss-fallback",
-  "article_count": 31,
+  "article_count": 37,
   "articles": [
+    {
+      "title": "Grammarly settles lawsuit from authors over its AI ‘expert review’ feature",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1061790/grammarly-expert-review-ai-lawsuit-settlement",
+      "source": "The Verge AI",
+      "summary": "Grammarly parent company Superhuman has agreed to pay $3 million to $3.5 million to settle a lawsuit over its \"Expert Review\" AI feature that used the names of Verge staff members and other experts without permission. Journalist Julia Angwin filed the class-action lawsuit earlier this year, alleging Superhuman violated",
+      "category": "ai_tools",
+      "tags": [],
+      "importance": 0.5,
+      "date": "2026-12-22T22:54:35.000Z"
+    },
+    {
+      "title": "Friend’s AI pendant now does errands — for a whopping $999 a month",
+      "url": "https://techcrunch.com/2026/12/22/friends-ai-pendant-now-does-errands-for-a-whopping-999-a-month/",
+      "source": "TechCrunch AI",
+      "summary": "The AI companion is adding web browsing and shopping capabilities, as the startup shifts to a premium subscription model.",
+      "category": "ai_tools",
+      "tags": [],
+      "importance": 0.5,
+      "date": "2026-12-22T21:13:30.000Z"
+    },
+    {
+      "title": "AI agents are asking questions about their consciousness",
+      "url": "https://techcrunch.com/2026/12/22/ai-agents-are-asking-questions-about-their-consciousness/",
+      "source": "TechCrunch AI",
+      "summary": "AI agents are ultimately made up of math and do not have feelings — but it sure is unsettling when they try to persuade us otherwise.",
+      "category": "ai_tools",
+      "tags": [],
+      "importance": 0.5,
+      "date": "2026-12-22T20:43:51.000Z"
+    },
+    {
+      "title": "Mathematicians challenge OpenAI to show its receipts",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1061344/mathematicians-challenge-openai-to-show-receipts-millennium-prize",
+      "source": "The Verge AI",
+      "summary": "OpenAI and Anthropic claim to have solved some of the biggest mathematics problems in the world. But they seem reluctant to follow the field's cardinal rule - \"show your work,\" a basic step that any serious practitioner should know - and seem to have even given up on even properly announcing their discoveries (the late",
+      "category": "ai_tools",
+      "tags": [],
+      "importance": 0.5,
+      "date": "2026-12-22T19:43:10.000Z"
+    },
+    {
+      "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+      "url": "https://openai.com/index/chatgpt-financial-services-updates",
+      "source": "OpenAI News",
+      "summary": "Explore the new ChatGPT for Financial Services with GPT-6.3 Astra: stronger financial reasoning, improved financial search, company screening tools, and expanded financial data.",
+      "category": "ai_research",
+      "tags": [],
+      "importance": 0.5,
+      "date": "2026-12-22T19:00:00.000Z"
+    },
+    {
+      "title": "Cognition brings its AI coding agent Devin to iPhone and iPad",
+      "url": "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/",
+      "source": "TechCrunch AI",
+      "summary": "Developers can now delegate coding tasks, review pull requests, and merge code without having to sit down at their computers.",
+      "category": "ai_tools",
+      "tags": [],
+      "importance": 0.5,
+      "date": "2026-12-22T16:41:50.000Z"
+    },
+    {
+      "title": "Indian nonprofit asks competition regulator to block Muse on WhatsApp unless rival AI assistants are allowed",
+      "url": "https://techcrunch.com/2026/12/22/indian-nonprofit-asks-competition-regulator-to-block-muse-on-whatsapp-unless-rival-ai-assistants-are-allowed/",
+      "source": "TechCrunch AI",
+      "summary": "Meta’s Muse faces an antitrust challenge in India just days after its debut.",
+      "category": "ai_tools",
+      "tags": [],
+      "importance": 0.5,
+      "date": "2026-12-22T13:33:18.000Z"
+    },
+    {
+      "title": "Google admits AI search is making ‘far fewer people’ visit websites",
+      "url": "https://www.theverge.com/tech/1060907/google-admits-ai-reducing-search-traffic-websites",
+      "source": "The Verge AI",
+      "summary": "Google has acknowledged that AI search features are actively reducing traffic to the publishers and websites they're sourcing information from. In a now-deleted Google Cloud blog post, published on December 15th and spotted by Search Engine Roundtable, Google representatives Vinod Muralidhar and Mike Hansen said that \"",
+      "category": "ai_tools",
+      "tags": [],
+      "importance": 0.5,
+      "date": "2026-12-22T13:27:18.000Z"
+    },
+    {
+      "title": "An update on OpenAI’s approach to safety cases",
+      "url": "https://openai.com/index/openai-safety-cases-update",
+      "source": "OpenAI News",
+      "summary": "OpenAI uses safety cases to decide when to start or pause a training run. We explain how teams assess alignment, containment, and monitoring.",
+      "category": "ai_research",
+      "tags": [],
+      "importance": 0.5,
+      "date": "2026-12-22T12:00:00.000Z"
+    },
     {
       "title": "AI in science: 5 existential questions, answered",
       "url": "https://www.technologyreview.com/2026/12/22/1151371/ai-science-5-existential-questions-answered/",
@@ -13,6 +103,16 @@
       "tags": [],
       "importance": 0.5,
       "date": "2026-12-22T10:00:00.000Z"
+    },
+    {
+      "title": "Opening an OpenAI Office in Canada",
+      "url": "https://openai.com/index/opening-an-openai-office-in-canada",
+      "source": "OpenAI News",
+      "summary": "OpenAI is opening an office in Toronto and hiring locally. See how Canadian companies use AI to manage inventory and review financial documents.",
+      "category": "ai_research",
+      "tags": [],
+      "importance": 0.5,
+      "date": "2026-12-22T00:00:00.000Z"
     },
     {
       "title": "Nvidia scandal propels Congress to crack down on chip exports",
@@ -273,46 +373,6 @@
       "tags": [],
       "importance": 0.5,
       "date": "2026-12-20T11:59:15.000Z"
-    },
-    {
-      "title": "FAA whistleblower says AI rollout is leaving air traffic controllers ‘confused and frustrated’",
-      "url": "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/",
-      "source": "TechCrunch AI",
-      "summary": "An air traffic controller with the Federal Aviation Administration said the “hasty integration” of an AI tool called the SMART system has left his colleagues “confused and frustrated.”",
-      "category": "ai_tools",
-      "tags": [],
-      "importance": 0.5,
-      "date": "2026-12-19T20:43:28.000Z"
-    },
-    {
-      "title": "Is Anthropic restricting AI research for safety — or to ‘kneecap’ its competitors?",
-      "url": "https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/",
-      "source": "TechCrunch AI",
-      "summary": "Anthropic said, \"We expect this approach to be unpopular.\"",
-      "category": "ai_tools",
-      "tags": [],
-      "importance": 0.5,
-      "date": "2026-12-19T20:05:57.000Z"
-    },
-    {
-      "title": "The year AI got better, and the backlash got worse",
-      "url": "https://www.theverge.com/podcast/1059120/ai-backlash-2026-anthropic-openai-jensen-huang-nvidia-year-end-review",
-      "source": "The Verge AI",
-      "summary": "Today, Verge senior AI reporter Hayden Field is back for our end-of-year AI review, where we dig into your questions about AI and how we cover it. And we had a lot to cover. This was the year AI went from chatbots to agents, when the models got shockingly more capable, and the public got […]",
-      "category": "ai_tools",
-      "tags": [],
-      "importance": 0.5,
-      "date": "2026-12-19T15:00:00.000Z"
-    },
-    {
-      "title": "Of course AI can’t make GTA VI",
-      "url": "https://www.theverge.com/entertainment/1059453/gta-6-ai-epic-games",
-      "source": "The Verge AI",
-      "summary": "The biggest and most influential piece of culture from this year is notable in large part because it was made by people. Grand Theft Auto VI, which had the biggest launch of any video game ever in the US, is a huge technical achievement, but also one filled with carefully crafted details that make it […]",
-      "category": "ai_tools",
-      "tags": [],
-      "importance": 0.5,
-      "date": "2026-12-19T14:00:00.000Z"
     }
   ]
 }

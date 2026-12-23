@@ -1,0 +1,14 @@
+{
+  "site_id": "fixture-site",
+  "site_name": "Fixture Site",
+  "repo": "example/fixture",
+  "live_url": "https://fixture.invalid/",
+  "journeys": [
+    { "path": "/", "must_contain": ["Fixture Site"], "min_bytes": 200 },
+    { "path": "/about.html", "must_contain": ["About"] }
+  ],
+  "freshness": [
+    { "name": "feed", "path": "/data/feed.json", "kind": "json_timestamp", "pointer": "generated", "max_age_hours": 96 },
+    { "name": "digests", "path": "/news-digests/index.json", "kind": "json_dates", "max_age_hours": 96 }
+  ]
+}

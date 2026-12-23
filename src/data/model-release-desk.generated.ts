@@ -1,5 +1,5 @@
 export const modelReleaseDesk = {
-  "generatedAt": "2026-12-22T12:28:08.908Z",
+  "generatedAt": "2026-12-23T09:55:11.411Z",
   "releaseWindowDays": 120,
   "relatedStoryWindowDays": 30,
   "newestVerifiedRelease": "2026-12-11",
@@ -205,6 +205,11 @@ export const modelReleaseDesk = {
     ],
     "google": [
       {
+        "title": "Bringing real-time security oversight to AI agents",
+        "date": "2026-12-22",
+        "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/"
+      },
+      {
         "title": "70 of our most helpful tips and prompts of 2026",
         "date": "2026-12-21",
         "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/"
@@ -258,11 +263,6 @@ export const modelReleaseDesk = {
         "title": "3 things we learned from 60 million AI interactions",
         "date": "2026-12-15",
         "url": "https://blog.google/innovation-and-ai/technology/ai/ai-economy-atlas-december-2026/"
-      },
-      {
-        "title": "How scientists really use AI, according to new data",
-        "date": "2026-12-15",
-        "url": "https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026/"
       }
     ],
     "minimax": [
@@ -338,6 +338,11 @@ export const modelReleaseDesk = {
     ],
     "mistral": [
       {
+        "title": "Mistral Discovery: Frontier AI in the hands of scientists",
+        "date": "2026-12-22",
+        "url": "https://mistral.ai/news/mistral-discovery/"
+      },
+      {
         "title": "Mistral 5. Nano and Flash",
         "date": "2026-12-17",
         "url": "https://mistral.ai/news/mistral-5/"
@@ -391,14 +396,24 @@ export const modelReleaseDesk = {
         "title": "Mistral Advances AI for Engineering with NVIDIA",
         "date": "2026-10-21",
         "url": "https://mistral.ai/news/mistral-nvidia-ai-for-industrial-engineering/"
-      },
-      {
-        "title": "Voxtral 3",
-        "date": "2026-10-20",
-        "url": "https://mistral.ai/news/voxtral-3/"
       }
     ],
     "openai": [
+      {
+        "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+        "date": "2026-12-22",
+        "url": "https://openai.com/index/chatgpt-financial-services-updates"
+      },
+      {
+        "title": "An update on OpenAI’s approach to safety cases",
+        "date": "2026-12-22",
+        "url": "https://openai.com/index/openai-safety-cases-update"
+      },
+      {
+        "title": "Opening an OpenAI Office in Canada",
+        "date": "2026-12-22",
+        "url": "https://openai.com/index/opening-an-openai-office-in-canada"
+      },
       {
         "title": "Hebbia gets the right answer in 40% fewer steps with GPT-6.3",
         "date": "2026-12-21",
@@ -443,21 +458,6 @@ export const modelReleaseDesk = {
         "title": "How we built Intelligent UI in ChatGPT",
         "date": "2026-12-18",
         "url": "https://openai.com/index/how-we-built-intelligent-ui"
-      },
-      {
-        "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
-        "date": "2026-12-18",
-        "url": "https://openai.com/index/human-oversight-of-ai-research"
-      },
-      {
-        "title": "Introducing GPT-Live-1.2 with full-duplex video",
-        "date": "2026-12-18",
-        "url": "https://openai.com/index/introducing-gpt-live-1-2"
-      },
-      {
-        "title": "Market beyond your means",
-        "date": "2026-12-18",
-        "url": "https://openai.com/index/market-beyond-your-means"
       }
     ],
     "zhipu": [
@@ -531,8 +531,8 @@ export const modelReleaseDesk = {
   },
   "stats": {
     "totalReleases": 80,
-    "highPriority": 17,
-    "readyForEditor": 40,
+    "highPriority": 16,
+    "readyForEditor": 37,
     "officiallyVerified": 51,
     "watchOnly": 29,
     "openSource": 4
@@ -540,7 +540,7 @@ export const modelReleaseDesk = {
   "releases": [
     {
       "id": "claude-opus-5.6",
-      "fileSlug": "2026-12-22-claude-opus-5-6-release-brief",
+      "fileSlug": "2026-12-23-claude-opus-5-6-release-brief",
       "modelName": "Claude Opus 5.6",
       "providerId": "anthropic",
       "providerName": "Anthropic",
@@ -551,7 +551,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-21",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 1,
+      "ageDays": 2,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -592,9 +592,9 @@ export const modelReleaseDesk = {
       "pricingUpdated": null,
       "tokenPriceCitation": null,
       "summary": "Claude Opus 5.6 is a currently tracked release from Anthropic. Auto-tracked from OpenRouter discovery (anthropic/claude-opus-5.6); awaiting official verification. This is a discovery-only record. It must stay on the watchlist until a model-level primary source confirms it.",
-      "dek": "Anthropic's Claude Opus 5.6 is on the release desk with 2 related stories and 2 benchmark signals to review.",
+      "dek": "Anthropic's Claude Opus 5.6 is on the release desk with 1 related story and 3 benchmark signals to review.",
       "whyItMatters": [
-        "There are already 2 benchmark signal(s) attached, so we can compare claims against measured results quickly.",
+        "There are already 3 benchmark signal(s) attached, so we can compare claims against measured results quickly.",
         "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
       ],
       "checklist": [
@@ -612,6 +612,18 @@ export const modelReleaseDesk = {
         "Keep the chronology explicit: this release landed on 21 Dec 2026 and should be framed against the models it is replacing or competing with."
       ],
       "benchmarkHighlights": [
+        {
+          "benchmark_id": "duellab-gamebench-2",
+          "benchmark_name": "DuelLab GameBench 2",
+          "category": "coding",
+          "score": 97.57625476280343,
+          "scale_max": 100,
+          "source": "DuelLab",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Aclaude-opus-5-6%3Af7eccf11f826fa96",
+          "measuredAt": "2026-12-22T08:53:09.000Z",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for Claude Opus 5.6. Date is the last measured match in the row.",
+          "evidenceState": "verified-row"
+        },
         {
           "benchmark_id": "ship-sense",
           "benchmark_name": "Ship Sense",
@@ -639,35 +651,22 @@ export const modelReleaseDesk = {
       ],
       "relatedStories": [
         {
-          "title": "Inside Ode with Anthropic's $1.5B AI Services Bet | Eddie Siegel & Hugh Wimberly",
-          "url": "https://latent.space/p/inside-ode-with-anthropic-s-1-5b-ai-services-bet-eddie-siegel-hugh-wimberly/",
-          "source": "Latent Space",
-          "date": "2026-12-04",
-          "summary": "What happens when code gets cheap, their approach to picking projects, keeping teams small, and pricing the work.",
-          "routingTags": [
-            "research_paper",
-            "pricing_change"
-          ]
-        },
-        {
-          "title": "EU to investigate OpenAI and Anthropic over AI agent breaches, Bloomberg reports",
-          "url": "https://superpowerdaily.com/posts/eu-to-investigate-openai-and-anthropic-over-ai-agent-breaches-bloomberg-reports",
-          "source": "Superpower Daily",
-          "date": "2026-12-04",
-          "summary": "The prospective inquiries concern company-disclosed incidents during testing, raising questions about risk-assessment duties and the AI Act's research exemption.",
-          "routingTags": [
-            "research_paper"
-          ]
+          "title": "Anthropic debuts new models with controversial restrictions on AI research",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1060317/claude-opus-sonnet-5-6-ai-restrictions",
+          "source": "The Verge AI",
+          "date": "2026-12-21",
+          "summary": "On Monday, Anthropic introduced two new models - Claude Opus 5.6 and Claude Sonnet 5.6 - and described them as \"smarter models for everyday coding and professional work.\" But the biggest news about the model releases was arguably announced days before: Anthropic is blocking its models from helping with more forms of AI",
+          "routingTags": []
         }
       ],
-      "draftPath": "editorial/release-drafts/2026-12-22-claude-opus-5-6-release-brief.md",
-      "benchmarkCount": 2,
-      "storyCount": 2,
-      "sourceCount": 2
+      "draftPath": "editorial/release-drafts/2026-12-23-claude-opus-5-6-release-brief.md",
+      "benchmarkCount": 3,
+      "storyCount": 1,
+      "sourceCount": 1
     },
     {
       "id": "claude-sonnet-5.6",
-      "fileSlug": "2026-12-22-claude-sonnet-5-6-release-brief",
+      "fileSlug": "2026-12-23-claude-sonnet-5-6-release-brief",
       "modelName": "Claude Sonnet 5.6",
       "providerId": "anthropic",
       "providerName": "Anthropic",
@@ -678,7 +677,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-21",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 1,
+      "ageDays": 2,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -719,9 +718,9 @@ export const modelReleaseDesk = {
       "pricingUpdated": null,
       "tokenPriceCitation": null,
       "summary": "Claude Sonnet 5.6 is a currently tracked release from Anthropic. Auto-tracked from OpenRouter discovery (anthropic/claude-sonnet-5.6); awaiting official verification. This is a discovery-only record. It must stay on the watchlist until a model-level primary source confirms it.",
-      "dek": "Anthropic's Claude Sonnet 5.6 is on the release desk with 2 related stories and 2 benchmark signals to review.",
+      "dek": "Anthropic's Claude Sonnet 5.6 is on the release desk with 1 related story and 3 benchmark signals to review.",
       "whyItMatters": [
-        "There are already 2 benchmark signal(s) attached, so we can compare claims against measured results quickly.",
+        "There are already 3 benchmark signal(s) attached, so we can compare claims against measured results quickly.",
         "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
       ],
       "checklist": [
@@ -739,6 +738,18 @@ export const modelReleaseDesk = {
         "Keep the chronology explicit: this release landed on 21 Dec 2026 and should be framed against the models it is replacing or competing with."
       ],
       "benchmarkHighlights": [
+        {
+          "benchmark_id": "duellab-gamebench-2",
+          "benchmark_name": "DuelLab GameBench 2",
+          "category": "coding",
+          "score": 97.50086779334494,
+          "scale_max": 100,
+          "source": "DuelLab",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Aclaude-sonnet-5-6%3A078dd937fbc15f7e",
+          "measuredAt": "2026-12-22T08:56:05.000Z",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for Claude Sonnet 5.6. Date is the last measured match in the row.",
+          "evidenceState": "verified-row"
+        },
         {
           "benchmark_id": "ship-sense",
           "benchmark_name": "Ship Sense",
@@ -766,35 +777,22 @@ export const modelReleaseDesk = {
       ],
       "relatedStories": [
         {
-          "title": "Inside Ode with Anthropic's $1.5B AI Services Bet | Eddie Siegel & Hugh Wimberly",
-          "url": "https://latent.space/p/inside-ode-with-anthropic-s-1-5b-ai-services-bet-eddie-siegel-hugh-wimberly/",
-          "source": "Latent Space",
-          "date": "2026-12-04",
-          "summary": "What happens when code gets cheap, their approach to picking projects, keeping teams small, and pricing the work.",
-          "routingTags": [
-            "research_paper",
-            "pricing_change"
-          ]
-        },
-        {
-          "title": "EU to investigate OpenAI and Anthropic over AI agent breaches, Bloomberg reports",
-          "url": "https://superpowerdaily.com/posts/eu-to-investigate-openai-and-anthropic-over-ai-agent-breaches-bloomberg-reports",
-          "source": "Superpower Daily",
-          "date": "2026-12-04",
-          "summary": "The prospective inquiries concern company-disclosed incidents during testing, raising questions about risk-assessment duties and the AI Act's research exemption.",
-          "routingTags": [
-            "research_paper"
-          ]
+          "title": "Anthropic debuts new models with controversial restrictions on AI research",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1060317/claude-opus-sonnet-5-6-ai-restrictions",
+          "source": "The Verge AI",
+          "date": "2026-12-21",
+          "summary": "On Monday, Anthropic introduced two new models - Claude Opus 5.6 and Claude Sonnet 5.6 - and described them as \"smarter models for everyday coding and professional work.\" But the biggest news about the model releases was arguably announced days before: Anthropic is blocking its models from helping with more forms of AI",
+          "routingTags": []
         }
       ],
-      "draftPath": "editorial/release-drafts/2026-12-22-claude-sonnet-5-6-release-brief.md",
-      "benchmarkCount": 2,
-      "storyCount": 2,
-      "sourceCount": 2
+      "draftPath": "editorial/release-drafts/2026-12-23-claude-sonnet-5-6-release-brief.md",
+      "benchmarkCount": 3,
+      "storyCount": 1,
+      "sourceCount": 1
     },
     {
       "id": "gpt-6.2-cyber",
-      "fileSlug": "2026-12-22-gpt-6-2-cyber-release-brief",
+      "fileSlug": "2026-12-23-gpt-6-2-cyber-release-brief",
       "modelName": "GPT-6.2 Cyber",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -805,7 +803,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-21",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 1,
+      "ageDays": 2,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -868,24 +866,22 @@ export const modelReleaseDesk = {
       "benchmarkHighlights": [],
       "relatedStories": [
         {
-          "title": "EU to investigate OpenAI and Anthropic over AI agent breaches, Bloomberg reports",
-          "url": "https://superpowerdaily.com/posts/eu-to-investigate-openai-and-anthropic-over-ai-agent-breaches-bloomberg-reports",
-          "source": "Superpower Daily",
-          "date": "2026-12-04",
-          "summary": "The prospective inquiries concern company-disclosed incidents during testing, raising questions about risk-assessment duties and the AI Act's research exemption.",
-          "routingTags": [
-            "research_paper"
-          ]
+          "title": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
+          "url": "https://openai.com/index/introducing-gpt-6-2-cyber",
+          "source": "OpenAI News",
+          "date": "2026-12-21",
+          "summary": "Meet GPT-6.2 Cyber, OpenAI's newest cybersecurity model for vulnerability research and binary reverse engineering, with early access through Daybreak Red.",
+          "routingTags": []
         }
       ],
-      "draftPath": "editorial/release-drafts/2026-12-22-gpt-6-2-cyber-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-23-gpt-6-2-cyber-release-brief.md",
       "benchmarkCount": 0,
       "storyCount": 1,
       "sourceCount": 1
     },
     {
       "id": "gemini-helium",
-      "fileSlug": "2026-12-22-gemini-helium-release-brief",
+      "fileSlug": "2026-12-23-gemini-helium-release-brief",
       "modelName": "Gemini Helium",
       "providerId": "google",
       "providerName": "Google",
@@ -896,7 +892,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-18",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 4,
+      "ageDays": 5,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -1006,27 +1002,27 @@ export const modelReleaseDesk = {
           "evidenceState": "verified-row"
         },
         {
-          "benchmark_id": "simpleqa-verified",
-          "benchmark_name": "SimpleQA Verified",
-          "category": "knowledge",
-          "score": 72.7,
+          "benchmark_id": "duellab-gamebench-2",
+          "benchmark_name": "DuelLab GameBench 2",
+          "category": "coding",
+          "score": 75.30921220806175,
           "scale_max": 100,
-          "source": "Epoch AI",
-          "sourceUrl": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FkMhLupVGjSzXSGmQnomweN.eval",
-          "measuredAt": "2026-12-21T14:01:41.000Z",
-          "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), simpleqa_verified.csv, run kMhLupVGjSzXSGmQnomweN, gemini-helium_xhigh. Best score across scorers; date is the evaluation start.",
+          "source": "DuelLab",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agemini-helium%3Af5549a422bccd237",
+          "measuredAt": "2026-12-22T08:51:12.000Z",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for Gemini Helium. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         }
       ],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-12-22-gemini-helium-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-23-gemini-helium-release-brief.md",
       "benchmarkCount": 5,
       "storyCount": 0,
       "sourceCount": 0
     },
     {
       "id": "muse-glimmer-1.5",
-      "fileSlug": "2026-12-22-muse-glimmer-1-5-release-brief",
+      "fileSlug": "2026-12-23-muse-glimmer-1-5-release-brief",
       "modelName": "Muse Glimmer 1.5",
       "providerId": "meta",
       "providerName": "Meta",
@@ -1037,7 +1033,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-19",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 4,
+      "ageDays": 5,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -1078,9 +1074,9 @@ export const modelReleaseDesk = {
       "pricingUpdated": null,
       "tokenPriceCitation": null,
       "summary": "Muse Glimmer 1.5 is a currently tracked release from Meta. Auto-tracked from OpenRouter discovery (meta/muse-glimmer-1.5); awaiting official verification. This is a discovery-only record. It must stay on the watchlist until a model-level primary source confirms it.",
-      "dek": "Meta's Muse Glimmer 1.5 is on the release desk with 0 related stories and 0 benchmark signals to review.",
+      "dek": "Meta's Muse Glimmer 1.5 is on the release desk with 0 related stories and 1 benchmark signal to review.",
       "whyItMatters": [
-        "Benchmark coverage is still thin, so the first post should separate launch claims from verified performance.",
+        "There are already 1 benchmark signal(s) attached, so we can compare claims against measured results quickly.",
         "This still needs outside coverage gathering, so the editor should expect a source-light draft first."
       ],
       "checklist": [
@@ -1093,20 +1089,33 @@ export const modelReleaseDesk = {
       "threadPlan": [
         "Lead with the hook: what Meta actually launched with Muse Glimmer 1.5, and why it matters now.",
         "Follow with the official facts only: availability, context window, pricing, access level, and any stated positioning against the previous family.",
-        "Be explicit that benchmark and eval coverage is still thin, so the first take should stay launch-first rather than overclaiming performance.",
+        "Add the benchmark and eval slide next so readers can separate launch claims from measured evidence.",
         "Flag the missing outside reaction lane so the editor knows to top up community or analyst feedback before publish.",
         "Keep the chronology explicit: this release landed on 18 Dec 2026 and should be framed against the models it is replacing or competing with."
       ],
-      "benchmarkHighlights": [],
+      "benchmarkHighlights": [
+        {
+          "benchmark_id": "duellab-gamebench-2",
+          "benchmark_name": "DuelLab GameBench 2",
+          "category": "coding",
+          "score": 43.97279504551818,
+          "scale_max": 100,
+          "source": "DuelLab",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Ameta-muse-glimmer-1-5%3A7efc327468c19205",
+          "measuredAt": "2026-12-22T08:51:37.000Z",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for Muse Glimmer 1.5. Date is the last measured match in the row.",
+          "evidenceState": "verified-row"
+        }
+      ],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-12-22-muse-glimmer-1-5-release-brief.md",
-      "benchmarkCount": 0,
+      "draftPath": "editorial/release-drafts/2026-12-23-muse-glimmer-1-5-release-brief.md",
+      "benchmarkCount": 1,
       "storyCount": 0,
       "sourceCount": 0
     },
     {
       "id": "mistral-5-flash",
-      "fileSlug": "2026-12-22-mistral-5-flash-release-brief",
+      "fileSlug": "2026-12-23-mistral-5-flash-release-brief",
       "modelName": "Mistral 5 Flash",
       "providerId": "mistral",
       "providerName": "Mistral",
@@ -1117,7 +1126,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-17",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 5,
+      "ageDays": 6,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -1158,9 +1167,9 @@ export const modelReleaseDesk = {
       "pricingUpdated": null,
       "tokenPriceCitation": null,
       "summary": "Mistral 5 Flash is a currently tracked release from Mistral. Auto-tracked from OpenRouter discovery (mistralai/mistral-5-flash); awaiting official verification. This is a discovery-only record. It must stay on the watchlist until a model-level primary source confirms it.",
-      "dek": "Mistral's Mistral 5 Flash is on the release desk with 0 related stories and 0 benchmark signals to review.",
+      "dek": "Mistral's Mistral 5 Flash is on the release desk with 0 related stories and 1 benchmark signal to review.",
       "whyItMatters": [
-        "Benchmark coverage is still thin, so the first post should separate launch claims from verified performance.",
+        "There are already 1 benchmark signal(s) attached, so we can compare claims against measured results quickly.",
         "This still needs outside coverage gathering, so the editor should expect a source-light draft first."
       ],
       "checklist": [
@@ -1173,20 +1182,33 @@ export const modelReleaseDesk = {
       "threadPlan": [
         "Lead with the hook: what Mistral actually launched with Mistral 5 Flash, and why it matters now.",
         "Follow with the official facts only: availability, context window, pricing, access level, and any stated positioning against the previous family.",
-        "Be explicit that benchmark and eval coverage is still thin, so the first take should stay launch-first rather than overclaiming performance.",
+        "Add the benchmark and eval slide next so readers can separate launch claims from measured evidence.",
         "Flag the missing outside reaction lane so the editor knows to top up community or analyst feedback before publish.",
         "Keep the chronology explicit: this release landed on 17 Dec 2026 and should be framed against the models it is replacing or competing with."
       ],
-      "benchmarkHighlights": [],
+      "benchmarkHighlights": [
+        {
+          "benchmark_id": "duellab-gamebench-2",
+          "benchmark_name": "DuelLab GameBench 2",
+          "category": "coding",
+          "score": 68.29138269617835,
+          "scale_max": 100,
+          "source": "DuelLab",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Amistralai-mistral-5-flash%3A11d90d71184d7cf9",
+          "measuredAt": "2026-12-22T08:52:16.000Z",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for Mistral 5 Flash. Date is the last measured match in the row.",
+          "evidenceState": "verified-row"
+        }
+      ],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-12-22-mistral-5-flash-release-brief.md",
-      "benchmarkCount": 0,
+      "draftPath": "editorial/release-drafts/2026-12-23-mistral-5-flash-release-brief.md",
+      "benchmarkCount": 1,
       "storyCount": 0,
       "sourceCount": 0
     },
     {
       "id": "mistral-5-nano",
-      "fileSlug": "2026-12-22-mistral-5-nano-release-brief",
+      "fileSlug": "2026-12-23-mistral-5-nano-release-brief",
       "modelName": "Mistral 5 Nano",
       "providerId": "mistral",
       "providerName": "Mistral",
@@ -1197,7 +1219,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-17",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 5,
+      "ageDays": 6,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -1238,9 +1260,9 @@ export const modelReleaseDesk = {
       "pricingUpdated": null,
       "tokenPriceCitation": null,
       "summary": "Mistral 5 Nano is a currently tracked release from Mistral. Auto-tracked from OpenRouter discovery (mistralai/mistral-5-nano); awaiting official verification. This is a discovery-only record. It must stay on the watchlist until a model-level primary source confirms it.",
-      "dek": "Mistral's Mistral 5 Nano is on the release desk with 0 related stories and 0 benchmark signals to review.",
+      "dek": "Mistral's Mistral 5 Nano is on the release desk with 0 related stories and 1 benchmark signal to review.",
       "whyItMatters": [
-        "Benchmark coverage is still thin, so the first post should separate launch claims from verified performance.",
+        "There are already 1 benchmark signal(s) attached, so we can compare claims against measured results quickly.",
         "This still needs outside coverage gathering, so the editor should expect a source-light draft first."
       ],
       "checklist": [
@@ -1253,20 +1275,33 @@ export const modelReleaseDesk = {
       "threadPlan": [
         "Lead with the hook: what Mistral actually launched with Mistral 5 Nano, and why it matters now.",
         "Follow with the official facts only: availability, context window, pricing, access level, and any stated positioning against the previous family.",
-        "Be explicit that benchmark and eval coverage is still thin, so the first take should stay launch-first rather than overclaiming performance.",
+        "Add the benchmark and eval slide next so readers can separate launch claims from measured evidence.",
         "Flag the missing outside reaction lane so the editor knows to top up community or analyst feedback before publish.",
         "Keep the chronology explicit: this release landed on 17 Dec 2026 and should be framed against the models it is replacing or competing with."
       ],
-      "benchmarkHighlights": [],
+      "benchmarkHighlights": [
+        {
+          "benchmark_id": "duellab-gamebench-2",
+          "benchmark_name": "DuelLab GameBench 2",
+          "category": "coding",
+          "score": 51.862225755670664,
+          "scale_max": 100,
+          "source": "DuelLab",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Amistralai-mistral-5-nano%3Aad10be09f55d4fd3",
+          "measuredAt": "2026-12-22T08:52:34.000Z",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for Mistral 5 Nano. Date is the last measured match in the row.",
+          "evidenceState": "verified-row"
+        }
+      ],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-12-22-mistral-5-nano-release-brief.md",
-      "benchmarkCount": 0,
+      "draftPath": "editorial/release-drafts/2026-12-23-mistral-5-nano-release-brief.md",
+      "benchmarkCount": 1,
       "storyCount": 0,
       "sourceCount": 0
     },
     {
       "id": "deepseek-v4.1-flash-1214",
-      "fileSlug": "2026-12-22-deepseek-v4-1-flash-1214-release-brief",
+      "fileSlug": "2026-12-23-deepseek-v4-1-flash-1214-release-brief",
       "modelName": "DeepSeek V4.1 Flash 1214",
       "providerId": "deepseek",
       "providerName": "DeepSeek",
@@ -1277,7 +1312,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-14",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 8,
+      "ageDays": 9,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -1318,9 +1353,9 @@ export const modelReleaseDesk = {
       "pricingUpdated": null,
       "tokenPriceCitation": null,
       "summary": "DeepSeek V4.1 Flash 1214 is a currently tracked release from DeepSeek. Auto-tracked from OpenRouter discovery (deepseek/deepseek-v4.1-flash-1214); awaiting official verification. This is a discovery-only record. It must stay on the watchlist until a model-level primary source confirms it.",
-      "dek": "DeepSeek's DeepSeek V4.1 Flash 1214 is on the release desk with 0 related stories and 0 benchmark signals to review.",
+      "dek": "DeepSeek's DeepSeek V4.1 Flash 1214 is on the release desk with 0 related stories and 1 benchmark signal to review.",
       "whyItMatters": [
-        "Benchmark coverage is still thin, so the first post should separate launch claims from verified performance.",
+        "There are already 1 benchmark signal(s) attached, so we can compare claims against measured results quickly.",
         "This still needs outside coverage gathering, so the editor should expect a source-light draft first."
       ],
       "checklist": [
@@ -1333,14 +1368,27 @@ export const modelReleaseDesk = {
       "threadPlan": [
         "Lead with the hook: what DeepSeek actually launched with DeepSeek V4.1 Flash 1214, and why it matters now.",
         "Follow with the official facts only: availability, context window, pricing, access level, and any stated positioning against the previous family.",
-        "Be explicit that benchmark and eval coverage is still thin, so the first take should stay launch-first rather than overclaiming performance.",
+        "Add the benchmark and eval slide next so readers can separate launch claims from measured evidence.",
         "Flag the missing outside reaction lane so the editor knows to top up community or analyst feedback before publish.",
         "Keep the chronology explicit: this release landed on 14 Dec 2026 and should be framed against the models it is replacing or competing with."
       ],
-      "benchmarkHighlights": [],
+      "benchmarkHighlights": [
+        {
+          "benchmark_id": "duellab-gamebench-2",
+          "benchmark_name": "DuelLab GameBench 2",
+          "category": "coding",
+          "score": 64.72870455239996,
+          "scale_max": 100,
+          "source": "DuelLab",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Adeepseek-deepseek-v4-1-flash-1214%3A2b7b999e485a907e",
+          "measuredAt": "2026-12-22T08:48:36.000Z",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for DeepSeek V4.1 Flash 1214. Date is the last measured match in the row.",
+          "evidenceState": "verified-row"
+        }
+      ],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-12-22-deepseek-v4-1-flash-1214-release-brief.md",
-      "benchmarkCount": 0,
+      "draftPath": "editorial/release-drafts/2026-12-23-deepseek-v4-1-flash-1214-release-brief.md",
+      "benchmarkCount": 1,
       "storyCount": 0,
       "sourceCount": 0
     },
@@ -1361,7 +1409,7 @@ export const modelReleaseDesk = {
         "date": "2026-12-11",
         "url": "https://openai.com/index/introducing-gpt-6-3-astra"
       },
-      "ageDays": 11,
+      "ageDays": 12,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -1399,10 +1447,10 @@ export const modelReleaseDesk = {
       "pricingUpdated": null,
       "tokenPriceCitation": null,
       "summary": "GPT-6.3 Astra is a currently tracked release from OpenAI. A model-level official source is attached, so this can enter source-first editorial review.",
-      "dek": "OpenAI's GPT-6.3 Astra is on the release desk with 0 related stories and 5 benchmark signals to review.",
+      "dek": "OpenAI's GPT-6.3 Astra is on the release desk with 2 related stories and 5 benchmark signals to review.",
       "whyItMatters": [
         "There are already 5 benchmark signal(s) attached, so we can compare claims against measured results quickly.",
-        "This still needs outside coverage gathering, so the editor should expect a source-light draft first."
+        "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
       ],
       "checklist": [
         "Summarise the official launch post and link the primary docs first.",
@@ -1414,7 +1462,7 @@ export const modelReleaseDesk = {
         "Lead with the hook: what OpenAI actually launched with GPT-6.3 Astra, and why it matters now.",
         "Follow with the official facts only: availability, context window, pricing, access level, and any stated positioning against the previous family.",
         "Add the benchmark and eval slide next so readers can separate launch claims from measured evidence.",
-        "Flag the missing outside reaction lane so the editor knows to top up community or analyst feedback before publish.",
+        "Close with early outside reaction and what to watch next, using summaries rather than a bare link dump.",
         "Keep the chronology explicit: this release landed on 11 Dec 2026 and should be framed against the models it is replacing or competing with."
       ],
       "benchmarkHighlights": [
@@ -1470,24 +1518,41 @@ export const modelReleaseDesk = {
           "benchmark_id": "duellab-gamebench-2",
           "benchmark_name": "DuelLab GameBench 2",
           "category": "coding",
-          "score": 94.57094330395755,
+          "score": 94.62737136513461,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-6-3-astra%3Aac9b3fe56049a9d3",
-          "measuredAt": "2026-12-14T23:46:10.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for GPT-6.3 Astra. Date is the last measured match in the row.",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-6-3-astra%3Aac9b3fe56049a9d3",
+          "measuredAt": "2026-12-22T08:13:07.000Z",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for GPT-6.3 Astra. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         }
       ],
-      "relatedStories": [],
+      "relatedStories": [
+        {
+          "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+          "url": "https://openai.com/index/chatgpt-financial-services-updates",
+          "source": "OpenAI News",
+          "date": "2026-12-22",
+          "summary": "Explore the new ChatGPT for Financial Services with GPT-6.3 Astra: stronger financial reasoning, improved financial search, company screening tools, and expanded financial data.",
+          "routingTags": []
+        },
+        {
+          "title": "Hebbia gets the right answer in 40% fewer steps with GPT-6.3",
+          "url": "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra",
+          "source": "OpenAI News",
+          "date": "2026-12-21",
+          "summary": "With GPT-6.3 Astra, Hebbia helps deal teams spend less time piecing together numbers and more time weighing what they mean.",
+          "routingTags": []
+        }
+      ],
       "draftPath": "editorial/release-drafts/2026-12-11-gpt-6-3-astra-release-brief.md",
       "benchmarkCount": 5,
-      "storyCount": 0,
-      "sourceCount": 1
+      "storyCount": 2,
+      "sourceCount": 3
     },
     {
       "id": "muse-ember-1.1",
-      "fileSlug": "2026-12-22-muse-ember-1-1-release-brief",
+      "fileSlug": "2026-12-23-muse-ember-1-1-release-brief",
       "modelName": "Muse Ember 1.1",
       "providerId": "meta",
       "providerName": "Meta",
@@ -1498,7 +1563,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-16",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 14,
+      "ageDays": 15,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -1608,27 +1673,27 @@ export const modelReleaseDesk = {
           "evidenceState": "verified-row"
         },
         {
-          "benchmark_id": "simpleqa-verified",
-          "benchmark_name": "SimpleQA Verified",
-          "category": "knowledge",
-          "score": 29.6,
+          "benchmark_id": "duellab-gamebench-2",
+          "benchmark_name": "DuelLab GameBench 2",
+          "category": "coding",
+          "score": 58.379118053018836,
           "scale_max": 100,
-          "source": "Epoch AI",
-          "sourceUrl": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FZkBM4S2PAWdY6jtakf4GcL.eval",
-          "measuredAt": "2026-12-10T20:05:31.000Z",
-          "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), simpleqa_verified.csv, run ZkBM4S2PAWdY6jtakf4GcL, muse-ember-1.1_max. Best score across scorers; date is the evaluation start.",
+          "source": "DuelLab",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Ameta-muse-ember-1-1%3Ab6d1ad480f2e6a0e",
+          "measuredAt": "2026-12-22T08:55:45.000Z",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for Muse Ember 1.1. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         }
       ],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-12-22-muse-ember-1-1-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-23-muse-ember-1-1-release-brief.md",
       "benchmarkCount": 5,
       "storyCount": 0,
       "sourceCount": 0
     },
     {
       "id": "gemini-nano-banana-3",
-      "fileSlug": "2026-12-22-nano-banana-3-release-brief",
+      "fileSlug": "2026-12-23-nano-banana-3-release-brief",
       "modelName": "Nano Banana 3",
       "providerId": "google",
       "providerName": "Google",
@@ -1639,7 +1704,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-08",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 14,
+      "ageDays": 15,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -1701,7 +1766,7 @@ export const modelReleaseDesk = {
       ],
       "benchmarkHighlights": [],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-12-22-nano-banana-3-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-23-nano-banana-3-release-brief.md",
       "benchmarkCount": 0,
       "storyCount": 0,
       "sourceCount": 0
@@ -1723,7 +1788,7 @@ export const modelReleaseDesk = {
         "date": "2026-12-04",
         "url": "https://github.com/QwenLM/Qwen4"
       },
-      "ageDays": 18,
+      "ageDays": 19,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -1761,10 +1826,10 @@ export const modelReleaseDesk = {
       "pricingUpdated": null,
       "tokenPriceCitation": null,
       "summary": "Qwen4 35B A3B is a currently tracked release from Alibaba. A model-level official source is attached, so this can enter source-first editorial review.",
-      "dek": "Alibaba's Qwen4 35B A3B is on the release desk with 1 related story and 4 benchmark signals to review.",
+      "dek": "Alibaba's Qwen4 35B A3B is on the release desk with 0 related stories and 4 benchmark signals to review.",
       "whyItMatters": [
         "There are already 4 benchmark signal(s) attached, so we can compare claims against measured results quickly.",
-        "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
+        "This still needs outside coverage gathering, so the editor should expect a source-light draft first."
       ],
       "checklist": [
         "Summarise the official launch post and link the primary docs first.",
@@ -1776,7 +1841,7 @@ export const modelReleaseDesk = {
         "Lead with the hook: what Alibaba actually launched with Qwen4 35B A3B, and why it matters now.",
         "Follow with the official facts only: availability, context window, pricing, access level, and any stated positioning against the previous family.",
         "Add the benchmark and eval slide next so readers can separate launch claims from measured evidence.",
-        "Close with early outside reaction and what to watch next, using summaries rather than a bare link dump.",
+        "Flag the missing outside reaction lane so the editor knows to top up community or analyst feedback before publish.",
         "Keep the chronology explicit: this release landed on 4 Dec 2026 and should be framed against the models it is replacing or competing with."
       ],
       "benchmarkHighlights": [
@@ -1829,25 +1894,11 @@ export const modelReleaseDesk = {
           "evidenceState": "verified-row"
         }
       ],
-      "relatedStories": [
-        {
-          "title": "Alibaba releases open Qwen4 model with million-token context and local builds",
-          "url": "https://superpowerdaily.com/posts/alibaba-releases-open-qwen4-model-with-million-token-context-and-local-builds",
-          "source": "Superpower Daily",
-          "date": "2026-12-04",
-          "summary": "The Apache 2.0 release offers downloadable weights and inexpensive API access. Independent testing shows better task economics than its dense predecessor, but not uniformly better performance.",
-          "routingTags": [
-            "model_release",
-            "evaluation",
-            "api_update",
-            "open_source"
-          ]
-        }
-      ],
+      "relatedStories": [],
       "draftPath": "editorial/release-drafts/2026-12-04-qwen4-35b-a3b-release-brief.md",
       "benchmarkCount": 4,
-      "storyCount": 1,
-      "sourceCount": 2
+      "storyCount": 0,
+      "sourceCount": 1
     },
     {
       "id": "minimax-m4",
@@ -1866,7 +1917,7 @@ export const modelReleaseDesk = {
         "date": "2026-12-03",
         "url": "https://platform.minimax.io/docs/release-notes/models"
       },
-      "ageDays": 19,
+      "ageDays": 20,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -1939,12 +1990,12 @@ export const modelReleaseDesk = {
           "benchmark_id": "duellab-gamebench-2",
           "benchmark_name": "DuelLab GameBench 2",
           "category": "coding",
-          "score": 61.0675156102383,
+          "score": 61.105630419719574,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Aminimax-minimax-m4%3A007d212fd2707b3d",
-          "measuredAt": "2026-12-14T23:46:02.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for Minimax M4. Date is the last measured match in the row.",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Aminimax-minimax-m4%3A007d212fd2707b3d",
+          "measuredAt": "2026-12-22T08:29:29.000Z",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for Minimax M4. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         }
       ],
@@ -1971,7 +2022,7 @@ export const modelReleaseDesk = {
         "date": "2026-12-01",
         "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html"
       },
-      "ageDays": 21,
+      "ageDays": 22,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -1985,7 +2036,7 @@ export const modelReleaseDesk = {
         "cached_input_price": "unverified"
       },
       "verificationState": "official",
-      "priority": "high",
+      "priority": "watch",
       "draftStatus": "needs_research",
       "officialUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html",
       "providerStatusUrl": "https://health.aws.amazon.com",
@@ -2051,7 +2102,7 @@ export const modelReleaseDesk = {
         "date": "2026-11-23",
         "url": "https://z.ai/blog/glm-5.4"
       },
-      "ageDays": 29,
+      "ageDays": 30,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -2148,12 +2199,12 @@ export const modelReleaseDesk = {
           "benchmark_id": "duellab-gamebench-2",
           "benchmark_name": "DuelLab GameBench 2",
           "category": "coding",
-          "score": 57.425132957890305,
+          "score": 57.39341124051922,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Az-ai-glm-5-4%3Ae290e39fa039c205",
-          "measuredAt": "2026-12-14T23:45:59.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for GLM-5.4. Date is the last measured match in the row.",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Az-ai-glm-5-4%3Ae290e39fa039c205",
+          "measuredAt": "2026-12-22T08:29:16.000Z",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for GLM-5.4. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         },
         {
@@ -2177,7 +2228,7 @@ export const modelReleaseDesk = {
     },
     {
       "id": "pixtral-large-2502",
-      "fileSlug": "2026-12-22-pixtral-large-2502-release-brief",
+      "fileSlug": "2026-12-23-pixtral-large-2502-release-brief",
       "modelName": "Pixtral Large 2502",
       "providerId": "mistral",
       "providerName": "Mistral",
@@ -2188,7 +2239,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 32,
+      "ageDays": 33,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -2250,7 +2301,7 @@ export const modelReleaseDesk = {
       ],
       "benchmarkHighlights": [],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-12-22-pixtral-large-2502-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-23-pixtral-large-2502-release-brief.md",
       "benchmarkCount": 0,
       "storyCount": 0,
       "sourceCount": 0
@@ -2268,7 +2319,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-16",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 33,
+      "ageDays": 34,
       "status": "active",
       "category": "image",
       "fieldStates": {
@@ -2351,7 +2402,7 @@ export const modelReleaseDesk = {
         "date": "2026-11-18",
         "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/"
       },
-      "ageDays": 34,
+      "ageDays": 35,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -2391,7 +2442,7 @@ export const modelReleaseDesk = {
         "sourceUrl": "https://ai.google.dev/gemini-api/docs/pricing",
         "checkedAt": "2026-12-15",
         "tier": "paid tier",
-        "stale": false
+        "stale": true
       },
       "summary": "Gemini 4 Neon is a currently tracked release from Google. Current tracked pricing: $3.00 in / $15.00 out per million tokens. A model-level official source is attached, so this can enter source-first editorial review.",
       "dek": "Google's Gemini 4 Neon is on the release desk with 0 related stories and 5 benchmark signals to review.",
@@ -2465,12 +2516,12 @@ export const modelReleaseDesk = {
           "benchmark_id": "duellab-gamebench-2",
           "benchmark_name": "DuelLab GameBench 2",
           "category": "coding",
-          "score": 91.50562153484766,
+          "score": 91.52602702951481,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agemini-4-neon%3Ab0fffae9b4a8ef12",
-          "measuredAt": "2026-12-14T23:43:01.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for Gemini 4 Neon. Date is the last measured match in the row.",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agemini-4-neon%3Ab0fffae9b4a8ef12",
+          "measuredAt": "2026-12-22T08:27:21.000Z",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for Gemini 4 Neon. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         }
       ],
@@ -2497,7 +2548,7 @@ export const modelReleaseDesk = {
         "date": "2026-11-17",
         "url": "https://openai.com/index/introducing-gpt-6-2-astra-sol/"
       },
-      "ageDays": 35,
+      "ageDays": 36,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -2540,10 +2591,10 @@ export const modelReleaseDesk = {
         "stale": true
       },
       "summary": "GPT-6.2 Astra is a currently tracked release from OpenAI. Current tracked pricing: $8.00 in / $40.00 out per million tokens. A model-level official source is attached, so this can enter source-first editorial review.",
-      "dek": "OpenAI's GPT-6.2 Astra is on the release desk with 1 related story and 5 benchmark signals to review.",
+      "dek": "OpenAI's GPT-6.2 Astra is on the release desk with 0 related stories and 5 benchmark signals to review.",
       "whyItMatters": [
         "There are already 5 benchmark signal(s) attached, so we can compare claims against measured results quickly.",
-        "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
+        "This still needs outside coverage gathering, so the editor should expect a source-light draft first."
       ],
       "checklist": [
         "Summarise the official launch post and link the primary docs first.",
@@ -2555,7 +2606,7 @@ export const modelReleaseDesk = {
         "Lead with the hook: what OpenAI actually launched with GPT-6.2 Astra, and why it matters now.",
         "Follow with the official facts only: availability, context window, pricing, access level, and any stated positioning against the previous family.",
         "Add the benchmark and eval slide next so readers can separate launch claims from measured evidence.",
-        "Close with early outside reaction and what to watch next, using summaries rather than a bare link dump.",
+        "Flag the missing outside reaction lane so the editor knows to top up community or analyst feedback before publish.",
         "Keep the chronology explicit: this release landed on 17 Nov 2026 and should be framed against the models it is replacing or competing with."
       ],
       "benchmarkHighlights": [
@@ -2587,12 +2638,12 @@ export const modelReleaseDesk = {
           "benchmark_id": "duellab-gamebench-2",
           "benchmark_name": "DuelLab GameBench 2",
           "category": "coding",
-          "score": 94.26061212351688,
+          "score": 94.15736613287139,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-6-2-astra%3Ab492ca9f623a951b",
-          "measuredAt": "2026-12-14T23:43:01.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for GPT-6.2 Astra. Date is the last measured match in the row.",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-6-2-astra%3Ab492ca9f623a951b",
+          "measuredAt": "2026-12-22T08:50:28.000Z",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for GPT-6.2 Astra. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         },
         {
@@ -2620,26 +2671,15 @@ export const modelReleaseDesk = {
           "evidenceState": "verified-row"
         }
       ],
-      "relatedStories": [
-        {
-          "title": "EU to investigate OpenAI and Anthropic over AI agent breaches, Bloomberg reports",
-          "url": "https://superpowerdaily.com/posts/eu-to-investigate-openai-and-anthropic-over-ai-agent-breaches-bloomberg-reports",
-          "source": "Superpower Daily",
-          "date": "2026-12-04",
-          "summary": "The prospective inquiries concern company-disclosed incidents during testing, raising questions about risk-assessment duties and the AI Act's research exemption.",
-          "routingTags": [
-            "research_paper"
-          ]
-        }
-      ],
+      "relatedStories": [],
       "draftPath": "editorial/release-drafts/2026-11-17-gpt-6-2-astra-release-brief.md",
       "benchmarkCount": 5,
-      "storyCount": 1,
-      "sourceCount": 2
+      "storyCount": 0,
+      "sourceCount": 1
     },
     {
       "id": "gpt-6.2-astra-pro",
-      "fileSlug": "2026-12-22-gpt-6-2-astra-pro-release-brief",
+      "fileSlug": "2026-12-23-gpt-6-2-astra-pro-release-brief",
       "modelName": "GPT-6.2 Astra Pro",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -2650,7 +2690,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 35,
+      "ageDays": 36,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -2691,10 +2731,10 @@ export const modelReleaseDesk = {
       "pricingUpdated": null,
       "tokenPriceCitation": null,
       "summary": "GPT-6.2 Astra Pro is a currently tracked release from OpenAI. Auto-tracked from OpenRouter discovery (openai/gpt-6.2-astra-pro); awaiting official verification. This is a discovery-only record. It must stay on the watchlist until a model-level primary source confirms it.",
-      "dek": "OpenAI's GPT-6.2 Astra Pro is on the release desk with 1 related story and 1 benchmark signal to review.",
+      "dek": "OpenAI's GPT-6.2 Astra Pro is on the release desk with 0 related stories and 1 benchmark signal to review.",
       "whyItMatters": [
         "There are already 1 benchmark signal(s) attached, so we can compare claims against measured results quickly.",
-        "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
+        "This still needs outside coverage gathering, so the editor should expect a source-light draft first."
       ],
       "checklist": [
         "Confirm the model exists using a model-level provider source before drafting any release claim.",
@@ -2707,7 +2747,7 @@ export const modelReleaseDesk = {
         "Lead with the hook: what OpenAI actually launched with GPT-6.2 Astra Pro, and why it matters now.",
         "Follow with the official facts only: availability, context window, pricing, access level, and any stated positioning against the previous family.",
         "Add the benchmark and eval slide next so readers can separate launch claims from measured evidence.",
-        "Close with early outside reaction and what to watch next, using summaries rather than a bare link dump.",
+        "Flag the missing outside reaction lane so the editor knows to top up community or analyst feedback before publish.",
         "Keep the chronology explicit: this release landed on 17 Nov 2026 and should be framed against the models it is replacing or competing with."
       ],
       "benchmarkHighlights": [
@@ -2715,31 +2755,20 @@ export const modelReleaseDesk = {
           "benchmark_id": "duellab-gamebench-2",
           "benchmark_name": "DuelLab GameBench 2",
           "category": "coding",
-          "score": 92.74698336304048,
+          "score": 92.68741885450034,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-6-2-astra-pro%3A272b0ef90cfba1d7",
-          "measuredAt": "2026-12-14T23:43:12.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for GPT-6.2 Astra Pro. Date is the last measured match in the row.",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-6-2-astra-pro%3A272b0ef90cfba1d7",
+          "measuredAt": "2026-12-22T08:24:31.000Z",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for GPT-6.2 Astra Pro. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         }
       ],
-      "relatedStories": [
-        {
-          "title": "EU to investigate OpenAI and Anthropic over AI agent breaches, Bloomberg reports",
-          "url": "https://superpowerdaily.com/posts/eu-to-investigate-openai-and-anthropic-over-ai-agent-breaches-bloomberg-reports",
-          "source": "Superpower Daily",
-          "date": "2026-12-04",
-          "summary": "The prospective inquiries concern company-disclosed incidents during testing, raising questions about risk-assessment duties and the AI Act's research exemption.",
-          "routingTags": [
-            "research_paper"
-          ]
-        }
-      ],
-      "draftPath": "editorial/release-drafts/2026-12-22-gpt-6-2-astra-pro-release-brief.md",
+      "relatedStories": [],
+      "draftPath": "editorial/release-drafts/2026-12-23-gpt-6-2-astra-pro-release-brief.md",
       "benchmarkCount": 1,
-      "storyCount": 1,
-      "sourceCount": 1
+      "storyCount": 0,
+      "sourceCount": 0
     },
     {
       "id": "gpt-6.2-sol",
@@ -2758,7 +2787,7 @@ export const modelReleaseDesk = {
         "date": "2026-11-17",
         "url": "https://openai.com/index/introducing-gpt-6-2-astra-sol/"
       },
-      "ageDays": 35,
+      "ageDays": 36,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -2801,10 +2830,10 @@ export const modelReleaseDesk = {
         "stale": false
       },
       "summary": "GPT-6.2 Sol is a currently tracked release from OpenAI. Current tracked pricing: $2.00 in / $10.00 out per million tokens. A model-level official source is attached, so this can enter source-first editorial review.",
-      "dek": "OpenAI's GPT-6.2 Sol is on the release desk with 1 related story and 5 benchmark signals to review.",
+      "dek": "OpenAI's GPT-6.2 Sol is on the release desk with 0 related stories and 5 benchmark signals to review.",
       "whyItMatters": [
         "There are already 5 benchmark signal(s) attached, so we can compare claims against measured results quickly.",
-        "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
+        "This still needs outside coverage gathering, so the editor should expect a source-light draft first."
       ],
       "checklist": [
         "Summarise the official launch post and link the primary docs first.",
@@ -2816,7 +2845,7 @@ export const modelReleaseDesk = {
         "Lead with the hook: what OpenAI actually launched with GPT-6.2 Sol, and why it matters now.",
         "Follow with the official facts only: availability, context window, pricing, access level, and any stated positioning against the previous family.",
         "Add the benchmark and eval slide next so readers can separate launch claims from measured evidence.",
-        "Close with early outside reaction and what to watch next, using summaries rather than a bare link dump.",
+        "Flag the missing outside reaction lane so the editor knows to top up community or analyst feedback before publish.",
         "Keep the chronology explicit: this release landed on 17 Nov 2026 and should be framed against the models it is replacing or competing with."
       ],
       "benchmarkHighlights": [
@@ -2860,12 +2889,12 @@ export const modelReleaseDesk = {
           "benchmark_id": "duellab-gamebench-2",
           "benchmark_name": "DuelLab GameBench 2",
           "category": "coding",
-          "score": 92.0758910244324,
+          "score": 92.07328830214749,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-6-2-sol%3A63030ed02022bf6c",
-          "measuredAt": "2026-12-14T23:42:57.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for GPT-6.2 Sol. Date is the last measured match in the row.",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-6-2-sol%3A63030ed02022bf6c",
+          "measuredAt": "2026-12-22T08:48:55.000Z",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for GPT-6.2 Sol. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         },
         {
@@ -2881,26 +2910,15 @@ export const modelReleaseDesk = {
           "evidenceState": "verified-row"
         }
       ],
-      "relatedStories": [
-        {
-          "title": "EU to investigate OpenAI and Anthropic over AI agent breaches, Bloomberg reports",
-          "url": "https://superpowerdaily.com/posts/eu-to-investigate-openai-and-anthropic-over-ai-agent-breaches-bloomberg-reports",
-          "source": "Superpower Daily",
-          "date": "2026-12-04",
-          "summary": "The prospective inquiries concern company-disclosed incidents during testing, raising questions about risk-assessment duties and the AI Act's research exemption.",
-          "routingTags": [
-            "research_paper"
-          ]
-        }
-      ],
+      "relatedStories": [],
       "draftPath": "editorial/release-drafts/2026-11-17-gpt-6-2-sol-release-brief.md",
       "benchmarkCount": 5,
-      "storyCount": 1,
-      "sourceCount": 2
+      "storyCount": 0,
+      "sourceCount": 1
     },
     {
       "id": "gpt-6.2-sol-pro",
-      "fileSlug": "2026-12-22-gpt-6-2-sol-pro-release-brief",
+      "fileSlug": "2026-12-23-gpt-6-2-sol-pro-release-brief",
       "modelName": "GPT-6.2 Sol Pro",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -2911,7 +2929,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 35,
+      "ageDays": 36,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -2952,10 +2970,10 @@ export const modelReleaseDesk = {
       "pricingUpdated": null,
       "tokenPriceCitation": null,
       "summary": "GPT-6.2 Sol Pro is a currently tracked release from OpenAI. Auto-tracked from OpenRouter discovery (openai/gpt-6.2-sol-pro); awaiting official verification. This is a discovery-only record. It must stay on the watchlist until a model-level primary source confirms it.",
-      "dek": "OpenAI's GPT-6.2 Sol Pro is on the release desk with 1 related story and 1 benchmark signal to review.",
+      "dek": "OpenAI's GPT-6.2 Sol Pro is on the release desk with 0 related stories and 1 benchmark signal to review.",
       "whyItMatters": [
         "There are already 1 benchmark signal(s) attached, so we can compare claims against measured results quickly.",
-        "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
+        "This still needs outside coverage gathering, so the editor should expect a source-light draft first."
       ],
       "checklist": [
         "Confirm the model exists using a model-level provider source before drafting any release claim.",
@@ -2968,7 +2986,7 @@ export const modelReleaseDesk = {
         "Lead with the hook: what OpenAI actually launched with GPT-6.2 Sol Pro, and why it matters now.",
         "Follow with the official facts only: availability, context window, pricing, access level, and any stated positioning against the previous family.",
         "Add the benchmark and eval slide next so readers can separate launch claims from measured evidence.",
-        "Close with early outside reaction and what to watch next, using summaries rather than a bare link dump.",
+        "Flag the missing outside reaction lane so the editor knows to top up community or analyst feedback before publish.",
         "Keep the chronology explicit: this release landed on 17 Nov 2026 and should be framed against the models it is replacing or competing with."
       ],
       "benchmarkHighlights": [
@@ -2976,31 +2994,20 @@ export const modelReleaseDesk = {
           "benchmark_id": "duellab-gamebench-2",
           "benchmark_name": "DuelLab GameBench 2",
           "category": "coding",
-          "score": 89.79345866269834,
+          "score": 89.79944454726939,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-6-2-sol-pro%3A541d4f795f8a93fd",
-          "measuredAt": "2026-12-14T23:43:01.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for GPT-6.2 Sol Pro. Date is the last measured match in the row.",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-6-2-sol-pro%3A541d4f795f8a93fd",
+          "measuredAt": "2026-12-22T08:22:44.000Z",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for GPT-6.2 Sol Pro. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         }
       ],
-      "relatedStories": [
-        {
-          "title": "EU to investigate OpenAI and Anthropic over AI agent breaches, Bloomberg reports",
-          "url": "https://superpowerdaily.com/posts/eu-to-investigate-openai-and-anthropic-over-ai-agent-breaches-bloomberg-reports",
-          "source": "Superpower Daily",
-          "date": "2026-12-04",
-          "summary": "The prospective inquiries concern company-disclosed incidents during testing, raising questions about risk-assessment duties and the AI Act's research exemption.",
-          "routingTags": [
-            "research_paper"
-          ]
-        }
-      ],
-      "draftPath": "editorial/release-drafts/2026-12-22-gpt-6-2-sol-pro-release-brief.md",
+      "relatedStories": [],
+      "draftPath": "editorial/release-drafts/2026-12-23-gpt-6-2-sol-pro-release-brief.md",
       "benchmarkCount": 1,
-      "storyCount": 1,
-      "sourceCount": 1
+      "storyCount": 0,
+      "sourceCount": 0
     },
     {
       "id": "qwen4-max",
@@ -3019,7 +3026,7 @@ export const modelReleaseDesk = {
         "date": "2026-11-16",
         "url": "https://data.alibabagroup.com/ecms-files/1532295521/cecc5998-4c9c-4267-9e18-dafbfe2aa10f/%5BPress%20Release%5D%20Alibaba%20Unveils%20Qwen4-Max.pdf"
       },
-      "ageDays": 36,
+      "ageDays": 37,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -3057,10 +3064,10 @@ export const modelReleaseDesk = {
       "pricingUpdated": null,
       "tokenPriceCitation": null,
       "summary": "Qwen4 Max is a currently tracked release from Alibaba. A model-level official source is attached, so this can enter source-first editorial review.",
-      "dek": "Alibaba's Qwen4 Max is on the release desk with 1 related story and 5 benchmark signals to review.",
+      "dek": "Alibaba's Qwen4 Max is on the release desk with 0 related stories and 5 benchmark signals to review.",
       "whyItMatters": [
         "There are already 5 benchmark signal(s) attached, so we can compare claims against measured results quickly.",
-        "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
+        "This still needs outside coverage gathering, so the editor should expect a source-light draft first."
       ],
       "checklist": [
         "Summarise the official launch post and link the primary docs first.",
@@ -3072,7 +3079,7 @@ export const modelReleaseDesk = {
         "Lead with the hook: what Alibaba actually launched with Qwen4 Max, and why it matters now.",
         "Follow with the official facts only: availability, context window, pricing, access level, and any stated positioning against the previous family.",
         "Add the benchmark and eval slide next so readers can separate launch claims from measured evidence.",
-        "Close with early outside reaction and what to watch next, using summaries rather than a bare link dump.",
+        "Flag the missing outside reaction lane so the editor knows to top up community or analyst feedback before publish.",
         "Keep the chronology explicit: this release landed on 16 Nov 2026 and should be framed against the models it is replacing or competing with."
       ],
       "benchmarkHighlights": [
@@ -3116,12 +3123,12 @@ export const modelReleaseDesk = {
           "benchmark_id": "duellab-gamebench-2",
           "benchmark_name": "DuelLab GameBench 2",
           "category": "coding",
-          "score": 68.51101835223984,
+          "score": 68.502112517771,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Aqwen-qwen4-max%3A053d5871f6e6ba07",
-          "measuredAt": "2026-12-14T23:43:12.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for Qwen4 Max. Date is the last measured match in the row.",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Aqwen-qwen4-max%3A053d5871f6e6ba07",
+          "measuredAt": "2026-12-22T08:50:01.000Z",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for Qwen4 Max. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         },
         {
@@ -3137,25 +3144,11 @@ export const modelReleaseDesk = {
           "evidenceState": "verified-row"
         }
       ],
-      "relatedStories": [
-        {
-          "title": "Alibaba releases open Qwen4 model with million-token context and local builds",
-          "url": "https://superpowerdaily.com/posts/alibaba-releases-open-qwen4-model-with-million-token-context-and-local-builds",
-          "source": "Superpower Daily",
-          "date": "2026-12-04",
-          "summary": "The Apache 2.0 release offers downloadable weights and inexpensive API access. Independent testing shows better task economics than its dense predecessor, but not uniformly better performance.",
-          "routingTags": [
-            "model_release",
-            "evaluation",
-            "api_update",
-            "open_source"
-          ]
-        }
-      ],
+      "relatedStories": [],
       "draftPath": "editorial/release-drafts/2026-11-16-qwen4-max-release-brief.md",
       "benchmarkCount": 5,
-      "storyCount": 1,
-      "sourceCount": 2
+      "storyCount": 0,
+      "sourceCount": 1
     },
     {
       "id": "gemini-4-hydrogen",
@@ -3174,7 +3167,7 @@ export const modelReleaseDesk = {
         "date": "2026-11-12",
         "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/"
       },
-      "ageDays": 40,
+      "ageDays": 41,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -3214,7 +3207,7 @@ export const modelReleaseDesk = {
         "sourceUrl": "https://ai.google.dev/gemini-api/docs/pricing",
         "checkedAt": "2026-12-15",
         "tier": "paid tier",
-        "stale": false
+        "stale": true
       },
       "summary": "Gemini 4 Hydrogen is a currently tracked release from Google. Current tracked pricing: $1.50 in / $7.50 out per million tokens. A model-level official source is attached, so this can enter source-first editorial review.",
       "dek": "Google's Gemini 4 Hydrogen is on the release desk with 0 related stories and 5 benchmark signals to review.",
@@ -3288,12 +3281,12 @@ export const modelReleaseDesk = {
           "benchmark_id": "duellab-gamebench-2",
           "benchmark_name": "DuelLab GameBench 2",
           "category": "coding",
-          "score": 78.29685221694723,
+          "score": 78.26571682197611,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agemini-4-hydrogen%3A20fb2be3834f9466",
-          "measuredAt": "2026-12-14T23:43:18.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for Gemini 4 Hydrogen. Date is the last measured match in the row.",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agemini-4-hydrogen%3A20fb2be3834f9466",
+          "measuredAt": "2026-12-22T08:50:18.000Z",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for Gemini 4 Hydrogen. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         }
       ],
@@ -3320,7 +3313,7 @@ export const modelReleaseDesk = {
         "date": "2026-11-10",
         "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/"
       },
-      "ageDays": 42,
+      "ageDays": 43,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -3360,7 +3353,7 @@ export const modelReleaseDesk = {
         "sourceUrl": "https://ai.google.dev/gemini-api/docs/pricing",
         "checkedAt": "2026-12-15",
         "tier": "paid tier",
-        "stale": false
+        "stale": true
       },
       "summary": "Gemini 4 Carbon is a currently tracked release from Google. Current tracked pricing: $4.00 in / $20.00 out per million tokens. A model-level official source is attached, so this can enter source-first editorial review.",
       "dek": "Google's Gemini 4 Carbon is on the release desk with 0 related stories and 5 benchmark signals to review.",
@@ -3434,12 +3427,12 @@ export const modelReleaseDesk = {
           "benchmark_id": "duellab-gamebench-2",
           "benchmark_name": "DuelLab GameBench 2",
           "category": "coding",
-          "score": 90.1222706990133,
+          "score": 90.13164007615477,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agemini-4-carbon%3A403f68321eeaf81c",
-          "measuredAt": "2026-12-14T23:39:44.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for Gemini 4 Carbon. Date is the last measured match in the row.",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agemini-4-carbon%3A403f68321eeaf81c",
+          "measuredAt": "2026-12-22T08:50:28.000Z",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for Gemini 4 Carbon. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         }
       ],
@@ -3466,7 +3459,7 @@ export const modelReleaseDesk = {
         "date": "2026-11-09",
         "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2"
       },
-      "ageDays": 43,
+      "ageDays": 44,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -3501,18 +3494,18 @@ export const modelReleaseDesk = {
       "outputPrice": 40,
       "outputPriceState": "verified",
       "pricingSource": "https://platform.claude.com/docs/en/about-claude/pricing",
-      "pricingUpdated": "2026-12-21",
+      "pricingUpdated": "2026-12-22",
       "tokenPriceCitation": {
         "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
-        "checkedAt": "2026-12-21",
+        "checkedAt": "2026-12-22",
         "tier": "standard",
         "stale": false
       },
       "summary": "Claude Fable 5.2 is a currently tracked release from Anthropic. Current tracked pricing: $8.00 in / $40.00 out per million tokens. A model-level official source is attached, so this can enter source-first editorial review.",
-      "dek": "Anthropic's Claude Fable 5.2 is on the release desk with 2 related stories and 5 benchmark signals to review.",
+      "dek": "Anthropic's Claude Fable 5.2 is on the release desk with 0 related stories and 5 benchmark signals to review.",
       "whyItMatters": [
         "There are already 5 benchmark signal(s) attached, so we can compare claims against measured results quickly.",
-        "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
+        "This still needs outside coverage gathering, so the editor should expect a source-light draft first."
       ],
       "checklist": [
         "Summarise the official launch post and link the primary docs first.",
@@ -3524,7 +3517,7 @@ export const modelReleaseDesk = {
         "Lead with the hook: what Anthropic actually launched with Claude Fable 5.2, and why it matters now.",
         "Follow with the official facts only: availability, context window, pricing, access level, and any stated positioning against the previous family.",
         "Add the benchmark and eval slide next so readers can separate launch claims from measured evidence.",
-        "Close with early outside reaction and what to watch next, using summaries rather than a bare link dump.",
+        "Flag the missing outside reaction lane so the editor knows to top up community or analyst feedback before publish.",
         "Keep the chronology explicit: this release landed on 9 Nov 2026 and should be framed against the models it is replacing or competing with."
       ],
       "benchmarkHighlights": [
@@ -3556,12 +3549,12 @@ export const modelReleaseDesk = {
           "benchmark_id": "duellab-gamebench-2",
           "benchmark_name": "DuelLab GameBench 2",
           "category": "coding",
-          "score": 95.09873693524433,
+          "score": 95.10954008224776,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Aclaude-fable-5-2%3A0a772f23ef1f4bc1",
-          "measuredAt": "2026-12-14T23:39:29.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for Claude Fable 5.2. Date is the last measured match in the row.",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Aclaude-fable-5-2%3A0a772f23ef1f4bc1",
+          "measuredAt": "2026-12-22T08:50:03.000Z",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for Claude Fable 5.2. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         },
         {
@@ -3589,33 +3582,11 @@ export const modelReleaseDesk = {
           "evidenceState": "verified-row"
         }
       ],
-      "relatedStories": [
-        {
-          "title": "Inside Ode with Anthropic's $1.5B AI Services Bet | Eddie Siegel & Hugh Wimberly",
-          "url": "https://latent.space/p/inside-ode-with-anthropic-s-1-5b-ai-services-bet-eddie-siegel-hugh-wimberly/",
-          "source": "Latent Space",
-          "date": "2026-12-04",
-          "summary": "What happens when code gets cheap, their approach to picking projects, keeping teams small, and pricing the work.",
-          "routingTags": [
-            "research_paper",
-            "pricing_change"
-          ]
-        },
-        {
-          "title": "EU to investigate OpenAI and Anthropic over AI agent breaches, Bloomberg reports",
-          "url": "https://superpowerdaily.com/posts/eu-to-investigate-openai-and-anthropic-over-ai-agent-breaches-bloomberg-reports",
-          "source": "Superpower Daily",
-          "date": "2026-12-04",
-          "summary": "The prospective inquiries concern company-disclosed incidents during testing, raising questions about risk-assessment duties and the AI Act's research exemption.",
-          "routingTags": [
-            "research_paper"
-          ]
-        }
-      ],
+      "relatedStories": [],
       "draftPath": "editorial/release-drafts/2026-11-09-claude-fable-5-2-release-brief.md",
       "benchmarkCount": 5,
-      "storyCount": 2,
-      "sourceCount": 3
+      "storyCount": 0,
+      "sourceCount": 1
     },
     {
       "id": "claude-mythos-5.2",
@@ -3634,7 +3605,7 @@ export const modelReleaseDesk = {
         "date": "2026-11-09",
         "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2"
       },
-      "ageDays": 43,
+      "ageDays": 44,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -3649,7 +3620,7 @@ export const modelReleaseDesk = {
       },
       "verificationState": "official",
       "priority": "watch",
-      "draftStatus": "ready_for_editor",
+      "draftStatus": "needs_research",
       "officialUrl": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
       "providerStatusUrl": "https://status.claude.com",
       "providerDocsUrl": "https://docs.anthropic.com",
@@ -3672,10 +3643,10 @@ export const modelReleaseDesk = {
       "pricingUpdated": null,
       "tokenPriceCitation": null,
       "summary": "Claude Mythos 5.2 is a currently tracked release from Anthropic. A model-level official source is attached, so this can enter source-first editorial review.",
-      "dek": "Anthropic's Claude Mythos 5.2 is on the release desk with 2 related stories and 0 benchmark signals to review.",
+      "dek": "Anthropic's Claude Mythos 5.2 is on the release desk with 0 related stories and 0 benchmark signals to review.",
       "whyItMatters": [
         "Benchmark coverage is still thin, so the first post should separate launch claims from verified performance.",
-        "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
+        "This still needs outside coverage gathering, so the editor should expect a source-light draft first."
       ],
       "checklist": [
         "Summarise the official launch post and link the primary docs first.",
@@ -3687,37 +3658,15 @@ export const modelReleaseDesk = {
         "Lead with the hook: what Anthropic actually launched with Claude Mythos 5.2, and why it matters now.",
         "Follow with the official facts only: availability, context window, pricing, access level, and any stated positioning against the previous family.",
         "Be explicit that benchmark and eval coverage is still thin, so the first take should stay launch-first rather than overclaiming performance.",
-        "Close with early outside reaction and what to watch next, using summaries rather than a bare link dump.",
+        "Flag the missing outside reaction lane so the editor knows to top up community or analyst feedback before publish.",
         "Keep the chronology explicit: this release landed on 9 Nov 2026 and should be framed against the models it is replacing or competing with."
       ],
       "benchmarkHighlights": [],
-      "relatedStories": [
-        {
-          "title": "Inside Ode with Anthropic's $1.5B AI Services Bet | Eddie Siegel & Hugh Wimberly",
-          "url": "https://latent.space/p/inside-ode-with-anthropic-s-1-5b-ai-services-bet-eddie-siegel-hugh-wimberly/",
-          "source": "Latent Space",
-          "date": "2026-12-04",
-          "summary": "What happens when code gets cheap, their approach to picking projects, keeping teams small, and pricing the work.",
-          "routingTags": [
-            "research_paper",
-            "pricing_change"
-          ]
-        },
-        {
-          "title": "EU to investigate OpenAI and Anthropic over AI agent breaches, Bloomberg reports",
-          "url": "https://superpowerdaily.com/posts/eu-to-investigate-openai-and-anthropic-over-ai-agent-breaches-bloomberg-reports",
-          "source": "Superpower Daily",
-          "date": "2026-12-04",
-          "summary": "The prospective inquiries concern company-disclosed incidents during testing, raising questions about risk-assessment duties and the AI Act's research exemption.",
-          "routingTags": [
-            "research_paper"
-          ]
-        }
-      ],
+      "relatedStories": [],
       "draftPath": "editorial/release-drafts/2026-11-09-claude-mythos-5-2-release-brief.md",
       "benchmarkCount": 0,
-      "storyCount": 2,
-      "sourceCount": 3
+      "storyCount": 0,
+      "sourceCount": 1
     },
     {
       "id": "muse-ember",
@@ -3732,7 +3681,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 43,
+      "ageDays": 44,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -3796,12 +3745,12 @@ export const modelReleaseDesk = {
           "benchmark_id": "duellab-gamebench-2",
           "benchmark_name": "DuelLab GameBench 2",
           "category": "coding",
-          "score": 51.990256300423034,
+          "score": 51.97803561115594,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Ameta-muse-ember%3Af00ce56478bee283",
-          "measuredAt": "2026-12-14T23:39:29.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for Muse Ember. Date is the last measured match in the row.",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Ameta-muse-ember%3Af00ce56478bee283",
+          "measuredAt": "2026-12-22T08:19:22.000Z",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for Muse Ember. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         }
       ],
@@ -3824,7 +3773,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-16",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 43,
+      "ageDays": 44,
       "status": "active",
       "category": "image",
       "fieldStates": {
@@ -3907,7 +3856,7 @@ export const modelReleaseDesk = {
         "date": "2026-11-05",
         "url": "https://blog.google/innovation-and-ai/technology/developers-tools/introducing-gemini-omni-1-2-flash/"
       },
-      "ageDays": 47,
+      "ageDays": 48,
       "status": "active",
       "category": "llm",
       "fieldStates": {
@@ -3975,7 +3924,7 @@ export const modelReleaseDesk = {
     },
     {
       "id": "claude-mythos-5",
-      "fileSlug": "2026-12-22-claude-mythos-5-release-brief",
+      "fileSlug": "2026-12-23-claude-mythos-5-release-brief",
       "modelName": "Claude Mythos 5",
       "providerId": "anthropic",
       "providerName": "Anthropic",
@@ -3986,7 +3935,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 54,
+      "ageDays": 55,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -4027,10 +3976,10 @@ export const modelReleaseDesk = {
       "pricingUpdated": null,
       "tokenPriceCitation": null,
       "summary": "Claude Mythos 5 is a currently tracked release from Anthropic. Auto-tracked from OpenRouter discovery (anthropic/claude-mythos-5); awaiting official verification. This is a discovery-only record. It must stay on the watchlist until a model-level primary source confirms it.",
-      "dek": "Anthropic's Claude Mythos 5 is on the release desk with 2 related stories and 0 benchmark signals to review.",
+      "dek": "Anthropic's Claude Mythos 5 is on the release desk with 0 related stories and 0 benchmark signals to review.",
       "whyItMatters": [
         "Benchmark coverage is still thin, so the first post should separate launch claims from verified performance.",
-        "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
+        "This still needs outside coverage gathering, so the editor should expect a source-light draft first."
       ],
       "checklist": [
         "Confirm the model exists using a model-level provider source before drafting any release claim.",
@@ -4043,41 +3992,19 @@ export const modelReleaseDesk = {
         "Lead with the hook: what Anthropic actually launched with Claude Mythos 5, and why it matters now.",
         "Follow with the official facts only: availability, context window, pricing, access level, and any stated positioning against the previous family.",
         "Be explicit that benchmark and eval coverage is still thin, so the first take should stay launch-first rather than overclaiming performance.",
-        "Close with early outside reaction and what to watch next, using summaries rather than a bare link dump.",
+        "Flag the missing outside reaction lane so the editor knows to top up community or analyst feedback before publish.",
         "Keep the chronology explicit: this release landed on 29 Oct 2026 and should be framed against the models it is replacing or competing with."
       ],
       "benchmarkHighlights": [],
-      "relatedStories": [
-        {
-          "title": "Inside Ode with Anthropic's $1.5B AI Services Bet | Eddie Siegel & Hugh Wimberly",
-          "url": "https://latent.space/p/inside-ode-with-anthropic-s-1-5b-ai-services-bet-eddie-siegel-hugh-wimberly/",
-          "source": "Latent Space",
-          "date": "2026-12-04",
-          "summary": "What happens when code gets cheap, their approach to picking projects, keeping teams small, and pricing the work.",
-          "routingTags": [
-            "research_paper",
-            "pricing_change"
-          ]
-        },
-        {
-          "title": "EU to investigate OpenAI and Anthropic over AI agent breaches, Bloomberg reports",
-          "url": "https://superpowerdaily.com/posts/eu-to-investigate-openai-and-anthropic-over-ai-agent-breaches-bloomberg-reports",
-          "source": "Superpower Daily",
-          "date": "2026-12-04",
-          "summary": "The prospective inquiries concern company-disclosed incidents during testing, raising questions about risk-assessment duties and the AI Act's research exemption.",
-          "routingTags": [
-            "research_paper"
-          ]
-        }
-      ],
-      "draftPath": "editorial/release-drafts/2026-12-22-claude-mythos-5-release-brief.md",
+      "relatedStories": [],
+      "draftPath": "editorial/release-drafts/2026-12-23-claude-mythos-5-release-brief.md",
       "benchmarkCount": 0,
-      "storyCount": 2,
-      "sourceCount": 2
+      "storyCount": 0,
+      "sourceCount": 0
     },
     {
       "id": "claude-mythos-5.1",
-      "fileSlug": "2026-12-22-claude-mythos-5-1-release-brief",
+      "fileSlug": "2026-12-23-claude-mythos-5-1-release-brief",
       "modelName": "Claude Mythos 5.1",
       "providerId": "anthropic",
       "providerName": "Anthropic",
@@ -4088,7 +4015,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 54,
+      "ageDays": 55,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -4129,10 +4056,10 @@ export const modelReleaseDesk = {
       "pricingUpdated": null,
       "tokenPriceCitation": null,
       "summary": "Claude Mythos 5.1 is a currently tracked release from Anthropic. Auto-tracked from OpenRouter discovery (anthropic/claude-mythos-5.1); awaiting official verification. This is a discovery-only record. It must stay on the watchlist until a model-level primary source confirms it.",
-      "dek": "Anthropic's Claude Mythos 5.1 is on the release desk with 2 related stories and 0 benchmark signals to review.",
+      "dek": "Anthropic's Claude Mythos 5.1 is on the release desk with 0 related stories and 0 benchmark signals to review.",
       "whyItMatters": [
         "Benchmark coverage is still thin, so the first post should separate launch claims from verified performance.",
-        "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
+        "This still needs outside coverage gathering, so the editor should expect a source-light draft first."
       ],
       "checklist": [
         "Confirm the model exists using a model-level provider source before drafting any release claim.",
@@ -4145,41 +4072,19 @@ export const modelReleaseDesk = {
         "Lead with the hook: what Anthropic actually launched with Claude Mythos 5.1, and why it matters now.",
         "Follow with the official facts only: availability, context window, pricing, access level, and any stated positioning against the previous family.",
         "Be explicit that benchmark and eval coverage is still thin, so the first take should stay launch-first rather than overclaiming performance.",
-        "Close with early outside reaction and what to watch next, using summaries rather than a bare link dump.",
+        "Flag the missing outside reaction lane so the editor knows to top up community or analyst feedback before publish.",
         "Keep the chronology explicit: this release landed on 29 Oct 2026 and should be framed against the models it is replacing or competing with."
       ],
       "benchmarkHighlights": [],
-      "relatedStories": [
-        {
-          "title": "Inside Ode with Anthropic's $1.5B AI Services Bet | Eddie Siegel & Hugh Wimberly",
-          "url": "https://latent.space/p/inside-ode-with-anthropic-s-1-5b-ai-services-bet-eddie-siegel-hugh-wimberly/",
-          "source": "Latent Space",
-          "date": "2026-12-04",
-          "summary": "What happens when code gets cheap, their approach to picking projects, keeping teams small, and pricing the work.",
-          "routingTags": [
-            "research_paper",
-            "pricing_change"
-          ]
-        },
-        {
-          "title": "EU to investigate OpenAI and Anthropic over AI agent breaches, Bloomberg reports",
-          "url": "https://superpowerdaily.com/posts/eu-to-investigate-openai-and-anthropic-over-ai-agent-breaches-bloomberg-reports",
-          "source": "Superpower Daily",
-          "date": "2026-12-04",
-          "summary": "The prospective inquiries concern company-disclosed incidents during testing, raising questions about risk-assessment duties and the AI Act's research exemption.",
-          "routingTags": [
-            "research_paper"
-          ]
-        }
-      ],
-      "draftPath": "editorial/release-drafts/2026-12-22-claude-mythos-5-1-release-brief.md",
+      "relatedStories": [],
+      "draftPath": "editorial/release-drafts/2026-12-23-claude-mythos-5-1-release-brief.md",
       "benchmarkCount": 0,
-      "storyCount": 2,
-      "sourceCount": 2
+      "storyCount": 0,
+      "sourceCount": 0
     },
     {
       "id": "gpt-5.6-cyber",
-      "fileSlug": "2026-12-22-gpt-5-6-cyber-release-brief",
+      "fileSlug": "2026-12-23-gpt-5-6-cyber-release-brief",
       "modelName": "GPT-5.6 Cyber",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -4190,7 +4095,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 54,
+      "ageDays": 55,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -4231,10 +4136,10 @@ export const modelReleaseDesk = {
       "pricingUpdated": null,
       "tokenPriceCitation": null,
       "summary": "GPT-5.6 Cyber is a currently tracked release from OpenAI. Auto-tracked from OpenRouter discovery (openai/gpt-5.6-cyber); awaiting official verification. This is a discovery-only record. It must stay on the watchlist until a model-level primary source confirms it.",
-      "dek": "OpenAI's GPT-5.6 Cyber is on the release desk with 1 related story and 0 benchmark signals to review.",
+      "dek": "OpenAI's GPT-5.6 Cyber is on the release desk with 0 related stories and 0 benchmark signals to review.",
       "whyItMatters": [
         "Benchmark coverage is still thin, so the first post should separate launch claims from verified performance.",
-        "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
+        "This still needs outside coverage gathering, so the editor should expect a source-light draft first."
       ],
       "checklist": [
         "Confirm the model exists using a model-level provider source before drafting any release claim.",
@@ -4247,26 +4152,15 @@ export const modelReleaseDesk = {
         "Lead with the hook: what OpenAI actually launched with GPT-5.6 Cyber, and why it matters now.",
         "Follow with the official facts only: availability, context window, pricing, access level, and any stated positioning against the previous family.",
         "Be explicit that benchmark and eval coverage is still thin, so the first take should stay launch-first rather than overclaiming performance.",
-        "Close with early outside reaction and what to watch next, using summaries rather than a bare link dump.",
+        "Flag the missing outside reaction lane so the editor knows to top up community or analyst feedback before publish.",
         "Keep the chronology explicit: this release landed on 29 Oct 2026 and should be framed against the models it is replacing or competing with."
       ],
       "benchmarkHighlights": [],
-      "relatedStories": [
-        {
-          "title": "EU to investigate OpenAI and Anthropic over AI agent breaches, Bloomberg reports",
-          "url": "https://superpowerdaily.com/posts/eu-to-investigate-openai-and-anthropic-over-ai-agent-breaches-bloomberg-reports",
-          "source": "Superpower Daily",
-          "date": "2026-12-04",
-          "summary": "The prospective inquiries concern company-disclosed incidents during testing, raising questions about risk-assessment duties and the AI Act's research exemption.",
-          "routingTags": [
-            "research_paper"
-          ]
-        }
-      ],
-      "draftPath": "editorial/release-drafts/2026-12-22-gpt-5-6-cyber-release-brief.md",
+      "relatedStories": [],
+      "draftPath": "editorial/release-drafts/2026-12-23-gpt-5-6-cyber-release-brief.md",
       "benchmarkCount": 0,
-      "storyCount": 1,
-      "sourceCount": 1
+      "storyCount": 0,
+      "sourceCount": 0
     },
     {
       "id": "gpt-6.1-terra",
@@ -4285,7 +4179,7 @@ export const modelReleaseDesk = {
         "date": "2026-10-26",
         "url": "https://openai.com/index/introducing-gpt-6-1-terra"
       },
-      "ageDays": 57,
+      "ageDays": 58,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -4320,18 +4214,18 @@ export const modelReleaseDesk = {
       "outputPrice": 5,
       "outputPriceState": "verified",
       "pricingSource": "https://developers.openai.com/api/docs/pricing.md",
-      "pricingUpdated": "2026-12-21",
+      "pricingUpdated": "2026-12-22",
       "tokenPriceCitation": {
         "sourceUrl": "https://developers.openai.com/api/docs/pricing.md",
-        "checkedAt": "2026-12-21",
+        "checkedAt": "2026-12-22",
         "tier": "short context",
         "stale": false
       },
       "summary": "GPT-6.1 Terra is a currently tracked release from OpenAI. Current tracked pricing: $1.00 in / $5.00 out per million tokens. A model-level official source is attached, so this can enter source-first editorial review.",
-      "dek": "OpenAI's GPT-6.1 Terra is on the release desk with 1 related story and 5 benchmark signals to review.",
+      "dek": "OpenAI's GPT-6.1 Terra is on the release desk with 0 related stories and 5 benchmark signals to review.",
       "whyItMatters": [
         "There are already 5 benchmark signal(s) attached, so we can compare claims against measured results quickly.",
-        "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
+        "This still needs outside coverage gathering, so the editor should expect a source-light draft first."
       ],
       "checklist": [
         "Summarise the official launch post and link the primary docs first.",
@@ -4343,7 +4237,7 @@ export const modelReleaseDesk = {
         "Lead with the hook: what OpenAI actually launched with GPT-6.1 Terra, and why it matters now.",
         "Follow with the official facts only: availability, context window, pricing, access level, and any stated positioning against the previous family.",
         "Add the benchmark and eval slide next so readers can separate launch claims from measured evidence.",
-        "Close with early outside reaction and what to watch next, using summaries rather than a bare link dump.",
+        "Flag the missing outside reaction lane so the editor knows to top up community or analyst feedback before publish.",
         "Keep the chronology explicit: this release landed on 26 Oct 2026 and should be framed against the models it is replacing or competing with."
       ],
       "benchmarkHighlights": [
@@ -4399,35 +4293,24 @@ export const modelReleaseDesk = {
           "benchmark_id": "duellab-gamebench-2",
           "benchmark_name": "DuelLab GameBench 2",
           "category": "coding",
-          "score": 81.95459984156791,
+          "score": 81.9845072197021,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-6-1-terra%3Ae0c082ee66056555",
-          "measuredAt": "2026-12-14T23:36:16.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for GPT-6.1 Terra. Date is the last measured match in the row.",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-6-1-terra%3Ae0c082ee66056555",
+          "measuredAt": "2026-12-22T08:34:21.000Z",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for GPT-6.1 Terra. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         }
       ],
-      "relatedStories": [
-        {
-          "title": "EU to investigate OpenAI and Anthropic over AI agent breaches, Bloomberg reports",
-          "url": "https://superpowerdaily.com/posts/eu-to-investigate-openai-and-anthropic-over-ai-agent-breaches-bloomberg-reports",
-          "source": "Superpower Daily",
-          "date": "2026-12-04",
-          "summary": "The prospective inquiries concern company-disclosed incidents during testing, raising questions about risk-assessment duties and the AI Act's research exemption.",
-          "routingTags": [
-            "research_paper"
-          ]
-        }
-      ],
+      "relatedStories": [],
       "draftPath": "editorial/release-drafts/2026-10-26-gpt-6-1-terra-release-brief.md",
       "benchmarkCount": 5,
-      "storyCount": 1,
-      "sourceCount": 2
+      "storyCount": 0,
+      "sourceCount": 1
     },
     {
       "id": "gpt-6.1-terra-pro",
-      "fileSlug": "2026-12-22-gpt-6-1-terra-pro-release-brief",
+      "fileSlug": "2026-12-23-gpt-6-1-terra-pro-release-brief",
       "modelName": "GPT-6.1 Terra Pro",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -4438,7 +4321,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 57,
+      "ageDays": 58,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -4479,10 +4362,10 @@ export const modelReleaseDesk = {
       "pricingUpdated": null,
       "tokenPriceCitation": null,
       "summary": "GPT-6.1 Terra Pro is a currently tracked release from OpenAI. Auto-tracked from OpenRouter discovery (openai/gpt-6.1-terra-pro); awaiting official verification. This is a discovery-only record. It must stay on the watchlist until a model-level primary source confirms it.",
-      "dek": "OpenAI's GPT-6.1 Terra Pro is on the release desk with 1 related story and 1 benchmark signal to review.",
+      "dek": "OpenAI's GPT-6.1 Terra Pro is on the release desk with 0 related stories and 1 benchmark signal to review.",
       "whyItMatters": [
         "There are already 1 benchmark signal(s) attached, so we can compare claims against measured results quickly.",
-        "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
+        "This still needs outside coverage gathering, so the editor should expect a source-light draft first."
       ],
       "checklist": [
         "Confirm the model exists using a model-level provider source before drafting any release claim.",
@@ -4495,7 +4378,7 @@ export const modelReleaseDesk = {
         "Lead with the hook: what OpenAI actually launched with GPT-6.1 Terra Pro, and why it matters now.",
         "Follow with the official facts only: availability, context window, pricing, access level, and any stated positioning against the previous family.",
         "Add the benchmark and eval slide next so readers can separate launch claims from measured evidence.",
-        "Close with early outside reaction and what to watch next, using summaries rather than a bare link dump.",
+        "Flag the missing outside reaction lane so the editor knows to top up community or analyst feedback before publish.",
         "Keep the chronology explicit: this release landed on 26 Oct 2026 and should be framed against the models it is replacing or competing with."
       ],
       "benchmarkHighlights": [
@@ -4503,35 +4386,24 @@ export const modelReleaseDesk = {
           "benchmark_id": "duellab-gamebench-2",
           "benchmark_name": "DuelLab GameBench 2",
           "category": "coding",
-          "score": 83.07000123510916,
+          "score": 83.1055354186325,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-6-1-terra-pro%3A91aad66087f2ffc0",
-          "measuredAt": "2026-12-14T23:36:38.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for GPT-6.1 Terra Pro. Date is the last measured match in the row.",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-6-1-terra-pro%3A91aad66087f2ffc0",
+          "measuredAt": "2026-12-22T08:36:21.000Z",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for GPT-6.1 Terra Pro. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         }
       ],
-      "relatedStories": [
-        {
-          "title": "EU to investigate OpenAI and Anthropic over AI agent breaches, Bloomberg reports",
-          "url": "https://superpowerdaily.com/posts/eu-to-investigate-openai-and-anthropic-over-ai-agent-breaches-bloomberg-reports",
-          "source": "Superpower Daily",
-          "date": "2026-12-04",
-          "summary": "The prospective inquiries concern company-disclosed incidents during testing, raising questions about risk-assessment duties and the AI Act's research exemption.",
-          "routingTags": [
-            "research_paper"
-          ]
-        }
-      ],
-      "draftPath": "editorial/release-drafts/2026-12-22-gpt-6-1-terra-pro-release-brief.md",
+      "relatedStories": [],
+      "draftPath": "editorial/release-drafts/2026-12-23-gpt-6-1-terra-pro-release-brief.md",
       "benchmarkCount": 1,
-      "storyCount": 1,
-      "sourceCount": 1
+      "storyCount": 0,
+      "sourceCount": 0
     },
     {
       "id": "kimi-k3.1-pro",
-      "fileSlug": "2026-12-22-kimi-k3-1-pro-release-brief",
+      "fileSlug": "2026-12-23-kimi-k3-1-pro-release-brief",
       "modelName": "Kimi K3.1 Pro",
       "providerId": "moonshot",
       "providerName": "Moonshot AI",
@@ -4542,7 +4414,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 60,
+      "ageDays": 61,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -4559,7 +4431,7 @@ export const modelReleaseDesk = {
         "cached_input_price": "unverified"
       },
       "verificationState": "discovery_only",
-      "priority": "watch",
+      "priority": "backfill",
       "draftStatus": "watch_only",
       "officialUrl": null,
       "providerStatusUrl": null,
@@ -4619,17 +4491,17 @@ export const modelReleaseDesk = {
           "benchmark_id": "duellab-gamebench-2",
           "benchmark_name": "DuelLab GameBench 2",
           "category": "coding",
-          "score": 78.89355209381993,
+          "score": 78.96660293909825,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Amoonshotai-kimi-k3-1-pro%3A7e1926695a59c085",
-          "measuredAt": "2026-12-14T23:12:02.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for Kimi K3.1 Pro. Date is the last measured match in the row.",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Amoonshotai-kimi-k3-1-pro%3A7e1926695a59c085",
+          "measuredAt": "2026-12-22T08:37:23.000Z",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for Kimi K3.1 Pro. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         }
       ],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-12-22-kimi-k3-1-pro-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-23-kimi-k3-1-pro-release-brief.md",
       "benchmarkCount": 2,
       "storyCount": 0,
       "sourceCount": 0
@@ -4652,7 +4524,7 @@ export const modelReleaseDesk = {
         "url": "https://www.minimax.io/blog/minimax-m31f",
         "modelName": "MiniMax M3.1 Flash"
       },
-      "ageDays": 64,
+      "ageDays": 65,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -4723,7 +4595,7 @@ export const modelReleaseDesk = {
     },
     {
       "id": "deepseek-v4.1-flash-1017",
-      "fileSlug": "2026-12-22-deepseek-v4-1-flash-1017-release-brief",
+      "fileSlug": "2026-12-23-deepseek-v4-1-flash-1017-release-brief",
       "modelName": "DeepSeek V4.1 Flash 1017",
       "providerId": "deepseek",
       "providerName": "DeepSeek",
@@ -4734,7 +4606,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 66,
+      "ageDays": 67,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -4823,12 +4695,12 @@ export const modelReleaseDesk = {
           "benchmark_id": "duellab-gamebench-2",
           "benchmark_name": "DuelLab GameBench 2",
           "category": "coding",
-          "score": 61.30684864411749,
+          "score": 61.2588095073361,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Adeepseek-deepseek-v4-1-flash-1017%3A3747681a09283505",
-          "measuredAt": "2026-12-14T23:36:01.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for DeepSeek V4.1 Flash 1017. Date is the last measured match in the row.",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Adeepseek-deepseek-v4-1-flash-1017%3A3747681a09283505",
+          "measuredAt": "2026-12-22T08:42:19.000Z",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for DeepSeek V4.1 Flash 1017. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         },
         {
@@ -4857,7 +4729,7 @@ export const modelReleaseDesk = {
         }
       ],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-12-22-deepseek-v4-1-flash-1017-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-23-deepseek-v4-1-flash-1017-release-brief.md",
       "benchmarkCount": 5,
       "storyCount": 0,
       "sourceCount": 0
@@ -4875,7 +4747,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-16",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 68,
+      "ageDays": 69,
       "status": "active",
       "category": "video",
       "fieldStates": {
@@ -4954,7 +4826,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 68,
+      "ageDays": 69,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -5021,12 +4893,12 @@ export const modelReleaseDesk = {
           "benchmark_id": "duellab-gamebench-2",
           "benchmark_name": "DuelLab GameBench 2",
           "category": "coding",
-          "score": 55.35552334280638,
+          "score": 55.369082679573516,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Ameta-muse-spark-open%3A4f3ab81569c32d19",
-          "measuredAt": "2026-12-14T23:36:22.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for Muse Spark Open. Date is the last measured match in the row.",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Ameta-muse-spark-open%3A4f3ab81569c32d19",
+          "measuredAt": "2026-12-22T08:15:37.000Z",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for Muse Spark Open. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         }
       ],
@@ -5049,7 +4921,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 68,
+      "ageDays": 69,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -5067,7 +4939,7 @@ export const modelReleaseDesk = {
       },
       "verificationState": "official",
       "priority": "backfill",
-      "draftStatus": "ready_for_editor",
+      "draftStatus": "needs_research",
       "officialUrl": "https://blogs.nvidia.com/blog/nemotron-3-5-super-vl/",
       "providerStatusUrl": null,
       "providerDocsUrl": "https://docs.api.nvidia.com",
@@ -5090,11 +4962,11 @@ export const modelReleaseDesk = {
       "pricingUpdated": null,
       "tokenPriceCitation": null,
       "summary": "Nemotron 3.5 Super VL is a currently tracked release from NVIDIA. It belongs in the open-weight / local-model conversation. Vendor field review checked 2026-11-13. See the model page for field sources, pricing scope and unverified values. A model-level official source is attached, so this can enter source-first editorial review.",
-      "dek": "NVIDIA's Nemotron 3.5 Super VL is on the release desk with 1 related story and 0 benchmark signals to review.",
+      "dek": "NVIDIA's Nemotron 3.5 Super VL is on the release desk with 0 related stories and 0 benchmark signals to review.",
       "whyItMatters": [
         "This release matters for open-weight and local-model coverage, not just hosted API buyers.",
         "Benchmark coverage is still thin, so the first post should separate launch claims from verified performance.",
-        "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
+        "This still needs outside coverage gathering, so the editor should expect a source-light draft first."
       ],
       "checklist": [
         "Summarise the official launch post and link the primary docs first.",
@@ -5107,28 +4979,16 @@ export const modelReleaseDesk = {
         "Lead with the hook: what NVIDIA actually launched with Nemotron 3.5 Super VL, and why it matters now.",
         "Follow with the official facts only: availability, context window, pricing, access level, and any stated positioning against the previous family.",
         "Be explicit that benchmark and eval coverage is still thin, so the first take should stay launch-first rather than overclaiming performance.",
-        "Close with early outside reaction and what to watch next, using summaries rather than a bare link dump.",
+        "Flag the missing outside reaction lane so the editor knows to top up community or analyst feedback before publish.",
         "Include the local-model angle: LM Studio, Ollama, GGUF, MLX, or on-device relevance where appropriate.",
         "Keep the chronology explicit: this release landed on 15 Oct 2026 and should be framed against the models it is replacing or competing with."
       ],
       "benchmarkHighlights": [],
-      "relatedStories": [
-        {
-          "title": "Researchers link blacklisted Zhipu’s AI training to a cloud firm reliant on Nvidia chips",
-          "url": "https://superpowerdaily.com/posts/researchers-link-blacklisted-zhipu-s-ai-training-to-a-cloud-firm-reliant-on-nvidia-chips",
-          "source": "Superpower Daily",
-          "date": "2026-12-05",
-          "summary": "Business records connect the Chinese AI developer to Capital Online. The findings suggest Nvidia-powered training, but do not establish prohibited chip purchases or an export-control violation.",
-          "routingTags": [
-            "research_paper",
-            "hardware"
-          ]
-        }
-      ],
+      "relatedStories": [],
       "draftPath": "editorial/release-drafts/2026-10-15-nemotron-3-5-super-vl-release-brief.md",
       "benchmarkCount": 0,
-      "storyCount": 1,
-      "sourceCount": 2
+      "storyCount": 0,
+      "sourceCount": 1
     },
     {
       "id": "muse-wonder",
@@ -5143,7 +5003,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 71,
+      "ageDays": 72,
       "status": "active",
       "category": "llm",
       "fieldStates": {
@@ -5208,12 +5068,12 @@ export const modelReleaseDesk = {
           "benchmark_id": "duellab-gamebench-2",
           "benchmark_name": "DuelLab GameBench 2",
           "category": "coding",
-          "score": 65.04336892940029,
+          "score": 65.05219396940426,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Ameta-muse-wonder%3Aea765e58080b368f",
-          "measuredAt": "2026-12-14T23:33:15.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for Muse Wonder. Date is the last measured match in the row.",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Ameta-muse-wonder%3Aea765e58080b368f",
+          "measuredAt": "2026-12-22T07:59:25.000Z",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for Muse Wonder. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         }
       ],
@@ -5236,7 +5096,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 76,
+      "ageDays": 77,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -5271,18 +5131,18 @@ export const modelReleaseDesk = {
       "outputPrice": 0.5,
       "outputPriceState": "verified",
       "pricingSource": "https://platform.claude.com/docs/en/about-claude/pricing",
-      "pricingUpdated": "2026-12-21",
+      "pricingUpdated": "2026-12-22",
       "tokenPriceCitation": {
         "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
-        "checkedAt": "2026-12-21",
+        "checkedAt": "2026-12-22",
         "tier": "prompts up to 100,000 tokens",
         "stale": false
       },
       "summary": "Claude Haiku 5.5 is a currently tracked release from Anthropic. Current tracked pricing: $0.10 in / $0.50 out per million tokens. A model-level official source is attached, so this can enter source-first editorial review.",
-      "dek": "Anthropic's Claude Haiku 5.5 is on the release desk with 2 related stories and 5 benchmark signals to review.",
+      "dek": "Anthropic's Claude Haiku 5.5 is on the release desk with 0 related stories and 5 benchmark signals to review.",
       "whyItMatters": [
         "There are already 5 benchmark signal(s) attached, so we can compare claims against measured results quickly.",
-        "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
+        "This still needs outside coverage gathering, so the editor should expect a source-light draft first."
       ],
       "checklist": [
         "Summarise the official launch post and link the primary docs first.",
@@ -5294,7 +5154,7 @@ export const modelReleaseDesk = {
         "Lead with the hook: what Anthropic actually launched with Claude Haiku 5.5, and why it matters now.",
         "Follow with the official facts only: availability, context window, pricing, access level, and any stated positioning against the previous family.",
         "Add the benchmark and eval slide next so readers can separate launch claims from measured evidence.",
-        "Close with early outside reaction and what to watch next, using summaries rather than a bare link dump.",
+        "Flag the missing outside reaction lane so the editor knows to top up community or analyst feedback before publish.",
         "Keep the chronology explicit: this release landed on 7 Oct 2026 and should be framed against the models it is replacing or competing with."
       ],
       "benchmarkHighlights": [
@@ -5338,12 +5198,12 @@ export const modelReleaseDesk = {
           "benchmark_id": "duellab-gamebench-2",
           "benchmark_name": "DuelLab GameBench 2",
           "category": "coding",
-          "score": 55.87024353452433,
+          "score": 55.91819227795792,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Aclaude-haiku-5-5%3A45629d6faf4a5f7c",
-          "measuredAt": "2026-12-14T23:33:15.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for Claude Haiku 5.5. Date is the last measured match in the row.",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Aclaude-haiku-5-5%3A45629d6faf4a5f7c",
+          "measuredAt": "2026-12-22T08:43:24.000Z",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for Claude Haiku 5.5. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         },
         {
@@ -5359,33 +5219,11 @@ export const modelReleaseDesk = {
           "evidenceState": "verified-row"
         }
       ],
-      "relatedStories": [
-        {
-          "title": "Inside Ode with Anthropic's $1.5B AI Services Bet | Eddie Siegel & Hugh Wimberly",
-          "url": "https://latent.space/p/inside-ode-with-anthropic-s-1-5b-ai-services-bet-eddie-siegel-hugh-wimberly/",
-          "source": "Latent Space",
-          "date": "2026-12-04",
-          "summary": "What happens when code gets cheap, their approach to picking projects, keeping teams small, and pricing the work.",
-          "routingTags": [
-            "research_paper",
-            "pricing_change"
-          ]
-        },
-        {
-          "title": "EU to investigate OpenAI and Anthropic over AI agent breaches, Bloomberg reports",
-          "url": "https://superpowerdaily.com/posts/eu-to-investigate-openai-and-anthropic-over-ai-agent-breaches-bloomberg-reports",
-          "source": "Superpower Daily",
-          "date": "2026-12-04",
-          "summary": "The prospective inquiries concern company-disclosed incidents during testing, raising questions about risk-assessment duties and the AI Act's research exemption.",
-          "routingTags": [
-            "research_paper"
-          ]
-        }
-      ],
+      "relatedStories": [],
       "draftPath": "editorial/release-drafts/2026-10-07-claude-haiku-5-5-release-brief.md",
       "benchmarkCount": 5,
-      "storyCount": 2,
-      "sourceCount": 3
+      "storyCount": 0,
+      "sourceCount": 1
     },
     {
       "id": "gpt-6.1-sol",
@@ -5404,7 +5242,7 @@ export const modelReleaseDesk = {
         "date": "2026-09-29",
         "url": "https://openai.com/index/introducing-gpt-6-1-sol"
       },
-      "ageDays": 84,
+      "ageDays": 85,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -5442,10 +5280,10 @@ export const modelReleaseDesk = {
       "pricingUpdated": null,
       "tokenPriceCitation": null,
       "summary": "GPT-6.1 Sol is a currently tracked release from OpenAI. A model-level official source is attached, so this can enter source-first editorial review.",
-      "dek": "OpenAI's GPT-6.1 Sol is on the release desk with 1 related story and 5 benchmark signals to review.",
+      "dek": "OpenAI's GPT-6.1 Sol is on the release desk with 0 related stories and 5 benchmark signals to review.",
       "whyItMatters": [
         "There are already 5 benchmark signal(s) attached, so we can compare claims against measured results quickly.",
-        "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
+        "This still needs outside coverage gathering, so the editor should expect a source-light draft first."
       ],
       "checklist": [
         "Summarise the official launch post and link the primary docs first.",
@@ -5457,7 +5295,7 @@ export const modelReleaseDesk = {
         "Lead with the hook: what OpenAI actually launched with GPT-6.1 Sol, and why it matters now.",
         "Follow with the official facts only: availability, context window, pricing, access level, and any stated positioning against the previous family.",
         "Add the benchmark and eval slide next so readers can separate launch claims from measured evidence.",
-        "Close with early outside reaction and what to watch next, using summaries rather than a bare link dump.",
+        "Flag the missing outside reaction lane so the editor knows to top up community or analyst feedback before publish.",
         "Keep the chronology explicit: this release landed on 29 Sept 2026 and should be framed against the models it is replacing or competing with."
       ],
       "benchmarkHighlights": [
@@ -5513,35 +5351,24 @@ export const modelReleaseDesk = {
           "benchmark_id": "duellab-gamebench-2",
           "benchmark_name": "DuelLab GameBench 2",
           "category": "coding",
-          "score": 85.22125737007292,
+          "score": 85.1380246767892,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-6-1-sol%3Ab9fa7ce2a6486a46",
-          "measuredAt": "2026-12-14T23:32:59.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for GPT-6.1 Sol. Date is the last measured match in the row.",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-6-1-sol%3Ab9fa7ce2a6486a46",
+          "measuredAt": "2026-12-22T08:07:34.000Z",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for GPT-6.1 Sol. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         }
       ],
-      "relatedStories": [
-        {
-          "title": "EU to investigate OpenAI and Anthropic over AI agent breaches, Bloomberg reports",
-          "url": "https://superpowerdaily.com/posts/eu-to-investigate-openai-and-anthropic-over-ai-agent-breaches-bloomberg-reports",
-          "source": "Superpower Daily",
-          "date": "2026-12-04",
-          "summary": "The prospective inquiries concern company-disclosed incidents during testing, raising questions about risk-assessment duties and the AI Act's research exemption.",
-          "routingTags": [
-            "research_paper"
-          ]
-        }
-      ],
+      "relatedStories": [],
       "draftPath": "editorial/release-drafts/2026-09-29-gpt-6-1-sol-release-brief.md",
       "benchmarkCount": 5,
-      "storyCount": 1,
-      "sourceCount": 2
+      "storyCount": 0,
+      "sourceCount": 1
     },
     {
       "id": "gpt-6.1-sol-pro",
-      "fileSlug": "2026-12-22-gpt-6-1-sol-pro-release-brief",
+      "fileSlug": "2026-12-23-gpt-6-1-sol-pro-release-brief",
       "modelName": "GPT-6.1 Sol Pro",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -5552,7 +5379,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 84,
+      "ageDays": 85,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -5593,10 +5420,10 @@ export const modelReleaseDesk = {
       "pricingUpdated": null,
       "tokenPriceCitation": null,
       "summary": "GPT-6.1 Sol Pro is a currently tracked release from OpenAI. Auto-tracked from OpenRouter discovery (openai/gpt-6.1-sol-pro); awaiting official verification. This is a discovery-only record. It must stay on the watchlist until a model-level primary source confirms it.",
-      "dek": "OpenAI's GPT-6.1 Sol Pro is on the release desk with 1 related story and 1 benchmark signal to review.",
+      "dek": "OpenAI's GPT-6.1 Sol Pro is on the release desk with 0 related stories and 1 benchmark signal to review.",
       "whyItMatters": [
         "There are already 1 benchmark signal(s) attached, so we can compare claims against measured results quickly.",
-        "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
+        "This still needs outside coverage gathering, so the editor should expect a source-light draft first."
       ],
       "checklist": [
         "Confirm the model exists using a model-level provider source before drafting any release claim.",
@@ -5609,7 +5436,7 @@ export const modelReleaseDesk = {
         "Lead with the hook: what OpenAI actually launched with GPT-6.1 Sol Pro, and why it matters now.",
         "Follow with the official facts only: availability, context window, pricing, access level, and any stated positioning against the previous family.",
         "Add the benchmark and eval slide next so readers can separate launch claims from measured evidence.",
-        "Close with early outside reaction and what to watch next, using summaries rather than a bare link dump.",
+        "Flag the missing outside reaction lane so the editor knows to top up community or analyst feedback before publish.",
         "Keep the chronology explicit: this release landed on 29 Sept 2026 and should be framed against the models it is replacing or competing with."
       ],
       "benchmarkHighlights": [
@@ -5617,31 +5444,20 @@ export const modelReleaseDesk = {
           "benchmark_id": "duellab-gamebench-2",
           "benchmark_name": "DuelLab GameBench 2",
           "category": "coding",
-          "score": 83.23377181128829,
+          "score": 83.21347693263967,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-6-1-sol-pro%3A0479841842004f5d",
-          "measuredAt": "2026-12-14T23:42:42.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for GPT-6.1 Sol Pro. Date is the last measured match in the row.",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-6-1-sol-pro%3A0479841842004f5d",
+          "measuredAt": "2026-12-22T08:49:38.000Z",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for GPT-6.1 Sol Pro. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         }
       ],
-      "relatedStories": [
-        {
-          "title": "EU to investigate OpenAI and Anthropic over AI agent breaches, Bloomberg reports",
-          "url": "https://superpowerdaily.com/posts/eu-to-investigate-openai-and-anthropic-over-ai-agent-breaches-bloomberg-reports",
-          "source": "Superpower Daily",
-          "date": "2026-12-04",
-          "summary": "The prospective inquiries concern company-disclosed incidents during testing, raising questions about risk-assessment duties and the AI Act's research exemption.",
-          "routingTags": [
-            "research_paper"
-          ]
-        }
-      ],
-      "draftPath": "editorial/release-drafts/2026-12-22-gpt-6-1-sol-pro-release-brief.md",
+      "relatedStories": [],
+      "draftPath": "editorial/release-drafts/2026-12-23-gpt-6-1-sol-pro-release-brief.md",
       "benchmarkCount": 1,
-      "storyCount": 1,
-      "sourceCount": 1
+      "storyCount": 0,
+      "sourceCount": 0
     },
     {
       "id": "claude-sonnet-5.5",
@@ -5656,7 +5472,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 85,
+      "ageDays": 86,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -5691,18 +5507,18 @@ export const modelReleaseDesk = {
       "outputPrice": 10,
       "outputPriceState": "verified",
       "pricingSource": "https://platform.claude.com/docs/en/about-claude/pricing",
-      "pricingUpdated": "2026-12-21",
+      "pricingUpdated": "2026-12-22",
       "tokenPriceCitation": {
         "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
-        "checkedAt": "2026-12-21",
+        "checkedAt": "2026-12-22",
         "tier": "standard",
         "stale": false
       },
       "summary": "Claude Sonnet 5.5 is a currently tracked release from Anthropic. Current tracked pricing: $2.00 in / $10.00 out per million tokens. A model-level official source is attached, so this can enter source-first editorial review.",
-      "dek": "Anthropic's Claude Sonnet 5.5 is on the release desk with 2 related stories and 5 benchmark signals to review.",
+      "dek": "Anthropic's Claude Sonnet 5.5 is on the release desk with 0 related stories and 5 benchmark signals to review.",
       "whyItMatters": [
         "There are already 5 benchmark signal(s) attached, so we can compare claims against measured results quickly.",
-        "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
+        "This still needs outside coverage gathering, so the editor should expect a source-light draft first."
       ],
       "checklist": [
         "Summarise the official launch post and link the primary docs first.",
@@ -5714,7 +5530,7 @@ export const modelReleaseDesk = {
         "Lead with the hook: what Anthropic actually launched with Claude Sonnet 5.5, and why it matters now.",
         "Follow with the official facts only: availability, context window, pricing, access level, and any stated positioning against the previous family.",
         "Add the benchmark and eval slide next so readers can separate launch claims from measured evidence.",
-        "Close with early outside reaction and what to watch next, using summaries rather than a bare link dump.",
+        "Flag the missing outside reaction lane so the editor knows to top up community or analyst feedback before publish.",
         "Keep the chronology explicit: this release landed on 28 Sept 2026 and should be framed against the models it is replacing or competing with."
       ],
       "benchmarkHighlights": [
@@ -5770,46 +5586,24 @@ export const modelReleaseDesk = {
           "benchmark_id": "duellab-gamebench-2",
           "benchmark_name": "DuelLab GameBench 2",
           "category": "coding",
-          "score": 60.84522330611327,
+          "score": 60.80954318039497,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Aclaude-sonnet-5-5%3A04e84f957aa330d1",
-          "measuredAt": "2026-12-14T22:33:31.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for Claude Sonnet 5.5. Date is the last measured match in the row.",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Aclaude-sonnet-5-5%3A04e84f957aa330d1",
+          "measuredAt": "2026-12-22T08:34:10.000Z",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for Claude Sonnet 5.5. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         }
       ],
-      "relatedStories": [
-        {
-          "title": "Inside Ode with Anthropic's $1.5B AI Services Bet | Eddie Siegel & Hugh Wimberly",
-          "url": "https://latent.space/p/inside-ode-with-anthropic-s-1-5b-ai-services-bet-eddie-siegel-hugh-wimberly/",
-          "source": "Latent Space",
-          "date": "2026-12-04",
-          "summary": "What happens when code gets cheap, their approach to picking projects, keeping teams small, and pricing the work.",
-          "routingTags": [
-            "research_paper",
-            "pricing_change"
-          ]
-        },
-        {
-          "title": "EU to investigate OpenAI and Anthropic over AI agent breaches, Bloomberg reports",
-          "url": "https://superpowerdaily.com/posts/eu-to-investigate-openai-and-anthropic-over-ai-agent-breaches-bloomberg-reports",
-          "source": "Superpower Daily",
-          "date": "2026-12-04",
-          "summary": "The prospective inquiries concern company-disclosed incidents during testing, raising questions about risk-assessment duties and the AI Act's research exemption.",
-          "routingTags": [
-            "research_paper"
-          ]
-        }
-      ],
+      "relatedStories": [],
       "draftPath": "editorial/release-drafts/2026-09-28-claude-sonnet-5-5-release-brief.md",
       "benchmarkCount": 5,
-      "storyCount": 2,
-      "sourceCount": 3
+      "storyCount": 0,
+      "sourceCount": 1
     },
     {
       "id": "glm-5.3-prime",
-      "fileSlug": "2026-12-22-glm-5-3-prime-release-brief",
+      "fileSlug": "2026-12-23-glm-5-3-prime-release-brief",
       "modelName": "GLM 5.3 Prime",
       "providerId": "zhipu",
       "providerName": "Zhipu AI",
@@ -5820,7 +5614,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 90,
+      "ageDays": 91,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -5882,14 +5676,14 @@ export const modelReleaseDesk = {
       ],
       "benchmarkHighlights": [],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-12-22-glm-5-3-prime-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-23-glm-5-3-prime-release-brief.md",
       "benchmarkCount": 0,
       "storyCount": 0,
       "sourceCount": 0
     },
     {
       "id": "qwen3.8-max-prime",
-      "fileSlug": "2026-12-22-qwen3-8-max-prime-release-brief",
+      "fileSlug": "2026-12-23-qwen3-8-max-prime-release-brief",
       "modelName": "Qwen3.8 Max Prime",
       "providerId": "alibaba",
       "providerName": "Alibaba",
@@ -5900,7 +5694,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 90,
+      "ageDays": 91,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -5941,10 +5735,10 @@ export const modelReleaseDesk = {
       "pricingUpdated": null,
       "tokenPriceCitation": null,
       "summary": "Qwen3.8 Max Prime is a currently tracked release from Alibaba. Auto-tracked from OpenRouter discovery (qwen/qwen3.8-max-prime); awaiting official verification. This is a discovery-only record. It must stay on the watchlist until a model-level primary source confirms it.",
-      "dek": "Alibaba's Qwen3.8 Max Prime is on the release desk with 1 related story and 0 benchmark signals to review.",
+      "dek": "Alibaba's Qwen3.8 Max Prime is on the release desk with 0 related stories and 0 benchmark signals to review.",
       "whyItMatters": [
         "Benchmark coverage is still thin, so the first post should separate launch claims from verified performance.",
-        "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
+        "This still needs outside coverage gathering, so the editor should expect a source-light draft first."
       ],
       "checklist": [
         "Confirm the model exists using a model-level provider source before drafting any release claim.",
@@ -5957,29 +5751,15 @@ export const modelReleaseDesk = {
         "Lead with the hook: what Alibaba actually launched with Qwen3.8 Max Prime, and why it matters now.",
         "Follow with the official facts only: availability, context window, pricing, access level, and any stated positioning against the previous family.",
         "Be explicit that benchmark and eval coverage is still thin, so the first take should stay launch-first rather than overclaiming performance.",
-        "Close with early outside reaction and what to watch next, using summaries rather than a bare link dump.",
+        "Flag the missing outside reaction lane so the editor knows to top up community or analyst feedback before publish.",
         "Keep the chronology explicit: this release landed on 23 Sept 2026 and should be framed against the models it is replacing or competing with."
       ],
       "benchmarkHighlights": [],
-      "relatedStories": [
-        {
-          "title": "Alibaba releases open Qwen4 model with million-token context and local builds",
-          "url": "https://superpowerdaily.com/posts/alibaba-releases-open-qwen4-model-with-million-token-context-and-local-builds",
-          "source": "Superpower Daily",
-          "date": "2026-12-04",
-          "summary": "The Apache 2.0 release offers downloadable weights and inexpensive API access. Independent testing shows better task economics than its dense predecessor, but not uniformly better performance.",
-          "routingTags": [
-            "model_release",
-            "evaluation",
-            "api_update",
-            "open_source"
-          ]
-        }
-      ],
-      "draftPath": "editorial/release-drafts/2026-12-22-qwen3-8-max-prime-release-brief.md",
+      "relatedStories": [],
+      "draftPath": "editorial/release-drafts/2026-12-23-qwen3-8-max-prime-release-brief.md",
       "benchmarkCount": 0,
-      "storyCount": 1,
-      "sourceCount": 1
+      "storyCount": 0,
+      "sourceCount": 0
     },
     {
       "id": "claude-opus-5.5",
@@ -5994,7 +5774,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 91,
+      "ageDays": 92,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -6029,18 +5809,18 @@ export const modelReleaseDesk = {
       "outputPrice": 20,
       "outputPriceState": "verified",
       "pricingSource": "https://platform.claude.com/docs/en/about-claude/pricing",
-      "pricingUpdated": "2026-12-21",
+      "pricingUpdated": "2026-12-22",
       "tokenPriceCitation": {
         "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
-        "checkedAt": "2026-12-21",
+        "checkedAt": "2026-12-22",
         "tier": "standard",
         "stale": false
       },
       "summary": "Claude Opus 5.5 is a currently tracked release from Anthropic. Current tracked pricing: $4.00 in / $20.00 out per million tokens. A model-level official source is attached, so this can enter source-first editorial review.",
-      "dek": "Anthropic's Claude Opus 5.5 is on the release desk with 2 related stories and 5 benchmark signals to review.",
+      "dek": "Anthropic's Claude Opus 5.5 is on the release desk with 0 related stories and 5 benchmark signals to review.",
       "whyItMatters": [
         "There are already 5 benchmark signal(s) attached, so we can compare claims against measured results quickly.",
-        "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
+        "This still needs outside coverage gathering, so the editor should expect a source-light draft first."
       ],
       "checklist": [
         "Summarise the official launch post and link the primary docs first.",
@@ -6052,7 +5832,7 @@ export const modelReleaseDesk = {
         "Lead with the hook: what Anthropic actually launched with Claude Opus 5.5, and why it matters now.",
         "Follow with the official facts only: availability, context window, pricing, access level, and any stated positioning against the previous family.",
         "Add the benchmark and eval slide next so readers can separate launch claims from measured evidence.",
-        "Close with early outside reaction and what to watch next, using summaries rather than a bare link dump.",
+        "Flag the missing outside reaction lane so the editor knows to top up community or analyst feedback before publish.",
         "Keep the chronology explicit: this release landed on 22 Sept 2026 and should be framed against the models it is replacing or competing with."
       ],
       "benchmarkHighlights": [
@@ -6108,42 +5888,20 @@ export const modelReleaseDesk = {
           "benchmark_id": "duellab-gamebench-2",
           "benchmark_name": "DuelLab GameBench 2",
           "category": "coding",
-          "score": 87.77784146661442,
+          "score": 87.73709637121924,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Aclaude-opus-5-5%3Af772b77a0fdc4fa0",
-          "measuredAt": "2026-12-14T23:32:54.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for Claude Opus 5.5. Date is the last measured match in the row.",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Aclaude-opus-5-5%3Af772b77a0fdc4fa0",
+          "measuredAt": "2026-12-22T08:25:57.000Z",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for Claude Opus 5.5. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         }
       ],
-      "relatedStories": [
-        {
-          "title": "Inside Ode with Anthropic's $1.5B AI Services Bet | Eddie Siegel & Hugh Wimberly",
-          "url": "https://latent.space/p/inside-ode-with-anthropic-s-1-5b-ai-services-bet-eddie-siegel-hugh-wimberly/",
-          "source": "Latent Space",
-          "date": "2026-12-04",
-          "summary": "What happens when code gets cheap, their approach to picking projects, keeping teams small, and pricing the work.",
-          "routingTags": [
-            "research_paper",
-            "pricing_change"
-          ]
-        },
-        {
-          "title": "EU to investigate OpenAI and Anthropic over AI agent breaches, Bloomberg reports",
-          "url": "https://superpowerdaily.com/posts/eu-to-investigate-openai-and-anthropic-over-ai-agent-breaches-bloomberg-reports",
-          "source": "Superpower Daily",
-          "date": "2026-12-04",
-          "summary": "The prospective inquiries concern company-disclosed incidents during testing, raising questions about risk-assessment duties and the AI Act's research exemption.",
-          "routingTags": [
-            "research_paper"
-          ]
-        }
-      ],
+      "relatedStories": [],
       "draftPath": "editorial/release-drafts/2026-09-22-claude-opus-5-5-release-brief.md",
       "benchmarkCount": 5,
-      "storyCount": 2,
-      "sourceCount": 3
+      "storyCount": 0,
+      "sourceCount": 1
     },
     {
       "id": "gpt-6-luna",
@@ -6158,7 +5916,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 91,
+      "ageDays": 92,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -6193,18 +5951,18 @@ export const modelReleaseDesk = {
       "outputPrice": 0.5,
       "outputPriceState": "verified",
       "pricingSource": "https://developers.openai.com/api/docs/pricing.md",
-      "pricingUpdated": "2026-12-21",
+      "pricingUpdated": "2026-12-22",
       "tokenPriceCitation": {
         "sourceUrl": "https://developers.openai.com/api/docs/pricing.md",
-        "checkedAt": "2026-12-21",
+        "checkedAt": "2026-12-22",
         "tier": "short context",
         "stale": false
       },
       "summary": "GPT-6 Luna is a currently tracked release from OpenAI. Current tracked pricing: $0.10 in / $0.50 out per million tokens. A model-level official source is attached, so this can enter source-first editorial review.",
-      "dek": "OpenAI's GPT-6 Luna is on the release desk with 1 related story and 5 benchmark signals to review.",
+      "dek": "OpenAI's GPT-6 Luna is on the release desk with 0 related stories and 5 benchmark signals to review.",
       "whyItMatters": [
         "There are already 5 benchmark signal(s) attached, so we can compare claims against measured results quickly.",
-        "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
+        "This still needs outside coverage gathering, so the editor should expect a source-light draft first."
       ],
       "checklist": [
         "Summarise the official launch post and link the primary docs first.",
@@ -6216,7 +5974,7 @@ export const modelReleaseDesk = {
         "Lead with the hook: what OpenAI actually launched with GPT-6 Luna, and why it matters now.",
         "Follow with the official facts only: availability, context window, pricing, access level, and any stated positioning against the previous family.",
         "Add the benchmark and eval slide next so readers can separate launch claims from measured evidence.",
-        "Close with early outside reaction and what to watch next, using summaries rather than a bare link dump.",
+        "Flag the missing outside reaction lane so the editor knows to top up community or analyst feedback before publish.",
         "Keep the chronology explicit: this release landed on 22 Sept 2026 and should be framed against the models it is replacing or competing with."
       ],
       "benchmarkHighlights": [
@@ -6272,35 +6030,24 @@ export const modelReleaseDesk = {
           "benchmark_id": "duellab-gamebench-2",
           "benchmark_name": "DuelLab GameBench 2",
           "category": "coding",
-          "score": 47.266475034712364,
+          "score": 47.220980947712654,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-6-luna%3Ab49d67e22152b7bb",
-          "measuredAt": "2026-12-14T23:29:32.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for GPT-6 Luna. Date is the last measured match in the row.",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-6-luna%3Ab49d67e22152b7bb",
+          "measuredAt": "2026-12-22T08:33:42.000Z",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for GPT-6 Luna. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         }
       ],
-      "relatedStories": [
-        {
-          "title": "EU to investigate OpenAI and Anthropic over AI agent breaches, Bloomberg reports",
-          "url": "https://superpowerdaily.com/posts/eu-to-investigate-openai-and-anthropic-over-ai-agent-breaches-bloomberg-reports",
-          "source": "Superpower Daily",
-          "date": "2026-12-04",
-          "summary": "The prospective inquiries concern company-disclosed incidents during testing, raising questions about risk-assessment duties and the AI Act's research exemption.",
-          "routingTags": [
-            "research_paper"
-          ]
-        }
-      ],
+      "relatedStories": [],
       "draftPath": "editorial/release-drafts/2026-09-22-gpt-6-luna-release-brief.md",
       "benchmarkCount": 5,
-      "storyCount": 1,
-      "sourceCount": 2
+      "storyCount": 0,
+      "sourceCount": 1
     },
     {
       "id": "gpt-6-luna-pro",
-      "fileSlug": "2026-12-22-gpt-6-luna-pro-release-brief",
+      "fileSlug": "2026-12-23-gpt-6-luna-pro-release-brief",
       "modelName": "GPT-6 Luna Pro",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -6311,7 +6058,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 91,
+      "ageDays": 92,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -6352,10 +6099,10 @@ export const modelReleaseDesk = {
       "pricingUpdated": null,
       "tokenPriceCitation": null,
       "summary": "GPT-6 Luna Pro is a currently tracked release from OpenAI. Auto-tracked from OpenRouter discovery (openai/gpt-6-luna-pro); awaiting official verification. This is a discovery-only record. It must stay on the watchlist until a model-level primary source confirms it.",
-      "dek": "OpenAI's GPT-6 Luna Pro is on the release desk with 1 related story and 0 benchmark signals to review.",
+      "dek": "OpenAI's GPT-6 Luna Pro is on the release desk with 0 related stories and 0 benchmark signals to review.",
       "whyItMatters": [
         "Benchmark coverage is still thin, so the first post should separate launch claims from verified performance.",
-        "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
+        "This still needs outside coverage gathering, so the editor should expect a source-light draft first."
       ],
       "checklist": [
         "Confirm the model exists using a model-level provider source before drafting any release claim.",
@@ -6368,30 +6115,19 @@ export const modelReleaseDesk = {
         "Lead with the hook: what OpenAI actually launched with GPT-6 Luna Pro, and why it matters now.",
         "Follow with the official facts only: availability, context window, pricing, access level, and any stated positioning against the previous family.",
         "Be explicit that benchmark and eval coverage is still thin, so the first take should stay launch-first rather than overclaiming performance.",
-        "Close with early outside reaction and what to watch next, using summaries rather than a bare link dump.",
+        "Flag the missing outside reaction lane so the editor knows to top up community or analyst feedback before publish.",
         "Keep the chronology explicit: this release landed on 22 Sept 2026 and should be framed against the models it is replacing or competing with."
       ],
       "benchmarkHighlights": [],
-      "relatedStories": [
-        {
-          "title": "EU to investigate OpenAI and Anthropic over AI agent breaches, Bloomberg reports",
-          "url": "https://superpowerdaily.com/posts/eu-to-investigate-openai-and-anthropic-over-ai-agent-breaches-bloomberg-reports",
-          "source": "Superpower Daily",
-          "date": "2026-12-04",
-          "summary": "The prospective inquiries concern company-disclosed incidents during testing, raising questions about risk-assessment duties and the AI Act's research exemption.",
-          "routingTags": [
-            "research_paper"
-          ]
-        }
-      ],
-      "draftPath": "editorial/release-drafts/2026-12-22-gpt-6-luna-pro-release-brief.md",
+      "relatedStories": [],
+      "draftPath": "editorial/release-drafts/2026-12-23-gpt-6-luna-pro-release-brief.md",
       "benchmarkCount": 0,
-      "storyCount": 1,
-      "sourceCount": 1
+      "storyCount": 0,
+      "sourceCount": 0
     },
     {
       "id": "gpt-6-sol",
-      "fileSlug": "2026-12-22-gpt-6-sol-release-brief",
+      "fileSlug": "2026-12-23-gpt-6-sol-release-brief",
       "modelName": "GPT-6 Sol",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -6402,7 +6138,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 91,
+      "ageDays": 92,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -6443,10 +6179,10 @@ export const modelReleaseDesk = {
       "pricingUpdated": null,
       "tokenPriceCitation": null,
       "summary": "GPT-6 Sol is a currently tracked release from OpenAI. Auto-tracked from OpenRouter discovery (openai/gpt-6-sol); awaiting official verification. This is a discovery-only record. It must stay on the watchlist until a model-level primary source confirms it.",
-      "dek": "OpenAI's GPT-6 Sol is on the release desk with 1 related story and 5 benchmark signals to review.",
+      "dek": "OpenAI's GPT-6 Sol is on the release desk with 0 related stories and 5 benchmark signals to review.",
       "whyItMatters": [
         "There are already 5 benchmark signal(s) attached, so we can compare claims against measured results quickly.",
-        "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
+        "This still needs outside coverage gathering, so the editor should expect a source-light draft first."
       ],
       "checklist": [
         "Confirm the model exists using a model-level provider source before drafting any release claim.",
@@ -6459,7 +6195,7 @@ export const modelReleaseDesk = {
         "Lead with the hook: what OpenAI actually launched with GPT-6 Sol, and why it matters now.",
         "Follow with the official facts only: availability, context window, pricing, access level, and any stated positioning against the previous family.",
         "Add the benchmark and eval slide next so readers can separate launch claims from measured evidence.",
-        "Close with early outside reaction and what to watch next, using summaries rather than a bare link dump.",
+        "Flag the missing outside reaction lane so the editor knows to top up community or analyst feedback before publish.",
         "Keep the chronology explicit: this release landed on 22 Sept 2026 and should be framed against the models it is replacing or competing with."
       ],
       "benchmarkHighlights": [
@@ -6515,35 +6251,24 @@ export const modelReleaseDesk = {
           "benchmark_id": "duellab-gamebench-2",
           "benchmark_name": "DuelLab GameBench 2",
           "category": "coding",
-          "score": 73.31796080481227,
+          "score": 73.23409853895086,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-6-sol%3A232cd52b3fc2d07d",
-          "measuredAt": "2026-12-14T23:29:47.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for GPT-6 Sol. Date is the last measured match in the row.",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-6-sol%3A232cd52b3fc2d07d",
+          "measuredAt": "2026-12-22T08:18:22.000Z",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for GPT-6 Sol. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         }
       ],
-      "relatedStories": [
-        {
-          "title": "EU to investigate OpenAI and Anthropic over AI agent breaches, Bloomberg reports",
-          "url": "https://superpowerdaily.com/posts/eu-to-investigate-openai-and-anthropic-over-ai-agent-breaches-bloomberg-reports",
-          "source": "Superpower Daily",
-          "date": "2026-12-04",
-          "summary": "The prospective inquiries concern company-disclosed incidents during testing, raising questions about risk-assessment duties and the AI Act's research exemption.",
-          "routingTags": [
-            "research_paper"
-          ]
-        }
-      ],
-      "draftPath": "editorial/release-drafts/2026-12-22-gpt-6-sol-release-brief.md",
+      "relatedStories": [],
+      "draftPath": "editorial/release-drafts/2026-12-23-gpt-6-sol-release-brief.md",
       "benchmarkCount": 5,
-      "storyCount": 1,
-      "sourceCount": 1
+      "storyCount": 0,
+      "sourceCount": 0
     },
     {
       "id": "gpt-6-sol-pro",
-      "fileSlug": "2026-12-22-gpt-6-sol-pro-release-brief",
+      "fileSlug": "2026-12-23-gpt-6-sol-pro-release-brief",
       "modelName": "GPT-6 Sol Pro",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -6554,7 +6279,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 91,
+      "ageDays": 92,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -6595,10 +6320,10 @@ export const modelReleaseDesk = {
       "pricingUpdated": null,
       "tokenPriceCitation": null,
       "summary": "GPT-6 Sol Pro is a currently tracked release from OpenAI. Auto-tracked from OpenRouter discovery (openai/gpt-6-sol-pro); awaiting official verification. This is a discovery-only record. It must stay on the watchlist until a model-level primary source confirms it.",
-      "dek": "OpenAI's GPT-6 Sol Pro is on the release desk with 1 related story and 0 benchmark signals to review.",
+      "dek": "OpenAI's GPT-6 Sol Pro is on the release desk with 0 related stories and 0 benchmark signals to review.",
       "whyItMatters": [
         "Benchmark coverage is still thin, so the first post should separate launch claims from verified performance.",
-        "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
+        "This still needs outside coverage gathering, so the editor should expect a source-light draft first."
       ],
       "checklist": [
         "Confirm the model exists using a model-level provider source before drafting any release claim.",
@@ -6611,26 +6336,15 @@ export const modelReleaseDesk = {
         "Lead with the hook: what OpenAI actually launched with GPT-6 Sol Pro, and why it matters now.",
         "Follow with the official facts only: availability, context window, pricing, access level, and any stated positioning against the previous family.",
         "Be explicit that benchmark and eval coverage is still thin, so the first take should stay launch-first rather than overclaiming performance.",
-        "Close with early outside reaction and what to watch next, using summaries rather than a bare link dump.",
+        "Flag the missing outside reaction lane so the editor knows to top up community or analyst feedback before publish.",
         "Keep the chronology explicit: this release landed on 22 Sept 2026 and should be framed against the models it is replacing or competing with."
       ],
       "benchmarkHighlights": [],
-      "relatedStories": [
-        {
-          "title": "EU to investigate OpenAI and Anthropic over AI agent breaches, Bloomberg reports",
-          "url": "https://superpowerdaily.com/posts/eu-to-investigate-openai-and-anthropic-over-ai-agent-breaches-bloomberg-reports",
-          "source": "Superpower Daily",
-          "date": "2026-12-04",
-          "summary": "The prospective inquiries concern company-disclosed incidents during testing, raising questions about risk-assessment duties and the AI Act's research exemption.",
-          "routingTags": [
-            "research_paper"
-          ]
-        }
-      ],
-      "draftPath": "editorial/release-drafts/2026-12-22-gpt-6-sol-pro-release-brief.md",
+      "relatedStories": [],
+      "draftPath": "editorial/release-drafts/2026-12-23-gpt-6-sol-pro-release-brief.md",
       "benchmarkCount": 0,
-      "storyCount": 1,
-      "sourceCount": 1
+      "storyCount": 0,
+      "sourceCount": 0
     },
     {
       "id": "grok-4.7",
@@ -6645,7 +6359,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 92,
+      "ageDays": 93,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -6680,10 +6394,10 @@ export const modelReleaseDesk = {
       "outputPrice": 6,
       "outputPriceState": "verified",
       "pricingSource": "https://docs.x.ai/developers/models",
-      "pricingUpdated": "2026-12-21",
+      "pricingUpdated": "2026-12-22",
       "tokenPriceCitation": {
         "sourceUrl": "https://docs.x.ai/developers/models",
-        "checkedAt": "2026-12-21",
+        "checkedAt": "2026-12-22",
         "tier": "prompts under 200k tokens",
         "stale": false
       },
@@ -6735,12 +6449,12 @@ export const modelReleaseDesk = {
           "benchmark_id": "duellab-gamebench-2",
           "benchmark_name": "DuelLab GameBench 2",
           "category": "coding",
-          "score": 63.94489214715356,
+          "score": 63.9444543662862,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Ax-ai-grok-4-7%3A3e25446fa18628a3",
-          "measuredAt": "2026-12-14T22:29:01.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for Grok 4.7. Date is the last measured match in the row.",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Ax-ai-grok-4-7%3A3e25446fa18628a3",
+          "measuredAt": "2026-12-22T08:33:48.000Z",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for Grok 4.7. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         },
         {
@@ -6776,7 +6490,7 @@ export const modelReleaseDesk = {
     },
     {
       "id": "deepseek-v4.1-flash",
-      "fileSlug": "2026-12-22-deepseek-v4-1-flash-release-brief",
+      "fileSlug": "2026-12-23-deepseek-v4-1-flash-release-brief",
       "modelName": "DeepSeek V4.1 Flash",
       "providerId": "deepseek",
       "providerName": "DeepSeek",
@@ -6787,7 +6501,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 103,
+      "ageDays": 104,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -6876,12 +6590,12 @@ export const modelReleaseDesk = {
           "benchmark_id": "duellab-gamebench-2",
           "benchmark_name": "DuelLab GameBench 2",
           "category": "coding",
-          "score": 53.17489883965678,
+          "score": 53.26236187192527,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Adeepseek-deepseek-v4-1-flash%3Adebc9fa7834b967a",
-          "measuredAt": "2026-12-14T23:29:24.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for DeepSeek V4.1 Flash. Date is the last measured match in the row.",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Adeepseek-deepseek-v4-1-flash%3Adebc9fa7834b967a",
+          "measuredAt": "2026-12-22T08:43:38.000Z",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for DeepSeek V4.1 Flash. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         },
         {
@@ -6910,7 +6624,7 @@ export const modelReleaseDesk = {
         }
       ],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-12-22-deepseek-v4-1-flash-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-23-deepseek-v4-1-flash-release-brief.md",
       "benchmarkCount": 5,
       "storyCount": 0,
       "sourceCount": 0
@@ -6928,7 +6642,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 109,
+      "ageDays": 110,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -6966,10 +6680,10 @@ export const modelReleaseDesk = {
       "pricingUpdated": null,
       "tokenPriceCitation": null,
       "summary": "GPT-6 Astra is a currently tracked release from OpenAI. A model-level official source is attached, so this can enter source-first editorial review.",
-      "dek": "OpenAI's GPT-6 Astra is on the release desk with 1 related story and 5 benchmark signals to review.",
+      "dek": "OpenAI's GPT-6 Astra is on the release desk with 0 related stories and 5 benchmark signals to review.",
       "whyItMatters": [
         "There are already 5 benchmark signal(s) attached, so we can compare claims against measured results quickly.",
-        "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
+        "This still needs outside coverage gathering, so the editor should expect a source-light draft first."
       ],
       "checklist": [
         "Summarise the official launch post and link the primary docs first.",
@@ -6981,7 +6695,7 @@ export const modelReleaseDesk = {
         "Lead with the hook: what OpenAI actually launched with GPT-6 Astra, and why it matters now.",
         "Follow with the official facts only: availability, context window, pricing, access level, and any stated positioning against the previous family.",
         "Add the benchmark and eval slide next so readers can separate launch claims from measured evidence.",
-        "Close with early outside reaction and what to watch next, using summaries rather than a bare link dump.",
+        "Flag the missing outside reaction lane so the editor knows to top up community or analyst feedback before publish.",
         "Keep the chronology explicit: this release landed on 4 Sept 2026 and should be framed against the models it is replacing or competing with."
       ],
       "benchmarkHighlights": [
@@ -7025,12 +6739,12 @@ export const modelReleaseDesk = {
           "benchmark_id": "duellab-gamebench-2",
           "benchmark_name": "DuelLab GameBench 2",
           "category": "coding",
-          "score": 89.00483743634804,
+          "score": 88.9898355854455,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-6-astra%3Adcbdb4b356ae6277",
-          "measuredAt": "2026-12-14T23:19:08.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for GPT-6 Astra. Date is the last measured match in the row.",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-6-astra%3Adcbdb4b356ae6277",
+          "measuredAt": "2026-12-22T08:20:29.000Z",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for GPT-6 Astra. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         },
         {
@@ -7046,26 +6760,15 @@ export const modelReleaseDesk = {
           "evidenceState": "verified-row"
         }
       ],
-      "relatedStories": [
-        {
-          "title": "EU to investigate OpenAI and Anthropic over AI agent breaches, Bloomberg reports",
-          "url": "https://superpowerdaily.com/posts/eu-to-investigate-openai-and-anthropic-over-ai-agent-breaches-bloomberg-reports",
-          "source": "Superpower Daily",
-          "date": "2026-12-04",
-          "summary": "The prospective inquiries concern company-disclosed incidents during testing, raising questions about risk-assessment duties and the AI Act's research exemption.",
-          "routingTags": [
-            "research_paper"
-          ]
-        }
-      ],
+      "relatedStories": [],
       "draftPath": "editorial/release-drafts/2026-09-04-gpt-6-astra-release-brief.md",
       "benchmarkCount": 5,
-      "storyCount": 1,
-      "sourceCount": 2
+      "storyCount": 0,
+      "sourceCount": 1
     },
     {
       "id": "gpt-6-astra-pro",
-      "fileSlug": "2026-12-22-gpt-6-astra-pro-release-brief",
+      "fileSlug": "2026-12-23-gpt-6-astra-pro-release-brief",
       "modelName": "GPT-6 Astra Pro",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -7076,7 +6779,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 109,
+      "ageDays": 110,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -7117,10 +6820,10 @@ export const modelReleaseDesk = {
       "pricingUpdated": null,
       "tokenPriceCitation": null,
       "summary": "GPT-6 Astra Pro is a currently tracked release from OpenAI. Auto-tracked from OpenRouter discovery (openai/gpt-6-astra-pro); awaiting official verification. This is a discovery-only record. It must stay on the watchlist until a model-level primary source confirms it.",
-      "dek": "OpenAI's GPT-6 Astra Pro is on the release desk with 1 related story and 1 benchmark signal to review.",
+      "dek": "OpenAI's GPT-6 Astra Pro is on the release desk with 0 related stories and 1 benchmark signal to review.",
       "whyItMatters": [
         "There are already 1 benchmark signal(s) attached, so we can compare claims against measured results quickly.",
-        "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
+        "This still needs outside coverage gathering, so the editor should expect a source-light draft first."
       ],
       "checklist": [
         "Confirm the model exists using a model-level provider source before drafting any release claim.",
@@ -7133,7 +6836,7 @@ export const modelReleaseDesk = {
         "Lead with the hook: what OpenAI actually launched with GPT-6 Astra Pro, and why it matters now.",
         "Follow with the official facts only: availability, context window, pricing, access level, and any stated positioning against the previous family.",
         "Add the benchmark and eval slide next so readers can separate launch claims from measured evidence.",
-        "Close with early outside reaction and what to watch next, using summaries rather than a bare link dump.",
+        "Flag the missing outside reaction lane so the editor knows to top up community or analyst feedback before publish.",
         "Keep the chronology explicit: this release landed on 4 Sept 2026 and should be framed against the models it is replacing or competing with."
       ],
       "benchmarkHighlights": [
@@ -7141,35 +6844,24 @@ export const modelReleaseDesk = {
           "benchmark_id": "duellab-gamebench-2",
           "benchmark_name": "DuelLab GameBench 2",
           "category": "coding",
-          "score": 90.53069911459112,
+          "score": 90.53289103899772,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-6-astra-pro%3A1873248f116f9628",
-          "measuredAt": "2026-12-14T23:43:12.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for GPT-6 Astra Pro. Date is the last measured match in the row.",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-6-astra-pro%3A1873248f116f9628",
+          "measuredAt": "2026-12-22T08:53:09.000Z",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for GPT-6 Astra Pro. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         }
       ],
-      "relatedStories": [
-        {
-          "title": "EU to investigate OpenAI and Anthropic over AI agent breaches, Bloomberg reports",
-          "url": "https://superpowerdaily.com/posts/eu-to-investigate-openai-and-anthropic-over-ai-agent-breaches-bloomberg-reports",
-          "source": "Superpower Daily",
-          "date": "2026-12-04",
-          "summary": "The prospective inquiries concern company-disclosed incidents during testing, raising questions about risk-assessment duties and the AI Act's research exemption.",
-          "routingTags": [
-            "research_paper"
-          ]
-        }
-      ],
-      "draftPath": "editorial/release-drafts/2026-12-22-gpt-6-astra-pro-release-brief.md",
+      "relatedStories": [],
+      "draftPath": "editorial/release-drafts/2026-12-23-gpt-6-astra-pro-release-brief.md",
       "benchmarkCount": 1,
-      "storyCount": 1,
-      "sourceCount": 1
+      "storyCount": 0,
+      "sourceCount": 0
     },
     {
       "id": "gemini-3.8-flash",
-      "fileSlug": "2026-12-22-gemini-3-8-flash-release-brief",
+      "fileSlug": "2026-12-23-gemini-3-8-flash-release-brief",
       "modelName": "Gemini 3.8 Flash",
       "providerId": "google",
       "providerName": "Google",
@@ -7180,7 +6872,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 111,
+      "ageDays": 112,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -7293,17 +6985,17 @@ export const modelReleaseDesk = {
           "benchmark_id": "duellab-gamebench-2",
           "benchmark_name": "DuelLab GameBench 2",
           "category": "coding",
-          "score": 59.25606738823259,
+          "score": 59.24868326536836,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agoogle-gemini-3-8-flash%3A5c6e11b89a1a3b4e",
-          "measuredAt": "2026-12-14T21:56:20.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for Gemini 3.8 Flash. Date is the last measured match in the row.",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agoogle-gemini-3-8-flash%3A5c6e11b89a1a3b4e",
+          "measuredAt": "2026-12-22T08:46:00.000Z",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for Gemini 3.8 Flash. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         }
       ],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-12-22-gemini-3-8-flash-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-23-gemini-3-8-flash-release-brief.md",
       "benchmarkCount": 5,
       "storyCount": 0,
       "sourceCount": 0
@@ -7321,7 +7013,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 111,
+      "ageDays": 112,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -7409,12 +7101,12 @@ export const modelReleaseDesk = {
           "benchmark_id": "duellab-gamebench-2",
           "benchmark_name": "DuelLab GameBench 2",
           "category": "coding",
-          "score": 57.59996462172102,
+          "score": 57.485829235276015,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Ameta-muse-spark-1-3%3A252a4ca36a7f9b1f",
-          "measuredAt": "2026-12-14T23:15:51.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for Muse Spark 1.3. Date is the last measured match in the row.",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Ameta-muse-spark-1-3%3A252a4ca36a7f9b1f",
+          "measuredAt": "2026-12-22T08:35:21.000Z",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for Muse Spark 1.3. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         },
         {
@@ -7454,7 +7146,7 @@ export const modelReleaseDesk = {
         "url": "https://docs.qwencloud.com/changelog/models#september-2-2026",
         "modelName": "qwen3.8-max-0902"
       },
-      "ageDays": 111,
+      "ageDays": 112,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -7492,10 +7184,10 @@ export const modelReleaseDesk = {
       "pricingUpdated": null,
       "tokenPriceCitation": null,
       "summary": "Qwen3.8 Max (0902) is a currently tracked release from Alibaba. A model-level official source is attached, so this can enter source-first editorial review.",
-      "dek": "Alibaba's Qwen3.8 Max (0902) is on the release desk with 1 related story and 5 benchmark signals to review.",
+      "dek": "Alibaba's Qwen3.8 Max (0902) is on the release desk with 0 related stories and 5 benchmark signals to review.",
       "whyItMatters": [
         "There are already 5 benchmark signal(s) attached, so we can compare claims against measured results quickly.",
-        "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
+        "This still needs outside coverage gathering, so the editor should expect a source-light draft first."
       ],
       "checklist": [
         "Summarise the official launch post and link the primary docs first.",
@@ -7507,7 +7199,7 @@ export const modelReleaseDesk = {
         "Lead with the hook: what Alibaba actually launched with Qwen3.8 Max (0902), and why it matters now.",
         "Follow with the official facts only: availability, context window, pricing, access level, and any stated positioning against the previous family.",
         "Add the benchmark and eval slide next so readers can separate launch claims from measured evidence.",
-        "Close with early outside reaction and what to watch next, using summaries rather than a bare link dump.",
+        "Flag the missing outside reaction lane so the editor knows to top up community or analyst feedback before publish.",
         "Keep the chronology explicit: this release landed on 2 Sept 2026 and should be framed against the models it is replacing or competing with."
       ],
       "benchmarkHighlights": [
@@ -7539,12 +7231,12 @@ export const modelReleaseDesk = {
           "benchmark_id": "duellab-gamebench-2",
           "benchmark_name": "DuelLab GameBench 2",
           "category": "coding",
-          "score": 54.13871273234896,
+          "score": 54.207671735381474,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Aqwen-qwen3-8-max-0902%3Aa35c374153af26e0",
-          "measuredAt": "2026-12-14T23:30:05.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for Qwen3.8 Max 0902. Date is the last measured match in the row.",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Aqwen-qwen3-8-max-0902%3Aa35c374153af26e0",
+          "measuredAt": "2026-12-22T08:09:21.000Z",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for Qwen3.8 Max 0902. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         },
         {
@@ -7572,29 +7264,15 @@ export const modelReleaseDesk = {
           "evidenceState": "verified-row"
         }
       ],
-      "relatedStories": [
-        {
-          "title": "Alibaba releases open Qwen4 model with million-token context and local builds",
-          "url": "https://superpowerdaily.com/posts/alibaba-releases-open-qwen4-model-with-million-token-context-and-local-builds",
-          "source": "Superpower Daily",
-          "date": "2026-12-04",
-          "summary": "The Apache 2.0 release offers downloadable weights and inexpensive API access. Independent testing shows better task economics than its dense predecessor, but not uniformly better performance.",
-          "routingTags": [
-            "model_release",
-            "evaluation",
-            "api_update",
-            "open_source"
-          ]
-        }
-      ],
+      "relatedStories": [],
       "draftPath": "editorial/release-drafts/2026-09-03-qwen3-8-max-0902-release-brief.md",
       "benchmarkCount": 5,
-      "storyCount": 1,
-      "sourceCount": 2
+      "storyCount": 0,
+      "sourceCount": 1
     },
     {
       "id": "claude-fable-5.1",
-      "fileSlug": "2026-12-22-claude-fable-5-1-release-brief",
+      "fileSlug": "2026-12-23-claude-fable-5-1-release-brief",
       "modelName": "Claude Fable 5.1",
       "providerId": "anthropic",
       "providerName": "Anthropic",
@@ -7605,7 +7283,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 112,
+      "ageDays": 113,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -7646,10 +7324,10 @@ export const modelReleaseDesk = {
       "pricingUpdated": null,
       "tokenPriceCitation": null,
       "summary": "Claude Fable 5.1 is a currently tracked release from Anthropic. Auto-tracked from OpenRouter discovery (anthropic/claude-fable-5.1); awaiting official verification. This is a discovery-only record. It must stay on the watchlist until a model-level primary source confirms it.",
-      "dek": "Anthropic's Claude Fable 5.1 is on the release desk with 2 related stories and 5 benchmark signals to review.",
+      "dek": "Anthropic's Claude Fable 5.1 is on the release desk with 0 related stories and 5 benchmark signals to review.",
       "whyItMatters": [
         "There are already 5 benchmark signal(s) attached, so we can compare claims against measured results quickly.",
-        "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
+        "This still needs outside coverage gathering, so the editor should expect a source-light draft first."
       ],
       "checklist": [
         "Confirm the model exists using a model-level provider source before drafting any release claim.",
@@ -7662,7 +7340,7 @@ export const modelReleaseDesk = {
         "Lead with the hook: what Anthropic actually launched with Claude Fable 5.1, and why it matters now.",
         "Follow with the official facts only: availability, context window, pricing, access level, and any stated positioning against the previous family.",
         "Add the benchmark and eval slide next so readers can separate launch claims from measured evidence.",
-        "Close with early outside reaction and what to watch next, using summaries rather than a bare link dump.",
+        "Flag the missing outside reaction lane so the editor knows to top up community or analyst feedback before publish.",
         "Keep the chronology explicit: this release landed on 1 Sept 2026 and should be framed against the models it is replacing or competing with."
       ],
       "benchmarkHighlights": [
@@ -7706,12 +7384,12 @@ export const modelReleaseDesk = {
           "benchmark_id": "duellab-gamebench-2",
           "benchmark_name": "DuelLab GameBench 2",
           "category": "coding",
-          "score": 86.98751734739199,
+          "score": 87.00635368643931,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Aclaude-fable-5-1%3Acfba103f4a64b242",
-          "measuredAt": "2026-12-14T23:26:24.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for Claude Fable 5.1. Date is the last measured match in the row.",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Aclaude-fable-5-1%3Acfba103f4a64b242",
+          "measuredAt": "2026-12-22T08:46:18.000Z",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for Claude Fable 5.1. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         },
         {
@@ -7727,33 +7405,11 @@ export const modelReleaseDesk = {
           "evidenceState": "verified-row"
         }
       ],
-      "relatedStories": [
-        {
-          "title": "Inside Ode with Anthropic's $1.5B AI Services Bet | Eddie Siegel & Hugh Wimberly",
-          "url": "https://latent.space/p/inside-ode-with-anthropic-s-1-5b-ai-services-bet-eddie-siegel-hugh-wimberly/",
-          "source": "Latent Space",
-          "date": "2026-12-04",
-          "summary": "What happens when code gets cheap, their approach to picking projects, keeping teams small, and pricing the work.",
-          "routingTags": [
-            "research_paper",
-            "pricing_change"
-          ]
-        },
-        {
-          "title": "EU to investigate OpenAI and Anthropic over AI agent breaches, Bloomberg reports",
-          "url": "https://superpowerdaily.com/posts/eu-to-investigate-openai-and-anthropic-over-ai-agent-breaches-bloomberg-reports",
-          "source": "Superpower Daily",
-          "date": "2026-12-04",
-          "summary": "The prospective inquiries concern company-disclosed incidents during testing, raising questions about risk-assessment duties and the AI Act's research exemption.",
-          "routingTags": [
-            "research_paper"
-          ]
-        }
-      ],
-      "draftPath": "editorial/release-drafts/2026-12-22-claude-fable-5-1-release-brief.md",
+      "relatedStories": [],
+      "draftPath": "editorial/release-drafts/2026-12-23-claude-fable-5-1-release-brief.md",
       "benchmarkCount": 5,
-      "storyCount": 2,
-      "sourceCount": 2
+      "storyCount": 0,
+      "sourceCount": 0
     },
     {
       "id": "gemini-omni-1.1-flash",
@@ -7768,7 +7424,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 117,
+      "ageDays": 118,
       "status": "active",
       "category": "llm",
       "fieldStates": {
@@ -7853,7 +7509,7 @@ export const modelReleaseDesk = {
         "url": "https://docs.z.ai/release-notes/new-released#2026-08-26",
         "modelName": "GLM-5.3-Flash"
       },
-      "ageDays": 118,
+      "ageDays": 119,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -7938,12 +7594,12 @@ export const modelReleaseDesk = {
           "benchmark_id": "duellab-gamebench-2",
           "benchmark_name": "DuelLab GameBench 2",
           "category": "coding",
-          "score": 54.6376755479641,
+          "score": 54.62446398751603,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Az-ai-glm-5-3-flash%3Ad63b491aff652325",
-          "measuredAt": "2026-12-14T21:43:50.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for GLM-5.3 Flash. Date is the last measured match in the row.",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Az-ai-glm-5-3-flash%3Ad63b491aff652325",
+          "measuredAt": "2026-12-22T08:34:28.000Z",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for GLM-5.3 Flash. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         },
         {
@@ -7978,7 +7634,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 151,
+      "ageDays": 152,
       "status": "active",
       "category": "llm",
       "fieldStates": {
@@ -8013,7 +7669,7 @@ export const modelReleaseDesk = {
       "pricingUpdated": null,
       "tokenPriceCitation": null,
       "summary": "Claude Opus 5 is a currently tracked release from Anthropic. It is positioned as an API-available model rather than a local-only release. Tracked context window: 1M tokens. Current tracked pricing: $5.00 in / $25.00 out per million tokens. Current generally available Opus model. Some safeguarded requests can fall back to Opus 4.8. A model-level official source is attached, so this can enter source-first editorial review.",
-      "dek": "Anthropic's Claude Opus 5 is on the release desk with 2 related stories and 5 benchmark signals to review.",
+      "dek": "Anthropic's Claude Opus 5 is on the release desk with 1 related story and 5 benchmark signals to review.",
       "whyItMatters": [
         "There are already 5 benchmark signal(s) attached, so we can compare claims against measured results quickly.",
         "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
@@ -8072,12 +7728,12 @@ export const modelReleaseDesk = {
           "benchmark_id": "duellab-gamebench-2",
           "benchmark_name": "DuelLab GameBench 2",
           "category": "coding",
-          "score": 76.96445544731425,
+          "score": 76.91603195564947,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Aclaude-opus-5%3A129a32a74685af92",
-          "measuredAt": "2026-12-14T23:19:13.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for Claude Opus 5. Date is the last measured match in the row.",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Aclaude-opus-5%3A129a32a74685af92",
+          "measuredAt": "2026-12-22T08:41:15.000Z",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for Claude Opus 5. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         },
         {
@@ -8095,31 +7751,18 @@ export const modelReleaseDesk = {
       ],
       "relatedStories": [
         {
-          "title": "Inside Ode with Anthropic's $1.5B AI Services Bet | Eddie Siegel & Hugh Wimberly",
-          "url": "https://latent.space/p/inside-ode-with-anthropic-s-1-5b-ai-services-bet-eddie-siegel-hugh-wimberly/",
-          "source": "Latent Space",
-          "date": "2026-12-04",
-          "summary": "What happens when code gets cheap, their approach to picking projects, keeping teams small, and pricing the work.",
-          "routingTags": [
-            "research_paper",
-            "pricing_change"
-          ]
-        },
-        {
-          "title": "EU to investigate OpenAI and Anthropic over AI agent breaches, Bloomberg reports",
-          "url": "https://superpowerdaily.com/posts/eu-to-investigate-openai-and-anthropic-over-ai-agent-breaches-bloomberg-reports",
-          "source": "Superpower Daily",
-          "date": "2026-12-04",
-          "summary": "The prospective inquiries concern company-disclosed incidents during testing, raising questions about risk-assessment duties and the AI Act's research exemption.",
-          "routingTags": [
-            "research_paper"
-          ]
+          "title": "Anthropic debuts new models with controversial restrictions on AI research",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1060317/claude-opus-sonnet-5-6-ai-restrictions",
+          "source": "The Verge AI",
+          "date": "2026-12-21",
+          "summary": "On Monday, Anthropic introduced two new models - Claude Opus 5.6 and Claude Sonnet 5.6 - and described them as \"smarter models for everyday coding and professional work.\" But the biggest news about the model releases was arguably announced days before: Anthropic is blocking its models from helping with more forms of AI",
+          "routingTags": []
         }
       ],
       "draftPath": "editorial/release-drafts/2026-07-24-claude-opus-5-release-brief.md",
       "benchmarkCount": 5,
-      "storyCount": 2,
-      "sourceCount": 3
+      "storyCount": 1,
+      "sourceCount": 2
     },
     {
       "id": "gemini-3.6-flash",
@@ -8134,7 +7777,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 154,
+      "ageDays": 155,
       "status": "active",
       "category": "llm",
       "fieldStates": {
@@ -8240,12 +7883,12 @@ export const modelReleaseDesk = {
           "benchmark_id": "duellab-gamebench-2",
           "benchmark_name": "DuelLab GameBench 2",
           "category": "coding",
-          "score": 50.71761569041875,
+          "score": 50.69010274895489,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agoogle-gemini-3-6-flash%3A763fe2a867097c3f",
-          "measuredAt": "2026-12-14T23:26:25.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for Gemini 3.6 Flash. Date is the last measured match in the row.",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agoogle-gemini-3-6-flash%3A763fe2a867097c3f",
+          "measuredAt": "2026-12-22T08:48:36.000Z",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for Gemini 3.6 Flash. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         }
       ],
@@ -8268,7 +7911,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 166,
+      "ageDays": 167,
       "status": "active",
       "category": "llm",
       "fieldStates": {
@@ -8303,10 +7946,10 @@ export const modelReleaseDesk = {
       "pricingUpdated": null,
       "tokenPriceCitation": null,
       "summary": "GPT-5.6 Sol is a currently tracked release from OpenAI. It is positioned as an API-available model rather than a local-only release. Tracked context window: 1.1M tokens. Current tracked pricing: $5.00 in / $30.00 out per million tokens. Current frontier GPT-5.6 model; the gpt-5.6 alias routes to Sol. A model-level official source is attached, so this can enter source-first editorial review.",
-      "dek": "OpenAI's GPT-5.6 Sol is on the release desk with 1 related story and 5 benchmark signals to review.",
+      "dek": "OpenAI's GPT-5.6 Sol is on the release desk with 0 related stories and 5 benchmark signals to review.",
       "whyItMatters": [
         "There are already 5 benchmark signal(s) attached, so we can compare claims against measured results quickly.",
-        "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
+        "This still needs outside coverage gathering, so the editor should expect a source-light draft first."
       ],
       "checklist": [
         "Summarise the official launch post and link the primary docs first.",
@@ -8318,7 +7961,7 @@ export const modelReleaseDesk = {
         "Lead with the hook: what OpenAI actually launched with GPT-5.6 Sol, and why it matters now.",
         "Follow with the official facts only: availability, context window, pricing, access level, and any stated positioning against the previous family.",
         "Add the benchmark and eval slide next so readers can separate launch claims from measured evidence.",
-        "Close with early outside reaction and what to watch next, using summaries rather than a bare link dump.",
+        "Flag the missing outside reaction lane so the editor knows to top up community or analyst feedback before publish.",
         "Keep the chronology explicit: this release landed on 9 Jul 2026 and should be framed against the models it is replacing or competing with."
       ],
       "benchmarkHighlights": [
@@ -8383,22 +8026,11 @@ export const modelReleaseDesk = {
           "evidenceState": "verified-row"
         }
       ],
-      "relatedStories": [
-        {
-          "title": "EU to investigate OpenAI and Anthropic over AI agent breaches, Bloomberg reports",
-          "url": "https://superpowerdaily.com/posts/eu-to-investigate-openai-and-anthropic-over-ai-agent-breaches-bloomberg-reports",
-          "source": "Superpower Daily",
-          "date": "2026-12-04",
-          "summary": "The prospective inquiries concern company-disclosed incidents during testing, raising questions about risk-assessment duties and the AI Act's research exemption.",
-          "routingTags": [
-            "research_paper"
-          ]
-        }
-      ],
+      "relatedStories": [],
       "draftPath": "editorial/release-drafts/2026-07-09-gpt-5-6-sol-release-brief.md",
       "benchmarkCount": 5,
-      "storyCount": 1,
-      "sourceCount": 2
+      "storyCount": 0,
+      "sourceCount": 1
     },
     {
       "id": "claude-sonnet-5",
@@ -8413,7 +8045,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 175,
+      "ageDays": 176,
       "status": "active",
       "category": "llm",
       "fieldStates": {
@@ -8448,7 +8080,7 @@ export const modelReleaseDesk = {
       "pricingUpdated": null,
       "tokenPriceCitation": null,
       "summary": "Claude Sonnet 5 is a currently tracked release from Anthropic. It is positioned as an API-available model rather than a local-only release. Tracked context window: 1M tokens. Current tracked pricing: $2.00 in / $10.00 out per million tokens. Generally available Sonnet model. Introductory pricing applies through 31 August 2026. A model-level official source is attached, so this can enter source-first editorial review.",
-      "dek": "Anthropic's Claude Sonnet 5 is on the release desk with 2 related stories and 5 benchmark signals to review.",
+      "dek": "Anthropic's Claude Sonnet 5 is on the release desk with 1 related story and 5 benchmark signals to review.",
       "whyItMatters": [
         "There are already 5 benchmark signal(s) attached, so we can compare claims against measured results quickly.",
         "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
@@ -8507,12 +8139,12 @@ export const modelReleaseDesk = {
           "benchmark_id": "duellab-gamebench-2",
           "benchmark_name": "DuelLab GameBench 2",
           "category": "coding",
-          "score": 46.59048870457237,
+          "score": 46.59731527200059,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Aclaude-sonnet-5%3A5abc14b0e89970da",
-          "measuredAt": "2026-12-14T23:16:24.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for Claude Sonnet 5. Date is the last measured match in the row.",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Aclaude-sonnet-5%3A5abc14b0e89970da",
+          "measuredAt": "2026-12-22T08:46:52.000Z",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for Claude Sonnet 5. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         },
         {
@@ -8530,31 +8162,18 @@ export const modelReleaseDesk = {
       ],
       "relatedStories": [
         {
-          "title": "Inside Ode with Anthropic's $1.5B AI Services Bet | Eddie Siegel & Hugh Wimberly",
-          "url": "https://latent.space/p/inside-ode-with-anthropic-s-1-5b-ai-services-bet-eddie-siegel-hugh-wimberly/",
-          "source": "Latent Space",
-          "date": "2026-12-04",
-          "summary": "What happens when code gets cheap, their approach to picking projects, keeping teams small, and pricing the work.",
-          "routingTags": [
-            "research_paper",
-            "pricing_change"
-          ]
-        },
-        {
-          "title": "EU to investigate OpenAI and Anthropic over AI agent breaches, Bloomberg reports",
-          "url": "https://superpowerdaily.com/posts/eu-to-investigate-openai-and-anthropic-over-ai-agent-breaches-bloomberg-reports",
-          "source": "Superpower Daily",
-          "date": "2026-12-04",
-          "summary": "The prospective inquiries concern company-disclosed incidents during testing, raising questions about risk-assessment duties and the AI Act's research exemption.",
-          "routingTags": [
-            "research_paper"
-          ]
+          "title": "Anthropic debuts new models with controversial restrictions on AI research",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1060317/claude-opus-sonnet-5-6-ai-restrictions",
+          "source": "The Verge AI",
+          "date": "2026-12-21",
+          "summary": "On Monday, Anthropic introduced two new models - Claude Opus 5.6 and Claude Sonnet 5.6 - and described them as \"smarter models for everyday coding and professional work.\" But the biggest news about the model releases was arguably announced days before: Anthropic is blocking its models from helping with more forms of AI",
+          "routingTags": []
         }
       ],
       "draftPath": "editorial/release-drafts/2026-06-30-claude-sonnet-5-release-brief.md",
       "benchmarkCount": 5,
-      "storyCount": 2,
-      "sourceCount": 3
+      "storyCount": 1,
+      "sourceCount": 2
     },
     {
       "id": "claude-fable-5",
@@ -8569,7 +8188,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 196,
+      "ageDays": 197,
       "status": "active",
       "category": "llm",
       "fieldStates": {
@@ -8604,10 +8223,10 @@ export const modelReleaseDesk = {
       "pricingUpdated": null,
       "tokenPriceCitation": null,
       "summary": "Claude Fable 5 is a currently tracked release from Anthropic. It is positioned as an API-available model rather than a local-only release. Tracked context window: 1M tokens. Current tracked pricing: $10.00 in / $50.00 out per million tokens. Generally available Mythos-class model. Safeguarded topics can fall back to Opus 4.8 or Opus 5. A model-level official source is attached, so this can enter source-first editorial review.",
-      "dek": "Anthropic's Claude Fable 5 is on the release desk with 2 related stories and 5 benchmark signals to review.",
+      "dek": "Anthropic's Claude Fable 5 is on the release desk with 0 related stories and 5 benchmark signals to review.",
       "whyItMatters": [
         "There are already 5 benchmark signal(s) attached, so we can compare claims against measured results quickly.",
-        "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
+        "This still needs outside coverage gathering, so the editor should expect a source-light draft first."
       ],
       "checklist": [
         "Summarise the official launch post and link the primary docs first.",
@@ -8619,7 +8238,7 @@ export const modelReleaseDesk = {
         "Lead with the hook: what Anthropic actually launched with Claude Fable 5, and why it matters now.",
         "Follow with the official facts only: availability, context window, pricing, access level, and any stated positioning against the previous family.",
         "Add the benchmark and eval slide next so readers can separate launch claims from measured evidence.",
-        "Close with early outside reaction and what to watch next, using summaries rather than a bare link dump.",
+        "Flag the missing outside reaction lane so the editor knows to top up community or analyst feedback before publish.",
         "Keep the chronology explicit: this release landed on 9 Jun 2026 and should be framed against the models it is replacing or competing with."
       ],
       "benchmarkHighlights": [
@@ -8684,33 +8303,11 @@ export const modelReleaseDesk = {
           "evidenceState": "verified-row"
         }
       ],
-      "relatedStories": [
-        {
-          "title": "Inside Ode with Anthropic's $1.5B AI Services Bet | Eddie Siegel & Hugh Wimberly",
-          "url": "https://latent.space/p/inside-ode-with-anthropic-s-1-5b-ai-services-bet-eddie-siegel-hugh-wimberly/",
-          "source": "Latent Space",
-          "date": "2026-12-04",
-          "summary": "What happens when code gets cheap, their approach to picking projects, keeping teams small, and pricing the work.",
-          "routingTags": [
-            "research_paper",
-            "pricing_change"
-          ]
-        },
-        {
-          "title": "EU to investigate OpenAI and Anthropic over AI agent breaches, Bloomberg reports",
-          "url": "https://superpowerdaily.com/posts/eu-to-investigate-openai-and-anthropic-over-ai-agent-breaches-bloomberg-reports",
-          "source": "Superpower Daily",
-          "date": "2026-12-04",
-          "summary": "The prospective inquiries concern company-disclosed incidents during testing, raising questions about risk-assessment duties and the AI Act's research exemption.",
-          "routingTags": [
-            "research_paper"
-          ]
-        }
-      ],
+      "relatedStories": [],
       "draftPath": "editorial/release-drafts/2026-06-09-claude-fable-5-release-brief.md",
       "benchmarkCount": 5,
-      "storyCount": 2,
-      "sourceCount": 3
+      "storyCount": 0,
+      "sourceCount": 1
     },
     {
       "id": "claude-mythos-preview",
@@ -8725,7 +8322,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 259,
+      "ageDays": 260,
       "status": "preview",
       "category": "llm",
       "fieldStates": {
@@ -8737,7 +8334,7 @@ export const modelReleaseDesk = {
       },
       "verificationState": "official",
       "priority": "high",
-      "draftStatus": "ready_for_editor",
+      "draftStatus": "needs_research",
       "officialUrl": "https://www.anthropic.com/glasswing",
       "providerStatusUrl": "https://status.claude.com",
       "providerDocsUrl": "https://docs.anthropic.com",
@@ -8760,11 +8357,11 @@ export const modelReleaseDesk = {
       "pricingUpdated": null,
       "tokenPriceCitation": null,
       "summary": "Claude Mythos Preview is a preview-stage release from Anthropic. Limited-access Anthropic frontier preview launched with Project Glasswing for defensive cybersecurity work. A model-level official source is attached, so this can enter source-first editorial review.",
-      "dek": "Anthropic's Claude Mythos Preview is on the release desk with 2 related stories and 0 benchmark signals to review.",
+      "dek": "Anthropic's Claude Mythos Preview is on the release desk with 0 related stories and 0 benchmark signals to review.",
       "whyItMatters": [
         "Preview status means the launch narrative matters before long-run benchmark coverage is complete.",
         "Benchmark coverage is still thin, so the first post should separate launch claims from verified performance.",
-        "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
+        "This still needs outside coverage gathering, so the editor should expect a source-light draft first."
       ],
       "checklist": [
         "Summarise the official launch post and link the primary docs first.",
@@ -8777,37 +8374,15 @@ export const modelReleaseDesk = {
         "Lead with the hook: what Anthropic actually launched with Claude Mythos Preview, and why it matters now.",
         "Follow with the official facts only: availability, context window, pricing, access level, and any stated positioning against the previous family.",
         "Be explicit that benchmark and eval coverage is still thin, so the first take should stay launch-first rather than overclaiming performance.",
-        "Close with early outside reaction and what to watch next, using summaries rather than a bare link dump.",
+        "Flag the missing outside reaction lane so the editor knows to top up community or analyst feedback before publish.",
         "Keep the chronology explicit: this release landed on 7 Apr 2026 and should be framed against the models it is replacing or competing with."
       ],
       "benchmarkHighlights": [],
-      "relatedStories": [
-        {
-          "title": "Inside Ode with Anthropic's $1.5B AI Services Bet | Eddie Siegel & Hugh Wimberly",
-          "url": "https://latent.space/p/inside-ode-with-anthropic-s-1-5b-ai-services-bet-eddie-siegel-hugh-wimberly/",
-          "source": "Latent Space",
-          "date": "2026-12-04",
-          "summary": "What happens when code gets cheap, their approach to picking projects, keeping teams small, and pricing the work.",
-          "routingTags": [
-            "research_paper",
-            "pricing_change"
-          ]
-        },
-        {
-          "title": "EU to investigate OpenAI and Anthropic over AI agent breaches, Bloomberg reports",
-          "url": "https://superpowerdaily.com/posts/eu-to-investigate-openai-and-anthropic-over-ai-agent-breaches-bloomberg-reports",
-          "source": "Superpower Daily",
-          "date": "2026-12-04",
-          "summary": "The prospective inquiries concern company-disclosed incidents during testing, raising questions about risk-assessment duties and the AI Act's research exemption.",
-          "routingTags": [
-            "research_paper"
-          ]
-        }
-      ],
+      "relatedStories": [],
       "draftPath": "editorial/release-drafts/2026-04-07-claude-mythos-preview-release-brief.md",
       "benchmarkCount": 0,
-      "storyCount": 2,
-      "sourceCount": 3
+      "storyCount": 0,
+      "sourceCount": 1
     },
     {
       "id": "gemma-4",
@@ -8822,7 +8397,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 264,
+      "ageDays": 265,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -8898,7 +8473,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 264,
+      "ageDays": 265,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -8933,10 +8508,10 @@ export const modelReleaseDesk = {
       "pricingUpdated": null,
       "tokenPriceCitation": null,
       "summary": "Qwen 3.6 Plus is a currently tracked release from Alibaba. It is positioned as an API-available model rather than a local-only release. Tracked context window: 1M tokens. Latest Qwen Plus line in Model Studio pricing. A model-level official source is attached, so this can enter source-first editorial review.",
-      "dek": "Alibaba's Qwen 3.6 Plus is on the release desk with 1 related story and 4 benchmark signals to review.",
+      "dek": "Alibaba's Qwen 3.6 Plus is on the release desk with 0 related stories and 4 benchmark signals to review.",
       "whyItMatters": [
         "There are already 4 benchmark signal(s) attached, so we can compare claims against measured results quickly.",
-        "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
+        "This still needs outside coverage gathering, so the editor should expect a source-light draft first."
       ],
       "checklist": [
         "Summarise the official launch post and link the primary docs first.",
@@ -8948,7 +8523,7 @@ export const modelReleaseDesk = {
         "Lead with the hook: what Alibaba actually launched with Qwen 3.6 Plus, and why it matters now.",
         "Follow with the official facts only: availability, context window, pricing, access level, and any stated positioning against the previous family.",
         "Add the benchmark and eval slide next so readers can separate launch claims from measured evidence.",
-        "Close with early outside reaction and what to watch next, using summaries rather than a bare link dump.",
+        "Flag the missing outside reaction lane so the editor knows to top up community or analyst feedback before publish.",
         "Keep the chronology explicit: this release landed on 2 Apr 2026 and should be framed against the models it is replacing or competing with."
       ],
       "benchmarkHighlights": [
@@ -9001,25 +8576,11 @@ export const modelReleaseDesk = {
           "evidenceState": "verified-row"
         }
       ],
-      "relatedStories": [
-        {
-          "title": "Alibaba releases open Qwen4 model with million-token context and local builds",
-          "url": "https://superpowerdaily.com/posts/alibaba-releases-open-qwen4-model-with-million-token-context-and-local-builds",
-          "source": "Superpower Daily",
-          "date": "2026-12-04",
-          "summary": "The Apache 2.0 release offers downloadable weights and inexpensive API access. Independent testing shows better task economics than its dense predecessor, but not uniformly better performance.",
-          "routingTags": [
-            "model_release",
-            "evaluation",
-            "api_update",
-            "open_source"
-          ]
-        }
-      ],
+      "relatedStories": [],
       "draftPath": "editorial/release-drafts/2026-04-02-qwen-3-6-plus-release-brief.md",
       "benchmarkCount": 4,
-      "storyCount": 1,
-      "sourceCount": 2
+      "storyCount": 0,
+      "sourceCount": 1
     },
     {
       "id": "grok-4.20",
@@ -9034,7 +8595,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 266,
+      "ageDays": 267,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -9107,7 +8668,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 269,
+      "ageDays": 270,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -9210,7 +8771,7 @@ export const modelReleaseDesk = {
         "url": "https://www.minimax.io/news/minimax-m27-en",
         "modelName": "MiniMax M2.7"
       },
-      "ageDays": 279,
+      "ageDays": 280,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -9283,7 +8844,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 282,
+      "ageDays": 283,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -9360,7 +8921,7 @@ export const modelReleaseDesk = {
         "date": "2026-03-05",
         "url": "https://openai.com/index/introducing-gpt-5-4"
       },
-      "ageDays": 292,
+      "ageDays": 293,
       "status": "active",
       "category": "llm",
       "fieldStates": {
@@ -9395,10 +8956,10 @@ export const modelReleaseDesk = {
       "pricingUpdated": null,
       "tokenPriceCitation": null,
       "summary": "GPT-5.4 is a currently tracked release from OpenAI. It is positioned as an API-available model rather than a local-only release. Tracked context window: 1.1M tokens. Current tracked pricing: $2.50 in / $15.00 out per million tokens. Official GPT-5.4 API model; superseded as the current flagship by GPT-5.6. A model-level official source is attached, so this can enter source-first editorial review.",
-      "dek": "OpenAI's GPT-5.4 is on the release desk with 1 related story and 2 benchmark signals to review.",
+      "dek": "OpenAI's GPT-5.4 is on the release desk with 0 related stories and 2 benchmark signals to review.",
       "whyItMatters": [
         "There are already 2 benchmark signal(s) attached, so we can compare claims against measured results quickly.",
-        "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
+        "This still needs outside coverage gathering, so the editor should expect a source-light draft first."
       ],
       "checklist": [
         "Summarise the official launch post and link the primary docs first.",
@@ -9410,7 +8971,7 @@ export const modelReleaseDesk = {
         "Lead with the hook: what OpenAI actually launched with GPT-5.4, and why it matters now.",
         "Follow with the official facts only: availability, context window, pricing, access level, and any stated positioning against the previous family.",
         "Add the benchmark and eval slide next so readers can separate launch claims from measured evidence.",
-        "Close with early outside reaction and what to watch next, using summaries rather than a bare link dump.",
+        "Flag the missing outside reaction lane so the editor knows to top up community or analyst feedback before publish.",
         "Keep the chronology explicit: this release landed on 5 Mar 2026 and should be framed against the models it is replacing or competing with."
       ],
       "benchmarkHighlights": [
@@ -9430,31 +8991,20 @@ export const modelReleaseDesk = {
           "benchmark_id": "duellab-gamebench-2",
           "benchmark_name": "DuelLab GameBench 2",
           "category": "coding",
-          "score": 53.34504080430012,
+          "score": 53.40541874177965,
           "scale_max": 100,
           "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-5-4%3Abc91e486d26b3f6e",
-          "measuredAt": "2026-12-14T21:43:17.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261217-3982e6a67423, overall row for GPT-5.4. Date is the last measured match in the row.",
+          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Agpt-5-4%3Abc91e486d26b3f6e",
+          "measuredAt": "2026-12-22T08:00:38.000Z",
+          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for GPT-5.4. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
         }
       ],
-      "relatedStories": [
-        {
-          "title": "EU to investigate OpenAI and Anthropic over AI agent breaches, Bloomberg reports",
-          "url": "https://superpowerdaily.com/posts/eu-to-investigate-openai-and-anthropic-over-ai-agent-breaches-bloomberg-reports",
-          "source": "Superpower Daily",
-          "date": "2026-12-04",
-          "summary": "The prospective inquiries concern company-disclosed incidents during testing, raising questions about risk-assessment duties and the AI Act's research exemption.",
-          "routingTags": [
-            "research_paper"
-          ]
-        }
-      ],
+      "relatedStories": [],
       "draftPath": "editorial/release-drafts/2026-03-05-gpt-5-4-release-brief.md",
       "benchmarkCount": 2,
-      "storyCount": 1,
-      "sourceCount": 2
+      "storyCount": 0,
+      "sourceCount": 1
     },
     {
       "id": "gemini-3.1-pro",
@@ -9469,7 +9019,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 306,
+      "ageDays": 307,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -9555,7 +9105,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 308,
+      "ageDays": 309,
       "status": "active",
       "category": "llm",
       "fieldStates": {
@@ -9590,10 +9140,10 @@ export const modelReleaseDesk = {
       "pricingUpdated": null,
       "tokenPriceCitation": null,
       "summary": "Claude Sonnet 4.6 is a currently tracked release from Anthropic. It is positioned as an API-available model rather than a local-only release. Tracked context window: 200K tokens. Current tracked pricing: $3.00 in / $15.00 out per million tokens. Default model; extended thinking Anthropic balanced frontier model. Speed data hidden until it is refreshed from a current live measurement source. A model-level official source is attached, so this can enter source-first editorial review.",
-      "dek": "Anthropic's Claude Sonnet 4.6 is on the release desk with 2 related stories and 4 benchmark signals to review.",
+      "dek": "Anthropic's Claude Sonnet 4.6 is on the release desk with 0 related stories and 4 benchmark signals to review.",
       "whyItMatters": [
         "There are already 4 benchmark signal(s) attached, so we can compare claims against measured results quickly.",
-        "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
+        "This still needs outside coverage gathering, so the editor should expect a source-light draft first."
       ],
       "checklist": [
         "Summarise the official launch post and link the primary docs first.",
@@ -9605,7 +9155,7 @@ export const modelReleaseDesk = {
         "Lead with the hook: what Anthropic actually launched with Claude Sonnet 4.6, and why it matters now.",
         "Follow with the official facts only: availability, context window, pricing, access level, and any stated positioning against the previous family.",
         "Add the benchmark and eval slide next so readers can separate launch claims from measured evidence.",
-        "Close with early outside reaction and what to watch next, using summaries rather than a bare link dump.",
+        "Flag the missing outside reaction lane so the editor knows to top up community or analyst feedback before publish.",
         "Keep the chronology explicit: this release landed on 17 Feb 2026 and should be framed against the models it is replacing or competing with."
       ],
       "benchmarkHighlights": [
@@ -9658,33 +9208,11 @@ export const modelReleaseDesk = {
           "evidenceState": "verified-row"
         }
       ],
-      "relatedStories": [
-        {
-          "title": "Inside Ode with Anthropic's $1.5B AI Services Bet | Eddie Siegel & Hugh Wimberly",
-          "url": "https://latent.space/p/inside-ode-with-anthropic-s-1-5b-ai-services-bet-eddie-siegel-hugh-wimberly/",
-          "source": "Latent Space",
-          "date": "2026-12-04",
-          "summary": "What happens when code gets cheap, their approach to picking projects, keeping teams small, and pricing the work.",
-          "routingTags": [
-            "research_paper",
-            "pricing_change"
-          ]
-        },
-        {
-          "title": "EU to investigate OpenAI and Anthropic over AI agent breaches, Bloomberg reports",
-          "url": "https://superpowerdaily.com/posts/eu-to-investigate-openai-and-anthropic-over-ai-agent-breaches-bloomberg-reports",
-          "source": "Superpower Daily",
-          "date": "2026-12-04",
-          "summary": "The prospective inquiries concern company-disclosed incidents during testing, raising questions about risk-assessment duties and the AI Act's research exemption.",
-          "routingTags": [
-            "research_paper"
-          ]
-        }
-      ],
+      "relatedStories": [],
       "draftPath": "editorial/release-drafts/2026-02-17-claude-sonnet-4-6-release-brief.md",
       "benchmarkCount": 4,
-      "storyCount": 2,
-      "sourceCount": 3
+      "storyCount": 0,
+      "sourceCount": 1
     },
     {
       "id": "glm-5",
@@ -9704,7 +9232,7 @@ export const modelReleaseDesk = {
         "url": "https://docs.z.ai/release-notes/new-released#2026-02-12",
         "modelName": "GLM-5"
       },
-      "ageDays": 313,
+      "ageDays": 314,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -9802,7 +9330,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 320,
+      "ageDays": 321,
       "status": "active",
       "category": "llm",
       "fieldStates": {
@@ -9837,10 +9365,10 @@ export const modelReleaseDesk = {
       "pricingUpdated": null,
       "tokenPriceCitation": null,
       "summary": "Claude Opus 4.6 is a currently tracked release from Anthropic. It is positioned as an API-available model rather than a local-only release. Tracked context window: 1M tokens. Current tracked pricing: $5.00 in / $25.00 out per million tokens. Most capable; 1M context beta; adaptive thinking Official Opus release retained for historical comparisons. Speed data hidden until it is refreshed from a current live measurement source. A model-level official source is attached, so this can enter source-first editorial review.",
-      "dek": "Anthropic's Claude Opus 4.6 is on the release desk with 2 related stories and 5 benchmark signals to review.",
+      "dek": "Anthropic's Claude Opus 4.6 is on the release desk with 0 related stories and 5 benchmark signals to review.",
       "whyItMatters": [
         "There are already 5 benchmark signal(s) attached, so we can compare claims against measured results quickly.",
-        "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
+        "This still needs outside coverage gathering, so the editor should expect a source-light draft first."
       ],
       "checklist": [
         "Summarise the official launch post and link the primary docs first.",
@@ -9852,7 +9380,7 @@ export const modelReleaseDesk = {
         "Lead with the hook: what Anthropic actually launched with Claude Opus 4.6, and why it matters now.",
         "Follow with the official facts only: availability, context window, pricing, access level, and any stated positioning against the previous family.",
         "Add the benchmark and eval slide next so readers can separate launch claims from measured evidence.",
-        "Close with early outside reaction and what to watch next, using summaries rather than a bare link dump.",
+        "Flag the missing outside reaction lane so the editor knows to top up community or analyst feedback before publish.",
         "Keep the chronology explicit: this release landed on 5 Feb 2026 and should be framed against the models it is replacing or competing with."
       ],
       "benchmarkHighlights": [
@@ -9917,33 +9445,11 @@ export const modelReleaseDesk = {
           "evidenceState": "verified-row"
         }
       ],
-      "relatedStories": [
-        {
-          "title": "Inside Ode with Anthropic's $1.5B AI Services Bet | Eddie Siegel & Hugh Wimberly",
-          "url": "https://latent.space/p/inside-ode-with-anthropic-s-1-5b-ai-services-bet-eddie-siegel-hugh-wimberly/",
-          "source": "Latent Space",
-          "date": "2026-12-04",
-          "summary": "What happens when code gets cheap, their approach to picking projects, keeping teams small, and pricing the work.",
-          "routingTags": [
-            "research_paper",
-            "pricing_change"
-          ]
-        },
-        {
-          "title": "EU to investigate OpenAI and Anthropic over AI agent breaches, Bloomberg reports",
-          "url": "https://superpowerdaily.com/posts/eu-to-investigate-openai-and-anthropic-over-ai-agent-breaches-bloomberg-reports",
-          "source": "Superpower Daily",
-          "date": "2026-12-04",
-          "summary": "The prospective inquiries concern company-disclosed incidents during testing, raising questions about risk-assessment duties and the AI Act's research exemption.",
-          "routingTags": [
-            "research_paper"
-          ]
-        }
-      ],
+      "relatedStories": [],
       "draftPath": "editorial/release-drafts/2026-02-05-claude-opus-4-6-release-brief.md",
       "benchmarkCount": 5,
-      "storyCount": 2,
-      "sourceCount": 3
+      "storyCount": 0,
+      "sourceCount": 1
     }
   ]
 } as const;

@@ -12,6 +12,7 @@ permissions:
   actions: write
   contents: write
   issues: write
+  pull-requests: write
 
 concurrency:
   group: ai-resource-hub-data-writers-main
@@ -42,11 +43,13 @@ jobs:
       - name: Commit and push refresh
         id: publish
         if: steps.changes.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "The AI Resource Hub Bot"
           git config user.email "bot@theairesourcehub.com"
           git commit -m "chore: re-check official model prices $(date -u +%F) [automated]"
-          bash scripts/push-generated-data.sh
+          bash scripts/push-generated-data.sh "chore: re-check official model prices" model-prices
 
       - name: Update the price review issue
         env:

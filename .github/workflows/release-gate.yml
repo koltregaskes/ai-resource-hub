@@ -1,0 +1,65 @@
+name: Release gate (pre-promotion preview check)
+
+# Holds a bad release before the first visitor: builds the exact artifact the
+# Pages deploy would publish, serves it on loopback, and runs the shared
+# estate gate (journeys, freshness, rendering) against it.
+# The gate lives in this repo under shared/website-tools/release-gate; this
+# job checks out the PR head and uses the gate from the same tree so the
+# manifest and checker can evolve together.
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  release-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout PR head
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Build site
+        env:
+          PUBLIC_AIRH_GOATCOUNTER: ${{ vars.PUBLIC_AIRH_GOATCOUNTER }}
+        run: |
+          npm ci
+          npm run build
+          python3 scripts/article-queue.py copy-public dist
+
+      - name: Test the release gate
+        run: node --test shared/website-tools/release-gate/gate.test.mjs
+
+      - name: Serve preview artifact
+        run: |
+          cd dist
+          python3 -m http.server 8765 --bind 127.0.0.1 &
+          sleep 1
+          curl -sf -o /dev/null http://127.0.0.1:8765/
+
+      - name: Run release gate against the preview
+        run: >
+          node shared/website-tools/release-gate/gate.mjs
+          --site ai-resource-hub
+          --base http://127.0.0.1:8765
+          --stale warn
+          --report release-gate-report.json
+
+      - name: Upload gate report
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: release-gate-report
+          path: release-gate-report.json
+          if-no-files-found: ignore

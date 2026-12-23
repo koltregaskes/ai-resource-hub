@@ -114985,9 +114985,20 @@
   {
     "id": 359,
     "model_id": "deepseek-v4-pro",
+    "input_price": 0.661,
+    "output_price": 1.56,
+    "recorded_at": "2026-12-22 23:48:04",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "DeepSeek V4 Pro 0423",
+    "provider_name": "DeepSeek",
+    "provider_colour": "#2563eb"
+  },
+  {
+    "id": 359,
+    "model_id": "deepseek-v4-pro",
     "input_price": 0.888,
     "output_price": 1.508,
-    "recorded_at": "2026-12-22 01:23:39",
+    "recorded_at": "2026-12-23 01:37:02",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "DeepSeek V4 Pro 0423",
     "provider_name": "DeepSeek",
@@ -116242,6 +116253,17 @@
     "input_price": 0.66,
     "output_price": 1.98,
     "recorded_at": "2026-12-22 10:23:30",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "DeepSeek V4 Pro 0813",
+    "provider_name": "DeepSeek",
+    "provider_colour": "#2563eb"
+  },
+  {
+    "id": 194,
+    "model_id": "deepseek-v4-pro-0813",
+    "input_price": 1.32,
+    "output_price": 3.96,
+    "recorded_at": "2026-12-23 06:28:01",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "DeepSeek V4 Pro 0813",
     "provider_name": "DeepSeek",
@@ -117757,9 +117779,20 @@
   {
     "id": 286,
     "model_id": "deepseek-v4.1-flash-1214",
-    "input_price": 0.034,
-    "output_price": 0.46,
-    "recorded_at": "2026-12-22 00:47:26",
+    "input_price": 0.15,
+    "output_price": 0.6,
+    "recorded_at": "2026-12-22 16:35:10",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "DeepSeek V4.1 Flash 1214",
+    "provider_name": "DeepSeek",
+    "provider_colour": "#2563eb"
+  },
+  {
+    "id": 286,
+    "model_id": "deepseek-v4.1-flash-1214",
+    "input_price": 0.019,
+    "output_price": 0.13,
+    "recorded_at": "2026-12-23 08:12:19",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "DeepSeek V4.1 Flash 1214",
     "provider_name": "DeepSeek",
@@ -193435,6 +193468,28 @@
     "provider_colour": "#4285f4"
   },
   {
+    "id": 418,
+    "model_id": "gemma-3-27b-it",
+    "input_price": 0.08,
+    "output_price": 0.45,
+    "recorded_at": "2026-12-22 22:53:34",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "Gemma 3 27B",
+    "provider_name": "Google",
+    "provider_colour": "#4285f4"
+  },
+  {
+    "id": 418,
+    "model_id": "gemma-3-27b-it",
+    "input_price": 0.08,
+    "output_price": 0.16,
+    "recorded_at": "2026-12-23 01:37:02",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "Gemma 3 27B",
+    "provider_name": "Google",
+    "provider_colour": "#4285f4"
+  },
+  {
     "id": 3867,
     "model_id": "gemma-3-4b-it",
     "input_price": 0.04,
@@ -195827,6 +195882,17 @@
     "input_price": 0.04,
     "output_price": 0.05,
     "recorded_at": "2026-12-22 02:47:09",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "Gemma 3 4B",
+    "provider_name": "Google",
+    "provider_colour": "#4285f4"
+  },
+  {
+    "id": 416,
+    "model_id": "gemma-3-4b-it",
+    "input_price": 0.05,
+    "output_price": 0.1,
+    "recorded_at": "2026-12-23 09:17:51",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "Gemma 3 4B",
     "provider_name": "Google",
@@ -229702,6 +229768,28 @@
     "provider_colour": "#00b4d8"
   },
   {
+    "id": 363,
+    "model_id": "glm-5.1",
+    "input_price": 1.25,
+    "output_price": 4,
+    "recorded_at": "2026-12-22 20:15:15",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "GLM 5.1",
+    "provider_name": "Zhipu AI",
+    "provider_colour": "#00b4d8"
+  },
+  {
+    "id": 363,
+    "model_id": "glm-5.1",
+    "input_price": 0.966,
+    "output_price": 3.036,
+    "recorded_at": "2026-12-23 01:37:02",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "GLM 5.1",
+    "provider_name": "Zhipu AI",
+    "provider_colour": "#00b4d8"
+  },
+  {
     "id": 248,
     "model_id": "glm-5.2",
     "input_price": 1.4,
@@ -231423,6 +231511,17 @@
     "input_price": 0.62,
     "output_price": 2.42,
     "recorded_at": "2026-12-13 00:58:31",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "GLM 5.2",
+    "provider_name": "Zhipu AI",
+    "provider_colour": "#00b4d8"
+  },
+  {
+    "id": 345,
+    "model_id": "glm-5.2",
+    "input_price": 0.62,
+    "output_price": 2.42,
+    "recorded_at": "2026-12-23 02:17:52",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "GLM 5.2",
     "provider_name": "Zhipu AI",
@@ -233535,6 +233634,17 @@
     "input_price": 0.11,
     "output_price": 0.6,
     "recorded_at": "2026-12-22 00:47:26",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "GLM 5.3 Flash",
+    "provider_name": "Zhipu AI",
+    "provider_colour": "#00b4d8"
+  },
+  {
+    "id": 330,
+    "model_id": "glm-5.3-flash",
+    "input_price": 0.075,
+    "output_price": 0.25,
+    "recorded_at": "2026-12-23 03:12:36",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "GLM 5.3 Flash",
     "provider_name": "Zhipu AI",
@@ -332926,6 +333036,17 @@
     "provider_colour": "#10a37f"
   },
   {
+    "id": 204,
+    "model_id": "gpt-5.6-sol",
+    "input_price": 5.5,
+    "output_price": 33,
+    "recorded_at": "2026-12-23 01:37:02",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "GPT-5.6 Sol",
+    "provider_name": "OpenAI",
+    "provider_colour": "#10a37f"
+  },
+  {
     "id": 253,
     "model_id": "gpt-5.6-sol-pro",
     "input_price": 5,
@@ -415195,6 +415316,17 @@
     "provider_colour": "#f59e0b"
   },
   {
+    "id": 310,
+    "model_id": "kimi-k3.1-pro",
+    "input_price": 0.3,
+    "output_price": 8,
+    "recorded_at": "2026-12-23 08:12:19",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "Kimi K3.1 Pro",
+    "provider_name": "Moonshot AI",
+    "provider_colour": "#f59e0b"
+  },
+  {
     "id": 100,
     "model_id": "kling-1.6",
     "input_price": 0.04,
@@ -466886,9 +467018,20 @@
   {
     "id": 180,
     "model_id": "minimax-m3.1-flash",
+    "input_price": 0.075,
+    "output_price": 0.3,
+    "recorded_at": "2026-12-22 16:35:10",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "MiniMax M3.1 Flash",
+    "provider_name": "MiniMax",
+    "provider_colour": "#e040fb"
+  },
+  {
+    "id": 180,
+    "model_id": "minimax-m3.1-flash",
     "input_price": 0.15,
     "output_price": 0.6,
-    "recorded_at": "2026-12-22 01:23:39",
+    "recorded_at": "2026-12-23 01:37:02",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "MiniMax M3.1 Flash",
     "provider_name": "MiniMax",
@@ -638231,6 +638374,17 @@
     "provider_colour": "#ff6a00"
   },
   {
+    "id": 404,
+    "model_id": "qwen3-next-80b-a3b-instruct",
+    "input_price": 0.09,
+    "output_price": 1.1,
+    "recorded_at": "2026-12-23 01:37:02",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "Qwen3 Next 80B A3B Instruct",
+    "provider_name": "Alibaba",
+    "provider_colour": "#ff6a00"
+  },
+  {
     "id": 3790,
     "model_id": "qwen3-vl-235b-a22b",
     "input_price": 0.26,
@@ -659818,6 +659972,17 @@
     "input_price": 0.065,
     "output_price": 0.75,
     "recorded_at": "2026-12-20 13:18:19",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "Qwen3.5-35B-A3B",
+    "provider_name": "Alibaba",
+    "provider_colour": "#ff6a00"
+  },
+  {
+    "id": 369,
+    "model_id": "qwen3.5-35b-a3b",
+    "input_price": 0.15,
+    "output_price": 1,
+    "recorded_at": "2026-12-23 01:37:02",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "Qwen3.5-35B-A3B",
     "provider_name": "Alibaba",

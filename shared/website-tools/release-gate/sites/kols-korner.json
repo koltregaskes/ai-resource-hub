@@ -1,0 +1,16 @@
+{
+  "site_id": "kols-korner",
+  "site_name": "Kol's Korner",
+  "repo": "koltregaskes/kols-korner",
+  "live_url": "https://koltregaskes.com/",
+  "release_route": "GitHub Pages deploy on push to main (.github/workflows/pages.yml)",
+  "journeys": [
+    { "path": "/", "must_contain": ["Kol's Korner"], "min_bytes": 10000 },
+    { "path": "/about/", "must_contain": ["About"] },
+    { "path": "/news/", "must_contain": ["AI News"] },
+    { "path": "/posts/", "must_contain": ["Posts"] }
+  ],
+  "freshness": [
+    { "name": "routed news feed", "path": "/data/news-feed-latest.json", "kind": "json_timestamp", "pointer": "generated", "max_age_hours": 96 }
+  ]
+}
