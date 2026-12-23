@@ -89,7 +89,8 @@ function drawPlot(leaders: FrontierPoint[]) {
     plot.replaceChildren();
     return;
   }
-  const width = Math.max(280, Math.floor(plot.clientWidth));
+  // Draw at the real width: a wider viewBox shrinks the 12px labels on a 320px phone.
+  const width = Math.max(200, Math.floor(plot.clientWidth));
   const height = width < 480 ? 285 : 370;
   const layout = plotScales(points, mode, width, height);
   const chart = svg('svg', {
@@ -108,7 +109,7 @@ function drawPlot(leaders: FrontierPoint[]) {
       svg('text', { x, y: layout.bottom + 22, 'text-anchor': 'middle' }, mode === 'cost' ? usd(tick) : String(tick)));
   }
   chart.append(
-    svg('text', { x: (layout.right + layout.left) / 2, y: height - 5, 'text-anchor': 'middle' },
+    svg('text', { x: width < 280 ? width / 2 : (layout.right + layout.left) / 2, y: height - 5, 'text-anchor': 'middle' },
       mode === 'cost' ? 'USD per 1M tokens · log scale' : 'Output tokens per second'),
     svg('polyline', { points: leaders.map(({ x, y }) => `${layout.x(x)},${layout.y(y)}`).join(' '), class: 'frontier-line' }),
   );
