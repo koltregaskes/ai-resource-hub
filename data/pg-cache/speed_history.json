@@ -814530,7 +814530,7 @@
     "model_name": "Grok 4"
   },
   {
-    "id": 8,
+    "id": 1,
     "model_id": "grok-4.3",
     "speed": 703,
     "ttft": 1769,
@@ -816440,7 +816440,7 @@
     "model_name": "Grok 4.3"
   },
   {
-    "id": 9,
+    "id": 2,
     "model_id": "grok-4.5",
     "speed": 152,
     "ttft": 3079,
@@ -818350,7 +818350,7 @@
     "model_name": "Grok 4.5"
   },
   {
-    "id": 10,
+    "id": 3,
     "model_id": "grok-4.7",
     "speed": 474,
     "ttft": 1179,
