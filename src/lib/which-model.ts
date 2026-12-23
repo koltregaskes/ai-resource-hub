@@ -34,6 +34,11 @@ export interface RouterBenchmark {
   min: number;
   max: number;
   higher: boolean;
+  /** What the test measures, and the test owner's own page, when known. */
+  about?: string;
+  home?: string;
+  /** Independent scores left out because the Hub has not verified the model yet. */
+  heldBack?: number[];
   results: RouterResult[];
 }
 
@@ -41,6 +46,8 @@ export interface RouterTask {
   id: string;
   name: string;
   description: string;
+  /** Where to send a visitor when this task has no eligible results. */
+  nearest?: { id: string; why: string };
   benchmarks: RouterBenchmark[];
 }
 

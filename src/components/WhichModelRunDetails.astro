@@ -1,0 +1,11 @@
+---
+import type { RouterResult } from '../lib/which-model';
+
+interface Props { result: RouterResult }
+const { result } = Astro.props;
+const variant = /, run [\w-]+, ([\w.-]+)(?:\. Best score|\.$)/.exec(result.note)?.[1];
+---
+{variant && <p class="router-variant">Run configuration <code>{variant}</code></p>}
+{result.note && <p class="router-note">{result.note}
+  {result.independent && <Fragment> <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0 licence</a></Fragment>}
+</p>}

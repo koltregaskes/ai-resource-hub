@@ -30,6 +30,7 @@ function render(updateUrl: boolean) {
   results.replaceChildren(template.content.cloneNode(true));
   status.textContent = '';
   download.disabled = exporting || rows.length === 0;
+  download.hidden = rows.length === 0;
   if (updateUrl) {
     const url = new URL(window.location.href);
     url.searchParams.set('task', task);
@@ -46,6 +47,19 @@ for (const choice of choices) {
   choice.addEventListener('change', () => render(true));
 }
 render(false);
+
+// The empty states offer a way on: another task, or the same task unfiltered.
+results.addEventListener('click', (event) => {
+  const jump = (event.target as Element).closest<HTMLButtonElement>('.router-jump');
+  if (!jump) return;
+  const { routerTask, routerFilter } = jump.dataset;
+  const choice = routerTask
+    ? taskChoices.find(({ value }) => value === routerTask)!
+    : filterChoices.find(({ value }) => value === routerFilter)!;
+  choice.checked = true;
+  render(true);
+  choice.focus();
+});
 
 download.addEventListener('click', async () => {
   const { task, filter, template, rows } = selectedPanel();

@@ -13,12 +13,13 @@ const panels = tasks.flatMap((task) => modelFilters.map((filter) => ({
   task, filter, ranking: rankTask(task, filter.id),
 })));
 const initial = panels[0];
-const uncoveredTasks = panels
-  .filter(({ filter, ranking }) => filter.id === initial.filter.id && ranking.populated === 0)
-  .map(({ task }) => task.name);
+const allCounts = new Map(panels.filter(({ filter }) => filter.id === 'all')
+  .map(({ task, ranking }) => [task.id, ranking.rankings.length]));
+const nameOf = (id?: string) => tasks.find((task) => task.id === id)?.name;
 
 function coverageLabel(task: typeof initial.task, ranking: typeof initial.ranking) {
   const modelCount = ranking.rankings.length;
+  if (!allCounts.get(task.id)) return 'No accepted results yet';
   return `${ranking.populated} of ${task.benchmarks.length} benchmarks with eligible scores · ${modelCount} ${modelCount === 1 ? 'model' : 'models'}`;
 }
 ---
@@ -39,11 +40,10 @@ function coverageLabel(task: typeof initial.task, ranking: typeof initial.rankin
 
     <section class="frontier-panel router-selection" aria-labelledby="router-task-title">
       <h2 id="router-task-title">What are you working on?</h2>
-      {uncoveredTasks.length > 0 && <p id="router-task-gaps">No eligible results yet for {new Intl.ListFormat('en-GB', { type: 'conjunction' }).format(uncoveredTasks)}.</p>}
-      <fieldset class="frontier-toggle router-tasks" aria-describedby={uncoveredTasks.length > 0 ? 'router-task-gaps' : undefined}>
+      <fieldset class="frontier-toggle router-tasks">
         <legend class="sr-only">Task</legend>
         {tasks.map(({ id, name }, i) => (
-          <label><input type="radio" name="router-task" value={id} checked={i === 0} disabled />{name}</label>
+          <label><input type="radio" name="router-task" value={id} checked={i === 0} disabled /><span>{name}{!allCounts.get(id) && <small class="router-nodata">No results yet</small>}</span></label>
         ))}
       </fieldset>
       <div class="router-controls">
@@ -53,9 +53,7 @@ function coverageLabel(task: typeof initial.task, ranking: typeof initial.rankin
             <label><input type="radio" name="router-filter" value={id} checked={i === 0} disabled />{label}</label>
           ))}
         </fieldset>
-        <button class="router-export" id="router-export" type="button" disabled>Export 1600×900 Share Card (PNG)</button>
       </div>
-      <p id="router-export-status" role="status"></p>
       <noscript><p>Enable JavaScript to switch tasks, apply filters and export a share card.</p></noscript>
     </section>
 
@@ -67,10 +65,12 @@ function coverageLabel(task: typeof initial.task, ranking: typeof initial.rankin
           {coverageLabel(initial.task, initial.ranking)}
         </p>
       </div>
-      <div id="router-results"><Results ranking={initial.ranking} /></div>
+      <div id="router-results"><Results ranking={initial.ranking} task={initial.task} filter={initial.filter.id} allCount={allCounts.get(initial.task.id)!} nearestName={nameOf(initial.task.nearest?.id)} /></div>
+      <button class="router-export" id="router-export" type="button" disabled>Export 1600×900 Share Card (PNG)</button>
+      <p id="router-export-status" role="status"></p>
       <details class="frontier-method">
         <summary>How the ranking and price work</summary>
-        <p>The shortlist ranks models by their strongest independent result, normalised to a 100-point scale. Models with vendor reports alone follow, ordered by their strongest reported result. More independent tests break ties. Each row names the benchmark and shows coverage, since a high score on one test says little about performance on another.</p>
+        <p>Only models the Hub has verified with their maker are ranked. Where an unverified model scores higher on a test, we say so beside that test. The shortlist ranks models by their strongest independent result, normalised to a 100-point scale. Models with vendor reports alone follow, ordered by their strongest reported result. More independent tests break ties. Each row names the benchmark and shows coverage, since a high score on one test says little about performance on another.</p>
         <p>We keep one result per model and test, preferring a licensed independent run, then the newest result within that evidence tier. Benchmark leaders show the highest eligible independent result when available and the highest reviewed vendor result otherwise. Run configurations and prompts can differ. Follow each result link for the setup and its limitations.</p>
         <p>The Hub selects and normalises scores from cached results for the shortlist. Independent sources include <a href="https://epoch.ai/benchmarks/use-this-data">Epoch AI Capabilities &amp; benchmarking</a> and <a href="https://benchmarks.duellab.org/methodology">DuelLab GameBench 2</a>, both credited under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
         <p>Blended USD per million tokens uses 80% input and 20% output at the cached API rates shown. The result can vary by host, token mix and pricing tier. Open weights describe model availability. Running or hosting those weights can still cost money.</p>
@@ -96,7 +96,7 @@ function coverageLabel(task: typeof initial.task, ranking: typeof initial.rankin
           model: entry.model.name,
           detail: `${entry.best.result.source} · ${entry.evidence.length} of ${ranking.populated} scored tests`,
         })))}>
-        <Results {ranking} />
+        <Results {ranking} {task} filter={filter.id} allCount={allCounts.get(task.id)!} nearestName={nameOf(task.nearest?.id)} />
       </template>
     ))}
   </div>

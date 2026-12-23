@@ -26,6 +26,7 @@ const taskDefinitions = [
     id: 'agents', name: 'Agentic Tool Use',
     description: 'Function calls, web tasks and precise instruction following.',
     tests: ['gaia', 'tau-bench', 'webarena', 'bfcl', 'ifeval'],
+    nearest: { id: 'software', why: 'It covers hands-on coding work. It does not test function calls or web tasks, so treat it as a clue rather than an answer.' },
   },
   {
     id: 'vision', name: 'Multimodal & Vision',
@@ -33,6 +34,12 @@ const taskDefinitions = [
     tests: ['mmmu-pro', 'mmmu', 'mathvista'],
   },
 ];
+
+// Owners' pages for tests the benchmark cache has no link for.
+const testHomes: Record<string, string> = {
+  'tau-bench': 'https://github.com/sierra-research/tau-bench',
+  'mmmu-pro': 'https://mmmu-benchmark.github.io',
+};
 
 const excludedTests = [
   { id: 'chatbot-arena-elo', name: 'Chatbot Arena Elo (LM Arena)' },
@@ -70,11 +77,15 @@ export function getWhichModelData(now = new Date()) {
     .filter((row) => row.category === 'llm' && isPubliclyVerifiedModel(row))
     .map((row) => [row.id, row]));
   const results = new Map<string, Map<string, RouterResult>>();
+  const unverified = new Set(getModels()
+    .filter((row) => !isPubliclyVerifiedModel(row))
+    .map((row) => row.id));
+  const heldBack = new Map<string, Map<string, number>>();
 
   function admit(row: VerifiedBenchmarkScoreEvidence, collectedRow: boolean) {
     const benchmark = definitions.get(row.benchmarkId);
     const model = catalogue.get(row.modelId);
-    if (!benchmark || !model || !Number.isFinite(row.score) || benchmark.scale_max <= benchmark.scale_min
+    if (!benchmark || (!model && !unverified.has(row.modelId)) || !Number.isFinite(row.score) || benchmark.scale_max <= benchmark.scale_min
       || row.score < benchmark.scale_min || row.score > benchmark.scale_max
       || isBlockedSource(row.source, row.sourceUrl)) return;
     const proof = assessBenchmarkProvenance({
@@ -82,9 +93,16 @@ export function getWhichModelData(now = new Date()) {
     }, benchmark, { now });
     if (!proof.rankable || !proof.effectiveSourceUrl?.startsWith('https://')) return;
     const independent = independentSource(row, new URL(proof.effectiveSourceUrl));
-    if (independent) {
-      if (!row.evidenceNote.includes('CC BY 4.0')) return;
-    } else if (collectedRow || (row.source !== model.provider_name && row.source !== `${model.provider_name} evaluation`)) {
+    if (independent && !row.evidenceNote.includes('CC BY 4.0')) return;
+    if (!model) {
+      if (independent) {
+        const scores = heldBack.get(benchmark.id) ?? new Map<string, number>();
+        scores.set(row.modelId, row.score);
+        heldBack.set(benchmark.id, scores);
+      }
+      return;
+    }
+    if (!independent && (collectedRow || (row.source !== model.provider_name && row.source !== `${model.provider_name} evaluation`))) {
       return;
     }
 
@@ -109,10 +127,14 @@ export function getWhichModelData(now = new Date()) {
 
   function benchmarkFor(id: string): RouterBenchmark {
     const definition = definitions.get(id);
+    const home = definition?.url ?? testHomes[id];
     return {
       id, name: definition?.name ?? id,
+      about: definition?.description ?? undefined,
+      home: home?.startsWith('https://') && !isBlockedSource('', home) ? home : undefined,
       min: definition?.scale_min ?? 0, max: definition?.scale_max ?? 100,
       higher: Boolean(definition?.higher_is_better),
+      heldBack: [...(heldBack.get(id)?.values() ?? [])],
       results: [...(results.get(id)?.values() ?? [])],
     };
   }

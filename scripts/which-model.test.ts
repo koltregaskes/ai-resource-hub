@@ -1,5 +1,9 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
+import { isPubliclyVerifiedModel } from '../src/data/model-verification';
+import { getModels } from '../src/db/pg-cache';
+import { getWhichModelData } from '../src/data/which-model-data';
 import { rankTask, type RouterBenchmark, type RouterModel, type RouterResult } from '../src/lib/which-model';
 
 function model(name: string, blended: number, open = false): RouterModel {
@@ -52,4 +56,28 @@ test('value requires verified open-weight evidence or an independently strong sc
   assert.deepEqual(all.rankings[1].evidence.map((entry) => entry.result.score), [80, 50]);
   assert.deepEqual(rankTask(task, 'open').rankings.map((entry) => entry.model.id), [open.id]);
   assert.equal(rankTask(task, 'budget').rankings.length, 0);
+});
+
+test('every task without results still tells a visitor where to look', () => {
+  const { tasks } = getWhichModelData();
+  const ids = new Set(tasks.map(({ id }) => id));
+  for (const task of tasks.filter((task) => rankTask(task, 'all').rankings.length === 0)) {
+    for (const { name, home, about } of task.benchmarks) {
+      assert.match(home ?? '', /^https:\/\//, `${name} needs a page to check`);
+      assert.ok(about, `${name} needs a line saying what it measures`);
+    }
+  }
+  for (const task of tasks.filter((task) => task.nearest)) {
+    assert.ok(ids.has(task.nearest!.id), `${task.name} points to a task that does not exist`);
+  }
+});
+
+test('scores from unverified models are counted, never ranked', () => {
+  const blocked = new Set(getModels().filter((row) => !isPubliclyVerifiedModel(row)).map(({ id }) => id));
+  const cached = JSON.parse(readFileSync('data/pg-cache/benchmark_live_evidence.json', 'utf8')) as { benchmarkId: string; modelId: string }[];
+  for (const benchmark of getWhichModelData().tasks[0].benchmarks) {
+    assert.ok(benchmark.results.every(({ model }) => !blocked.has(model.id)));
+    const unverified = new Set(cached.filter((row) => row.benchmarkId === benchmark.id && blocked.has(row.modelId)).map((row) => row.modelId));
+    assert.equal((benchmark.heldBack?.length ?? 0) > 0, unverified.size > 0, `${benchmark.name} loses its held-back scores`);
+  }
 });
