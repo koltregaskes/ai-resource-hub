@@ -1,28 +1,28 @@
 ---
-import { formatDate } from '../lib/frontier';
-import { blendedLabel, evidenceTier, scoreLabel, type ModelFilter, type RouterTask, type TaskRanking } from '../lib/which-model';
+import { heldAbove, heldWarning, PRICE_CEILING, VALUE_MINIMUM_SCORE, type ModelFilter, type RouterTask, type TaskRanking } from '../lib/which-model';
 import Evidence from './WhichModelEvidence.astro';
 
 interface Props {
   ranking: TaskRanking;
   task: RouterTask;
   filter: ModelFilter;
-  /** Models ranked for this task with no filter applied. */
+  /** Models with a result for this task with no filter applied. */
   allCount: number;
   nearestName?: string;
 }
 const { ranking, task, filter, allCount, nearestName } = Astro.props;
-const { rankings, benchmarks, populated } = ranking;
+const { benchmarks, populated, limit } = ranking;
+const pool = limit === 'open-weight' ? 'verified open-weight models'
+  : limit === 'value pick' ? `verified value picks (open weights, or under $${PRICE_CEILING}/1M and scoring ${VALUE_MINIMUM_SCORE}+)`
+    : limit ? `verified models ${limit}` : 'verified models';
 const withResults = benchmarks.filter(({ count }) => count > 0);
 const withoutResults = benchmarks.filter(({ count }) => count === 0);
-// How many held-back scores beat the leader shown, so "best" is never silently partial.
-const heldAbove = ({ benchmark, leaders }: (typeof benchmarks)[number]) =>
-  filter === 'all' && task.id !== 'value' && leaders[0]?.independent
-    ? (benchmark.heldBack ?? []).filter((score) => benchmark.higher ? score > leaders[0].score : score < leaders[0].score).length
-    : 0;
+const closest = task.benchmarks[0];
+// Say so when the test the list opens on is not the one closest to the task.
+const closestMissing = task.id !== 'value' && withResults[0]?.benchmark.id !== closest.id;
 const filterNeeds = filter === 'budget' ? 'a cached blended API rate under $5 per million tokens' : 'open weights';
 ---
-{rankings.length === 0 ? (
+{populated === 0 ? (
   <section class="router-empty" aria-label="No results">
     {allCount === 0 ? <>
       <h3>We can’t pick a model for this yet</h3>
@@ -48,65 +48,29 @@ const filterNeeds = filter === 'budget' ? 'a cached blended API rate under $5 pe
     </>}
   </section>
 ) : <>
-  <section class="router-answer" aria-label="Leader on each test">
-    <h3>Leader on each test</h3>
-    <p class="router-caution">{populated > 1
-      ? 'Scores from different tests do not compare. Start with the test closest to your work.'
-      : 'Only one test has results here, so check that it matches your work before relying on it.'}</p>
-    <ul class="router-tests">
-      {withResults.map((entry) => {
-        const { benchmark, leaders, count } = entry;
-        const held = heldAbove(entry);
-        return <li>
-          <h4>{benchmark.name}</h4>
-          {benchmark.about && <p class="router-about">{benchmark.about}</p>}
-          <p>{count === 1 ? 'Only one eligible result' : `Best of ${count} verified models`}{leaders.length > 1 && ` · ${leaders.length} tied leaders`}</p>
-          {leaders.map((result) => <Evidence {benchmark} {result} showModel brief />)}
-          {held > 0 && <p class="router-held">{held === 1 ? 'A model we have not yet verified scores' : `${held} models we have not yet verified score`} higher on this test. We leave {held === 1 ? 'it' : 'them'} out until we have checked {held === 1 ? 'it' : 'them'} with the maker.</p>}
-        </li>;
-      })}
-    </ul>
-    {withoutResults.length > 0 && <div class="router-gaps">
-      <h4>Tests with no eligible scores</h4>
-      <ul>{withoutResults.map(({ benchmark }) => <li>{benchmark.name}</li>)}</ul>
-    </div>}
-  </section>
-  <section aria-label="Ranked models">
-    <h3>Model shortlist</h3>
-    <p class="router-caution">Ordered by each model’s best score on any one test, so read the test name beside it.</p>
-    <ol class="router-ranked">
-      {rankings.slice(0, 5).map(({ model, best, evidence, independent }, position) => (
-        <li class="router-model">
-          <div class="router-line">
-            <div>
-              <span class="router-position">#{rankings.findIndex((entry) => entry.best.result.independent === best.result.independent && entry.best.normalised === best.normalised && entry.independent === independent) + 1}</span>
-              <strong>{model.name}</strong>
-              <p>{model.provider}{model.open ? ' · Open weights' : ''}</p>
-            </div>
-            <div class="router-index">
-              <strong>{scoreLabel(best.result, best.benchmark)}</strong>
-              <small>Best result</small>
-            </div>
-          </div>
-          <p>
-            <strong>{best.benchmark.name}</strong>
-            <span class:list={['router-tier', { 'router-tier-verified': best.result.independent }]}>{evidenceTier(best.result)}</span>
-          </p>
-          <meter min="0" max="100" value={best.normalised} aria-label={`${model.name} normalised ${best.benchmark.name} score`}></meter>
-          <p>{evidence.length} of {populated} scored tests · {independent} independent
-            {evidence.length > independent && ` · ${evidence.length - independent} vendor reported`}</p>
-          {model.price ? (
-            <p title={`Cached rate from ${model.price.source}, ${formatDate(model.price.date)}`}>
-              <strong>{blendedLabel(model.price)}</strong> blended · {model.price.source}
-              <small> · {formatDate(model.price.date)}</small>
-            </p>
-          ) : <p>Blended API rate unavailable</p>}
-          <details open={position === 0} class="router-receipts">
-            <summary>Run details for {model.name}</summary>
-            {evidence.map(({ benchmark, result }) => <Evidence {benchmark} {result} />)}
-          </details>
-        </li>
-      ))}
-    </ol>
-  </section>
+  <p class="router-caution">Each test is ranked on its own. Scores from different tests do not compare.</p>
+  {closestMissing && <p class="router-warning">No score on {closest.name}, the closest test to this task, {filter === 'all' ? 'yet' : 'passes this filter'}.</p>}
+  <div class="router-tests">
+    {withResults.map((test, position) => {
+      const { benchmark, ranked, reported, count } = test;
+      const held = limit ? 0 : heldAbove(test);
+      return <section class="router-test" aria-label={benchmark.name}>
+        <h3>{benchmark.name}</h3>
+        <p class="router-about">{task.id !== 'value' && benchmark.id === closest.id && <strong>Closest to this task. </strong>}{benchmark.about}</p>
+        <p class="router-about">{count === 1 ? 'Only one eligible result.' : `Ranked among ${count - reported.length} ${pool}.`}</p>
+        {held > 0 && <p class="router-warning">{heldWarning(held)} We leave {held === 1 ? 'it' : 'them'} out until checked with the maker.</p>}
+        <ol class="router-ranked" data-benchmark={benchmark.id}>
+          {ranked.slice(0, position === 0 ? 5 : 3).map(({ result, rank }) => <Evidence {benchmark} {result} {rank} />)}
+        </ol>
+        {reported.length > 0 && <details class="router-receipts">
+          <summary>Maker reports, not ranked ({reported.length})<span class="sr-only"> for {benchmark.name}</span></summary>
+          <ul class="router-ranked">{reported.map((result) => <Evidence {benchmark} {result} />)}</ul>
+        </details>}
+      </section>;
+    })}
+  </div>
+  {withoutResults.length > 0 && <div class="router-gaps">
+    <h3>Tests with no eligible scores</h3>
+    <ul>{withoutResults.map(({ benchmark }) => <li>{benchmark.name}</li>)}</ul>
+  </div>}
 </>}

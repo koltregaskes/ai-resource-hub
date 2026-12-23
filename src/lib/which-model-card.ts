@@ -1,19 +1,52 @@
+import { formatDate } from './frontier';
 import { cardFrame, orange, svgText } from './frontier-card';
+import { heldAbove, heldWarning, oldWarning, scoreLabel, type TaskRanking } from './which-model';
 
-type CardRow = { title: string; model: string; detail: string };
+export type CardRow = { title: string; model: string; detail: string; warnings: string[] };
 
-function labelSize(text: string, max: number) {
-  return Math.min(max, Math.floor(990 / Math.max(1, text.length) * 1.55));
+/** One tile per test, naming that test's #1. Tests keep the task's order, closest first. */
+export function cardRows(ranking: TaskRanking): CardRow[] {
+  return ranking.benchmarks.filter(({ count }) => count > 0).map((test) => {
+    const [best, ...tied] = test.leaders;
+    return {
+      title: ranking.limit ? `Best ${ranking.limit} on ${test.benchmark.name}` : `#1 on ${test.benchmark.name}`,
+      model: tied.length ? `${best.model.name} + ${tied.length} tied` : best.model.name,
+      detail: `${scoreLabel(best, test.benchmark)} · ${best.source} · ${formatDate(best.date.slice(0, 10))}`,
+      // As on the page, unverified scores are only compared with the unrestricted list.
+      warnings: [oldWarning(best), ranking.limit ? '' : heldWarning(heldAbove(test))].filter(Boolean),
+    };
+  });
+}
+
+/** Shrinks text to the space, then squeezes it, so a long name is never cut off. */
+function fitted(x: number, y: number, width: number, text: string, max: number, fill: string, bold = false) {
+  const perCharacter = bold ? 0.62 : 0.54;
+  const size = Math.max(17, Math.min(max, Math.floor(width / (text.length * perCharacter))));
+  const squeeze = text.length * size * perCharacter > width
+    ? ` textLength="${width}" lengthAdjust="spacingAndGlyphs"` : '';
+  return svgText(x, y, text, size, fill, `${bold ? 'font-weight="700"' : ''}${squeeze}`);
 }
 
 export function whichModelCard(headline: string, subtitle: string, rows: CardRow[], source: string) {
-  const content = rows.map(({ title, model, detail }, index) => {
-    const x = 70 + index % 2 * 740;
-    const y = 253 + Math.floor(index / 2) * 176;
-    return `<rect x="${x}" y="${y}" width="720" height="158" rx="12" fill="#1a1613" stroke="#604b3e"/>`
-      + svgText(x + 24, y + 38, title, labelSize(title, 26), orange, 'font-weight="700"')
-      + svgText(x + 24, y + 88, model, labelSize(model, 43), '#f6efe4', 'font-weight="700"')
-      + svgText(x + 24, y + 128, detail, labelSize(detail, 24), '#cbb9a5');
+  const shown = rows.slice(0, 6);
+  // Few tests get wide, tall tiles; more share two columns. Either way the card is filled.
+  const columns = shown.length <= 3 ? 1 : 2;
+  const lines = Math.ceil(shown.length / columns);
+  const tileWidth = columns === 1 ? 1460 : 720;
+  const tileHeight = Math.min(264, Math.floor((536 - (lines - 1) * 8) / lines));
+  const scale = Math.min(1.45, tileHeight / 173);
+  const content = shown.map(({ title, model, detail, warnings }, index) => {
+    const x = 70 + index % columns * 740;
+    const y = 240 + Math.floor(index / columns) * (tileHeight + 8);
+    const text = (offset: number, value: string, max: number, fill: string, bold = false) =>
+      fitted(x + 24, y + Math.round(offset * scale), tileWidth - 48, value, Math.round(max * scale), fill, bold);
+    return `<rect x="${x}" y="${y}" width="${tileWidth}" height="${tileHeight}" rx="12" fill="#1a1613" stroke="#604b3e"/>`
+      + text(32, title, 25, orange, true)
+      + text(76, model, 41, '#f6efe4', true)
+      + text(108, detail, 23, '#cbb9a5')
+      + warnings.map((warning, line) => text(137 + line * 25, warning, 21, '#ffd479', true)).join('');
   }).join('');
-  return cardFrame('Objective task router', headline, subtitle, content, source, 'theairesourcehub.com/which-model/');
+  const more = rows.length > shown.length
+    ? svgText(1530, 217, `+${rows.length - shown.length} more tests on the page`, 22, orange, 'text-anchor="end"') : '';
+  return cardFrame('Objective task router', headline, subtitle, content + more, source, 'theairesourcehub.com/which-model/');
 }

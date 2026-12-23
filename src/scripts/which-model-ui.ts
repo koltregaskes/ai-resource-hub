@@ -1,5 +1,4 @@
 import { formatDate } from '../lib/frontier';
-import { modelFilters } from '../lib/which-model';
 import { whichModelCard } from '../lib/which-model-card';
 import { downloadCardPng } from './download-card-png';
 
@@ -13,6 +12,7 @@ const coverage = document.getElementById('router-coverage')!;
 const results = document.getElementById('router-results')!;
 const download = router.querySelector<HTMLButtonElement>('#router-export')!;
 const status = document.getElementById('router-export-status')!;
+const filterNote = document.getElementById('router-filter-note')!;
 let exporting = false;
 
 function selectedPanel() {
@@ -31,6 +31,9 @@ function render(updateUrl: boolean) {
   status.textContent = '';
   download.disabled = exporting || rows.length === 0;
   download.hidden = rows.length === 0;
+  const empty = template.dataset.empty !== undefined;
+  for (const choice of filterChoices) choice.disabled = empty;
+  filterNote.hidden = !empty;
   if (updateUrl) {
     const url = new URL(window.location.href);
     url.searchParams.set('task', task);
@@ -69,9 +72,8 @@ download.addEventListener('click', async () => {
   download.disabled = true;
   status.textContent = 'Preparing PNG…';
   try {
-    const filterLabel = modelFilters.find(({ id }) => id === filter)?.label ?? '';
-    const markup = whichModelCard(template.dataset.task!, `${filterLabel} · ${template.dataset.coverage}`,
-      rows, `AI Resource Hub · Latest eligible result ${formatDate(latest)}`);
+    const markup = whichModelCard(template.dataset.task!, 'One leader per test. Scores from different tests do not compare.',
+      rows, `Verified models only · Latest result ${formatDate(latest)} · Sources on the page`);
     await downloadCardPng(markup, `airh-which-model-${task}-${filter}.png`);
     status.textContent = 'PNG ready.';
   } catch {

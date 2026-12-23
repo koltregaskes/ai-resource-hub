@@ -1,32 +1,39 @@
 ---
 import { formatDate } from '../lib/frontier';
 import RunDetails from './WhichModelRunDetails.astro';
-import { evidenceTier, scoreLabel, type RouterBenchmark, type RouterResult } from '../lib/which-model';
+import { blendedLabel, evidenceTier, monthLabel, oldWarning, scoreLabel, type RouterBenchmark, type RouterResult } from '../lib/which-model';
 
 interface Props {
   result: RouterResult;
   benchmark: RouterBenchmark;
-  showModel?: boolean;
-  /** Keep run configuration and notes behind a disclosure. */
-  brief?: boolean;
+  /** Position within this test only. Maker reports listed apart have none. */
+  rank?: number;
 }
 
-const { result, benchmark, showModel = false, brief = false } = Astro.props;
+const { result, benchmark, rank } = Astro.props;
+const { model } = result;
 ---
-<div class="router-evidence">
+<li class:list={['router-row', { 'router-first': rank === 1 }]}>
   <div class="router-line">
-    <strong>{showModel ? result.model.name : benchmark.name}</strong>
-    <span>{scoreLabel(result, benchmark)}</span>
+    <p class="router-name">
+      {rank && <span class="router-position">#{rank}</span>}
+      <strong>{model.name}</strong>
+      {result.old && <span class="router-old">Old: {monthLabel(result.date)}</span>}
+    </p>
+    <span class="router-score">{scoreLabel(result, benchmark)}</span>
   </div>
-  <p>
-    <span class:list={['router-tier', { 'router-tier-verified': result.independent }]}>{evidenceTier(result)}</span>
+  {rank === 1 && result.old && <p class="router-warning">{oldWarning(result)}</p>}
+  <p class="router-meta">
     <a href={result.url}>{result.source} result</a>
     <time datetime={result.date}>{formatDate(result.date.slice(0, 10))}</time>
+    <span class:list={['router-tier', { 'router-tier-verified': result.independent }]}>{evidenceTier(result)}</span>
   </p>
-  {brief ? (
-    <details class="router-receipts">
-      <summary>Run details<span class="sr-only"> for {result.model.name} on {benchmark.name}</span></summary>
-      <RunDetails {result} />
-    </details>
-  ) : <RunDetails {result} />}
-</div>
+  <details class="router-receipts">
+    <summary>Run details and price<span class="sr-only"> for {model.name} on {benchmark.name}</span></summary>
+    <p>{model.provider}{model.open ? ' · Open weights' : ''}</p>
+    {model.price
+      ? <p><strong>{blendedLabel(model.price)}</strong> blended · {model.price.source} · {formatDate(model.price.date)}</p>
+      : <p>No cached API price.</p>}
+    <RunDetails {result} />
+  </details>
+</li>

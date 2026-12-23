@@ -13,8 +13,8 @@ const { cardFrame, frontierCard, orange, svgText } =
   await tsImport('../src/lib/frontier-card.ts', import.meta.url);
 
 const { getWhichModelData } = await tsImport('../src/data/which-model-data.ts', import.meta.url);
-const { blendedLabel, rankTask, scoreLabel, VALUE_PRICE_CEILING } = await tsImport('../src/lib/which-model.ts', import.meta.url);
-const { whichModelCard } = await tsImport('../src/lib/which-model-card.ts', import.meta.url);
+const { rankTask } = await tsImport('../src/lib/which-model.ts', import.meta.url);
+const { cardRows, whichModelCard } = await tsImport('../src/lib/which-model-card.ts', import.meta.url);
 
 const { snapshot, models, historicOpus, speedAudit } = getFrontierData();
 const cost = getPoints(models, 'cost', DEFAULT_WORKLOAD, 'all');
@@ -120,33 +120,25 @@ const evidenceTask = {
     ...benchmark, results: benchmark.results.filter(({ independent }) => independent),
   })),
 };
-const benchmarks = rankTask(evidenceTask, 'all').benchmarks;
+const ranking = rankTask(evidenceTask, 'all');
 const showcase = ['swe-bench-verified', 'duellab-gamebench-2', 'gpqa-diamond', 'frontiermath-tier-4-v2', 'simpleqa-verified'];
 const objectiveRows = showcase.map((id) => {
-  const { benchmark, leaders } = benchmarks.find((entry) => entry.benchmark.id === id) ?? {};
-  const leader = leaders?.[0];
-  if (!leader) throw new Error(`Objective share card needs a verified result for ${id}.`);
-  return {
-    title: benchmark.name,
-    model: leaders.length > 1 ? `${leader.model.name} + ${leaders.length - 1} tied` : leader.model.name,
-    detail: `${scoreLabel(leader, benchmark)} · ${leader.source}`,
-  };
+  const test = ranking.benchmarks.find((entry) => entry.benchmark.id === id);
+  if (!test?.count) throw new Error(`Objective share card needs a verified result for ${id}.`);
+  return cardRows({ ...ranking, benchmarks: [test] })[0];
 });
 
-const value = rankTask(objective.tasks.find(({ id }) => id === 'value'), 'all').rankings
-  .find(({ model }) => model.price && model.price.blended <= VALUE_PRICE_CEILING);
-if (!value) throw new Error('Objective share card needs a verified value pick with a cached API price.');
-objectiveRows.push({
-  title: 'Best value pick · verified evidence',
-  model: value.model.name,
-  detail: `${scoreLabel(value.best.result, value.best.benchmark)} ${value.best.benchmark.name} · ${value.best.result.source} · ${blendedLabel(value.model.price)}`,
-});
+// The value pick is the leader of one named test, never the best number across tests.
+const value = rankTask(objective.tasks.find(({ id }) => id === 'value'), 'budget');
+const valueRow = cardRows(value)[0];
+if (!valueRow) throw new Error('Objective share card needs a verified value pick with a cached API price.');
+objectiveRows.push(valueRow);
 
 assets.set(names.objective, whichModelCard('Objective benchmark leaders',
   `${objective.excludedCount} preference and judge scores removed, including LM Arena`, objectiveRows,
   'Epoch AI and DuelLab · CC BY 4.0 · Exact runs and prices at the link below'));
 draft(names.objective, 'Objective benchmark leaders',
-  'We stripped out LM Arena and four other preference or judge benchmarks. Here are five benchmark leaders and one value pick, all backed by Epoch AI or DuelLab. Compare the scores and check the run settings. https://theairesourcehub.com/which-model/');
+  'We stripped out LM Arena and four other preference or judge benchmarks. Here are five benchmark leaders and one value pick on a named test, all backed by Epoch AI or DuelLab. Compare the scores and check the run settings. https://theairesourcehub.com/which-model/');
 
 let sharp;
 try {

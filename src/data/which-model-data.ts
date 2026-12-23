@@ -4,7 +4,7 @@ import { getAllBenchmarkScores, getBenchmarks, getModels } from '../db/pg-cache'
 import { assessBenchmarkProvenance } from './benchmark-provenance';
 import { isPubliclyVerifiedModel } from './model-verification';
 import { isBlockedSource } from './source-policy';
-import { VALUE_MINIMUM_SCORE, VALUE_PRICE_CEILING, type RouterBenchmark, type RouterModel, type RouterResult, type RouterTask } from '../lib/which-model';
+import { OLD_AFTER_DAYS, PRICE_CEILING, VALUE_MINIMUM_SCORE, type RouterBenchmark, type RouterModel, type RouterResult, type RouterTask } from '../lib/which-model';
 
 const taskDefinitions = [
   {
@@ -37,8 +37,13 @@ const taskDefinitions = [
 
 // Owners' pages for tests the benchmark cache has no link for.
 const testHomes: Record<string, string> = {
-  'tau-bench': 'https://github.com/sierra-research/tau-bench',
+  'tau-bench': 'https://github.com/sierra-research/tau2-bench',
   'mmmu-pro': 'https://mmmu-benchmark.github.io',
+};
+
+// The cache has no description for this one, and its name alone suggests general coding.
+const testNotes: Record<string, string> = {
+  'duellab-gamebench-2': 'Models write game-playing programs that compete head to head. A narrow check for general software work.',
 };
 
 const excludedTests = [
@@ -125,12 +130,23 @@ export function getWhichModelData(now = new Date()) {
     if (evidence) admit(evidence, false);
   }
 
+  const releases = [...catalogue.values()].flatMap(({ id, released }) => released ? [{ id, released }] : []);
+  const oldBefore = new Date(now.getTime() - OLD_AFTER_DAYS * 86_400_000).toISOString();
+  for (const byModel of results.values()) {
+    for (const result of byModel.values()) {
+      result.old = result.date < oldBefore;
+      result.newer = result.old
+        ? releases.filter(({ id, released }) => released > result.date.slice(0, 10) && !byModel.has(id)).length
+        : 0;
+    }
+  }
+
   function benchmarkFor(id: string): RouterBenchmark {
     const definition = definitions.get(id);
     const home = definition?.url ?? testHomes[id];
     return {
       id, name: definition?.name ?? id,
-      about: definition?.description ?? undefined,
+      about: definition?.description ?? testNotes[id],
       home: home?.startsWith('https://') && !isBlockedSource('', home) ? home : undefined,
       min: definition?.scale_min ?? 0, max: definition?.scale_max ?? 100,
       higher: Boolean(definition?.higher_is_better),
@@ -141,7 +157,7 @@ export function getWhichModelData(now = new Date()) {
   const tasks: RouterTask[] = taskDefinitions.map(({ tests, ...task }) => ({ ...task, benchmarks: tests.map(benchmarkFor) }));
   tasks.push({
     id: 'value', name: 'Value & Open-Weight Picks',
-    description: `Independent results across the task benchmarks. Open-weight models qualify with a verified result. Other models need a score of at least ${VALUE_MINIMUM_SCORE}/100 and a cached blended API rate of $${VALUE_PRICE_CEILING}/1M or less.`,
+    description: `Independent results across the task benchmarks. Open-weight models qualify with a verified result. Other models need a score of at least ${VALUE_MINIMUM_SCORE}/100 and a cached blended API rate under $${PRICE_CEILING}/1M.`,
     benchmarks: [...ids].map(benchmarkFor),
   });
 
