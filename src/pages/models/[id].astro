@@ -122,9 +122,25 @@ const structuredData = {
             {release.releaseDate && <> · Catalogue date <time datetime={release.releaseDate}>{release.releaseDateLabel}</time></>}</>
         )}
       </p>
-      <p class="mt-4">Specifications and pricing have yet to be verified by the Hub. No score yet.
+      <p class="mt-4">Specifications and pricing have yet to be verified by the Hub.{benchmarks.length === 0 && ' No score yet.'}
         {release.providerDocsUrl && <> <a href={release.providerDocsUrl} class="text-(--color-accent) underline">Check the provider’s documentation</a>.</>}
       </p>
+      {benchmarks.length > 0 && (
+        <div class="mt-6">
+          <h2 class="text-xl font-bold mb-2">Benchmark Scores</h2>
+          <BenchmarkSourceStatus scores={benchmarks.map((b) => ({ source: b.source, measuredAt: b.measured_at }))} />
+          <ul class="space-y-3 text-sm">
+            {benchmarks.map((b) => (
+              <li>
+                {b.benchmark_name}: <strong>{b.score.toFixed(1)}</strong>
+                {b.source && <> · {b.source_url ? <a href={b.source_url} class="underline">{b.source}{b.source_url.includes('.zip#') && ' (data file)'}</a> : b.source}</>}
+                {b.measured_at && <> · Tested <time datetime={b.measured_at}>{b.measured_at.slice(0, 10)}</time></>}
+                <BenchmarkScoreDetail modelVersion={b.model_version} stderr={b.stderr} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </section>
   </BaseLayout>
 ) : <BaseLayout

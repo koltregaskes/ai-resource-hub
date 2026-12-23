@@ -58,7 +58,7 @@ export function lastSuccessfulCheck(file: BenchmarkFreshnessFile | null, id: str
 
 /** The effort setting encoded in a source's model version, if it states one. */
 export function effortLabel(modelVersion: string | null | undefined): string | null {
-  const setting = /_(none|minimal|low|medium|high|xhigh|max|\d+K)$/i.exec(modelVersion ?? '')?.[1];
+  const setting = /_(none|minimal|low|medium|high|xhigh|max|default|\d+K)$/i.exec(modelVersion ?? '')?.[1];
   if (!setting) return null;
   return /^\d/.test(setting) ? `thinking budget: ${setting.toUpperCase()}` : `effort: ${setting.toLowerCase()}`;
 }

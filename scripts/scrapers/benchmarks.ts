@@ -50,6 +50,7 @@ export function newestScorePerModel(scores: VerifiedBenchmarkScoreEvidence[]): V
 }
 
 export function storeScores(db: Database.Database, scores: VerifiedBenchmarkScoreEvidence[]): number {
+  // A source may replace its own newer run: what we keep is its best score across settings, not its latest.
   const upsert = db.prepare(`
     INSERT INTO benchmark_scores (model_id, benchmark_id, score, source, source_url, measured_at, updated_at)
     VALUES (@modelId, @benchmarkId, @score, @source, @sourceUrl, @measuredAt, datetime('now'))

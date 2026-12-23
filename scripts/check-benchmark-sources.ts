@@ -19,7 +19,8 @@ export function stoppedBenchmarkSources(file: BenchmarkFreshnessFile | null, now
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
-  const file = JSON.parse(fs.readFileSync('public/data/benchmarks-latest.json', 'utf8')) as BenchmarkFreshnessFile;
+  const latest = 'public/data/benchmarks-latest.json';
+  const file = fs.existsSync(latest) ? JSON.parse(fs.readFileSync(latest, 'utf8')) as BenchmarkFreshnessFile : null;
   const stopped = stoppedBenchmarkSources(file, new Date());
   for (const message of stopped) console.log(`::error title=Benchmark source stopped::${message}`);
   if (stopped.length) process.exitCode = 1;

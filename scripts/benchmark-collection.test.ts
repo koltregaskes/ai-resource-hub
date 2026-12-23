@@ -54,6 +54,7 @@ test('a dated snapshot matches only when it is dated around the catalogue releas
   assert.equal(dated('qwen3-max-2025-09-23'), null);
   assert.equal(effortLabel('claude-opus-4-5-20251101_32K'), 'thinking budget: 32K');
   assert.equal(effortLabel('gpt-5-2025-08-07_high'), 'effort: high');
+  assert.equal(effortLabel('gpt-5_default'), 'effort: default');
 });
 
 test('Epoch AI fixture retains evaluator dates, zero scores and unmapped names', () => {
