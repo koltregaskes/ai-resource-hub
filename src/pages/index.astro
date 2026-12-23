@@ -558,6 +558,8 @@ const tableLinks = [
       function handleIntent(event) {
         const target = event.target.closest?.('[data-airh-tip]');
         if (!target) return;
+        // On touch screens a tap focuses the Menu button, and its tooltip then covers the menu.
+        if (target.tagName === 'SUMMARY' && window.matchMedia('(hover: none)').matches) return;
         if (activeTarget === target) return;
         if (activeTarget) hideTip();
         activeTarget = target;
