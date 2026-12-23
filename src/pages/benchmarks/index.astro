@@ -3,6 +3,7 @@ import '../../styles/landing.css';
 import { serializeJsonLd } from '../../lib/json-ld';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import BenchmarkTable from '../../components/BenchmarkTable';
+import BenchmarkSourceStatus from '../../components/BenchmarkSourceStatus.astro';
 import { getBenchmarkMatrix } from '../../db/queries';
 import { BENCHMARK_RESOURCES } from '../../data/benchmark-resources';
 import { ROOMS_OS_BENCHMARK_SNAPSHOT } from '../../data/rooms-os-benchmark-snapshot';
@@ -35,6 +36,8 @@ const scoredBenchmarks = matrix.benchmarks.filter((benchmark) =>
       </div>
       <a href={`${base}benchmarks/archive/`} class="airh-landing-link">Benchmark archive &rarr;</a>
     </header>
+
+    <BenchmarkSourceStatus scores={matrix.models.flatMap((model) => Object.values(model.evidence))} />
 
     {scoredBenchmarks.length > 0 ? (
       <BenchmarkTable client:load benchmarks={scoredBenchmarks} models={matrix.models} />

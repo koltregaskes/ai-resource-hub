@@ -8,6 +8,10 @@ export interface VerifiedBenchmarkScoreEvidence {
   sourceUrl: string;
   measuredAt: string;
   evidenceNote: string;
+  /** Exact model version the source tested, including any effort suffix. */
+  modelVersion?: string;
+  /** One standard error, on the same scale as the score. */
+  stderr?: number;
 }
 
 export interface UnresolvedBenchmarkScoreReview {

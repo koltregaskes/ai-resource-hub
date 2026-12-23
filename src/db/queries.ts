@@ -384,6 +384,8 @@ export interface BenchmarkDetail {
 }
 
 export interface BenchmarkModelScore {
+  model_version: string | null;
+  stderr: number | null;
   model_id: string;
   benchmark_id: string;
   benchmark_name: string;
@@ -528,6 +530,8 @@ export function getModelBenchmarks(modelId: string): BenchmarkModelScore[] {
     source: score.source ?? null,
     source_url: score.source_url ?? null,
     measured_at: score.measured_at ?? null,
+    model_version: score.model_version ?? null,
+    stderr: score.stderr ?? null,
     category: score.category ?? score.model_category ?? '',
   }));
 }
@@ -545,6 +549,8 @@ export function getScoresForBenchmark(benchmarkId: string): BenchmarkModelScore[
     source: score.source ?? null,
     source_url: score.source_url ?? null,
     measured_at: score.measured_at ?? null,
+    model_version: score.model_version ?? null,
+    stderr: score.stderr ?? null,
     category: score.category ?? score.model_category ?? '',
   }));
 }
