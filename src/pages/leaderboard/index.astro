@@ -71,7 +71,7 @@ function formatReleaseDate(value: string | null): string {
     </nav>
 
     <div class="mb-8">
-      <p class="text-[11px] font-semibold uppercase tracking-[0.28em] text-(--color-text-muted)">Ranking desk</p>
+      <p class="text-[12px] font-semibold uppercase tracking-[0.28em] text-(--color-text-muted)">Ranking desk</p>
       <h1 class="mt-2 text-3xl sm:text-4xl font-extrabold text-(--color-text-primary)">AI Leaderboard Desk</h1>
       <p class="text-(--color-text-secondary) max-w-3xl mt-3 leading-7">
         This page separates three different questions. <strong>Frontier now</strong> answers what is current. <strong>Reliability Floor</strong> asks whether everyday basics are covered. <strong>Evaluated composite</strong> ranks models with enough recent benchmark evidence.
@@ -120,7 +120,7 @@ function formatReleaseDate(value: string | null): string {
                     <span class="w-2 h-2 rounded-full shrink-0" style={`background-color: ${model.providerColour}`}></span>
                     <span class="font-medium">{model.name}</span>
                   </a>
-                  <span class="text-[10px] text-(--color-text-muted)">
+                  <span class="text-[12px] text-(--color-text-muted)">
                     {model.provider}{model.contextWindow > 0 && ` / ${formatContextWindow(model.contextWindow)} context`}
                   </span>
                 </td>
@@ -133,7 +133,7 @@ function formatReleaseDate(value: string | null): string {
                 </td>
                 <td class="py-3 px-4 text-(--color-text-secondary) hidden sm:table-cell">
                   <div>{model.evidenceLabel}</div>
-                  <div class="text-[10px] text-(--color-text-muted) mt-1">
+                  <div class="text-[12px] text-(--color-text-muted) mt-1">
                     {model.benchmarkCount > 0 ? `${model.benchmarkCount} rankable benchmark ${model.benchmarkCount === 1 ? 'row' : 'rows'}` : 'Not benchmark-ranked'}
                   </div>
                 </td>
@@ -181,7 +181,7 @@ function formatReleaseDate(value: string | null): string {
                       <span class="w-2 h-2 rounded-full shrink-0" style={`background-color: ${entry.providerColour}`}></span>
                       <span class="font-medium">{entry.name}</span>
                     </a>
-                    <span class="text-[10px] text-(--color-text-muted)">{entry.provider} / {entry.status}</span>
+                    <span class="text-[12px] text-(--color-text-muted)">{entry.provider} / {entry.status}</span>
                   </td>
                   <td class="py-3 px-4 text-right">
                     <span class="font-mono font-medium text-(--color-accent)">
@@ -190,7 +190,7 @@ function formatReleaseDate(value: string | null): string {
                   </td>
                   <td class="py-3 px-4">
                     <div class="text-(--color-text-secondary)">{entry.evidenceLabel}</div>
-                    <div class="text-[10px] text-(--color-text-muted) mt-1">
+                    <div class="text-[12px] text-(--color-text-muted) mt-1">
                       {entry.scoredDimensions}/{entry.requiredDimensions} dimensions
                     </div>
                   </td>
@@ -244,7 +244,7 @@ function formatReleaseDate(value: string | null): string {
                     <span class="w-2 h-2 rounded-full shrink-0" style={`background-color: ${model.providerColour}`}></span>
                     <span class="font-medium">{model.name}</span>
                   </a>
-                  <span class="text-[10px] text-(--color-text-muted)">
+                  <span class="text-[12px] text-(--color-text-muted)">
                     {model.provider} / {model.bestFor}{model.contextWindow > 0 && ` / ${formatContextWindow(model.contextWindow)} context`}
                     {model.latestMeasurementAt && <> · Latest measurement <time datetime={model.latestMeasurementAt}>{formatReleaseDate(model.latestMeasurementAt)}</time></>}
                   </span>
@@ -301,7 +301,7 @@ function formatReleaseDate(value: string | null): string {
                     <span class="w-2 h-2 rounded-full shrink-0" style={`background-color: ${model.providerColour}`}></span>
                     <span class="font-medium">{model.name}</span>
                   </a>
-                  <span class="text-[10px] text-(--color-text-muted)">{model.provider}</span>
+                  <span class="text-[12px] text-(--color-text-muted)">{model.provider}</span>
                 </td>
                 <td class="py-3 px-4 text-right">
                   <span class="font-mono font-medium text-green-400">{model.valueScore.toFixed(1)}</span>
@@ -348,7 +348,7 @@ function formatReleaseDate(value: string | null): string {
                     <span class="w-2 h-2 rounded-full shrink-0" style={`background-color: ${model.providerColour}`}></span>
                     <span class="font-medium">{model.name}</span>
                   </a>
-                  <span class="text-[10px] text-(--color-text-muted)">{model.provider}</span>
+                  <span class="text-[12px] text-(--color-text-muted)">{model.provider}</span>
                 </td>
                 <td class="py-3 px-4 text-right font-mono text-sm font-medium text-green-400">
                   ${model.inputPrice.toFixed(3)}
@@ -377,7 +377,7 @@ function formatReleaseDate(value: string | null): string {
     <div class="mt-10 rounded-2xl border border-(--color-border) bg-(--color-bg-card) p-5 sm:p-6">
       <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <p class="text-[11px] font-semibold uppercase tracking-[0.28em] text-(--color-text-muted)">Explore the field</p>
+          <p class="text-[12px] font-semibold uppercase tracking-[0.28em] text-(--color-text-muted)">Explore the field</p>
           <h2 class="mt-2 text-2xl font-bold text-(--color-text-primary)">Search and filter the full ranked dataset</h2>
           <p class="mt-2 max-w-3xl text-sm leading-6 text-(--color-text-secondary)">
             The top tables are quick reads. This table is for actual decision-making when you want a specific lab, use case, release window, or pricing posture.
@@ -460,7 +460,7 @@ function formatReleaseDate(value: string | null): string {
                     <span class="w-2 h-2 rounded-full shrink-0" style={`background-color: ${model.providerColour}`}></span>
                     <span class="font-medium">{model.name}</span>
                   </a>
-                  <p class="text-[10px] text-(--color-text-muted) mt-1">
+                  <p class="text-[12px] text-(--color-text-muted) mt-1">
                     {model.provider}{model.contextWindow > 0 && ` / ${formatContextWindow(model.contextWindow)} context`}
                   </p>
                 </td>

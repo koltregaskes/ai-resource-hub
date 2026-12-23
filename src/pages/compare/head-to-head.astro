@@ -499,15 +499,15 @@ const baseJSON = safeJson(base);
               <h3 class="font-bold text-(--color-text-primary) text-sm truncate">${m.name}</h3>
             </div>
             <p class="text-xs text-(--color-text-muted) mb-3">${m.provider}</p>
-            ${status ? `<p class="mb-3"><span class="rounded-full border border-(--color-border) bg-(--color-bg-tertiary) px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-(--color-text-secondary)">${status}</span></p>` : ''}
+            ${status ? `<p class="mb-3"><span class="rounded-full border border-(--color-border) bg-(--color-bg-tertiary) px-2 py-1 text-[12px] font-semibold uppercase tracking-[0.14em] text-(--color-text-secondary)">${status}</span></p>` : ''}
             <div class="grid grid-cols-2 gap-2 text-center">
               <div class="p-2 rounded-lg bg-(--color-bg-tertiary)">
                 <p class="text-lg font-bold text-(--color-accent)">${evaluated ? m.evaluatedComposite : '&mdash;'}</p>
-                <p class="text-[10px] text-(--color-text-muted)">${evaluated ? 'Evaluated composite' : 'Pending evidence'}</p>
+                <p class="text-[12px] text-(--color-text-muted)">${evaluated ? 'Evaluated composite' : 'Pending evidence'}</p>
               </div>
               <div class="p-2 rounded-lg bg-(--color-bg-tertiary)">
                 <p class="text-lg font-bold text-green-400">${value}</p>
-                <p class="text-[10px] text-(--color-text-muted)">${evaluated ? 'Benchmark value' : 'Pending evidence'}</p>
+                <p class="text-[12px] text-(--color-text-muted)">${evaluated ? 'Benchmark value' : 'Pending evidence'}</p>
               </div>
             </div>
             <a href="${base}models/${m.id}/" class="block mt-3 text-xs text-(--color-accent) hover:text-(--color-accent-hover) text-center transition-colors">

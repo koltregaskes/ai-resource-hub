@@ -66,7 +66,7 @@ html[data-airh-display-mode="dossier"] .airh-route-dossier-head p {
   margin: 0 0 0.2rem;
   color: var(--color-accent);
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -93,7 +93,7 @@ html[data-airh-display-mode="dossier"] .airh-route-dossier-head > div:last-child
   gap: 0.45rem;
   color: var(--color-text-muted);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
 }
 
 html[data-airh-display-mode="dossier"] .airh-route-dossier-head span {
@@ -128,7 +128,7 @@ html[data-airh-display-mode="dossier"] .airh-route-dossier-ticker > a {
   background: var(--color-bg-secondary);
   color: var(--color-accent);
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   font-weight: 800;
   padding: 0.22rem 0.55rem;
   text-decoration: none;
@@ -145,14 +145,14 @@ html[data-airh-display-mode="dossier"] .airh-route-dossier-ticker > div {
 html[data-airh-display-mode="dossier"] .airh-route-dossier-ticker a {
   color: var(--color-text-secondary);
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   text-decoration: none;
 }
 
 html[data-airh-display-mode="dossier"] .airh-route-dossier-ticker span {
   margin-right: 0.45rem;
   color: var(--color-text-muted);
-  font-size: 0.66rem;
+  font-size: 0.75rem;
 }
 
 html[data-airh-display-mode="dossier"] .airh-route-dossier-ticker strong {
@@ -272,7 +272,7 @@ html[data-airh-display-mode="monitor"] body.airh-sitewide-system:not(.airh-home-
   box-shadow: none !important;
   color: var(--color-text-primary);
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   padding: 0.55rem 0.8rem !important;
 }
 
@@ -332,7 +332,7 @@ html[data-airh-display-mode="monitor"] .airh-route-monitor-tabs span {
   border-right: 1px solid var(--color-border);
   color: var(--color-text-secondary);
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-style: normal;
   font-weight: 800;
   padding: 0.6rem 0.8rem;
@@ -349,7 +349,7 @@ html[data-airh-display-mode="monitor"] .airh-route-monitor-tabs em {
   padding: 0 0.8rem;
   color: var(--color-text-muted);
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-style: normal;
 }
 
@@ -406,7 +406,7 @@ html[data-airh-display-mode="monitor"] .airh-route-monitor-live strong {
 html[data-airh-display-mode="monitor"] .airh-route-monitor-live p,
 html[data-airh-display-mode="monitor"] .airh-route-monitor-rail h2 {
   font-family: var(--font-mono);
-  font-size: 0.66rem !important;
+  font-size: 0.75rem !important;
   font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -434,7 +434,7 @@ html[data-airh-display-mode="monitor"] body.airh-sitewide-system:not(.airh-home-
   margin: 0 0 0.5rem !important;
   color: var(--color-text-muted) !important;
   font-family: var(--font-mono) !important;
-  font-size: 0.66rem !important;
+  font-size: 0.75rem !important;
   font-weight: 800 !important;
   letter-spacing: 0.12em !important;
   line-height: 1.2 !important;
@@ -459,14 +459,14 @@ html[data-airh-display-mode="monitor"] .airh-route-monitor-rail li a {
   border-top: 1px dashed var(--color-border);
   color: var(--color-text-secondary);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   padding: 0.42rem 0;
   text-decoration: none;
 }
 
 html[data-airh-display-mode="monitor"] .airh-route-monitor-rail li span {
   color: var(--color-text-muted);
-  font-size: 0.66rem;
+  font-size: 0.75rem;
 }
 
 html[data-airh-display-mode="monitor"] .airh-route-monitor-rail p {
@@ -478,7 +478,7 @@ html[data-airh-display-mode="monitor"] .airh-route-monitor-rail p {
 html[data-airh-display-mode="monitor"] .airh-route-monitor-rail a {
   color: var(--color-accent);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 800;
   text-decoration: none;
   text-transform: uppercase;
@@ -537,7 +537,7 @@ html[data-airh-display-mode="monitor"] body.airh-sitewide-system:not(.airh-home-
   background: transparent !important;
   color: var(--airh-monitor-good);
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.08em;
   line-height: 1;
@@ -593,7 +593,7 @@ html[data-airh-display-mode="terminal"] .airh-route-terminal-titlebar {
   background: color-mix(in srgb, var(--color-bg-card) 78%, #000);
   color: var(--color-text-muted);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 0;
   padding: 0.5rem 0.75rem;
 }
@@ -626,7 +626,7 @@ html[data-airh-display-mode="terminal"] .airh-route-terminal-masthead p {
 html[data-airh-display-mode="terminal"] .airh-route-terminal-masthead > div:first-child span,
 html[data-airh-display-mode="terminal"] .airh-route-terminal-masthead > div:last-child span {
   color: var(--color-text-muted);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
 }
 
 html[data-airh-display-mode="terminal"] .airh-route-terminal-masthead > div:last-child {
@@ -801,7 +801,7 @@ html[data-airh-display-mode="terminal"] body.airh-sitewide-system:not(.airh-home
   background: color-mix(in srgb, var(--color-accent) 12%, transparent) !important;
   color: var(--color-accent);
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0;
   line-height: 1;
@@ -816,7 +816,7 @@ html[data-airh-display-mode="terminal"] body.airh-sitewide-system:not(.airh-home
 
 html[data-airh-display-mode="terminal"] body.airh-sitewide-system:not(.airh-home-page) .airh-route-content-frame :where(th) {
   color: var(--color-accent) !important;
-  font-size: 0.72rem !important;
+  font-size: 0.75rem !important;
   letter-spacing: 0 !important;
 }
 
@@ -889,7 +889,7 @@ html[data-airh-display-mode="terminal"] .airh-route-terminal-hints span {
   background: color-mix(in srgb, var(--color-bg-secondary) 70%, #000);
   color: var(--color-text-muted);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 0;
   padding: 0.28rem 0.5rem;
 }

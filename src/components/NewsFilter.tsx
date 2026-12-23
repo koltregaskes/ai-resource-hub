@@ -391,7 +391,7 @@ export default function NewsFilter({ news }: Props) {
             <div className="flex flex-wrap gap-1.5">
               <button
                 onClick={() => setActiveTag('')}
-                className="rounded-full px-2.5 py-1 text-[11px] font-medium"
+                className="rounded-full px-2.5 py-1 text-[12px] font-medium"
                 style={{
                   backgroundColor: activeTag === '' ? 'var(--color-accent)' : 'var(--color-bg-tertiary)',
                   color: activeTag === '' ? 'var(--color-bg-primary)' : 'var(--color-text-secondary)',
@@ -403,7 +403,7 @@ export default function NewsFilter({ news }: Props) {
                 <button
                   key={tag}
                   onClick={() => setActiveTag((current) => (current === tag ? '' : tag))}
-                  className="rounded-full px-2.5 py-1 text-[11px] font-medium"
+                  className="rounded-full px-2.5 py-1 text-[12px] font-medium"
                   style={{
                     backgroundColor: activeTag === tag ? 'var(--color-accent)' : 'var(--color-bg-tertiary)',
                     color: activeTag === tag ? 'var(--color-bg-primary)' : 'var(--color-text-secondary)',
@@ -673,7 +673,7 @@ function NewsCard({
           {item.tags.map((tag) => (
             <span
               key={tag}
-              className={`rounded px-1.5 py-0.5 text-[10px] font-medium ${TAG_COLOURS[tag] ?? 'bg-gray-500/15 text-gray-400'}`}
+              className={`rounded px-1.5 py-0.5 text-[12px] font-medium ${TAG_COLOURS[tag] ?? 'bg-gray-500/15 text-gray-400'}`}
             >
               {tag}
             </span>

@@ -128,7 +128,7 @@ function isExternal(href: string | null): boolean {
                 <div class="flex flex-wrap items-center gap-2">
                   <p class="hub-home-mini-label">{category.label}</p>
                   <span class={`badge ${automationMeta[category.automation]}`}>{category.automation}</span>
-                  <span class={`rounded-full border px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] ${statusMeta[category.status].classes}`}>
+                  <span class={`rounded-full border px-3 py-1 text-[12px] font-semibold uppercase tracking-[0.18em] ${statusMeta[category.status].classes}`}>
                     {statusMeta[category.status].label}
                   </span>
                 </div>
@@ -136,16 +136,16 @@ function isExternal(href: string | null): boolean {
               </div>
 
               <div class="min-w-[13rem] rounded-[1.2rem] border border-(--color-border) bg-(--color-bg-tertiary) px-4 py-3">
-                <p class="text-[11px] uppercase tracking-[0.18em] text-(--color-text-muted)">Cadence</p>
+                <p class="text-[12px] uppercase tracking-[0.18em] text-(--color-text-muted)">Cadence</p>
                 <p class="mt-2 text-sm font-semibold text-(--color-text-primary)">{category.cadence}</p>
-                <p class="mt-3 text-[11px] uppercase tracking-[0.18em] text-(--color-text-muted)">Latest source date</p>
+                <p class="mt-3 text-[12px] uppercase tracking-[0.18em] text-(--color-text-muted)">Latest source date</p>
                 <p class="mt-2 text-sm font-semibold text-(--color-text-primary)">{formatDateTime(category.lastRefreshed)}</p>
               </div>
             </div>
 
             <div class="grid gap-4 mt-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.95fr)]">
               <div class="rounded-[1.25rem] border border-(--color-border) bg-(--color-bg-tertiary) p-4">
-                <p class="text-[11px] uppercase tracking-[0.18em] text-(--color-text-muted)">Source types</p>
+                <p class="text-[12px] uppercase tracking-[0.18em] text-(--color-text-muted)">Source types</p>
                 <ul class="mt-3 space-y-2 text-sm leading-relaxed text-(--color-text-secondary)">
                   {category.sources.map((source) => (
                     <li class="flex gap-2">
@@ -161,7 +161,7 @@ function isExternal(href: string | null): boolean {
 
               <div class="rounded-[1.25rem] border border-(--color-border) bg-(--color-bg-tertiary) p-4">
                 <div class="flex items-center justify-between gap-3">
-                  <p class="text-[11px] uppercase tracking-[0.18em] text-(--color-text-muted)">Highlights</p>
+                  <p class="text-[12px] uppercase tracking-[0.18em] text-(--color-text-muted)">Highlights</p>
                   <a href={category.href} class="text-xs font-medium text-(--color-accent) hover:text-(--color-accent-hover)">
                     Open category
                   </a>
