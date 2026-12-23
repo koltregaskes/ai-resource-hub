@@ -1,12 +1,12 @@
 # Recent Activity Snapshot
 
-Generated: 23 Dec 2026, 15:35 UTC
+Generated: 23 Dec 2026, 17:00 UTC
 
 This is the repo-readable mirror of the latest visible site and data activity.
 
 | Date | Category | Title | Detail | Route / source |
 | --- | --- | --- | --- | --- |
-| 23 Dec 2026, 15:34 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
+| 23 Dec 2026, 17:00 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
 | 23 Dec 2026, 00:00 UTC | jobs | Jobs market snapshot refreshed | 1,100 open roles across 10 tracked companies. | `/jobs/` |
 | 22 Dec 2026, 22:54 UTC | digest | Grammarly settles lawsuit from authors over its AI ‘expert review’ feature | The Verge AI featured in the latest daily brief. | [open](https://www.theverge.com/ai-artificial-intelligence/1061790/grammarly-expert-review-ai-lawsuit-settlement) |
 | 22 Dec 2026, 22:54 UTC | digest | Published the 2026-12-22 daily digest | 11 stories captured from 4 sources. | `/news/` |
