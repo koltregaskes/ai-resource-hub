@@ -1,14 +1,14 @@
 {
   "site": "AI Resource Hub",
-  "generated": "2026-12-23T21:02:58.830Z",
+  "generated": "2026-12-23T22:09:44.989Z",
   "provenance": "automated-rss-fallback",
-  "article_count": 38,
+  "article_count": 37,
   "articles": [
     {
       "title": "Inside Anthropic, AI agents run the show and humans try to catch up",
       "url": "https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up/",
       "source": "TechCrunch AI",
-      "summary": "Anthropic, the first publicly-traded AI company is operated by tens of thousands of agents while humans struggle to catch up, according to employees and two new reports from independent researchers embedded inside the frontier lab.",
+      "summary": "Anthropic, the first publicly traded AI company, is operated by tens of thousands of agents while humans struggle to catch up, according to employees and two new reports from independent researchers embedded inside the frontier lab.",
       "category": "ai_tools",
       "tags": [],
       "importance": 0.5,
@@ -373,16 +373,6 @@
       "tags": [],
       "importance": 0.5,
       "date": "2026-12-21T00:00:00.000Z"
-    },
-    {
-      "title": "‘Dune’ director says ‘there’s no AI in the film’",
-      "url": "https://techcrunch.com/2026/12/20/dune-director-says-theres-no-ai-in-the-film/",
-      "source": "TechCrunch AI",
-      "summary": "\"If it replaces human creativity, then there's a problem.\"",
-      "category": "ai_tools",
-      "tags": [],
-      "importance": 0.5,
-      "date": "2026-12-20T21:48:42.000Z"
     }
   ]
 }
