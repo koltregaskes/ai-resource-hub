@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T09:55:11.411Z",
+  "generatedAt": "2026-12-23T15:35:01.486Z",
   "releaseWindowDays": 120,
   "relatedStoryWindowDays": 30,
   "newestVerifiedRelease": "2026-12-11",
@@ -592,9 +592,9 @@
       "pricingUpdated": null,
       "tokenPriceCitation": null,
       "summary": "Claude Opus 5.6 is a currently tracked release from Anthropic. Auto-tracked from OpenRouter discovery (anthropic/claude-opus-5.6); awaiting official verification. This is a discovery-only record. It must stay on the watchlist until a model-level primary source confirms it.",
-      "dek": "Anthropic's Claude Opus 5.6 is on the release desk with 1 related story and 3 benchmark signals to review.",
+      "dek": "Anthropic's Claude Opus 5.6 is on the release desk with 1 related story and 4 benchmark signals to review.",
       "whyItMatters": [
-        "There are already 3 benchmark signal(s) attached, so we can compare claims against measured results quickly.",
+        "There are already 4 benchmark signal(s) attached, so we can compare claims against measured results quickly.",
         "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
       ],
       "checklist": [
@@ -612,6 +612,18 @@
         "Keep the chronology explicit: this release landed on 21 Dec 2026 and should be framed against the models it is replacing or competing with."
       ],
       "benchmarkHighlights": [
+        {
+          "benchmark_id": "ebr-bench",
+          "benchmark_name": "EBR-bench",
+          "category": "reasoning",
+          "score": 100,
+          "scale_max": 100,
+          "source": "Epoch AI",
+          "sourceUrl": "https://epoch.ai/data/benchmark_data.zip#ebr_bench.csv/jM6eXPZtEE7WqFeCjiAkVW",
+          "measuredAt": "2026-12-22T05:04:54.000Z",
+          "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), ebr_bench.csv, run jM6eXPZtEE7WqFeCjiAkVW, claude-opus-5-6_max. Best score across scorers; date is the evaluation start.",
+          "evidenceState": "verified-row"
+        },
         {
           "benchmark_id": "duellab-gamebench-2",
           "benchmark_name": "DuelLab GameBench 2",
@@ -660,7 +672,7 @@
         }
       ],
       "draftPath": "editorial/release-drafts/2026-12-23-claude-opus-5-6-release-brief.md",
-      "benchmarkCount": 3,
+      "benchmarkCount": 4,
       "storyCount": 1,
       "sourceCount": 1
     },
@@ -718,9 +730,9 @@
       "pricingUpdated": null,
       "tokenPriceCitation": null,
       "summary": "Claude Sonnet 5.6 is a currently tracked release from Anthropic. Auto-tracked from OpenRouter discovery (anthropic/claude-sonnet-5.6); awaiting official verification. This is a discovery-only record. It must stay on the watchlist until a model-level primary source confirms it.",
-      "dek": "Anthropic's Claude Sonnet 5.6 is on the release desk with 1 related story and 3 benchmark signals to review.",
+      "dek": "Anthropic's Claude Sonnet 5.6 is on the release desk with 1 related story and 4 benchmark signals to review.",
       "whyItMatters": [
-        "There are already 3 benchmark signal(s) attached, so we can compare claims against measured results quickly.",
+        "There are already 4 benchmark signal(s) attached, so we can compare claims against measured results quickly.",
         "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
       ],
       "checklist": [
@@ -763,6 +775,18 @@
           "evidenceState": "verified-row"
         },
         {
+          "benchmark_id": "ebr-bench",
+          "benchmark_name": "EBR-bench",
+          "category": "reasoning",
+          "score": 80,
+          "scale_max": 100,
+          "source": "Epoch AI",
+          "sourceUrl": "https://epoch.ai/data/benchmark_data.zip#ebr_bench.csv/SV7i7tWUYMwJy8LpVL3MXV",
+          "measuredAt": "2026-12-22T05:04:37.000Z",
+          "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), ebr_bench.csv, run SV7i7tWUYMwJy8LpVL3MXV, claude-sonnet-5-6_max. Best score across scorers; date is the evaluation start.",
+          "evidenceState": "verified-row"
+        },
+        {
           "benchmark_id": "simpleqa-verified",
           "benchmark_name": "SimpleQA Verified",
           "category": "knowledge",
@@ -786,7 +810,7 @@
         }
       ],
       "draftPath": "editorial/release-drafts/2026-12-23-claude-sonnet-5-6-release-brief.md",
-      "benchmarkCount": 3,
+      "benchmarkCount": 4,
       "storyCount": 1,
       "sourceCount": 1
     },
