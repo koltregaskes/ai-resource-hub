@@ -1,12 +1,12 @@
 # Recent Activity Snapshot
 
-Generated: 23 Dec 2026, 20:10 UTC
+Generated: 23 Dec 2026, 21:02 UTC
 
 This is the repo-readable mirror of the latest visible site and data activity.
 
 | Date | Category | Title | Detail | Route / source |
 | --- | --- | --- | --- | --- |
-| 23 Dec 2026, 20:10 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
+| 23 Dec 2026, 21:02 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
 | 23 Dec 2026, 18:51 UTC | digest | Inside Anthropic, AI agents run the show and humans try to catch up | TechCrunch AI featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up/) |
 | 23 Dec 2026, 18:51 UTC | digest | Published the 2026-12-23 daily digest | 4 stories captured from 2 sources. | `/news/` |
 | 23 Dec 2026, 16:43 UTC | digest | Cloudflare reports 3,000% jump in cyberattack response calls in December as AI hacking takes off | TechCrunch AI featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/) |
