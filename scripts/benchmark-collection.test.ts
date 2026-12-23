@@ -174,6 +174,12 @@ test('a later run of the same setting replaces the earlier one, even when lower'
   const rerun = { ...row, score: 50, measuredAt: '2026-12-05T00:00:00.000Z' };
   assert.deepEqual(bestRunPerModel([row, rerun]), [rerun]);
   assert.deepEqual(bestRunPerModel([rerun, row]), [rerun]);
+  // A higher score that is too old to be shown must not hide a current one.
+  const old = { ...row, modelVersion: 'gpt-6.2-sol_xhigh', score: 99, measuredAt: '2025-11-01T00:00:00.000Z' };
+  const current = { ...row, modelVersion: 'gpt-6.2-sol_low', score: 10, measuredAt: '2026-12-01T00:00:00.000Z' };
+  assert.deepEqual(bestRunPerModel([old, current], now), [current]);
+  assert.deepEqual(bestRunPerModel([current, old], now), [current]);
+  assert.deepEqual(bestRunPerModel([old], now), [old]);
 });
 
 test('a changed Epoch file is refused instead of read as fewer scores', () => {

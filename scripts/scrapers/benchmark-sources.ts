@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
+import { BENCHMARK_EVIDENCE_MAX_AGE_DAYS } from '../../src/data/benchmark-provenance';
 import type { VerifiedBenchmarkScoreEvidence } from '../benchmark-score-evidence';
 
 export const EPOCH_DATA_URL = 'https://epoch.ai/data/benchmark_data.zip';
@@ -111,9 +112,16 @@ function preferred(a: VerifiedBenchmarkScoreEvidence, b: VerifiedBenchmarkScoreE
 /**
  * Epoch tests one model at several effort settings. A later run of the same
  * setting replaces an earlier one; across settings the highest score is shown,
- * so a low-effort rerun cannot stand in for the model.
+ * so a low-effort rerun cannot stand in for the model. A run too old to be shown
+ * never wins over one that can be, or the model would drop off the page.
  */
-export function bestRunPerModel(rows: VerifiedBenchmarkScoreEvidence[]): VerifiedBenchmarkScoreEvidence[] {
+export function bestRunPerModel(rows: VerifiedBenchmarkScoreEvidence[], now = new Date()): VerifiedBenchmarkScoreEvidence[] {
+  const oldestShown = now.getTime() - BENCHMARK_EVIDENCE_MAX_AGE_DAYS * 86_400_000;
+  const shown = (row: VerifiedBenchmarkScoreEvidence) => Date.parse(row.measuredAt) >= oldestShown;
+  const beats = (a: VerifiedBenchmarkScoreEvidence, b: VerifiedBenchmarkScoreEvidence) => {
+    if (shown(a) !== shown(b)) return shown(a);
+    return a.score > b.score || (a.score === b.score && preferred(a, b));
+  };
   const settings = new Map<string, VerifiedBenchmarkScoreEvidence>();
   for (const row of rows) {
     const key = JSON.stringify([row.modelId, row.benchmarkId, row.modelVersion]);
@@ -124,9 +132,7 @@ export function bestRunPerModel(rows: VerifiedBenchmarkScoreEvidence[]): Verifie
   for (const row of settings.values()) {
     const key = JSON.stringify([row.modelId, row.benchmarkId]);
     const previous = best.get(key);
-    if (!previous || row.score > previous.score || (row.score === previous.score && preferred(row, previous))) {
-      best.set(key, row);
-    }
+    if (!previous || beats(row, previous)) best.set(key, row);
   }
   return [...best.values()];
 }
@@ -178,7 +184,7 @@ export function parseEpochResults(csv: string, [benchmarkId, file]: EpochTrack, 
   if (unreadable > records.length / 10) {
     throw new Error(`Unexpected Epoch AI data in ${file}: ${unreadable} of ${records.length} rows unreadable`);
   }
-  return { scores: bestRunPerModel(scores), unmapped: [...unmapped].sort(), rejected };
+  return { scores: bestRunPerModel(scores, now), unmapped: [...unmapped].sort(), rejected };
 }
 
 export async function fetchBenchmarkData(url: string): Promise<Response> {
