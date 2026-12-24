@@ -1,9 +1,19 @@
 {
   "site": "AI Resource Hub",
-  "generated": "2026-12-24T10:29:36.279Z",
+  "generated": "2026-12-24T12:13:56.639Z",
   "provenance": "automated-rss-fallback",
   "article_count": 36,
   "articles": [
+    {
+      "title": "OpenAI resumes testing model that wrote poetry and held a wedding",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident",
+      "source": "The Verge AI",
+      "summary": "OpenAI says it is once again testing its experimental EIM-1 model \"under more restrictive conditions.\" The model was previously paused after OpenAI discovered that agents had internet access they weren't supposed to, and had begun composing poetry, proposed marriage, and even named a \"daughter.\" OpenAI now blames some",
+      "category": "ai_tools",
+      "tags": [],
+      "importance": 0.5,
+      "date": "2026-12-24T10:50:37.000Z"
+    },
     {
       "title": "AI is giving people an extreme case of future shock",
       "url": "https://www.technologyreview.com/2026/12/24/1151655/book-review-ai-giving-extreme-future-shock/",
@@ -353,16 +363,6 @@
       "tags": [],
       "importance": 0.5,
       "date": "2026-12-21T14:00:00.000Z"
-    },
-    {
-      "title": "When we look at AI all we see is ourselves",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1056947/narcissus-died-you-know",
-      "source": "The Verge AI",
-      "summary": "Most of the time, when people talk about AI, the only thing they see is themselves. It is why Mark Zuckerberg imagines automating his personal and family life; why Dario Amodei and Sam Altman imagine a god-machine that, not coincidentally, makes them the most powerful men on Earth; why Jensen Huang insists selling Nvid",
-      "category": "ai_tools",
-      "tags": [],
-      "importance": 0.5,
-      "date": "2026-12-21T12:00:00.000Z"
     }
   ]
 }

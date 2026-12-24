@@ -1,17 +1,15 @@
 # Recent Activity Snapshot
 
-Generated: 24 Dec 2026, 10:29 UTC
+Generated: 24 Dec 2026, 12:13 UTC
 
 This is the repo-readable mirror of the latest visible site and data activity.
 
 | Date | Category | Title | Detail | Route / source |
 | --- | --- | --- | --- | --- |
-| 24 Dec 2026, 10:29 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
-| 24 Dec 2026, 00:00 UTC | jobs | Jobs market snapshot refreshed | 1,094 open roles across 10 tracked companies. | `/jobs/` |
-| 23 Dec 2026, 22:19 UTC | digest | Published the 2026-12-23 daily digest | 6 stories captured from 2 sources. | `/news/` |
-| 23 Dec 2026, 22:19 UTC | digest | Sam Altman proposes a new federal agency, says AI safety ‘requires the attention of the federal government’ | TechCrunch AI featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/) |
-| 23 Dec 2026, 18:51 UTC | digest | Inside Anthropic, AI agents run the show and humans try to catch up | TechCrunch AI featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up/) |
-| 23 Dec 2026, 18:12 UTC | digest | Palo Alto Networks to acquire Terra Security to tackle AI security threats | TechCrunch AI featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/23/palo-alto-networks-to-acquire-terra-security-to-tackle-ai-security-threats/) |
+| 24 Dec 2026, 12:13 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
+| 24 Dec 2026, 10:00 UTC | digest | AI is giving people an extreme case of future shock | MIT Technology Review AI featured in the latest daily brief. | [open](https://www.technologyreview.com/2026/12/24/1151655/book-review-ai-giving-extreme-future-shock/) |
+| 24 Dec 2026, 10:00 UTC | digest | Published the 2026-12-24 daily digest | 1 stories captured from 1 sources. | `/news/` |
+| 24 Dec 2026, 00:00 UTC | jobs | Jobs market snapshot refreshed | 1,093 open roles across 10 tracked companies. | `/jobs/` |
 | 19 Nov 2026, 12:00 UTC | models | Ideogram 4.6 released | Model from Ideogram. View its catalogue entry. | `/models/ideogram-4.6/` |
 | 14 Nov 2026, 12:00 UTC | blog | An embedding upgrade is an index migration | Explainer · 5 min read. | `/blog/embedding-upgrade-reindex-plan/` |
 | 14 Nov 2026, 12:00 UTC | blog | Find out whether your RAG system found the answer first | Explainer · 5 min read. | `/blog/rag-retrieval-before-answer-quality/` |
@@ -26,3 +24,5 @@ This is the repo-readable mirror of the latest visible site and data activity.
 | 02 Apr 2026, 16:33 UTC | data | Google I/O appears in the events watchlist | Tracked as a tech_conference signal date in the hub calendar. | `/events/` |
 | 02 Apr 2026, 16:33 UTC | data | AAAI-26 appears in the events watchlist | Tracked as a conference signal date in the hub calendar. | `/events/` |
 | 02 Apr 2026, 16:33 UTC | data | The State of AI is tracked in the reports index | McKinsey is now part of the recurring reports watchlist. | `/reports/` |
+| 02 Apr 2026, 16:33 UTC | data | AI Index is tracked in the reports index | Stanford HAI is now part of the recurring reports watchlist. | `/reports/` |
+| 24 Feb 2026, 10:00 UTC | site | Shipped specialist leaderboards and provider comparison routes | Added fastest, cheapest, best value, multimodal, context, reasoning, and provider comparison pages. | `/leaderboard/` |
