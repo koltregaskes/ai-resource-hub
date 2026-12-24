@@ -1,12 +1,12 @@
 # Recent Activity Snapshot
 
-Generated: 24 Dec 2026, 22:03 UTC
+Generated: 24 Dec 2026, 22:51 UTC
 
 This is the repo-readable mirror of the latest visible site and data activity.
 
 | Date | Category | Title | Detail | Route / source |
 | --- | --- | --- | --- | --- |
-| 24 Dec 2026, 22:03 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
+| 24 Dec 2026, 22:51 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
 | 24 Dec 2026, 15:00 UTC | digest | Popular to-do app Things now works with ChatGPT and Claude | TechCrunch AI featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/) |
 | 24 Dec 2026, 15:00 UTC | digest | Published the 2026-12-24 daily digest | 4 stories captured from 3 sources. | `/news/` |
 | 24 Dec 2026, 13:08 UTC | digest | Meta employees knew AI answers might ‘drive traffic away from publishers’ | The Verge AI featured in the latest daily brief. | [open](https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes) |
