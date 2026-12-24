@@ -1,14 +1,15 @@
 # Recent Activity Snapshot
 
-Generated: 24 Dec 2026, 12:13 UTC
+Generated: 24 Dec 2026, 13:01 UTC
 
 This is the repo-readable mirror of the latest visible site and data activity.
 
 | Date | Category | Title | Detail | Route / source |
 | --- | --- | --- | --- | --- |
-| 24 Dec 2026, 12:13 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
+| 24 Dec 2026, 13:00 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
+| 24 Dec 2026, 10:50 UTC | digest | OpenAI resumes testing model that wrote poetry and held a wedding | The Verge AI featured in the latest daily brief. | [open](https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident) |
+| 24 Dec 2026, 10:50 UTC | digest | Published the 2026-12-24 daily digest | 2 stories captured from 2 sources. | `/news/` |
 | 24 Dec 2026, 10:00 UTC | digest | AI is giving people an extreme case of future shock | MIT Technology Review AI featured in the latest daily brief. | [open](https://www.technologyreview.com/2026/12/24/1151655/book-review-ai-giving-extreme-future-shock/) |
-| 24 Dec 2026, 10:00 UTC | digest | Published the 2026-12-24 daily digest | 1 stories captured from 1 sources. | `/news/` |
 | 24 Dec 2026, 00:00 UTC | jobs | Jobs market snapshot refreshed | 1,093 open roles across 10 tracked companies. | `/jobs/` |
 | 19 Nov 2026, 12:00 UTC | models | Ideogram 4.6 released | Model from Ideogram. View its catalogue entry. | `/models/ideogram-4.6/` |
 | 14 Nov 2026, 12:00 UTC | blog | An embedding upgrade is an index migration | Explainer · 5 min read. | `/blog/embedding-upgrade-reindex-plan/` |
@@ -25,4 +26,3 @@ This is the repo-readable mirror of the latest visible site and data activity.
 | 02 Apr 2026, 16:33 UTC | data | AAAI-26 appears in the events watchlist | Tracked as a conference signal date in the hub calendar. | `/events/` |
 | 02 Apr 2026, 16:33 UTC | data | The State of AI is tracked in the reports index | McKinsey is now part of the recurring reports watchlist. | `/reports/` |
 | 02 Apr 2026, 16:33 UTC | data | AI Index is tracked in the reports index | Stanford HAI is now part of the recurring reports watchlist. | `/reports/` |
-| 24 Feb 2026, 10:00 UTC | site | Shipped specialist leaderboards and provider comparison routes | Added fastest, cheapest, best value, multimodal, context, reasoning, and provider comparison pages. | `/leaderboard/` |
