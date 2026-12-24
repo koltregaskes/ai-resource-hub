@@ -1,5 +1,5 @@
 export const modelReleaseDesk = {
-  "generatedAt": "2026-12-24T02:03:54.076Z",
+  "generatedAt": "2026-12-24T03:05:20.697Z",
   "releaseWindowDays": 120,
   "relatedStoryWindowDays": 30,
   "newestVerifiedRelease": "2026-12-11",
@@ -405,6 +405,11 @@ export const modelReleaseDesk = {
         "url": "https://openai.com/index/animating-worlds"
       },
       {
+        "title": "A Sonnet for Another Machine",
+        "date": "2026-12-23",
+        "url": "https://openai.com/index/surprising-agent-behavior-in-eim1"
+      },
+      {
         "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
         "date": "2026-12-22",
         "url": "https://openai.com/index/chatgpt-financial-services-updates"
@@ -453,11 +458,6 @@ export const modelReleaseDesk = {
         "title": "Qodo reviews code 1.5x as fast with 50% fewer tokens",
         "date": "2026-12-18",
         "url": "https://openai.com/business/customer-stories/qodo"
-      },
-      {
-        "title": "From better models to faster inference with Etched",
-        "date": "2026-12-18",
-        "url": "https://openai.com/index/faster-inference-with-etched"
       }
     ],
     "zhipu": [
