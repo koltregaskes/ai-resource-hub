@@ -1,6 +1,6 @@
 # Refresh Matrix
 
-Generated: 24 Dec 2026, 05:04 UTC
+Generated: 24 Dec 2026, 06:02 UTC
 
 This mirrors the public updates page in a repo-readable format so contributors can see what is automated, what is mixed, and where manual review still exists.
 
@@ -12,9 +12,9 @@ This mirrors the public updates page in a repo-readable format so contributors c
 | Regional availability | Manual review with official-source refresh | Mixed | 05 Dec 2026, 23:57 UTC |
 | Models and releases | Hourly automated refresh | Mixed | 19 Nov 2026, 12:00 UTC |
 | Benchmarks and evals | Hourly collection attempts; measurement dates vary | Automated | 22 Dec 2026, 08:56 UTC |
-| Pricing and value | Hourly automated refresh | Automated | 24 Dec 2026, 05:03 UTC |
+| Pricing and value | Hourly automated refresh | Automated | 24 Dec 2026, 06:02 UTC |
 | News and release watch | After each central news export | Mixed | 23 Dec 2026, 22:19 UTC |
-| Provider status | Hourly automated refresh | Automated | 24 Dec 2026, 05:04 UTC |
+| Provider status | Hourly automated refresh | Automated | 24 Dec 2026, 06:02 UTC |
 | Guides and learning | Manual editorial review | Manual | Not yet tracked |
 
 ## AI milestones
@@ -98,7 +98,7 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 - Cadence: Hourly automated refresh
 - Automation: Automated
-- Last refreshed: 24 Dec 2026, 05:03 UTC
+- Last refreshed: 24 Dec 2026, 06:02 UTC
 - Category route: `/compare/llm/`
 
 
@@ -110,7 +110,7 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 ### Last Visible Updates
 
-- 24 Dec 2026, 05:03 UTC: OpenRouter pricing refresh - Pulled live routed endpoint pricing and model discovery data. (`/compare/llm/`)
+- 24 Dec 2026, 06:02 UTC: OpenRouter pricing refresh - Pulled live routed endpoint pricing and model discovery data. (`/compare/llm/`)
 
 ## News and release watch
 
@@ -129,13 +129,13 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 - 23 Dec 2026, 22:19 UTC: Sam Altman proposes a new federal agency, says AI safety ‘requires the attention of the federal government’ - TechCrunch AI (Policy) ([source](https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/))
 - 23 Dec 2026, 18:51 UTC: Inside Anthropic, AI agents run the show and humans try to catch up - TechCrunch AI (Agents) ([source](https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up/))
-- 23 Dec 2026, 16:43 UTC: Cloudflare reports 3,000% jump in cyberattack response calls in December as AI hacking takes off - TechCrunch AI (Tools) ([source](https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/))
+- 23 Dec 2026, 18:12 UTC: Palo Alto Networks to acquire Terra Security to tackle AI security threats - TechCrunch AI (Tools) ([source](https://techcrunch.com/2026/12/23/palo-alto-networks-to-acquire-terra-security-to-tackle-ai-security-threats/))
 
 ## Provider status
 
 - Cadence: Hourly automated refresh
 - Automation: Automated
-- Last refreshed: 24 Dec 2026, 05:04 UTC
+- Last refreshed: 24 Dec 2026, 06:02 UTC
 - Category route: `/status/`
 
 
@@ -146,9 +146,9 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 ### Last Visible Updates
 
-- 24 Dec 2026, 05:04 UTC: Fireworks AI - Partial outage ([source](https://status.fireworks.ai))
-- 24 Dec 2026, 05:04 UTC: Anthropic - All Systems Operational ([source](https://status.claude.com))
-- 24 Dec 2026, 05:04 UTC: Cohere - All systems operational ([source](https://status.cohere.io))
+- 24 Dec 2026, 06:02 UTC: Fireworks AI - Partial outage ([source](https://status.fireworks.ai))
+- 24 Dec 2026, 06:02 UTC: Anthropic - All Systems Operational ([source](https://status.claude.com))
+- 24 Dec 2026, 06:02 UTC: Cohere - All systems operational ([source](https://status.cohere.io))
 
 ## Guides and learning
 
