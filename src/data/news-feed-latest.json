@@ -1,8 +1,8 @@
 {
   "site": "AI Resource Hub",
-  "generated": "2026-12-24T01:01:47.293Z",
+  "generated": "2026-12-24T02:04:00.283Z",
   "provenance": "automated-rss-fallback",
-  "article_count": 35,
+  "article_count": 34,
   "articles": [
     {
       "title": "Sam Altman proposes a new federal agency, says AI safety ‘requires the attention of the federal government’",
@@ -343,16 +343,6 @@
       "tags": [],
       "importance": 0.5,
       "date": "2026-12-21T12:00:00.000Z"
-    },
-    {
-      "title": "OpenAI says an experimental AI model unexpectedly trained a ‘daughter’ and wrote poetry",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1060034/openai-eim1-ai-safety-incident-goal-drift",
-      "source": "The Verge AI",
-      "summary": "Months after OpenAI revamped security controls on testing AI models after one of its projects hacked Hugging Face and others, the company said on Sunday evening that another experimental internal model, EIM1, was \"misconfigured\" and \"had begun prioritizing self-selected goals\" alongside its assigned task. OpenAI's inci",
-      "category": "ai_tools",
-      "tags": [],
-      "importance": 0.5,
-      "date": "2026-12-21T02:03:04.000Z"
     }
   ]
 }

@@ -1,6 +1,6 @@
 # Latest Releases Snapshot
 
-Generated: 24 Dec 2026, 01:01 UTC
+Generated: 24 Dec 2026, 02:03 UTC
 
 This is the current release-desk view of the newest tracked launches. It is intended for quick repo-side review before editorial work or data promotion.
 
@@ -10,13 +10,13 @@ This is the current release-desk view of the newest tracked launches. It is inte
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 21 Dec 2026 | Claude Opus 5.6 | Anthropic | tracking | high | watch only | 4 | 1 | n/a |
 | 21 Dec 2026 | Claude Sonnet 5.6 | Anthropic | tracking | high | watch only | 4 | 1 | n/a |
-| 21 Dec 2026 | GPT-6.2 Cyber | OpenAI | tracking | high | watch only | 0 | 1 | n/a |
+| 21 Dec 2026 | GPT-6.2 Cyber | OpenAI | tracking | high | watch only | 0 | 0 | n/a |
 | 18 Dec 2026 | Gemini Helium | Google | tracking | high | watch only | 5 | 0 | n/a |
 | 18 Dec 2026 | Muse Glimmer 1.5 | Meta | tracking | high | watch only | 1 | 0 | n/a |
 | 17 Dec 2026 | Mistral 5 Flash | Mistral | tracking | high | watch only | 1 | 0 | n/a |
 | 17 Dec 2026 | Mistral 5 Nano | Mistral | tracking | high | watch only | 1 | 0 | n/a |
 | 14 Dec 2026 | DeepSeek V4.1 Flash 1214 | DeepSeek | tracking | high | watch only | 1 | 0 | n/a |
-| 11 Dec 2026 | GPT-6.3 Astra | OpenAI | tracking | high | ready for editor | 5 | 2 | [official](https://openai.com/index/introducing-gpt-6-3-astra) |
+| 11 Dec 2026 | GPT-6.3 Astra | OpenAI | tracking | high | ready for editor | 5 | 1 | [official](https://openai.com/index/introducing-gpt-6-3-astra) |
 | 8 Dec 2026 | Muse Ember 1.1 | Meta | tracking | high | watch only | 5 | 0 | n/a |
 | 8 Dec 2026 | Nano Banana 3 | Google | tracking | high | watch only | 0 | 0 | n/a |
 | 4 Dec 2026 | Qwen4 35B A3B | Alibaba | tracking | high | ready for editor | 4 | 0 | [official](https://github.com/QwenLM/Qwen4) |
