@@ -1,16 +1,16 @@
 # Recent Activity Snapshot
 
-Generated: 23 Dec 2026, 22:54 UTC
+Generated: 23 Dec 2026, 23:59 UTC
 
 This is the repo-readable mirror of the latest visible site and data activity.
 
 | Date | Category | Title | Detail | Route / source |
 | --- | --- | --- | --- | --- |
-| 23 Dec 2026, 22:54 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
+| 23 Dec 2026, 23:59 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
+| 23 Dec 2026, 22:19 UTC | digest | Published the 2026-12-23 daily digest | 5 stories captured from 2 sources. | `/news/` |
+| 23 Dec 2026, 22:19 UTC | digest | Sam Altman proposes a new federal agency, says AI safety ‘requires the attention of the federal government’ | TechCrunch AI featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/) |
 | 23 Dec 2026, 18:51 UTC | digest | Inside Anthropic, AI agents run the show and humans try to catch up | TechCrunch AI featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up/) |
-| 23 Dec 2026, 18:51 UTC | digest | Published the 2026-12-23 daily digest | 4 stories captured from 2 sources. | `/news/` |
 | 23 Dec 2026, 16:43 UTC | digest | Cloudflare reports 3,000% jump in cyberattack response calls in December as AI hacking takes off | TechCrunch AI featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/) |
-| 23 Dec 2026, 16:07 UTC | digest | Anthropic’s AI models could get better at evading oversight, safety researchers warn | The Verge AI featured in the latest daily brief. | [open](https://www.theverge.com/ai-artificial-intelligence/1062107/anthropic-metr-evaluation-cheating-safeguards) |
 | 23 Dec 2026, 00:00 UTC | jobs | Jobs market snapshot refreshed | 1,095 open roles across 10 tracked companies. | `/jobs/` |
 | 19 Nov 2026, 12:00 UTC | models | Ideogram 4.6 released | Model from Ideogram. View its catalogue entry. | `/models/ideogram-4.6/` |
 | 14 Nov 2026, 12:00 UTC | blog | An embedding upgrade is an index migration | Explainer · 5 min read. | `/blog/embedding-upgrade-reindex-plan/` |
