@@ -1,8 +1,8 @@
 {
   "site": "AI Resource Hub",
-  "generated": "2026-12-24T03:16:35.968Z",
+  "generated": "2026-12-24T05:04:22.725Z",
   "provenance": "automated-rss-fallback",
-  "article_count": 34,
+  "article_count": 35,
   "articles": [
     {
       "title": "Sam Altman proposes a new federal agency, says AI safety ‘requires the attention of the federal government’",
@@ -23,6 +23,16 @@
       "tags": [],
       "importance": 0.5,
       "date": "2026-12-23T18:51:10.000Z"
+    },
+    {
+      "title": "Palo Alto Networks to acquire Terra Security to tackle AI security threats",
+      "url": "https://techcrunch.com/2026/12/23/palo-alto-networks-to-acquire-terra-security-to-tackle-ai-security-threats/",
+      "source": "TechCrunch AI",
+      "summary": "Palo Alto Networks said the purchase will help organizations patch security flaws before AI attackers can exploit them.",
+      "category": "ai_tools",
+      "tags": [],
+      "importance": 0.5,
+      "date": "2026-12-23T18:12:10.000Z"
     },
     {
       "title": "Cloudflare reports 3,000% jump in cyberattack response calls in December as AI hacking takes off",
