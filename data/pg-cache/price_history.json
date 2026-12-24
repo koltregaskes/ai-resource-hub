@@ -430408,6 +430408,17 @@
     "provider_colour": "#0a66ff"
   },
   {
+    "id": 273,
+    "model_id": "llama-3.1-8b",
+    "input_price": 0.02,
+    "output_price": 0.04,
+    "recorded_at": "2026-12-24 09:00:49",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "Llama 3.1 8B Instruct",
+    "provider_name": "Meta",
+    "provider_colour": "#0a66ff"
+  },
+  {
     "id": 3860,
     "model_id": "llama-3.1-nemotron-ultra-253b-v1",
     "input_price": 0.6,
