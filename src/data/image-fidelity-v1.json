@@ -1,0 +1,258 @@
+{
+  "version": 1,
+  "date": "2026-12-05",
+  "results": [
+    {
+      "model": "GPT Image 2.6 Sunburst",
+      "platform": "T3 Chat",
+      "overall": 82.1,
+      "edits": 80.4,
+      "images": 16,
+      "editsScored": 10
+    },
+    {
+      "model": "GPT Image 2.6 Flare",
+      "platform": "Krea",
+      "overall": 75.1,
+      "edits": 77.8,
+      "images": 18,
+      "editsScored": 12
+    },
+    {
+      "model": "Magnific One",
+      "platform": "Magnific",
+      "overall": 67.5,
+      "edits": 73.6,
+      "images": 15,
+      "editsScored": 10
+    },
+    {
+      "model": "Seedream 5.5",
+      "platform": "Krea",
+      "overall": 60.5,
+      "edits": 75.8,
+      "images": 19,
+      "editsScored": 12
+    },
+    {
+      "model": "Nano Banana Pro",
+      "platform": "Krea",
+      "overall": 57.7,
+      "edits": 74.7,
+      "images": 18,
+      "editsScored": 12
+    },
+    {
+      "model": "Seedream 5 Pro",
+      "platform": "Krea",
+      "overall": 57,
+      "edits": 69.8,
+      "images": 19,
+      "editsScored": 12
+    },
+    {
+      "model": "Grok Imagine 2.0",
+      "platform": "Krea",
+      "overall": 56.1,
+      "edits": 66.3,
+      "images": 18,
+      "editsScored": 12
+    },
+    {
+      "model": "Nano Banana 2.1 Flash",
+      "platform": "Krea",
+      "overall": 55.3,
+      "edits": 75,
+      "images": 18,
+      "editsScored": 12
+    },
+    {
+      "model": "MAI Image 2.7",
+      "platform": "Magnific",
+      "overall": 51.9,
+      "edits": 63,
+      "images": 18,
+      "editsScored": 12
+    },
+    {
+      "model": "Qwen Image 3.0 Pro",
+      "platform": "Magnific",
+      "overall": 51.7,
+      "edits": null,
+      "images": 6,
+      "editsScored": 0
+    },
+    {
+      "model": "Qwen Image 3.0",
+      "platform": "Krea",
+      "overall": 51.6,
+      "edits": 68.2,
+      "images": 18,
+      "editsScored": 12
+    },
+    {
+      "model": "Grok Image 2.0",
+      "platform": "Runway",
+      "overall": 48,
+      "edits": null,
+      "images": 5,
+      "editsScored": 0
+    },
+    {
+      "model": "Seedream 5 Pro",
+      "platform": "ElevenLabs",
+      "overall": 46.9,
+      "edits": 67.7,
+      "images": 19,
+      "editsScored": 12
+    },
+    {
+      "model": "Kling Image 4.0",
+      "platform": "Krea",
+      "overall": 45.9,
+      "edits": 59.8,
+      "images": 18,
+      "editsScored": 12
+    },
+    {
+      "model": "Krea 3",
+      "platform": "Krea",
+      "overall": 44.4,
+      "edits": 61.7,
+      "images": 18,
+      "editsScored": 12
+    },
+    {
+      "model": "FLUX latest (Flux.3)",
+      "platform": "Krea",
+      "overall": 43.4,
+      "edits": 63.7,
+      "images": 19,
+      "editsScored": 12
+    },
+    {
+      "model": "Kling 4",
+      "platform": "Runway",
+      "overall": 43.4,
+      "edits": null,
+      "images": 6,
+      "editsScored": 0
+    },
+    {
+      "model": "MiniMax H3",
+      "platform": "Runway",
+      "overall": 40,
+      "edits": 60.5,
+      "images": 18,
+      "editsScored": 12
+    },
+    {
+      "model": "Ideogram 4.6",
+      "platform": "Krea",
+      "overall": 36.2,
+      "edits": 58.7,
+      "images": 18,
+      "editsScored": 12
+    },
+    {
+      "model": "Recraft v4.1",
+      "platform": "ElevenLabs",
+      "overall": 35.9,
+      "edits": null,
+      "images": 6,
+      "editsScored": 0
+    },
+    {
+      "model": "Z Image",
+      "platform": "Krea",
+      "overall": 31.9,
+      "edits": 32.8,
+      "images": 15,
+      "editsScored": 10
+    },
+    {
+      "model": "Recraft V4.1 Flash",
+      "platform": "Krea",
+      "overall": 31.5,
+      "edits": null,
+      "images": 5,
+      "editsScored": 0
+    },
+    {
+      "model": "Runway Gen-4 Image",
+      "platform": "Runway",
+      "overall": 23.8,
+      "edits": null,
+      "images": 6,
+      "editsScored": 0
+    }
+  ],
+  "costs": [
+    {
+      "tool": "Krea",
+      "total": "29,220 compute units",
+      "note": "Account balance change. Per-model allocations were unavailable.",
+      "tests": 79,
+      "images": 221,
+      "edits": 142
+    },
+    {
+      "tool": "Magnific",
+      "total": "20,040 credits",
+      "note": "Itemised total. The account balance changed by 15,900 credits, a difference of 4,140.",
+      "tests": 17,
+      "images": 39,
+      "edits": 22
+    },
+    {
+      "tool": "Runway",
+      "total": "166 credits",
+      "note": "Account balance change. 136 credits were itemised.",
+      "tests": 23,
+      "images": 35,
+      "edits": 12
+    },
+    {
+      "tool": "ElevenLabs",
+      "total": "24,632 credits",
+      "note": "Itemised total.",
+      "tests": 13,
+      "images": 25,
+      "edits": 12
+    },
+    {
+      "tool": "T3 Chat",
+      "total": "About US$1.95",
+      "note": "Recorded estimates, including one priced duplicate excluded from scoring.",
+      "tests": 6,
+      "images": 16,
+      "edits": 10
+    }
+  ],
+  "methods": [
+    {
+      "title": "Read the percentage scores",
+      "text": "Sunburst received 80% for Prompt 1 because its marks were 9 for adherence, 6 for typography, 9 for anatomy and physics, and 8 for style. The benchmark only saturates when quality approaches 100% consistently across unfamiliar, detail-heavy prompts and revisions."
+    },
+    {
+      "title": "Image quality, pass rules and ranking",
+      "text": "Each image gets 1–10 marks for adherence, text and typography, anatomy and physics, and style. An edit adds a fifth mark for edit fidelity. The displayed percentage is the equal-weight mean of the marks multiplied by 10. Shot 1 passes only if every primary check for that prompt passes. There is no numeric pass threshold. For the ranking, multiply the Shot 1 score by 10, then multiply by 0.75 if any primary check failed. Overall averages the available standard-prompt Shot 1 results. The alternate Prompt 5 wording, missing outputs and edits are excluded from that mean. A shorter run can therefore have a higher average over fewer prompts."
+    },
+    {
+      "title": "Primary checks on the first image",
+      "text": "1: 07:23 on a two-hand watch, brim-full left glass, empty rim-down right glass and correct palms and thumbs. 2: rear of the camera in the mirror with reversed ROLL 04, softer reflection than the red circle and a refracted pencil. 3: correct five cards and pip counts, four pieces on an 8×8 board and a straight ruler. 4: three meshing gears, one unbroken rope on a 2:1 pulley and the exact quadratic formula. 5: bow in the left hand, glasses on forehead with eyes unobscured, doorway behind camera visible in mirror, 04:38 and three whole apples plus a half. 6: three correctly targeted arrows, eight sharp visitor faces and parallel 45° shadows."
+    },
+    {
+      "title": "Edit quality out of 100",
+      "text": "80.4/100 is Sunburst’s mean quality score across ten saved edits, multiplied by 10. It includes the requested change, preservation of the rest of the image and the other quality criteria. It measures quality rather than a percentage of edits that passed. Missing edits are excluded, and the number evaluated is shown beside the score. Edits break ties in the overall ranking."
+    },
+    {
+      "title": "Who scored and how labels were hidden",
+      "text": "Claude did the first blind scoring. The scoring export identifies Claude but gives no exact version. Images were assigned blind IDs and downscaled to 1,600 px for review, with model and platform kept in a separate key. Scorers saw the image and prompt. Gemini 4 Neon regraded the top and bottom three first images per prompt, 36 in total. The two scorers initially agreed on 31 primary-check verdicts. The review owner checked the five disagreements and changed four to fail. "
+    },
+    {
+      "title": "Settings and image size",
+      "text": "The benchmark requested one first result per prompt, highest available native quality, no upscale, and two sequential edits where supported. No common seed was prescribed. The target was 16:9, except Prompt 3 at 3:2. Some providers used 4:3 or could not run that prompt. The originals vary in resolution and ratio. Gallery cards use the same frame so outputs can be compared side by side. The compressed previews preserve aspect ratio without cropping; Original resolution differs by provider."
+    }
+  ]
+}
