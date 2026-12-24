@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T19:01:30.821Z",
+  "generatedAt": "2026-12-24T19:59:43.569Z",
   "releaseWindowDays": 120,
   "relatedStoryWindowDays": 30,
   "newestVerifiedRelease": "2026-12-11",
@@ -592,10 +592,10 @@
       "pricingUpdated": null,
       "tokenPriceCitation": null,
       "summary": "Claude Opus 5.6 is a currently tracked release from Anthropic. Auto-tracked from OpenRouter discovery (anthropic/claude-opus-5.6); awaiting official verification. This is a discovery-only record. It must stay on the watchlist until a model-level primary source confirms it.",
-      "dek": "Anthropic's Claude Opus 5.6 is on the release desk with 1 related story and 4 benchmark signals to review.",
+      "dek": "Anthropic's Claude Opus 5.6 is on the release desk with 0 related stories and 4 benchmark signals to review.",
       "whyItMatters": [
         "There are already 4 benchmark signal(s) attached, so we can compare claims against measured results quickly.",
-        "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
+        "This still needs outside coverage gathering, so the editor should expect a source-light draft first."
       ],
       "checklist": [
         "Confirm the model exists using a model-level provider source before drafting any release claim.",
@@ -608,7 +608,7 @@
         "Lead with the hook: what Anthropic actually launched with Claude Opus 5.6, and why it matters now.",
         "Follow with the official facts only: availability, context window, pricing, access level, and any stated positioning against the previous family.",
         "Add the benchmark and eval slide next so readers can separate launch claims from measured evidence.",
-        "Close with early outside reaction and what to watch next, using summaries rather than a bare link dump.",
+        "Flag the missing outside reaction lane so the editor knows to top up community or analyst feedback before publish.",
         "Keep the chronology explicit: this release landed on 21 Dec 2026 and should be framed against the models it is replacing or competing with."
       ],
       "benchmarkHighlights": [
@@ -661,20 +661,11 @@
           "evidenceState": "verified-row"
         }
       ],
-      "relatedStories": [
-        {
-          "title": "Anthropic debuts new models with controversial restrictions on AI research",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/1060317/claude-opus-sonnet-5-6-ai-restrictions",
-          "source": "The Verge AI",
-          "date": "2026-12-21",
-          "summary": "On Monday, Anthropic introduced two new models - Claude Opus 5.6 and Claude Sonnet 5.6 - and described them as \"smarter models for everyday coding and professional work.\" But the biggest news about the model releases was arguably announced days before: Anthropic is blocking its models from helping with more forms of AI",
-          "routingTags": []
-        }
-      ],
+      "relatedStories": [],
       "draftPath": "editorial/release-drafts/2026-12-24-claude-opus-5-6-release-brief.md",
       "benchmarkCount": 4,
-      "storyCount": 1,
-      "sourceCount": 1
+      "storyCount": 0,
+      "sourceCount": 0
     },
     {
       "id": "claude-sonnet-5.6",
@@ -730,10 +721,10 @@
       "pricingUpdated": null,
       "tokenPriceCitation": null,
       "summary": "Claude Sonnet 5.6 is a currently tracked release from Anthropic. Auto-tracked from OpenRouter discovery (anthropic/claude-sonnet-5.6); awaiting official verification. This is a discovery-only record. It must stay on the watchlist until a model-level primary source confirms it.",
-      "dek": "Anthropic's Claude Sonnet 5.6 is on the release desk with 1 related story and 4 benchmark signals to review.",
+      "dek": "Anthropic's Claude Sonnet 5.6 is on the release desk with 0 related stories and 4 benchmark signals to review.",
       "whyItMatters": [
         "There are already 4 benchmark signal(s) attached, so we can compare claims against measured results quickly.",
-        "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
+        "This still needs outside coverage gathering, so the editor should expect a source-light draft first."
       ],
       "checklist": [
         "Confirm the model exists using a model-level provider source before drafting any release claim.",
@@ -746,7 +737,7 @@
         "Lead with the hook: what Anthropic actually launched with Claude Sonnet 5.6, and why it matters now.",
         "Follow with the official facts only: availability, context window, pricing, access level, and any stated positioning against the previous family.",
         "Add the benchmark and eval slide next so readers can separate launch claims from measured evidence.",
-        "Close with early outside reaction and what to watch next, using summaries rather than a bare link dump.",
+        "Flag the missing outside reaction lane so the editor knows to top up community or analyst feedback before publish.",
         "Keep the chronology explicit: this release landed on 21 Dec 2026 and should be framed against the models it is replacing or competing with."
       ],
       "benchmarkHighlights": [
@@ -799,20 +790,11 @@
           "evidenceState": "verified-row"
         }
       ],
-      "relatedStories": [
-        {
-          "title": "Anthropic debuts new models with controversial restrictions on AI research",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/1060317/claude-opus-sonnet-5-6-ai-restrictions",
-          "source": "The Verge AI",
-          "date": "2026-12-21",
-          "summary": "On Monday, Anthropic introduced two new models - Claude Opus 5.6 and Claude Sonnet 5.6 - and described them as \"smarter models for everyday coding and professional work.\" But the biggest news about the model releases was arguably announced days before: Anthropic is blocking its models from helping with more forms of AI",
-          "routingTags": []
-        }
-      ],
+      "relatedStories": [],
       "draftPath": "editorial/release-drafts/2026-12-24-claude-sonnet-5-6-release-brief.md",
       "benchmarkCount": 4,
-      "storyCount": 1,
-      "sourceCount": 1
+      "storyCount": 0,
+      "sourceCount": 0
     },
     {
       "id": "gpt-6.2-cyber",
@@ -7676,10 +7658,10 @@
       "pricingUpdated": null,
       "tokenPriceCitation": null,
       "summary": "Claude Opus 5 is a currently tracked release from Anthropic. It is positioned as an API-available model rather than a local-only release. Tracked context window: 1M tokens. Current tracked pricing: $5.00 in / $25.00 out per million tokens. Current generally available Opus model. Some safeguarded requests can fall back to Opus 4.8. A model-level official source is attached, so this can enter source-first editorial review.",
-      "dek": "Anthropic's Claude Opus 5 is on the release desk with 1 related story and 5 benchmark signals to review.",
+      "dek": "Anthropic's Claude Opus 5 is on the release desk with 0 related stories and 5 benchmark signals to review.",
       "whyItMatters": [
         "There are already 5 benchmark signal(s) attached, so we can compare claims against measured results quickly.",
-        "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
+        "This still needs outside coverage gathering, so the editor should expect a source-light draft first."
       ],
       "checklist": [
         "Summarise the official launch post and link the primary docs first.",
@@ -7691,7 +7673,7 @@
         "Lead with the hook: what Anthropic actually launched with Claude Opus 5, and why it matters now.",
         "Follow with the official facts only: availability, context window, pricing, access level, and any stated positioning against the previous family.",
         "Add the benchmark and eval slide next so readers can separate launch claims from measured evidence.",
-        "Close with early outside reaction and what to watch next, using summaries rather than a bare link dump.",
+        "Flag the missing outside reaction lane so the editor knows to top up community or analyst feedback before publish.",
         "Keep the chronology explicit: this release landed on 24 Jul 2026 and should be framed against the models it is replacing or competing with."
       ],
       "benchmarkHighlights": [
@@ -7756,20 +7738,11 @@
           "evidenceState": "verified-row"
         }
       ],
-      "relatedStories": [
-        {
-          "title": "Anthropic debuts new models with controversial restrictions on AI research",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/1060317/claude-opus-sonnet-5-6-ai-restrictions",
-          "source": "The Verge AI",
-          "date": "2026-12-21",
-          "summary": "On Monday, Anthropic introduced two new models - Claude Opus 5.6 and Claude Sonnet 5.6 - and described them as \"smarter models for everyday coding and professional work.\" But the biggest news about the model releases was arguably announced days before: Anthropic is blocking its models from helping with more forms of AI",
-          "routingTags": []
-        }
-      ],
+      "relatedStories": [],
       "draftPath": "editorial/release-drafts/2026-07-24-claude-opus-5-release-brief.md",
       "benchmarkCount": 5,
-      "storyCount": 1,
-      "sourceCount": 2
+      "storyCount": 0,
+      "sourceCount": 1
     },
     {
       "id": "gemini-3.6-flash",
@@ -8087,10 +8060,10 @@
       "pricingUpdated": null,
       "tokenPriceCitation": null,
       "summary": "Claude Sonnet 5 is a currently tracked release from Anthropic. It is positioned as an API-available model rather than a local-only release. Tracked context window: 1M tokens. Current tracked pricing: $2.00 in / $10.00 out per million tokens. Generally available Sonnet model. Introductory pricing applies through 31 August 2026. A model-level official source is attached, so this can enter source-first editorial review.",
-      "dek": "Anthropic's Claude Sonnet 5 is on the release desk with 1 related story and 5 benchmark signals to review.",
+      "dek": "Anthropic's Claude Sonnet 5 is on the release desk with 0 related stories and 5 benchmark signals to review.",
       "whyItMatters": [
         "There are already 5 benchmark signal(s) attached, so we can compare claims against measured results quickly.",
-        "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
+        "This still needs outside coverage gathering, so the editor should expect a source-light draft first."
       ],
       "checklist": [
         "Summarise the official launch post and link the primary docs first.",
@@ -8102,7 +8075,7 @@
         "Lead with the hook: what Anthropic actually launched with Claude Sonnet 5, and why it matters now.",
         "Follow with the official facts only: availability, context window, pricing, access level, and any stated positioning against the previous family.",
         "Add the benchmark and eval slide next so readers can separate launch claims from measured evidence.",
-        "Close with early outside reaction and what to watch next, using summaries rather than a bare link dump.",
+        "Flag the missing outside reaction lane so the editor knows to top up community or analyst feedback before publish.",
         "Keep the chronology explicit: this release landed on 30 Jun 2026 and should be framed against the models it is replacing or competing with."
       ],
       "benchmarkHighlights": [
@@ -8167,20 +8140,11 @@
           "evidenceState": "verified-row"
         }
       ],
-      "relatedStories": [
-        {
-          "title": "Anthropic debuts new models with controversial restrictions on AI research",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/1060317/claude-opus-sonnet-5-6-ai-restrictions",
-          "source": "The Verge AI",
-          "date": "2026-12-21",
-          "summary": "On Monday, Anthropic introduced two new models - Claude Opus 5.6 and Claude Sonnet 5.6 - and described them as \"smarter models for everyday coding and professional work.\" But the biggest news about the model releases was arguably announced days before: Anthropic is blocking its models from helping with more forms of AI",
-          "routingTags": []
-        }
-      ],
+      "relatedStories": [],
       "draftPath": "editorial/release-drafts/2026-06-30-claude-sonnet-5-release-brief.md",
       "benchmarkCount": 5,
-      "storyCount": 1,
-      "sourceCount": 2
+      "storyCount": 0,
+      "sourceCount": 1
     },
     {
       "id": "claude-fable-5",

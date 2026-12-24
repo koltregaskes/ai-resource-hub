@@ -1,8 +1,8 @@
 {
   "site": "AI Resource Hub",
-  "generated": "2026-12-24T19:01:36.656Z",
+  "generated": "2026-12-24T19:59:49.851Z",
   "provenance": "automated-rss-fallback",
-  "article_count": 27,
+  "article_count": 25,
   "articles": [
     {
       "title": "Popular to-do app Things now works with ChatGPT and Claude",
@@ -253,26 +253,6 @@
       "tags": [],
       "importance": 0.5,
       "date": "2026-12-21T20:14:47.000Z"
-    },
-    {
-      "title": "Anthropic releases new Sonnet and Opus models with enhanced 3D skills",
-      "url": "https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/",
-      "source": "TechCrunch AI",
-      "summary": "Pricing will remain the same for both models.",
-      "category": "ai_tools",
-      "tags": [],
-      "importance": 0.5,
-      "date": "2026-12-21T19:30:00.000Z"
-    },
-    {
-      "title": "Why biologists sense an AI reckoning ahead",
-      "url": "https://www.technologyreview.com/2026/12/21/1154381/why-biologists-sense-an-ai-reckoning-ahead/",
-      "source": "MIT Technology Review AI",
-      "summary": "This story originally appeared in The Algorithm, our weekly newsletter on AI. To get stories like this in your inbox first, sign up here. Last Thursday, Anthropic released more than 250 scientific conjectures—unproven hypotheses—on everything from shark genes to autoimmune diseases. It generated them by instructing Cla",
-      "category": "ai_research",
-      "tags": [],
-      "importance": 0.5,
-      "date": "2026-12-21T19:26:41.000Z"
     }
   ]
 }
