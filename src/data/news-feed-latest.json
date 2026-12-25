@@ -1,8 +1,8 @@
 {
   "site": "AI Resource Hub",
-  "generated": "2026-12-24T22:51:52.735Z",
+  "generated": "2026-12-25T00:03:57.613Z",
   "provenance": "automated-rss-fallback",
-  "article_count": 23,
+  "article_count": 21,
   "articles": [
     {
       "title": "In defense of OpenAI’s anti-capitalist poet AI agents",
@@ -213,26 +213,6 @@
       "tags": [],
       "importance": 0.5,
       "date": "2026-12-22T10:00:00.000Z"
-    },
-    {
-      "title": "Opening an OpenAI Office in Canada",
-      "url": "https://openai.com/index/opening-an-openai-office-in-canada",
-      "source": "OpenAI News",
-      "summary": "OpenAI is opening an office in Toronto and hiring locally. See how Canadian companies use AI to manage inventory and review financial documents.",
-      "category": "ai_research",
-      "tags": [],
-      "importance": 0.5,
-      "date": "2026-12-22T00:00:00.000Z"
-    },
-    {
-      "title": "Nvidia scandal propels Congress to crack down on chip exports",
-      "url": "https://www.theverge.com/policy/1060680/congress-chip-export-controls-nvidia",
-      "source": "The Verge AI",
-      "summary": "Congress has sent three chip export control bills to President Donald Trump's desk in the wake of a massive security scandal at Nvidia that united lawmakers in the final weeks of the year. The House voted 331-0 on Monday to send a package that includes the AI OVERWATCH Act, the MATCH Act, and the Chip […]",
-      "category": "ai_tools",
-      "tags": [],
-      "importance": 0.5,
-      "date": "2026-12-21T23:05:26.000Z"
     }
   ]
 }
