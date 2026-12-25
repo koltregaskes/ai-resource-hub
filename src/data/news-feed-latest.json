@@ -1,8 +1,8 @@
 {
   "site": "AI Resource Hub",
-  "generated": "2026-12-25T17:45:21.724Z",
+  "generated": "2026-12-25T19:01:19.690Z",
   "provenance": "automated-rss-fallback",
-  "article_count": 16,
+  "article_count": 15,
   "articles": [
     {
       "title": "In defense of OpenAI’s anti-capitalist poet AI agents",
@@ -153,16 +153,6 @@
       "tags": [],
       "importance": 0.5,
       "date": "2026-12-22T19:43:10.000Z"
-    },
-    {
-      "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
-      "url": "https://openai.com/index/chatgpt-financial-services-updates",
-      "source": "OpenAI News",
-      "summary": "Explore the new ChatGPT for Financial Services with GPT-6.3 Astra: stronger financial reasoning, improved financial search, company screening tools, and expanded financial data.",
-      "category": "ai_research",
-      "tags": [],
-      "importance": 0.5,
-      "date": "2026-12-22T19:00:00.000Z"
     }
   ]
 }
