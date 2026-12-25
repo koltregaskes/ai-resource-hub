@@ -199663,9 +199663,9 @@
   {
     "id": 213,
     "model_id": "gemma-4",
-    "input_price": 0.069,
-    "output_price": 0.115,
-    "recorded_at": "2026-12-25 05:02:35",
+    "input_price": 0.089,
+    "output_price": 0.148,
+    "recorded_at": "2026-12-25 21:09:37",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "Gemma 4",
     "provider_name": "Google",
