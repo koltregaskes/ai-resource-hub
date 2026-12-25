@@ -8,18 +8,18 @@ These files exist for people who prefer reading GitHub directly. They are rebuil
 
 | Metric | Value |
 | --- | --- |
-| Generated | 25 Dec 2026, 10:00 UTC |
+| Generated | 25 Dec 2026, 10:24 UTC |
 | Providers tracked | 41 |
 | Public models | 231 |
 | Active models | 131 |
 | Tracking models | 97 |
 | Preview models | 3 |
 | Benchmarks | 40 |
-| Stories in central routed export | 21 |
+| Stories in central routed export | 20 |
 | Release-desk entries | 79 |
 | Configured news sources | 14 |
 | Availability rules | 4 |
-| Latest visible refresh | 25 Dec 2026, 10:00 UTC |
+| Latest visible refresh | 25 Dec 2026, 10:24 UTC |
 | Current evaluated composite leader | Claude Fable 5.2 (95.0) |
 | Latest tracked release | Claude Opus 5.6 (21 Dec 2026) |
 
