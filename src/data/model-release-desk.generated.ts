@@ -1,5 +1,5 @@
 export const modelReleaseDesk = {
-  "generatedAt": "2026-12-25T19:01:13.929Z",
+  "generatedAt": "2026-12-25T20:02:58.491Z",
   "releaseWindowDays": 120,
   "relatedStoryWindowDays": 30,
   "newestVerifiedRelease": "2026-12-11",
@@ -1524,10 +1524,10 @@ export const modelReleaseDesk = {
       "pricingUpdated": null,
       "tokenPriceCitation": null,
       "summary": "GPT-6.3 Astra is a currently tracked release from OpenAI. A model-level official source is attached, so this can enter source-first editorial review.",
-      "dek": "OpenAI's GPT-6.3 Astra is on the release desk with 1 related story and 5 benchmark signals to review.",
+      "dek": "OpenAI's GPT-6.3 Astra is on the release desk with 0 related stories and 5 benchmark signals to review.",
       "whyItMatters": [
         "There are already 5 benchmark signal(s) attached, so we can compare claims against measured results quickly.",
-        "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
+        "This still needs outside coverage gathering, so the editor should expect a source-light draft first."
       ],
       "checklist": [
         "Summarise the official launch post and link the primary docs first.",
@@ -1539,7 +1539,7 @@ export const modelReleaseDesk = {
         "Lead with the hook: what OpenAI actually launched with GPT-6.3 Astra, and why it matters now.",
         "Follow with the official facts only: availability, context window, pricing, access level, and any stated positioning against the previous family.",
         "Add the benchmark and eval slide next so readers can separate launch claims from measured evidence.",
-        "Close with early outside reaction and what to watch next, using summaries rather than a bare link dump.",
+        "Flag the missing outside reaction lane so the editor knows to top up community or analyst feedback before publish.",
         "Keep the chronology explicit: this release landed on 11 Dec 2026 and should be framed against the models it is replacing or competing with."
       ],
       "benchmarkHighlights": [
@@ -1604,20 +1604,11 @@ export const modelReleaseDesk = {
           "evidenceState": "verified-row"
         }
       ],
-      "relatedStories": [
-        {
-          "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
-          "url": "https://openai.com/index/chatgpt-financial-services-updates",
-          "source": "OpenAI News",
-          "date": "2026-12-22",
-          "summary": "Explore the new ChatGPT for Financial Services with GPT-6.3 Astra: stronger financial reasoning, improved financial search, company screening tools, and expanded financial data.",
-          "routingTags": []
-        }
-      ],
+      "relatedStories": [],
       "draftPath": "editorial/release-drafts/2026-12-11-gpt-6-3-astra-release-brief.md",
       "benchmarkCount": 5,
-      "storyCount": 1,
-      "sourceCount": 2
+      "storyCount": 0,
+      "sourceCount": 1
     },
     {
       "id": "muse-ember-1.1",
