@@ -1,0 +1,27 @@
+---
+import '../../styles/landing.css';
+import {check,kinds} from '../../../scripts/floorbench.mjs';
+export function getStaticPaths(){return [undefined,...Object.keys(kinds)].map(kind=>({params:{kind}}))}
+const files=import.meta.glob('../../data/floorbench/*.json',{eager:true,import:'default'});
+const boards=Object.fromEntries(Object.keys(kinds).map(k=>[k,check(k,files[`../../data/floorbench/${k}.json`])]));
+const k=Astro.params.kind||'',d=boards[k];
+const title=('FloorBench '+(kinds[k]||'')).trim();
+const status=(s:string)=>s==='video'?'Video is being scored.':s==='music'?'No scored music run yet.':'No results published yet';
+const description=!k?'Compare AI models by test and see how Kol scores each result.':d.models.length?`${title}: compare model routes, individual tests and overall scores.`:`${title}: ${status(k)}`;
+const url=new URL(Astro.url.pathname,Astro.site),art=new URL('/floorbench.svg',Astro.site);
+const ranked=(b:any)=>b.models.filter((m:any)=>m.ranked).sort((a:any,b:any)=>b.overall-a.overall);
+const rows=d?ranked(d):[];
+const pct=(n:number|null)=>n===null?'–':n.toFixed(1)+'%';
+const pending=boards.voice.models.some((m:any)=>m.pending);
+---
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>{title} | The AI Resource Hub</title><meta name="description" content={description}/><link rel="canonical" href={url.href}/><meta property="og:url" content={url.href}/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:image" content={art.href}/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content={title}/><meta name="twitter:description" content={description}/><meta name="twitter:image" content={art.href}/></head>
+<body><main><a href={k?'/floorbench/':'/'}>← {k?'FloorBench':'The AI Resource Hub'}</a><h1>{title}</h1>
+{!k?<><nav>{Object.entries(kinds).map(([s,label])=>{const list=ranked(boards[s]);return <a href={`/floorbench/${s}/`}><strong>{label}</strong><span>{list.length?list.filter(m=>m.overall===list[0].overall).map(m=>`${m.name} · ${m.route} ${pct(m.overall)}`).join(' / '):status(s)}</span></a>})}</nav>
+<section id="method"><h2>Method and caveats</h2><p>Image uses first attempts only. Overall averages the four category percentages before display rounding. A missed primary check cuts that attempt’s marks by a quarter.</p><p>Voice uses tests attempted by at least three model routes. The same penalty applies. Each test rounds to one decimal before averaging and rounding again. Held or incomplete routes cannot lead.</p>{pending&&<p>Some voice checks still need a human listener.</p>}</section></>:!d.models.length?<p>{status(k)}</p>:<>
+<p>FloorBench version: {d.version??'not recorded'} · {d.date} · <a href="/floorbench/#method">Method and caveats</a></p>
+<div role="region" aria-label="Scores" tabindex="0"><table><thead><tr><th>Rank</th><th>Model</th><th>Tested under</th>{d.tests.map((t:string,i:number)=><th class={k==='image'?'c'+i:''}>{t}</th>)}<th>Overall</th></tr></thead>
+<tbody>{[...rows,...d.models.filter(m=>!m.ranked)].map(m=><tr class:list={{lead:m.ranked&&m.overall===rows[0]?.overall}}><td>{m.ranked?rows.findIndex(x=>x.overall===m.overall)+1:'Unranked'}</td><th scope="row">{m.name}<small>{m.route} · {m.done} of {d.total} prompts</small>{m.reason&&<small>{m.reason}</small>}</th><td>{m.under??'not recorded'}</td>{[...m.scores,m.overall].map((n,i)=><td data-score={n??'missing'}>{pct(n)}{i===m.scores.length&&<meter aria-label="Overall" max="100" value={n}/>}</td>)}</tr>)}</tbody></table></div></>}
+</main></body></html>
+<style>
+body{margin:0;background:#0c0d10;color:#fafafa;font:16px/1.6 system-ui,sans-serif}main{max-width:1160px;margin:auto;padding:5vw}h1,h2{font-weight:300}h1{font-size:clamp(30px,6vw,68px);border-bottom:1px solid #ffc263;padding-bottom:16px}a{color:#ffc263}a:focus-visible,div:focus-visible{outline:3px solid white;outline-offset:2px}nav a{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:18px 8px;border-bottom:1px solid #434349;text-decoration:none}nav a:hover,.lead{background:#ffc26312;box-shadow:inset 3px 0 #ffc263}span,small,p{color:#d1d2dc}section{max-width:72ch;margin-top:48px}div{overflow:auto;max-width:100%}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:14px 10px;border-bottom:1px solid #38393e;font-size:14px}td{font-family:monospace;white-space:nowrap}small{display:block;font:13px/1.6 system-ui;min-width:150px}meter{display:block;width:90px;height:7px;accent-color:#ffc263}meter::-webkit-meter-optimum-value{background:#ffc263}meter::-moz-meter-bar{background:#ffc263}.c0{color:#cbaaff}.c1{color:#63e1cf}.c2,td:last-child{color:#ffc263}.c3{color:#ff9dcc}main{overflow-wrap:anywhere}table{overflow-wrap:normal}
+</style>
