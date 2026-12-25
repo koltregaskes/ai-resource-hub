@@ -115016,6 +115016,17 @@
     "provider_colour": "#2563eb"
   },
   {
+    "id": 359,
+    "model_id": "deepseek-v4-pro",
+    "input_price": 0.89,
+    "output_price": 1.507,
+    "recorded_at": "2026-12-25 01:00:49",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "DeepSeek V4 Pro 0423",
+    "provider_name": "DeepSeek",
+    "provider_colour": "#2563eb"
+  },
+  {
     "id": 338,
     "model_id": "deepseek-v4-pro-0813",
     "input_price": 0.435,
@@ -117826,6 +117837,17 @@
     "input_price": 0.02,
     "output_price": 0.1,
     "recorded_at": "2026-12-24 22:03:22",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "DeepSeek V4.1 Flash 1214",
+    "provider_name": "DeepSeek",
+    "provider_colour": "#2563eb"
+  },
+  {
+    "id": 286,
+    "model_id": "deepseek-v4.1-flash-1214",
+    "input_price": 0.01,
+    "output_price": 0.12,
+    "recorded_at": "2026-12-25 01:00:49",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "DeepSeek V4.1 Flash 1214",
     "provider_name": "DeepSeek",
