@@ -2,6 +2,7 @@
 import '../../styles/landing.css';
 import { serializeJsonLd } from '../../lib/json-ld';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import FloorNav from '../../components/FloorNav.astro';
 import BenchmarkTable from '../../components/BenchmarkTable';
 import BenchmarkSourceStatus from '../../components/BenchmarkSourceStatus.astro';
 import { getBenchmarkMatrix } from '../../db/queries';
@@ -31,11 +32,13 @@ const scoredBenchmarks = matrix.benchmarks.filter((benchmark) =>
 
     <header class="airh-landing-head">
       <div>
-        <h1>AI Model Benchmarks</h1>
+        <h1>FloorBench</h1>
         <p>Compare dated benchmark results. Each score links to its source.</p>
       </div>
       <a href={`${base}benchmarks/archive/`} class="airh-landing-link">Benchmark archive &rarr;</a>
     </header>
+
+    <FloorNav />
 
     <BenchmarkSourceStatus scores={matrix.models.flatMap((model) => Object.values(model.evidence))} />
 
@@ -59,13 +62,13 @@ const scoredBenchmarks = matrix.benchmarks.filter((benchmark) =>
           <article class="airh-landing-card">
             <div class="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-(--color-text-muted)">{resource.category}</p>
+                <p class="text-xs font-semibold uppercase tracking-[0.22em] text-(--color-text-muted)">{resource.category}</p>
                 <h3 class="mt-2 text-base font-semibold text-(--color-text-primary)">{resource.name}</h3>
               </div>
-              <span class="rounded-full bg-(--color-bg-primary) px-2 py-1 text-[10px] text-(--color-text-muted)">{resource.access}</span>
+              <span class="rounded-full bg-(--color-bg-primary) px-2 py-1 text-xs text-(--color-text-muted)">{resource.access}</span>
             </div>
             <p class="mt-3 text-sm text-(--color-text-secondary)">{resource.description}</p>
-            {resource.notes && <p class="mt-3 text-[11px] text-(--color-text-muted)">{resource.notes}</p>}
+            {resource.notes && <p class="mt-3 text-xs text-(--color-text-muted)">{resource.notes}</p>}
             <div class="mt-4 flex flex-wrap gap-2">
               {resource.links.map((link) => (
                 <a
@@ -85,7 +88,7 @@ const scoredBenchmarks = matrix.benchmarks.filter((benchmark) =>
 
     <div class="mt-8 border-t border-(--color-border-strong) pt-5">
       <div class="flex flex-col gap-2">
-        <p class="text-[11px] font-semibold uppercase tracking-[0.24em] text-(--color-text-muted)">Rooms OS personal benchmark</p>
+        <p class="text-xs font-semibold uppercase tracking-[0.24em] text-(--color-text-muted)">Rooms OS personal benchmark</p>
         <h2 class="text-xl font-bold text-(--color-text-primary)">What our own agents actually taught us</h2>
         <p class="text-sm text-(--color-text-secondary)">
           Latest assessed week: {ROOMS_OS_BENCHMARK_SNAPSHOT.period}. This is {ROOMS_OS_BENCHMARK_SNAPSHOT.evidenceClass} real-work evidence,
@@ -101,7 +104,7 @@ const scoredBenchmarks = matrix.benchmarks.filter((benchmark) =>
         </a>
       </div>
       <div class="mt-5 rounded-2xl border border-(--color-border) bg-(--color-bg-card) p-4">
-        <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-(--color-text-muted)">Current pulse · {ROOMS_OS_BENCHMARK_SNAPSHOT.currentPulse.date}</p>
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-(--color-text-muted)">Current pulse · {ROOMS_OS_BENCHMARK_SNAPSHOT.currentPulse.date}</p>
         <p class="mt-2 text-sm text-(--color-text-secondary)">
           {ROOMS_OS_BENCHMARK_SNAPSHOT.currentPulse.assessed} unique cross-agent result units assessed:
           <strong class="text-(--color-text-primary)"> {ROOMS_OS_BENCHMARK_SNAPSHOT.currentPulse.accepted} accepted bounded</strong>,
