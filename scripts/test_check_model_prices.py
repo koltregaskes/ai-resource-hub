@@ -132,12 +132,12 @@ class FixtureRuleTests(unittest.TestCase):
         dec_snapshot['generated_at'] = '2026-12-25T23:59:59Z'
         self.assertIn('generated_at is in the future', checker.check(dec_snapshot, RULES, dec_now)[0])
 
-        with tempfile.NamedTemporaryFile('w', suffix='.json', encoding='utf-8') as handle:
-            json.dump(dec_snapshot, handle)
-            handle.flush()
+        with tempfile.TemporaryDirectory() as tmpdir:
+            snapshot_path = Path(tmpdir) / 'snapshot.json'
+            snapshot_path.write_text(json.dumps(dec_snapshot), encoding='utf-8')
             buf = io.StringIO()
             with redirect_stdout(buf):
-                rc = checker.main([handle.name, '--now', '2026-12-25T18:45:00Z'])
+                rc = checker.main([str(snapshot_path), '--now', '2026-12-25T18:45:00Z'])
             self.assertEqual(rc, 1)
             self.assertIn('ERROR generated_at is in the future', buf.getvalue())
 
