@@ -1,6 +1,6 @@
 # Latest Releases Snapshot
 
-Generated: 25 Dec 2026, 14:10 UTC
+Generated: 25 Dec 2026, 15:04 UTC
 
 This is the current release-desk view of the newest tracked launches. It is intended for quick repo-side review before editorial work or data promotion.
 
@@ -8,6 +8,7 @@ This is the current release-desk view of the newest tracked launches. It is inte
 
 | Date | Model | Provider | Status | Priority | Editor state | Benchmarks | Stories | Official |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 25 Dec 2026 | Kimi K3.2 Flash | Moonshot AI | tracking | high | watch only | 0 | 0 | n/a |
 | 21 Dec 2026 | Claude Opus 5.6 | Anthropic | tracking | high | watch only | 4 | 0 | n/a |
 | 21 Dec 2026 | Claude Sonnet 5.6 | Anthropic | tracking | high | watch only | 4 | 0 | n/a |
 | 21 Dec 2026 | GPT-6.2 Cyber | OpenAI | tracking | high | watch only | 0 | 0 | n/a |
@@ -27,6 +28,5 @@ This is the current release-desk view of the newest tracked launches. It is inte
 | 19 Nov 2026 | Ideogram 4.6 | Ideogram | active | watch | needs research | 0 | 0 | [official](https://ideogram.ai/models/4.6) |
 | 18 Nov 2026 | Gemini 4 Neon | Google | tracking | watch | ready for editor | 5 | 0 | [official](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/) |
 | 17 Nov 2026 | GPT-6.2 Astra | OpenAI | tracking | watch | ready for editor | 5 | 0 | [official](https://openai.com/index/introducing-gpt-6-2-astra-sol/) |
-| 17 Nov 2026 | GPT-6.2 Astra Pro | OpenAI | tracking | watch | watch only | 1 | 0 | n/a |
 
 Raw export: [model-release-desk.json](../../public/data/model-release-desk.json)
