@@ -5,6 +5,58 @@
   "policy": "Official list prices only, read from each vendor's own pricing or docs page on checked_at. One row per model and billing unit. A price that could not be read from the vendor page on checked_at is marked unverified with the reason in notes. Promotional prices are noted, not used as the list price. A rate the vendor page did not make clear is left empty and marked unverified; what the page displayed is kept as an unresolved observation, never as a price.",
   "rows": [
     {
+      "id": "anthropic:claude-opus-5-6",
+      "provider": "Anthropic",
+      "product": "Claude Opus 5.6",
+      "model_id": "claude-opus-5-6",
+      "category": "text",
+      "unit": "usd_per_1m_tokens",
+      "variant": "standard",
+      "effective_from": null,
+      "effective_to": null,
+      "prices": {
+        "input": 4,
+        "cached_input": 0.2,
+        "output": 20
+      },
+      "rate_status": {
+        "input": "verified",
+        "cached_input": "verified",
+        "output": "verified"
+      },
+      "currency": "USD",
+      "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "checked_at": "2026-12-25",
+      "status": "verified",
+      "notes": "Cache writes: $5 (5 min), $8 (1 hour). Fast mode: $8 input, $40 output. Batch API halves input and output."
+    },
+    {
+      "id": "anthropic:claude-sonnet-5-6",
+      "provider": "Anthropic",
+      "product": "Claude Sonnet 5.6",
+      "model_id": "claude-sonnet-5-6",
+      "category": "text",
+      "unit": "usd_per_1m_tokens",
+      "variant": "standard",
+      "effective_from": null,
+      "effective_to": null,
+      "prices": {
+        "input": 2,
+        "cached_input": 0.1,
+        "output": 10
+      },
+      "rate_status": {
+        "input": "verified",
+        "cached_input": "verified",
+        "output": "verified"
+      },
+      "currency": "USD",
+      "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "checked_at": "2026-12-25",
+      "status": "verified",
+      "notes": "Cache writes: $2.50 (5 min), $4 (1 hour). Batch API halves input and output."
+    },
+    {
       "id": "anthropic:claude-fable-5-2",
       "provider": "Anthropic",
       "product": "Claude Fable 5.2",
@@ -341,6 +393,32 @@
       "checked_at": "2026-12-24",
       "status": "verified",
       "notes": "Image tokens. Text tokens for this model: $5 input, $1.25 cached input."
+    },
+    {
+      "id": "google:gemini-helium",
+      "provider": "Google",
+      "product": "Gemini Helium",
+      "model_id": "gemini-helium",
+      "category": "text",
+      "unit": "usd_per_1m_tokens",
+      "variant": "paid tier",
+      "effective_from": null,
+      "effective_to": null,
+      "prices": {
+        "input": 1.5,
+        "cached_input": 0.075,
+        "output": 7.5
+      },
+      "rate_status": {
+        "input": "verified",
+        "cached_input": "verified",
+        "output": "verified"
+      },
+      "currency": "USD",
+      "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
+      "checked_at": "2026-12-25",
+      "status": "verified",
+      "notes": "Paid tier Standard rates; free tier is free of charge and used to improve Google products. Implicit context caching only (explicit caching is not supported). Batch and Flex: $0.75 input, $3.75 output, $0.0375 cache. Priority: $2.70 input, $13.50 output, $0.135 cache."
     },
     {
       "id": "google:gemini-4-hydrogen",

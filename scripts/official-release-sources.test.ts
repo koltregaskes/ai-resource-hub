@@ -1,5 +1,4 @@
 import assert from 'node:assert/strict';
-2: 
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { findOfficialRelease, isOfficialLabUrl, selectLabUpdates } from './lib/official-release-sources';
