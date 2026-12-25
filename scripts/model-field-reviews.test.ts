@@ -6,7 +6,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { MODEL_FIELD_REVIEWS, getReviewedCatalogEntries } from './lib/model-field-reviews';
 import { findCatalogModelByAlias, VERIFIED_MODEL_CATALOG } from './model-catalog';
 // Critical #89 corrections; #91 extends this set with the remaining review records.
-const expected = ["command-a-plus","deepseek-v4-flash-vision-exp","deepseek-v4-pro-0813","gemini-4-argon","gemini-nano-banana-2.1","gemini-omni-1.1-flash","gemini-omni-1.2-flash","glm-5.3-flashx","glm-5.3-flashx-legal","glm-5.3-prime","minimax-m3.1-flash","mistral-large-4-0","muse-ember","muse-spark-1.1","muse-spark-1.2","muse-spark-1.2-contributor","muse-spark-1.3","muse-spark-1.3-contributor","muse-spark-open","muse-wonder","nemotron-3.5-lightning","nemotron-3.5-super-vl","qwen3.7-flash","qwen3.8-2.4t-a95b","qwen3.8-flash","qwen3.8-max-prime","qwen3.8-omni-flash"];
+const expected = ["gpt-6.2-cyber","muse-glimmer-1.5","mistral-5-flash","mistral-5-nano","command-a-plus","deepseek-v4-flash-vision-exp","deepseek-v4-pro-0813","gemini-4-argon","gemini-nano-banana-2.1","gemini-omni-1.1-flash","gemini-omni-1.2-flash","glm-5.3-flashx","glm-5.3-flashx-legal","glm-5.3-prime","minimax-m3.1-flash","mistral-large-4-0","muse-ember","muse-spark-1.1","muse-spark-1.2","muse-spark-1.2-contributor","muse-spark-1.3","muse-spark-1.3-contributor","muse-spark-open","muse-wonder","nemotron-3.5-lightning","nemotron-3.5-super-vl","qwen3.7-flash","qwen3.8-2.4t-a95b","qwen3.8-flash","qwen3.8-max-prime","qwen3.8-omni-flash"];
 const creativeBatch = [
   { id: 'elevenlabs-v4', alias: 'eleven_v4', released: null },
   { id: 'ideogram-4', alias: 'ideogram-v4', released: null },
@@ -22,7 +22,7 @@ test('review covers the requested model IDs', () => {
   assert.deepEqual(MODEL_FIELD_REVIEWS.map(row => row.id).sort(), [...expected, ...creativeBatch.map(model => model.id)].sort());
 });
 test('every field has vendor provenance or an empty value and reason', () => {
-  const vendors = new Set(['docs.cohere.com','api-docs.deepseek.com','docs.z.ai','docs.mistral.ai','research.meta.ai','dev.meta.ai','blogs.nvidia.com','www.alibabacloud.com','help.aliyun.com','docs.cloud.google.com','ai.google.dev','ai.meta.com','platform.minimax.io','www.minimax.io',
+  const vendors = new Set(['openai.com','developers.openai.com','docs.cohere.com','api-docs.deepseek.com','docs.z.ai','mistral.ai','docs.mistral.ai','research.meta.ai','dev.meta.ai','blogs.nvidia.com','www.alibabacloud.com','help.aliyun.com','docs.cloud.google.com','ai.google.dev','ai.meta.com','platform.minimax.io','www.minimax.io',
     'kuaishou.gcs-web.com','seed.bytedance.com','docs.volcengine.com','ideogram.ai','developer.ideogram.ai','elevenlabs.io','suno.com']);
   for (const row of MODEL_FIELD_REVIEWS) for (const [key,field] of Object.entries(row.fields)) {
     assert.ok(vendors.has(new URL(field.sourceUrl).hostname),row.id+' '+key);
@@ -150,4 +150,17 @@ test('built reviewed model pages and index have no corrupted punctuation', () =>
       assert.doesNotMatch(text, pattern, id + ' contains corrupted punctuation');
     }
   }
+});
+
+test('December 2026 verified releases render official sources and omit Awaiting official source on /models/', () => {
+  const indexHtml = readFileSync(new URL('../dist/models/index.html', import.meta.url), 'utf8');
+  const decemberIds = ['claude-opus-5.6', 'claude-sonnet-5.6', 'gpt-6.2-cyber', 'gemini-helium', 'muse-glimmer-1.5', 'mistral-5-flash', 'mistral-5-nano'];
+  for (const id of decemberIds) {
+    assert.ok(indexHtml.includes(`/models/${id}/`), id + ' missing from /models/');
+    const pageHtml = readFileSync(new URL(`../dist/models/${id}/index.html`, import.meta.url), 'utf8');
+    assert.ok(!pageHtml.includes('Awaiting official source'), id + ' still says Awaiting official source');
+    assert.ok(pageHtml.includes('Vendor-confirmed model.'), id + ' missing vendor confirmation');
+    assert.ok(!pageHtml.includes('"@type":"Offer"'), id + ' must not emit unscoped Offer JSON-LD');
+  }
+  assert.ok(!indexHtml.includes('Claude Opus 5.6</a><span> · Anthropic</span><span class="block text-xs text-(--color-text-secondary)">Awaiting official source'));
 });
