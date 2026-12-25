@@ -1,6 +1,6 @@
 # Refresh Matrix
 
-Generated: 24 Dec 2026, 22:51 UTC
+Generated: 25 Dec 2026, 00:03 UTC
 
 This mirrors the public updates page in a repo-readable format so contributors can see what is automated, what is mixed, and where manual review still exists.
 
@@ -12,9 +12,9 @@ This mirrors the public updates page in a repo-readable format so contributors c
 | Regional availability | Manual review with official-source refresh | Mixed | 05 Dec 2026, 23:57 UTC |
 | Models and releases | Hourly automated refresh | Mixed | 19 Nov 2026, 12:00 UTC |
 | Benchmarks and evals | Hourly collection attempts; measurement dates vary | Automated | 22 Dec 2026, 08:56 UTC |
-| Pricing and value | Hourly automated refresh | Automated | 24 Dec 2026, 22:51 UTC |
-| News and release watch | After each central news export | Mixed | 24 Dec 2026, 15:00 UTC |
-| Provider status | Hourly automated refresh | Automated | 24 Dec 2026, 22:51 UTC |
+| Pricing and value | Hourly automated refresh | Automated | 25 Dec 2026, 00:03 UTC |
+| News and release watch | After each central news export | Mixed | 24 Dec 2026, 22:32 UTC |
+| Provider status | Hourly automated refresh | Automated | 25 Dec 2026, 00:03 UTC |
 | Guides and learning | Manual editorial review | Manual | Not yet tracked |
 
 ## AI milestones
@@ -98,7 +98,7 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 - Cadence: Hourly automated refresh
 - Automation: Automated
-- Last refreshed: 24 Dec 2026, 22:51 UTC
+- Last refreshed: 25 Dec 2026, 00:03 UTC
 - Category route: `/compare/llm/`
 
 
@@ -110,13 +110,13 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 ### Last Visible Updates
 
-- 24 Dec 2026, 22:51 UTC: OpenRouter pricing refresh - Pulled live routed endpoint pricing and model discovery data. (`/compare/llm/`)
+- 25 Dec 2026, 00:03 UTC: OpenRouter pricing refresh - Pulled live routed endpoint pricing and model discovery data. (`/compare/llm/`)
 
 ## News and release watch
 
 - Cadence: After each central news export
 - Automation: Mixed
-- Last refreshed: 24 Dec 2026, 15:00 UTC
+- Last refreshed: 24 Dec 2026, 22:32 UTC
 - Category route: `/news/`
 
 
@@ -127,15 +127,15 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 ### Last Visible Updates
 
+- 24 Dec 2026, 22:32 UTC: In defense of OpenAI’s anti-capitalist poet AI agents - TechCrunch AI (Agents) ([source](https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/))
 - 24 Dec 2026, 15:00 UTC: Popular to-do app Things now works with ChatGPT and Claude - TechCrunch AI (Tools) ([source](https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/))
 - 24 Dec 2026, 13:08 UTC: Meta employees knew AI answers might ‘drive traffic away from publishers’ - The Verge AI (Policy) ([source](https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes))
-- 24 Dec 2026, 10:50 UTC: OpenAI resumes testing model that wrote poetry and held a wedding - The Verge AI (Tools) ([source](https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident))
 
 ## Provider status
 
 - Cadence: Hourly automated refresh
 - Automation: Automated
-- Last refreshed: 24 Dec 2026, 22:51 UTC
+- Last refreshed: 25 Dec 2026, 00:03 UTC
 - Category route: `/status/`
 
 
@@ -146,9 +146,9 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 ### Last Visible Updates
 
-- 24 Dec 2026, 22:51 UTC: Fireworks AI - Partial outage ([source](https://status.fireworks.ai))
-- 24 Dec 2026, 22:51 UTC: Anthropic - All Systems Operational ([source](https://status.claude.com))
-- 24 Dec 2026, 22:51 UTC: Cohere - All systems operational ([source](https://status.cohere.io))
+- 25 Dec 2026, 00:03 UTC: Fireworks AI - Partial outage ([source](https://status.fireworks.ai))
+- 25 Dec 2026, 00:03 UTC: Anthropic - All Systems Operational ([source](https://status.claude.com))
+- 25 Dec 2026, 00:03 UTC: Cohere - All systems operational ([source](https://status.cohere.io))
 
 ## Guides and learning
 
