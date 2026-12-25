@@ -1,18 +1,19 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
+import { effortLabel } from '../src/data/benchmark-freshness';
 import { isPubliclyVerifiedModel } from '../src/data/model-verification';
 import { getModels } from '../src/db/pg-cache';
 import { getWhichModelData } from '../src/data/which-model-data';
-import { modelFilters, OLD_AFTER_DAYS, oldWarning, PRICE_CEILING, rankTask, type RouterBenchmark, type RouterModel, type RouterResult } from '../src/lib/which-model';
+import { modelFilters, OLD_AFTER_DAYS, oldWarning, PRICE_CEILING, rankTask, shownRows, sourceLinkLabel, type RouterBenchmark, type RouterModel, type RouterResult } from '../src/lib/which-model';
 import { cardRows } from '../src/lib/which-model-card';
 
 function model(name: string, blended: number, open = false): RouterModel {
   return { id: name, name, provider: 'Test provider', open, price: { blended, source: 'Test rates', date: '2026-12-01' } };
 }
 
-function result(model: RouterModel, score: number, independent = true): RouterResult {
-  return { model, score, independent, source: 'Test source', url: 'https://example.com/result', date: '2026-12-01', note: '' };
+function result(model: RouterModel, score: number, independent = true, date = '2026-12-01'): RouterResult {
+  return { model, score, independent, source: 'Test source', url: 'https://example.com/result', date, note: '' };
 }
 
 function benchmark(id: string, results: RouterResult[]): RouterBenchmark {
@@ -124,4 +125,45 @@ test('scores from unverified models are counted, never ranked', () => {
     const unverified = new Set(cached.filter((row) => row.benchmarkId === benchmark.id && blocked.has(row.modelId)).map((row) => row.modelId));
     assert.equal((benchmark.heldBack?.length ?? 0) > 0, unverified.size > 0, `${benchmark.name} loses its held-back scores`);
   }
+});
+
+test('score ties lead with the newest run and never slice off a tied #1 leader', () => {
+  const alphaOld = model('Alpha old', 3);
+  const betaMid = model('Beta mid', 3);
+  const gammaMid = model('Gamma mid', 3);
+  const deltaNew = model('Delta new', 3);
+  const runnerUp = model('Runner up', 3);
+  const task = {
+    id: 'reasoning', name: 'Reasoning', description: '',
+    benchmarks: [
+      benchmark('Lead test', [result(runnerUp, 90)]),
+      benchmark('Tied secondary test', [
+        result(alphaOld, 100, true, '2026-08-01'),
+        result(betaMid, 100, true, '2026-10-01'),
+        result(gammaMid, 100, true, '2026-11-01'),
+        result(deltaNew, 100, true, '2026-12-11'),
+        result(runnerUp, 97, true, '2026-12-12'),
+      ]),
+    ],
+  };
+  const ranking = rankTask(task, 'all');
+  const secondary = ranking.benchmarks[1];
+  assert.equal(secondary.leaders[0].model.id, deltaNew.id);
+  assert.equal(shownRows(secondary, 1).length, 4);
+  assert.ok(shownRows(secondary, 1).every(({ rank }) => rank === 1));
+  assert.equal(cardRows(ranking)[1].model, 'Delta new + 3 tied');
+});
+
+test('dated Epoch AI scores retain their setting, standard error, data-file label and source freshness', () => {
+  const data = getWhichModelData();
+  const epochRows = data.tasks.flatMap(({ benchmarks }) => benchmarks.flatMap(({ results }) => results))
+    .filter(({ source }) => source === 'Epoch AI');
+  assert.ok(epochRows.length > 0);
+  assert.ok(epochRows.some((row) => Boolean(effortLabel(row.modelVersion))));
+  assert.ok(epochRows.some((row) => typeof row.stderr === 'number' && row.stderr > 0));
+  assert.ok(epochRows.some((row) => row.url.includes('.zip#') && sourceLinkLabel(row) === 'Epoch AI (data file)'));
+  assert.ok(epochRows.some((row) => !row.url.includes('.zip#') && sourceLinkLabel(row) === 'Epoch AI result'));
+  assert.deepEqual(data.sources.map(({ id }) => id), ['epoch-ai', 'duellab']);
+  const stale = getWhichModelData(new Date(Date.now() + 72 * 3_600_000));
+  assert.ok(stale.sources.every(({ stopped }) => stopped));
 });

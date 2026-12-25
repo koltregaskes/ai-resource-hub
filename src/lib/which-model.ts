@@ -28,6 +28,10 @@ export interface RouterResult {
   date: string;
   note: string;
   independent: boolean;
+  /** Exact model version the source tested, including any effort or thinking-budget suffix. */
+  modelVersion?: string;
+  /** One standard error, on the same scale as the score. */
+  stderr?: number;
   /** Set when the result is older than OLD_AFTER_DAYS. */
   old?: boolean;
   /** Verified models released after this result that have no score on this test. */
@@ -87,7 +91,7 @@ export function rankTask(task: RouterTask, filter: ModelFilter) {
       (task.id !== 'value' || (independent && valueModels.has(model.id)))
       && (filter !== 'budget' || meetsBudget(model))
       && (filter !== 'open' || model.open))
-      .sort((a, b) => better(a.score, b.score) || a.model.name.localeCompare(b.model.name));
+      .sort((a, b) => better(a.score, b.score) || b.date.localeCompare(a.date) || a.model.name.localeCompare(b.model.name));
     for (const { model } of eligible) models.add(model.id);
     // Independent runs are ranked. Maker reports rank only when a test has nothing else.
     const anyIndependent = eligible.some(({ independent }) => independent);
@@ -112,7 +116,12 @@ export function rankTask(task: RouterTask, filter: ModelFilter) {
 
 export type TaskRanking = ReturnType<typeof rankTask>;
 export type TestRanking = TaskRanking['benchmarks'][number];
+/** Never cuts through a #1 tie when more models share the top score than the default slice. */
+export const shownRows = ({ ranked, leaders }: TestRanking, position: number) =>
+  ranked.slice(0, Math.max(position === 0 ? 5 : 3, leaders.length));
 export const evidenceTier = (row: RouterResult) => row.independent ? 'Independent Verified' : 'Vendor Reported';
+export const sourceLinkLabel = (row: RouterResult) =>
+  `${row.source} ${row.url.includes('.zip#') ? '(data file)' : 'result'}`;
 export const scoreLabel = (row: RouterResult, benchmark: RouterBenchmark) =>
   `${Number(row.score.toFixed(2))} / ${benchmark.max}`;
 export const blendedLabel = (price: NonNullable<RouterModel['price']>) =>

@@ -1,6 +1,7 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { findVerifiedBenchmarkScoreEvidence, type VerifiedBenchmarkScoreEvidence } from '../../scripts/benchmark-score-evidence';
 import { getAllBenchmarkScores, getBenchmarks, getModels } from '../db/pg-cache';
+import { COLLECTED_BENCHMARK_SOURCES, lastSuccessfulCheck, sourceHasStopped, type BenchmarkFreshnessFile } from './benchmark-freshness';
 import { assessBenchmarkProvenance } from './benchmark-provenance';
 import { isPubliclyVerifiedModel } from './model-verification';
 import { isBlockedSource } from './source-policy';
@@ -119,6 +120,8 @@ export function getWhichModelData(now = new Date()) {
       model: { id: model.id, name: model.name, provider: model.provider_name, open: [true, 1].includes(model.open_source), price: cachedPrice(model, now) },
       score: row.score, source: row.source, url: proof.effectiveSourceUrl,
       date: row.measuredAt, note: row.evidenceNote, independent,
+      ...(row.modelVersion ? { modelVersion: row.modelVersion } : {}),
+      ...(row.stderr != null ? { stderr: row.stderr } : {}),
     });
     results.set(benchmark.id, byModel);
   }
@@ -163,5 +166,15 @@ export function getWhichModelData(now = new Date()) {
 
   const admitted = [...results.values()].flatMap((rows) => [...rows.values()]);
   const latest = admitted.reduce((date, row) => row.date > date ? row.date : date, '');
-  return { tasks, excluded, excludedCount: excluded.reduce((total, row) => total + row.count, 0), latest };
+  const freshnessPath = 'public/data/benchmarks-latest.json';
+  const freshness: BenchmarkFreshnessFile | null = existsSync(freshnessPath)
+    ? JSON.parse(readFileSync(freshnessPath, 'utf8'))
+    : null;
+  const sources = COLLECTED_BENCHMARK_SOURCES.flatMap(({ id, name }) => {
+    const dates = admitted.filter((row) => row.source === name).map((row) => row.date).sort();
+    if (!dates.length) return [];
+    const lastLiveAt = lastSuccessfulCheck(freshness, id);
+    return [{ id, name, lastLiveAt, newest: dates.at(-1)!.slice(0, 10), stopped: sourceHasStopped(lastLiveAt, now, 48) }];
+  });
+  return { tasks, excluded, excludedCount: excluded.reduce((total, row) => total + row.count, 0), latest, sources };
 }

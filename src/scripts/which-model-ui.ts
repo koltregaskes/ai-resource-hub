@@ -4,6 +4,7 @@ import { downloadCardPng } from './download-card-png';
 
 const router = document.getElementById('which-model')!;
 const taskChoices = [...router.querySelectorAll<HTMLInputElement>('input[name="router-task"]')];
+const filterSet = router.querySelector<HTMLFieldSetElement>('.router-filters')!;
 const filterChoices = [...router.querySelectorAll<HTMLInputElement>('input[name="router-filter"]')];
 const choices = [...taskChoices, ...filterChoices];
 const heading = document.getElementById('router-results-title')!;
@@ -14,6 +15,11 @@ const download = router.querySelector<HTMLButtonElement>('#router-export')!;
 const status = document.getElementById('router-export-status')!;
 const filterNote = document.getElementById('router-filter-note')!;
 let exporting = false;
+
+for (const row of router.querySelectorAll<HTMLElement>('[data-router-source]')) {
+  const age = Date.now() - Date.parse(row.dataset.lastLive ?? '');
+  if (!(age <= 48 * 3_600_000)) row.hidden = false;
+}
 
 function selectedPanel() {
   const task = taskChoices.find((choice) => choice.checked)!.value;
@@ -32,6 +38,7 @@ function render(updateUrl: boolean) {
   download.disabled = exporting || rows.length === 0;
   download.hidden = rows.length === 0;
   const empty = template.dataset.empty !== undefined;
+  filterSet.disabled = empty;
   for (const choice of filterChoices) choice.disabled = empty;
   filterNote.hidden = !empty;
   if (updateUrl) {

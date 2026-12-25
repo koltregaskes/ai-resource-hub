@@ -1,7 +1,8 @@
 ---
+import { effortLabel } from '../data/benchmark-freshness';
 import { formatDate } from '../lib/frontier';
 import RunDetails from './WhichModelRunDetails.astro';
-import { blendedLabel, evidenceTier, monthLabel, oldWarning, scoreLabel, type RouterBenchmark, type RouterResult } from '../lib/which-model';
+import { blendedLabel, evidenceTier, monthLabel, oldWarning, scoreLabel, sourceLinkLabel, type RouterBenchmark, type RouterResult } from '../lib/which-model';
 
 interface Props {
   result: RouterResult;
@@ -12,6 +13,8 @@ interface Props {
 
 const { result, benchmark, rank } = Astro.props;
 const { model } = result;
+const setting = effortLabel(result.modelVersion);
+const error = result.stderr != null ? `±${result.stderr.toFixed(1)}` : null;
 ---
 <li class:list={['router-row', { 'router-first': rank === 1 }]}>
   <div class="router-line">
@@ -24,9 +27,11 @@ const { model } = result;
   </div>
   {rank === 1 && result.old && <p class="router-warning">{oldWarning(result)}</p>}
   <p class="router-meta">
-    <a href={result.url}>{result.source} result</a>
+    <a href={result.url}>{sourceLinkLabel(result)}</a>
     <time datetime={result.date}>{formatDate(result.date.slice(0, 10))}</time>
     <span class:list={['router-tier', { 'router-tier-verified': result.independent }]}>{evidenceTier(result)}</span>
+    {error && <span class="router-setting">{error}</span>}
+    {setting && <span class="router-setting">{setting}</span>}
   </p>
   <details class="router-receipts">
     <summary>Run details and price<span class="sr-only"> for {model.name} on {benchmark.name}</span></summary>

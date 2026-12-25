@@ -1,5 +1,5 @@
 ---
-import { heldAbove, heldWarning, PRICE_CEILING, VALUE_MINIMUM_SCORE, type ModelFilter, type RouterTask, type TaskRanking } from '../lib/which-model';
+import { heldAbove, heldWarning, PRICE_CEILING, shownRows, VALUE_MINIMUM_SCORE, type ModelFilter, type RouterTask, type TaskRanking } from '../lib/which-model';
 import Evidence from './WhichModelEvidence.astro';
 
 interface Props {
@@ -52,7 +52,7 @@ const filterNeeds = filter === 'budget' ? 'a cached blended API rate under $5 pe
   {closestMissing && <p class="router-warning">No score on {closest.name}, the closest test to this task, {filter === 'all' ? 'yet' : 'passes this filter'}.</p>}
   <div class="router-tests">
     {withResults.map((test, position) => {
-      const { benchmark, ranked, reported, count } = test;
+      const { benchmark, reported, count } = test;
       const held = limit ? 0 : heldAbove(test);
       return <section class="router-test" aria-label={benchmark.name}>
         <h3>{benchmark.name}</h3>
@@ -60,7 +60,7 @@ const filterNeeds = filter === 'budget' ? 'a cached blended API rate under $5 pe
         <p class="router-about">{count === 1 ? 'Only one eligible result.' : `Ranked among ${count - reported.length} ${pool}.`}</p>
         {held > 0 && <p class="router-warning">{heldWarning(held)} We leave {held === 1 ? 'it' : 'them'} out until checked with the maker.</p>}
         <ol class="router-ranked" data-benchmark={benchmark.id}>
-          {ranked.slice(0, position === 0 ? 5 : 3).map(({ result, rank }) => <Evidence {benchmark} {result} {rank} />)}
+          {shownRows(test, position).map(({ result, rank }) => <Evidence {benchmark} {result} {rank} />)}
         </ol>
         {reported.length > 0 && <details class="router-receipts">
           <summary>Maker reports, not ranked ({reported.length})<span class="sr-only"> for {benchmark.name}</span></summary>

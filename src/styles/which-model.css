@@ -1,4 +1,5 @@
 /* Compact by design: the first screen has to reach the first ranked result and its age. */
+#which-model [hidden] { display: none !important; }
 #which-model .frontier-intro { margin-bottom: 1rem; }
 #which-model h1 { font-size: clamp(2.2rem, 4vw, 3.2rem); margin: .2rem 0; }
 #which-model .frontier-intro > div:first-child > p:last-child { max-width: none; font-size: 1rem; }
@@ -9,11 +10,9 @@
 #which-model .frontier-toggle label { border-radius: 999px; padding-inline: .85rem; }
 .router-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem; margin-top: .7rem; }
 .router-filters legend { margin-bottom: .35rem; font-size: .85rem; font-weight: 700; }
-.router-filters:disabled label { opacity: .5; cursor: default; }
+#which-model .router-filters:is(:disabled, :has(:disabled)) label { opacity: .45; cursor: not-allowed; border-color: var(--front-line); background: transparent; }
 #which-model #router-filter-note { margin: 0; align-self: center; font-size: .85rem; }
-#which-model #router-filter-note[hidden] { display: none; }
 #which-model .router-export { margin-top: 1rem; background: var(--front-accent); border-color: var(--front-accent); color: #21140d; font-weight: 750; }
-#which-model .router-export[hidden] { display: none; }
 #router-export-status:empty { display: none; }
 #which-model .router-coverage { color: var(--front-accent); font-size: .85rem; }
 #router-results p { font-size: .87rem; }
@@ -28,19 +27,21 @@
 .router-ranked { display: grid; margin-top: .5rem; }
 .router-row { padding: .55rem 0; border-top: 1px solid var(--front-line); }
 .router-line { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; }
-#router-results .router-name { margin: 0; min-width: 0; color: var(--front-ink); font-size: .95rem; }
+#router-results .router-name { margin: 0; min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .4rem; color: var(--front-ink); font-size: .95rem; }
 .router-first .router-name strong { font-size: 1.15rem; }
-.router-position { color: var(--front-accent); font: 700 .8rem var(--font-mono); margin-right: .4rem; }
+.router-position { color: var(--front-accent); font: 700 .8rem var(--font-mono); }
 .router-score { flex: none; color: var(--front-accent); font: 700 .95rem var(--font-mono); }
 .router-first .router-score { font-size: 1.2rem; }
-.router-old { display: inline-block; margin-left: .45rem; padding: 0 .4rem; border: 1px solid #ffd479; border-radius: 5px; color: #ffd479; font-size: .75rem; font-weight: 700; white-space: nowrap; }
+.router-old { display: inline-block; padding: 0 .4rem; border: 1px solid #ffd479; border-radius: 5px; color: #ffd479; font-size: .75rem; font-weight: 700; white-space: nowrap; }
 #which-model .router-warning { margin-top: .3rem; padding-left: .55rem; border-left: 3px solid #ffd479; color: #ffd479; }
 #router-results .router-meta { margin-top: .2rem; display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .55rem; }
 .router-tier { display: inline-block; padding: 0 .35rem; border: 1px solid #947d94; border-radius: 5px; color: #efc8ed; font-size: .72rem; font-weight: 700; }
 .router-tier-verified { color: #aee8c7; border-color: #668c76; }
+.router-setting { font: .76rem var(--font-mono); color: var(--front-muted); white-space: nowrap; }
 .router-receipts { margin-top: .25rem; font-size: .84rem; }
 .router-variant code { color: var(--front-ink); font: .82rem var(--font-mono); }
-#which-model .router-note { font-size: .8rem; }
+#which-model .router-note, #which-model .router-sources { font-size: .8rem; }
+.router-sources strong { color: var(--front-ink); }
 .router-empty h4 { margin-top: 1rem; }
 .router-homes { margin: .4rem 0 .6rem; }
 .router-homes li { padding: .45rem 0; border-bottom: 1px solid var(--front-line); }

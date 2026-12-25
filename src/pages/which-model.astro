@@ -8,7 +8,7 @@ import { cardRows } from '../lib/which-model-card';
 import '../styles/frontier.css';
 import '../styles/which-model.css';
 
-const { tasks, excluded, excludedCount, latest } = getWhichModelData();
+const { tasks, excluded, excludedCount, latest, sources } = getWhichModelData();
 const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
 const panels = tasks.flatMap((task) => modelFilters.map((filter) => ({
   task, filter, ranking: rankTask(task, filter.id),
@@ -48,7 +48,7 @@ function coverageLabel(task: typeof initial.task, ranking: typeof initial.rankin
         ))}
       </fieldset>
       <div class="router-controls">
-        <fieldset class="frontier-toggle router-filters">
+        <fieldset class="frontier-toggle router-filters" disabled={!allCounts.get(initial.task.id)}>
           <legend>Budget / Open-Weight Filter</legend>
           {modelFilters.map(({ id, label }, i) => (
             <label><input type="radio" name="router-filter" value={id} checked={i === 0} disabled />{label}</label>
@@ -67,6 +67,11 @@ function coverageLabel(task: typeof initial.task, ranking: typeof initial.rankin
           {coverageLabel(initial.task, initial.ranking)}
         </p>
       </div>
+      {sources.map((source) => (
+        <p class="router-warning router-source-stopped" data-router-source data-last-live={source.lastLiveAt ?? ''} hidden={!source.stopped}>
+          Updates from {source.name} have stopped. These are the last scores we received, so check each test date.
+        </p>
+      ))}
       <div id="router-results"><Results ranking={initial.ranking} task={initial.task} filter={initial.filter.id} allCount={allCounts.get(initial.task.id)!} nearestName={nameOf(initial.task.nearest?.id)} /></div>
       <button class="router-export" id="router-export" type="button" disabled>Export 1600×900 Share Card (PNG)</button>
       <p id="router-export-status" role="status"></p>
@@ -74,7 +79,17 @@ function coverageLabel(task: typeof initial.task, ranking: typeof initial.rankin
         <summary>How the ranking and price work</summary>
         <p>Each test is ranked on its own, because scores from different tests do not compare. Tests are listed with the closest to the task first. Only models the Hub has verified with their maker are ranked, and we say when an unverified model scores higher.</p>
         <p>We keep one result per model and test, preferring a licensed independent run, then the newest within that evidence tier. Independent runs are ranked; maker reports are listed apart unless a test has nothing else. A result more than {OLD_AFTER_DAYS} days old is marked old. Run setups and prompts differ, so follow each result link.</p>
-        <p>The Hub selects scores from cached results. Independent sources include <a href="https://epoch.ai/benchmarks/use-this-data">Epoch AI Capabilities &amp; benchmarking</a> and <a href="https://benchmarks.duellab.org/methodology">DuelLab GameBench 2</a>, both credited under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+        <p>The Hub selects scores from cached results. Independent sources include <a href="https://epoch.ai/benchmarks/use-this-data">Epoch AI Capabilities &amp; benchmarking</a> and <a href="https://benchmarks.duellab.org/methodology">DuelLab GameBench 2</a>, both credited under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Where Epoch tested a model at more than one effort setting or thinking budget, we show the highest score and its setting; ± is one standard error, and the date is the day that run started.</p>
+        {sources.length > 0 && <p class="router-sources">
+          {sources.map((source, index) => <>
+            {index > 0 && ' · '}
+            <strong>{source.name}</strong>:{' '}
+            {source.lastLiveAt
+              ? <>last read successfully <time datetime={source.lastLiveAt}>{formatDate(source.lastLiveAt.slice(0, 10))}</time></>
+              : 'no successful read recorded'}
+            {' '}(newest test <time datetime={source.newest}>{formatDate(source.newest)}</time>)
+          </>)}
+        </p>}
         <p>Blended USD per million tokens uses 80% input and 20% output at the cached API rates shown. The result can vary by host, token mix and pricing tier. Open weights describe model availability. Running or hosting those weights can still cost money.</p>
       </details>
     </section>
