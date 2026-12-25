@@ -201,10 +201,14 @@ function findAllNodes(node: DomNode, predicate: (n: DomNode) => boolean, out: Do
   return out;
 }
 
+function containsNode(root: DomNode, target: DomNode): boolean {
+  return Boolean(findNode(root, current => current === target));
+}
+
 function requireSection(node: DomNode, key: string, value = '', context = ''): DomNode {
-  const found = findNode(node, current => attr(current, key) === value);
-  assert.ok(found, `${context ? context + ': ' : ''}missing [${key}="${value}"]`);
-  return found;
+  const matches = findAllNodes(node, current => attr(current, key) === value);
+  assert.equal(matches.length, 1, `${context ? context + ': ' : ''}expected exactly one [${key}="${value}"], found ${matches.length}`);
+  return matches[0];
 }
 
 function escapeRegExp(value: string): string {
@@ -216,6 +220,32 @@ function containsEntityToken(haystack: string, token: string): boolean {
   if (!trimmed) return false;
   const pattern = escapeRegExp(trimmed).replace(/\s+/g, '\\s+');
   return new RegExp(`(?<![a-z0-9.-])${pattern}(?![a-z0-9.-])`, 'i').test(haystack);
+}
+
+function expectedFieldLabel(row: ModelFieldReview, key: string): string {
+  const labels: Record<string, string> = {
+    name: 'Model name',
+    providerId: 'Provider',
+    apiId: 'API model ID',
+    released: 'Release date',
+    knowledgeCutoff: 'Knowledge cutoff',
+    contextWindow: row.pageOnly ? 'API context window (tokens)' : 'Context window (tokens)',
+    maxInput: 'Maximum input (tokens)',
+    maxOutput: 'Maximum output (tokens)',
+    modality: 'Modalities',
+    openSource: 'Open weights',
+    apiAvailable: 'API available',
+    status: 'Vendor lifecycle status',
+    category: 'Category',
+    inputPrice: 'Input',
+    outputPrice: 'Output',
+    cachedInputPrice: 'Cached input',
+    cacheWritePrice: 'Cache write',
+    currency: 'Published currency',
+    pricingUnit: 'Price unit',
+    pricingConditions: 'Pricing and deployment scope',
+  };
+  return labels[key] ?? key;
 }
 
 function expectedFieldDisplay(row: ModelFieldReview, key: string, value: FieldEvidence['value']): string {
@@ -241,12 +271,29 @@ function matchesGroupSource(field: FieldEvidence, groupSource: FieldEvidence): b
     && field.verification === groupSource.verification;
 }
 
-function assertDomEvidence(container: DomNode, evidence: { sourceUrl: string; checkedAt: string }, context: string) {
-  const link = findNode(container, n => n.tagName === 'a' && attr(n, 'href') === evidence.sourceUrl);
-  assert.ok(link, `${context}: missing <a href="${evidence.sourceUrl}">`);
-  const timeEl = findNode(container, n => n.tagName === 'time' && attr(n, 'datetime') === evidence.checkedAt);
-  assert.ok(timeEl, `${context}: missing <time datetime="${evidence.checkedAt}">`);
-  assert.equal(normalizedText(timeEl), evidence.checkedAt, `${context}: <time> text mismatch`);
+function assertUniqueDomEvidence(
+  container: DomNode,
+  evidence: { sourceUrl: string; checkedAt: string },
+  expectedLinkText: string,
+  expectedContainerText: string,
+  context: string,
+) {
+  assert.deepEqual(
+    elementChildren(container).map(child => child.tagName),
+    ['a', 'time'],
+    `${context}: evidence container must hold exactly [<a>, <time>]`,
+  );
+  const links = findAllNodes(container, n => n.tagName === 'a');
+  assert.equal(links.length, 1, `${context}: expected exactly one <a> link, found ${links.length}`);
+  assert.equal(attr(links[0], 'href'), evidence.sourceUrl, `${context}: <a href> mismatch`);
+  assert.equal(normalizedText(links[0]), expectedLinkText, `${context}: <a> visible label mismatch`);
+
+  const times = findAllNodes(container, n => n.tagName === 'time');
+  assert.equal(times.length, 1, `${context}: expected exactly one <time> element, found ${times.length}`);
+  assert.equal(attr(times[0], 'datetime'), evidence.checkedAt, `${context}: <time datetime> mismatch`);
+  assert.equal(normalizedText(times[0]), evidence.checkedAt, `${context}: <time> text mismatch`);
+
+  assert.equal(normalizedText(container), expectedContainerText, `${context}: evidence container text mismatch`);
 }
 
 function validateBuiltModelPageDom(row: ModelFieldReview, html: string) {
@@ -254,6 +301,112 @@ function validateBuiltModelPageDom(row: ModelFieldReview, html: string) {
   const specSource = row.fields.name;
   const pricingEntries = Object.entries(row.fields).filter(([key]) => PRICING_FIELDS.has(key));
   const priceSource = pricingEntries.find(([key]) => key === 'inputPrice')?.[1] ?? pricingEntries[0]?.[1];
+
+  if (row.fields.name.verification === 'verified') {
+    const h1Nodes = findAllNodes(page, n => n.tagName === 'h1');
+    assert.equal(h1Nodes.length, 1, `${row.id}: expected exactly one <h1>`);
+    assert.equal(normalizedText(h1Nodes[0]), String(row.fields.name.value), `${row.id}: <h1> title mismatch`);
+  }
+
+  // Enclosing Specifications section and unique bound group evidence [data-spec-source].
+  const specSection = requireSection(page, 'aria-labelledby', 'model-specifications', `${row.id} Specifications section`);
+  const specHeading = requireSection(specSection, 'id', 'model-specifications', `${row.id} Specifications heading`);
+  assert.equal(normalizedText(specHeading), 'Specifications', `${row.id}: Specifications heading mismatch`);
+  const specEntries = Object.entries(row.fields).filter(([key]) => !PRICING_FIELDS.has(key));
+  const ratePricingEntries = pricingEntries.filter(([key]) => RATE_FIELDS.has(key));
+  const metaPricingEntries = pricingEntries.filter(([key]) => !RATE_FIELDS.has(key));
+
+  assert.deepEqual(
+    elementChildren(specSection).map(child => child.tagName),
+    ['h2', 'dl', 'p'],
+    `${row.id}: Specifications section must contain only [<h2>, <dl>, <p data-spec-source>]`,
+  );
+  const specDls = elementChildren(specSection).filter(child => child.tagName === 'dl');
+  assert.equal(specDls.length, 1, `${row.id}: expected exactly one <dl> inside Specifications section`);
+  const specDl = specDls[0];
+  assert.deepEqual(
+    elementChildren(specDl).map(child => attr(child, 'data-model-field')),
+    specEntries.map(([key]) => key),
+    `${row.id}: Specifications <dl> rows must match review specification fields 1-for-1 in order without untagged rows`,
+  );
+
+  const allSpecSources = findAllNodes(page, n => hasAttr(n, 'data-spec-source'));
+  assert.equal(allSpecSources.length, 1, `${row.id}: expected exactly one [data-spec-source] on page`);
+  assert.ok(
+    elementChildren(specSection).includes(allSpecSources[0]),
+    `${row.id}: [data-spec-source] must be a direct child of <section aria-labelledby="model-specifications">`,
+  );
+  assertUniqueDomEvidence(
+    allSpecSources[0],
+    specSource,
+    'Vendor source for specifications unless cited individually',
+    `Vendor source for specifications unless cited individually (checked ${specSource.checkedAt})`,
+    `${row.id} [data-spec-source]`,
+  );
+
+  // Enclosing Pricing section and unique bound group evidence [data-pricing-source].
+  let pricingSection: DomNode | undefined;
+  let pricingTbody: DomNode | undefined;
+  let pricingDl: DomNode | undefined;
+  if (priceSource) {
+    pricingSection = requireSection(page, 'aria-labelledby', 'model-pricing', `${row.id} Pricing section`);
+    const pricingHeading = requireSection(pricingSection, 'id', 'model-pricing', `${row.id} Pricing heading`);
+    assert.equal(normalizedText(pricingHeading), 'Pricing', `${row.id}: Pricing heading mismatch`);
+
+    const pricingTables = elementChildren(pricingSection).filter(child => child.tagName === 'table');
+    assert.equal(pricingTables.length, 1, `${row.id}: expected exactly one <table> inside Pricing section`);
+    const theadHeaders = findAllNodes(pricingTables[0], n => n.tagName === 'thead')
+      .flatMap(thead => findAllNodes(thead, n => n.tagName === 'th'))
+      .map(normalizedText);
+    assert.deepEqual(theadHeaders, ['Charge', 'Published rate'], `${row.id}: Pricing table header mismatch`);
+    assert.deepEqual(
+      elementChildren(pricingSection).map(child => child.tagName),
+      row.pricingEffective ? ['h2', 'table', 'dl', 'p', 'p'] : ['h2', 'table', 'dl', 'p'],
+      `${row.id}: Pricing section must contain only expected structural children without stray elements`,
+    );
+    const tbodies = elementChildren(pricingTables[0]).filter(child => child.tagName === 'tbody');
+    assert.equal(tbodies.length, 1, `${row.id}: expected exactly one <tbody> inside Pricing table`);
+    pricingTbody = tbodies[0];
+    assert.deepEqual(
+      elementChildren(pricingTbody).map(child => attr(child, 'data-model-field')),
+      ratePricingEntries.map(([key]) => key),
+      `${row.id}: Pricing <tbody> rows must match review rate fields 1-for-1 in order without untagged rows`,
+    );
+
+    const dls = elementChildren(pricingSection).filter(child => child.tagName === 'dl');
+    assert.equal(dls.length, 1, `${row.id}: expected exactly one <dl> inside Pricing section`);
+    pricingDl = dls[0];
+    assert.deepEqual(
+      elementChildren(pricingDl).map(child => attr(child, 'data-model-field')),
+      metaPricingEntries.map(([key]) => key),
+      `${row.id}: Pricing <dl> rows must match review pricing metadata fields 1-for-1 in order without untagged rows`,
+    );
+
+    const allPricingSources = findAllNodes(page, n => hasAttr(n, 'data-pricing-source'));
+    assert.equal(allPricingSources.length, 1, `${row.id}: expected exactly one [data-pricing-source] on page`);
+    assert.ok(
+      elementChildren(pricingSection).includes(allPricingSources[0]),
+      `${row.id}: [data-pricing-source] must be a direct child of <section aria-labelledby="model-pricing">`,
+    );
+    assertUniqueDomEvidence(
+      allPricingSources[0],
+      priceSource,
+      'Vendor source for pricing unless cited individually',
+      `Vendor source for pricing unless cited individually (checked ${priceSource.checkedAt})`,
+      `${row.id} [data-pricing-source]`,
+    );
+  } else {
+    assert.equal(
+      findAllNodes(page, n => attr(n, 'aria-labelledby') === 'model-pricing').length,
+      0,
+      `${row.id}: unexpected Pricing section when model has no pricing fields`,
+    );
+    assert.equal(
+      findAllNodes(page, n => hasAttr(n, 'data-pricing-source')).length,
+      0,
+      `${row.id}: unexpected [data-pricing-source] when model has no pricing fields`,
+    );
+  }
 
   const allFieldNodes = findAllNodes(page, n => hasAttr(n, 'data-model-field'));
   assert.deepEqual(
@@ -272,13 +425,33 @@ function validateBuiltModelPageDom(row: ModelFieldReview, html: string) {
 
     const entryCells = elementChildren(entry);
     assert.equal(entryCells.length, 2, `${ctx}: expected exactly label and value elements`);
-    const [, valueCell] = entryCells;
-    assert.ok(valueCell.tagName === 'dd' || valueCell.tagName === 'td', `${ctx}: missing dd/td value container`);
-    assert.equal(directText(valueCell), '', `${ctx}: unexpected direct text outside [data-model-value] in value cell`);
+    const [labelCell, valueCell] = entryCells;
 
     const isPricing = PRICING_FIELDS.has(key);
+    const isRate = RATE_FIELDS.has(key);
+    if (!isPricing) {
+      assert.ok(elementChildren(specDl).includes(entry), `${ctx}: specification row must reside inside Specifications <dl>`);
+      assert.equal(entry.tagName, 'div', `${ctx}: specification row must be a <div>`);
+      assert.equal(labelCell.tagName, 'dt', `${ctx}: specification label must be a <dt>`);
+      assert.equal(valueCell.tagName, 'dd', `${ctx}: specification value must be a <dd>`);
+    } else if (isRate) {
+      assert.ok(pricingTbody && elementChildren(pricingTbody).includes(entry), `${ctx}: rate row must reside inside Pricing <tbody>`);
+      assert.equal(entry.tagName, 'tr', `${ctx}: rate row must be a <tr>`);
+      assert.equal(labelCell.tagName, 'th', `${ctx}: rate label must be a <th>`);
+      assert.equal(attr(labelCell, 'scope'), 'row', `${ctx}: rate <th> must carry scope="row"`);
+      assert.equal(valueCell.tagName, 'td', `${ctx}: rate value must be a <td>`);
+    } else {
+      assert.ok(pricingDl && elementChildren(pricingDl).includes(entry), `${ctx}: pricing metadata row must reside inside Pricing <dl>`);
+      assert.equal(entry.tagName, 'div', `${ctx}: pricing metadata row must be a <div>`);
+      assert.equal(labelCell.tagName, 'dt', `${ctx}: pricing metadata label must be a <dt>`);
+      assert.equal(valueCell.tagName, 'dd', `${ctx}: pricing metadata value must be a <dd>`);
+    }
+
+    assert.equal(elementChildren(labelCell).length, 0, `${ctx}: nested elements inside label are forbidden`);
+    assert.equal(normalizedText(labelCell), expectedFieldLabel(row, key), `${ctx}: visible label mismatch`);
+    assert.equal(directText(valueCell), '', `${ctx}: unexpected direct text outside [data-model-value] in value cell`);
+
     const groupSource = isPricing ? priceSource! : specSource;
-    const groupAttr = isPricing ? 'data-pricing-source' : 'data-spec-source';
     const hasSnapshotStatus = key === 'apiId' && Boolean(row.snapshotStatus);
     const hasReason = Boolean(field.reason);
     const hasInlineSource = !matchesGroupSource(field, groupSource);
@@ -324,30 +497,163 @@ function validateBuiltModelPageDom(row: ModelFieldReview, html: string) {
     let cursor = 1;
     if (hasSnapshotStatus) {
       const snapshotEl = valueChildren[cursor++];
+      assert.equal(elementChildren(snapshotEl).length, 0, `${ctx}: nested element inside [data-model-snapshot-status] is forbidden`);
       assert.equal(normalizedText(snapshotEl), `Snapshot guarantee: ${row.snapshotStatus}`, `${ctx}: snapshot status mismatch`);
     }
     if (hasReason) {
       const reasonEl = valueChildren[cursor++];
+      assert.equal(elementChildren(reasonEl).length, 0, `${ctx}: nested element inside [data-model-reason] is forbidden`);
       assert.equal(normalizedText(reasonEl), field.reason!.replace(/\s+/g, ' ').trim(), `${ctx}: rendered reason mismatch`);
     }
     if (hasInlineSource) {
       const inlineSourceEl = valueChildren[cursor++];
-      assertDomEvidence(inlineSourceEl, field, `${ctx} inline source`);
-      assert.equal(
-        normalizedText(inlineSourceEl),
+      assertUniqueDomEvidence(
+        inlineSourceEl,
+        field,
+        'Vendor page',
         `Vendor page (checked ${field.checkedAt})`,
-        `${ctx} inline source: unexpected text content`,
+        `${ctx} inline source`,
       );
     } else {
-      assertDomEvidence(requireSection(page, groupAttr, '', ctx), field, `${ctx} section source`);
+      assert.equal(findAllNodes(entry, n => n.tagName === 'a').length, 0, `${ctx}: unexpected inline <a> when inheriting section evidence`);
+      assert.equal(findAllNodes(entry, n => n.tagName === 'time').length, 0, `${ctx}: unexpected inline <time> when inheriting section evidence`);
+      assert.ok(
+        containsNode(isPricing ? pricingSection! : specSection, entry),
+        `${ctx}: field row must reside inside its group evidence section`,
+      );
     }
   }
 
-  for (const item of row.availability ?? []) {
-    const surfaceNode = requireSection(page, 'data-model-surface', item.surface, `${row.id} availability`);
-    assert.ok(fullText(surfaceNode).includes(item.value), `${row.id} availability ${item.surface}: missing value`);
-    assertDomEvidence(surfaceNode, item, `${row.id} availability ${item.surface}`);
+  // Pricing effective notice binding.
+  const pricingEffectiveNodes = findAllNodes(page, n => hasAttr(n, 'data-pricing-effective'));
+  if (row.pricingEffective) {
+    assert.equal(pricingEffectiveNodes.length, 1, `${row.id}: expected exactly one [data-pricing-effective]`);
+    assert.ok(pricingSection && elementChildren(pricingSection).includes(pricingEffectiveNodes[0]), `${row.id}: [data-pricing-effective] must reside inside Pricing section`);
+    const peChildren = elementChildren(pricingEffectiveNodes[0]);
+    assert.deepEqual(peChildren.map(c => c.tagName), ['time', 'a'], `${row.id} [data-pricing-effective]: expected [<time>, <a>]`);
+    assert.equal(attr(peChildren[0], 'datetime'), row.pricingEffective.date, `${row.id} [data-pricing-effective]: <time datetime> mismatch`);
+    assert.equal(normalizedText(peChildren[0]), row.pricingEffective.date, `${row.id} [data-pricing-effective]: <time> text mismatch`);
+    assert.equal(attr(peChildren[1], 'href'), row.pricingEffective.sourceUrl, `${row.id} [data-pricing-effective]: <a href> mismatch`);
+  } else {
+    assert.equal(pricingEffectiveNodes.length, 0, `${row.id}: unexpected [data-pricing-effective]`);
   }
+
+  // Availability section, surface labels, exact values, qualifiers, and unique evidence binding.
+  const availabilitySections = findAllNodes(page, n => attr(n, 'aria-labelledby') === 'model-availability');
+  const allSurfaceNodes = findAllNodes(page, n => hasAttr(n, 'data-model-surface'));
+  if (row.availability && row.availability.length > 0) {
+    assert.equal(availabilitySections.length, 1, `${row.id}: expected exactly one Availability section`);
+    const availabilitySection = availabilitySections[0];
+    const availabilityHeading = requireSection(availabilitySection, 'id', 'model-availability', `${row.id} Availability heading`);
+    assert.equal(normalizedText(availabilityHeading), 'Availability', `${row.id}: Availability heading mismatch`);
+    assert.deepEqual(
+      elementChildren(availabilitySection).map(child => child.tagName),
+      ['h2', 'dl'],
+      `${row.id}: Availability section must contain only [<h2>, <dl>]`,
+    );
+    const availDls = elementChildren(availabilitySection).filter(child => child.tagName === 'dl');
+    assert.equal(availDls.length, 1, `${row.id}: expected exactly one <dl> in Availability section`);
+    const sectionSurfaceNodes = elementChildren(availDls[0]);
+    assert.equal(allSurfaceNodes.length, row.availability.length, `${row.id}: [data-model-surface] count mismatch`);
+    assert.deepEqual(sectionSurfaceNodes, allSurfaceNodes, `${row.id}: all [data-model-surface] entries must be direct children of Availability <dl>`);
+
+    for (const [idx, item] of row.availability.entries()) {
+      const surfaceCtx = `${row.id} availability[${idx}] (${item.surface})`;
+      const surfaceNode = sectionSurfaceNodes[idx];
+      assert.equal(attr(surfaceNode, 'data-model-surface'), item.surface, `${surfaceCtx}: data-model-surface mismatch`);
+      const surfaceCells = elementChildren(surfaceNode);
+      assert.equal(surfaceCells.length, 2, `${surfaceCtx}: expected [<dt>, <dd>]`);
+      const [surfaceDt, surfaceDd] = surfaceCells;
+      assert.equal(surfaceDt.tagName, 'dt', `${surfaceCtx}: label must be <dt>`);
+      assert.equal(elementChildren(surfaceDt).length, 0, `${surfaceCtx}: nested elements in <dt> forbidden`);
+      assert.equal(normalizedText(surfaceDt), item.surface, `${surfaceCtx}: visible surface label mismatch`);
+      assert.equal(surfaceDd.tagName, 'dd', `${surfaceCtx}: value container must be <dd>`);
+
+      const qualifiers = item.qualifiers ?? [];
+      const ddChildren = elementChildren(surfaceDd);
+      assert.deepEqual(
+        ddChildren.map(c => c.tagName),
+        qualifiers.length > 0 ? ['a', 'time', 'ul'] : ['a', 'time'],
+        `${surfaceCtx}: unexpected child elements inside <dd>`,
+      );
+      assert.equal(attr(ddChildren[0], 'href'), item.sourceUrl, `${surfaceCtx}: <a href> mismatch`);
+      assert.equal(normalizedText(ddChildren[0]), 'Source', `${surfaceCtx}: <a> label mismatch`);
+      assert.equal(attr(ddChildren[1], 'datetime'), item.checkedAt, `${surfaceCtx}: <time datetime> mismatch`);
+      assert.equal(normalizedText(ddChildren[1]), item.checkedAt, `${surfaceCtx}: <time> text mismatch`);
+
+      const headlineDdText = normalizedText({
+        childNodes: (surfaceDd.childNodes ?? []).filter(child => child.tagName !== 'ul'),
+      });
+      assert.equal(
+        headlineDdText,
+        `${item.value.replace(/\s+/g, ' ').trim()} Source (checked ${item.checkedAt})`,
+        `${surfaceCtx}: rendered availability text mismatch`,
+      );
+
+      if (qualifiers.length > 0) {
+        const qualifierLis = elementChildren(ddChildren[2]);
+        assert.equal(qualifierLis.length, qualifiers.length, `${surfaceCtx}: qualifier count mismatch`);
+        for (const [qIdx, q] of qualifiers.entries()) {
+          const li = qualifierLis[qIdx];
+          assert.ok(hasAttr(li, 'data-surface-qualifier'), `${surfaceCtx} qualifier[${qIdx}]: missing [data-surface-qualifier]`);
+          assertUniqueDomEvidence(
+            li,
+            q,
+            'Source',
+            `${q.text.replace(/\s+/g, ' ').trim()} Source (checked ${q.checkedAt})`,
+            `${surfaceCtx} qualifier[${qIdx}]`,
+          );
+        }
+      }
+    }
+  } else {
+    assert.equal(availabilitySections.length, 0, `${row.id}: unexpected Availability section`);
+    assert.equal(allSurfaceNodes.length, 0, `${row.id}: unexpected [data-model-surface]`);
+  }
+
+  // Successor, independentResults, and vendor claims unique evidence binding.
+  const successorNodes = findAllNodes(page, n => hasAttr(n, 'data-model-successor'));
+  if (row.successor) {
+    assert.equal(successorNodes.length, 1, `${row.id}: expected exactly one [data-model-successor]`);
+    const succChildren = elementChildren(successorNodes[0]);
+    assert.deepEqual(succChildren.map(c => c.tagName), ['a', 'a', 'time'], `${row.id} [data-model-successor]: expected [<a>, <a>, <time>]`);
+    assert.ok((attr(succChildren[0], 'href') ?? '').endsWith(`/models/${row.successor.id}/`), `${row.id} [data-model-successor]: model link mismatch`);
+    assert.equal(normalizedText(succChildren[0]), row.successor.name, `${row.id} [data-model-successor]: model name mismatch`);
+    assert.equal(attr(succChildren[1], 'href'), row.successor.sourceUrl, `${row.id} [data-model-successor]: vendor link mismatch`);
+    assert.equal(attr(succChildren[2], 'datetime'), row.successor.checkedAt, `${row.id} [data-model-successor]: <time> mismatch`);
+  } else {
+    assert.equal(successorNodes.length, 0, `${row.id}: unexpected [data-model-successor]`);
+  }
+
+  const independentNodes = findAllNodes(page, n => hasAttr(n, 'data-independent-results'));
+  if (row.independentResults) {
+    assert.equal(independentNodes.length, 1, `${row.id}: expected exactly one [data-independent-results]`);
+    assertUniqueDomEvidence(
+      independentNodes[0],
+      row.independentResults,
+      'See Artificial Analysis',
+      `Independent results: See Artificial Analysis (checked ${row.independentResults.checkedAt}).`,
+      `${row.id} [data-independent-results]`,
+    );
+  } else {
+    assert.equal(independentNodes.length, 0, `${row.id}: unexpected [data-independent-results]`);
+  }
+
+  const claimNodes = findAllNodes(page, n => hasAttr(n, 'data-vendor-claim'));
+  assert.equal(claimNodes.length, row.claims?.length ?? 0, `${row.id}: [data-vendor-claim] count mismatch`);
+  for (const [idx, claim] of (row.claims ?? []).entries()) {
+    const claimNode = claimNodes[idx];
+    const claimLinks = findAllNodes(claimNode, n => n.tagName === 'a');
+    assert.equal(claimLinks.length, 1, `${row.id} claim[${idx}]: expected exactly one <a>`);
+    assert.equal(attr(claimLinks[0], 'href'), claim.sourceUrl, `${row.id} claim[${idx}]: <a href> mismatch`);
+    assert.equal(normalizedText(claimLinks[0]), 'Source', `${row.id} claim[${idx}]: <a> label mismatch`);
+    const claimTimes = findAllNodes(claimNode, n => n.tagName === 'time');
+    assert.equal(claimTimes.length, 2, `${row.id} claim[${idx}]: expected reported and checked <time> elements`);
+    assert.equal(attr(claimTimes[0], 'datetime'), claim.reportedAt, `${row.id} claim[${idx}]: reportedAt mismatch`);
+    assert.equal(attr(claimTimes[1], 'datetime'), claim.checkedAt, `${row.id} claim[${idx}]: checkedAt mismatch`);
+    assert.ok(normalizedText(claimNode).includes(claim.text.replace(/\s+/g, ' ').trim()), `${row.id} claim[${idx}]: text mismatch`);
+  }
+
   assert.ok(!html.includes('"@type":"Offer"'), `${row.id} must not emit an unsupported price offer`);
 }
 
@@ -513,10 +819,65 @@ function validatePriceSnapshotChronology(
   assert.ok(snapshotMs <= nowMs, `/model-prices/ snapshot ${snapshotAttr} is in the future relative to ${new Date(nowMs).toISOString()}`);
 }
 
-const HUB_614_EXPECTED_MATRIX = [
+function extractMonetaryAndMultiplierTokens(text: string): string[] {
+  return Array.from(text.matchAll(/\$\d+(?:,\d{3})*(?:\.\d+)?|\b\d+(?:\.\d+)?(?:x|×)(?![a-z0-9])/gi), m => m[0]);
+}
+
+type ExpectedAvailabilityEntry = {
+  surface: string;
+  value: string;
+  sourceUrl: string;
+};
+
+type ExpectedLedgerEntry = {
+  id: string;
+  provider: string;
+  product: string;
+  modelId: string;
+  variant: string;
+  notes: string;
+  notesMonetaryTokens: readonly string[];
+};
+
+type Hub614ExpectedRecord = {
+  id: (typeof hub614DecemberIds)[number];
+  pageOnly: boolean;
+  summary: string;
+  name: string;
+  providerId: string;
+  apiId: string;
+  released: string;
+  releaseUrl: string;
+  specUrl: string;
+  cutoffUrl?: string;
+  openSourceUrl: string;
+  priceUrl: string;
+  conditionsUrl: string;
+  knowledgeCutoff?: string;
+  contextWindow: number | null;
+  maxOutput: number | null;
+  modality: string;
+  openSource: boolean | null;
+  apiAvailable: boolean;
+  status: string;
+  category: string;
+  inputPrice: number;
+  outputPrice: number;
+  cachedInputPrice: number;
+  cacheWritePrice?: number;
+  pricingConditions: string | null;
+  pricingConditionsMonetaryTokens: readonly string[];
+  reasons: Readonly<Record<string, string>>;
+  reasonMonetaryTokens: Readonly<Record<string, readonly string[]>>;
+  availability?: ReadonlyArray<ExpectedAvailabilityEntry>;
+  ledger: ExpectedLedgerEntry | null;
+};
+
+const HUB_614_EXPECTED_MATRIX: ReadonlyArray<Hub614ExpectedRecord> = [
   {
     id: 'claude-opus-5.6',
     pageOnly: true,
+    summary: "Anthropic's Claude Opus 5.6 handles long-running agentic coding, analysis, visual reasoning and design tasks across text and image inputs.",
     name: 'Claude Opus 5.6',
     providerId: 'anthropic',
     apiId: 'claude-opus-5-6',
@@ -529,12 +890,9 @@ const HUB_614_EXPECTED_MATRIX = [
     conditionsUrl: 'https://platform.claude.com/docs/en/about-claude/pricing',
     knowledgeCutoff: '2026-10',
     contextWindow: null,
-    contextWindowReason: /1M tokens.*exact integer/i,
     maxOutput: null,
-    maxOutputReason: /128K tokens.*exact integer/i,
     modality: 'text,vision',
     openSource: null,
-    openSourceReason: /no open-weight licence/i,
     apiAvailable: true,
     status: 'active',
     category: 'llm',
@@ -542,13 +900,36 @@ const HUB_614_EXPECTED_MATRIX = [
     outputPrice: 20,
     cachedInputPrice: 0.2,
     cacheWritePrice: 5,
-    pricingConditionsPattern: /Batch API.*\$2 \/ \$10.*Fast mode.*Google Cloud.*not yet available on the native Claude Platform.*1\.1x/i,
-    availabilitySurfaces: undefined,
-    ledgerId: 'anthropic:claude-opus-5-6',
+    pricingConditions: 'Standard global routing covers the entire 1M token window at a single flat rate. Batch API halves input and output ($2 / $10 per 1M tokens). Fast mode ($8 input and $40 output per 1M tokens; not available with the Batch API) applies on Claude Models on Google Cloud (Anthropic managed) and is not yet available on the native Claude Platform. US-only data residency (inference_geo = us) adds a 1.1x multiplier.',
+    pricingConditionsMonetaryTokens: ['$2', '$10', '$8', '$40', '1.1x'],
+    reasons: {
+      knowledgeCutoff: 'Anthropic lists Oct 2026 as both reliable knowledge cutoff and training data cutoff.',
+      contextWindow: "Anthropic's documentation states shorthand '1M tokens' without specifying an exact integer token count.",
+      maxOutput: "Anthropic's documentation states shorthand '128K tokens' without specifying an exact integer token count.",
+      modality: 'Input: text and images. Output: text.',
+      openSource: 'Anthropic documents hosted API and cloud platform access only and states no open-weight licence.',
+      cachedInputPrice: 'Cache hits and refreshes ($0.20 / MTok).',
+      cacheWritePrice: '5-minute prompt cache write ($5 / MTok); 1-hour cache write is $8 / MTok.',
+    },
+    reasonMonetaryTokens: {
+      cachedInputPrice: ['$0.20'],
+      cacheWritePrice: ['$5', '$8'],
+    },
+    availability: undefined,
+    ledger: {
+      id: 'anthropic:claude-opus-5-6',
+      provider: 'Anthropic',
+      product: 'Claude Opus 5.6',
+      modelId: 'claude-opus-5-6',
+      variant: 'standard',
+      notes: 'Cache writes: $5 (5 min), $8 (1 hour). Fast mode ($8 input, $40 output; unavailable with Batch API) applies on Google Cloud (Anthropic managed) and is not yet available on the native Claude Platform. Batch API halves input and output.',
+      notesMonetaryTokens: ['$5', '$8', '$8', '$40'],
+    },
   },
   {
     id: 'claude-sonnet-5.6',
     pageOnly: true,
+    summary: "Anthropic's Claude Sonnet 5.6 pairs adaptive thinking with fast text and image reasoning across coding, agent and enterprise workloads.",
     name: 'Claude Sonnet 5.6',
     providerId: 'anthropic',
     apiId: 'claude-sonnet-5-6',
@@ -561,12 +942,9 @@ const HUB_614_EXPECTED_MATRIX = [
     conditionsUrl: 'https://platform.claude.com/docs/en/about-claude/pricing',
     knowledgeCutoff: '2026-10',
     contextWindow: null,
-    contextWindowReason: /1M tokens.*exact integer/i,
     maxOutput: null,
-    maxOutputReason: /128K tokens.*exact integer/i,
     modality: 'text,vision',
     openSource: null,
-    openSourceReason: /no open-weight licence/i,
     apiAvailable: true,
     status: 'active',
     category: 'llm',
@@ -574,13 +952,36 @@ const HUB_614_EXPECTED_MATRIX = [
     outputPrice: 10,
     cachedInputPrice: 0.1,
     cacheWritePrice: 2.5,
-    pricingConditionsPattern: /Batch API.*\$1 \/ \$5.*1\.1x/i,
-    availabilitySurfaces: undefined,
-    ledgerId: 'anthropic:claude-sonnet-5-6',
+    pricingConditions: 'Standard global routing covers the entire 1M token window at a single flat rate. Batch API halves input and output ($1 / $5 per 1M tokens). US-only data residency (inference_geo = us) adds a 1.1x multiplier.',
+    pricingConditionsMonetaryTokens: ['$1', '$5', '1.1x'],
+    reasons: {
+      knowledgeCutoff: 'Anthropic lists Oct 2026 as both reliable knowledge cutoff and training data cutoff.',
+      contextWindow: "Anthropic's documentation states shorthand '1M tokens' without specifying an exact integer token count.",
+      maxOutput: "Anthropic's documentation states shorthand '128K tokens' without specifying an exact integer token count.",
+      modality: 'Input: text and images. Output: text.',
+      openSource: 'Anthropic documents hosted API and cloud platform access only and states no open-weight licence.',
+      cachedInputPrice: 'Cache hits and refreshes ($0.10 / MTok).',
+      cacheWritePrice: '5-minute prompt cache write ($2.50 / MTok); 1-hour cache write is $4 / MTok.',
+    },
+    reasonMonetaryTokens: {
+      cachedInputPrice: ['$0.10'],
+      cacheWritePrice: ['$2.50', '$4'],
+    },
+    availability: undefined,
+    ledger: {
+      id: 'anthropic:claude-sonnet-5-6',
+      provider: 'Anthropic',
+      product: 'Claude Sonnet 5.6',
+      modelId: 'claude-sonnet-5-6',
+      variant: 'standard',
+      notes: 'Cache writes: $2.50 (5 min), $4 (1 hour). Batch API halves input and output.',
+      notesMonetaryTokens: ['$2.50', '$4'],
+    },
   },
   {
     id: 'gemini-helium',
     pageOnly: true,
+    summary: "Google's Gemini Helium handles high-volume multimodal and agentic workloads across text, image, video, audio and document inputs.",
     name: 'Gemini Helium',
     providerId: 'google',
     apiId: 'gemini-helium',
@@ -593,12 +994,9 @@ const HUB_614_EXPECTED_MATRIX = [
     conditionsUrl: 'https://ai.google.dev/gemini-api/docs/models/gemini-helium',
     knowledgeCutoff: '2026-03',
     contextWindow: 1048576,
-    contextWindowReason: /1,048,576/,
     maxOutput: null,
-    maxOutputReason: /65,536.*default.*1,048,576.*128K.*synchronous.*background long decode/i,
     modality: 'text,vision,video,audio',
     openSource: null,
-    openSourceReason: /without an open-weight licence/i,
     apiAvailable: true,
     status: 'active',
     category: 'llm',
@@ -606,16 +1004,48 @@ const HUB_614_EXPECTED_MATRIX = [
     outputPrice: 7.5,
     cachedInputPrice: 0.075,
     cacheWritePrice: undefined,
-    pricingConditionsPattern: /free tier is free of charge.*\$0\.75.*\$3\.75.*\$0\.0375.*\$2\.70.*\$13\.50.*\$0\.135/i,
-    availabilitySurfaces: [
-      { surface: 'Gemini API', sourceUrl: 'https://ai.google.dev/gemini-api/docs/models/gemini-helium' },
-      { surface: 'Model card output modes', sourceUrl: 'https://deepmind.google/models/model-cards/gemini-helium/' },
+    pricingConditions: 'Standard paid-tier rates; the free tier is free of charge and used to improve Google products. Batch and Flex cost $0.75 input, $3.75 output and $0.0375 implicit cache per 1M tokens; Priority costs $2.70 input, $13.50 output and $0.135 implicit cache per 1M tokens.',
+    pricingConditionsMonetaryTokens: ['$0.75', '$3.75', '$0.0375', '$2.70', '$13.50', '$0.135'],
+    reasons: {
+      knowledgeCutoff: "Google DeepMind's model card states a March 2026 knowledge cutoff.",
+      contextWindow: 'Unified input and output token limit of 1,048,576 tokens.',
+      maxOutput: "Google documents configuration-dependent output limits rather than one unconditional maximum: Gemini API lists 65,536 tokens default per request and up to 1,048,576 shared across the unified 1M-token context window, while Google DeepMind's model card lists up to 128K default synchronous output tokens and up to 1M through background long decode.",
+      modality: 'Inputs: text, image, video, audio and documents (PDF, Office, OpenDocument). Output: text.',
+      openSource: 'Google documents hosted API and product access without an open-weight licence.',
+      status: 'Listed as Stable: gemini-helium.',
+      outputPrice: 'Includes thinking tokens.',
+      cachedInputPrice: 'Implicit context caching only; explicit caching is not supported.',
+    },
+    reasonMonetaryTokens: {
+      outputPrice: [],
+      cachedInputPrice: [],
+    },
+    availability: [
+      {
+        surface: 'Gemini API',
+        value: 'Stable model ID gemini-helium; 65,536 default output tokens per request, up to 1,048,576 tokens shared across the unified input/output context window.',
+        sourceUrl: 'https://ai.google.dev/gemini-api/docs/models/gemini-helium',
+      },
+      {
+        surface: 'Model card output modes',
+        value: '1M unified context window with up to 128K default synchronous output tokens and up to 1M tokens via background long decode.',
+        sourceUrl: 'https://deepmind.google/models/model-cards/gemini-helium/',
+      },
     ],
-    ledgerId: 'google:gemini-helium',
+    ledger: {
+      id: 'google:gemini-helium',
+      provider: 'Google',
+      product: 'Gemini Helium',
+      modelId: 'gemini-helium',
+      variant: 'paid tier',
+      notes: 'Paid tier Standard rates; free tier is free of charge and used to improve Google products. Implicit context caching only (explicit caching is not supported). Batch and Flex: $0.75 input, $3.75 output, $0.0375 cache. Priority: $2.70 input, $13.50 output, $0.135 cache.',
+      notesMonetaryTokens: ['$0.75', '$3.75', '$0.0375', '$2.70', '$13.50', '$0.135'],
+    },
   },
   {
     id: 'mistral-5-flash',
     pageOnly: false,
+    summary: 'Mistral 5 Flash is an open-weight 422B (24B active) Mixture-of-Experts model released in public preview on 17 December 2026 under the Mistral Ecosystem Open-Weight 5 licence and served via the Mistral API as mistral-5-flash.',
     name: 'Mistral 5 Flash',
     providerId: 'mistral',
     apiId: 'mistral-5-flash',
@@ -628,12 +1058,9 @@ const HUB_614_EXPECTED_MATRIX = [
     conditionsUrl: 'https://mistral.ai/news/mistral-5/',
     knowledgeCutoff: undefined,
     contextWindow: null,
-    contextWindowReason: /Context window 1M.*Max output 256K/,
     maxOutput: null,
-    maxOutputReason: /Context window 1M.*Max output 256K/,
     modality: 'text,vision',
     openSource: true,
-    openSourceReason: undefined,
     apiAvailable: true,
     status: 'preview',
     category: 'llm',
@@ -641,13 +1068,23 @@ const HUB_614_EXPECTED_MATRIX = [
     outputPrice: 0.6,
     cachedInputPrice: 0.025,
     cacheWritePrice: undefined,
-    pricingConditionsPattern: null,
-    availabilitySurfaces: undefined,
-    ledgerId: null,
+    pricingConditions: null,
+    pricingConditionsMonetaryTokens: [],
+    reasons: {
+      contextWindow: "Mistral's model page displays rounded shorthand ('Context window 1M', 'Max input 1M', 'Max output 256K') rather than exact integer token counts.",
+      maxOutput: "Mistral's model page displays rounded shorthand ('Context window 1M', 'Max input 1M', 'Max output 256K') rather than exact integer token counts.",
+      pricingConditions: "Neither Mistral's launch announcement nor model documentation states context-length surcharges or special tier conditions on the preview USD per-1M-token API rates.",
+    },
+    reasonMonetaryTokens: {
+      pricingConditions: [],
+    },
+    availability: undefined,
+    ledger: null,
   },
   {
     id: 'mistral-5-nano',
     pageOnly: false,
+    summary: 'Mistral 5 Nano is an open-weight 95B (6.7B active) Mixture-of-Experts model released in public preview on 17 December 2026 under the Mistral Ecosystem Open-Weight 5 licence and served via the Mistral API as mistral-5-nano.',
     name: 'Mistral 5 Nano',
     providerId: 'mistral',
     apiId: 'mistral-5-nano',
@@ -660,12 +1097,9 @@ const HUB_614_EXPECTED_MATRIX = [
     conditionsUrl: 'https://mistral.ai/news/mistral-5/',
     knowledgeCutoff: undefined,
     contextWindow: null,
-    contextWindowReason: /Context window 1M.*Max output 256K/,
     maxOutput: null,
-    maxOutputReason: /Context window 1M.*Max output 256K/,
     modality: 'text,vision',
     openSource: true,
-    openSourceReason: undefined,
     apiAvailable: true,
     status: 'preview',
     category: 'llm',
@@ -673,23 +1107,113 @@ const HUB_614_EXPECTED_MATRIX = [
     outputPrice: 0.3,
     cachedInputPrice: 0.0125,
     cacheWritePrice: undefined,
-    pricingConditionsPattern: null,
-    availabilitySurfaces: undefined,
-    ledgerId: null,
+    pricingConditions: null,
+    pricingConditionsMonetaryTokens: [],
+    reasons: {
+      contextWindow: "Mistral's model page displays rounded shorthand ('Context window 1M', 'Max input 1M', 'Max output 256K') rather than exact integer token counts.",
+      maxOutput: "Mistral's model page displays rounded shorthand ('Context window 1M', 'Max input 1M', 'Max output 256K') rather than exact integer token counts.",
+      pricingConditions: "Neither Mistral's launch announcement nor model documentation states context-length surcharges or special tier conditions on the preview USD per-1M-token API rates.",
+    },
+    reasonMonetaryTokens: {
+      pricingConditions: [],
+    },
+    availability: undefined,
+    ledger: null,
   },
-] as const;
+];
+
+// Frozen 2026-12-25 ledger and HTML fixtures for deterministic historical negative tests (decoupled from future live ledger refreshes).
+const FROZEN_DEC_2026_PRICE_LEDGER = {
+  schema: 'model-prices/v2',
+  generated_at: '2026-12-25T16:40:00Z',
+  stale_after_days: 7,
+  rows: [
+    {
+      id: 'anthropic:claude-opus-5-6',
+      provider: 'Anthropic',
+      product: 'Claude Opus 5.6',
+      model_id: 'claude-opus-5-6',
+      category: 'text',
+      unit: 'usd_per_1m_tokens',
+      variant: 'standard',
+      effective_from: null,
+      effective_to: null,
+      prices: { input: 4, cached_input: 0.2, output: 20 },
+      rate_status: { input: 'verified', cached_input: 'verified', output: 'verified' },
+      currency: 'USD',
+      source_url: 'https://platform.claude.com/docs/en/about-claude/pricing',
+      checked_at: '2026-12-25',
+      status: 'verified',
+      notes: 'Cache writes: $5 (5 min), $8 (1 hour). Fast mode ($8 input, $40 output; unavailable with Batch API) applies on Google Cloud (Anthropic managed) and is not yet available on the native Claude Platform. Batch API halves input and output.',
+    },
+    {
+      id: 'anthropic:claude-sonnet-5-6',
+      provider: 'Anthropic',
+      product: 'Claude Sonnet 5.6',
+      model_id: 'claude-sonnet-5-6',
+      category: 'text',
+      unit: 'usd_per_1m_tokens',
+      variant: 'standard',
+      effective_from: null,
+      effective_to: null,
+      prices: { input: 2, cached_input: 0.1, output: 10 },
+      rate_status: { input: 'verified', cached_input: 'verified', output: 'verified' },
+      currency: 'USD',
+      source_url: 'https://platform.claude.com/docs/en/about-claude/pricing',
+      checked_at: '2026-12-25',
+      status: 'verified',
+      notes: 'Cache writes: $2.50 (5 min), $4 (1 hour). Batch API halves input and output.',
+    },
+    {
+      id: 'google:gemini-helium',
+      provider: 'Google',
+      product: 'Gemini Helium',
+      model_id: 'gemini-helium',
+      category: 'text',
+      unit: 'usd_per_1m_tokens',
+      variant: 'paid tier',
+      effective_from: null,
+      effective_to: null,
+      prices: { input: 1.5, cached_input: 0.075, output: 7.5 },
+      rate_status: { input: 'verified', cached_input: 'verified', output: 'verified' },
+      currency: 'USD',
+      source_url: 'https://ai.google.dev/gemini-api/docs/pricing',
+      checked_at: '2026-12-25',
+      status: 'verified',
+      notes: 'Paid tier Standard rates; free tier is free of charge and used to improve Google products. Implicit context caching only (explicit caching is not supported). Batch and Flex: $0.75 input, $3.75 output, $0.0375 cache. Priority: $2.70 input, $13.50 output, $0.135 cache.',
+    },
+  ],
+} as const;
+
+function buildPricesCoverageHtmlFixture(generatedAt: string): string {
+  return `<!doctype html><html><body><section aria-labelledby="price-coverage-title"><h2 id="price-coverage-title">Price coverage</h2><p>Snapshot generated <time datetime="${generatedAt}">${generatedAt}</time>.</p></section></body></html>`;
+}
+
+function buildModelsDirectoryHtmlFixture(
+  requiredModels: ReadonlyArray<DirectoryModelSpec>,
+  withTrackedReleases: boolean,
+): string {
+  const trackedBlock = withTrackedReleases
+    ? `<section class="desk-section" aria-labelledby="tracked-releases-title"><h2 id="tracked-releases-title">Recent model releases</h2><ul><li>Unreviewed Future Model · Awaiting official source</li></ul></section>`
+    : '';
+  return `<!doctype html><html><body>${trackedBlock}<section class="desk-section" aria-labelledby="reviewed-models-title"><h2 id="reviewed-models-title">Vendor field reviews</h2><ul>${requiredModels.map(m => `<li><a href="/models/${m.id}/">${m.name}</a> - Vendor-confirmed identity</li>`).join('')}</ul></section><section class="desk-section" aria-labelledby="directory-table-title"><h2 id="directory-table-title">Tracked model directory</h2><table id="model-directory-table"><tbody id="model-directory-body"><tr data-model-row data-name="Example Baseline" data-filter="llm"><td><a href="/models/example-baseline/">Example Baseline</a></td><td>Verified</td></tr></tbody></table></section></body></html>`;
+}
 
 function validateHub614ExpectedMatrix(
   reviews: ReadonlyArray<ModelFieldReview>,
   priceLedger: { rows: ReadonlyArray<any> },
   today: string,
+  options: { checkReleaseSources?: boolean } = {},
 ) {
+  const checkReleaseSources = options.checkReleaseSources ?? true;
   const byId = new Map(reviews.map(row => [row.id, row]));
 
   for (const spec of HUB_614_EXPECTED_MATRIX) {
     const row = byId.get(spec.id);
     assert.ok(row, `${spec.id} missing`);
     assert.equal(Boolean(row.pageOnly), spec.pageOnly, `${spec.id} pageOnly`);
+    assert.equal(row.summary, spec.summary, `${spec.id} summary`);
+    assert.equal(row.snapshotStatus, undefined, `${spec.id} unexpected snapshotStatus`);
     assert.equal(row.successor, undefined, `${spec.id} unexpected successor`);
     assert.equal(row.pricingEffective, undefined, `${spec.id} unexpected pricingEffective`);
     assert.equal(row.claims, undefined, `${spec.id} unexpected claims`);
@@ -710,7 +1234,6 @@ function validateHub614ExpectedMatrix(
       key: string,
       expectedValue: FieldEvidence['value'],
       expectedUrl: string,
-      reasonPattern?: RegExp,
     ) => {
       const field = row.fields[key];
       assert.ok(field, `${spec.id} missing ${key}`);
@@ -718,8 +1241,17 @@ function validateHub614ExpectedMatrix(
       assert.equal(field.value, expectedValue, `${spec.id} ${key} value`);
       assert.equal(field.verification, expectedVerification, `${spec.id} ${key} verification`);
       assert.equal(field.sourceUrl, expectedUrl, `${spec.id} ${key} sourceUrl`);
-      if (reasonPattern) {
-        assert.match(field.reason ?? '', reasonPattern, `${spec.id} ${key} reason`);
+      assert.equal(field.checkedAt, '2026-12-25', `${spec.id} ${key} checkedAt`);
+      assertCheckedCalendarDay(field.checkedAt, today, `${spec.id} ${key} checkedAt`);
+
+      const expectedReason = spec.reasons[key];
+      assert.equal(field.reason, expectedReason, `${spec.id} ${key} reason`);
+      if (key in spec.reasonMonetaryTokens) {
+        assert.deepEqual(
+          extractMonetaryAndMultiplierTokens(field.reason ?? ''),
+          [...spec.reasonMonetaryTokens[key]],
+          `${spec.id} ${key} reason monetary figures`,
+        );
       }
     };
 
@@ -727,8 +1259,10 @@ function validateHub614ExpectedMatrix(
     expectField('providerId', spec.providerId, spec.specUrl);
     expectField('apiId', spec.apiId, spec.specUrl);
     expectField('released', spec.released, spec.releaseUrl);
-    assert.equal(reviewedReleaseSources.get(spec.id)?.date, spec.released, `${spec.id} reviewedReleaseSources date`);
-    assert.equal(reviewedReleaseSources.get(spec.id)?.url, spec.releaseUrl, `${spec.id} reviewedReleaseSources url`);
+    if (checkReleaseSources) {
+      assert.equal(reviewedReleaseSources.get(spec.id)?.date, spec.released, `${spec.id} reviewedReleaseSources date`);
+      assert.equal(reviewedReleaseSources.get(spec.id)?.url, spec.releaseUrl, `${spec.id} reviewedReleaseSources url`);
+    }
 
     if (spec.knowledgeCutoff !== undefined) {
       expectField('knowledgeCutoff', spec.knowledgeCutoff, spec.cutoffUrl!);
@@ -736,10 +1270,10 @@ function validateHub614ExpectedMatrix(
       assert.equal(row.fields.knowledgeCutoff, undefined, `${spec.id} knowledgeCutoff must be absent`);
     }
 
-    expectField('contextWindow', spec.contextWindow, spec.specUrl, spec.contextWindowReason);
-    expectField('maxOutput', spec.maxOutput, spec.specUrl, spec.maxOutputReason);
+    expectField('contextWindow', spec.contextWindow, spec.specUrl);
+    expectField('maxOutput', spec.maxOutput, spec.specUrl);
     expectField('modality', spec.modality, spec.specUrl);
-    expectField('openSource', spec.openSource, spec.openSourceUrl, spec.openSourceReason);
+    expectField('openSource', spec.openSource, spec.openSourceUrl);
     expectField('apiAvailable', spec.apiAvailable, spec.specUrl);
     expectField('status', spec.status, spec.specUrl);
     expectField('category', spec.category, spec.specUrl);
@@ -753,44 +1287,63 @@ function validateHub614ExpectedMatrix(
     }
     expectField('currency', 'USD', spec.priceUrl);
     expectField('pricingUnit', 'per 1M tokens', spec.priceUrl);
+    expectField('pricingConditions', spec.pricingConditions, spec.conditionsUrl);
+    assert.deepEqual(
+      extractMonetaryAndMultiplierTokens(String(row.fields.pricingConditions.value ?? '')),
+      [...spec.pricingConditionsMonetaryTokens],
+      `${spec.id} pricingConditions monetary figures`,
+    );
 
-    if (spec.pricingConditionsPattern === null) {
-      expectField('pricingConditions', null, spec.conditionsUrl, /surcharges|special tier conditions/i);
-    } else {
-      assert.equal(row.fields.pricingConditions.verification, 'verified', `${spec.id} pricingConditions verification`);
-      assert.equal(row.fields.pricingConditions.sourceUrl, spec.conditionsUrl, `${spec.id} pricingConditions sourceUrl`);
-      assert.match(String(row.fields.pricingConditions.value), spec.pricingConditionsPattern, `${spec.id} pricingConditions value`);
-    }
-
-    if (spec.availabilitySurfaces === undefined) {
+    if (spec.availability === undefined) {
       assert.equal(row.availability, undefined, `${spec.id} availability must be absent`);
     } else {
-      assert.deepEqual(
-        (row.availability ?? []).map(item => ({ surface: item.surface, sourceUrl: item.sourceUrl })),
-        [...spec.availabilitySurfaces],
-        `${spec.id} availability surfaces`,
-      );
+      assert.ok(Array.isArray(row.availability), `${spec.id} availability must be an array`);
+      assert.equal(row.availability.length, spec.availability.length, `${spec.id} availability count`);
+      for (const [idx, expectedAvail] of spec.availability.entries()) {
+        const actualAvail = row.availability[idx];
+        assert.equal(actualAvail.surface, expectedAvail.surface, `${spec.id} availability[${idx}] surface`);
+        assert.equal(actualAvail.value, expectedAvail.value, `${spec.id} availability[${idx}] value`);
+        assert.equal(actualAvail.sourceUrl, expectedAvail.sourceUrl, `${spec.id} availability[${idx}] sourceUrl`);
+        assert.equal(actualAvail.qualifiers, undefined, `${spec.id} availability[${idx}] unexpected qualifiers`);
+        assert.equal(actualAvail.checkedAt, '2026-12-25', `${spec.id} availability[${idx}] checkedAt`);
+        assertCheckedCalendarDay(actualAvail.checkedAt, today, `${spec.id} availability[${idx}] checkedAt`);
+      }
     }
 
-    if (spec.ledgerId) {
-      const ledgerRow = priceLedger.rows.find(r => r.id === spec.ledgerId);
-      assert.ok(ledgerRow, `${spec.ledgerId} missing in data/model-prices.json`);
-      assert.equal(ledgerRow.prices.input, spec.inputPrice, `${spec.ledgerId} ledger input`);
-      assert.equal(ledgerRow.prices.cached_input, spec.cachedInputPrice, `${spec.ledgerId} ledger cached_input`);
-      assert.equal(ledgerRow.prices.output, spec.outputPrice, `${spec.ledgerId} ledger output`);
-      assert.equal(ledgerRow.status, 'verified', `${spec.ledgerId} ledger status`);
-      assert.equal(ledgerRow.currency, 'USD', `${spec.ledgerId} ledger currency`);
-      assert.equal(ledgerRow.unit, 'usd_per_1m_tokens', `${spec.ledgerId} ledger unit`);
-      assert.equal(ledgerRow.source_url, spec.priceUrl, `${spec.ledgerId} ledger source_url`);
+    if (spec.ledger) {
+      const ledgerMatches = priceLedger.rows.filter(r => r.id === spec.ledger!.id);
+      assert.equal(ledgerMatches.length, 1, `${spec.ledger.id} must appear exactly once in data/model-prices.json`);
+      const ledgerRow = ledgerMatches[0];
+      assert.equal(ledgerRow.provider, spec.ledger.provider, `${spec.ledger.id} ledger provider`);
+      assert.equal(ledgerRow.product, spec.ledger.product, `${spec.ledger.id} ledger product`);
+      assert.equal(ledgerRow.model_id, spec.ledger.modelId, `${spec.ledger.id} ledger model_id`);
+      assert.equal(ledgerRow.variant, spec.ledger.variant, `${spec.ledger.id} ledger variant`);
+      assert.deepEqual(
+        ledgerRow.prices,
+        { input: spec.inputPrice, cached_input: spec.cachedInputPrice, output: spec.outputPrice },
+        `${spec.ledger.id} ledger prices`,
+      );
+      assert.deepEqual(
+        ledgerRow.rate_status,
+        { input: 'verified', cached_input: 'verified', output: 'verified' },
+        `${spec.ledger.id} ledger rate_status`,
+      );
+      assert.equal(ledgerRow.status, 'verified', `${spec.ledger.id} ledger status`);
+      assert.equal(ledgerRow.currency, 'USD', `${spec.ledger.id} ledger currency`);
+      assert.equal(ledgerRow.unit, 'usd_per_1m_tokens', `${spec.ledger.id} ledger unit`);
+      assert.equal(ledgerRow.source_url, spec.priceUrl, `${spec.ledger.id} ledger source_url`);
+      assert.equal(ledgerRow.notes, spec.ledger.notes, `${spec.ledger.id} ledger notes`);
+      assert.deepEqual(
+        extractMonetaryAndMultiplierTokens(String(ledgerRow.notes ?? '')),
+        [...spec.ledger.notesMonetaryTokens],
+        `${spec.ledger.id} ledger notes monetary figures`,
+      );
       assert.ok(
         isCalendarDay(ledgerRow.checked_at) && ledgerRow.checked_at >= row.fields.inputPrice.checkedAt && ledgerRow.checked_at <= today,
-        `${spec.ledgerId} ledger checked_at ${ledgerRow.checked_at} out of bounds`,
+        `${spec.ledger.id} ledger checked_at ${ledgerRow.checked_at} out of bounds`,
       );
     }
   }
-
-  const opusLedger = priceLedger.rows.find(r => r.id === 'anthropic:claude-opus-5-6');
-  assert.match(opusLedger.notes, /Google Cloud.*not yet available on the native Claude Platform/i);
 }
 
 test('Gemini Helium leaves Maximum output unverified rather than publishing the 65,536 default allowance as a maximum', () => {
@@ -798,14 +1351,22 @@ test('Gemini Helium leaves Maximum output unverified rather than publishing the 
   assert.ok(helium, 'gemini-helium missing from MODEL_PAGE_REVIEWS');
   assert.equal(helium.fields.maxOutput.value, null, 'gemini-helium maxOutput must not collapse 65,536 default API allowance into Maximum output (tokens)');
   assert.equal(helium.fields.maxOutput.verification, 'unverified', 'gemini-helium maxOutput verification');
-  assert.match(helium.fields.maxOutput.reason ?? '', /65,536.*default/i);
-  assert.match(helium.fields.maxOutput.reason ?? '', /1,048,576/);
-  assert.match(helium.fields.maxOutput.reason ?? '', /128K.*synchronous/i);
-  assert.match(helium.fields.maxOutput.reason ?? '', /background long decode/i);
+  assert.equal(
+    helium.fields.maxOutput.reason,
+    "Google documents configuration-dependent output limits rather than one unconditional maximum: Gemini API lists 65,536 tokens default per request and up to 1,048,576 shared across the unified 1M-token context window, while Google DeepMind's model card lists up to 128K default synchronous output tokens and up to 1M through background long decode.",
+  );
   assert.equal(helium.availability?.length, 2, 'gemini-helium must record separate API and model-card output regime rows');
   assert.equal(helium.availability?.[0]?.surface, 'Gemini API');
+  assert.equal(
+    helium.availability?.[0]?.value,
+    'Stable model ID gemini-helium; 65,536 default output tokens per request, up to 1,048,576 tokens shared across the unified input/output context window.',
+  );
   assert.equal(helium.availability?.[0]?.sourceUrl, 'https://ai.google.dev/gemini-api/docs/models/gemini-helium');
   assert.equal(helium.availability?.[1]?.surface, 'Model card output modes');
+  assert.equal(
+    helium.availability?.[1]?.value,
+    '1M unified context window with up to 128K default synchronous output tokens and up to 1M tokens via background long decode.',
+  );
   assert.equal(helium.availability?.[1]?.sourceUrl, 'https://deepmind.google/models/model-cards/gemini-helium/');
 
   const html = readFileSync(new URL('../dist/models/gemini-helium/index.html', import.meta.url), 'utf8');
@@ -880,7 +1441,7 @@ test('catalogue omits unknown fields and never treats regional/CNY prices as glo
   assert.equal(entries.find(row => row.id === 'nemotron-3.5-super-vl')?.apiAvailable, undefined);
 });
 
-test('all built reviewed pages (including pageOnly) render each formatted field value, source, check date and unknown reason in its DOM element', () => {
+test('all built reviewed pages (including pageOnly) render each formatted field label, value, section-bound source, check date and unknown reason in its DOM element', () => {
   for (const row of MODEL_PAGE_REVIEWS) {
     const file = new URL('../dist/models/' + row.id + '/index.html', import.meta.url);
     assert.ok(existsSync(file), row.id + ' missing page');
@@ -983,7 +1544,7 @@ test('built reviewed model pages (including pageOnly) and index have no corrupte
   }
 });
 
-test('December 2026 verified releases render section-scoped DOM entries on /models/ and omit Awaiting official source', () => {
+test('December 2026 verified releases render section-scoped DOM entries on /models/ and omit Awaiting official source across both non-empty and empty tracked-release states', () => {
   const indexHtml = readFileSync(new URL('../dist/models/index.html', import.meta.url), 'utf8');
   const requiredModels: ReadonlyArray<DirectoryModelSpec> = [
     { id: 'claude-opus-5.6', name: 'Claude Opus 5.6', apiId: 'claude-opus-5-6' },
@@ -1001,11 +1562,23 @@ test('December 2026 verified releases render section-scoped DOM entries on /mode
   }
   const listedIds = new Set([...directoryModels.map(model => model.id), ...MODEL_PAGE_REVIEWS.map(model => model.id)]);
   const expectedOtherReleases = modelReleaseDesk.releases.filter(release => !listedIds.has(release.id));
-  assert.ok(expectedOtherReleases.length > 0, 'expected remaining tracked releases on /models/');
 
+  // Supports both non-empty and legitimately empty remaining tracked-release states without breaking when future releases are reviewed (PPX-106 F04).
   validateBuiltModelsDirectoryDom(indexHtml, requiredModels, outOfScopeDecemberModels, {
     expectTrackedReleasesSection: expectedOtherReleases.length > 0,
     allowedTableModelIds,
+  });
+
+  // Deterministic fixtures verifying both non-empty and empty tracked-release directory states independently of live release count.
+  const deterministicNonEmptyHtml = buildModelsDirectoryHtmlFixture(requiredModels, true);
+  const deterministicBaseHtml = buildModelsDirectoryHtmlFixture(requiredModels, false);
+  validateBuiltModelsDirectoryDom(deterministicNonEmptyHtml, requiredModels, outOfScopeDecemberModels, {
+    expectTrackedReleasesSection: true,
+    allowedTableModelIds: new Set(['example-baseline']),
+  });
+  validateBuiltModelsDirectoryDom(deterministicBaseHtml, requiredModels, outOfScopeDecemberModels, {
+    expectTrackedReleasesSection: false,
+    allowedTableModelIds: new Set(['example-baseline']),
   });
 
   for (const { id } of requiredModels) {
@@ -1022,57 +1595,206 @@ test('data/model-prices.json and built /model-prices/ render a snapshot timestam
   validatePriceSnapshotChronology(priceLedger, pricesHtml, Date.now());
 });
 
-test('provenance, expected-matrix, chronology and DOM validators reject all review counterexamples (F03-F06 and N01-N04)', () => {
-  const today = '2026-12-25';
-  const opus = structuredClone(MODEL_PAGE_REVIEWS.find(row => row.id === 'claude-opus-5.6')!);
+test('provenance, expected-matrix, chronology and DOM validators reject all review counterexamples across frozen 2026-12-25 fixtures', () => {
+  const fixtureToday = '2026-12-25';
+  const fixtureNowMs = Date.parse('2026-12-25T18:45:00Z');
+  const frozenReviews = structuredClone(december2026Reviews as ModelFieldReview[]);
+  const frozenLedger = structuredClone(FROZEN_DEC_2026_PRICE_LEDGER);
+  const frozenPricesHtml = buildPricesCoverageHtmlFixture(frozenLedger.generated_at);
+
+  // Baseline frozen fixture is valid at 2026-12-25T18:45:00Z.
+  validateHub614ExpectedMatrix(frozenReviews, frozenLedger, fixtureToday);
+  validatePriceSnapshotChronology(frozenLedger, frozenPricesHtml, fixtureNowMs);
+
+  // PPX-106 F05: future scheduled ledger refresh (checked_at=2027-01-15) passes under current clock without breaking frozen 2026-12-25 negative fixtures.
+  const refreshed2027Ledger = structuredClone(frozenLedger) as { generated_at: string; rows: Array<any> };
+  refreshed2027Ledger.generated_at = '2027-01-15T09:00:00Z';
+  for (const r of refreshed2027Ledger.rows) r.checked_at = '2027-01-15';
+  validateHub614ExpectedMatrix(frozenReviews, refreshed2027Ledger, '2027-01-15');
+  validatePriceSnapshotChronology(
+    refreshed2027Ledger,
+    buildPricesCoverageHtmlFixture('2027-01-15T09:00:00Z'),
+    Date.parse('2027-01-15T12:00:00Z'),
+  );
+
+  const opus = structuredClone(frozenReviews.find(row => row.id === 'claude-opus-5.6')!);
   assert.equal(opus.pageOnly, true);
 
-  // F03: pageOnly record with non-vendor URL must fail.
+  // Review 225-14 F03 & F04: non-vendor URL, cross-provider vendor URL, rollover date, and blank string must fail.
   const badHostOpus = structuredClone(opus);
   badHostOpus.fields.inputPrice.sourceUrl = 'https://example.com/unrelated-pricing';
-  assert.throws(() => validateReviewRecordProvenance(badHostOpus, today), /unapproved host example\.com/);
+  assert.throws(() => validateReviewRecordProvenance(badHostOpus, fixtureToday), /unapproved host example\.com/);
 
-  // F04: cross-provider vendor URL (OpenAI host on Anthropic model) must fail.
   const crossProviderOpus = structuredClone(opus);
   crossProviderOpus.fields.inputPrice.sourceUrl = 'https://developers.openai.com/api/docs/pricing';
-  assert.throws(() => validateReviewRecordProvenance(crossProviderOpus, today), /unapproved host developers\.openai\.com for provider anthropic/);
+  assert.throws(() => validateReviewRecordProvenance(crossProviderOpus, fixtureToday), /unapproved host developers\.openai\.com for provider anthropic/);
 
-  // F04: impossible calendar day matching /^\d{4}-\d{2}-\d{2}$/ must fail.
   const feb31Opus = structuredClone(opus);
   feb31Opus.fields.inputPrice.checkedAt = '2026-02-31';
-  assert.throws(() => validateReviewRecordProvenance(feb31Opus, today), /invalid calendar date 2026-02-31/);
+  assert.throws(() => validateReviewRecordProvenance(feb31Opus, fixtureToday), /invalid calendar date 2026-02-31/);
 
-  // F04: empty verified string must fail.
   const emptyStringOpus = structuredClone(opus);
   emptyStringOpus.fields.apiId.value = '   ';
-  assert.throws(() => validateReviewRecordProvenance(emptyStringOpus, today), /must be a non-empty string/);
+  assert.throws(() => validateReviewRecordProvenance(emptyStringOpus, fixtureToday), /must be a non-empty string/);
 
-  // N01: fabricated positive-integer maxOutput on any of the five hub #614 models must fail expected-matrix check.
-  const priceLedger = JSON.parse(readFileSync(new URL('../data/model-prices.json', import.meta.url), 'utf8'));
+  // Re-review PPX-72 N01: fabricated positive-integer maxOutput on any of the five hub #614 models must fail against frozen ledger.
   for (const targetId of hub614DecemberIds) {
-    const mutatedReviews = structuredClone(MODEL_PAGE_REVIEWS);
+    const mutatedReviews = structuredClone(frozenReviews);
     const target = mutatedReviews.find(row => row.id === targetId)!;
     target.fields.maxOutput = {
       value: 262144,
       verification: 'verified',
       sourceUrl: target.fields.maxOutput.sourceUrl,
-      checkedAt: '2026-12-25',
+      checkedAt: fixtureToday,
     };
-    validateReviewRecordProvenance(target, today);
+    validateReviewRecordProvenance(target, fixtureToday);
     assert.throws(
-      () => validateHub614ExpectedMatrix(mutatedReviews, priceLedger, today),
+      () => validateHub614ExpectedMatrix(mutatedReviews, frozenLedger, fixtureToday),
       new RegExp(`${escapeRegExp(targetId)} maxOutput value`),
     );
   }
 
-  // F04 & N02: wrong rendered price, swapped inline source, contradictory sibling/nested price, stray text, and duplicate field rows must fail.
-  const flash = structuredClone(MODEL_PAGE_REVIEWS.find(row => row.id === 'mistral-5-flash')!);
+  // PPX-106 F01: negative mutations of Gemini Helium API default, shared context limit, synchronous output, and background long-decode allowance must fail.
+  for (const [surfaceIdx, fromSnippet, toSnippet, label] of [
+    [0, '65,536 default output tokens', '655,360 default output tokens', 'API default'],
+    [0, '1,048,576 tokens shared', '2,097,152 tokens shared', 'shared context limit'],
+    [1, '128K default synchronous output tokens', '256K default synchronous output tokens', 'synchronous output'],
+    [1, '1M tokens via background long decode', '2M tokens via background long decode', 'background long-decode'],
+  ] as const) {
+    const mutatedReviews = structuredClone(frozenReviews);
+    const helium = mutatedReviews.find(row => row.id === 'gemini-helium')!;
+    const original = helium.availability![surfaceIdx].value;
+    helium.availability![surfaceIdx].value = original.replace(fromSnippet, toSnippet);
+    assert.notEqual(helium.availability![surfaceIdx].value, original, label);
+    assert.throws(
+      () => validateHub614ExpectedMatrix(mutatedReviews, frozenLedger, fixtureToday),
+      new RegExp(`gemini-helium availability\\[${surfaceIdx}\\] value`),
+      `expected availability mutation (${label}) to be rejected`,
+    );
+  }
+
+  // PPX-106 F02: negative mutations of supplementary monetary figures across pricingConditions, field reasons, and ledger notes must fail.
+  const reviewMonetaryMutations: ReadonlyArray<{
+    id: (typeof hub614DecemberIds)[number];
+    field: string;
+    prop: 'value' | 'reason';
+    from: string;
+    to: string;
+    expectedError: RegExp;
+  }> = [
+    {
+      id: 'claude-opus-5.6',
+      field: 'pricingConditions',
+      prop: 'value',
+      from: '$8 input and $40 output',
+      to: '$80 input and $400 output',
+      expectedError: /claude-opus-5\.6 pricingConditions (value|monetary figures)/,
+    },
+    {
+      id: 'claude-opus-5.6',
+      field: 'pricingConditions',
+      prop: 'value',
+      from: '$2 / $10',
+      to: '$20 / $100',
+      expectedError: /claude-opus-5\.6 pricingConditions (value|monetary figures)/,
+    },
+    {
+      id: 'claude-opus-5.6',
+      field: 'pricingConditions',
+      prop: 'value',
+      from: '1.1x',
+      to: '1.5x',
+      expectedError: /claude-opus-5\.6 pricingConditions (value|monetary figures)/,
+    },
+    {
+      id: 'claude-opus-5.6',
+      field: 'cacheWritePrice',
+      prop: 'reason',
+      from: '$8 / MTok',
+      to: '$80 / MTok',
+      expectedError: /claude-opus-5\.6 cacheWritePrice reason/,
+    },
+    {
+      id: 'claude-opus-5.6',
+      field: 'cachedInputPrice',
+      prop: 'reason',
+      from: '$0.20 / MTok',
+      to: '$0.40 / MTok',
+      expectedError: /claude-opus-5\.6 cachedInputPrice reason/,
+    },
+    {
+      id: 'claude-sonnet-5.6',
+      field: 'cacheWritePrice',
+      prop: 'reason',
+      from: '$4 / MTok',
+      to: '$40 / MTok',
+      expectedError: /claude-sonnet-5\.6 cacheWritePrice reason/,
+    },
+    {
+      id: 'claude-sonnet-5.6',
+      field: 'pricingConditions',
+      prop: 'value',
+      from: '$1 / $5',
+      to: '$10 / $50',
+      expectedError: /claude-sonnet-5\.6 pricingConditions (value|monetary figures)/,
+    },
+    {
+      id: 'gemini-helium',
+      field: 'pricingConditions',
+      prop: 'value',
+      from: '$0.75 input, $3.75 output and $0.0375',
+      to: '$7.50 input, $37.50 output and $0.375',
+      expectedError: /gemini-helium pricingConditions (value|monetary figures)/,
+    },
+    {
+      id: 'gemini-helium',
+      field: 'pricingConditions',
+      prop: 'value',
+      from: '$2.70 input, $13.50 output and $0.135',
+      to: '$27.00 input, $135.00 output and $1.35',
+      expectedError: /gemini-helium pricingConditions (value|monetary figures)/,
+    },
+  ];
+
+  for (const mutation of reviewMonetaryMutations) {
+    const mutatedReviews = structuredClone(frozenReviews);
+    const targetField = mutatedReviews.find(row => row.id === mutation.id)!.fields[mutation.field];
+    const currentText = String(targetField[mutation.prop] ?? '');
+    const nextText = currentText.replace(mutation.from, mutation.to);
+    assert.notEqual(nextText, currentText, `${mutation.id} ${mutation.field}.${mutation.prop}`);
+    (targetField as any)[mutation.prop] = nextText;
+    assert.throws(
+      () => validateHub614ExpectedMatrix(mutatedReviews, frozenLedger, fixtureToday),
+      mutation.expectedError,
+    );
+  }
+
+  for (const [ledgerId, fromSnippet, toSnippet] of [
+    ['anthropic:claude-opus-5-6', '$8 input, $40 output', '$80 input, $400 output'],
+    ['anthropic:claude-opus-5-6', '$8 (1 hour)', '$80 (1 hour)'],
+    ['anthropic:claude-sonnet-5-6', '$4 (1 hour)', '$40 (1 hour)'],
+    ['google:gemini-helium', '$0.75 input, $3.75 output, $0.0375 cache', '$7.50 input, $37.50 output, $0.375 cache'],
+    ['google:gemini-helium', '$2.70 input, $13.50 output, $0.135 cache', '$27.00 input, $135.00 output, $1.35 cache'],
+  ] as const) {
+    const mutatedLedger = structuredClone(frozenLedger) as { rows: Array<any> };
+    const targetLedgerRow = mutatedLedger.rows.find(r => r.id === ledgerId)!;
+    const originalNotes = targetLedgerRow.notes;
+    targetLedgerRow.notes = originalNotes.replace(fromSnippet, toSnippet);
+    assert.notEqual(targetLedgerRow.notes, originalNotes, ledgerId);
+    assert.throws(
+      () => validateHub614ExpectedMatrix(frozenReviews, mutatedLedger, fixtureToday),
+      new RegExp(`${escapeRegExp(ledgerId)} ledger notes`),
+    );
+  }
+
+  // Review 225-14 F04, PPX-72 N02, and PPX-106 F03: DOM value, visible label, label semantics, unique evidence, and enclosing section binding.
+  const flash = structuredClone(frozenReviews.find(row => row.id === 'mistral-5-flash')!);
   const flashHtml = readFileSync(new URL('../dist/models/mistral-5-flash/index.html', import.meta.url), 'utf8');
   assert.throws(
     () => validateBuiltModelPageDom(flash, flashHtml.replace('$0.21 per 1M tokens', '$0.084 per 1M tokens')),
     /primary rendered value mismatch/,
   );
-  // N02 exact reproduction: contradictory sibling <strong> $9.99 per 1M tokens</strong> inside <td>.
+  // N02: contradictory sibling, nested element, and bare text inside value cell.
   assert.throws(
     () => validateBuiltModelPageDom(
       flash,
@@ -1083,7 +1805,6 @@ test('provenance, expected-matrix, chronology and DOM validators reject all revi
     ),
     /unexpected child element <strong>/,
   );
-  // N02 variant: contradictory nested <strong> inside [data-model-value].
   assert.throws(
     () => validateBuiltModelPageDom(
       flash,
@@ -1094,7 +1815,6 @@ test('provenance, expected-matrix, chronology and DOM validators reject all revi
     ),
     /nested element inside \[data-model-value\] is forbidden/,
   );
-  // N02 variant: contradictory bare text outside [data-model-value] inside <td>.
   assert.throws(
     () => validateBuiltModelPageDom(
       flash,
@@ -1105,15 +1825,128 @@ test('provenance, expected-matrix, chronology and DOM validators reject all revi
     ),
     /unexpected direct text outside \[data-model-value\]/,
   );
+
+  // PPX-106 F03(a): swapping visible Input and Output labels while preserving data-model-field and values must fail.
+  const swappedLabelsHtml = flashHtml
+    .replace(/(<tr[^>]*data-model-field="inputPrice"[^>]*>\s*<th[^>]*>)Input(<\/th>)/, '$1Output$2')
+    .replace(/(<tr[^>]*data-model-field="outputPrice"[^>]*>\s*<th[^>]*>)Output(<\/th>)/, '$1Input$2');
+  assert.notEqual(swappedLabelsHtml, flashHtml);
+  assert.throws(
+    () => validateBuiltModelPageDom(flash, swappedLabelsHtml),
+    /DOM \[inputPrice\]: visible label mismatch/,
+  );
+
+  // PPX-106 F03(b): degrading label-element semantics (<th scope="row"> -> <th> without scope or <td>, or <dt> -> <span>) must fail.
+  const unscopedThHtml = flashHtml.replace(
+    /(<tr[^>]*data-model-field="inputPrice"[^>]*>\s*<th)\s+scope="row"/,
+    '$1',
+  );
+  assert.notEqual(unscopedThHtml, flashHtml);
+  assert.throws(
+    () => validateBuiltModelPageDom(flash, unscopedThHtml),
+    /DOM \[inputPrice\]: rate <th> must carry scope="row"/,
+  );
+  const nonDtSpecLabelHtml = flashHtml.replace(
+    /(<div[^>]*data-model-field="name"[^>]*>\s*)<dt([^>]*)>Model name<\/dt>/,
+    '$1<span$2>Model name</span>',
+  );
+  assert.notEqual(nonDtSpecLabelHtml, flashHtml);
+  assert.throws(
+    () => validateBuiltModelPageDom(flash, nonDtSpecLabelHtml),
+    /DOM \[name\]: specification label must be a <dt>/,
+  );
+
+  // PPX-106 F03(c): contradictory or duplicate source links inside group evidence, inline evidence, or inheriting rows must fail.
+  const duplicateGroupLinkHtml = flashHtml.replace(
+    'data-pricing-source>',
+    'data-pricing-source><a href="https://evil.example/fake-pricing">Contradictory source</a> ',
+  );
+  assert.notEqual(duplicateGroupLinkHtml, flashHtml);
+  assert.throws(
+    () => validateBuiltModelPageDom(flash, duplicateGroupLinkHtml),
+    /\[data-pricing-source\]: evidence container must hold exactly \[<a>, <time>\]|expected exactly one <a> link/,
+  );
+
+  const duplicateInlineLinkHtml = flashHtml.replace(
+    'data-model-inline-source>',
+    'data-model-inline-source><a href="https://docs.mistral.ai/models/other">Duplicate</a> ',
+  );
+  assert.notEqual(duplicateInlineLinkHtml, flashHtml);
+  assert.throws(
+    () => validateBuiltModelPageDom(flash, duplicateInlineLinkHtml),
+    /inline source: evidence container must hold exactly \[<a>, <time>\]|expected exactly one <a> link/,
+  );
+
+  const linkInsideReasonHtml = flashHtml.replace(
+    'data-model-reason>',
+    'data-model-reason><a href="https://evil.example/override">Override</a> ',
+  );
+  assert.notEqual(linkInsideReasonHtml, flashHtml);
+  assert.throws(
+    () => validateBuiltModelPageDom(flash, linkInsideReasonHtml),
+    /nested element inside \[data-model-reason\] is forbidden/,
+  );
+
+  // PPX-106 F03(d): moving [data-pricing-source] out of <section aria-labelledby="model-pricing"> (either into Specifications or outside Pricing) must fail.
+  const pricingSourceTag = flashHtml.match(/<p[^>]*data-pricing-source[^>]*>[\s\S]*?<\/p>/)![0];
+  const misplacedIntoSpecsHtml = flashHtml
+    .replace(pricingSourceTag, '')
+    .replace(/(<p[^>]*data-spec-source[^>]*>)/, `${pricingSourceTag}$1`);
+  assert.notEqual(misplacedIntoSpecsHtml, flashHtml);
+  assert.throws(
+    () => validateBuiltModelPageDom(flash, misplacedIntoSpecsHtml),
+    /Specifications section must contain only|\[data-pricing-source\] must be a direct child of <section aria-labelledby="model-pricing">/,
+  );
+  const detachedOutsidePricingHtml = flashHtml
+    .replace(pricingSourceTag, '<p class="mt-2 text-sm">Placeholder</p>')
+    .replace('</section></section>', `</section>${pricingSourceTag}</section>`);
+  assert.notEqual(detachedOutsidePricingHtml, flashHtml);
+  assert.throws(
+    () => validateBuiltModelPageDom(flash, detachedOutsidePricingHtml),
+    /\[data-pricing-source\] must be a direct child of <section aria-labelledby="model-pricing">/,
+  );
+
+  // PPX-106 F03(e): duplicate link or altered text in Gemini Helium Availability surface must fail.
+  const helium = structuredClone(frozenReviews.find(row => row.id === 'gemini-helium')!);
+  const heliumHtml = readFileSync(new URL('../dist/models/gemini-helium/index.html', import.meta.url), 'utf8');
+  const corruptedAvailabilityHtml = heliumHtml.replace(
+    '65,536 default output tokens per request',
+    '655,360 default output tokens per request',
+  );
+  assert.notEqual(corruptedAvailabilityHtml, heliumHtml);
+  assert.throws(
+    () => validateBuiltModelPageDom(helium, corruptedAvailabilityHtml),
+    /rendered availability text mismatch/,
+  );
+  const extraAvailabilityLinkHtml = heliumHtml.replace(
+    /(<div[^>]*data-model-surface="Gemini API"[^>]*>[\s\S]*?<dd>)/,
+    '$1<a href="https://evil.example/fake">Contradictory</a> ',
+  );
+  assert.notEqual(extraAvailabilityLinkHtml, heliumHtml);
+  assert.throws(
+    () => validateBuiltModelPageDom(helium, extraAvailabilityLinkHtml),
+    /availability\[0\] \(Gemini API\): unexpected child elements inside <dd>/,
+  );
+
   const swappedSourceFlash = structuredClone(flash);
   swappedSourceFlash.fields.released.sourceUrl = 'https://docs.mistral.ai/models/pricing';
   assert.throws(
     () => validateBuiltModelPageDom(swappedSourceFlash, flashHtml),
-    /child container sequence mismatch|inline source: missing <a href="https:\/\/docs\.mistral\.ai\/models\/pricing">/,
+    /inline source: <a href> mismatch/,
   );
 
-  // F05 & N03: directory validator must reject tracked-releases leaks, renamed selectors, and text-only duplicate rows.
-  const indexHtml = readFileSync(new URL('../dist/models/index.html', import.meta.url), 'utf8');
+  // PPX-106 F03(f): untagged extra row inside Pricing <tbody> without data-model-field must fail.
+  const untaggedPricingRowHtml = flashHtml.replace(
+    '<tbody class="divide-y divide-(--color-border)">',
+    '<tbody class="divide-y divide-(--color-border)"><tr><th scope="row">Promo</th><td>$0.01 per 1M tokens</td></tr>',
+  );
+  assert.notEqual(untaggedPricingRowHtml, flashHtml);
+  assert.throws(
+    () => validateBuiltModelPageDom(flash, untaggedPricingRowHtml),
+    /Pricing <tbody> rows must match review rate fields 1-for-1/,
+  );
+
+  // Review 225-14 F05, PPX-72 N03, and PPX-106 F04: directory validator counterexamples against deterministic fixture (immune to future empty-release transitions).
   const requiredModels: ReadonlyArray<DirectoryModelSpec> = [
     { id: 'claude-opus-5.6', name: 'Claude Opus 5.6', apiId: 'claude-opus-5-6' },
     { id: 'claude-sonnet-5.6', name: 'Claude Sonnet 5.6', apiId: 'claude-sonnet-5-6' },
@@ -1121,8 +1954,8 @@ test('provenance, expected-matrix, chronology and DOM validators reject all revi
     { id: 'mistral-5-flash', name: 'Mistral 5 Flash', apiId: 'mistral-5-flash' },
     { id: 'mistral-5-nano', name: 'Mistral 5 Nano', apiId: 'mistral-5-nano' },
   ];
+  const indexHtml = buildModelsDirectoryHtmlFixture(requiredModels, true);
 
-  // F05: link or text-only leak in Recent model releases.
   const leakedIndex = indexHtml.replace(
     '<h2 id="tracked-releases-title">Recent model releases</h2>',
     '<h2 id="tracked-releases-title">Recent model releases</h2><ul><li><a href="/models/claude-sonnet-5.6/">Claude Sonnet 5.6</a> <em>Awaiting official source</em></li></ul>',
@@ -1140,7 +1973,6 @@ test('provenance, expected-matrix, chronology and DOM validators reject all revi
     /claude-sonnet-5\.6 leaked into Recent model releases/,
   );
 
-  // N03 Reproduction A: rename id="model-directory-body" -> id="model-directory-results" and insert duplicate reviewed model.
   const renamedTableBodyHtml = indexHtml.replace(
     'id="model-directory-body">',
     'id="model-directory-results"><tr data-model-row><td><a href="/models/mistral-5-flash/">Mistral 5 Flash</a></td></tr>',
@@ -1150,7 +1982,6 @@ test('provenance, expected-matrix, chronology and DOM validators reject all revi
     /missing \[id="model-directory-body"\]/,
   );
 
-  // N03 Reproduction B: keep id="model-directory-body" unchanged and add a text-only duplicate row (with and without Awaiting official source).
   const textOnlyTableAwaitHtml = indexHtml.replace(
     'id="model-directory-body">',
     'id="model-directory-body"><tr data-model-row><td>Mistral 5 Flash</td><td>Awaiting official source</td></tr>',
@@ -1168,7 +1999,6 @@ test('provenance, expected-matrix, chronology and DOM validators reject all revi
     /mistral-5-flash leaked duplicate or unreviewed row into #model-directory-body/,
   );
 
-  // N03 optional-section invariant: renaming aria-labelledby="tracked-releases-title" fails under both expectTrackedReleasesSection modes.
   const renamedTrackedAttrHtml = indexHtml
     .replace('aria-labelledby="tracked-releases-title"', 'aria-labelledby="recent-releases-title"')
     .replace('id="tracked-releases-title"', 'id="recent-releases-title"');
@@ -1188,7 +2018,6 @@ test('provenance, expected-matrix, chronology and DOM validators reject all revi
     /Recent model releases heading rendered without \[aria-labelledby="tracked-releases-title"\]/,
   );
 
-  // Legitimate empty-releases fixture passes expectTrackedReleasesSection=false and fails expectTrackedReleasesSection=true.
   const withoutTrackedSectionHtml = indexHtml.replace(
     /<section[^>]*aria-labelledby="tracked-releases-title"[^>]*>[\s\S]*?<\/section>/,
     '',
@@ -1201,18 +2030,17 @@ test('provenance, expected-matrix, chronology and DOM validators reject all revi
     /expected 3 \.desk-section containers|missing \[aria-labelledby="tracked-releases-title"\]/,
   );
 
-  // N04: same-day future timestamp (2026-12-25T23:59:59Z evaluated at 2026-12-25T18:45:00Z) and rollover date must fail.
-  const pricesHtml = readFileSync(new URL('../dist/model-prices/index.html', import.meta.url), 'utf8');
-  const futureSameDayLedger = { ...structuredClone(priceLedger), generated_at: '2026-12-25T23:59:59Z' };
-  const futureSameDayHtml = pricesHtml.replaceAll(priceLedger.generated_at, '2026-12-25T23:59:59Z');
+  // Re-review PPX-72 N04 & PPX-106 F05: same-day future timestamp and rollover date against frozen 2026-12-25 ledger fixture.
+  const futureSameDayLedger = { ...structuredClone(frozenLedger), generated_at: '2026-12-25T23:59:59Z' };
+  const futureSameDayHtml = buildPricesCoverageHtmlFixture('2026-12-25T23:59:59Z');
   assert.throws(
-    () => validatePriceSnapshotChronology(futureSameDayLedger, futureSameDayHtml, Date.parse('2026-12-25T18:45:00Z')),
+    () => validatePriceSnapshotChronology(futureSameDayLedger, futureSameDayHtml, fixtureNowMs),
     /in the future/,
   );
-  const feb31Ledger = { ...structuredClone(priceLedger), generated_at: '2026-02-31T12:00:00Z' };
-  const feb31Html = pricesHtml.replaceAll(priceLedger.generated_at, '2026-02-31T12:00:00Z');
+  const feb31Ledger = { ...structuredClone(frozenLedger), generated_at: '2026-02-31T12:00:00Z' };
+  const feb31Html = buildPricesCoverageHtmlFixture('2026-02-31T12:00:00Z');
   assert.throws(
-    () => validatePriceSnapshotChronology(feb31Ledger, feb31Html, Date.parse('2026-12-25T18:45:00Z')),
+    () => validatePriceSnapshotChronology(feb31Ledger, feb31Html, fixtureNowMs),
     /invalid calendar date/,
   );
 });

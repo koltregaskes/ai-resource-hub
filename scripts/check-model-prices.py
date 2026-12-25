@@ -10,8 +10,8 @@ allow them, with a known unit, period and status; a row status that matches
 its rates; https sources on the provider's approved hosts; ISO dates that
 are not in the future; generated_at timezone-aware UTC timestamp not older
 than any row's checked_at and not after the current UTC instant (or --today
-when a date-only override is supplied); ordered effective dates; no duplicate
-rows.
+when a date-only override is supplied; --now and --today are mutually
+exclusive); ordered effective dates; no duplicate rows.
 Rows checked more than stale_after_days calendar days ago (UTC) are flagged.
 
 Usage: python scripts/check-model-prices.py [data.json] [--rules rules.json]
@@ -21,6 +21,7 @@ Exit code 1 on any error (or on stale rows with --fail-on-stale).
 """
 import json
 import math
+import re
 import sys
 from collections import Counter
 from datetime import date, datetime, timezone
@@ -32,6 +33,7 @@ ROOT = Path(__file__).resolve().parent.parent
 REQUIRED = ['id', 'provider', 'product', 'model_id', 'unit', 'variant', 'prices', 'rate_status',
             'currency', 'source_url', 'checked_at', 'status', 'notes']
 OPTIONAL = {'category', 'effective_from', 'effective_to', 'allowance', 'unresolved_observations'}
+ISO_TZ_DATETIME_RE = re.compile(r'^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$')
 
 
 MAX_DECIMALS = 20  # the page can show up to 20 decimal places without rounding
@@ -48,6 +50,15 @@ def parse_date(value):
         return date.fromisoformat(value) if isinstance(value, str) and len(value) == 10 else None
     except ValueError:
         return None
+
+
+def parse_tz_datetime(value):
+    if not isinstance(value, str) or not ISO_TZ_DATETIME_RE.match(value) or parse_date(value[:10]) is None:
+        raise ValueError('not a timezone-aware ISO date-time')
+    parsed = datetime.fromisoformat(value.replace('Z', '+00:00'))
+    if parsed.tzinfo is None or parsed.utcoffset() is None:
+        raise ValueError('missing timezone')
+    return parsed.astimezone(timezone.utc)
 
 
 def check(data, rules, now):
@@ -72,12 +83,7 @@ def check(data, rules, now):
     generated_day = None
     raw_generated = data.get('generated_at')
     try:
-        if not isinstance(raw_generated, str) or 'T' not in raw_generated:
-            raise ValueError('not an ISO date-time')
-        generated_dt = datetime.fromisoformat(raw_generated.replace('Z', '+00:00'))
-        if generated_dt.tzinfo is None or generated_dt.utcoffset() is None:
-            raise ValueError('missing timezone')
-        generated_utc = generated_dt.astimezone(timezone.utc)
+        generated_utc = parse_tz_datetime(raw_generated)
         generated_day = generated_utc.date()
         if (now_utc is not None and generated_utc > now_utc) or (now_utc is None and generated_day > today):
             errors.append('generated_at is in the future')
@@ -221,33 +227,75 @@ def check(data, rules, now):
 
 
 def main(argv):
-    args = list(argv)
-    fail_on_stale = '--fail-on-stale' in args
-    if fail_on_stale:
-        args.remove('--fail-on-stale')
-    now = datetime.now(timezone.utc)
-    rules_path = ROOT / 'data' / 'model-price-rules.json'
-    for flag in ('--now', '--today', '--rules'):
-        if flag in args:
-            i = args.index(flag)
+    fail_on_stale = False
+    now_override = None
+    today_override = None
+    rules_path = None
+    positionals = []
+    raw_args = list(argv)
+    i = 0
+    while i < len(raw_args):
+        arg = raw_args[i]
+        if arg == '--fail-on-stale':
+            fail_on_stale = True
+            i += 1
+        elif arg in ('--now', '--today', '--rules') or arg.startswith(('--now=', '--today=', '--rules=')):
+            if '=' in arg:
+                flag, val = arg.split('=', 1)
+                if not val:
+                    print(f'ERROR {flag} requires a value')
+                    return 1
+                i += 1
+            else:
+                flag = arg
+                if i + 1 >= len(raw_args) or raw_args[i + 1].startswith('--'):
+                    print(f'ERROR {flag} requires a value')
+                    return 1
+                val = raw_args[i + 1]
+                i += 2
             if flag == '--now':
+                if now_override is not None:
+                    print('ERROR duplicate --now override')
+                    return 1
+                if today_override is not None:
+                    print('ERROR --now and --today are mutually exclusive')
+                    return 1
                 try:
-                    raw_now = args[i + 1]
-                    if 'T' not in raw_now:
-                        raise ValueError('not an ISO date-time')
-                    parsed_now = datetime.fromisoformat(raw_now.replace('Z', '+00:00'))
-                    if parsed_now.tzinfo is None or parsed_now.utcoffset() is None:
-                        raise ValueError('missing timezone')
-                    now = parsed_now.astimezone(timezone.utc)
+                    now_override = parse_tz_datetime(val)
                 except ValueError as exc:
                     print(f'ERROR invalid --now timestamp: {exc}')
                     return 1
             elif flag == '--today':
-                now = date.fromisoformat(args[i + 1])
+                if today_override is not None:
+                    print('ERROR duplicate --today override')
+                    return 1
+                if now_override is not None:
+                    print('ERROR --now and --today are mutually exclusive')
+                    return 1
+                parsed_today = parse_date(val)
+                if parsed_today is None:
+                    print(f'ERROR invalid --today date: {val}')
+                    return 1
+                today_override = parsed_today
             else:
-                rules_path = Path(args[i + 1])
-            del args[i:i + 2]
-    path = Path(args[0]) if args else ROOT / 'data' / 'model-prices.json'
+                if rules_path is not None:
+                    print('ERROR duplicate --rules option')
+                    return 1
+                rules_path = Path(val)
+        elif arg.startswith('-'):
+            print(f'ERROR unknown option: {arg}')
+            return 1
+        else:
+            positionals.append(arg)
+            i += 1
+
+    if len(positionals) > 1:
+        print('ERROR expected at most one data file path')
+        return 1
+    now = now_override if now_override is not None else (today_override if today_override is not None else datetime.now(timezone.utc))
+    if rules_path is None:
+        rules_path = ROOT / 'data' / 'model-price-rules.json'
+    path = Path(positionals[0]) if positionals else ROOT / 'data' / 'model-prices.json'
 
     try:
         data = json.loads(path.read_text(encoding='utf-8'))

@@ -141,6 +141,32 @@ class FixtureRuleTests(unittest.TestCase):
             self.assertEqual(rc, 1)
             self.assertIn('ERROR generated_at is in the future', buf.getvalue())
 
+    def test_rejects_conflicting_or_duplicate_cli_clock_overrides(self):
+        dec_snapshot = copy.deepcopy(FIXTURE)
+        dec_snapshot['generated_at'] = '2026-12-25T23:59:59Z'
+        with tempfile.TemporaryDirectory() as tmpdir:
+            snapshot_path = Path(tmpdir) / 'snapshot.json'
+            snapshot_path.write_text(json.dumps(dec_snapshot), encoding='utf-8')
+            for cli_args, expected_error in (
+                ([str(snapshot_path), '--now', '2026-12-25T18:45:00Z', '--today', '2026-12-25'],
+                 'ERROR --now and --today are mutually exclusive'),
+                ([str(snapshot_path), '--today', '2026-12-25', '--now', '2026-12-25T18:45:00Z'],
+                 'ERROR --now and --today are mutually exclusive'),
+                ([str(snapshot_path), '--now=2026-12-25T18:45:00Z', '--today=2026-12-25'],
+                 'ERROR --now and --today are mutually exclusive'),
+                ([str(snapshot_path), '--now', '2026-12-25T18:45:00Z', '--now', '2026-12-25T23:59:59Z'],
+                 'ERROR duplicate --now override'),
+                ([str(snapshot_path), '--today', '2026-12-25', '--today', '2026-12-26'],
+                 'ERROR duplicate --today override'),
+                ([str(snapshot_path), '--today', '2026-02-31'],
+                 'ERROR invalid --today date'),
+            ):
+                buf = io.StringIO()
+                with redirect_stdout(buf):
+                    rc = checker.main(cli_args)
+                self.assertEqual(rc, 1, cli_args)
+                self.assertIn(expected_error, buf.getvalue(), cli_args)
+
     def test_stale_uses_calendar_days(self):
         _, stale, _ = checker.check(FIXTURE, RULES, date(2026, 12, 2))
         self.assertEqual(stale, [])
