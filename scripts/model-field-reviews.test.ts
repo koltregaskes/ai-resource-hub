@@ -170,6 +170,7 @@ type DomNode = {
   value?: string;
   attrs?: { name: string; value: string }[];
   childNodes?: DomNode[];
+  parentNode?: DomNode;
 };
 
 const attr = (node: DomNode, name: string) => node.attrs?.find(entry => entry.name === name)?.value;
@@ -278,20 +279,25 @@ function assertUniqueDomEvidence(
   expectedContainerText: string,
   context: string,
 ) {
+  const directChildren = elementChildren(container);
   assert.deepEqual(
-    elementChildren(container).map(child => child.tagName),
+    directChildren.map(child => child.tagName),
     ['a', 'time'],
     `${context}: evidence container must hold exactly [<a>, <time>]`,
   );
+  const [linkEl, timeEl] = directChildren;
+  assert.equal(elementChildren(linkEl).length, 0, `${context}: nested elements inside <a> are forbidden`);
+  assert.equal(elementChildren(timeEl).length, 0, `${context}: nested elements inside <time> are forbidden`);
+
   const links = findAllNodes(container, n => n.tagName === 'a');
   assert.equal(links.length, 1, `${context}: expected exactly one <a> link, found ${links.length}`);
-  assert.equal(attr(links[0], 'href'), evidence.sourceUrl, `${context}: <a href> mismatch`);
-  assert.equal(normalizedText(links[0]), expectedLinkText, `${context}: <a> visible label mismatch`);
+  assert.equal(attr(linkEl, 'href'), evidence.sourceUrl, `${context}: <a href> mismatch`);
+  assert.equal(normalizedText(linkEl), expectedLinkText, `${context}: <a> visible label mismatch`);
 
   const times = findAllNodes(container, n => n.tagName === 'time');
   assert.equal(times.length, 1, `${context}: expected exactly one <time> element, found ${times.length}`);
-  assert.equal(attr(times[0], 'datetime'), evidence.checkedAt, `${context}: <time datetime> mismatch`);
-  assert.equal(normalizedText(times[0]), evidence.checkedAt, `${context}: <time> text mismatch`);
+  assert.equal(attr(timeEl, 'datetime'), evidence.checkedAt, `${context}: <time datetime> mismatch`);
+  assert.equal(normalizedText(timeEl), evidence.checkedAt, `${context}: <time> text mismatch`);
 
   assert.equal(normalizedText(container), expectedContainerText, `${context}: evidence container text mismatch`);
 }
@@ -302,15 +308,18 @@ function validateBuiltModelPageDom(row: ModelFieldReview, html: string) {
   const pricingEntries = Object.entries(row.fields).filter(([key]) => PRICING_FIELDS.has(key));
   const priceSource = pricingEntries.find(([key]) => key === 'inputPrice')?.[1] ?? pricingEntries[0]?.[1];
 
+  const h1Nodes = findAllNodes(page, n => n.tagName === 'h1');
+  assert.equal(h1Nodes.length, 1, `${row.id}: expected exactly one <h1>`);
+  assert.equal(elementChildren(h1Nodes[0]).length, 0, `${row.id}: nested elements inside <h1> are forbidden`);
   if (row.fields.name.verification === 'verified') {
-    const h1Nodes = findAllNodes(page, n => n.tagName === 'h1');
-    assert.equal(h1Nodes.length, 1, `${row.id}: expected exactly one <h1>`);
     assert.equal(normalizedText(h1Nodes[0]), String(row.fields.name.value), `${row.id}: <h1> title mismatch`);
   }
 
   // Enclosing Specifications section and unique bound group evidence [data-spec-source].
   const specSection = requireSection(page, 'aria-labelledby', 'model-specifications', `${row.id} Specifications section`);
+  assert.equal(directText(specSection), '', `${row.id}: unexpected direct text inside Specifications section`);
   const specHeading = requireSection(specSection, 'id', 'model-specifications', `${row.id} Specifications heading`);
+  assert.equal(elementChildren(specHeading).length, 0, `${row.id}: nested elements inside Specifications <h2> are forbidden`);
   assert.equal(normalizedText(specHeading), 'Specifications', `${row.id}: Specifications heading mismatch`);
   const specEntries = Object.entries(row.fields).filter(([key]) => !PRICING_FIELDS.has(key));
   const ratePricingEntries = pricingEntries.filter(([key]) => RATE_FIELDS.has(key));
@@ -324,6 +333,7 @@ function validateBuiltModelPageDom(row: ModelFieldReview, html: string) {
   const specDls = elementChildren(specSection).filter(child => child.tagName === 'dl');
   assert.equal(specDls.length, 1, `${row.id}: expected exactly one <dl> inside Specifications section`);
   const specDl = specDls[0];
+  assert.equal(directText(specDl), '', `${row.id}: unexpected direct text inside Specifications <dl>`);
   assert.deepEqual(
     elementChildren(specDl).map(child => attr(child, 'data-model-field')),
     specEntries.map(([key]) => key),
@@ -344,38 +354,63 @@ function validateBuiltModelPageDom(row: ModelFieldReview, html: string) {
     `${row.id} [data-spec-source]`,
   );
 
-  // Enclosing Pricing section and unique bound group evidence [data-pricing-source].
+  // Enclosing Pricing section, full table-section accounting (no <tfoot>/<caption>/extra rows), and unique bound [data-pricing-source].
   let pricingSection: DomNode | undefined;
   let pricingTbody: DomNode | undefined;
   let pricingDl: DomNode | undefined;
   if (priceSource) {
     pricingSection = requireSection(page, 'aria-labelledby', 'model-pricing', `${row.id} Pricing section`);
+    assert.equal(directText(pricingSection), '', `${row.id}: unexpected direct text inside Pricing section`);
     const pricingHeading = requireSection(pricingSection, 'id', 'model-pricing', `${row.id} Pricing heading`);
+    assert.equal(elementChildren(pricingHeading).length, 0, `${row.id}: nested elements inside Pricing <h2> are forbidden`);
     assert.equal(normalizedText(pricingHeading), 'Pricing', `${row.id}: Pricing heading mismatch`);
 
     const pricingTables = elementChildren(pricingSection).filter(child => child.tagName === 'table');
     assert.equal(pricingTables.length, 1, `${row.id}: expected exactly one <table> inside Pricing section`);
-    const theadHeaders = findAllNodes(pricingTables[0], n => n.tagName === 'thead')
-      .flatMap(thead => findAllNodes(thead, n => n.tagName === 'th'))
-      .map(normalizedText);
-    assert.deepEqual(theadHeaders, ['Charge', 'Published rate'], `${row.id}: Pricing table header mismatch`);
+    const pricingTable = pricingTables[0];
+    assert.equal(directText(pricingTable), '', `${row.id}: unexpected direct text inside Pricing <table>`);
+    assert.deepEqual(
+      elementChildren(pricingTable).map(child => child.tagName),
+      ['thead', 'tbody'],
+      `${row.id}: Pricing <table> must contain only [<thead>, <tbody>] without <tfoot>, <caption>, or extra sections`,
+    );
+
+    const [pricingThead, pricingTbodyEl] = elementChildren(pricingTable);
+    assert.equal(directText(pricingThead), '', `${row.id}: unexpected direct text inside Pricing <thead>`);
+    const theadRows = elementChildren(pricingThead);
+    assert.equal(theadRows.length, 1, `${row.id}: Pricing <thead> must contain exactly one <tr>`);
+    assert.equal(theadRows[0].tagName, 'tr', `${row.id}: Pricing <thead> child must be a <tr>`);
+    assert.equal(directText(theadRows[0]), '', `${row.id}: unexpected direct text inside Pricing <thead> <tr>`);
+    const theadCells = elementChildren(theadRows[0]);
+    assert.deepEqual(theadCells.map(c => c.tagName), ['th', 'th'], `${row.id}: Pricing <thead> row must contain only [<th>, <th>]`);
+    assert.deepEqual(theadCells.map(c => attr(c, 'scope')), ['col', 'col'], `${row.id}: Pricing <thead> headers must carry scope="col"`);
+    assert.ok(theadCells.every(c => elementChildren(c).length === 0), `${row.id}: nested elements inside Pricing <thead> <th> are forbidden`);
+    assert.deepEqual(theadCells.map(normalizedText), ['Charge', 'Published rate'], `${row.id}: Pricing table header mismatch`);
+
     assert.deepEqual(
       elementChildren(pricingSection).map(child => child.tagName),
       row.pricingEffective ? ['h2', 'table', 'dl', 'p', 'p'] : ['h2', 'table', 'dl', 'p'],
       `${row.id}: Pricing section must contain only expected structural children without stray elements`,
     );
-    const tbodies = elementChildren(pricingTables[0]).filter(child => child.tagName === 'tbody');
-    assert.equal(tbodies.length, 1, `${row.id}: expected exactly one <tbody> inside Pricing table`);
-    pricingTbody = tbodies[0];
+
+    pricingTbody = pricingTbodyEl;
+    assert.equal(directText(pricingTbody), '', `${row.id}: unexpected direct text inside Pricing <tbody>`);
+    assert.ok(elementChildren(pricingTbody).every(child => child.tagName === 'tr'), `${row.id}: Pricing <tbody> must contain only <tr> rows`);
     assert.deepEqual(
       elementChildren(pricingTbody).map(child => attr(child, 'data-model-field')),
       ratePricingEntries.map(([key]) => key),
       `${row.id}: Pricing <tbody> rows must match review rate fields 1-for-1 in order without untagged rows`,
     );
+    assert.equal(
+      findAllNodes(pricingTable, n => n.tagName === 'tr').length,
+      1 + ratePricingEntries.length,
+      `${row.id}: unaccounted <tr> row inside Pricing <table>`,
+    );
 
     const dls = elementChildren(pricingSection).filter(child => child.tagName === 'dl');
     assert.equal(dls.length, 1, `${row.id}: expected exactly one <dl> inside Pricing section`);
     pricingDl = dls[0];
+    assert.equal(directText(pricingDl), '', `${row.id}: unexpected direct text inside Pricing <dl>`);
     assert.deepEqual(
       elementChildren(pricingDl).map(child => attr(child, 'data-model-field')),
       metaPricingEntries.map(([key]) => key),
@@ -531,6 +566,10 @@ function validateBuiltModelPageDom(row: ModelFieldReview, html: string) {
     assert.ok(pricingSection && elementChildren(pricingSection).includes(pricingEffectiveNodes[0]), `${row.id}: [data-pricing-effective] must reside inside Pricing section`);
     const peChildren = elementChildren(pricingEffectiveNodes[0]);
     assert.deepEqual(peChildren.map(c => c.tagName), ['time', 'a'], `${row.id} [data-pricing-effective]: expected [<time>, <a>]`);
+    assert.equal(elementChildren(peChildren[0]).length, 0, `${row.id} [data-pricing-effective]: nested elements inside <time> are forbidden`);
+    assert.equal(elementChildren(peChildren[1]).length, 0, `${row.id} [data-pricing-effective]: nested elements inside <a> are forbidden`);
+    assert.equal(findAllNodes(pricingEffectiveNodes[0], n => n.tagName === 'a').length, 1, `${row.id} [data-pricing-effective]: expected exactly one <a>`);
+    assert.equal(findAllNodes(pricingEffectiveNodes[0], n => n.tagName === 'time').length, 1, `${row.id} [data-pricing-effective]: expected exactly one <time>`);
     assert.equal(attr(peChildren[0], 'datetime'), row.pricingEffective.date, `${row.id} [data-pricing-effective]: <time datetime> mismatch`);
     assert.equal(normalizedText(peChildren[0]), row.pricingEffective.date, `${row.id} [data-pricing-effective]: <time> text mismatch`);
     assert.equal(attr(peChildren[1], 'href'), row.pricingEffective.sourceUrl, `${row.id} [data-pricing-effective]: <a href> mismatch`);
@@ -538,13 +577,15 @@ function validateBuiltModelPageDom(row: ModelFieldReview, html: string) {
     assert.equal(pricingEffectiveNodes.length, 0, `${row.id}: unexpected [data-pricing-effective]`);
   }
 
-  // Availability section, surface labels, exact values, qualifiers, and unique evidence binding.
+  // Availability section, surface labels, exact values, qualifiers, and leaf-pure unique evidence binding.
   const availabilitySections = findAllNodes(page, n => attr(n, 'aria-labelledby') === 'model-availability');
   const allSurfaceNodes = findAllNodes(page, n => hasAttr(n, 'data-model-surface'));
   if (row.availability && row.availability.length > 0) {
     assert.equal(availabilitySections.length, 1, `${row.id}: expected exactly one Availability section`);
     const availabilitySection = availabilitySections[0];
+    assert.equal(directText(availabilitySection), '', `${row.id}: unexpected direct text inside Availability section`);
     const availabilityHeading = requireSection(availabilitySection, 'id', 'model-availability', `${row.id} Availability heading`);
+    assert.equal(elementChildren(availabilityHeading).length, 0, `${row.id}: nested elements inside Availability <h2> are forbidden`);
     assert.equal(normalizedText(availabilityHeading), 'Availability', `${row.id}: Availability heading mismatch`);
     assert.deepEqual(
       elementChildren(availabilitySection).map(child => child.tagName),
@@ -553,6 +594,7 @@ function validateBuiltModelPageDom(row: ModelFieldReview, html: string) {
     );
     const availDls = elementChildren(availabilitySection).filter(child => child.tagName === 'dl');
     assert.equal(availDls.length, 1, `${row.id}: expected exactly one <dl> in Availability section`);
+    assert.equal(directText(availDls[0]), '', `${row.id}: unexpected direct text inside Availability <dl>`);
     const sectionSurfaceNodes = elementChildren(availDls[0]);
     assert.equal(allSurfaceNodes.length, row.availability.length, `${row.id}: [data-model-surface] count mismatch`);
     assert.deepEqual(sectionSurfaceNodes, allSurfaceNodes, `${row.id}: all [data-model-surface] entries must be direct children of Availability <dl>`);
@@ -560,6 +602,8 @@ function validateBuiltModelPageDom(row: ModelFieldReview, html: string) {
     for (const [idx, item] of row.availability.entries()) {
       const surfaceCtx = `${row.id} availability[${idx}] (${item.surface})`;
       const surfaceNode = sectionSurfaceNodes[idx];
+      assert.equal(surfaceNode.tagName, 'div', `${surfaceCtx}: surface row must be <div>`);
+      assert.equal(directText(surfaceNode), '', `${surfaceCtx}: unexpected direct text on surface row`);
       assert.equal(attr(surfaceNode, 'data-model-surface'), item.surface, `${surfaceCtx}: data-model-surface mismatch`);
       const surfaceCells = elementChildren(surfaceNode);
       assert.equal(surfaceCells.length, 2, `${surfaceCtx}: expected [<dt>, <dd>]`);
@@ -576,10 +620,23 @@ function validateBuiltModelPageDom(row: ModelFieldReview, html: string) {
         qualifiers.length > 0 ? ['a', 'time', 'ul'] : ['a', 'time'],
         `${surfaceCtx}: unexpected child elements inside <dd>`,
       );
-      assert.equal(attr(ddChildren[0], 'href'), item.sourceUrl, `${surfaceCtx}: <a href> mismatch`);
-      assert.equal(normalizedText(ddChildren[0]), 'Source', `${surfaceCtx}: <a> label mismatch`);
-      assert.equal(attr(ddChildren[1], 'datetime'), item.checkedAt, `${surfaceCtx}: <time datetime> mismatch`);
-      assert.equal(normalizedText(ddChildren[1]), item.checkedAt, `${surfaceCtx}: <time> text mismatch`);
+      const [headlineLink, headlineTime, qualifierList] = ddChildren;
+      assert.equal(elementChildren(headlineLink).length, 0, `${surfaceCtx}: nested elements inside headline <a> are forbidden`);
+      assert.equal(elementChildren(headlineTime).length, 0, `${surfaceCtx}: nested elements inside headline <time> are forbidden`);
+      assert.equal(attr(headlineLink, 'href'), item.sourceUrl, `${surfaceCtx}: <a href> mismatch`);
+      assert.equal(normalizedText(headlineLink), 'Source', `${surfaceCtx}: <a> label mismatch`);
+      assert.equal(attr(headlineTime, 'datetime'), item.checkedAt, `${surfaceCtx}: <time datetime> mismatch`);
+      assert.equal(normalizedText(headlineTime), item.checkedAt, `${surfaceCtx}: <time> text mismatch`);
+      assert.equal(
+        findAllNodes(surfaceDd, n => n.tagName === 'a').length,
+        1 + qualifiers.length,
+        `${surfaceCtx}: unexpected descendant <a> link count inside <dd>`,
+      );
+      assert.equal(
+        findAllNodes(surfaceDd, n => n.tagName === 'time').length,
+        1 + qualifiers.length,
+        `${surfaceCtx}: unexpected descendant <time> count inside <dd>`,
+      );
 
       const headlineDdText = normalizedText({
         childNodes: (surfaceDd.childNodes ?? []).filter(child => child.tagName !== 'ul'),
@@ -591,8 +648,10 @@ function validateBuiltModelPageDom(row: ModelFieldReview, html: string) {
       );
 
       if (qualifiers.length > 0) {
-        const qualifierLis = elementChildren(ddChildren[2]);
+        assert.equal(directText(qualifierList), '', `${surfaceCtx}: unexpected direct text inside qualifier <ul>`);
+        const qualifierLis = elementChildren(qualifierList);
         assert.equal(qualifierLis.length, qualifiers.length, `${surfaceCtx}: qualifier count mismatch`);
+        assert.ok(qualifierLis.every(li => li.tagName === 'li'), `${surfaceCtx}: qualifier <ul> must contain only <li> children`);
         for (const [qIdx, q] of qualifiers.entries()) {
           const li = qualifierLis[qIdx];
           assert.ok(hasAttr(li, 'data-surface-qualifier'), `${surfaceCtx} qualifier[${qIdx}]: missing [data-surface-qualifier]`);
@@ -617,10 +676,14 @@ function validateBuiltModelPageDom(row: ModelFieldReview, html: string) {
     assert.equal(successorNodes.length, 1, `${row.id}: expected exactly one [data-model-successor]`);
     const succChildren = elementChildren(successorNodes[0]);
     assert.deepEqual(succChildren.map(c => c.tagName), ['a', 'a', 'time'], `${row.id} [data-model-successor]: expected [<a>, <a>, <time>]`);
+    assert.ok(succChildren.every(c => elementChildren(c).length === 0), `${row.id} [data-model-successor]: nested elements inside evidence children are forbidden`);
+    assert.equal(findAllNodes(successorNodes[0], n => n.tagName === 'a').length, 2, `${row.id} [data-model-successor]: expected exactly two <a> links`);
+    assert.equal(findAllNodes(successorNodes[0], n => n.tagName === 'time').length, 1, `${row.id} [data-model-successor]: expected exactly one <time>`);
     assert.ok((attr(succChildren[0], 'href') ?? '').endsWith(`/models/${row.successor.id}/`), `${row.id} [data-model-successor]: model link mismatch`);
     assert.equal(normalizedText(succChildren[0]), row.successor.name, `${row.id} [data-model-successor]: model name mismatch`);
     assert.equal(attr(succChildren[1], 'href'), row.successor.sourceUrl, `${row.id} [data-model-successor]: vendor link mismatch`);
     assert.equal(attr(succChildren[2], 'datetime'), row.successor.checkedAt, `${row.id} [data-model-successor]: <time> mismatch`);
+    assert.equal(normalizedText(succChildren[2]), row.successor.checkedAt, `${row.id} [data-model-successor]: <time> text mismatch`);
   } else {
     assert.equal(successorNodes.length, 0, `${row.id}: unexpected [data-model-successor]`);
   }
@@ -639,19 +702,125 @@ function validateBuiltModelPageDom(row: ModelFieldReview, html: string) {
     assert.equal(independentNodes.length, 0, `${row.id}: unexpected [data-independent-results]`);
   }
 
+  const claimSections = findAllNodes(page, n => attr(n, 'aria-label') === 'Vendor claims');
   const claimNodes = findAllNodes(page, n => hasAttr(n, 'data-vendor-claim'));
-  assert.equal(claimNodes.length, row.claims?.length ?? 0, `${row.id}: [data-vendor-claim] count mismatch`);
-  for (const [idx, claim] of (row.claims ?? []).entries()) {
-    const claimNode = claimNodes[idx];
-    const claimLinks = findAllNodes(claimNode, n => n.tagName === 'a');
-    assert.equal(claimLinks.length, 1, `${row.id} claim[${idx}]: expected exactly one <a>`);
-    assert.equal(attr(claimLinks[0], 'href'), claim.sourceUrl, `${row.id} claim[${idx}]: <a href> mismatch`);
-    assert.equal(normalizedText(claimLinks[0]), 'Source', `${row.id} claim[${idx}]: <a> label mismatch`);
-    const claimTimes = findAllNodes(claimNode, n => n.tagName === 'time');
-    assert.equal(claimTimes.length, 2, `${row.id} claim[${idx}]: expected reported and checked <time> elements`);
-    assert.equal(attr(claimTimes[0], 'datetime'), claim.reportedAt, `${row.id} claim[${idx}]: reportedAt mismatch`);
-    assert.equal(attr(claimTimes[1], 'datetime'), claim.checkedAt, `${row.id} claim[${idx}]: checkedAt mismatch`);
-    assert.ok(normalizedText(claimNode).includes(claim.text.replace(/\s+/g, ' ').trim()), `${row.id} claim[${idx}]: text mismatch`);
+  const expectedClaimsCount = row.claims?.length ?? 0;
+  assert.equal(claimNodes.length, expectedClaimsCount, `${row.id}: [data-vendor-claim] count mismatch`);
+  if (expectedClaimsCount > 0) {
+    assert.equal(claimSections.length, 1, `${row.id}: expected exactly one Vendor claims section`);
+    assert.equal(directText(claimSections[0]), '', `${row.id}: unexpected direct text inside Vendor claims section`);
+    assert.deepEqual(elementChildren(claimSections[0]).map(c => c.tagName), ['h2', 'p', 'ul'], `${row.id}: Vendor claims section structure mismatch`);
+    const claimsUl = elementChildren(claimSections[0])[2];
+    assert.equal(directText(claimsUl), '', `${row.id}: unexpected direct text inside Vendor claims <ul>`);
+    assert.deepEqual(elementChildren(claimsUl), claimNodes, `${row.id}: all [data-vendor-claim] items must be direct children of Vendor claims <ul>`);
+    for (const [idx, claim] of (row.claims ?? []).entries()) {
+      const claimNode = claimNodes[idx];
+      const claimDirectChildren = elementChildren(claimNode);
+      assert.deepEqual(claimDirectChildren.map(c => c.tagName), ['a', 'time', 'time', 'p'], `${row.id} claim[${idx}]: unexpected child elements`);
+      assert.ok(claimDirectChildren.every(c => elementChildren(c).length === 0), `${row.id} claim[${idx}]: nested elements inside claim children are forbidden`);
+      const claimLinks = findAllNodes(claimNode, n => n.tagName === 'a');
+      assert.equal(claimLinks.length, 1, `${row.id} claim[${idx}]: expected exactly one <a>`);
+      assert.equal(attr(claimLinks[0], 'href'), claim.sourceUrl, `${row.id} claim[${idx}]: <a href> mismatch`);
+      assert.equal(normalizedText(claimLinks[0]), 'Source', `${row.id} claim[${idx}]: <a> label mismatch`);
+      const claimTimes = findAllNodes(claimNode, n => n.tagName === 'time');
+      assert.equal(claimTimes.length, 2, `${row.id} claim[${idx}]: expected reported and checked <time> elements`);
+      assert.equal(attr(claimTimes[0], 'datetime'), claim.reportedAt, `${row.id} claim[${idx}]: reportedAt mismatch`);
+      assert.equal(normalizedText(claimTimes[0]), claim.reportedAt, `${row.id} claim[${idx}]: reportedAt text mismatch`);
+      assert.equal(attr(claimTimes[1], 'datetime'), claim.checkedAt, `${row.id} claim[${idx}]: checkedAt mismatch`);
+      assert.equal(normalizedText(claimTimes[1]), claim.checkedAt, `${row.id} claim[${idx}]: checkedAt text mismatch`);
+      assert.ok(normalizedText(claimNode).includes(claim.text.replace(/\s+/g, ' ').trim()), `${row.id} claim[${idx}]: text mismatch`);
+    }
+  } else {
+    assert.equal(claimSections.length, 0, `${row.id}: unexpected Vendor claims section`);
+  }
+
+  // Outer model page <section> 1-for-1 structural accounting so unaccounted paragraphs, tables, or sections cannot inject unverified figures.
+  const outerSection = h1Nodes[0].parentNode;
+  assert.ok(outerSection && outerSection.tagName === 'section', `${row.id}: expected <h1> inside outer model <section>`);
+  assert.equal(directText(outerSection), '', `${row.id}: unexpected direct text inside outer model <section>`);
+  const hasBenchmarks = getModelBenchmarks(row.id).length > 0;
+  const expectedOuterLayout: string[] = [
+    'a',
+    'h1',
+    ...(row.summary ? ['p'] : []),
+    ...(row.successor ? ['p[successor]'] : []),
+    'p',
+    ...(row.fields.status?.value === 'retired' ? ['p'] : []),
+    'section[model-specifications]',
+    priceSource ? 'section[model-pricing]' : 'p',
+    ...(row.availability && row.availability.length > 0 ? ['section[model-availability]'] : []),
+    hasBenchmarks ? 'section[model-benchmarks]' : 'p',
+    ...(row.independentResults ? ['p[independent]'] : []),
+    ...(expectedClaimsCount > 0 ? ['section[Vendor claims]'] : []),
+  ];
+  const outerChildren = elementChildren(outerSection);
+  const actualOuterLayout = outerChildren.map(child => {
+    if (child.tagName === 'section') return `section[${attr(child, 'aria-labelledby') ?? attr(child, 'aria-label') ?? ''}]`;
+    if (child.tagName === 'p' && hasAttr(child, 'data-model-successor')) return 'p[successor]';
+    if (child.tagName === 'p' && hasAttr(child, 'data-independent-results')) return 'p[independent]';
+    return child.tagName ?? '';
+  });
+  assert.deepEqual(
+    actualOuterLayout,
+    expectedOuterLayout,
+    `${row.id}: outer model <section> children must match expected structure without unaccounted elements`,
+  );
+  const backLinkEl = outerChildren[0];
+  assert.equal(elementChildren(backLinkEl).length, 0, `${row.id}: nested elements inside All models <a> are forbidden`);
+  assert.equal(normalizedText(backLinkEl), 'All models', `${row.id}: back link label mismatch`);
+  assert.ok((attr(backLinkEl, 'href') ?? '').endsWith('models/'), `${row.id}: back link href mismatch`);
+
+  let outerIdx = 2;
+  if (row.summary) {
+    const summaryEl = outerChildren[outerIdx++];
+    assert.equal(elementChildren(summaryEl).length, 0, `${row.id}: nested elements inside summary <p> are forbidden`);
+    assert.equal(normalizedText(summaryEl), row.summary.replace(/\s+/g, ' ').trim(), `${row.id}: rendered summary mismatch`);
+  }
+  if (row.successor) outerIdx++;
+  const statusConfirmEl = outerChildren[outerIdx++];
+  if (priceSource) {
+    assert.equal(elementChildren(statusConfirmEl).length, 0, `${row.id}: unexpected nested elements in confirmation <p>`);
+    assert.equal(
+      normalizedText(statusConfirmEl),
+      row.fields.name.verification === 'verified'
+        ? 'Vendor-confirmed model.'
+        : 'Discovery only. This exact model has not been verified from a readable vendor page.',
+      `${row.id}: confirmation <p> text mismatch`,
+    );
+  } else {
+    assert.deepEqual(elementChildren(statusConfirmEl).map(c => c.tagName), ['a'], `${row.id}: expected Official source <a> in confirmation <p>`);
+    const officialLink = elementChildren(statusConfirmEl)[0];
+    assert.equal(elementChildren(officialLink).length, 0, `${row.id}: nested elements inside Official source <a> are forbidden`);
+    assert.equal(attr(officialLink, 'href'), specSource.sourceUrl, `${row.id}: Official source <a href> mismatch`);
+    const expectedPrefix = row.fields.name.verification === 'verified'
+      ? 'Vendor-confirmed model.'
+      : 'Discovery only. This exact model has not been verified from a readable vendor page.';
+    assert.equal(normalizedText(statusConfirmEl), `${expectedPrefix} Official source.`, `${row.id}: confirmation <p> text mismatch`);
+  }
+  if (row.fields.status?.value === 'retired') {
+    const retiredEl = outerChildren[outerIdx++];
+    assert.equal(elementChildren(retiredEl).length, 0, `${row.id}: nested elements inside retired <p> are forbidden`);
+    assert.equal(
+      normalizedText(retiredEl),
+      "Retired model. Its replacement's specifications and prices are not attributed to this release.",
+      `${row.id}: retired <p> text mismatch`,
+    );
+  }
+  outerIdx++; // section[model-specifications]
+  const pricingOrFallbackEl = outerChildren[outerIdx++];
+  if (!priceSource) {
+    assert.equal(elementChildren(pricingOrFallbackEl).length, 0, `${row.id}: nested elements inside unpriced fallback <p> are forbidden`);
+    assert.equal(normalizedText(pricingOrFallbackEl), 'Pricing has yet to be verified for this release.', `${row.id}: unpriced fallback <p> text mismatch`);
+  }
+  if (row.availability && row.availability.length > 0) outerIdx++;
+  const benchmarksOrFallbackEl = outerChildren[outerIdx++];
+  if (!hasBenchmarks) {
+    assert.equal(elementChildren(benchmarksOrFallbackEl).length, 0, `${row.id}: nested elements inside unscored benchmark fallback <p> are forbidden`);
+    assert.equal(
+      normalizedText(benchmarksOrFallbackEl),
+      'No score yet. No benchmark result with a verified source is available.',
+      `${row.id}: unscored benchmark fallback <p> text mismatch`,
+    );
   }
 
   assert.ok(!html.includes('"@type":"Offer"'), `${row.id} must not emit an unsupported price offer`);
@@ -727,18 +896,25 @@ function validateBuiltModelsDirectoryDom(
   const reviewedSections = findAllNodes(doc, n => attr(n, 'aria-labelledby') === 'reviewed-models-title');
   assert.equal(reviewedSections.length, 1, '/models/ directory: expected exactly one [aria-labelledby="reviewed-models-title"]');
   const reviewedSection = reviewedSections[0];
+  assert.equal(
+    (spacedText(reviewedSection).includes('Awaiting official source') || normalizedText(reviewedSection).includes('Awaiting official source')),
+    false,
+    '/models/ directory: Vendor field reviews must never render Awaiting official source',
+  );
   const reviewedItems = findAllNodes(reviewedSection, n => n.tagName === 'li');
   for (const model of requiredModels) {
     const matching = reviewedItems.filter(li => rowMentionsModel(li, model));
     assert.equal(matching.length, 1, `${model.id}: expected exactly one entry in Vendor field reviews`);
-    const link = findNode(matching[0], n => n.tagName === 'a' && (attr(n, 'href') ?? '').endsWith(`/models/${model.id}/`));
-    assert.ok(link, `${model.id}: missing /models/${model.id}/ link in Vendor field reviews`);
+    assert.deepEqual(elementChildren(matching[0]).map(c => c.tagName), ['a'], `${model.id}: Vendor field reviews <li> must contain only [<a>]`);
+    const link = elementChildren(matching[0])[0];
+    assert.equal(elementChildren(link).length, 0, `${model.id}: nested elements inside Vendor field reviews <a> are forbidden`);
+    assert.ok((attr(link, 'href') ?? '').endsWith(`/models/${model.id}/`), `${model.id}: missing /models/${model.id}/ link in Vendor field reviews`);
     assert.equal(normalizedText(link), model.name, `${model.id}: link text mismatch in Vendor field reviews`);
     assert.equal(normalizedText(matching[0]), `${model.name} - Vendor-confirmed identity`, `${model.id}: status mismatch in Vendor field reviews`);
   }
   for (const rawExtra of excludedReviewedModels) {
     const extra: DirectoryModelSpec = typeof rawExtra === 'string' ? { id: rawExtra, name: rawExtra } : { id: rawExtra.id, name: rawExtra.name ?? rawExtra.id };
-    const found = reviewedItems.some(li => rowMentionsModel(li, extra));
+    const found = reviewedItems.some(li => rowMentionsModel(li, extra)) || rowMentionsModel(reviewedSection, extra);
     assert.equal(found, false, `${extra.id}: out-of-scope model must not appear in Vendor field reviews`);
   }
 
@@ -746,9 +922,13 @@ function validateBuiltModelsDirectoryDom(
   assert.equal(allTables.length, 1, '/models/ directory: expected exactly one directory <table>');
   const directoryTable = allTables[0];
   assert.equal(attr(directoryTable, 'id'), 'model-directory-table', '/models/ directory: missing [id="model-directory-table"]');
-  const tbodies = findAllNodes(directoryTable, n => n.tagName === 'tbody');
-  assert.equal(tbodies.length, 1, '/models/ directory: expected exactly one <tbody> inside #model-directory-table');
-  const tableBody = tbodies[0];
+  assert.equal(directText(directoryTable), '', '/models/ directory: unexpected direct text inside #model-directory-table');
+  assert.deepEqual(
+    elementChildren(directoryTable).map(c => c.tagName),
+    ['thead', 'tbody'],
+    '/models/ directory: #model-directory-table must contain only [<thead>, <tbody>] without <tfoot>, <caption>, or extra sections',
+  );
+  const [, tableBody] = elementChildren(directoryTable);
   assert.equal(attr(tableBody, 'id'), 'model-directory-body', '/models/ directory: missing [id="model-directory-body"]');
 
   const tableRows = findAllNodes(tableBody, n => n.tagName === 'tr');
@@ -767,7 +947,9 @@ function validateBuiltModelsDirectoryDom(
     '/models/ directory: #model-directory-table must never render Awaiting official source',
   );
 
+  const directoryThead = elementChildren(directoryTable)[0];
   for (const model of requiredModels) {
+    assert.equal(rowMentionsModel(directoryThead, model), false, `${model.id} leaked into #model-directory-table <thead>`);
     const matchingRows = tableRows.filter(tr => rowMentionsModel(tr, model));
     if (!allowedTableModelIds.has(model.id)) {
       assert.equal(matchingRows.length, 0, `${model.id} leaked duplicate or unreviewed row into #model-directory-body`);
@@ -810,8 +992,10 @@ function validatePriceSnapshotChronology(
 
   const pricesDoc = parse(pricesHtml) as unknown as DomNode;
   const coverageSection = requireSection(pricesDoc, 'aria-labelledby', 'price-coverage-title', '/model-prices/');
-  const snapshotTime = findNode(coverageSection, n => n.tagName === 'time');
-  assert.ok(snapshotTime, '/model-prices/ missing snapshot <time>');
+  const snapshotTimes = findAllNodes(coverageSection, n => n.tagName === 'time');
+  assert.equal(snapshotTimes.length, 1, '/model-prices/ expected exactly one snapshot <time>');
+  const snapshotTime = snapshotTimes[0];
+  assert.equal(elementChildren(snapshotTime).length, 0, '/model-prices/ nested elements inside snapshot <time> are forbidden');
   const snapshotAttr = attr(snapshotTime, 'datetime') ?? '';
   assert.equal(snapshotAttr, priceLedger.generated_at, '/model-prices/ snapshot datetime must match model-prices.json generated_at');
   const { ms: snapshotMs, utcDay: snapshotUtcDay } = parseTzIsoTimestamp(snapshotAttr, '/model-prices/ snapshot datetime');
@@ -1196,7 +1380,7 @@ function buildModelsDirectoryHtmlFixture(
   const trackedBlock = withTrackedReleases
     ? `<section class="desk-section" aria-labelledby="tracked-releases-title"><h2 id="tracked-releases-title">Recent model releases</h2><ul><li>Unreviewed Future Model · Awaiting official source</li></ul></section>`
     : '';
-  return `<!doctype html><html><body>${trackedBlock}<section class="desk-section" aria-labelledby="reviewed-models-title"><h2 id="reviewed-models-title">Vendor field reviews</h2><ul>${requiredModels.map(m => `<li><a href="/models/${m.id}/">${m.name}</a> - Vendor-confirmed identity</li>`).join('')}</ul></section><section class="desk-section" aria-labelledby="directory-table-title"><h2 id="directory-table-title">Tracked model directory</h2><table id="model-directory-table"><tbody id="model-directory-body"><tr data-model-row data-name="Example Baseline" data-filter="llm"><td><a href="/models/example-baseline/">Example Baseline</a></td><td>Verified</td></tr></tbody></table></section></body></html>`;
+  return `<!doctype html><html><body>${trackedBlock}<section class="desk-section" aria-labelledby="reviewed-models-title"><h2 id="reviewed-models-title">Vendor field reviews</h2><ul>${requiredModels.map(m => `<li><a href="/models/${m.id}/">${m.name}</a> - Vendor-confirmed identity</li>`).join('')}</ul></section><section class="desk-section" aria-labelledby="directory-table-title"><h2 id="directory-table-title">Tracked model directory</h2><table id="model-directory-table"><thead><tr><th scope="col">Model</th><th scope="col">Verification</th></tr></thead><tbody id="model-directory-body"><tr data-model-row data-name="Example Baseline" data-filter="llm"><td><a href="/models/example-baseline/">Example Baseline</a></td><td>Verified</td></tr></tbody></table></section></body></html>`;
 }
 
 function validateHub614ExpectedMatrix(
@@ -1946,6 +2130,78 @@ test('provenance, expected-matrix, chronology and DOM validators reject all revi
     /Pricing <tbody> rows must match review rate fields 1-for-1/,
   );
 
+  // PPX-106 re-review F03(g): nested contradictory <a> inside Availability <time>, Availability <a>, or group/inline <time> must fail.
+  const nestedLinkInAvailabilityTimeHtml = heliumHtml.replace(
+    /(<div[^>]*data-model-surface="Gemini API"[^>]*>[\s\S]*?)<time datetime="2026-12-25">2026-12-25<\/time>/,
+    '$1<time datetime="2026-12-25"><a href="https://example.invalid/contradictory-source">2026-12-25</a></time>',
+  );
+  assert.notEqual(nestedLinkInAvailabilityTimeHtml, heliumHtml);
+  assert.throws(
+    () => validateBuiltModelPageDom(helium, nestedLinkInAvailabilityTimeHtml),
+    /availability\[0\] \(Gemini API\): nested elements inside headline <time> are forbidden/,
+  );
+
+  const nestedElementInAvailabilityLinkHtml = heliumHtml.replace(
+    /(<div[^>]*data-model-surface="Gemini API"[^>]*>[\s\S]*?)<a href="https:\/\/ai\.google\.dev\/gemini-api\/docs\/models\/gemini-helium">Source<\/a>/,
+    '$1<a href="https://ai.google.dev/gemini-api/docs/models/gemini-helium"><span>Source</span></a>',
+  );
+  assert.notEqual(nestedElementInAvailabilityLinkHtml, heliumHtml);
+  assert.throws(
+    () => validateBuiltModelPageDom(helium, nestedElementInAvailabilityLinkHtml),
+    /availability\[0\] \(Gemini API\): nested elements inside headline <a> are forbidden/,
+  );
+
+  const nestedLinkInPricingSourceTimeHtml = flashHtml.replace(
+    /(<p[^>]*data-pricing-source[^>]*>[\s\S]*?)<time datetime="2026-12-25">2026-12-25<\/time>/,
+    '$1<time datetime="2026-12-25"><a href="https://example.invalid/contradictory-source">2026-12-25</a></time>',
+  );
+  assert.notEqual(nestedLinkInPricingSourceTimeHtml, flashHtml);
+  assert.throws(
+    () => validateBuiltModelPageDom(flash, nestedLinkInPricingSourceTimeHtml),
+    /\[data-pricing-source\]: nested elements inside <time> are forbidden/,
+  );
+
+  // PPX-106 re-review N01: unaccounted Pricing <tfoot>, <caption>, extra <thead> row, or unaccounted outer <section> element must fail.
+  const pricingTfootHtml = flashHtml.replace(
+    '</tbody></table>',
+    '</tbody><tfoot><tr><th scope="row">Input</th><td>$9.99 per 1M tokens</td></tr></tfoot></table>',
+  );
+  assert.notEqual(pricingTfootHtml, flashHtml);
+  assert.throws(
+    () => validateBuiltModelPageDom(flash, pricingTfootHtml),
+    /Pricing <table> must contain only \[<thead\>, <tbody\>\] without <tfoot\>, <caption\>, or extra sections/,
+  );
+
+  const pricingCaptionHtml = flashHtml.replace(
+    '<thead class="border-b border-(--color-border)">',
+    '<caption>Input: $9.99 per 1M tokens</caption><thead class="border-b border-(--color-border)">',
+  );
+  assert.notEqual(pricingCaptionHtml, flashHtml);
+  assert.throws(
+    () => validateBuiltModelPageDom(flash, pricingCaptionHtml),
+    /Pricing <table> must contain only \[<thead\>, <tbody\>\] without <tfoot\>, <caption\>, or extra sections/,
+  );
+
+  const extraPricingTheadRowHtml = flashHtml.replace(
+    '</thead>',
+    '<tr><th scope="row">Input</th><td>$9.99 per 1M tokens</td></tr></thead>',
+  );
+  assert.notEqual(extraPricingTheadRowHtml, flashHtml);
+  assert.throws(
+    () => validateBuiltModelPageDom(flash, extraPricingTheadRowHtml),
+    /Pricing <thead> must contain exactly one <tr>/,
+  );
+
+  const strayOuterParagraphHtml = flashHtml.replace(
+    '<p class="mb-4">Vendor-confirmed model.</p>',
+    '<p class="mb-4">Vendor-confirmed model.</p><p class="mb-4">Input: $9.99 per 1M tokens</p>',
+  );
+  assert.notEqual(strayOuterParagraphHtml, flashHtml);
+  assert.throws(
+    () => validateBuiltModelPageDom(flash, strayOuterParagraphHtml),
+    /outer model <section> children must match expected structure without unaccounted elements/,
+  );
+
   // Review 225-14 F05, PPX-72 N03, and PPX-106 F04: directory validator counterexamples against deterministic fixture (immune to future empty-release transitions).
   const requiredModels: ReadonlyArray<DirectoryModelSpec> = [
     { id: 'claude-opus-5.6', name: 'Claude Opus 5.6', apiId: 'claude-opus-5-6' },
@@ -2016,6 +2272,16 @@ test('provenance, expected-matrix, chronology and DOM validators reject all revi
   assert.throws(
     () => validateBuiltModelsDirectoryDom(renamedTrackedNoDeskClassHtml, requiredModels, outOfScopeDecemberModels, { expectTrackedReleasesSection: false }),
     /Recent model releases heading rendered without \[aria-labelledby="tracked-releases-title"\]/,
+  );
+
+  const directoryTfootHtml = indexHtml.replace(
+    '</tbody></table>',
+    '</tbody><tfoot><tr><td>Mistral 5 Flash</td><td>$9.99 per 1M tokens</td></tr></tfoot></table>',
+  );
+  assert.notEqual(directoryTfootHtml, indexHtml);
+  assert.throws(
+    () => validateBuiltModelsDirectoryDom(directoryTfootHtml, requiredModels, outOfScopeDecemberModels),
+    /#model-directory-table must contain only \[<thead>, <tbody>\]/,
   );
 
   const withoutTrackedSectionHtml = indexHtml.replace(
