@@ -1,17 +1,17 @@
 # Recent Activity Snapshot
 
-Generated: 23 Dec 2026, 09:55 UTC
+Generated: 25 Dec 2026, 17:45 UTC
 
 This is the repo-readable mirror of the latest visible site and data activity.
 
 | Date | Category | Title | Detail | Route / source |
 | --- | --- | --- | --- | --- |
-| 23 Dec 2026, 09:54 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
-| 23 Dec 2026, 00:00 UTC | jobs | Jobs market snapshot refreshed | 1,100 open roles across 10 tracked companies. | `/jobs/` |
-| 22 Dec 2026, 22:54 UTC | digest | Grammarly settles lawsuit from authors over its AI ‘expert review’ feature | The Verge AI featured in the latest daily brief. | [open](https://www.theverge.com/ai-artificial-intelligence/1061790/grammarly-expert-review-ai-lawsuit-settlement) |
-| 22 Dec 2026, 22:54 UTC | digest | Published the 2026-12-22 daily digest | 11 stories captured from 4 sources. | `/news/` |
-| 22 Dec 2026, 21:13 UTC | digest | Friend’s AI pendant now does errands — for a whopping $999 a month | TechCrunch AI featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/22/friends-ai-pendant-now-does-errands-for-a-whopping-999-a-month/) |
-| 22 Dec 2026, 20:43 UTC | digest | AI agents are asking questions about their consciousness | TechCrunch AI featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/22/ai-agents-are-asking-questions-about-their-consciousness/) |
+| 25 Dec 2026, 17:45 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
+| 25 Dec 2026, 00:00 UTC | jobs | Jobs market snapshot refreshed | 1,093 open roles across 10 tracked companies. | `/jobs/` |
+| 24 Dec 2026, 22:32 UTC | digest | In defense of OpenAI’s anti-capitalist poet AI agents | TechCrunch AI featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/) |
+| 24 Dec 2026, 22:32 UTC | digest | Published the 2026-12-24 daily digest | 5 stories captured from 3 sources. | `/news/` |
+| 24 Dec 2026, 15:00 UTC | digest | Popular to-do app Things now works with ChatGPT and Claude | TechCrunch AI featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/) |
+| 24 Dec 2026, 13:08 UTC | digest | Meta employees knew AI answers might ‘drive traffic away from publishers’ | The Verge AI featured in the latest daily brief. | [open](https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes) |
 | 19 Nov 2026, 12:00 UTC | models | Ideogram 4.6 released | Model from Ideogram. View its catalogue entry. | `/models/ideogram-4.6/` |
 | 14 Nov 2026, 12:00 UTC | blog | An embedding upgrade is an index migration | Explainer · 5 min read. | `/blog/embedding-upgrade-reindex-plan/` |
 | 14 Nov 2026, 12:00 UTC | blog | Find out whether your RAG system found the answer first | Explainer · 5 min read. | `/blog/rag-retrieval-before-answer-quality/` |

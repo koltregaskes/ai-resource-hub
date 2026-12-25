@@ -1,6 +1,6 @@
 # Provider Coverage Snapshot
 
-Generated: 23 Dec 2026, 09:55 UTC
+Generated: 25 Dec 2026, 17:45 UTC
 
 This table shows how much of each provider's public model surface is currently represented in the site cache.
 
@@ -43,4 +43,4 @@ This table shows how much of each provider's public model surface is currently r
 | 01.AI | 0 | 3 | 0 | n/a | n/a | n/a |
 | AI21 Labs | 0 | 2 | 0 | n/a | n/a | [docs](https://docs.ai21.com) |
 | NVIDIA | 0 | 2 | 0 | Nemotron 3.5 Super VL (15 Oct 2026) | n/a | [docs](https://docs.api.nvidia.com) |
-| Moonshot AI | 0 | 1 | 0 | Kimi K3.1 Pro (23 Oct 2026) | n/a | [docs](https://platform.moonshot.ai/docs/pricing/tools.en-US) |
+| Moonshot AI | 0 | 1 | 0 | Kimi K3.2 Flash (25 Dec 2026) | n/a | [docs](https://platform.moonshot.ai/docs/pricing/tools.en-US) |
