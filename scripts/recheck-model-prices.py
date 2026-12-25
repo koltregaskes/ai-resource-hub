@@ -132,7 +132,7 @@ def main():
     now = datetime.now(timezone.utc)
 
     def validate(phase):
-        errors, _, _ = checker.check(snapshot, rules, now.date())
+        errors, _, _ = checker.check(snapshot, rules, now)
         if errors:
             parser.exit(1, f'Invalid price list {phase} re-check:\n' + '\n'.join(errors) + '\n')
 

@@ -149,7 +149,7 @@ class RunTests(unittest.TestCase):
         }})
         self.assertEqual(self.rows[2:], original[2:])
         self.assertEqual(snapshot['generated_at'], '2026-12-06T12:00:00Z')
-        self.assertEqual(recheck.checker.check({**self.fixture_meta, 'generated_at': snapshot['generated_at'], 'rows': [self.rows[0]]}, self.rules, NOW.date())[0], [])
+        self.assertEqual(recheck.checker.check({**self.fixture_meta, 'generated_at': snapshot['generated_at'], 'rows': [self.rows[0]]}, self.rules, NOW)[0], [])
         self.assertEqual(freshness, {'lastRunAt': '2026-12-06T12:00:00Z', 'lastSuccessfulRunAt': '2026-12-06T12:00:00Z',
                                      'rowsConfirmed': 1, 'rowsNeedingReview': 1, 'rowsFailed': 1, 'rowsSkipped': 1})
         issue = recheck.review_body(pending, 'source_review')

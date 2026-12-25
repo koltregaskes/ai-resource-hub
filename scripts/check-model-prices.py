@@ -9,12 +9,14 @@ non-empty and unverified rates left empty; allowances only on units that
 allow them, with a known unit, period and status; a row status that matches
 its rates; https sources on the provider's approved hosts; ISO dates that
 are not in the future; generated_at timezone-aware UTC timestamp not older
-than any row's checked_at and not in the future; ordered effective dates;
-no duplicate rows.
+than any row's checked_at and not after the current UTC instant (or --today
+when a date-only override is supplied); ordered effective dates; no duplicate
+rows.
 Rows checked more than stale_after_days calendar days ago (UTC) are flagged.
 
 Usage: python scripts/check-model-prices.py [data.json] [--rules rules.json]
-                                             [--today YYYY-MM-DD] [--fail-on-stale]
+                                             [--now ISO-DATETIME | --today YYYY-MM-DD]
+                                             [--fail-on-stale]
 Exit code 1 on any error (or on stale rows with --fail-on-stale).
 """
 import json
@@ -48,7 +50,18 @@ def parse_date(value):
         return None
 
 
-def check(data, rules, today):
+def check(data, rules, now):
+    if isinstance(now, datetime):
+        if now.tzinfo is None or now.utcoffset() is None:
+            raise ValueError('now must be a timezone-aware datetime')
+        now_utc = now.astimezone(timezone.utc)
+        today = now_utc.date()
+    elif isinstance(now, date):
+        now_utc = None
+        today = now
+    else:
+        raise TypeError('now must be a datetime.datetime or datetime.date')
+
     errors, stale, expired = [], [], []
     if not isinstance(data, dict) or data.get('schema') != rules['data_schema']:
         return [f"schema must be {rules['data_schema']!r}"], stale, expired
@@ -62,10 +75,11 @@ def check(data, rules, today):
         if not isinstance(raw_generated, str) or 'T' not in raw_generated:
             raise ValueError('not an ISO date-time')
         generated_dt = datetime.fromisoformat(raw_generated.replace('Z', '+00:00'))
-        if generated_dt.tzinfo is None:
+        if generated_dt.tzinfo is None or generated_dt.utcoffset() is None:
             raise ValueError('missing timezone')
-        generated_day = generated_dt.astimezone(timezone.utc).date()
-        if generated_day > today:
+        generated_utc = generated_dt.astimezone(timezone.utc)
+        generated_day = generated_utc.date()
+        if (now_utc is not None and generated_utc > now_utc) or (now_utc is None and generated_day > today):
             errors.append('generated_at is in the future')
     except ValueError:
         errors.append('generated_at must be a timezone-aware ISO date-time')
@@ -211,13 +225,25 @@ def main(argv):
     fail_on_stale = '--fail-on-stale' in args
     if fail_on_stale:
         args.remove('--fail-on-stale')
-    today = datetime.now(timezone.utc).date()
+    now = datetime.now(timezone.utc)
     rules_path = ROOT / 'data' / 'model-price-rules.json'
-    for flag in ('--today', '--rules'):
+    for flag in ('--now', '--today', '--rules'):
         if flag in args:
             i = args.index(flag)
-            if flag == '--today':
-                today = date.fromisoformat(args[i + 1])
+            if flag == '--now':
+                try:
+                    raw_now = args[i + 1]
+                    if 'T' not in raw_now:
+                        raise ValueError('not an ISO date-time')
+                    parsed_now = datetime.fromisoformat(raw_now.replace('Z', '+00:00'))
+                    if parsed_now.tzinfo is None or parsed_now.utcoffset() is None:
+                        raise ValueError('missing timezone')
+                    now = parsed_now.astimezone(timezone.utc)
+                except ValueError as exc:
+                    print(f'ERROR invalid --now timestamp: {exc}')
+                    return 1
+            elif flag == '--today':
+                now = date.fromisoformat(args[i + 1])
             else:
                 rules_path = Path(args[i + 1])
             del args[i:i + 2]
@@ -229,7 +255,8 @@ def main(argv):
     except (OSError, ValueError) as exc:
         print(f'ERROR cannot read price data or rules: {exc}')
         return 1
-    errors, stale, expired = check(data, rules, today)
+    today = now.date() if isinstance(now, datetime) else now
+    errors, stale, expired = check(data, rules, now)
 
     rows = data.get('rows') if isinstance(data, dict) and isinstance(data.get('rows'), list) else []
     print(f'{path.name}: {len(rows)} rows, checked against {today} (UTC)')

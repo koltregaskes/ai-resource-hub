@@ -2,15 +2,18 @@
 
 Rule and date-boundary tests run against a fixed fixture
 (scripts/fixtures/model-prices.fixture.json, checked 25 Nov 2026) with a
-pinned date, so daily data refreshes never change their outcome. The live
-data file is checked once, against the real current UTC date.
+pinned UTC instant, so daily data refreshes never change their outcome. The
+live data file is checked once, against the real current UTC instant.
 
 Run: python scripts/test_check_model_prices.py
 """
 import copy
 import importlib.util
+import io
 import json
+import tempfile
 import unittest
+from contextlib import redirect_stdout
 from datetime import date, datetime, timezone
 from pathlib import Path
 
@@ -22,12 +25,13 @@ spec.loader.exec_module(checker)
 RULES = json.loads((ROOT / 'data' / 'model-price-rules.json').read_text(encoding='utf-8'))
 FIXTURE = json.loads((ROOT / 'scripts' / 'fixtures' / 'model-prices.fixture.json').read_text(encoding='utf-8'))
 FIXTURE_DAY = date(2026, 11, 25)
+FIXTURE_NOW = datetime(2026, 11, 25, 18, 45, 0, tzinfo=timezone.utc)
 
 
-def errors_for(mutate):
+def errors_for(mutate, now=FIXTURE_NOW):
     data = copy.deepcopy(FIXTURE)
     mutate(data)
-    return checker.check(data, RULES, FIXTURE_DAY)[0]
+    return checker.check(data, RULES, now)[0]
 
 
 def row(data, row_id):
@@ -37,18 +41,18 @@ def row(data, row_id):
 class LiveDataTests(unittest.TestCase):
     def test_live_data_is_valid_today(self):
         live = json.loads((ROOT / 'data' / 'model-prices.json').read_text(encoding='utf-8'))
-        today = datetime.now(timezone.utc).date()
-        self.assertEqual(checker.check(live, RULES, today)[0], [])
+        now = datetime.now(timezone.utc)
+        self.assertEqual(checker.check(live, RULES, now)[0], [])
 
 
 class FixtureRuleTests(unittest.TestCase):
     def test_fixture_is_clean(self):
-        self.assertEqual(checker.check(FIXTURE, RULES, FIXTURE_DAY)[0], [])
+        self.assertEqual(checker.check(FIXTURE, RULES, FIXTURE_NOW)[0], [])
 
     def test_rejects_empty_or_wrong_schema(self):
         self.assertTrue(errors_for(lambda d: d.update(rows=[])))
         self.assertTrue(errors_for(lambda d: d.update(schema='model-prices/v1')))
-        self.assertTrue(checker.check({}, RULES, FIXTURE_DAY)[0])
+        self.assertTrue(checker.check({}, RULES, FIXTURE_NOW)[0])
 
     def test_rejects_non_finite_and_bad_values(self):
         for bad in (float('nan'), float('inf'), -1, True, '2', 1e-21):
@@ -111,6 +115,31 @@ class FixtureRuleTests(unittest.TestCase):
                       errors_for(lambda d: d.update(generated_at='2026-11-25T13:21:00')))
         self.assertIn('generated_at must be a timezone-aware ISO date-time',
                       errors_for(lambda d: d.update(generated_at='2026-11-25')))
+
+    def test_rejects_same_day_future_generated_at_instant(self):
+        # Exact boundary at current instant passes; +1s and +5h14m59s on the same UTC day fail (N04).
+        self.assertEqual(errors_for(lambda d: d.update(generated_at='2026-11-25T18:45:00Z')), [])
+        self.assertIn('generated_at is in the future',
+                      errors_for(lambda d: d.update(generated_at='2026-11-25T18:45:01Z')))
+        self.assertIn('generated_at is in the future',
+                      errors_for(lambda d: d.update(generated_at='2026-11-25T23:59:59Z')))
+        self.assertIn('generated_at is in the future',
+                      errors_for(lambda d: d.update(generated_at='2026-11-25T20:00:00+01:00')))
+
+        # Re-review N04 reproduction: at 2026-12-25T18:45:00Z, generated_at 2026-12-25T23:59:59Z must fail.
+        dec_now = datetime(2026, 12, 25, 18, 45, 0, tzinfo=timezone.utc)
+        dec_snapshot = copy.deepcopy(FIXTURE)
+        dec_snapshot['generated_at'] = '2026-12-25T23:59:59Z'
+        self.assertIn('generated_at is in the future', checker.check(dec_snapshot, RULES, dec_now)[0])
+
+        with tempfile.NamedTemporaryFile('w', suffix='.json', encoding='utf-8') as handle:
+            json.dump(dec_snapshot, handle)
+            handle.flush()
+            buf = io.StringIO()
+            with redirect_stdout(buf):
+                rc = checker.main([handle.name, '--now', '2026-12-25T18:45:00Z'])
+            self.assertEqual(rc, 1)
+            self.assertIn('ERROR generated_at is in the future', buf.getvalue())
 
     def test_stale_uses_calendar_days(self):
         _, stale, _ = checker.check(FIXTURE, RULES, date(2026, 12, 2))
