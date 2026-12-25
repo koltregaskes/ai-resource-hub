@@ -1,0 +1,57 @@
+---
+import { existsSync, readFileSync } from 'node:fs';
+import path from 'node:path';
+import {
+  COLLECTED_BENCHMARK_SOURCES, lastSuccessfulCheck, sourceHasStopped, type BenchmarkFreshnessFile,
+} from '../data/benchmark-freshness';
+
+interface Props {
+  scores: Array<{ source?: string | null; measuredAt?: string | null }>;
+}
+
+const file = path.join(process.cwd(), 'public', 'data', 'benchmarks-latest.json');
+const freshness: BenchmarkFreshnessFile | null = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : null;
+const now = new Date();
+const sources = COLLECTED_BENCHMARK_SOURCES.flatMap(({ id, name }) => {
+  const dates = Astro.props.scores.filter((row) => row.source === name).map((row) => row.measuredAt ?? '').sort();
+  if (!dates.length) return [];
+  const lastLiveAt = lastSuccessfulCheck(freshness, id);
+  return [{ name, lastLiveAt, newest: dates.at(-1)!.slice(0, 10), stopped: sourceHasStopped(lastLiveAt, now, 48) }];
+});
+const mixed = Astro.props.scores.some((row) => row.source !== 'Epoch AI');
+---
+
+{sources.length > 0 && (
+  <div class="my-3 space-y-1.5 text-xs leading-relaxed text-(--color-text-muted)">
+    {sources.map((source) => (
+      <p data-benchmark-source data-last-live={source.lastLiveAt ?? ''}>
+        <strong class="text-(--color-text-secondary)">{source.name}</strong>:{' '}
+        {source.lastLiveAt
+          ? <>last read successfully <time datetime={source.lastLiveAt}>{source.lastLiveAt.slice(0, 10)}</time>.</>
+          : <>no successful read recorded.</>}{' '}
+        Newest test shown here: <time datetime={source.newest}>{source.newest}</time>.{' '}
+        <span data-source-stopped hidden={!source.stopped} class="font-semibold text-(--color-warning)">
+          Updates from {source.name} have stopped. These are the last scores we received, so check each test date.
+        </span>
+      </p>
+    ))}
+    {sources.some((source) => source.name === 'Epoch AI') && (
+      <p>
+        Epoch AI scores are Epoch’s own test runs, from Epoch AI,{' '}
+        <a href="https://epoch.ai/benchmarks" class="underline">Capabilities &amp; benchmarking</a>,
+        licensed <a href="https://creativecommons.org/licenses/by/4.0/" class="underline">CC BY 4.0</a>.
+        We show them out of 100. Where Epoch tested a model at more than one effort setting or thinking budget, we show the highest score and its setting.
+        ± is one standard error. The test date is the day that run started.
+        {mixed && ' Scores from other sources were not run the same way, so compare across sources with care.'}
+      </p>
+    )}
+  </div>
+)}
+
+<script>
+  // The page is static, so a stopped updater can only be noticed in the reader's browser.
+  for (const row of document.querySelectorAll<HTMLElement>('[data-benchmark-source]')) {
+    const age = Date.now() - Date.parse(row.dataset.lastLive ?? '');
+    if (!(age <= 48 * 3_600_000)) row.querySelector<HTMLElement>('[data-source-stopped]')!.hidden = false;
+  }
+</script>

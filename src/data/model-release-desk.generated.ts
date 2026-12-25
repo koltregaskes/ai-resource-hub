@@ -1,9 +1,9 @@
 export const modelReleaseDesk = {
-  "generatedAt": "2026-12-23T09:55:11.411Z",
+  "generatedAt": "2026-12-25T15:04:43.374Z",
   "releaseWindowDays": 120,
   "relatedStoryWindowDays": 30,
   "newestVerifiedRelease": "2026-12-11",
-  "newestCatalogueRelease": "2026-12-21",
+  "newestCatalogueRelease": "2026-12-25",
   "labUpdates": {
     "alibaba": [
       {
@@ -81,6 +81,11 @@ export const modelReleaseDesk = {
     ],
     "amazon": [
       {
+        "title": "Claude Fable 5.2 and Mythos 5.2 now available on Amazon Bedrock with EU cross-Region inference",
+        "date": "2026-12-23",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/claude-fable-mythos-bedrock-eu/"
+      },
+      {
         "title": "Claude Sonnet 5.6 and Claude Opus 5.6 are now available on Amazon Bedrock in AWS GovCloud (US)",
         "date": "2026-12-21",
         "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/claude-sonnet-opus-5-6-govcloud/"
@@ -134,11 +139,6 @@ export const modelReleaseDesk = {
         "title": "Introducing the new Amazon Bedrock console",
         "date": "2026-12-07",
         "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-new-console-runtime/"
-      },
-      {
-        "title": "Web Search on Amazon Bedrock now available for OpenAI GPT models on the bedrock-runtime endpoint",
-        "date": "2026-12-07",
-        "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/bedrock-web-search-runtime/"
       }
     ],
     "anthropic": [
@@ -400,6 +400,16 @@ export const modelReleaseDesk = {
     ],
     "openai": [
       {
+        "title": "Animating worlds",
+        "date": "2026-12-23",
+        "url": "https://openai.com/index/animating-worlds"
+      },
+      {
+        "title": "A Sonnet for Another Machine",
+        "date": "2026-12-23",
+        "url": "https://openai.com/index/surprising-agent-behavior-in-eim1"
+      },
+      {
         "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
         "date": "2026-12-22",
         "url": "https://openai.com/index/chatgpt-financial-services-updates"
@@ -448,16 +458,6 @@ export const modelReleaseDesk = {
         "title": "Qodo reviews code 1.5x as fast with 50% fewer tokens",
         "date": "2026-12-18",
         "url": "https://openai.com/business/customer-stories/qodo"
-      },
-      {
-        "title": "From better models to faster inference with Etched",
-        "date": "2026-12-18",
-        "url": "https://openai.com/index/faster-inference-with-etched"
-      },
-      {
-        "title": "How we built Intelligent UI in ChatGPT",
-        "date": "2026-12-18",
-        "url": "https://openai.com/index/how-we-built-intelligent-ui"
       }
     ],
     "zhipu": [
@@ -532,15 +532,95 @@ export const modelReleaseDesk = {
   "stats": {
     "totalReleases": 80,
     "highPriority": 16,
-    "readyForEditor": 37,
-    "officiallyVerified": 51,
-    "watchOnly": 29,
+    "readyForEditor": 36,
+    "officiallyVerified": 50,
+    "watchOnly": 30,
     "openSource": 4
   },
   "releases": [
     {
+      "id": "kimi-k3.2-flash",
+      "fileSlug": "2026-12-25-kimi-k3-2-flash-release-brief",
+      "modelName": "Kimi K3.2 Flash",
+      "providerId": "moonshot",
+      "providerName": "Moonshot AI",
+      "providerColour": "#f59e0b",
+      "releaseDate": "2026-12-25",
+      "releaseDateLabel": "25 Dec 2026",
+      "catalogueReleaseDate": "2026-12-25",
+      "firstSeen": "2026-12-25",
+      "officialSourceDate": null,
+      "officialEvidence": null,
+      "ageDays": 0,
+      "status": "tracking",
+      "category": "llm",
+      "fieldStates": {
+        "released": "unverified",
+        "context_window": "unverified",
+        "max_output": "unverified",
+        "open_source": "unverified",
+        "modality": "unverified",
+        "api_available": "unverified",
+        "status": "unverified",
+        "category": "unverified",
+        "input_price": "unverified",
+        "output_price": "unverified",
+        "cached_input_price": "unverified"
+      },
+      "verificationState": "discovery_only",
+      "priority": "high",
+      "draftStatus": "watch_only",
+      "officialUrl": null,
+      "providerStatusUrl": null,
+      "providerDocsUrl": "https://platform.moonshot.ai/docs/pricing/tools.en-US",
+      "openSource": null,
+      "openSourceState": "unverified",
+      "apiAvailable": null,
+      "apiAvailableState": "unverified",
+      "modality": null,
+      "contextWindow": null,
+      "contextWindowState": "unverified",
+      "maxOutput": null,
+      "maxOutputState": "unverified",
+      "qualityScore": null,
+      "qualityScoreState": "suppressed_untraceable",
+      "inputPrice": null,
+      "inputPriceState": "unverified",
+      "outputPrice": null,
+      "outputPriceState": "unverified",
+      "pricingSource": null,
+      "pricingUpdated": null,
+      "tokenPriceCitation": null,
+      "summary": "Kimi K3.2 Flash is a currently tracked release from Moonshot AI. Auto-tracked from OpenRouter discovery (moonshotai/kimi-k3.2-flash); awaiting official verification. This is a discovery-only record. It must stay on the watchlist until a model-level primary source confirms it.",
+      "dek": "Moonshot AI's Kimi K3.2 Flash is on the release desk with 0 related stories and 0 benchmark signals to review.",
+      "whyItMatters": [
+        "Benchmark coverage is still thin, so the first post should separate launch claims from verified performance.",
+        "This still needs outside coverage gathering, so the editor should expect a source-light draft first."
+      ],
+      "checklist": [
+        "Confirm the model exists using a model-level provider source before drafting any release claim.",
+        "Summarise the official launch post and link the primary docs first.",
+        "Cross-check any benchmark claims against tracked evals and note gaps clearly.",
+        "Confirm pricing, context window, API availability, and local/open-weight status.",
+        "Pull early external reactions from trusted analysts, benchmark trackers, or engineering write-ups."
+      ],
+      "threadPlan": [
+        "Lead with the hook: what Moonshot AI actually launched with Kimi K3.2 Flash, and why it matters now.",
+        "Follow with the official facts only: availability, context window, pricing, access level, and any stated positioning against the previous family.",
+        "Be explicit that benchmark and eval coverage is still thin, so the first take should stay launch-first rather than overclaiming performance.",
+        "Flag the missing outside reaction lane so the editor knows to top up community or analyst feedback before publish.",
+        "Keep the chronology explicit: this release landed on 25 Dec 2026 and should be framed against the models it is replacing or competing with."
+      ],
+      "benchmarkHighlights": [],
+      "relatedStories": [],
+      "draftPath": "editorial/release-drafts/2026-12-25-kimi-k3-2-flash-release-brief.md",
+      "benchmarkCount": 0,
+      "storyCount": 0,
+      "sourceCount": 0
+    },
+    {
       "id": "claude-opus-5.6",
-      "fileSlug": "2026-12-23-claude-opus-5-6-release-brief",
+      "fileSlug": "2026-12-25-claude-opus-5-6-release-brief",
       "modelName": "Claude Opus 5.6",
       "providerId": "anthropic",
       "providerName": "Anthropic",
@@ -551,7 +631,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-21",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 2,
+      "ageDays": 4,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -592,10 +672,10 @@ export const modelReleaseDesk = {
       "pricingUpdated": null,
       "tokenPriceCitation": null,
       "summary": "Claude Opus 5.6 is a currently tracked release from Anthropic. Auto-tracked from OpenRouter discovery (anthropic/claude-opus-5.6); awaiting official verification. This is a discovery-only record. It must stay on the watchlist until a model-level primary source confirms it.",
-      "dek": "Anthropic's Claude Opus 5.6 is on the release desk with 1 related story and 3 benchmark signals to review.",
+      "dek": "Anthropic's Claude Opus 5.6 is on the release desk with 0 related stories and 4 benchmark signals to review.",
       "whyItMatters": [
-        "There are already 3 benchmark signal(s) attached, so we can compare claims against measured results quickly.",
-        "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
+        "There are already 4 benchmark signal(s) attached, so we can compare claims against measured results quickly.",
+        "This still needs outside coverage gathering, so the editor should expect a source-light draft first."
       ],
       "checklist": [
         "Confirm the model exists using a model-level provider source before drafting any release claim.",
@@ -608,10 +688,22 @@ export const modelReleaseDesk = {
         "Lead with the hook: what Anthropic actually launched with Claude Opus 5.6, and why it matters now.",
         "Follow with the official facts only: availability, context window, pricing, access level, and any stated positioning against the previous family.",
         "Add the benchmark and eval slide next so readers can separate launch claims from measured evidence.",
-        "Close with early outside reaction and what to watch next, using summaries rather than a bare link dump.",
+        "Flag the missing outside reaction lane so the editor knows to top up community or analyst feedback before publish.",
         "Keep the chronology explicit: this release landed on 21 Dec 2026 and should be framed against the models it is replacing or competing with."
       ],
       "benchmarkHighlights": [
+        {
+          "benchmark_id": "ebr-bench",
+          "benchmark_name": "EBR-bench",
+          "category": "reasoning",
+          "score": 100,
+          "scale_max": 100,
+          "source": "Epoch AI",
+          "sourceUrl": "https://epoch.ai/data/benchmark_data.zip#ebr_bench.csv/jM6eXPZtEE7WqFeCjiAkVW",
+          "measuredAt": "2026-12-22T05:04:54.000Z",
+          "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), ebr_bench.csv, run jM6eXPZtEE7WqFeCjiAkVW, claude-opus-5-6_max. Best score across scorers; date is the evaluation start.",
+          "evidenceState": "verified-row"
+        },
         {
           "benchmark_id": "duellab-gamebench-2",
           "benchmark_name": "DuelLab GameBench 2",
@@ -649,24 +741,15 @@ export const modelReleaseDesk = {
           "evidenceState": "verified-row"
         }
       ],
-      "relatedStories": [
-        {
-          "title": "Anthropic debuts new models with controversial restrictions on AI research",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/1060317/claude-opus-sonnet-5-6-ai-restrictions",
-          "source": "The Verge AI",
-          "date": "2026-12-21",
-          "summary": "On Monday, Anthropic introduced two new models - Claude Opus 5.6 and Claude Sonnet 5.6 - and described them as \"smarter models for everyday coding and professional work.\" But the biggest news about the model releases was arguably announced days before: Anthropic is blocking its models from helping with more forms of AI",
-          "routingTags": []
-        }
-      ],
-      "draftPath": "editorial/release-drafts/2026-12-23-claude-opus-5-6-release-brief.md",
-      "benchmarkCount": 3,
-      "storyCount": 1,
-      "sourceCount": 1
+      "relatedStories": [],
+      "draftPath": "editorial/release-drafts/2026-12-25-claude-opus-5-6-release-brief.md",
+      "benchmarkCount": 4,
+      "storyCount": 0,
+      "sourceCount": 0
     },
     {
       "id": "claude-sonnet-5.6",
-      "fileSlug": "2026-12-23-claude-sonnet-5-6-release-brief",
+      "fileSlug": "2026-12-25-claude-sonnet-5-6-release-brief",
       "modelName": "Claude Sonnet 5.6",
       "providerId": "anthropic",
       "providerName": "Anthropic",
@@ -677,7 +760,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-21",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 2,
+      "ageDays": 4,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -718,10 +801,10 @@ export const modelReleaseDesk = {
       "pricingUpdated": null,
       "tokenPriceCitation": null,
       "summary": "Claude Sonnet 5.6 is a currently tracked release from Anthropic. Auto-tracked from OpenRouter discovery (anthropic/claude-sonnet-5.6); awaiting official verification. This is a discovery-only record. It must stay on the watchlist until a model-level primary source confirms it.",
-      "dek": "Anthropic's Claude Sonnet 5.6 is on the release desk with 1 related story and 3 benchmark signals to review.",
+      "dek": "Anthropic's Claude Sonnet 5.6 is on the release desk with 0 related stories and 4 benchmark signals to review.",
       "whyItMatters": [
-        "There are already 3 benchmark signal(s) attached, so we can compare claims against measured results quickly.",
-        "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
+        "There are already 4 benchmark signal(s) attached, so we can compare claims against measured results quickly.",
+        "This still needs outside coverage gathering, so the editor should expect a source-light draft first."
       ],
       "checklist": [
         "Confirm the model exists using a model-level provider source before drafting any release claim.",
@@ -734,7 +817,7 @@ export const modelReleaseDesk = {
         "Lead with the hook: what Anthropic actually launched with Claude Sonnet 5.6, and why it matters now.",
         "Follow with the official facts only: availability, context window, pricing, access level, and any stated positioning against the previous family.",
         "Add the benchmark and eval slide next so readers can separate launch claims from measured evidence.",
-        "Close with early outside reaction and what to watch next, using summaries rather than a bare link dump.",
+        "Flag the missing outside reaction lane so the editor knows to top up community or analyst feedback before publish.",
         "Keep the chronology explicit: this release landed on 21 Dec 2026 and should be framed against the models it is replacing or competing with."
       ],
       "benchmarkHighlights": [
@@ -763,6 +846,18 @@ export const modelReleaseDesk = {
           "evidenceState": "verified-row"
         },
         {
+          "benchmark_id": "ebr-bench",
+          "benchmark_name": "EBR-bench",
+          "category": "reasoning",
+          "score": 80,
+          "scale_max": 100,
+          "source": "Epoch AI",
+          "sourceUrl": "https://epoch.ai/data/benchmark_data.zip#ebr_bench.csv/SV7i7tWUYMwJy8LpVL3MXV",
+          "measuredAt": "2026-12-22T05:04:37.000Z",
+          "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), ebr_bench.csv, run SV7i7tWUYMwJy8LpVL3MXV, claude-sonnet-5-6_max. Best score across scorers; date is the evaluation start.",
+          "evidenceState": "verified-row"
+        },
+        {
           "benchmark_id": "simpleqa-verified",
           "benchmark_name": "SimpleQA Verified",
           "category": "knowledge",
@@ -775,24 +870,15 @@ export const modelReleaseDesk = {
           "evidenceState": "verified-row"
         }
       ],
-      "relatedStories": [
-        {
-          "title": "Anthropic debuts new models with controversial restrictions on AI research",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/1060317/claude-opus-sonnet-5-6-ai-restrictions",
-          "source": "The Verge AI",
-          "date": "2026-12-21",
-          "summary": "On Monday, Anthropic introduced two new models - Claude Opus 5.6 and Claude Sonnet 5.6 - and described them as \"smarter models for everyday coding and professional work.\" But the biggest news about the model releases was arguably announced days before: Anthropic is blocking its models from helping with more forms of AI",
-          "routingTags": []
-        }
-      ],
-      "draftPath": "editorial/release-drafts/2026-12-23-claude-sonnet-5-6-release-brief.md",
-      "benchmarkCount": 3,
-      "storyCount": 1,
-      "sourceCount": 1
+      "relatedStories": [],
+      "draftPath": "editorial/release-drafts/2026-12-25-claude-sonnet-5-6-release-brief.md",
+      "benchmarkCount": 4,
+      "storyCount": 0,
+      "sourceCount": 0
     },
     {
       "id": "gpt-6.2-cyber",
-      "fileSlug": "2026-12-23-gpt-6-2-cyber-release-brief",
+      "fileSlug": "2026-12-25-gpt-6-2-cyber-release-brief",
       "modelName": "GPT-6.2 Cyber",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -803,7 +889,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-21",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 2,
+      "ageDays": 4,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -844,10 +930,10 @@ export const modelReleaseDesk = {
       "pricingUpdated": null,
       "tokenPriceCitation": null,
       "summary": "GPT-6.2 Cyber is a currently tracked release from OpenAI. Auto-tracked from OpenRouter discovery (openai/gpt-6.2-cyber); awaiting official verification. This is a discovery-only record. It must stay on the watchlist until a model-level primary source confirms it.",
-      "dek": "OpenAI's GPT-6.2 Cyber is on the release desk with 1 related story and 0 benchmark signals to review.",
+      "dek": "OpenAI's GPT-6.2 Cyber is on the release desk with 0 related stories and 0 benchmark signals to review.",
       "whyItMatters": [
         "Benchmark coverage is still thin, so the first post should separate launch claims from verified performance.",
-        "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
+        "This still needs outside coverage gathering, so the editor should expect a source-light draft first."
       ],
       "checklist": [
         "Confirm the model exists using a model-level provider source before drafting any release claim.",
@@ -860,28 +946,19 @@ export const modelReleaseDesk = {
         "Lead with the hook: what OpenAI actually launched with GPT-6.2 Cyber, and why it matters now.",
         "Follow with the official facts only: availability, context window, pricing, access level, and any stated positioning against the previous family.",
         "Be explicit that benchmark and eval coverage is still thin, so the first take should stay launch-first rather than overclaiming performance.",
-        "Close with early outside reaction and what to watch next, using summaries rather than a bare link dump.",
+        "Flag the missing outside reaction lane so the editor knows to top up community or analyst feedback before publish.",
         "Keep the chronology explicit: this release landed on 21 Dec 2026 and should be framed against the models it is replacing or competing with."
       ],
       "benchmarkHighlights": [],
-      "relatedStories": [
-        {
-          "title": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
-          "url": "https://openai.com/index/introducing-gpt-6-2-cyber",
-          "source": "OpenAI News",
-          "date": "2026-12-21",
-          "summary": "Meet GPT-6.2 Cyber, OpenAI's newest cybersecurity model for vulnerability research and binary reverse engineering, with early access through Daybreak Red.",
-          "routingTags": []
-        }
-      ],
-      "draftPath": "editorial/release-drafts/2026-12-23-gpt-6-2-cyber-release-brief.md",
+      "relatedStories": [],
+      "draftPath": "editorial/release-drafts/2026-12-25-gpt-6-2-cyber-release-brief.md",
       "benchmarkCount": 0,
-      "storyCount": 1,
-      "sourceCount": 1
+      "storyCount": 0,
+      "sourceCount": 0
     },
     {
       "id": "gemini-helium",
-      "fileSlug": "2026-12-23-gemini-helium-release-brief",
+      "fileSlug": "2026-12-25-gemini-helium-release-brief",
       "modelName": "Gemini Helium",
       "providerId": "google",
       "providerName": "Google",
@@ -892,7 +969,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-18",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 5,
+      "ageDays": 7,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -1015,14 +1092,14 @@ export const modelReleaseDesk = {
         }
       ],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-12-23-gemini-helium-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-25-gemini-helium-release-brief.md",
       "benchmarkCount": 5,
       "storyCount": 0,
       "sourceCount": 0
     },
     {
       "id": "muse-glimmer-1.5",
-      "fileSlug": "2026-12-23-muse-glimmer-1-5-release-brief",
+      "fileSlug": "2026-12-25-muse-glimmer-1-5-release-brief",
       "modelName": "Muse Glimmer 1.5",
       "providerId": "meta",
       "providerName": "Meta",
@@ -1033,7 +1110,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-19",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 5,
+      "ageDays": 7,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -1108,14 +1185,14 @@ export const modelReleaseDesk = {
         }
       ],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-12-23-muse-glimmer-1-5-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-25-muse-glimmer-1-5-release-brief.md",
       "benchmarkCount": 1,
       "storyCount": 0,
       "sourceCount": 0
     },
     {
       "id": "mistral-5-flash",
-      "fileSlug": "2026-12-23-mistral-5-flash-release-brief",
+      "fileSlug": "2026-12-25-mistral-5-flash-release-brief",
       "modelName": "Mistral 5 Flash",
       "providerId": "mistral",
       "providerName": "Mistral",
@@ -1126,7 +1203,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-17",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 6,
+      "ageDays": 8,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -1201,14 +1278,14 @@ export const modelReleaseDesk = {
         }
       ],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-12-23-mistral-5-flash-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-25-mistral-5-flash-release-brief.md",
       "benchmarkCount": 1,
       "storyCount": 0,
       "sourceCount": 0
     },
     {
       "id": "mistral-5-nano",
-      "fileSlug": "2026-12-23-mistral-5-nano-release-brief",
+      "fileSlug": "2026-12-25-mistral-5-nano-release-brief",
       "modelName": "Mistral 5 Nano",
       "providerId": "mistral",
       "providerName": "Mistral",
@@ -1219,7 +1296,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-17",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 6,
+      "ageDays": 8,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -1294,14 +1371,14 @@ export const modelReleaseDesk = {
         }
       ],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-12-23-mistral-5-nano-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-25-mistral-5-nano-release-brief.md",
       "benchmarkCount": 1,
       "storyCount": 0,
       "sourceCount": 0
     },
     {
       "id": "deepseek-v4.1-flash-1214",
-      "fileSlug": "2026-12-23-deepseek-v4-1-flash-1214-release-brief",
+      "fileSlug": "2026-12-25-deepseek-v4-1-flash-1214-release-brief",
       "modelName": "DeepSeek V4.1 Flash 1214",
       "providerId": "deepseek",
       "providerName": "DeepSeek",
@@ -1312,7 +1389,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-14",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 9,
+      "ageDays": 11,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -1387,7 +1464,7 @@ export const modelReleaseDesk = {
         }
       ],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-12-23-deepseek-v4-1-flash-1214-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-25-deepseek-v4-1-flash-1214-release-brief.md",
       "benchmarkCount": 1,
       "storyCount": 0,
       "sourceCount": 0
@@ -1409,7 +1486,7 @@ export const modelReleaseDesk = {
         "date": "2026-12-11",
         "url": "https://openai.com/index/introducing-gpt-6-3-astra"
       },
-      "ageDays": 12,
+      "ageDays": 14,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -1447,7 +1524,7 @@ export const modelReleaseDesk = {
       "pricingUpdated": null,
       "tokenPriceCitation": null,
       "summary": "GPT-6.3 Astra is a currently tracked release from OpenAI. A model-level official source is attached, so this can enter source-first editorial review.",
-      "dek": "OpenAI's GPT-6.3 Astra is on the release desk with 2 related stories and 5 benchmark signals to review.",
+      "dek": "OpenAI's GPT-6.3 Astra is on the release desk with 1 related story and 5 benchmark signals to review.",
       "whyItMatters": [
         "There are already 5 benchmark signal(s) attached, so we can compare claims against measured results quickly.",
         "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
@@ -1535,24 +1612,16 @@ export const modelReleaseDesk = {
           "date": "2026-12-22",
           "summary": "Explore the new ChatGPT for Financial Services with GPT-6.3 Astra: stronger financial reasoning, improved financial search, company screening tools, and expanded financial data.",
           "routingTags": []
-        },
-        {
-          "title": "Hebbia gets the right answer in 40% fewer steps with GPT-6.3",
-          "url": "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra",
-          "source": "OpenAI News",
-          "date": "2026-12-21",
-          "summary": "With GPT-6.3 Astra, Hebbia helps deal teams spend less time piecing together numbers and more time weighing what they mean.",
-          "routingTags": []
         }
       ],
       "draftPath": "editorial/release-drafts/2026-12-11-gpt-6-3-astra-release-brief.md",
       "benchmarkCount": 5,
-      "storyCount": 2,
-      "sourceCount": 3
+      "storyCount": 1,
+      "sourceCount": 2
     },
     {
       "id": "muse-ember-1.1",
-      "fileSlug": "2026-12-23-muse-ember-1-1-release-brief",
+      "fileSlug": "2026-12-25-muse-ember-1-1-release-brief",
       "modelName": "Muse Ember 1.1",
       "providerId": "meta",
       "providerName": "Meta",
@@ -1563,7 +1632,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-16",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 15,
+      "ageDays": 17,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -1686,14 +1755,14 @@ export const modelReleaseDesk = {
         }
       ],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-12-23-muse-ember-1-1-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-25-muse-ember-1-1-release-brief.md",
       "benchmarkCount": 5,
       "storyCount": 0,
       "sourceCount": 0
     },
     {
       "id": "gemini-nano-banana-3",
-      "fileSlug": "2026-12-23-nano-banana-3-release-brief",
+      "fileSlug": "2026-12-25-nano-banana-3-release-brief",
       "modelName": "Nano Banana 3",
       "providerId": "google",
       "providerName": "Google",
@@ -1704,7 +1773,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-08",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 15,
+      "ageDays": 17,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -1766,7 +1835,7 @@ export const modelReleaseDesk = {
       ],
       "benchmarkHighlights": [],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-12-23-nano-banana-3-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-25-nano-banana-3-release-brief.md",
       "benchmarkCount": 0,
       "storyCount": 0,
       "sourceCount": 0
@@ -1788,7 +1857,7 @@ export const modelReleaseDesk = {
         "date": "2026-12-04",
         "url": "https://github.com/QwenLM/Qwen4"
       },
-      "ageDays": 19,
+      "ageDays": 21,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -1917,7 +1986,7 @@ export const modelReleaseDesk = {
         "date": "2026-12-03",
         "url": "https://platform.minimax.io/docs/release-notes/models"
       },
-      "ageDays": 20,
+      "ageDays": 22,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -1931,7 +2000,7 @@ export const modelReleaseDesk = {
         "cached_input_price": "unverified"
       },
       "verificationState": "official",
-      "priority": "high",
+      "priority": "watch",
       "draftStatus": "ready_for_editor",
       "officialUrl": "https://platform.minimax.io/docs/release-notes/models",
       "providerStatusUrl": null,
@@ -2022,7 +2091,7 @@ export const modelReleaseDesk = {
         "date": "2026-12-01",
         "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html"
       },
-      "ageDays": 22,
+      "ageDays": 24,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -2102,7 +2171,7 @@ export const modelReleaseDesk = {
         "date": "2026-11-23",
         "url": "https://z.ai/blog/glm-5.4"
       },
-      "ageDays": 30,
+      "ageDays": 32,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -2228,7 +2297,7 @@ export const modelReleaseDesk = {
     },
     {
       "id": "pixtral-large-2502",
-      "fileSlug": "2026-12-23-pixtral-large-2502-release-brief",
+      "fileSlug": "2026-12-25-pixtral-large-2502-release-brief",
       "modelName": "Pixtral Large 2502",
       "providerId": "mistral",
       "providerName": "Mistral",
@@ -2239,7 +2308,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 33,
+      "ageDays": 35,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -2301,7 +2370,7 @@ export const modelReleaseDesk = {
       ],
       "benchmarkHighlights": [],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-12-23-pixtral-large-2502-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-25-pixtral-large-2502-release-brief.md",
       "benchmarkCount": 0,
       "storyCount": 0,
       "sourceCount": 0
@@ -2319,7 +2388,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-16",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 34,
+      "ageDays": 36,
       "status": "active",
       "category": "image",
       "fieldStates": {
@@ -2402,7 +2471,7 @@ export const modelReleaseDesk = {
         "date": "2026-11-18",
         "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/"
       },
-      "ageDays": 35,
+      "ageDays": 37,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -2548,7 +2617,7 @@ export const modelReleaseDesk = {
         "date": "2026-11-17",
         "url": "https://openai.com/index/introducing-gpt-6-2-astra-sol/"
       },
-      "ageDays": 36,
+      "ageDays": 38,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -2679,7 +2748,7 @@ export const modelReleaseDesk = {
     },
     {
       "id": "gpt-6.2-astra-pro",
-      "fileSlug": "2026-12-23-gpt-6-2-astra-pro-release-brief",
+      "fileSlug": "2026-12-25-gpt-6-2-astra-pro-release-brief",
       "modelName": "GPT-6.2 Astra Pro",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -2690,7 +2759,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 36,
+      "ageDays": 38,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -2765,7 +2834,7 @@ export const modelReleaseDesk = {
         }
       ],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-12-23-gpt-6-2-astra-pro-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-25-gpt-6-2-astra-pro-release-brief.md",
       "benchmarkCount": 1,
       "storyCount": 0,
       "sourceCount": 0
@@ -2787,7 +2856,7 @@ export const modelReleaseDesk = {
         "date": "2026-11-17",
         "url": "https://openai.com/index/introducing-gpt-6-2-astra-sol/"
       },
-      "ageDays": 36,
+      "ageDays": 38,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -2827,7 +2896,7 @@ export const modelReleaseDesk = {
         "sourceUrl": "https://developers.openai.com/api/docs/pricing",
         "checkedAt": "2026-12-17",
         "tier": "short context",
-        "stale": false
+        "stale": true
       },
       "summary": "GPT-6.2 Sol is a currently tracked release from OpenAI. Current tracked pricing: $2.00 in / $10.00 out per million tokens. A model-level official source is attached, so this can enter source-first editorial review.",
       "dek": "OpenAI's GPT-6.2 Sol is on the release desk with 0 related stories and 5 benchmark signals to review.",
@@ -2918,7 +2987,7 @@ export const modelReleaseDesk = {
     },
     {
       "id": "gpt-6.2-sol-pro",
-      "fileSlug": "2026-12-23-gpt-6-2-sol-pro-release-brief",
+      "fileSlug": "2026-12-25-gpt-6-2-sol-pro-release-brief",
       "modelName": "GPT-6.2 Sol Pro",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -2929,7 +2998,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 36,
+      "ageDays": 38,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -3004,7 +3073,7 @@ export const modelReleaseDesk = {
         }
       ],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-12-23-gpt-6-2-sol-pro-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-25-gpt-6-2-sol-pro-release-brief.md",
       "benchmarkCount": 1,
       "storyCount": 0,
       "sourceCount": 0
@@ -3026,7 +3095,7 @@ export const modelReleaseDesk = {
         "date": "2026-11-16",
         "url": "https://data.alibabagroup.com/ecms-files/1532295521/cecc5998-4c9c-4267-9e18-dafbfe2aa10f/%5BPress%20Release%5D%20Alibaba%20Unveils%20Qwen4-Max.pdf"
       },
-      "ageDays": 37,
+      "ageDays": 39,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -3167,7 +3236,7 @@ export const modelReleaseDesk = {
         "date": "2026-11-12",
         "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/"
       },
-      "ageDays": 41,
+      "ageDays": 43,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -3313,7 +3382,7 @@ export const modelReleaseDesk = {
         "date": "2026-11-10",
         "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/"
       },
-      "ageDays": 43,
+      "ageDays": 45,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -3459,7 +3528,7 @@ export const modelReleaseDesk = {
         "date": "2026-11-09",
         "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2"
       },
-      "ageDays": 44,
+      "ageDays": 46,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -3494,10 +3563,10 @@ export const modelReleaseDesk = {
       "outputPrice": 40,
       "outputPriceState": "verified",
       "pricingSource": "https://platform.claude.com/docs/en/about-claude/pricing",
-      "pricingUpdated": "2026-12-22",
+      "pricingUpdated": "2026-12-24",
       "tokenPriceCitation": {
         "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
-        "checkedAt": "2026-12-22",
+        "checkedAt": "2026-12-24",
         "tier": "standard",
         "stale": false
       },
@@ -3605,7 +3674,7 @@ export const modelReleaseDesk = {
         "date": "2026-11-09",
         "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2"
       },
-      "ageDays": 44,
+      "ageDays": 46,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -3681,7 +3750,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 44,
+      "ageDays": 46,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -3773,7 +3842,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-16",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 44,
+      "ageDays": 46,
       "status": "active",
       "category": "image",
       "fieldStates": {
@@ -3856,7 +3925,7 @@ export const modelReleaseDesk = {
         "date": "2026-11-05",
         "url": "https://blog.google/innovation-and-ai/technology/developers-tools/introducing-gemini-omni-1-2-flash/"
       },
-      "ageDays": 48,
+      "ageDays": 50,
       "status": "active",
       "category": "llm",
       "fieldStates": {
@@ -3924,7 +3993,7 @@ export const modelReleaseDesk = {
     },
     {
       "id": "claude-mythos-5",
-      "fileSlug": "2026-12-23-claude-mythos-5-release-brief",
+      "fileSlug": "2026-12-25-claude-mythos-5-release-brief",
       "modelName": "Claude Mythos 5",
       "providerId": "anthropic",
       "providerName": "Anthropic",
@@ -3935,7 +4004,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 55,
+      "ageDays": 57,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -3997,14 +4066,14 @@ export const modelReleaseDesk = {
       ],
       "benchmarkHighlights": [],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-12-23-claude-mythos-5-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-25-claude-mythos-5-release-brief.md",
       "benchmarkCount": 0,
       "storyCount": 0,
       "sourceCount": 0
     },
     {
       "id": "claude-mythos-5.1",
-      "fileSlug": "2026-12-23-claude-mythos-5-1-release-brief",
+      "fileSlug": "2026-12-25-claude-mythos-5-1-release-brief",
       "modelName": "Claude Mythos 5.1",
       "providerId": "anthropic",
       "providerName": "Anthropic",
@@ -4015,7 +4084,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 55,
+      "ageDays": 57,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -4077,14 +4146,14 @@ export const modelReleaseDesk = {
       ],
       "benchmarkHighlights": [],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-12-23-claude-mythos-5-1-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-25-claude-mythos-5-1-release-brief.md",
       "benchmarkCount": 0,
       "storyCount": 0,
       "sourceCount": 0
     },
     {
       "id": "gpt-5.6-cyber",
-      "fileSlug": "2026-12-23-gpt-5-6-cyber-release-brief",
+      "fileSlug": "2026-12-25-gpt-5-6-cyber-release-brief",
       "modelName": "GPT-5.6 Cyber",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -4095,7 +4164,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 55,
+      "ageDays": 57,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -4157,7 +4226,7 @@ export const modelReleaseDesk = {
       ],
       "benchmarkHighlights": [],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-12-23-gpt-5-6-cyber-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-25-gpt-5-6-cyber-release-brief.md",
       "benchmarkCount": 0,
       "storyCount": 0,
       "sourceCount": 0
@@ -4179,7 +4248,7 @@ export const modelReleaseDesk = {
         "date": "2026-10-26",
         "url": "https://openai.com/index/introducing-gpt-6-1-terra"
       },
-      "ageDays": 58,
+      "ageDays": 60,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -4214,10 +4283,10 @@ export const modelReleaseDesk = {
       "outputPrice": 5,
       "outputPriceState": "verified",
       "pricingSource": "https://developers.openai.com/api/docs/pricing.md",
-      "pricingUpdated": "2026-12-22",
+      "pricingUpdated": "2026-12-24",
       "tokenPriceCitation": {
         "sourceUrl": "https://developers.openai.com/api/docs/pricing.md",
-        "checkedAt": "2026-12-22",
+        "checkedAt": "2026-12-24",
         "tier": "short context",
         "stale": false
       },
@@ -4310,7 +4379,7 @@ export const modelReleaseDesk = {
     },
     {
       "id": "gpt-6.1-terra-pro",
-      "fileSlug": "2026-12-23-gpt-6-1-terra-pro-release-brief",
+      "fileSlug": "2026-12-25-gpt-6-1-terra-pro-release-brief",
       "modelName": "GPT-6.1 Terra Pro",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -4321,7 +4390,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 58,
+      "ageDays": 60,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -4396,14 +4465,14 @@ export const modelReleaseDesk = {
         }
       ],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-12-23-gpt-6-1-terra-pro-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-25-gpt-6-1-terra-pro-release-brief.md",
       "benchmarkCount": 1,
       "storyCount": 0,
       "sourceCount": 0
     },
     {
       "id": "kimi-k3.1-pro",
-      "fileSlug": "2026-12-23-kimi-k3-1-pro-release-brief",
+      "fileSlug": "2026-12-25-kimi-k3-1-pro-release-brief",
       "modelName": "Kimi K3.1 Pro",
       "providerId": "moonshot",
       "providerName": "Moonshot AI",
@@ -4414,7 +4483,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 61,
+      "ageDays": 63,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -4501,7 +4570,7 @@ export const modelReleaseDesk = {
         }
       ],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-12-23-kimi-k3-1-pro-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-25-kimi-k3-1-pro-release-brief.md",
       "benchmarkCount": 2,
       "storyCount": 0,
       "sourceCount": 0
@@ -4524,7 +4593,7 @@ export const modelReleaseDesk = {
         "url": "https://www.minimax.io/blog/minimax-m31f",
         "modelName": "MiniMax M3.1 Flash"
       },
-      "ageDays": 65,
+      "ageDays": 67,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -4595,7 +4664,7 @@ export const modelReleaseDesk = {
     },
     {
       "id": "deepseek-v4.1-flash-1017",
-      "fileSlug": "2026-12-23-deepseek-v4-1-flash-1017-release-brief",
+      "fileSlug": "2026-12-25-deepseek-v4-1-flash-1017-release-brief",
       "modelName": "DeepSeek V4.1 Flash 1017",
       "providerId": "deepseek",
       "providerName": "DeepSeek",
@@ -4606,7 +4675,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 67,
+      "ageDays": 69,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -4729,7 +4798,7 @@ export const modelReleaseDesk = {
         }
       ],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-12-23-deepseek-v4-1-flash-1017-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-25-deepseek-v4-1-flash-1017-release-brief.md",
       "benchmarkCount": 5,
       "storyCount": 0,
       "sourceCount": 0
@@ -4747,7 +4816,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-16",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 69,
+      "ageDays": 71,
       "status": "active",
       "category": "video",
       "fieldStates": {
@@ -4826,7 +4895,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 69,
+      "ageDays": 71,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -4921,7 +4990,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 69,
+      "ageDays": 71,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -5003,7 +5072,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 72,
+      "ageDays": 74,
       "status": "active",
       "category": "llm",
       "fieldStates": {
@@ -5096,7 +5165,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 77,
+      "ageDays": 79,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -5131,10 +5200,10 @@ export const modelReleaseDesk = {
       "outputPrice": 0.5,
       "outputPriceState": "verified",
       "pricingSource": "https://platform.claude.com/docs/en/about-claude/pricing",
-      "pricingUpdated": "2026-12-22",
+      "pricingUpdated": "2026-12-24",
       "tokenPriceCitation": {
         "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
-        "checkedAt": "2026-12-22",
+        "checkedAt": "2026-12-24",
         "tier": "prompts up to 100,000 tokens",
         "stale": false
       },
@@ -5242,7 +5311,7 @@ export const modelReleaseDesk = {
         "date": "2026-09-29",
         "url": "https://openai.com/index/introducing-gpt-6-1-sol"
       },
-      "ageDays": 85,
+      "ageDays": 87,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -5368,7 +5437,7 @@ export const modelReleaseDesk = {
     },
     {
       "id": "gpt-6.1-sol-pro",
-      "fileSlug": "2026-12-23-gpt-6-1-sol-pro-release-brief",
+      "fileSlug": "2026-12-25-gpt-6-1-sol-pro-release-brief",
       "modelName": "GPT-6.1 Sol Pro",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -5379,7 +5448,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 85,
+      "ageDays": 87,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -5454,7 +5523,7 @@ export const modelReleaseDesk = {
         }
       ],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-12-23-gpt-6-1-sol-pro-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-25-gpt-6-1-sol-pro-release-brief.md",
       "benchmarkCount": 1,
       "storyCount": 0,
       "sourceCount": 0
@@ -5472,7 +5541,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 86,
+      "ageDays": 88,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -5507,10 +5576,10 @@ export const modelReleaseDesk = {
       "outputPrice": 10,
       "outputPriceState": "verified",
       "pricingSource": "https://platform.claude.com/docs/en/about-claude/pricing",
-      "pricingUpdated": "2026-12-22",
+      "pricingUpdated": "2026-12-24",
       "tokenPriceCitation": {
         "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
-        "checkedAt": "2026-12-22",
+        "checkedAt": "2026-12-24",
         "tier": "standard",
         "stale": false
       },
@@ -5603,7 +5672,7 @@ export const modelReleaseDesk = {
     },
     {
       "id": "glm-5.3-prime",
-      "fileSlug": "2026-12-23-glm-5-3-prime-release-brief",
+      "fileSlug": "2026-12-25-glm-5-3-prime-release-brief",
       "modelName": "GLM 5.3 Prime",
       "providerId": "zhipu",
       "providerName": "Zhipu AI",
@@ -5614,7 +5683,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 91,
+      "ageDays": 93,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -5676,14 +5745,14 @@ export const modelReleaseDesk = {
       ],
       "benchmarkHighlights": [],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-12-23-glm-5-3-prime-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-25-glm-5-3-prime-release-brief.md",
       "benchmarkCount": 0,
       "storyCount": 0,
       "sourceCount": 0
     },
     {
       "id": "qwen3.8-max-prime",
-      "fileSlug": "2026-12-23-qwen3-8-max-prime-release-brief",
+      "fileSlug": "2026-12-25-qwen3-8-max-prime-release-brief",
       "modelName": "Qwen3.8 Max Prime",
       "providerId": "alibaba",
       "providerName": "Alibaba",
@@ -5694,7 +5763,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 91,
+      "ageDays": 93,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -5756,7 +5825,7 @@ export const modelReleaseDesk = {
       ],
       "benchmarkHighlights": [],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-12-23-qwen3-8-max-prime-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-25-qwen3-8-max-prime-release-brief.md",
       "benchmarkCount": 0,
       "storyCount": 0,
       "sourceCount": 0
@@ -5774,7 +5843,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 92,
+      "ageDays": 94,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -5809,10 +5878,10 @@ export const modelReleaseDesk = {
       "outputPrice": 20,
       "outputPriceState": "verified",
       "pricingSource": "https://platform.claude.com/docs/en/about-claude/pricing",
-      "pricingUpdated": "2026-12-22",
+      "pricingUpdated": "2026-12-24",
       "tokenPriceCitation": {
         "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
-        "checkedAt": "2026-12-22",
+        "checkedAt": "2026-12-24",
         "tier": "standard",
         "stale": false
       },
@@ -5916,7 +5985,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 92,
+      "ageDays": 94,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -5951,10 +6020,10 @@ export const modelReleaseDesk = {
       "outputPrice": 0.5,
       "outputPriceState": "verified",
       "pricingSource": "https://developers.openai.com/api/docs/pricing.md",
-      "pricingUpdated": "2026-12-22",
+      "pricingUpdated": "2026-12-24",
       "tokenPriceCitation": {
         "sourceUrl": "https://developers.openai.com/api/docs/pricing.md",
-        "checkedAt": "2026-12-22",
+        "checkedAt": "2026-12-24",
         "tier": "short context",
         "stale": false
       },
@@ -6047,7 +6116,7 @@ export const modelReleaseDesk = {
     },
     {
       "id": "gpt-6-luna-pro",
-      "fileSlug": "2026-12-23-gpt-6-luna-pro-release-brief",
+      "fileSlug": "2026-12-25-gpt-6-luna-pro-release-brief",
       "modelName": "GPT-6 Luna Pro",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -6058,7 +6127,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 92,
+      "ageDays": 94,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -6120,14 +6189,14 @@ export const modelReleaseDesk = {
       ],
       "benchmarkHighlights": [],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-12-23-gpt-6-luna-pro-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-25-gpt-6-luna-pro-release-brief.md",
       "benchmarkCount": 0,
       "storyCount": 0,
       "sourceCount": 0
     },
     {
       "id": "gpt-6-sol",
-      "fileSlug": "2026-12-23-gpt-6-sol-release-brief",
+      "fileSlug": "2026-12-25-gpt-6-sol-release-brief",
       "modelName": "GPT-6 Sol",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -6138,7 +6207,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 92,
+      "ageDays": 94,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -6261,14 +6330,14 @@ export const modelReleaseDesk = {
         }
       ],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-12-23-gpt-6-sol-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-25-gpt-6-sol-release-brief.md",
       "benchmarkCount": 5,
       "storyCount": 0,
       "sourceCount": 0
     },
     {
       "id": "gpt-6-sol-pro",
-      "fileSlug": "2026-12-23-gpt-6-sol-pro-release-brief",
+      "fileSlug": "2026-12-25-gpt-6-sol-pro-release-brief",
       "modelName": "GPT-6 Sol Pro",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -6279,7 +6348,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 92,
+      "ageDays": 94,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -6341,7 +6410,7 @@ export const modelReleaseDesk = {
       ],
       "benchmarkHighlights": [],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-12-23-gpt-6-sol-pro-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-25-gpt-6-sol-pro-release-brief.md",
       "benchmarkCount": 0,
       "storyCount": 0,
       "sourceCount": 0
@@ -6359,7 +6428,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 93,
+      "ageDays": 95,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -6394,10 +6463,10 @@ export const modelReleaseDesk = {
       "outputPrice": 6,
       "outputPriceState": "verified",
       "pricingSource": "https://docs.x.ai/developers/models",
-      "pricingUpdated": "2026-12-22",
+      "pricingUpdated": "2026-12-24",
       "tokenPriceCitation": {
         "sourceUrl": "https://docs.x.ai/developers/models",
-        "checkedAt": "2026-12-22",
+        "checkedAt": "2026-12-24",
         "tier": "prompts under 200k tokens",
         "stale": false
       },
@@ -6490,7 +6559,7 @@ export const modelReleaseDesk = {
     },
     {
       "id": "deepseek-v4.1-flash",
-      "fileSlug": "2026-12-23-deepseek-v4-1-flash-release-brief",
+      "fileSlug": "2026-12-25-deepseek-v4-1-flash-release-brief",
       "modelName": "DeepSeek V4.1 Flash",
       "providerId": "deepseek",
       "providerName": "DeepSeek",
@@ -6501,7 +6570,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 104,
+      "ageDays": 106,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -6624,7 +6693,7 @@ export const modelReleaseDesk = {
         }
       ],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-12-23-deepseek-v4-1-flash-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-25-deepseek-v4-1-flash-release-brief.md",
       "benchmarkCount": 5,
       "storyCount": 0,
       "sourceCount": 0
@@ -6642,7 +6711,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 110,
+      "ageDays": 112,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -6700,6 +6769,18 @@ export const modelReleaseDesk = {
       ],
       "benchmarkHighlights": [
         {
+          "benchmark_id": "frontiermath-tier-4-v2",
+          "benchmark_name": "FrontierMath Tier 4 v2",
+          "category": "reasoning",
+          "score": 97.6,
+          "scale_max": 100,
+          "source": "Epoch AI",
+          "sourceUrl": "https://epoch.ai/data/benchmark_data.zip#frontiermath_tier_4_v2.csv/AfKJ2DGMhkjZmeFZxGoY3w",
+          "measuredAt": "2026-08-30T02:22:12.000Z",
+          "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), frontiermath_tier_4_v2.csv, run AfKJ2DGMhkjZmeFZxGoY3w, gpt-6-astra_xhigh. Best score across scorers; date is the evaluation start.",
+          "evidenceState": "verified-row"
+        },
+        {
           "benchmark_id": "gpqa-diamond",
           "benchmark_name": "GPQA Diamond",
           "category": "reasoning",
@@ -6746,18 +6827,6 @@ export const modelReleaseDesk = {
           "measuredAt": "2026-12-22T08:20:29.000Z",
           "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for GPT-6 Astra. Date is the last measured match in the row.",
           "evidenceState": "verified-row"
-        },
-        {
-          "benchmark_id": "frontiermath-tier-4-v2",
-          "benchmark_name": "FrontierMath Tier 4 v2",
-          "category": "reasoning",
-          "score": 82.92682927,
-          "scale_max": 100,
-          "source": "Epoch AI",
-          "sourceUrl": "https://epoch.ai/data/benchmark_data.zip#frontiermath_tier_4_v2.csv/4BCZTu7HQKmhdwRR2W4bzT",
-          "measuredAt": "2026-08-30T02:22:12.000Z",
-          "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), frontiermath_tier_4_v2.csv, run 4BCZTu7HQKmhdwRR2W4bzT, gpt-6-astra_none. Best score across scorers; date is the evaluation start.",
-          "evidenceState": "verified-row"
         }
       ],
       "relatedStories": [],
@@ -6768,7 +6837,7 @@ export const modelReleaseDesk = {
     },
     {
       "id": "gpt-6-astra-pro",
-      "fileSlug": "2026-12-23-gpt-6-astra-pro-release-brief",
+      "fileSlug": "2026-12-25-gpt-6-astra-pro-release-brief",
       "modelName": "GPT-6 Astra Pro",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -6779,7 +6848,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 110,
+      "ageDays": 112,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -6854,14 +6923,14 @@ export const modelReleaseDesk = {
         }
       ],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-12-23-gpt-6-astra-pro-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-25-gpt-6-astra-pro-release-brief.md",
       "benchmarkCount": 1,
       "storyCount": 0,
       "sourceCount": 0
     },
     {
       "id": "gemini-3.8-flash",
-      "fileSlug": "2026-12-23-gemini-3-8-flash-release-brief",
+      "fileSlug": "2026-12-25-gemini-3-8-flash-release-brief",
       "modelName": "Gemini 3.8 Flash",
       "providerId": "google",
       "providerName": "Google",
@@ -6872,7 +6941,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 112,
+      "ageDays": 114,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -6995,7 +7064,7 @@ export const modelReleaseDesk = {
         }
       ],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-12-23-gemini-3-8-flash-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-25-gemini-3-8-flash-release-brief.md",
       "benchmarkCount": 5,
       "storyCount": 0,
       "sourceCount": 0
@@ -7013,7 +7082,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 112,
+      "ageDays": 114,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -7089,12 +7158,12 @@ export const modelReleaseDesk = {
           "benchmark_id": "frontiermath-tiers-1-3-v2",
           "benchmark_name": "FrontierMath Tiers 1–3 v2",
           "category": "reasoning",
-          "score": 74.03508772,
+          "score": 74.38596491,
           "scale_max": 100,
           "source": "Epoch AI",
-          "sourceUrl": "https://epoch.ai/data/benchmark_data.zip#frontiermath_tiers_1_3_v2.csv/6735DShGR4Zu5KZ2U6n4pC",
-          "measuredAt": "2026-09-18T16:34:54.000Z",
-          "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), frontiermath_tiers_1_3_v2.csv, run 6735DShGR4Zu5KZ2U6n4pC, muse-spark-1.3_max. Best score across scorers; date is the evaluation start.",
+          "sourceUrl": "https://epoch.ai/data/benchmark_data.zip#frontiermath_tiers_1_3_v2.csv/JeYksd3f2RkegmxCcZyBMQ",
+          "measuredAt": "2026-09-16T22:00:25.000Z",
+          "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), frontiermath_tiers_1_3_v2.csv, run JeYksd3f2RkegmxCcZyBMQ, muse-spark-1.3_xhigh. Best score across scorers; date is the evaluation start.",
           "evidenceState": "verified-row"
         },
         {
@@ -7146,7 +7215,7 @@ export const modelReleaseDesk = {
         "url": "https://docs.qwencloud.com/changelog/models#september-2-2026",
         "modelName": "qwen3.8-max-0902"
       },
-      "ageDays": 112,
+      "ageDays": 114,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -7272,7 +7341,7 @@ export const modelReleaseDesk = {
     },
     {
       "id": "claude-fable-5.1",
-      "fileSlug": "2026-12-23-claude-fable-5-1-release-brief",
+      "fileSlug": "2026-12-25-claude-fable-5-1-release-brief",
       "modelName": "Claude Fable 5.1",
       "providerId": "anthropic",
       "providerName": "Anthropic",
@@ -7283,7 +7352,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 113,
+      "ageDays": 115,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -7406,7 +7475,7 @@ export const modelReleaseDesk = {
         }
       ],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-12-23-claude-fable-5-1-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-25-claude-fable-5-1-release-brief.md",
       "benchmarkCount": 5,
       "storyCount": 0,
       "sourceCount": 0
@@ -7424,7 +7493,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 118,
+      "ageDays": 120,
       "status": "active",
       "category": "llm",
       "fieldStates": {
@@ -7492,136 +7561,6 @@ export const modelReleaseDesk = {
       "sourceCount": 1
     },
     {
-      "id": "glm-5.3-flash",
-      "fileSlug": "2026-08-26-glm-5-3-flash-release-brief",
-      "modelName": "GLM 5.3 Flash",
-      "providerId": "zhipu",
-      "providerName": "Zhipu AI",
-      "providerColour": "#00b4d8",
-      "releaseDate": "2026-08-26",
-      "releaseDateLabel": "26 Aug 2026",
-      "catalogueReleaseDate": "2026-08-26",
-      "firstSeen": "2026-12-05",
-      "officialSourceDate": "2026-08-26",
-      "officialEvidence": {
-        "title": "GLM-5.3-Flash",
-        "date": "2026-08-26",
-        "url": "https://docs.z.ai/release-notes/new-released#2026-08-26",
-        "modelName": "GLM-5.3-Flash"
-      },
-      "ageDays": 119,
-      "status": "tracking",
-      "category": "llm",
-      "fieldStates": {
-        "context_window": "unverified",
-        "max_output": "unverified",
-        "open_source": "unverified",
-        "modality": "unverified",
-        "api_available": "unverified",
-        "input_price": "unverified",
-        "output_price": "unverified",
-        "cached_input_price": "unverified"
-      },
-      "verificationState": "official",
-      "priority": "backfill",
-      "draftStatus": "ready_for_editor",
-      "officialUrl": "https://docs.z.ai/release-notes/new-released#2026-08-26",
-      "providerStatusUrl": null,
-      "providerDocsUrl": "https://docs.bigmodel.cn/cn/guide/models/text/glm-5",
-      "openSource": null,
-      "openSourceState": "unverified",
-      "apiAvailable": null,
-      "apiAvailableState": "unverified",
-      "modality": null,
-      "contextWindow": null,
-      "contextWindowState": "unverified",
-      "maxOutput": null,
-      "maxOutputState": "unverified",
-      "qualityScore": null,
-      "qualityScoreState": "suppressed_untraceable",
-      "inputPrice": null,
-      "inputPriceState": "unverified",
-      "outputPrice": null,
-      "outputPriceState": "unverified",
-      "pricingSource": null,
-      "pricingUpdated": null,
-      "tokenPriceCitation": null,
-      "summary": "GLM 5.3 Flash is a currently tracked release from Zhipu AI. A model-level official source is attached, so this can enter source-first editorial review.",
-      "dek": "Zhipu AI's GLM 5.3 Flash is on the release desk with 0 related stories and 4 benchmark signals to review.",
-      "whyItMatters": [
-        "There are already 4 benchmark signal(s) attached, so we can compare claims against measured results quickly.",
-        "This still needs outside coverage gathering, so the editor should expect a source-light draft first."
-      ],
-      "checklist": [
-        "Summarise the official launch post and link the primary docs first.",
-        "Cross-check any benchmark claims against tracked evals and note gaps clearly.",
-        "Confirm pricing, context window, API availability, and local/open-weight status.",
-        "Pull early external reactions from trusted analysts, benchmark trackers, or engineering write-ups."
-      ],
-      "threadPlan": [
-        "Lead with the hook: what Zhipu AI actually launched with GLM 5.3 Flash, and why it matters now.",
-        "Follow with the official facts only: availability, context window, pricing, access level, and any stated positioning against the previous family.",
-        "Add the benchmark and eval slide next so readers can separate launch claims from measured evidence.",
-        "Flag the missing outside reaction lane so the editor knows to top up community or analyst feedback before publish.",
-        "Keep the chronology explicit: this release landed on 26 Aug 2026 and should be framed against the models it is replacing or competing with."
-      ],
-      "benchmarkHighlights": [
-        {
-          "benchmark_id": "gpqa-diamond",
-          "benchmark_name": "GPQA Diamond",
-          "category": "reasoning",
-          "score": 90.15151515,
-          "scale_max": 100,
-          "source": "Epoch AI",
-          "sourceUrl": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FJvt5BNr4ERbE9QGgMcEbmT.eval",
-          "measuredAt": "2026-08-26T22:26:55.000Z",
-          "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), gpqa_diamond.csv, run Jvt5BNr4ERbE9QGgMcEbmT, glm-5.3-flash_max. Best score across scorers; date is the evaluation start.",
-          "evidenceState": "verified-row"
-        },
-        {
-          "benchmark_id": "frontiermath-tiers-1-3-v2",
-          "benchmark_name": "FrontierMath Tiers 1–3 v2",
-          "category": "reasoning",
-          "score": 55.78947368,
-          "scale_max": 100,
-          "source": "Epoch AI",
-          "sourceUrl": "https://epoch.ai/data/benchmark_data.zip#frontiermath_tiers_1_3_v2.csv/YC2u9wykbYQg4gdkf76j26",
-          "measuredAt": "2026-08-27T13:29:52.000Z",
-          "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), frontiermath_tiers_1_3_v2.csv, run YC2u9wykbYQg4gdkf76j26, glm-5.3-flash_max. Best score across scorers; date is the evaluation start.",
-          "evidenceState": "verified-row"
-        },
-        {
-          "benchmark_id": "duellab-gamebench-2",
-          "benchmark_name": "DuelLab GameBench 2",
-          "category": "coding",
-          "score": 54.62446398751603,
-          "scale_max": 100,
-          "source": "DuelLab",
-          "sourceUrl": "https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/leaderboard/overall.json#publication-row.v1%3Aoverall%3Az-ai-glm-5-3-flash%3Ad63b491aff652325",
-          "measuredAt": "2026-12-22T08:34:28.000Z",
-          "evidenceNote": "DuelLab GameBench 2 (CC BY 4.0), gb2-20261222-3d6325cf1063, overall row for GLM-5.3 Flash. Date is the last measured match in the row.",
-          "evidenceState": "verified-row"
-        },
-        {
-          "benchmark_id": "frontiermath-tier-4-v2",
-          "benchmark_name": "FrontierMath Tier 4 v2",
-          "category": "reasoning",
-          "score": 17.07317073,
-          "scale_max": 100,
-          "source": "Epoch AI",
-          "sourceUrl": "https://epoch.ai/data/benchmark_data.zip#frontiermath_tier_4_v2.csv/iCysWvFJevNyw2dbYosU6J",
-          "measuredAt": "2026-08-27T13:29:52.000Z",
-          "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), frontiermath_tier_4_v2.csv, run iCysWvFJevNyw2dbYosU6J, glm-5.3-flash_max. Best score across scorers; date is the evaluation start.",
-          "evidenceState": "verified-row"
-        }
-      ],
-      "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-08-26-glm-5-3-flash-release-brief.md",
-      "benchmarkCount": 4,
-      "storyCount": 0,
-      "sourceCount": 1
-    },
-    {
       "id": "claude-opus-5",
       "fileSlug": "2026-07-24-claude-opus-5-release-brief",
       "modelName": "Claude Opus 5",
@@ -7634,7 +7573,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 152,
+      "ageDays": 154,
       "status": "active",
       "category": "llm",
       "fieldStates": {
@@ -7669,10 +7608,10 @@ export const modelReleaseDesk = {
       "pricingUpdated": null,
       "tokenPriceCitation": null,
       "summary": "Claude Opus 5 is a currently tracked release from Anthropic. It is positioned as an API-available model rather than a local-only release. Tracked context window: 1M tokens. Current tracked pricing: $5.00 in / $25.00 out per million tokens. Current generally available Opus model. Some safeguarded requests can fall back to Opus 4.8. A model-level official source is attached, so this can enter source-first editorial review.",
-      "dek": "Anthropic's Claude Opus 5 is on the release desk with 1 related story and 5 benchmark signals to review.",
+      "dek": "Anthropic's Claude Opus 5 is on the release desk with 0 related stories and 5 benchmark signals to review.",
       "whyItMatters": [
         "There are already 5 benchmark signal(s) attached, so we can compare claims against measured results quickly.",
-        "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
+        "This still needs outside coverage gathering, so the editor should expect a source-light draft first."
       ],
       "checklist": [
         "Summarise the official launch post and link the primary docs first.",
@@ -7684,10 +7623,22 @@ export const modelReleaseDesk = {
         "Lead with the hook: what Anthropic actually launched with Claude Opus 5, and why it matters now.",
         "Follow with the official facts only: availability, context window, pricing, access level, and any stated positioning against the previous family.",
         "Add the benchmark and eval slide next so readers can separate launch claims from measured evidence.",
-        "Close with early outside reaction and what to watch next, using summaries rather than a bare link dump.",
+        "Flag the missing outside reaction lane so the editor knows to top up community or analyst feedback before publish.",
         "Keep the chronology explicit: this release landed on 24 Jul 2026 and should be framed against the models it is replacing or competing with."
       ],
       "benchmarkHighlights": [
+        {
+          "benchmark_id": "gpqa-diamond",
+          "benchmark_name": "GPQA Diamond",
+          "category": "reasoning",
+          "score": 93.87626263,
+          "scale_max": 100,
+          "source": "Epoch AI",
+          "sourceUrl": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FD3mtasTumfvjR4fjmnHWRy.eval",
+          "measuredAt": "2026-07-24T18:40:39.000Z",
+          "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), gpqa_diamond.csv, run D3mtasTumfvjR4fjmnHWRy, claude-opus-5_max. Best score across scorers; date is the evaluation start.",
+          "evidenceState": "verified-row"
+        },
         {
           "benchmark_id": "ship-sense",
           "benchmark_name": "Ship Sense",
@@ -7698,18 +7649,6 @@ export const modelReleaseDesk = {
           "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/claude-opus-5",
           "measuredAt": "2026-12-18T00:00:00.000Z",
           "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, Claude Opus 5. Date is the published scoring run, which may regrade saved responses.",
-          "evidenceState": "verified-row"
-        },
-        {
-          "benchmark_id": "gpqa-diamond",
-          "benchmark_name": "GPQA Diamond",
-          "category": "reasoning",
-          "score": 92.92929293,
-          "scale_max": 100,
-          "source": "Epoch AI",
-          "sourceUrl": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FmLmUnBuX6DYKtb6x46GteM.eval",
-          "measuredAt": "2026-08-06T22:21:07.000Z",
-          "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), gpqa_diamond.csv, run mLmUnBuX6DYKtb6x46GteM, claude-opus-5. Best score across scorers; date is the evaluation start.",
           "evidenceState": "verified-row"
         },
         {
@@ -7749,20 +7688,11 @@ export const modelReleaseDesk = {
           "evidenceState": "verified-row"
         }
       ],
-      "relatedStories": [
-        {
-          "title": "Anthropic debuts new models with controversial restrictions on AI research",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/1060317/claude-opus-sonnet-5-6-ai-restrictions",
-          "source": "The Verge AI",
-          "date": "2026-12-21",
-          "summary": "On Monday, Anthropic introduced two new models - Claude Opus 5.6 and Claude Sonnet 5.6 - and described them as \"smarter models for everyday coding and professional work.\" But the biggest news about the model releases was arguably announced days before: Anthropic is blocking its models from helping with more forms of AI",
-          "routingTags": []
-        }
-      ],
+      "relatedStories": [],
       "draftPath": "editorial/release-drafts/2026-07-24-claude-opus-5-release-brief.md",
       "benchmarkCount": 5,
-      "storyCount": 1,
-      "sourceCount": 2
+      "storyCount": 0,
+      "sourceCount": 1
     },
     {
       "id": "gemini-3.6-flash",
@@ -7777,7 +7707,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 155,
+      "ageDays": 157,
       "status": "active",
       "category": "llm",
       "fieldStates": {
@@ -7835,12 +7765,12 @@ export const modelReleaseDesk = {
           "benchmark_id": "gpqa-diamond",
           "benchmark_name": "GPQA Diamond",
           "category": "reasoning",
-          "score": 85.85858586,
+          "score": 94.12878788,
           "scale_max": 100,
           "source": "Epoch AI",
-          "sourceUrl": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FaPmR8fV49N98a6NVKpASAf.eval",
-          "measuredAt": "2026-08-07T00:17:01.000Z",
-          "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), gpqa_diamond.csv, run aPmR8fV49N98a6NVKpASAf, gemini-3.6-flash_minimal. Best score across scorers; date is the evaluation start.",
+          "sourceUrl": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F86SY5JbPB49xXhHFQW6tHu.eval",
+          "measuredAt": "2026-08-02T00:21:27.000Z",
+          "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), gpqa_diamond.csv, run 86SY5JbPB49xXhHFQW6tHu, gemini-3.6-flash_high. Best score across scorers; date is the evaluation start.",
           "evidenceState": "verified-row"
         },
         {
@@ -7911,7 +7841,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 167,
+      "ageDays": 169,
       "status": "active",
       "category": "llm",
       "fieldStates": {
@@ -7966,6 +7896,18 @@ export const modelReleaseDesk = {
       ],
       "benchmarkHighlights": [
         {
+          "benchmark_id": "gpqa-diamond",
+          "benchmark_name": "GPQA Diamond",
+          "category": "reasoning",
+          "score": 93.49747475,
+          "scale_max": 100,
+          "source": "Epoch AI",
+          "sourceUrl": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FnuKCgZReCBsXKCkNj9bK37.eval",
+          "measuredAt": "2026-07-09T02:07:13.000Z",
+          "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), gpqa_diamond.csv, run nuKCgZReCBsXKCkNj9bK37, gpt-5.6-sol_max. Best score across scorers; date is the evaluation start.",
+          "evidenceState": "verified-row"
+        },
+        {
           "benchmark_id": "ship-sense",
           "benchmark_name": "Ship Sense",
           "category": "reasoning",
@@ -8002,18 +7944,6 @@ export const modelReleaseDesk = {
           "evidenceState": "verified-row"
         },
         {
-          "benchmark_id": "gpqa-diamond",
-          "benchmark_name": "GPQA Diamond",
-          "category": "reasoning",
-          "score": 82.82828283,
-          "scale_max": 100,
-          "source": "Epoch AI",
-          "sourceUrl": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FDDfYPyKQW7vgDtGgkwcKSi.eval",
-          "measuredAt": "2026-08-07T01:00:09.000Z",
-          "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), gpqa_diamond.csv, run DDfYPyKQW7vgDtGgkwcKSi, gpt-5.6-sol_none. Best score across scorers; date is the evaluation start.",
-          "evidenceState": "verified-row"
-        },
-        {
           "benchmark_id": "simpleqa-verified",
           "benchmark_name": "SimpleQA Verified",
           "category": "knowledge",
@@ -8045,7 +7975,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 176,
+      "ageDays": 178,
       "status": "active",
       "category": "llm",
       "fieldStates": {
@@ -8080,10 +8010,10 @@ export const modelReleaseDesk = {
       "pricingUpdated": null,
       "tokenPriceCitation": null,
       "summary": "Claude Sonnet 5 is a currently tracked release from Anthropic. It is positioned as an API-available model rather than a local-only release. Tracked context window: 1M tokens. Current tracked pricing: $2.00 in / $10.00 out per million tokens. Generally available Sonnet model. Introductory pricing applies through 31 August 2026. A model-level official source is attached, so this can enter source-first editorial review.",
-      "dek": "Anthropic's Claude Sonnet 5 is on the release desk with 1 related story and 5 benchmark signals to review.",
+      "dek": "Anthropic's Claude Sonnet 5 is on the release desk with 0 related stories and 5 benchmark signals to review.",
       "whyItMatters": [
         "There are already 5 benchmark signal(s) attached, so we can compare claims against measured results quickly.",
-        "Outside coverage exists already, which makes it easier to contrast the official story with early analyst takes."
+        "This still needs outside coverage gathering, so the editor should expect a source-light draft first."
       ],
       "checklist": [
         "Summarise the official launch post and link the primary docs first.",
@@ -8095,10 +8025,22 @@ export const modelReleaseDesk = {
         "Lead with the hook: what Anthropic actually launched with Claude Sonnet 5, and why it matters now.",
         "Follow with the official facts only: availability, context window, pricing, access level, and any stated positioning against the previous family.",
         "Add the benchmark and eval slide next so readers can separate launch claims from measured evidence.",
-        "Close with early outside reaction and what to watch next, using summaries rather than a bare link dump.",
+        "Flag the missing outside reaction lane so the editor knows to top up community or analyst feedback before publish.",
         "Keep the chronology explicit: this release landed on 30 Jun 2026 and should be framed against the models it is replacing or competing with."
       ],
       "benchmarkHighlights": [
+        {
+          "benchmark_id": "gpqa-diamond",
+          "benchmark_name": "GPQA Diamond",
+          "category": "reasoning",
+          "score": 90.53030303,
+          "scale_max": 100,
+          "source": "Epoch AI",
+          "sourceUrl": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FHhiYxEx3Bf8YDPUh34K4DC.eval",
+          "measuredAt": "2026-07-01T01:22:14.000Z",
+          "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), gpqa_diamond.csv, run HhiYxEx3Bf8YDPUh34K4DC, claude-sonnet-5_xhigh. Best score across scorers; date is the evaluation start.",
+          "evidenceState": "verified-row"
+        },
         {
           "benchmark_id": "ship-sense",
           "benchmark_name": "Ship Sense",
@@ -8109,18 +8051,6 @@ export const modelReleaseDesk = {
           "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/claude-sonnet-5",
           "measuredAt": "2026-12-18T00:00:00.000Z",
           "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, Claude Sonnet 5. Date is the published scoring run, which may regrade saved responses.",
-          "evidenceState": "verified-row"
-        },
-        {
-          "benchmark_id": "gpqa-diamond",
-          "benchmark_name": "GPQA Diamond",
-          "category": "reasoning",
-          "score": 80.3030303,
-          "scale_max": 100,
-          "source": "Epoch AI",
-          "sourceUrl": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FFNXAt76ZUS3sWhQDFMga7U.eval",
-          "measuredAt": "2026-08-06T22:21:47.000Z",
-          "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), gpqa_diamond.csv, run FNXAt76ZUS3sWhQDFMga7U, claude-sonnet-5_max. Best score across scorers; date is the evaluation start.",
           "evidenceState": "verified-row"
         },
         {
@@ -8151,29 +8081,20 @@ export const modelReleaseDesk = {
           "benchmark_id": "simpleqa-verified",
           "benchmark_name": "SimpleQA Verified",
           "category": "knowledge",
-          "score": 32.9,
+          "score": 33.7,
           "scale_max": 100,
           "source": "Epoch AI",
-          "sourceUrl": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FQw4tGw38pk4sdsEehhrLSR.eval",
-          "measuredAt": "2026-08-27T19:28:11.000Z",
-          "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), simpleqa_verified.csv, run Qw4tGw38pk4sdsEehhrLSR, claude-sonnet-5_xhigh. Best score across scorers; date is the evaluation start.",
+          "sourceUrl": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FLPo74T9L3CawnKX5LLUrSZ.eval",
+          "measuredAt": "2026-08-27T19:27:42.000Z",
+          "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), simpleqa_verified.csv, run LPo74T9L3CawnKX5LLUrSZ, claude-sonnet-5_max. Best score across scorers; date is the evaluation start.",
           "evidenceState": "verified-row"
         }
       ],
-      "relatedStories": [
-        {
-          "title": "Anthropic debuts new models with controversial restrictions on AI research",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/1060317/claude-opus-sonnet-5-6-ai-restrictions",
-          "source": "The Verge AI",
-          "date": "2026-12-21",
-          "summary": "On Monday, Anthropic introduced two new models - Claude Opus 5.6 and Claude Sonnet 5.6 - and described them as \"smarter models for everyday coding and professional work.\" But the biggest news about the model releases was arguably announced days before: Anthropic is blocking its models from helping with more forms of AI",
-          "routingTags": []
-        }
-      ],
+      "relatedStories": [],
       "draftPath": "editorial/release-drafts/2026-06-30-claude-sonnet-5-release-brief.md",
       "benchmarkCount": 5,
-      "storyCount": 1,
-      "sourceCount": 2
+      "storyCount": 0,
+      "sourceCount": 1
     },
     {
       "id": "claude-fable-5",
@@ -8188,7 +8109,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 197,
+      "ageDays": 199,
       "status": "active",
       "category": "llm",
       "fieldStates": {
@@ -8322,7 +8243,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 260,
+      "ageDays": 262,
       "status": "preview",
       "category": "llm",
       "fieldStates": {
@@ -8397,7 +8318,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 265,
+      "ageDays": 267,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -8473,7 +8394,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 265,
+      "ageDays": 267,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -8595,7 +8516,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 267,
+      "ageDays": 269,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -8668,7 +8589,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 270,
+      "ageDays": 272,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -8771,7 +8692,7 @@ export const modelReleaseDesk = {
         "url": "https://www.minimax.io/news/minimax-m27-en",
         "modelName": "MiniMax M2.7"
       },
-      "ageDays": 280,
+      "ageDays": 282,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -8844,7 +8765,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 283,
+      "ageDays": 285,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -8921,7 +8842,7 @@ export const modelReleaseDesk = {
         "date": "2026-03-05",
         "url": "https://openai.com/index/introducing-gpt-5-4"
       },
-      "ageDays": 293,
+      "ageDays": 295,
       "status": "active",
       "category": "llm",
       "fieldStates": {
@@ -8956,9 +8877,9 @@ export const modelReleaseDesk = {
       "pricingUpdated": null,
       "tokenPriceCitation": null,
       "summary": "GPT-5.4 is a currently tracked release from OpenAI. It is positioned as an API-available model rather than a local-only release. Tracked context window: 1.1M tokens. Current tracked pricing: $2.50 in / $15.00 out per million tokens. Official GPT-5.4 API model; superseded as the current flagship by GPT-5.6. A model-level official source is attached, so this can enter source-first editorial review.",
-      "dek": "OpenAI's GPT-5.4 is on the release desk with 0 related stories and 2 benchmark signals to review.",
+      "dek": "OpenAI's GPT-5.4 is on the release desk with 0 related stories and 5 benchmark signals to review.",
       "whyItMatters": [
-        "There are already 2 benchmark signal(s) attached, so we can compare claims against measured results quickly.",
+        "There are already 5 benchmark signal(s) attached, so we can compare claims against measured results quickly.",
         "This still needs outside coverage gathering, so the editor should expect a source-light draft first."
       ],
       "checklist": [
@@ -8976,6 +8897,18 @@ export const modelReleaseDesk = {
       ],
       "benchmarkHighlights": [
         {
+          "benchmark_id": "gpqa-diamond",
+          "benchmark_name": "GPQA Diamond",
+          "category": "reasoning",
+          "score": 93.3,
+          "scale_max": 100,
+          "source": "Epoch AI",
+          "sourceUrl": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FfFatyce8UvpN7ZivdmrhAy.eval",
+          "measuredAt": "2026-03-06T02:57:02.864Z",
+          "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), gpqa_diamond.csv, run fFatyce8UvpN7ZivdmrhAy, gpt-5.4-2026-03-05_xhigh. Best score across scorers; date is the evaluation start.",
+          "evidenceState": "verified-row"
+        },
+        {
           "benchmark_id": "ship-sense",
           "benchmark_name": "Ship Sense",
           "category": "reasoning",
@@ -8985,6 +8918,30 @@ export const modelReleaseDesk = {
           "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/gpt-5.4",
           "measuredAt": "2026-12-18T00:00:00.000Z",
           "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, GPT-5.4. Date is the published scoring run, which may regrade saved responses.",
+          "evidenceState": "verified-row"
+        },
+        {
+          "benchmark_id": "frontiermath-tiers-1-3-v2",
+          "benchmark_name": "FrontierMath Tiers 1–3 v2",
+          "category": "reasoning",
+          "score": 78.59649123,
+          "scale_max": 100,
+          "source": "Epoch AI",
+          "sourceUrl": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FPaYEQ37A2n6giYBwZGBnXY.eval",
+          "measuredAt": "2026-06-11T17:55:45.000Z",
+          "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), frontiermath_tiers_1_3_v2.csv, run PaYEQ37A2n6giYBwZGBnXY, gpt-5.4-2026-03-05_xhigh. Best score across scorers; date is the evaluation start.",
+          "evidenceState": "verified-row"
+        },
+        {
+          "benchmark_id": "swe-bench-verified",
+          "benchmark_name": "SWE-bench Verified",
+          "category": "coding",
+          "score": 76.85950413,
+          "scale_max": 100,
+          "source": "Epoch AI",
+          "sourceUrl": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2Fi9HTMbAxcwsrTf2w2FuJ6N.eval",
+          "measuredAt": "2026-03-06T11:07:43.396Z",
+          "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), swe_bench_verified.csv, run i9HTMbAxcwsrTf2w2FuJ6N, gpt-5.4-2026-03-05_high. Best score across scorers; date is the evaluation start.",
           "evidenceState": "verified-row"
         },
         {
@@ -9002,7 +8959,7 @@ export const modelReleaseDesk = {
       ],
       "relatedStories": [],
       "draftPath": "editorial/release-drafts/2026-03-05-gpt-5-4-release-brief.md",
-      "benchmarkCount": 2,
+      "benchmarkCount": 5,
       "storyCount": 0,
       "sourceCount": 1
     },
@@ -9019,7 +8976,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 307,
+      "ageDays": 309,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -9105,7 +9062,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 309,
+      "ageDays": 311,
       "status": "active",
       "category": "llm",
       "fieldStates": {
@@ -9160,6 +9117,18 @@ export const modelReleaseDesk = {
       ],
       "benchmarkHighlights": [
         {
+          "benchmark_id": "gpqa-diamond",
+          "benchmark_name": "GPQA Diamond",
+          "category": "reasoning",
+          "score": 87.37373737,
+          "scale_max": 100,
+          "source": "Epoch AI",
+          "sourceUrl": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F58eQmyCfPa3FufhXJFvAL2.eval",
+          "measuredAt": "2026-02-20T17:51:37.062Z",
+          "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), gpqa_diamond.csv, run 58eQmyCfPa3FufhXJFvAL2, claude-sonnet-4-6_32K. Best score across scorers; date is the evaluation start.",
+          "evidenceState": "verified-row"
+        },
+        {
           "benchmark_id": "ship-sense",
           "benchmark_name": "Ship Sense",
           "category": "reasoning",
@@ -9169,18 +9138,6 @@ export const modelReleaseDesk = {
           "sourceUrl": "https://raw.githubusercontent.com/dkships/ship-sense/main/leaderboard.json#2026-12-18-v4.12/claude-sonnet-4-6",
           "measuredAt": "2026-12-18T00:00:00.000Z",
           "evidenceNote": "Ship Sense by dkships (MIT), 2026-12-18-v4.12, Claude Sonnet 4.6. Date is the published scoring run, which may regrade saved responses.",
-          "evidenceState": "verified-row"
-        },
-        {
-          "benchmark_id": "gpqa-diamond",
-          "benchmark_name": "GPQA Diamond",
-          "category": "reasoning",
-          "score": 78.78787879,
-          "scale_max": 100,
-          "source": "Epoch AI",
-          "sourceUrl": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FSEePRKRcv8oqn5HpD2KFxB.eval",
-          "measuredAt": "2026-08-06T22:21:09.000Z",
-          "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), gpqa_diamond.csv, run SEePRKRcv8oqn5HpD2KFxB, claude-sonnet-4-6_max. Best score across scorers; date is the evaluation start.",
           "evidenceState": "verified-row"
         },
         {
@@ -9199,12 +9156,12 @@ export const modelReleaseDesk = {
           "benchmark_id": "simpleqa-verified",
           "benchmark_name": "SimpleQA Verified",
           "category": "knowledge",
-          "score": 32.8,
+          "score": 35.5,
           "scale_max": 100,
           "source": "Epoch AI",
-          "sourceUrl": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FZs5fCvNzaz8LhqgwDSAztU.eval",
-          "measuredAt": "2026-08-27T19:27:37.000Z",
-          "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), simpleqa_verified.csv, run Zs5fCvNzaz8LhqgwDSAztU, claude-sonnet-4-6_max. Best score across scorers; date is the evaluation start.",
+          "sourceUrl": "https://epoch.ai/data/benchmark_data.zip#simpleqa_verified.csv/LJyKf8Xy4dymxNHbGLwNdA",
+          "measuredAt": "2026-08-10T22:42:23.000Z",
+          "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), simpleqa_verified.csv, run LJyKf8Xy4dymxNHbGLwNdA, claude-sonnet-4-6_high. Best score across scorers; date is the evaluation start.",
           "evidenceState": "verified-row"
         }
       ],
@@ -9232,7 +9189,7 @@ export const modelReleaseDesk = {
         "url": "https://docs.z.ai/release-notes/new-released#2026-02-12",
         "modelName": "GLM-5"
       },
-      "ageDays": 314,
+      "ageDays": 316,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -9330,7 +9287,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 321,
+      "ageDays": 323,
       "status": "active",
       "category": "llm",
       "fieldStates": {
@@ -9388,12 +9345,12 @@ export const modelReleaseDesk = {
           "benchmark_id": "gpqa-diamond",
           "benchmark_name": "GPQA Diamond",
           "category": "reasoning",
-          "score": 88.38383838,
+          "score": 90.53030303,
           "scale_max": 100,
           "source": "Epoch AI",
-          "sourceUrl": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FJcQMgXdZKU54u52B8TGQKp.eval",
-          "measuredAt": "2026-08-06T23:57:58.000Z",
-          "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), gpqa_diamond.csv, run JcQMgXdZKU54u52B8TGQKp, claude-opus-4-6_max. Best score across scorers; date is the evaluation start.",
+          "sourceUrl": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FDiXCMhdfhcjaCUSzYWgACy.eval",
+          "measuredAt": "2026-02-06T02:17:07.741Z",
+          "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), gpqa_diamond.csv, run DiXCMhdfhcjaCUSzYWgACy, claude-opus-4-6_32K. Best score across scorers; date is the evaluation start.",
           "evidenceState": "verified-row"
         },
         {

@@ -130,3 +130,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run deploy.yml --ref main
+
+      # Last on purpose: the last dated scores still publish, then the run turns red.
+      - name: Alert when a benchmark source has stopped
+        run: npx tsx scripts/check-benchmark-sources.ts

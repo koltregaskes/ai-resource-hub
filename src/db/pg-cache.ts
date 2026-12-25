@@ -106,6 +106,8 @@ interface CachedBenchmark {
 }
 
 interface CachedBenchmarkScore {
+  model_version?: string | null;
+  stderr?: number | null;
   model_id: string;
   benchmark_id: string;
   score: number;
@@ -448,11 +450,12 @@ export function getAllBenchmarkScores(): CachedBenchmarkScore[] {
  */
 export function getBenchmarkScores(): CachedBenchmarkScore[] {
   const benchmarks = new Map(getBenchmarks().map((benchmark) => [benchmark.id, benchmark]));
-  return getAllBenchmarkScores().filter((score) => (
-    !isBlockedSource(score.source, score.source_url)
-    && findVerifiedBenchmarkScoreEvidence(score) !== null
-    && assessBenchmarkProvenance(score, benchmarks.get(score.benchmark_id)).rankable
-  ));
+  return getAllBenchmarkScores().flatMap((score) => {
+    if (isBlockedSource(score.source, score.source_url)) return [];
+    const evidence = findVerifiedBenchmarkScoreEvidence(score);
+    if (!evidence || !assessBenchmarkProvenance(score, benchmarks.get(score.benchmark_id)).rankable) return [];
+    return [{ ...score, model_version: evidence.modelVersion ?? null, stderr: evidence.stderr ?? null }];
+  });
 }
 
 export function getModelBenchmarks(modelId: string): CachedBenchmarkScore[] {
