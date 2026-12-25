@@ -32,7 +32,7 @@ export interface RouterResult {
   modelVersion?: string;
   /** One standard error, on the same scale as the score. */
   stderr?: number;
-  /** Set when the result is older than OLD_AFTER_DAYS. */
+  /** Set when the result is older than OLD_AFTER_DAYS at evaluation time. */
   old?: boolean;
   /** Verified models released after this result that have no score on this test. */
   newer?: number;
@@ -68,29 +68,22 @@ export function normalisedScore(result: RouterResult, benchmark: RouterBenchmark
   return 100 * distance / (benchmark.max - benchmark.min);
 }
 
+const isValueResult = (result: RouterResult, benchmark: RouterBenchmark) =>
+  result.independent && (result.model.open || (meetsBudget(result.model)
+    && normalisedScore(result, benchmark) >= VALUE_MINIMUM_SCORE));
+
 /**
  * Ranks each test on its own. Scores from different tests do not compare, so no
- * list here holds more than one test. Tests keep the task's order, closest first.
+ * list or value check here spans more than one test. Tests keep the task's order, closest first.
  */
 export function rankTask(task: RouterTask, filter: ModelFilter) {
-  const valueModels = new Set<string>();
-  if (task.id === 'value') {
-    for (const benchmark of task.benchmarks) {
-      for (const result of benchmark.results) {
-        const { model } = result;
-        if (result.independent && (model.open || (meetsBudget(model)
-          && normalisedScore(result, benchmark) >= VALUE_MINIMUM_SCORE))) valueModels.add(model.id);
-      }
-    }
-  }
-
   const models = new Set<string>();
   const benchmarks = task.benchmarks.map((benchmark) => {
     const better = (a: number, b: number) => benchmark.higher ? b - a : a - b;
-    const eligible = benchmark.results.filter(({ model, independent }) =>
-      (task.id !== 'value' || (independent && valueModels.has(model.id)))
-      && (filter !== 'budget' || meetsBudget(model))
-      && (filter !== 'open' || model.open))
+    const eligible = benchmark.results.filter((result) =>
+      (task.id !== 'value' || isValueResult(result, benchmark))
+      && (filter !== 'budget' || meetsBudget(result.model))
+      && (filter !== 'open' || result.model.open))
       .sort((a, b) => better(a.score, b.score) || b.date.localeCompare(a.date) || a.model.name.localeCompare(b.model.name));
     for (const { model } of eligible) models.add(model.id);
     // Independent runs are ranked. Maker reports rank only when a test has nothing else.
@@ -130,12 +123,21 @@ export const blendedLabel = (price: NonNullable<RouterModel['price']>) =>
 export const monthLabel = (date: string) =>
   new Intl.DateTimeFormat('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(date));
 
+export function isOldDate(date: string, now = new Date()) {
+  const parsed = Date.parse(date);
+  return Number.isFinite(parsed) && now.getTime() - parsed > OLD_AFTER_DAYS * 86_400_000;
+}
+
+export function formatOldWarning(date: string, newer = 0) {
+  const suffix = newer === 1 ? ' 1 model released since has no score here.'
+    : newer > 0 ? ` ${newer} models released since have no score here.` : '';
+  return `This result is from ${monthLabel(date)}.${suffix}`;
+}
+
 /** Said in full beside the leader when its result is old. */
-export function oldWarning(row: RouterResult) {
-  if (!row.old) return '';
-  const newer = row.newer === 1 ? ' 1 model released since has no score here.'
-    : row.newer ? ` ${row.newer} models released since have no score here.` : '';
-  return `This result is from ${monthLabel(row.date)}.${newer}`;
+export function oldWarning(row: RouterResult, now?: Date) {
+  const old = now ? isOldDate(row.date, now) : (row.old ?? isOldDate(row.date));
+  return old ? formatOldWarning(row.date, row.newer) : '';
 }
 
 /** Independent scores that beat the leader but belong to models the Hub has not verified. */

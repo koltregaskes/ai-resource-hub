@@ -1,11 +1,15 @@
 import { existsSync, readFileSync } from 'node:fs';
-import { findVerifiedBenchmarkScoreEvidence, type VerifiedBenchmarkScoreEvidence } from '../../scripts/benchmark-score-evidence';
+import {
+  findVerifiedBenchmarkScoreEvidence,
+  readCollectedBenchmarkEvidence,
+  type VerifiedBenchmarkScoreEvidence,
+} from '../../scripts/benchmark-score-evidence';
 import { getAllBenchmarkScores, getBenchmarks, getModels } from '../db/pg-cache';
 import { COLLECTED_BENCHMARK_SOURCES, lastSuccessfulCheck, sourceHasStopped, type BenchmarkFreshnessFile } from './benchmark-freshness';
 import { assessBenchmarkProvenance } from './benchmark-provenance';
 import { isPubliclyVerifiedModel } from './model-verification';
 import { isBlockedSource } from './source-policy';
-import { OLD_AFTER_DAYS, PRICE_CEILING, VALUE_MINIMUM_SCORE, type RouterBenchmark, type RouterModel, type RouterResult, type RouterTask } from '../lib/which-model';
+import { isOldDate, PRICE_CEILING, VALUE_MINIMUM_SCORE, type RouterBenchmark, type RouterModel, type RouterResult, type RouterTask } from '../lib/which-model';
 
 const taskDefinitions = [
   {
@@ -69,9 +73,26 @@ function cachedPrice(row: ReturnType<typeof getModels>[number], now: Date): Rout
   return { blended: (4 * input + output) / 5, source, date };
 }
 
-export function getWhichModelData(now = new Date()) {
+function readFreshnessFile(freshnessPath: string): BenchmarkFreshnessFile | null {
+  if (!existsSync(freshnessPath)) return null;
+  try {
+    const parsed: unknown = JSON.parse(readFileSync(freshnessPath, 'utf8'));
+    return parsed && typeof parsed === 'object' && Array.isArray((parsed as BenchmarkFreshnessFile).sources)
+      ? (parsed as BenchmarkFreshnessFile)
+      : null;
+  } catch (cause) {
+    const detail = cause instanceof Error ? cause.message : String(cause);
+    console.warn(`[which-model] Ignoring malformed benchmark freshness file ${freshnessPath}: ${detail}`);
+    return null;
+  }
+}
+
+export function getWhichModelData(now = new Date(), options: { liveEvidencePath?: string; freshnessPath?: string } = {}) {
   const raw = getAllBenchmarkScores();
-  const collected = JSON.parse(readFileSync('data/pg-cache/benchmark_live_evidence.json', 'utf8')) as VerifiedBenchmarkScoreEvidence[];
+  const { rows: collected, error: liveEvidenceError } = readCollectedBenchmarkEvidence(options.liveEvidencePath);
+  if (liveEvidenceError) console.warn(`[which-model] ${liveEvidenceError}`);
+  const liveEvidenceUnavailable = liveEvidenceError !== null;
+
   const ids = new Set(taskDefinitions.flatMap(({ tests }) => tests));
   const excluded = excludedTests.map((test) => ({
     ...test,
@@ -134,13 +155,11 @@ export function getWhichModelData(now = new Date()) {
   }
 
   const releases = [...catalogue.values()].flatMap(({ id, released }) => released ? [{ id, released }] : []);
-  const oldBefore = new Date(now.getTime() - OLD_AFTER_DAYS * 86_400_000).toISOString();
   for (const byModel of results.values()) {
     for (const result of byModel.values()) {
-      result.old = result.date < oldBefore;
-      result.newer = result.old
-        ? releases.filter(({ id, released }) => released > result.date.slice(0, 10) && !byModel.has(id)).length
-        : 0;
+      result.old = isOldDate(result.date, now);
+      // Precompute newer-model counts on every row so post-deploy rollover past 90 days stays accurate.
+      result.newer = releases.filter(({ id, released }) => released > result.date.slice(0, 10) && !byModel.has(id)).length;
     }
   }
 
@@ -166,15 +185,20 @@ export function getWhichModelData(now = new Date()) {
 
   const admitted = [...results.values()].flatMap((rows) => [...rows.values()]);
   const latest = admitted.reduce((date, row) => row.date > date ? row.date : date, '');
-  const freshnessPath = 'public/data/benchmarks-latest.json';
-  const freshness: BenchmarkFreshnessFile | null = existsSync(freshnessPath)
-    ? JSON.parse(readFileSync(freshnessPath, 'utf8'))
-    : null;
+  const freshness = readFreshnessFile(options.freshnessPath ?? 'public/data/benchmarks-latest.json');
   const sources = COLLECTED_BENCHMARK_SOURCES.flatMap(({ id, name }) => {
     const dates = admitted.filter((row) => row.source === name).map((row) => row.date).sort();
     if (!dates.length) return [];
     const lastLiveAt = lastSuccessfulCheck(freshness, id);
     return [{ id, name, lastLiveAt, newest: dates.at(-1)!.slice(0, 10), stopped: sourceHasStopped(lastLiveAt, now, 48) }];
   });
-  return { tasks, excluded, excludedCount: excluded.reduce((total, row) => total + row.count, 0), latest, sources };
+  return {
+    tasks,
+    excluded,
+    excludedCount: excluded.reduce((total, row) => total + row.count, 0),
+    latest,
+    sources,
+    liveEvidenceUnavailable,
+    liveEvidenceError,
+  };
 }

@@ -8,7 +8,7 @@ import { cardRows } from '../lib/which-model-card';
 import '../styles/frontier.css';
 import '../styles/which-model.css';
 
-const { tasks, excluded, excludedCount, latest, sources } = getWhichModelData();
+const { tasks, excluded, excludedCount, latest, sources, liveEvidenceUnavailable } = getWhichModelData();
 const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
 const panels = tasks.flatMap((task) => modelFilters.map((filter) => ({
   task, filter, ranking: rankTask(task, filter.id),
@@ -67,6 +67,11 @@ function coverageLabel(task: typeof initial.task, ranking: typeof initial.rankin
           {coverageLabel(initial.task, initial.ranking)}
         </p>
       </div>
+      {liveEvidenceUnavailable && (
+        <p class="router-warning" role="status" data-live-evidence-unavailable>
+          Live benchmark data unavailable. Showing reviewed cached results only.
+        </p>
+      )}
       {sources.map((source) => (
         <p class="router-warning router-source-stopped" data-router-source data-last-live={source.lastLiveAt ?? ''} hidden={!source.stopped}>
           Updates from {source.name} have stopped. These are the last scores we received, so check each test date.

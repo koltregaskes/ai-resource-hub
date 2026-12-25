@@ -1,12 +1,28 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, readFileSync, symlinkSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
 import { test } from 'node:test';
 import { effortLabel } from '../src/data/benchmark-freshness';
 import { isPubliclyVerifiedModel } from '../src/data/model-verification';
 import { getModels } from '../src/db/pg-cache';
 import { getWhichModelData } from '../src/data/which-model-data';
-import { modelFilters, OLD_AFTER_DAYS, oldWarning, PRICE_CEILING, rankTask, shownRows, sourceLinkLabel, type RouterBenchmark, type RouterModel, type RouterResult } from '../src/lib/which-model';
-import { cardRows } from '../src/lib/which-model-card';
+import {
+  modelFilters,
+  normalisedScore,
+  OLD_AFTER_DAYS,
+  oldWarning,
+  PRICE_CEILING,
+  rankTask,
+  shownRows,
+  sourceLinkLabel,
+  VALUE_MINIMUM_SCORE,
+  type RouterBenchmark,
+  type RouterModel,
+  type RouterResult,
+} from '../src/lib/which-model';
+import { cardRows, refreshCardRows } from '../src/lib/which-model-card';
 
 function model(name: string, blended: number, open = false): RouterModel {
   return { id: name, name, provider: 'Test provider', open, price: { blended, source: 'Test rates', date: '2026-12-01' } };
@@ -16,8 +32,8 @@ function result(model: RouterModel, score: number, independent = true, date = '2
   return { model, score, independent, source: 'Test source', url: 'https://example.com/result', date, note: '' };
 }
 
-function benchmark(id: string, results: RouterResult[]): RouterBenchmark {
-  return { id, name: id, results, min: 0, max: 100, higher: true };
+function benchmark(id: string, results: RouterResult[], higher = true): RouterBenchmark {
+  return { id, name: id, results, min: 0, max: 100, higher };
 }
 
 test('no list ranks across tests, and tests keep the closest first', () => {
@@ -72,7 +88,7 @@ test('results older than the limit are flagged by date, whichever test they are 
   }
 });
 
-test('value and the budget filter share one price ceiling', () => {
+test('value and the budget filter share one price ceiling and apply per row and benchmark', () => {
   const open = model('Open', 12, true);
   const cheapStrong = model('Cheap strong', PRICE_CEILING - 0.01);
   const cheapWeak = model('Cheap weak', 4);
@@ -82,14 +98,111 @@ test('value and the budget filter share one price ceiling', () => {
     id: 'value', name: 'Value', description: '',
     benchmarks: [
       benchmark('Reasoning', [result(open, 88), result(cheapStrong, 80), result(cheapWeak, 79), result(cheapVendor, 99, false), result(atCeiling, 99)]),
-      benchmark('Maths', [result(open, 40), result(cheapStrong, 50), result(cheapWeak, 98, false)]),
+      benchmark('Maths', [result(open, 40), result(cheapStrong, 35), result(cheapWeak, 98, false)]),
+      benchmark('Error rate', [result(cheapStrong, 15), result(cheapWeak, 30)], false),
     ],
   };
   const names = (filter: 'all' | 'budget' | 'open') =>
     rankTask(task, filter).benchmarks.map(({ ranked }) => ranked.map(({ result }) => result.model.id));
-  assert.deepEqual(names('all'), [[open.id, cheapStrong.id], [cheapStrong.id, open.id]]);
-  assert.deepEqual(names('budget'), [[cheapStrong.id], [cheapStrong.id]]);
-  assert.deepEqual(names('open'), [[open.id], [open.id]]);
+  assert.deepEqual(names('all'), [[open.id, cheapStrong.id], [open.id], [cheapStrong.id]]);
+  assert.deepEqual(names('budget'), [[cheapStrong.id], [], [cheapStrong.id]]);
+  assert.deepEqual(names('open'), [[open.id], [open.id], []]);
+
+  const realValue = getWhichModelData().tasks.find(({ id }) => id === 'value')!;
+  for (const { benchmark: bench, ranked } of rankTask(realValue, 'all').benchmarks) {
+    for (const { result: row } of ranked) {
+      assert.ok(row.independent, `${row.model.id} on ${bench.id} must be independent`);
+      assert.ok(
+        row.model.open || normalisedScore(row, bench) >= VALUE_MINIMUM_SCORE,
+        `${row.model.id} qualified on ${bench.id} with normalised score ${normalisedScore(row, bench)} < ${VALUE_MINIMUM_SCORE}`,
+      );
+    }
+  }
+});
+
+test('old status and leader warnings recompute at display time for rows built while fresh', () => {
+  const buildTime = new Date('2026-12-25T12:00:00Z');
+  const displayTime = new Date('2027-04-15T00:00:00Z');
+  const data = getWhichModelData(buildTime);
+  const reasoning = data.tasks.find(({ id }) => id === 'reasoning')!;
+  const gpqa = reasoning.benchmarks.find(({ id }) => id === 'gpqa-diamond')!;
+  const nearRollover = gpqa.results.find(({ model }) => model.id === 'claude-sonnet-5.5')!;
+  assert.equal(nearRollover.old, false, '87-day-old row is fresh at build time');
+  assert.equal(oldWarning(nearRollover, buildTime), '');
+  const recomputed = oldWarning(nearRollover, displayTime);
+  assert.match(recomputed, /^This result is from Sept? 2026\. \d+ models? released since (?:has|have) no score here\.$/);
+
+  const builtCards = cardRows(rankTask(reasoning, 'all'), buildTime);
+  assert.equal(builtCards[0].warnings.some((text) => text.startsWith('This result is from ')), false);
+  const agedCards = refreshCardRows(builtCards, displayTime);
+  assert.ok(agedCards[0].warnings.some((text) => /^This result is from [A-Z][a-z]{2,3} 2026\./.test(text)));
+});
+
+test('mobile stylesheet keeps the cross-test caution visible at 390 px', () => {
+  const css = readFileSync('src/styles/which-model.css', 'utf8');
+  for (const rule of css.matchAll(/([^{}]+)\{([^{}]*display\s*:\s*none[^{}]*)\}/g)) {
+    const selectors = rule[1];
+    assert.equal(
+      selectors.includes('.router-caution'),
+      false,
+      `which-model.css must not hide .router-caution: ${selectors.trim()} { ${rule[2].trim()} }`,
+    );
+  }
+});
+
+test('missing or malformed benchmark_live_evidence.json degrades cleanly without crashing the build', () => {
+  const repoRoot = process.cwd();
+  const loaderUrl = path.resolve(repoRoot, 'src/data/which-model-data.ts');
+
+  function runInFixture(mode: 'missing' | 'invalid-json' | 'non-array') {
+    const dir = mkdtempSync(path.join(tmpdir(), `airh-which-model-${mode}-`));
+    mkdirSync(path.join(dir, 'data', 'pg-cache'), { recursive: true });
+    mkdirSync(path.join(dir, 'public', 'data'), { recursive: true });
+    for (const name of ['models.json', 'benchmarks.json', 'benchmark_scores.json']) {
+      symlinkSync(path.join(repoRoot, 'data', 'pg-cache', name), path.join(dir, 'data', 'pg-cache', name));
+    }
+    symlinkSync(
+      path.join(repoRoot, 'public', 'data', 'benchmarks-latest.json'),
+      path.join(dir, 'public', 'data', 'benchmarks-latest.json'),
+    );
+    const target = path.join(dir, 'data', 'pg-cache', 'benchmark_live_evidence.json');
+    if (mode === 'invalid-json') writeFileSync(target, '{broken json', 'utf8');
+    if (mode === 'non-array') writeFileSync(target, '{"not":"an array"}', 'utf8');
+
+    const probe = spawnSync(
+      process.execPath,
+      [
+        '--import',
+        path.join(repoRoot, 'node_modules', 'tsx', 'dist', 'loader.mjs'),
+        '--input-type=module',
+        '-e',
+        `import { getWhichModelData } from ${JSON.stringify(loaderUrl)};
+         const out = getWhichModelData();
+         console.log(JSON.stringify({
+           tasks: out.tasks.length,
+           unavailable: Boolean(out.liveEvidenceUnavailable),
+           error: out.liveEvidenceError ?? null,
+         }));`,
+      ],
+      { cwd: dir, encoding: 'utf8' },
+    );
+    assert.equal(probe.status, 0, `${mode} fixture crashed getWhichModelData(): ${probe.stderr || probe.stdout}`);
+    const parsed = JSON.parse(probe.stdout.trim().split('\n').at(-1)!) as {
+      tasks: number;
+      unavailable: boolean;
+      error: string | null;
+    };
+    assert.equal(parsed.tasks, 6);
+    assert.equal(parsed.unavailable, true, `${mode} fixture must mark liveEvidenceUnavailable`);
+    assert.match(parsed.error ?? '', /benchmark_live_evidence\.json/);
+  }
+
+  runInFixture('missing');
+  runInFixture('invalid-json');
+  runInFixture('non-array');
+
+  const pageSource = readFileSync(path.resolve(repoRoot, 'src/pages/which-model.astro'), 'utf8');
+  assert.match(pageSource, /data unavailable/i, 'which-model.astro should render a data-unavailable notice when live evidence fails');
 });
 
 test('every task without results still tells a visitor where to look', () => {

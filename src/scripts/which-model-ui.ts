@@ -1,5 +1,6 @@
 import { formatDate } from '../lib/frontier';
-import { whichModelCard } from '../lib/which-model-card';
+import { isOldDate } from '../lib/which-model';
+import { refreshCardRows, whichModelCard, type CardRow } from '../lib/which-model-card';
 import { downloadCardPng } from './download-card-png';
 
 const router = document.getElementById('which-model')!;
@@ -18,22 +19,35 @@ let exporting = false;
 
 for (const row of router.querySelectorAll<HTMLElement>('[data-router-source]')) {
   const age = Date.now() - Date.parse(row.dataset.lastLive ?? '');
-  if (!(age <= 48 * 3_600_000)) row.hidden = false;
+  row.hidden = age <= 48 * 3_600_000;
 }
 
-function selectedPanel() {
+function syncResultAges(root: ParentNode, now = new Date()) {
+  for (const row of root.querySelectorAll<HTMLElement>('[data-result-date]')) {
+    const old = isOldDate(row.dataset.resultDate ?? '', now);
+    const badge = row.querySelector<HTMLElement>('.router-old');
+    if (badge) badge.hidden = !old;
+    const warning = row.querySelector<HTMLElement>('[data-old-warning]');
+    if (warning) warning.hidden = !old;
+  }
+}
+
+function selectedPanel(now = new Date()) {
   const task = taskChoices.find((choice) => choice.checked)!.value;
   const filter = filterChoices.find((choice) => choice.checked)!.value;
   const template = router.querySelector<HTMLTemplateElement>(`#router-${task}-${filter}`)!;
-  return { task, filter, template, rows: JSON.parse(template.dataset.card!) as Parameters<typeof whichModelCard>[2] };
+  const rows = refreshCardRows(JSON.parse(template.dataset.card!) as CardRow[], now);
+  return { task, filter, template, rows };
 }
 
 function render(updateUrl: boolean) {
-  const { task, filter, template, rows } = selectedPanel();
+  const now = new Date();
+  const { task, filter, template, rows } = selectedPanel(now);
   heading.textContent = template.dataset.task!;
   description.textContent = template.dataset.description!;
   coverage.textContent = template.dataset.coverage!;
   results.replaceChildren(template.content.cloneNode(true));
+  syncResultAges(results, now);
   status.textContent = '';
   download.disabled = exporting || rows.length === 0;
   download.hidden = rows.length === 0;
@@ -72,7 +86,7 @@ results.addEventListener('click', (event) => {
 });
 
 download.addEventListener('click', async () => {
-  const { task, filter, template, rows } = selectedPanel();
+  const { task, filter, template, rows } = selectedPanel(new Date());
   const latest = router.dataset.latest!;
   if (exporting || !rows.length) return;
   exporting = true;

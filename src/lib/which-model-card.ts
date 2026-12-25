@@ -1,20 +1,40 @@
 import { formatDate } from './frontier';
 import { cardFrame, orange, svgText } from './frontier-card';
-import { heldAbove, heldWarning, oldWarning, scoreLabel, type TaskRanking } from './which-model';
+import { formatOldWarning, heldAbove, heldWarning, isOldDate, oldWarning, scoreLabel, type TaskRanking } from './which-model';
 
-export type CardRow = { title: string; model: string; detail: string; warnings: string[] };
+export type CardRow = {
+  title: string;
+  model: string;
+  detail: string;
+  warnings: string[];
+  date?: string;
+  newer?: number;
+  held?: string;
+};
 
 /** One tile per test, naming that test's #1. Tests keep the task's order, closest first. */
-export function cardRows(ranking: TaskRanking): CardRow[] {
+export function cardRows(ranking: TaskRanking, now?: Date): CardRow[] {
   return ranking.benchmarks.filter(({ count }) => count > 0).map((test) => {
     const [best, ...tied] = test.leaders;
+    const held = ranking.limit ? '' : heldWarning(heldAbove(test));
     return {
       title: ranking.limit ? `Best ${ranking.limit} on ${test.benchmark.name}` : `#1 on ${test.benchmark.name}`,
       model: tied.length ? `${best.model.name} + ${tied.length} tied` : best.model.name,
       detail: `${scoreLabel(best, test.benchmark)} · ${best.source} · ${formatDate(best.date.slice(0, 10))}`,
       // As on the page, unverified scores are only compared with the unrestricted list.
-      warnings: [oldWarning(best), ranking.limit ? '' : heldWarning(heldAbove(test))].filter(Boolean),
+      warnings: [oldWarning(best, now), held].filter(Boolean),
+      date: best.date,
+      newer: best.newer ?? 0,
+      held,
     };
+  });
+}
+
+/** Recomputes age warnings on pre-serialised share-card rows when exported in the browser. */
+export function refreshCardRows(rows: CardRow[], now = new Date()): CardRow[] {
+  return rows.map((row) => row.date === undefined ? row : {
+    ...row,
+    warnings: [isOldDate(row.date, now) ? formatOldWarning(row.date, row.newer) : '', row.held ?? ''].filter(Boolean),
   });
 }
 
