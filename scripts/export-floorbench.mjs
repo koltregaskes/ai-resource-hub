@@ -14,15 +14,15 @@ const ver=r=>r.floorbenchVersion??r.benchmarkVersion??r.version??/\b(?:audio|ima
 const board=(r,total,tests)=>({...empty(),date:r.id.slice(0,10),version:ver(r),total,tests});
 function row(r,x,done,scores,complete,pending=false){
  const reason=x.held||x.ranked===false&&complete?'Held':!complete||scores.includes(null)?'Missing test':null;
- return {name:x.model,route:x.tool,under:ver(r),done,scores,overall:x.overall,ranked:!reason,reason,pending};
+ return {name:x.model,route:x.tool,under:r.version==='1.0'||r.images?'1.0':ver(r),done,scores,overall:x.overall,ranked:!reason,reason,pending};
 }
 const out=Object.fromEntries(Object.keys(kinds).map(k=>[k,empty()]));
 const im=await load('image','score-summary'),images=runs('image');
 const first=i=>i.shot===1&&!i.variant;
 const total=new Set(images[0].images.filter(first).map(i=>i.prompt)).size;
-const b=out.image=board(images[0],total,im.qualityCategories.map(c=>c.label));
+const b=out.image=board({...images[0],version:'1.0'},total,im.qualityCategories.map(c=>c.label));
 const seen=new Set();
-for(const r of images){
+for(const r of images.slice(0,1)){ // the live board ranks the main run only
  const cats=im.categorySummary(r.images);
  for(const x of im.scoreSummary(r.images)){
   const key=im.scoreRouteKey(x.model,x.tool);if(seen.has(key))continue;seen.add(key);
@@ -33,12 +33,14 @@ for(const r of images){
  }
 }
 const audio=await load('audio','score-summary'),suite=await load('audio','suite'),r=runs('audio')[0];
-const ids=audio.sharedTests(r.clips,'voice');
-const v=out.voice=board(r,ids.length,ids.map(id=>suite.tests.find(t=>t.id===id&&t.kind==='voice').title));
-for(const x of audio.summarise(r.clips,'voice')){
- const scores=ids.map(id=>x.tests.find(t=>t.prompt===id)?.score??null);
- v.models.push(row(r,x,x.sharedDone,scores,x.sharedDone===ids.length,x.needsEar>0));
+for(const [key,kind] of [['voice','voice'],['sound-effects','sound']]){
+ const ids=audio.sharedTests(r.clips,kind);
+ const v=out[key]=board(r,ids.length,ids.map(id=>suite.tests.find(t=>t.id===id&&t.kind===kind).title));
+ for(const x of audio.summarise(r.clips,kind)){
+  const scores=ids.map(id=>x.tests.find(t=>t.prompt===id)?.score??null);
+  v.models.push(row(r,x,x.sharedDone,scores,x.sharedDone===ids.length,x.needsEar>0));
+ }
 }
-if(!b.models.length||!v.models.length)throw Error('Expected scored boards');
+if(['image','voice','sound-effects'].some(k=>!out[k].models.length))throw Error('Expected scored boards');
 for(const [k,d] of Object.entries(out))check(k,d);
 for(const [k,d] of Object.entries(out))writeFileSync(new URL('../src/data/floorbench/'+k+'.json',import.meta.url),JSON.stringify(d,null,2)+'\n');

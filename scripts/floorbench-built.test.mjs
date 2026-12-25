@@ -22,12 +22,11 @@ for(const k of ['',...Object.keys(kinds)])test('built FloorBench '+k,()=>{
  rows.forEach((m,i)=>{
   const line=tr[i][1];assert(line.includes(m.name.replaceAll('&','&amp;'))&&line.includes(m.under??'not recorded')&&line.includes(`${m.done} of ${d.total} prompts`));
   assert.equal(line.includes('Unranked'),!m.ranked);
-  const cells=[...line.matchAll(/data-score="([^"]+)">([^<]+)/g)];
+  const cells=[...line.matchAll(/data-score="([^"]+)"[^>]*>([^<]+)/g)];
   assert.deepEqual(cells.map(c=>c.slice(1)),[...m.scores,m.overall].map(n=>n===null?['missing','–']:[String(n),n.toFixed(1)+'%']));
   if(m.ranked&&m.overall===rows[0].overall)assert(home.includes(m.overall.toFixed(1)+'%'));
  });
  if(!rows.length)assert(!html.includes('<table'));
- if(k==='sound-effects')assert(html.includes('No results published yet'));
  if(k==='video')assert(html.includes('Video is being scored.'));
 });
 test('preserve main benchmark routes',()=>{

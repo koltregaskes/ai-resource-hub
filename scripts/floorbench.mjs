@@ -8,7 +8,7 @@ export function check(k,d){
  assert(Object.hasOwn(kinds,k));keys(d,'schema version date total tests models');
  assert(d.schema===1&&Array.isArray(d.models)&&Array.isArray(d.tests));
  if(!d.models.length){assert.deepEqual(d,empty());return d}
- assert(['image','voice'].includes(k)&&version(d.version)&&/^\d{4}-\d\d-\d\d$/.test(d.date)&&new Date(d.date).toISOString().startsWith(d.date));
+ assert(['image','voice','sound-effects'].includes(k)&&version(d.version)&&/^\d{4}-\d\d-\d\d$/.test(d.date)&&new Date(d.date).toISOString().startsWith(d.date));
  assert(d.tests.length&&d.tests.every(text)&&new Set(d.tests).size===d.tests.length);
  if(k==='image')assert.deepEqual(d.tests,['Prompt adherence','Typography','Anatomy & physics','Style']);
  assert(Number.isSafeInteger(d.total)&&d.total>0&&(k==='image'||d.total===d.tests.length));
