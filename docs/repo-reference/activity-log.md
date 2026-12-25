@@ -1,12 +1,12 @@
 # Recent Activity Snapshot
 
-Generated: 25 Dec 2026, 13:04 UTC
+Generated: 25 Dec 2026, 14:10 UTC
 
 This is the repo-readable mirror of the latest visible site and data activity.
 
 | Date | Category | Title | Detail | Route / source |
 | --- | --- | --- | --- | --- |
-| 25 Dec 2026, 13:04 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
+| 25 Dec 2026, 14:10 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
 | 25 Dec 2026, 00:00 UTC | jobs | Jobs market snapshot refreshed | 1,093 open roles across 10 tracked companies. | `/jobs/` |
 | 24 Dec 2026, 22:32 UTC | digest | In defense of OpenAI’s anti-capitalist poet AI agents | TechCrunch AI featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/) |
 | 24 Dec 2026, 22:32 UTC | digest | Published the 2026-12-24 daily digest | 5 stories captured from 3 sources. | `/news/` |
