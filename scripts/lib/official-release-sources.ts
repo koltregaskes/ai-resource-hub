@@ -10,7 +10,7 @@ const providerHosts: Record<string, readonly string[]> = {
   apple: ['machinelearning.apple.com', 'apple.com'],
   deepseek: ['deepseek.com'],
   google: ['docs.cloud.google.com', 'blog.google', 'deepmind.google', 'ai.google.dev', 'cloud.google.com', 'developers.googleblog.com'],
-  meta: ['ai.meta.com', 'about.fb.com', 'llama.com', 'dev.meta.ai', 'research.meta.ai'],
+  meta: ['ai.meta.com', 'about.fb.com', 'llama.com'],
   microsoft: ['microsoft.com', 'azure.com'],
   minimax: ['minimax.io', 'platform.minimax.io', 'ir.minimax.io'],
   mistral: ['mistral.ai', 'docs.mistral.ai'],

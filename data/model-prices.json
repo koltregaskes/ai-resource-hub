@@ -1,6 +1,6 @@
 {
   "schema": "model-prices/v2",
-  "generated_at": "2026-11-25T14:14:56Z",
+  "generated_at": "2026-12-25T16:40:00Z",
   "stale_after_days": 7,
   "policy": "Official list prices only, read from each vendor's own pricing or docs page on checked_at. One row per model and billing unit. A price that could not be read from the vendor page on checked_at is marked unverified with the reason in notes. Promotional prices are noted, not used as the list price. A rate the vendor page did not make clear is left empty and marked unverified; what the page displayed is kept as an unresolved observation, never as a price.",
   "rows": [
@@ -28,7 +28,7 @@
       "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
       "checked_at": "2026-12-25",
       "status": "verified",
-      "notes": "Cache writes: $5 (5 min), $8 (1 hour). Fast mode: $8 input, $40 output. Batch API halves input and output."
+      "notes": "Cache writes: $5 (5 min), $8 (1 hour). Fast mode ($8 input, $40 output; unavailable with Batch API) applies on Google Cloud (Anthropic managed) and is not yet available on the native Claude Platform. Batch API halves input and output."
     },
     {
       "id": "anthropic:claude-sonnet-5-6",

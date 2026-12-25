@@ -43,8 +43,6 @@ test('supports only the provider’s publishing namespace on shared hosts', () =
   assert.equal(isOfficialLabUrl('alibaba', 'https://github.com/QwenLM/Qwen4'), true);
   assert.equal(isOfficialLabUrl('alibaba', 'https://github.com/QwenLM/Qwen4/issues/99'), false);
   assert.equal(isOfficialLabUrl('alibaba', 'https://huggingface.co/Qwen/Qwen4-35B-A3B'), true);
-  assert.equal(isOfficialLabUrl('meta', 'https://research.meta.ai/blog/muse-glimmer-1-5'), true);
-  assert.equal(isOfficialLabUrl('meta', 'https://dev.meta.ai/docs/muse-glimmer'), true);
   assert.equal(isOfficialLabUrl('alibaba', 'https://huggingface.co/someone/Qwen4-35B-A3B'), false);
 });
 

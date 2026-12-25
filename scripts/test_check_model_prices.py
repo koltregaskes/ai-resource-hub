@@ -102,6 +102,16 @@ class FixtureRuleTests(unittest.TestCase):
         self.assertTrue(errors_for(lambda d: d['rows'][0].update(checked_at='2026-11-26')))
         self.assertTrue(errors_for(lambda d: d['rows'][0].update(effective_from='2026-12-02', effective_to='2026-12-01')))
 
+    def test_rejects_stale_future_or_naive_generated_at(self):
+        stale_errors = errors_for(lambda d: d.update(generated_at='2026-11-24T23:59:59Z'))
+        self.assertTrue(any('after generated_at 2026-11-24' in err for err in stale_errors), stale_errors)
+        future_errors = errors_for(lambda d: d.update(generated_at='2026-11-26T00:00:00Z'))
+        self.assertIn('generated_at is in the future', future_errors)
+        self.assertIn('generated_at must be a timezone-aware ISO date-time',
+                      errors_for(lambda d: d.update(generated_at='2026-11-25T13:21:00')))
+        self.assertIn('generated_at must be a timezone-aware ISO date-time',
+                      errors_for(lambda d: d.update(generated_at='2026-11-25')))
+
     def test_stale_uses_calendar_days(self):
         _, stale, _ = checker.check(FIXTURE, RULES, date(2026, 12, 2))
         self.assertEqual(stale, [])

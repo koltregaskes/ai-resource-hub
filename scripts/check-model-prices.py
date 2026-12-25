@@ -8,7 +8,9 @@ non-negative numbers; one rate_status per price, with verified rates
 non-empty and unverified rates left empty; allowances only on units that
 allow them, with a known unit, period and status; a row status that matches
 its rates; https sources on the provider's approved hosts; ISO dates that
-are not in the future; ordered effective dates; no duplicate rows.
+are not in the future; generated_at timezone-aware UTC timestamp not older
+than any row's checked_at and not in the future; ordered effective dates;
+no duplicate rows.
 Rows checked more than stale_after_days calendar days ago (UTC) are flagged.
 
 Usage: python scripts/check-model-prices.py [data.json] [--rules rules.json]
@@ -54,10 +56,19 @@ def check(data, rules, today):
     if not isinstance(stale_days, int) or isinstance(stale_days, bool) or stale_days < 1:
         errors.append('stale_after_days must be a positive integer')
         stale_days = 7
+    generated_day = None
+    raw_generated = data.get('generated_at')
     try:
-        datetime.fromisoformat(str(data.get('generated_at')).replace('Z', '+00:00'))
+        if not isinstance(raw_generated, str) or 'T' not in raw_generated:
+            raise ValueError('not an ISO date-time')
+        generated_dt = datetime.fromisoformat(raw_generated.replace('Z', '+00:00'))
+        if generated_dt.tzinfo is None:
+            raise ValueError('missing timezone')
+        generated_day = generated_dt.astimezone(timezone.utc).date()
+        if generated_day > today:
+            errors.append('generated_at is in the future')
     except ValueError:
-        errors.append('generated_at must be an ISO date-time')
+        errors.append('generated_at must be a timezone-aware ISO date-time')
     rows = data.get('rows')
     if not isinstance(rows, list) or not rows:
         return errors + ['rows must be a non-empty list'], stale, expired
@@ -177,8 +188,11 @@ def check(data, rules, today):
             errors.append(f'{label}: checked_at is not an ISO date')
         elif checked > today:
             errors.append(f'{label}: checked_at is in the future')
-        elif (today - checked).days > stale_days:
-            stale.append(f'{label}: checked {checked}, {(today - checked).days} days ago')
+        else:
+            if generated_day is not None and checked > generated_day:
+                errors.append(f'{label}: checked_at {checked} is after generated_at {generated_day}')
+            if (today - checked).days > stale_days:
+                stale.append(f'{label}: checked {checked}, {(today - checked).days} days ago')
         start, end = row.get('effective_from'), row.get('effective_to')
         start_d, end_d = parse_date(start), parse_date(end)
         if start is not None and start_d is None:

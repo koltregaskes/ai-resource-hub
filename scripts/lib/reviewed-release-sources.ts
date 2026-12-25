@@ -10,22 +10,10 @@ const announcements: Array<LabUpdate & { ids: string[] }> = [
     url: 'https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6',
   },
   {
-    ids: ['gpt-6.2-cyber'],
-    title: 'Introducing GPT-6.2 Cyber and cyber-critical models in Daybreak',
-    date: '2026-12-21',
-    url: 'https://openai.com/index/introducing-gpt-6-2-cyber/',
-  },
-  {
     ids: ['gemini-helium'],
     title: 'Introducing Gemini Helium',
     date: '2026-12-18',
     url: 'https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/',
-  },
-  {
-    ids: ['muse-glimmer-1.5'],
-    title: 'Muse Glimmer 1.5: Pushing the Frontier of Local Agentic Models',
-    date: '2026-12-18',
-    url: 'https://research.meta.ai/blog/muse-glimmer-1-5',
   },
   {
     ids: ['mistral-5-flash', 'mistral-5-nano'],
