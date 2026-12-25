@@ -415426,6 +415426,17 @@
     "provider_colour": "#f59e0b"
   },
   {
+    "id": 279,
+    "model_id": "kimi-k3.2-flash",
+    "input_price": 0.3,
+    "output_price": 1.2,
+    "recorded_at": "2026-12-25 15:04:29",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "Kimi K3.2 Flash",
+    "provider_name": "Moonshot AI",
+    "provider_colour": "#f59e0b"
+  },
+  {
     "id": 100,
     "model_id": "kling-1.6",
     "input_price": 0.04,
