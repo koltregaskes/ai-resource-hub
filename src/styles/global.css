@@ -6023,9 +6023,13 @@ pre, pre code { white-space:pre-wrap; overflow-wrap:anywhere; word-break:break-w
   text-decoration: underline;
 }
 
-/* <small> shrinks its parent; keep it readable when the parent is already small. */
+/* <small>, <sub> and <sup> shrink their parent; keep them readable when the parent is already small. */
 @layer base {
   small {
     font-size: max(12px, 80%);
+  }
+  sub,
+  sup {
+    font-size: max(12px, 75%);
   }
 }

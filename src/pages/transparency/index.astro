@@ -303,7 +303,7 @@ const structuredData = {
       <p class="text-(--color-text-secondary) mb-6 max-w-3xl leading-relaxed">
         The catalogue-based analyses below use one script, run against a dated copy of our catalogue. The output is
         saved with the article, so the figures in a piece do not drift after it is published. Anyone can run the script and get
-        the same answers: <code class="px-1.5 py-0.5 rounded bg-(--color-bg-tertiary) text-(--color-text-primary) text-[0.85em]">node scripts/insights/compute-insights.mjs</code>.
+        the same answers: <code class="px-1.5 py-0.5 rounded bg-(--color-bg-tertiary) text-(--color-text-primary) text-[max(12px,0.85em)]">node scripts/insights/compute-insights.mjs</code>.
       </p>
       <div class="space-y-4">
         {
@@ -318,7 +318,7 @@ const structuredData = {
                 <dt class="text-(--color-text-muted)">Limits</dt>
                 <dd class="text-(--color-text-secondary)">{limitsFor(c)}</dd>
                 <dt class="text-(--color-text-muted)">Code</dt>
-                <dd class="text-(--color-text-secondary)"><code class="text-[0.85em]">{c.code}</code></dd>
+                <dd class="text-(--color-text-secondary)"><code class="text-[max(12px,0.85em)]">{c.code}</code></dd>
               </dl>
             </article>
           ))
@@ -346,7 +346,7 @@ const structuredData = {
                 <dt class="text-(--color-text-muted)">Limits</dt>
                 <dd class="text-(--color-text-secondary)">{limitsFor(c)}</dd>
                 <dt class="text-(--color-text-muted)">Code</dt>
-                <dd class="text-(--color-text-secondary)"><code class="text-[0.85em]">{c.code}</code></dd>
+                <dd class="text-(--color-text-secondary)"><code class="text-[max(12px,0.85em)]">{c.code}</code></dd>
               </dl>
             </article>
           ))

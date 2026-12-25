@@ -741,7 +741,7 @@ html[data-airh-display-mode="terminal"] body.airh-sitewide-system:not(.airh-home
 html[data-airh-display-mode="terminal"] body.airh-sitewide-system:not(.airh-home-page) .airh-route-content-frame :where(h1)::before {
   content: "airh > ";
   color: var(--color-accent);
-  font-size: 0.65em;
+  font-size: max(12px, 0.65em);
 }
 
 html[data-airh-display-mode="terminal"] body.airh-sitewide-system:not(.airh-home-page) .airh-route-content-frame :where(h2, h3) {

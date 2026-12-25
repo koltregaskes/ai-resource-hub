@@ -90,7 +90,7 @@ function drawPlot(leaders: FrontierPoint[]) {
     return;
   }
   // Draw at the real width: a wider viewBox shrinks the 12px labels on a 320px phone.
-  const width = Math.max(200, Math.floor(plot.clientWidth));
+  const width = Math.max(180, Math.floor(plot.getBoundingClientRect().width || plot.clientWidth));
   const height = width < 480 ? 285 : 370;
   const layout = plotScales(points, mode, width, height);
   const chart = svg('svg', {
@@ -352,4 +352,4 @@ download.addEventListener('click', downloadCard);
 picks.forEach((pick, index) => { pick.value = defaultIds[index] ?? ''; });
 renderMatrix();
 renderComparison();
-new ResizeObserver(() => drawPlot(getLeaders(points, mode))).observe(plot);
+new ResizeObserver(() => requestAnimationFrame(() => drawPlot(getLeaders(points, mode)))).observe(plot);

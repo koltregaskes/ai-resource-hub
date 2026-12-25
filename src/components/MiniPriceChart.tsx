@@ -64,6 +64,9 @@ export default function MiniPriceChart({ data, colour: _colour }: Props) {
         borderWidth: 1,
         padding: 8,
         displayColors: false,
+        titleFont: { size: 12, weight: 'bold' },
+        bodyFont: { size: 12 },
+        footerFont: { size: 12 },
         callbacks: {
           label: (ctx) => {
             const y = ctx.parsed.y;
