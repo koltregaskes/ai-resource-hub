@@ -1,6 +1,6 @@
 # Refresh Matrix
 
-Generated: 25 Dec 2026, 22:53 UTC
+Generated: 26 Dec 2026, 00:00 UTC
 
 This mirrors the public updates page in a repo-readable format so contributors can see what is automated, what is mixed, and where manual review still exists.
 
@@ -12,9 +12,9 @@ This mirrors the public updates page in a repo-readable format so contributors c
 | Regional availability | Manual review with official-source refresh | Mixed | 05 Dec 2026, 23:57 UTC |
 | Models and releases | Hourly automated refresh | Mixed | 19 Nov 2026, 12:00 UTC |
 | Benchmarks and evals | Hourly collection attempts; measurement dates vary | Automated | 22 Dec 2026, 08:56 UTC |
-| Pricing and value | Hourly automated refresh | Automated | 25 Dec 2026, 22:52 UTC |
+| Pricing and value | Hourly automated refresh | Automated | 26 Dec 2026, 00:00 UTC |
 | News and release watch | After each central news export | Mixed | 24 Dec 2026, 22:32 UTC |
-| Provider status | Hourly automated refresh | Automated | 25 Dec 2026, 22:53 UTC |
+| Provider status | Hourly automated refresh | Automated | 26 Dec 2026, 00:00 UTC |
 | Guides and learning | Manual editorial review | Manual | Not yet tracked |
 
 ## AI milestones
@@ -33,7 +33,8 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 ### Last Visible Updates
 
-- 26 Dec 2026, 12:00 UTC: DeepSeek-V3 released - Upcoming anniversary. (`/milestones/`)
+- 26 Dec 2026, 12:00 UTC: DeepSeek-V3 released - 2-year anniversary. (`/milestones/`)
+- 20 Jan 2027, 12:00 UTC: DeepSeek-R1 released - Upcoming anniversary. (`/milestones/`)
 
 ## Regional availability
 
@@ -98,7 +99,7 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 - Cadence: Hourly automated refresh
 - Automation: Automated
-- Last refreshed: 25 Dec 2026, 22:52 UTC
+- Last refreshed: 26 Dec 2026, 00:00 UTC
 - Category route: `/compare/llm/`
 
 
@@ -110,7 +111,7 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 ### Last Visible Updates
 
-- 25 Dec 2026, 22:52 UTC: OpenRouter pricing refresh - Pulled live routed endpoint pricing and model discovery data. (`/compare/llm/`)
+- 26 Dec 2026, 00:00 UTC: OpenRouter pricing refresh - Pulled live routed endpoint pricing and model discovery data. (`/compare/llm/`)
 
 ## News and release watch
 
@@ -135,7 +136,7 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 - Cadence: Hourly automated refresh
 - Automation: Automated
-- Last refreshed: 25 Dec 2026, 22:53 UTC
+- Last refreshed: 26 Dec 2026, 00:00 UTC
 - Category route: `/status/`
 
 
@@ -146,9 +147,9 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 ### Last Visible Updates
 
-- 25 Dec 2026, 22:53 UTC: Fireworks AI - Partial outage ([source](https://status.fireworks.ai))
-- 25 Dec 2026, 22:53 UTC: Anthropic - All Systems Operational ([source](https://status.claude.com))
-- 25 Dec 2026, 22:53 UTC: Cohere - All systems operational ([source](https://status.cohere.io))
+- 26 Dec 2026, 00:00 UTC: Fireworks AI - Partial outage ([source](https://status.fireworks.ai))
+- 26 Dec 2026, 00:00 UTC: Anthropic - All Systems Operational ([source](https://status.claude.com))
+- 26 Dec 2026, 00:00 UTC: Cohere - All systems operational ([source](https://status.cohere.io))
 
 ## Guides and learning
 
