@@ -1,6 +1,6 @@
 # Composite Leaderboard Snapshot
 
-Generated: 26 Dec 2026, 19:03 UTC
+Generated: 26 Dec 2026, 20:03 UTC
 
 This is the repo-readable top slice of the current benchmark-weighted leaderboard used on the website.
 
@@ -14,9 +14,9 @@ This is the repo-readable top slice of the current benchmark-weighted leaderboar
 | 4 | Gemini 4 Carbon | Google | 90.4 | 90.4 / 7 | 100% | Reasoning | $4.00 / $20.00 | 10 Nov 2026 |
 | 5 | GPT-6.2 Sol | OpenAI | 87.2 | 87.2 / 7 | 100% | Coding | $2.00 / $10.00 | 17 Nov 2026 |
 | 6 | Gemini 4 Hydrogen | Google | 84.5 | 84.5 / 7 | 100% | Reasoning | $1.50 / $7.50 | 12 Nov 2026 |
-| 7 | GPT-6.2 Astra | OpenAI | 75.2 | 93.1 / 3 | 40% | Coding | $8.00 / $40.00 | 17 Nov 2026 |
-| 8 | Qwen4 Max | Alibaba | 70.4 | 70.4 / 7 | 100% | Reasoning | Unverified | 16 Nov 2026 |
-| 9 | GLM 5.4 | Zhipu AI | 64.9 | 66.2 / 6 | 87% | Reasoning | Unverified | 02 Dec 2026 |
+| 7 | Qwen4 Max | Alibaba | 70.4 | 70.4 / 7 | 100% | Reasoning | Unverified | 16 Nov 2026 |
+| 8 | GLM 5.4 | Zhipu AI | 64.9 | 66.2 / 6 | 87% | Reasoning | Unverified | 02 Dec 2026 |
+| 9 | GPT-6.2 Astra | OpenAI | 64.8 | 93.4 / 2 | 27% | Coding | $8.00 / $40.00 | 17 Nov 2026 |
 | 10 | Claude Opus 5.5 | Anthropic | 63.5 | 91.6 / 2 | 27% | Reasoning | $4.00 / $20.00 | 22 Sept 2026 |
 | 11 | GPT-6 Astra | OpenAI | 63.3 | 91.3 / 2 | 27% | Reasoning | Unverified | 04 Sept 2026 |
 | 12 | GPT-6.1 Sol | OpenAI | 61.7 | 89.1 / 2 | 27% | Reasoning | Unverified | 29 Sept 2026 |

@@ -1,6 +1,6 @@
 # Refresh Matrix
 
-Generated: 26 Dec 2026, 19:03 UTC
+Generated: 26 Dec 2026, 20:03 UTC
 
 This mirrors the public updates page in a repo-readable format so contributors can see what is automated, what is mixed, and where manual review still exists.
 
@@ -12,9 +12,9 @@ This mirrors the public updates page in a repo-readable format so contributors c
 | Regional availability | Manual review with official-source refresh | Mixed | 05 Dec 2026, 23:57 UTC |
 | Models and releases | Hourly automated refresh | Mixed | 19 Nov 2026, 12:00 UTC |
 | Benchmarks and evals | Hourly collection attempts; measurement dates vary | Automated | 22 Dec 2026, 08:56 UTC |
-| Pricing and value | Hourly automated refresh | Automated | 26 Dec 2026, 19:03 UTC |
-| News and release watch | After each central news export | Mixed | 25 Dec 2026, 23:25 UTC |
-| Provider status | Hourly automated refresh | Automated | 26 Dec 2026, 19:03 UTC |
+| Pricing and value | Hourly automated refresh | Automated | 26 Dec 2026, 20:02 UTC |
+| News and release watch | After each central news export | Mixed | 26 Dec 2026, 18:25 UTC |
+| Provider status | Hourly automated refresh | Automated | 26 Dec 2026, 20:02 UTC |
 | Guides and learning | Manual editorial review | Manual | Not yet tracked |
 
 ## AI milestones
@@ -99,7 +99,7 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 - Cadence: Hourly automated refresh
 - Automation: Automated
-- Last refreshed: 26 Dec 2026, 19:03 UTC
+- Last refreshed: 26 Dec 2026, 20:02 UTC
 - Category route: `/compare/llm/`
 
 
@@ -111,13 +111,13 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 ### Last Visible Updates
 
-- 26 Dec 2026, 19:03 UTC: OpenRouter pricing refresh - Pulled live routed endpoint pricing and model discovery data. (`/compare/llm/`)
+- 26 Dec 2026, 20:02 UTC: OpenRouter pricing refresh - Pulled live routed endpoint pricing and model discovery data. (`/compare/llm/`)
 
 ## News and release watch
 
 - Cadence: After each central news export
 - Automation: Mixed
-- Last refreshed: 25 Dec 2026, 23:25 UTC
+- Last refreshed: 26 Dec 2026, 18:25 UTC
 - Category route: `/news/`
 
 
@@ -128,15 +128,15 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 ### Last Visible Updates
 
+- 26 Dec 2026, 18:25 UTC: Study finds AI chatbots abandon safe medical advice when users push back - TechCrunch AI (Research) ([source](https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/))
 - 25 Dec 2026, 23:25 UTC: 2026 was the year AI pace-quitting became a thing - TechCrunch AI (Policy) ([source](https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/))
 - 24 Dec 2026, 22:32 UTC: In defense of OpenAI’s anti-capitalist poet AI agents - TechCrunch AI (Agents) ([source](https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/))
-- 24 Dec 2026, 15:00 UTC: Popular to-do app Things now works with ChatGPT and Claude - TechCrunch AI (Tools) ([source](https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/))
 
 ## Provider status
 
 - Cadence: Hourly automated refresh
 - Automation: Automated
-- Last refreshed: 26 Dec 2026, 19:03 UTC
+- Last refreshed: 26 Dec 2026, 20:02 UTC
 - Category route: `/status/`
 
 
@@ -147,9 +147,9 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 ### Last Visible Updates
 
-- 26 Dec 2026, 19:03 UTC: Fireworks AI - Partial outage ([source](https://status.fireworks.ai))
-- 26 Dec 2026, 19:03 UTC: Anthropic - All Systems Operational ([source](https://status.claude.com))
-- 26 Dec 2026, 19:03 UTC: Cohere - All systems operational ([source](https://status.cohere.io))
+- 26 Dec 2026, 20:02 UTC: Fireworks AI - Partial outage ([source](https://status.fireworks.ai))
+- 26 Dec 2026, 20:02 UTC: Anthropic - All Systems Operational ([source](https://status.claude.com))
+- 26 Dec 2026, 20:02 UTC: Cohere - All systems operational ([source](https://status.cohere.io))
 
 ## Guides and learning
 
