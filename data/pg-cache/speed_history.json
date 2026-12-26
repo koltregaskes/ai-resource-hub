@@ -467090,7 +467090,7 @@
     "model_name": "Gemini 3.1 Pro Preview"
   },
   {
-    "id": 6,
+    "id": 5,
     "model_id": "gemini-3.8-flash",
     "speed": 50,
     "ttft": 934,
@@ -468140,7 +468140,7 @@
     "model_name": "Gemini 4 Hydrogen"
   },
   {
-    "id": 7,
+    "id": 6,
     "model_id": "gemini-4-neon",
     "speed": 403,
     "ttft": 1215,
@@ -468770,7 +468770,7 @@
     "model_name": "Gemini 4 Neon"
   },
   {
-    "id": 8,
+    "id": 7,
     "model_id": "gemini-helium",
     "speed": 2138,
     "ttft": 787,
@@ -736500,7 +736500,7 @@
     "model_name": "GPT-5.6 Luna"
   },
   {
-    "id": 9,
+    "id": 8,
     "model_id": "gpt-6-luna",
     "speed": 127,
     "ttft": 664,
@@ -738670,7 +738670,7 @@
     "model_name": "GPT-6 Luna"
   },
   {
-    "id": 10,
+    "id": 9,
     "model_id": "gpt-6.1-sol",
     "speed": 197,
     "ttft": 1344,
@@ -740580,7 +740580,7 @@
     "model_name": "GPT-6.1 Sol"
   },
   {
-    "id": 11,
+    "id": 10,
     "model_id": "gpt-6.2-sol",
     "speed": 111,
     "ttft": 814,
@@ -819240,7 +819240,7 @@
     "model_name": "Grok 4"
   },
   {
-    "id": 12,
+    "id": 11,
     "model_id": "grok-4.3",
     "speed": 773,
     "ttft": 1812,
@@ -821830,7 +821830,7 @@
     "model_name": "Grok 4.3"
   },
   {
-    "id": 13,
+    "id": 12,
     "model_id": "grok-4.5",
     "speed": 148,
     "ttft": 736,
@@ -824420,7 +824420,7 @@
     "model_name": "Grok 4.5"
   },
   {
-    "id": 14,
+    "id": 13,
     "model_id": "grok-4.7",
     "speed": 1060,
     "ttft": 754,
