@@ -614823,6 +614823,17 @@
     "provider_colour": "#ff6a00"
   },
   {
+    "id": 412,
+    "model_id": "qwen3-30b-a3b-instruct-2507",
+    "input_price": 0.09,
+    "output_price": 0.3,
+    "recorded_at": "2026-12-26 13:04:14",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "Qwen3 30B A3B Instruct 2507",
+    "provider_name": "Alibaba",
+    "provider_colour": "#ff6a00"
+  },
+  {
     "id": 3804,
     "model_id": "qwen3-30b-a3b-thinking-2507",
     "input_price": 0.08,
