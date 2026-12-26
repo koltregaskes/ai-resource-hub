@@ -1,13 +1,13 @@
 # Recent Activity Snapshot
 
-Generated: 26 Dec 2026, 15:03 UTC
+Generated: 26 Dec 2026, 16:10 UTC
 
 This is the repo-readable mirror of the latest visible site and data activity.
 
 | Date | Category | Title | Detail | Route / source |
 | --- | --- | --- | --- | --- |
-| 26 Dec 2026, 15:03 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
-| 26 Dec 2026, 00:00 UTC | jobs | Jobs market snapshot refreshed | 1,093 open roles across 10 tracked companies. | `/jobs/` |
+| 26 Dec 2026, 16:10 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
+| 26 Dec 2026, 00:00 UTC | jobs | Jobs market snapshot refreshed | 1,094 open roles across 10 tracked companies. | `/jobs/` |
 | 25 Dec 2026, 23:25 UTC | digest | 2026 was the year AI pace-quitting became a thing | TechCrunch AI featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/) |
 | 25 Dec 2026, 23:25 UTC | digest | Published the 2026-12-25 daily digest | 1 stories captured from 1 sources. | `/news/` |
 | 19 Nov 2026, 12:00 UTC | models | Ideogram 4.6 released | Model from Ideogram. View its catalogue entry. | `/models/ideogram-4.6/` |
