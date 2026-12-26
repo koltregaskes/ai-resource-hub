@@ -1,0 +1,617 @@
+[
+  {
+    "id": "claude-opus-5.6",
+    "pageOnly": true,
+    "summary": "Anthropic's Claude Opus 5.6 handles long-running agentic coding, analysis, visual reasoning and design tasks across text and image inputs.",
+    "fields": {
+      "name": {
+        "value": "Claude Opus 5.6",
+        "verification": "verified",
+        "sourceUrl": "https://platform.claude.com/docs/en/models/opus-5-6/overview",
+        "checkedAt": "2026-12-25"
+      },
+      "providerId": {
+        "value": "anthropic",
+        "verification": "verified",
+        "sourceUrl": "https://platform.claude.com/docs/en/models/opus-5-6/overview",
+        "checkedAt": "2026-12-25"
+      },
+      "apiId": {
+        "value": "claude-opus-5-6",
+        "verification": "verified",
+        "sourceUrl": "https://platform.claude.com/docs/en/models/opus-5-6/overview",
+        "checkedAt": "2026-12-25"
+      },
+      "released": {
+        "value": "2026-12-21",
+        "verification": "verified",
+        "sourceUrl": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+        "checkedAt": "2026-12-25"
+      },
+      "knowledgeCutoff": {
+        "value": "2026-10",
+        "verification": "verified",
+        "sourceUrl": "https://platform.claude.com/docs/en/models/opus-5-6/overview",
+        "checkedAt": "2026-12-25",
+        "reason": "Anthropic lists Oct 2026 as both reliable knowledge cutoff and training data cutoff."
+      },
+      "contextWindow": {
+        "value": null,
+        "verification": "unverified",
+        "sourceUrl": "https://platform.claude.com/docs/en/models/opus-5-6/overview",
+        "checkedAt": "2026-12-25",
+        "reason": "Anthropic's documentation states shorthand '1M tokens' without specifying an exact integer token count."
+      },
+      "maxOutput": {
+        "value": null,
+        "verification": "unverified",
+        "sourceUrl": "https://platform.claude.com/docs/en/models/opus-5-6/overview",
+        "checkedAt": "2026-12-25",
+        "reason": "Anthropic's documentation states shorthand '128K tokens' without specifying an exact integer token count."
+      },
+      "modality": {
+        "value": "text,vision",
+        "verification": "verified",
+        "sourceUrl": "https://platform.claude.com/docs/en/models/opus-5-6/overview",
+        "checkedAt": "2026-12-25",
+        "reason": "Input: text and images. Output: text."
+      },
+      "openSource": {
+        "value": null,
+        "verification": "unverified",
+        "sourceUrl": "https://platform.claude.com/docs/en/models/opus-5-6/overview",
+        "checkedAt": "2026-12-25",
+        "reason": "Anthropic documents hosted API and cloud platform access only and states no open-weight licence."
+      },
+      "apiAvailable": {
+        "value": true,
+        "verification": "verified",
+        "sourceUrl": "https://platform.claude.com/docs/en/models/opus-5-6/overview",
+        "checkedAt": "2026-12-25"
+      },
+      "status": {
+        "value": "active",
+        "verification": "verified",
+        "sourceUrl": "https://platform.claude.com/docs/en/models/opus-5-6/overview",
+        "checkedAt": "2026-12-25"
+      },
+      "category": {
+        "value": "llm",
+        "verification": "verified",
+        "sourceUrl": "https://platform.claude.com/docs/en/models/opus-5-6/overview",
+        "checkedAt": "2026-12-25"
+      },
+      "inputPrice": {
+        "value": 4,
+        "verification": "verified",
+        "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "checkedAt": "2026-12-25"
+      },
+      "outputPrice": {
+        "value": 20,
+        "verification": "verified",
+        "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "checkedAt": "2026-12-25"
+      },
+      "cachedInputPrice": {
+        "value": 0.2,
+        "verification": "verified",
+        "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "checkedAt": "2026-12-25",
+        "reason": "Cache hits and refreshes ($0.20 / MTok)."
+      },
+      "cacheWritePrice": {
+        "value": 5,
+        "verification": "verified",
+        "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "checkedAt": "2026-12-25",
+        "reason": "5-minute prompt cache write ($5 / MTok); 1-hour cache write is $8 / MTok."
+      },
+      "currency": {
+        "value": "USD",
+        "verification": "verified",
+        "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "checkedAt": "2026-12-25"
+      },
+      "pricingUnit": {
+        "value": "per 1M tokens",
+        "verification": "verified",
+        "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "checkedAt": "2026-12-25"
+      },
+      "pricingConditions": {
+        "value": "Standard global routing covers the entire 1M token window at a single flat rate. Batch API halves input and output ($2 / $10 per 1M tokens). Fast mode ($8 input and $40 output per 1M tokens; not available with the Batch API) applies on Claude Models on Google Cloud (Anthropic managed) and is not yet available on the native Claude Platform. US-only data residency (inference_geo = us) adds a 1.1x multiplier.",
+        "verification": "verified",
+        "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "checkedAt": "2026-12-25"
+      }
+    }
+  },
+  {
+    "id": "claude-sonnet-5.6",
+    "pageOnly": true,
+    "summary": "Anthropic's Claude Sonnet 5.6 pairs adaptive thinking with fast text and image reasoning across coding, agent and enterprise workloads.",
+    "fields": {
+      "name": {
+        "value": "Claude Sonnet 5.6",
+        "verification": "verified",
+        "sourceUrl": "https://platform.claude.com/docs/en/models/sonnet-5-6/overview",
+        "checkedAt": "2026-12-25"
+      },
+      "providerId": {
+        "value": "anthropic",
+        "verification": "verified",
+        "sourceUrl": "https://platform.claude.com/docs/en/models/sonnet-5-6/overview",
+        "checkedAt": "2026-12-25"
+      },
+      "apiId": {
+        "value": "claude-sonnet-5-6",
+        "verification": "verified",
+        "sourceUrl": "https://platform.claude.com/docs/en/models/sonnet-5-6/overview",
+        "checkedAt": "2026-12-25"
+      },
+      "released": {
+        "value": "2026-12-21",
+        "verification": "verified",
+        "sourceUrl": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+        "checkedAt": "2026-12-25"
+      },
+      "knowledgeCutoff": {
+        "value": "2026-10",
+        "verification": "verified",
+        "sourceUrl": "https://platform.claude.com/docs/en/models/sonnet-5-6/overview",
+        "checkedAt": "2026-12-25",
+        "reason": "Anthropic lists Oct 2026 as both reliable knowledge cutoff and training data cutoff."
+      },
+      "contextWindow": {
+        "value": null,
+        "verification": "unverified",
+        "sourceUrl": "https://platform.claude.com/docs/en/models/sonnet-5-6/overview",
+        "checkedAt": "2026-12-25",
+        "reason": "Anthropic's documentation states shorthand '1M tokens' without specifying an exact integer token count."
+      },
+      "maxOutput": {
+        "value": null,
+        "verification": "unverified",
+        "sourceUrl": "https://platform.claude.com/docs/en/models/sonnet-5-6/overview",
+        "checkedAt": "2026-12-25",
+        "reason": "Anthropic's documentation states shorthand '128K tokens' without specifying an exact integer token count."
+      },
+      "modality": {
+        "value": "text,vision",
+        "verification": "verified",
+        "sourceUrl": "https://platform.claude.com/docs/en/models/sonnet-5-6/overview",
+        "checkedAt": "2026-12-25",
+        "reason": "Input: text and images. Output: text."
+      },
+      "openSource": {
+        "value": null,
+        "verification": "unverified",
+        "sourceUrl": "https://platform.claude.com/docs/en/models/sonnet-5-6/overview",
+        "checkedAt": "2026-12-25",
+        "reason": "Anthropic documents hosted API and cloud platform access only and states no open-weight licence."
+      },
+      "apiAvailable": {
+        "value": true,
+        "verification": "verified",
+        "sourceUrl": "https://platform.claude.com/docs/en/models/sonnet-5-6/overview",
+        "checkedAt": "2026-12-25"
+      },
+      "status": {
+        "value": "active",
+        "verification": "verified",
+        "sourceUrl": "https://platform.claude.com/docs/en/models/sonnet-5-6/overview",
+        "checkedAt": "2026-12-25"
+      },
+      "category": {
+        "value": "llm",
+        "verification": "verified",
+        "sourceUrl": "https://platform.claude.com/docs/en/models/sonnet-5-6/overview",
+        "checkedAt": "2026-12-25"
+      },
+      "inputPrice": {
+        "value": 2,
+        "verification": "verified",
+        "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "checkedAt": "2026-12-25"
+      },
+      "outputPrice": {
+        "value": 10,
+        "verification": "verified",
+        "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "checkedAt": "2026-12-25"
+      },
+      "cachedInputPrice": {
+        "value": 0.1,
+        "verification": "verified",
+        "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "checkedAt": "2026-12-25",
+        "reason": "Cache hits and refreshes ($0.10 / MTok)."
+      },
+      "cacheWritePrice": {
+        "value": 2.5,
+        "verification": "verified",
+        "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "checkedAt": "2026-12-25",
+        "reason": "5-minute prompt cache write ($2.50 / MTok); 1-hour cache write is $4 / MTok."
+      },
+      "currency": {
+        "value": "USD",
+        "verification": "verified",
+        "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "checkedAt": "2026-12-25"
+      },
+      "pricingUnit": {
+        "value": "per 1M tokens",
+        "verification": "verified",
+        "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "checkedAt": "2026-12-25"
+      },
+      "pricingConditions": {
+        "value": "Standard global routing covers the entire 1M token window at a single flat rate. Batch API halves input and output ($1 / $5 per 1M tokens). US-only data residency (inference_geo = us) adds a 1.1x multiplier.",
+        "verification": "verified",
+        "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "checkedAt": "2026-12-25"
+      }
+    }
+  },
+  {
+    "id": "gemini-helium",
+    "pageOnly": true,
+    "summary": "Google's Gemini Helium handles high-volume multimodal and agentic workloads across text, image, video, audio and document inputs.",
+    "availability": [
+      {
+        "surface": "Gemini API",
+        "value": "Stable model ID gemini-helium; 65,536 default output tokens per request, up to 1,048,576 tokens shared across the unified input/output context window.",
+        "sourceUrl": "https://ai.google.dev/gemini-api/docs/models/gemini-helium",
+        "checkedAt": "2026-12-25"
+      },
+      {
+        "surface": "Model card output modes",
+        "value": "1M unified context window with up to 128K default synchronous output tokens and up to 1M tokens via background long decode.",
+        "sourceUrl": "https://deepmind.google/models/model-cards/gemini-helium/",
+        "checkedAt": "2026-12-25"
+      }
+    ],
+    "fields": {
+      "name": {
+        "value": "Gemini Helium",
+        "verification": "verified",
+        "sourceUrl": "https://ai.google.dev/gemini-api/docs/models/gemini-helium",
+        "checkedAt": "2026-12-25"
+      },
+      "providerId": {
+        "value": "google",
+        "verification": "verified",
+        "sourceUrl": "https://ai.google.dev/gemini-api/docs/models/gemini-helium",
+        "checkedAt": "2026-12-25"
+      },
+      "apiId": {
+        "value": "gemini-helium",
+        "verification": "verified",
+        "sourceUrl": "https://ai.google.dev/gemini-api/docs/models/gemini-helium",
+        "checkedAt": "2026-12-25"
+      },
+      "released": {
+        "value": "2026-12-18",
+        "verification": "verified",
+        "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+        "checkedAt": "2026-12-25"
+      },
+      "knowledgeCutoff": {
+        "value": "2026-03",
+        "verification": "verified",
+        "sourceUrl": "https://deepmind.google/models/model-cards/gemini-helium/",
+        "checkedAt": "2026-12-25",
+        "reason": "Google DeepMind's model card states a March 2026 knowledge cutoff."
+      },
+      "contextWindow": {
+        "value": 1048576,
+        "verification": "verified",
+        "sourceUrl": "https://ai.google.dev/gemini-api/docs/models/gemini-helium",
+        "checkedAt": "2026-12-25",
+        "reason": "Unified input and output token limit of 1,048,576 tokens."
+      },
+      "maxOutput": {
+        "value": null,
+        "verification": "unverified",
+        "sourceUrl": "https://ai.google.dev/gemini-api/docs/models/gemini-helium",
+        "checkedAt": "2026-12-25",
+        "reason": "Google documents configuration-dependent output limits rather than one unconditional maximum: Gemini API lists 65,536 tokens default per request and up to 1,048,576 shared across the unified 1M-token context window, while Google DeepMind's model card lists up to 128K default synchronous output tokens and up to 1M through background long decode."
+      },
+      "modality": {
+        "value": "text,vision,video,audio",
+        "verification": "verified",
+        "sourceUrl": "https://ai.google.dev/gemini-api/docs/models/gemini-helium",
+        "checkedAt": "2026-12-25",
+        "reason": "Inputs: text, image, video, audio and documents (PDF, Office, OpenDocument). Output: text."
+      },
+      "openSource": {
+        "value": null,
+        "verification": "unverified",
+        "sourceUrl": "https://ai.google.dev/gemini-api/docs/models/gemini-helium",
+        "checkedAt": "2026-12-25",
+        "reason": "Google documents hosted API and product access without an open-weight licence."
+      },
+      "apiAvailable": {
+        "value": true,
+        "verification": "verified",
+        "sourceUrl": "https://ai.google.dev/gemini-api/docs/models/gemini-helium",
+        "checkedAt": "2026-12-25"
+      },
+      "status": {
+        "value": "active",
+        "verification": "verified",
+        "sourceUrl": "https://ai.google.dev/gemini-api/docs/models/gemini-helium",
+        "checkedAt": "2026-12-25",
+        "reason": "Listed as Stable: gemini-helium."
+      },
+      "category": {
+        "value": "llm",
+        "verification": "verified",
+        "sourceUrl": "https://ai.google.dev/gemini-api/docs/models/gemini-helium",
+        "checkedAt": "2026-12-25"
+      },
+      "inputPrice": {
+        "value": 1.5,
+        "verification": "verified",
+        "sourceUrl": "https://ai.google.dev/gemini-api/docs/pricing",
+        "checkedAt": "2026-12-25"
+      },
+      "outputPrice": {
+        "value": 7.5,
+        "verification": "verified",
+        "sourceUrl": "https://ai.google.dev/gemini-api/docs/pricing",
+        "checkedAt": "2026-12-25",
+        "reason": "Includes thinking tokens."
+      },
+      "cachedInputPrice": {
+        "value": 0.075,
+        "verification": "verified",
+        "sourceUrl": "https://ai.google.dev/gemini-api/docs/pricing",
+        "checkedAt": "2026-12-25",
+        "reason": "Implicit context caching only; explicit caching is not supported."
+      },
+      "currency": {
+        "value": "USD",
+        "verification": "verified",
+        "sourceUrl": "https://ai.google.dev/gemini-api/docs/pricing",
+        "checkedAt": "2026-12-25"
+      },
+      "pricingUnit": {
+        "value": "per 1M tokens",
+        "verification": "verified",
+        "sourceUrl": "https://ai.google.dev/gemini-api/docs/pricing",
+        "checkedAt": "2026-12-25"
+      },
+      "pricingConditions": {
+        "value": "Standard paid-tier rates; the free tier is free of charge and used to improve Google products. Batch and Flex cost $0.75 input, $3.75 output and $0.0375 implicit cache per 1M tokens; Priority costs $2.70 input, $13.50 output and $0.135 implicit cache per 1M tokens.",
+        "verification": "verified",
+        "sourceUrl": "https://ai.google.dev/gemini-api/docs/models/gemini-helium",
+        "checkedAt": "2026-12-25"
+      }
+    }
+  },
+  {
+    "id": "mistral-5-flash",
+    "summary": "Mistral 5 Flash is an open-weight 422B (24B active) Mixture-of-Experts model released in public preview on 17 December 2026 under the Mistral Ecosystem Open-Weight 5 licence and served via the Mistral API as mistral-5-flash.",
+    "fields": {
+      "name": {
+        "value": "Mistral 5 Flash",
+        "verification": "verified",
+        "sourceUrl": "https://docs.mistral.ai/models/mistral-5-flash",
+        "checkedAt": "2026-12-25"
+      },
+      "providerId": {
+        "value": "mistral",
+        "verification": "verified",
+        "sourceUrl": "https://docs.mistral.ai/models/mistral-5-flash",
+        "checkedAt": "2026-12-25"
+      },
+      "apiId": {
+        "value": "mistral-5-flash",
+        "verification": "verified",
+        "sourceUrl": "https://docs.mistral.ai/models/mistral-5-flash",
+        "checkedAt": "2026-12-25"
+      },
+      "released": {
+        "value": "2026-12-17",
+        "verification": "verified",
+        "sourceUrl": "https://mistral.ai/news/mistral-5/",
+        "checkedAt": "2026-12-25"
+      },
+      "contextWindow": {
+        "value": null,
+        "verification": "unverified",
+        "sourceUrl": "https://docs.mistral.ai/models/mistral-5-flash",
+        "checkedAt": "2026-12-25",
+        "reason": "Mistral's model page displays rounded shorthand ('Context window 1M', 'Max input 1M', 'Max output 256K') rather than exact integer token counts."
+      },
+      "maxOutput": {
+        "value": null,
+        "verification": "unverified",
+        "sourceUrl": "https://docs.mistral.ai/models/mistral-5-flash",
+        "checkedAt": "2026-12-25",
+        "reason": "Mistral's model page displays rounded shorthand ('Context window 1M', 'Max input 1M', 'Max output 256K') rather than exact integer token counts."
+      },
+      "modality": {
+        "value": "text,vision",
+        "verification": "verified",
+        "sourceUrl": "https://docs.mistral.ai/models/mistral-5-flash",
+        "checkedAt": "2026-12-25"
+      },
+      "openSource": {
+        "value": true,
+        "verification": "verified",
+        "sourceUrl": "https://mistral.ai/news/mistral-5/",
+        "checkedAt": "2026-12-25"
+      },
+      "apiAvailable": {
+        "value": true,
+        "verification": "verified",
+        "sourceUrl": "https://docs.mistral.ai/models/mistral-5-flash",
+        "checkedAt": "2026-12-25"
+      },
+      "status": {
+        "value": "preview",
+        "verification": "verified",
+        "sourceUrl": "https://docs.mistral.ai/models/mistral-5-flash",
+        "checkedAt": "2026-12-25"
+      },
+      "category": {
+        "value": "llm",
+        "verification": "verified",
+        "sourceUrl": "https://docs.mistral.ai/models/mistral-5-flash",
+        "checkedAt": "2026-12-25"
+      },
+      "inputPrice": {
+        "value": 0.21,
+        "verification": "verified",
+        "sourceUrl": "https://mistral.ai/news/mistral-5/",
+        "checkedAt": "2026-12-25"
+      },
+      "outputPrice": {
+        "value": 0.6,
+        "verification": "verified",
+        "sourceUrl": "https://mistral.ai/news/mistral-5/",
+        "checkedAt": "2026-12-25"
+      },
+      "cachedInputPrice": {
+        "value": 0.025,
+        "verification": "verified",
+        "sourceUrl": "https://mistral.ai/news/mistral-5/",
+        "checkedAt": "2026-12-25"
+      },
+      "currency": {
+        "value": "USD",
+        "verification": "verified",
+        "sourceUrl": "https://mistral.ai/news/mistral-5/",
+        "checkedAt": "2026-12-25"
+      },
+      "pricingUnit": {
+        "value": "per 1M tokens",
+        "verification": "verified",
+        "sourceUrl": "https://mistral.ai/news/mistral-5/",
+        "checkedAt": "2026-12-25"
+      },
+      "pricingConditions": {
+        "value": null,
+        "verification": "unverified",
+        "sourceUrl": "https://mistral.ai/news/mistral-5/",
+        "checkedAt": "2026-12-25",
+        "reason": "Neither Mistral's launch announcement nor model documentation states context-length surcharges or special tier conditions on the preview USD per-1M-token API rates."
+      }
+    }
+  },
+  {
+    "id": "mistral-5-nano",
+    "summary": "Mistral 5 Nano is an open-weight 95B (6.7B active) Mixture-of-Experts model released in public preview on 17 December 2026 under the Mistral Ecosystem Open-Weight 5 licence and served via the Mistral API as mistral-5-nano.",
+    "fields": {
+      "name": {
+        "value": "Mistral 5 Nano",
+        "verification": "verified",
+        "sourceUrl": "https://docs.mistral.ai/models/mistral-5-nano",
+        "checkedAt": "2026-12-25"
+      },
+      "providerId": {
+        "value": "mistral",
+        "verification": "verified",
+        "sourceUrl": "https://docs.mistral.ai/models/mistral-5-nano",
+        "checkedAt": "2026-12-25"
+      },
+      "apiId": {
+        "value": "mistral-5-nano",
+        "verification": "verified",
+        "sourceUrl": "https://docs.mistral.ai/models/mistral-5-nano",
+        "checkedAt": "2026-12-25"
+      },
+      "released": {
+        "value": "2026-12-17",
+        "verification": "verified",
+        "sourceUrl": "https://mistral.ai/news/mistral-5/",
+        "checkedAt": "2026-12-25"
+      },
+      "contextWindow": {
+        "value": null,
+        "verification": "unverified",
+        "sourceUrl": "https://docs.mistral.ai/models/mistral-5-nano",
+        "checkedAt": "2026-12-25",
+        "reason": "Mistral's model page displays rounded shorthand ('Context window 1M', 'Max input 1M', 'Max output 256K') rather than exact integer token counts."
+      },
+      "maxOutput": {
+        "value": null,
+        "verification": "unverified",
+        "sourceUrl": "https://docs.mistral.ai/models/mistral-5-nano",
+        "checkedAt": "2026-12-25",
+        "reason": "Mistral's model page displays rounded shorthand ('Context window 1M', 'Max input 1M', 'Max output 256K') rather than exact integer token counts."
+      },
+      "modality": {
+        "value": "text,vision",
+        "verification": "verified",
+        "sourceUrl": "https://docs.mistral.ai/models/mistral-5-nano",
+        "checkedAt": "2026-12-25"
+      },
+      "openSource": {
+        "value": true,
+        "verification": "verified",
+        "sourceUrl": "https://mistral.ai/news/mistral-5/",
+        "checkedAt": "2026-12-25"
+      },
+      "apiAvailable": {
+        "value": true,
+        "verification": "verified",
+        "sourceUrl": "https://docs.mistral.ai/models/mistral-5-nano",
+        "checkedAt": "2026-12-25"
+      },
+      "status": {
+        "value": "preview",
+        "verification": "verified",
+        "sourceUrl": "https://docs.mistral.ai/models/mistral-5-nano",
+        "checkedAt": "2026-12-25"
+      },
+      "category": {
+        "value": "llm",
+        "verification": "verified",
+        "sourceUrl": "https://docs.mistral.ai/models/mistral-5-nano",
+        "checkedAt": "2026-12-25"
+      },
+      "inputPrice": {
+        "value": 0.105,
+        "verification": "verified",
+        "sourceUrl": "https://mistral.ai/news/mistral-5/",
+        "checkedAt": "2026-12-25"
+      },
+      "outputPrice": {
+        "value": 0.3,
+        "verification": "verified",
+        "sourceUrl": "https://mistral.ai/news/mistral-5/",
+        "checkedAt": "2026-12-25"
+      },
+      "cachedInputPrice": {
+        "value": 0.0125,
+        "verification": "verified",
+        "sourceUrl": "https://mistral.ai/news/mistral-5/",
+        "checkedAt": "2026-12-25"
+      },
+      "currency": {
+        "value": "USD",
+        "verification": "verified",
+        "sourceUrl": "https://mistral.ai/news/mistral-5/",
+        "checkedAt": "2026-12-25"
+      },
+      "pricingUnit": {
+        "value": "per 1M tokens",
+        "verification": "verified",
+        "sourceUrl": "https://mistral.ai/news/mistral-5/",
+        "checkedAt": "2026-12-25"
+      },
+      "pricingConditions": {
+        "value": null,
+        "verification": "unverified",
+        "sourceUrl": "https://mistral.ai/news/mistral-5/",
+        "checkedAt": "2026-12-25",
+        "reason": "Neither Mistral's launch announcement nor model documentation states context-length surcharges or special tier conditions on the preview USD per-1M-token API rates."
+      }
+    }
+  }
+]

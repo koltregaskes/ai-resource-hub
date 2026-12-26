@@ -119,6 +119,7 @@ class RunTests(unittest.TestCase):
     def setUp(self):
         fixture = json.loads((SCRIPTS / 'fixtures' / 'model-prices.fixture.json').read_text())
         opus = copy.deepcopy(next(r for r in fixture['rows'] if r['model_id'] == 'claude-opus-5-5'))
+        self.fixture_meta = {k: v for k, v in fixture.items() if k != 'rows'}
         self.rows = [
             opus,
             {**copy.deepcopy(opus), 'id': 'changed', 'prices': {**opus['prices'], 'input': 1}},
@@ -139,13 +140,16 @@ class RunTests(unittest.TestCase):
             return Response((FIXTURES / 'anthropic.html').read_bytes())
 
         original = copy.deepcopy(self.rows)
-        freshness, pending = recheck.recheck({'rows': self.rows}, self.rules, {}, NOW, Sources(open_url), messages.append)
+        snapshot = {**self.fixture_meta, 'rows': self.rows}
+        freshness, pending = recheck.recheck(snapshot, self.rules, {}, NOW, Sources(open_url), messages.append)
         self.assertEqual(requested, ['https://platform.claude.com/robots.txt', self.rows[0]['source_url']])
         self.assertEqual(self.rows[0], {**original[0], 'checked_at': '2026-12-06'})
         self.assertEqual(self.rows[1], {**original[1], 'source_review': {
             'observed_at': '2026-12-06', 'prices': original[0]['prices']
         }})
         self.assertEqual(self.rows[2:], original[2:])
+        self.assertEqual(snapshot['generated_at'], '2026-12-06T12:00:00Z')
+        self.assertEqual(recheck.checker.check({**self.fixture_meta, 'generated_at': snapshot['generated_at'], 'rows': [self.rows[0]]}, self.rules, NOW)[0], [])
         self.assertEqual(freshness, {'lastRunAt': '2026-12-06T12:00:00Z', 'lastSuccessfulRunAt': '2026-12-06T12:00:00Z',
                                      'rowsConfirmed': 1, 'rowsNeedingReview': 1, 'rowsFailed': 1, 'rowsSkipped': 1})
         issue = recheck.review_body(pending, 'source_review')
@@ -163,9 +167,11 @@ class RunTests(unittest.TestCase):
             return Response(b'User-agent: *\nDisallow: /docs/*/about-claude/pricing$')
 
         previous = {'lastSuccessfulRunAt': '2026-12-05T12:00:00Z'}
-        freshness, pending = recheck.recheck({'rows': self.rows}, self.rules, previous, NOW, Sources(open_url), lambda _: None)
+        snapshot = {**self.fixture_meta, 'rows': self.rows}
+        freshness, pending = recheck.recheck(snapshot, self.rules, previous, NOW, Sources(open_url), lambda _: None)
         self.assertEqual(requested, ['https://platform.claude.com/robots.txt'])
         self.assertEqual(self.rows, original)
+        self.assertEqual(snapshot['generated_at'], self.fixture_meta['generated_at'])
         self.assertEqual(freshness['lastSuccessfulRunAt'], previous['lastSuccessfulRunAt'])
         self.assertEqual(freshness['rowsFailed'], 3)
         self.assertEqual(pending, [self.rows[1]])

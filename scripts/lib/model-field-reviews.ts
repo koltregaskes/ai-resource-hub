@@ -1,4 +1,6 @@
-import reviews from '../model-field-reviews.json';
+import baseReviews from '../model-field-reviews.json';
+import december2026Reviews from '../model-field-reviews-2026-12.json';
+const reviews = [...december2026Reviews, ...baseReviews];
 import type { CatalogModelEntry } from '../model-catalog';
 
 export type FieldEvidence = { value: string | number | boolean | null; verification: string; sourceUrl: string; checkedAt: string; reason?: string };
