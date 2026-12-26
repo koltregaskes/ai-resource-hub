@@ -1,17 +1,15 @@
 # Recent Activity Snapshot
 
-Generated: 26 Dec 2026, 00:00 UTC
+Generated: 26 Dec 2026, 01:03 UTC
 
 This is the repo-readable mirror of the latest visible site and data activity.
 
 | Date | Category | Title | Detail | Route / source |
 | --- | --- | --- | --- | --- |
-| 26 Dec 2026, 00:00 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
+| 26 Dec 2026, 01:03 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
 | 26 Dec 2026, 00:00 UTC | jobs | Jobs market snapshot refreshed | 1,093 open roles across 10 tracked companies. | `/jobs/` |
-| 24 Dec 2026, 22:32 UTC | digest | In defense of OpenAI’s anti-capitalist poet AI agents | TechCrunch AI featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/) |
-| 24 Dec 2026, 22:32 UTC | digest | Published the 2026-12-24 daily digest | 5 stories captured from 3 sources. | `/news/` |
-| 24 Dec 2026, 15:00 UTC | digest | Popular to-do app Things now works with ChatGPT and Claude | TechCrunch AI featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/) |
-| 24 Dec 2026, 13:08 UTC | digest | Meta employees knew AI answers might ‘drive traffic away from publishers’ | The Verge AI featured in the latest daily brief. | [open](https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes) |
+| 25 Dec 2026, 23:25 UTC | digest | 2026 was the year AI pace-quitting became a thing | TechCrunch AI featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/) |
+| 25 Dec 2026, 23:25 UTC | digest | Published the 2026-12-25 daily digest | 1 stories captured from 1 sources. | `/news/` |
 | 19 Nov 2026, 12:00 UTC | models | Ideogram 4.6 released | Model from Ideogram. View its catalogue entry. | `/models/ideogram-4.6/` |
 | 14 Nov 2026, 12:00 UTC | blog | An embedding upgrade is an index migration | Explainer · 5 min read. | `/blog/embedding-upgrade-reindex-plan/` |
 | 14 Nov 2026, 12:00 UTC | blog | Find out whether your RAG system found the answer first | Explainer · 5 min read. | `/blog/rag-retrieval-before-answer-quality/` |
@@ -26,3 +24,5 @@ This is the repo-readable mirror of the latest visible site and data activity.
 | 02 Apr 2026, 16:33 UTC | data | Google I/O appears in the events watchlist | Tracked as a tech_conference signal date in the hub calendar. | `/events/` |
 | 02 Apr 2026, 16:33 UTC | data | AAAI-26 appears in the events watchlist | Tracked as a conference signal date in the hub calendar. | `/events/` |
 | 02 Apr 2026, 16:33 UTC | data | The State of AI is tracked in the reports index | McKinsey is now part of the recurring reports watchlist. | `/reports/` |
+| 02 Apr 2026, 16:33 UTC | data | AI Index is tracked in the reports index | Stanford HAI is now part of the recurring reports watchlist. | `/reports/` |
+| 24 Feb 2026, 10:00 UTC | site | Shipped specialist leaderboards and provider comparison routes | Added fastest, cheapest, best value, multimodal, context, reasoning, and provider comparison pages. | `/leaderboard/` |
