@@ -1,13 +1,14 @@
 # Recent Activity Snapshot
 
-Generated: 26 Dec 2026, 22:03 UTC
+Generated: 26 Dec 2026, 23:02 UTC
 
 This is the repo-readable mirror of the latest visible site and data activity.
 
 | Date | Category | Title | Detail | Route / source |
 | --- | --- | --- | --- | --- |
-| 26 Dec 2026, 22:03 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
-| 26 Dec 2026, 18:25 UTC | digest | Published the 2026-12-26 daily digest | 1 stories captured from 1 sources. | `/news/` |
+| 26 Dec 2026, 23:01 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
+| 26 Dec 2026, 21:30 UTC | digest | North Korean crypto hacks are reportedly powered by AI and social engineering | TechCrunch AI featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/) |
+| 26 Dec 2026, 21:30 UTC | digest | Published the 2026-12-26 daily digest | 2 stories captured from 1 sources. | `/news/` |
 | 26 Dec 2026, 18:25 UTC | digest | Study finds AI chatbots abandon safe medical advice when users push back | TechCrunch AI featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/) |
 | 26 Dec 2026, 00:00 UTC | jobs | Jobs market snapshot refreshed | 1,095 open roles across 10 tracked companies. | `/jobs/` |
 | 19 Nov 2026, 12:00 UTC | models | Ideogram 4.6 released | Model from Ideogram. View its catalogue entry. | `/models/ideogram-4.6/` |
@@ -25,4 +26,3 @@ This is the repo-readable mirror of the latest visible site and data activity.
 | 02 Apr 2026, 16:33 UTC | data | AAAI-26 appears in the events watchlist | Tracked as a conference signal date in the hub calendar. | `/events/` |
 | 02 Apr 2026, 16:33 UTC | data | The State of AI is tracked in the reports index | McKinsey is now part of the recurring reports watchlist. | `/reports/` |
 | 02 Apr 2026, 16:33 UTC | data | AI Index is tracked in the reports index | Stanford HAI is now part of the recurring reports watchlist. | `/reports/` |
-| 24 Feb 2026, 10:00 UTC | site | Shipped specialist leaderboards and provider comparison routes | Added fastest, cheapest, best value, multimodal, context, reasoning, and provider comparison pages. | `/leaderboard/` |
