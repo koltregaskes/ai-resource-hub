@@ -117238,6 +117238,17 @@
     "provider_colour": "#2563eb"
   },
   {
+    "id": 325,
+    "model_id": "deepseek-v4.1-flash",
+    "input_price": 0.13,
+    "output_price": 0.59,
+    "recorded_at": "2026-12-26 06:01:54",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "DeepSeek V4.1 Flash",
+    "provider_name": "DeepSeek",
+    "provider_colour": "#2563eb"
+  },
+  {
     "id": 346,
     "model_id": "deepseek-v4.1-flash-1017",
     "input_price": 0.15,
