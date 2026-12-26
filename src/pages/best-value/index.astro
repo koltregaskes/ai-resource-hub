@@ -186,9 +186,9 @@ function formatTokens(n: number): string {
                   <a href={`${base}models/${m.id}/`} class="flex items-center gap-2 text-(--color-text-primary) hover:text-(--color-accent) transition-colors">
                     <span class="w-2 h-2 rounded-full shrink-0" style={`background-color: ${m.providerColour}`}></span>
                     <span class="font-medium">{m.name}</span>
-                    {m.openSource && <span class="text-[9px] px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-400">OSS</span>}
+                    {m.openSource && <span class="text-[12px] px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-400">OSS</span>}
                   </a>
-                  <span class="text-[10px] text-(--color-text-muted)">{m.provider}</span>
+                  <span class="text-[12px] text-(--color-text-muted)">{m.provider}</span>
                 </td>
                 <td class="py-3 px-4 text-right">
                   <span class={`font-mono font-bold ${m.valueScore >= 500 ? 'text-green-400' : m.valueScore >= 200 ? 'text-(--color-accent)' : 'text-(--color-text-secondary)'}`}>

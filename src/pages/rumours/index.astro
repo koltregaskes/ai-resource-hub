@@ -89,7 +89,7 @@ function formatDate(dateStr: string): string {
                     <span class="w-2.5 h-2.5 rounded-full" style={`background-color: ${r.provider_colour}`}></span>
                   )}
                   <span class="font-bold text-(--color-text-primary)">{r.codename}</span>
-                  <span class={`text-[10px] px-2 py-0.5 rounded-full ${statusColours[r.status].bg} ${statusColours[r.status].text}`}>
+                  <span class={`text-[12px] px-2 py-0.5 rounded-full ${statusColours[r.status].bg} ${statusColours[r.status].text}`}>
                     {statusColours[r.status].label}
                   </span>
                   {r.provider_name && (
@@ -101,7 +101,7 @@ function formatDate(dateStr: string): string {
                 {sources.length > 0 && (
                   <div class="flex flex-wrap gap-2">
                     {sources.map((url, i) => (
-                      <a href={url} target="_blank" rel="noopener noreferrer" class="text-[10px] text-(--color-accent) hover:text-(--color-accent-hover)">
+                      <a href={url} target="_blank" rel="noopener noreferrer" class="text-[12px] text-(--color-accent) hover:text-(--color-accent-hover)">
                         Source {i + 1}
                       </a>
                     ))}
@@ -137,7 +137,7 @@ function formatDate(dateStr: string): string {
                 ) : (
                   <span class="font-bold text-blue-400">{r.confirmed_name || 'Confirmed'}</span>
                 )}
-                <span class={`text-[10px] px-2 py-0.5 rounded-full ${statusColours[r.status].bg} ${statusColours[r.status].text}`}>
+                <span class={`text-[12px] px-2 py-0.5 rounded-full ${statusColours[r.status].bg} ${statusColours[r.status].text}`}>
                   {statusColours[r.status].label}
                 </span>
               </div>

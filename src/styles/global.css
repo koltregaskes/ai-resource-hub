@@ -225,7 +225,7 @@ a {
 
 .locale-switcher-heading {
   margin: 0 0 0.5rem;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -376,7 +376,7 @@ a {
   border-radius: 9999px;
   border: 1px solid var(--color-border);
   padding: 0.25rem 0.75rem;
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   font-weight: 700;
   line-height: 1.2;
   text-transform: uppercase;
@@ -448,7 +448,7 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.22em;
   text-transform: uppercase;
@@ -541,7 +541,7 @@ a {
 
 .hero-note-label {
   margin: 0;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.24em;
   text-transform: uppercase;
@@ -600,7 +600,7 @@ a {
   border: 1px solid var(--color-border);
   border-radius: 999px;
   padding: 0.35rem 0.7rem;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.14em;
   color: var(--color-text-secondary);
@@ -1031,7 +1031,7 @@ a {
 
 .desk-kicker {
   margin: 0;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -1133,7 +1133,7 @@ a {
 
 .desk-table th {
   color: var(--color-text-muted);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
@@ -1141,7 +1141,7 @@ a {
 .desk-table td p {
   margin: 0.28rem 0 0;
   color: var(--color-text-muted);
-  font-size: 0.74rem;
+  font-size: 0.75rem;
 }
 
 .desk-table a,
@@ -1172,7 +1172,7 @@ a {
   display: inline-flex;
   border: 1px solid var(--color-border);
   padding: 0.25rem 0.45rem;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   color: var(--color-text-secondary);
 }
@@ -1305,7 +1305,7 @@ a {
 .home-mini-label,
 .home-index-label {
   margin: 0;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.22em;
   text-transform: uppercase;
@@ -1657,7 +1657,7 @@ a {
   color: var(--color-text-muted);
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
 }
 
 .home-footnote {
@@ -1795,7 +1795,7 @@ a {
 .hub-home-mini-label,
 .activity-kicker {
   margin: 0;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.24em;
   text-transform: uppercase;
@@ -2030,7 +2030,7 @@ a {
   gap: 0.45rem;
   align-items: center;
   margin: 0;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--color-text-muted);
@@ -2363,7 +2363,7 @@ a {
   justify-content: center;
   border-radius: 999px;
   padding: 0.28rem 0.6rem;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -2440,7 +2440,7 @@ a {
 .hub-home-score-note {
   display: block;
   margin-top: 0.18rem;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--color-text-muted);
@@ -2477,7 +2477,7 @@ a {
 
 .hub-home-metric-list dt {
   margin: 0;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--color-text-muted);
@@ -2532,7 +2532,7 @@ a {
 .hub-home-agi-score-label {
   fill: var(--color-text-primary);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .hub-home-agi-ticks {
@@ -2782,7 +2782,7 @@ a {
 
   .hub-home-fresh-legend {
     margin-top: 0.55rem;
-    font-size: 0.72rem;
+    font-size: 0.75rem;
   }
 
   .hub-home-brief-links {
@@ -2802,7 +2802,7 @@ a {
 
   .hub-home-brief-meta {
     margin-top: 0.45rem;
-    font-size: 0.62rem;
+    font-size: 0.75rem;
     letter-spacing: 0.12em;
   }
 
@@ -2933,7 +2933,7 @@ a {
   padding: 0.08rem 0.38rem;
   color: var(--color-text-muted);
   font-family: var(--font-mono);
-  font-size: 0.64rem;
+  font-size: 0.75rem;
 }
 
 .airh-layout-switcher,
@@ -3086,7 +3086,7 @@ a {
   flex: 0 0 auto;
   color: var(--color-accent);
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   font-weight: 700;
   text-decoration: none;
   text-transform: uppercase;
@@ -3139,7 +3139,7 @@ a {
   gap: 0.45rem;
   color: var(--color-text-secondary);
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   text-decoration: none;
 }
 
@@ -3149,12 +3149,12 @@ a {
 
 .airh-ticker-time {
   color: var(--color-text-muted);
-  font-size: 0.66rem;
+  font-size: 0.75rem;
 }
 
 .airh-ticker-type {
   color: var(--color-accent);
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -3207,7 +3207,7 @@ a {
     grid-area: 1 / 2;
     color: var(--color-text-muted);
     font-family: var(--font-mono);
-    font-size: 0.66rem;
+    font-size: 0.75rem;
   }
 
   .airh-ticker-window {
@@ -3282,7 +3282,7 @@ a {
   margin-left: 0.28rem;
   color: var(--color-accent);
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
 }
 
 .airh-refresh-stamp {
@@ -3293,7 +3293,7 @@ a {
   color: var(--color-text-muted);
   cursor: help;
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.75rem;
 }
 
 .airh-refresh-stamp span {
@@ -3334,7 +3334,7 @@ a {
   justify-content: space-between;
   color: var(--color-text-muted);
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
 }
@@ -3347,7 +3347,7 @@ a {
   margin: 0 0 0.45rem;
   color: var(--color-text-muted);
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
 }
@@ -3383,7 +3383,7 @@ a {
   margin-left: auto;
   color: var(--color-text-muted);
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   font-style: normal;
 }
 
@@ -3407,7 +3407,7 @@ a {
   color: var(--color-text-secondary);
   cursor: pointer;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
 }
 
 .airh-pill-row button[aria-pressed="true"] {
@@ -3426,7 +3426,7 @@ a {
   color: var(--color-accent);
   cursor: pointer;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
 }
 
 .airh-landing,
@@ -3484,7 +3484,7 @@ a {
   color: var(--color-text-muted);
   cursor: help;
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
 }
 
 .airh-density {
@@ -3501,7 +3501,7 @@ a {
   color: var(--color-text-secondary);
   cursor: pointer;
   font-family: var(--font-mono);
-  font-size: 0.64rem;
+  font-size: 0.75rem;
   text-transform: uppercase;
 }
 
@@ -3528,7 +3528,7 @@ a {
   color: var(--color-text-muted);
   cursor: help;
   font-family: var(--font-mono);
-  font-size: 0.64rem;
+  font-size: 0.75rem;
   font-weight: 700;
   text-align: left;
   text-transform: uppercase;
@@ -3582,7 +3582,7 @@ a {
 .model-cell span {
   color: var(--color-text-muted);
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 500;
 }
 
@@ -3593,7 +3593,7 @@ a {
   color: var(--color-text-secondary);
   cursor: help;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
 }
 
 .airh-provider-chip > span {
@@ -3627,7 +3627,7 @@ a {
   display: inline-block;
   min-width: 3.5rem;
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
 }
 
 .airh-delta.is-new {
@@ -3658,7 +3658,7 @@ a {
   color: var(--color-text-secondary);
   cursor: help;
   font-family: var(--font-mono);
-  font-size: 0.61rem;
+  font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
 }
@@ -3721,7 +3721,7 @@ a {
   padding: 0.62rem 0.82rem;
   color: var(--color-text-muted);
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
 }
 
 .airh-table-foot a {
@@ -3747,7 +3747,7 @@ a {
   margin: 0 0 0.55rem;
   color: var(--color-text-muted);
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
 }
@@ -3799,7 +3799,7 @@ a {
 .airh-strip-note {
   color: var(--color-text-muted);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
 }
 
 .airh-dossier-panel {
@@ -3830,7 +3830,7 @@ a {
   margin: 0 0 0.2rem;
   color: var(--color-accent);
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -3851,7 +3851,7 @@ a {
   gap: 0.45rem;
   color: var(--color-text-muted);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
 }
 
 .airh-dossier-meta span,
@@ -3879,7 +3879,7 @@ a {
   flex: 0 0 auto;
   color: var(--color-accent);
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   font-weight: 800;
   text-decoration: none;
   text-transform: uppercase;
@@ -3902,13 +3902,13 @@ a {
   gap: 0.45rem;
   color: var(--color-text-secondary);
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   text-decoration: none;
 }
 
 .airh-dossier-stream span {
   color: var(--color-text-muted);
-  font-size: 0.66rem;
+  font-size: 0.75rem;
 }
 
 .airh-dossier-stream strong {
@@ -3965,7 +3965,7 @@ a {
 .airh-monitor-digest a {
   color: var(--color-accent);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 800;
   text-decoration: none;
   text-transform: uppercase;
@@ -4020,7 +4020,7 @@ a {
   background: var(--color-accent);
   color: var(--color-bg-primary);
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   font-weight: 900;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -4030,7 +4030,7 @@ a {
   margin: 0;
   color: var(--color-text-muted);
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   text-transform: uppercase;
 }
 
@@ -4062,7 +4062,7 @@ a {
 
 .airh-dossier-table-card th {
   color: var(--color-text-muted);
-  font-size: 0.64rem;
+  font-size: 0.75rem;
   text-align: left;
   text-transform: uppercase;
 }
@@ -4095,7 +4095,7 @@ a {
 .airh-monitor-now li span {
   color: var(--color-text-muted);
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: 0.75rem;
 }
 
 .airh-monitor-panel {
@@ -4119,7 +4119,7 @@ a {
   padding: 0.55rem 0.8rem;
   color: var(--color-text-primary);
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.75rem;
 }
 
 .airh-monitor-bar > div {
@@ -4188,7 +4188,7 @@ a {
   color: var(--color-text-secondary);
   cursor: pointer;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 800;
   text-transform: uppercase;
 }
@@ -4203,7 +4203,7 @@ a {
   padding: 0 0.8rem;
   color: var(--color-text-muted);
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
 }
 
 .airh-monitor-table-scroll {
@@ -4223,7 +4223,7 @@ a {
   background: var(--color-bg-secondary);
   padding: 0.55rem 0.7rem;
   color: var(--color-text-muted);
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   text-align: left;
   text-transform: uppercase;
 }
@@ -4269,7 +4269,7 @@ a {
 .airh-monitor-live p,
 .airh-monitor-now h2 {
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -4294,7 +4294,7 @@ a {
 .airh-monitor-now li a {
   grid-template-columns: 4rem minmax(0, 1fr);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
 }
 
 .airh-monitor-watchlist {
@@ -4311,7 +4311,7 @@ a {
   background: var(--color-bg-secondary);
   color: var(--color-text-secondary);
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   text-decoration: none;
 }
 
@@ -4447,7 +4447,7 @@ a {
   border-radius: 6px;
   background: var(--color-accent);
   color: var(--color-bg-primary);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0;
   padding: 6px 10px;
@@ -4466,7 +4466,7 @@ a {
   border-radius: 999px;
   padding: 0.2rem 0.5rem;
   color: var(--color-text-muted);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
 }
 
 .airh-tip-card,
@@ -4541,7 +4541,7 @@ a {
   margin: 0.16rem 0 0.55rem;
   color: var(--color-text-muted);
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
 }
 
 .airh-rich-tip dl {
@@ -4554,7 +4554,7 @@ a {
 .airh-rich-tip dt {
   color: var(--color-text-muted);
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
 }
@@ -4563,7 +4563,7 @@ a {
   margin: 0;
   color: var(--color-text-secondary);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
 }
 
 .airh-rich-tip .footer {
@@ -4575,7 +4575,7 @@ a {
   padding-top: 0.56rem;
   color: var(--color-accent);
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
 }
 
 .airh-rich-tip a {
@@ -4707,7 +4707,7 @@ a {
   padding: 0 0.65rem;
   list-style: none;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
@@ -4737,7 +4737,7 @@ a {
   margin: 0 0 0.35rem;
   color: var(--color-text-muted);
   font-family: var(--font-mono);
-  font-size: 0.64rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -4785,7 +4785,7 @@ a {
   flex: 0 0 auto;
   color: var(--color-accent);
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.16em;
   text-decoration: none;
@@ -4805,7 +4805,7 @@ a {
   gap: 0.5rem;
   color: var(--color-text-secondary);
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   text-decoration: none;
   white-space: nowrap;
 }
@@ -4820,7 +4820,7 @@ a {
 
 .airh-site-ticker-item b {
   color: var(--color-accent);
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -4869,7 +4869,7 @@ body.airh-sitewide-system:not(.airh-home-page) main :where(nav[aria-label="Bread
   margin-bottom: 0.7rem !important;
   color: var(--color-text-muted) !important;
   font-family: var(--font-mono);
-  font-size: 0.68rem !important;
+  font-size: 0.75rem !important;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -4942,7 +4942,7 @@ body.airh-sitewide-system:not(.airh-home-page) main :where(th) {
   background: color-mix(in srgb, var(--color-bg-tertiary) 72%, transparent) !important;
   color: var(--color-text-muted) !important;
   font-family: var(--font-mono);
-  font-size: 0.66rem !important;
+  font-size: 0.75rem !important;
   font-weight: 700 !important;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -5213,7 +5213,7 @@ html[data-airh-display-mode="dossier"] body.airh-sitewide-system:not(.airh-home-
     color-mix(in srgb, var(--color-bg-secondary) 92%, var(--color-bg-card));
   color: var(--color-text-muted);
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   line-height: 1;
@@ -5292,7 +5292,7 @@ html[data-airh-display-mode="monitor"] body.airh-sitewide-system:not(.airh-home-
     var(--color-bg-secondary);
   color: var(--color-text-primary);
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.1em;
   line-height: 1;
@@ -5464,7 +5464,7 @@ html[data-airh-display-mode="terminal"] body.airh-sitewide-system:not(.airh-home
   margin-bottom: 0.65rem;
   color: var(--color-accent);
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   letter-spacing: 0;
 }
 
@@ -5598,7 +5598,7 @@ html[data-airh-display-mode="dossier"] body.airh-sitewide-system:not(.airh-home-
   content: "file ";
   color: var(--color-accent);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -5772,7 +5772,7 @@ html[data-airh-display-mode="monitor"] body.airh-sitewide-system:not(.airh-home-
   background: color-mix(in srgb, var(--airh-monitor-good) 14%, transparent);
   color: var(--airh-monitor-good);
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 800;
   line-height: 1;
   padding: 0.25rem 0.5rem;
@@ -5853,7 +5853,7 @@ html[data-airh-display-mode="monitor"] body.airh-sitewide-system:not(.airh-home-
   box-shadow: none !important;
   color: var(--airh-monitor-good);
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.08em;
   line-height: 1;
@@ -6021,4 +6021,15 @@ pre, pre code { white-space:pre-wrap; overflow-wrap:anywhere; word-break:break-w
 .airh-estate-link:focus-visible {
   color: var(--color-text-primary);
   text-decoration: underline;
+}
+
+/* <small>, <sub> and <sup> shrink their parent; keep them readable when the parent is already small. */
+@layer base {
+  small {
+    font-size: max(12px, 80%);
+  }
+  sub,
+  sup {
+    font-size: max(12px, 75%);
+  }
 }

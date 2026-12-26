@@ -109,7 +109,7 @@ function display(key: string, value: FieldEvidence['value']) {
       <dl class="mt-3 space-y-2">
         {pricing.filter(([key]) => !rateKeys.has(key)).map(([key, field]) => <div data-model-field={key} data-verification={field.verification}>
           <dt class="inline font-medium">{labels[key] ?? key}</dt>{' '}
-          <dd class="inline">
+          <dd class="inline wrap-anywhere">
             {display(key, field.value)}
             {field.reason && <span class="block text-sm">{field.reason}</span>}
             {!matchesSource(field, priceSource) && <span class="block text-sm"><a href={field.sourceUrl}>Vendor page</a> (checked <time datetime={field.checkedAt}>{field.checkedAt}</time>)</span>}

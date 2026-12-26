@@ -99,7 +99,7 @@ function anniversaryLabel(years: number): string {
               {overview.todayMilestones.map((milestone) => (
                 <article class="hub-home-card">
                   <div class="hub-home-activity-topline">
-                    <span class={`rounded-full border px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] ${significanceMeta[milestone.significance]}`}>
+                    <span class={`rounded-full border px-3 py-1 text-[12px] font-semibold uppercase tracking-[0.16em] ${significanceMeta[milestone.significance]}`}>
                       {milestone.kindLabel}
                     </span>
                     <span class="hub-home-activity-date">{anniversaryLabel(milestone.anniversaryYears)}</span>
@@ -134,7 +134,7 @@ function anniversaryLabel(years: number): string {
             {overview.upcomingMilestones.slice(0, 5).map((milestone) => (
               <article class="hub-home-activity-row block">
                 <div class="hub-home-activity-topline">
-                  <span class={`rounded-full border px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] ${significanceMeta[milestone.significance]}`}>
+                  <span class={`rounded-full border px-3 py-1 text-[12px] font-semibold uppercase tracking-[0.16em] ${significanceMeta[milestone.significance]}`}>
                     {milestone.daysUntil}d
                   </span>
                   <span class="hub-home-activity-date">{milestone.nextOccurrenceLabel}</span>
@@ -160,7 +160,7 @@ function anniversaryLabel(years: number): string {
             {overview.latestLaunches.map((milestone) => (
               <article class="hub-home-feed-row">
                 <div class="hub-home-activity-topline">
-                  <span class={`rounded-full border px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] ${significanceMeta[milestone.significance]}`}>
+                  <span class={`rounded-full border px-3 py-1 text-[12px] font-semibold uppercase tracking-[0.16em] ${significanceMeta[milestone.significance]}`}>
                     {milestone.categoryLabel}
                   </span>
                   <time class="hub-home-activity-date">{formatAiMilestoneDate(milestone)}</time>
@@ -189,7 +189,7 @@ function anniversaryLabel(years: number): string {
             {overview.labMilestones.map((milestone) => (
               <article class="hub-home-feed-row">
                 <div class="hub-home-activity-topline">
-                  <span class={`rounded-full border px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] ${statusMeta[milestone.status]}`}>
+                  <span class={`rounded-full border px-3 py-1 text-[12px] font-semibold uppercase tracking-[0.16em] ${statusMeta[milestone.status]}`}>
                     {milestone.statusLabel}
                   </span>
                   <time class="hub-home-activity-date">{formatAiMilestoneDate(milestone)}</time>
@@ -226,7 +226,7 @@ function anniversaryLabel(years: number): string {
             {overview.historicalHighlights.map((milestone) => (
               <article class="hub-home-feed-row">
                 <div class="hub-home-activity-topline">
-                  <span class={`rounded-full border px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] ${significanceMeta[milestone.significance]}`}>
+                  <span class={`rounded-full border px-3 py-1 text-[12px] font-semibold uppercase tracking-[0.16em] ${significanceMeta[milestone.significance]}`}>
                     {milestone.categoryLabel}
                   </span>
                   <time class="hub-home-activity-date">{formatAiMilestoneDate(milestone)}</time>
@@ -250,7 +250,7 @@ function anniversaryLabel(years: number): string {
             {overview.trackingMilestones.map((milestone) => (
               <article class="hub-home-activity-row block">
                 <div class="hub-home-activity-topline">
-                  <span class={`rounded-full border px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] ${statusMeta[milestone.status]}`}>
+                  <span class={`rounded-full border px-3 py-1 text-[12px] font-semibold uppercase tracking-[0.16em] ${statusMeta[milestone.status]}`}>
                     {milestone.statusLabel}
                   </span>
                   <span class="hub-home-activity-date">{milestone.dateLabel}</span>

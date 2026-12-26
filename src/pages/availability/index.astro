@@ -105,7 +105,7 @@ const providerRules = rows.filter((row) => row.scope === 'provider');
                 <div class="grid gap-4 mt-5 md:grid-cols-2">
                   {entry.knownAvailableRegions && entry.knownAvailableRegions.length > 0 && (
                     <div class="rounded-[1.2rem] border border-(--color-border) bg-(--color-bg-tertiary) p-4">
-                      <p class="text-[11px] uppercase tracking-[0.18em] text-(--color-text-muted)">Known available</p>
+                      <p class="text-[12px] uppercase tracking-[0.18em] text-(--color-text-muted)">Known available</p>
                       <div class="mt-3 flex flex-wrap gap-2">
                         {entry.knownAvailableRegions.map((region) => (
                           <span class="rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-200">
@@ -118,7 +118,7 @@ const providerRules = rows.filter((row) => row.scope === 'provider');
 
                   {entry.knownUnavailableRegions && entry.knownUnavailableRegions.length > 0 && (
                     <div class="rounded-[1.2rem] border border-(--color-border) bg-(--color-bg-tertiary) p-4">
-                      <p class="text-[11px] uppercase tracking-[0.18em] text-(--color-text-muted)">Known unavailable</p>
+                      <p class="text-[12px] uppercase tracking-[0.18em] text-(--color-text-muted)">Known unavailable</p>
                       <div class="mt-3 flex flex-wrap gap-2">
                         {entry.knownUnavailableRegions.map((region) => (
                           <span class="rounded-full border border-rose-500/20 bg-rose-500/10 px-3 py-1 text-xs font-medium text-rose-200">
@@ -131,7 +131,7 @@ const providerRules = rows.filter((row) => row.scope === 'provider');
                 </div>
 
                 <div class="mt-5 rounded-[1.2rem] border border-(--color-border) bg-(--color-bg-tertiary) p-4">
-                  <p class="text-[11px] uppercase tracking-[0.18em] text-(--color-text-muted)">Applies to</p>
+                  <p class="text-[12px] uppercase tracking-[0.18em] text-(--color-text-muted)">Applies to</p>
                   <p class="mt-2 text-sm text-(--color-text-secondary)">{entry.matchingModelNames.join(', ')}</p>
                   {entry.note && <p class="mt-3 text-xs leading-relaxed text-(--color-text-muted)">{entry.note}</p>}
                 </div>
@@ -167,7 +167,7 @@ const providerRules = rows.filter((row) => row.scope === 'provider');
                 <p class="hub-home-feed-copy mt-2">{entry.summary}</p>
 
                 <div class="rounded-[1.2rem] border border-(--color-border) bg-(--color-bg-tertiary) p-4 mt-5">
-                  <p class="text-[11px] uppercase tracking-[0.18em] text-(--color-text-muted)">Coverage summary</p>
+                  <p class="text-[12px] uppercase tracking-[0.18em] text-(--color-text-muted)">Coverage summary</p>
                   <p class="mt-2 text-sm leading-relaxed text-(--color-text-secondary)">{entry.coverageSummary}</p>
                   {entry.knownAvailableRegions && entry.knownAvailableRegions.length > 0 && (
                     <div class="mt-3 flex flex-wrap gap-2">
@@ -183,11 +183,11 @@ const providerRules = rows.filter((row) => row.scope === 'provider');
 
                 <div class="grid gap-4 mt-5 md:grid-cols-2">
                   <div class="rounded-[1.2rem] border border-(--color-border) bg-(--color-bg-tertiary) p-4">
-                    <p class="text-[11px] uppercase tracking-[0.18em] text-(--color-text-muted)">Tracked models covered</p>
+                    <p class="text-[12px] uppercase tracking-[0.18em] text-(--color-text-muted)">Tracked models covered</p>
                     <p class="mt-2 text-2xl font-black text-(--color-text-primary)">{entry.matchingModelCount}</p>
                   </div>
                   <div class="rounded-[1.2rem] border border-(--color-border) bg-(--color-bg-tertiary) p-4">
-                    <p class="text-[11px] uppercase tracking-[0.18em] text-(--color-text-muted)">Last verified</p>
+                    <p class="text-[12px] uppercase tracking-[0.18em] text-(--color-text-muted)">Last verified</p>
                     <p class="mt-2 text-sm font-semibold text-(--color-text-primary)">{formatAvailabilityDate(entry.lastVerified)}</p>
                   </div>
                 </div>
