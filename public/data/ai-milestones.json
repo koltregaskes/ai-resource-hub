@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-25T22:53:10.104Z",
+  "generatedAt": "2026-12-26T00:00:15.372Z",
   "overview": {
-    "generatedForLabel": "Friday, 25 December 2026",
+    "generatedForLabel": "Saturday, 26 December 2026",
     "totalMilestones": 37,
     "verifiedMilestones": 35,
     "trackingMilestones": 2,
@@ -9,14 +9,13 @@
     "exactDateMilestones": 27,
     "homepageEligibleMilestones": 34,
     "nextMilestone": {
-      "id": "deepseek-v3-launch",
-      "title": "DeepSeek-V3 released",
-      "nextOccurrenceLabel": "26 Dec 2026",
-      "daysUntil": 1
+      "id": "deepseek-r1-launch",
+      "title": "DeepSeek-R1 released",
+      "nextOccurrenceLabel": "20 Jan 2027",
+      "daysUntil": 25
     }
   },
-  "todayMilestones": [],
-  "upcomingMilestones": [
+  "todayMilestones": [
     {
       "id": "deepseek-v3-launch",
       "slug": "deepseek-v3-launch",
@@ -63,11 +62,13 @@
       "trackingDateLabel": null,
       "href": "/new/",
       "sortKey": 1735214400000,
-      "daysUntil": 1,
+      "daysUntil": 0,
       "anniversaryYears": 2,
       "nextOccurrenceIso": "2026-12-26T12:00:00.000Z",
       "nextOccurrenceLabel": "26 Dec 2026"
-    },
+    }
+  ],
+  "upcomingMilestones": [
     {
       "id": "deepseek-r1-launch",
       "slug": "deepseek-r1-launch",
@@ -114,7 +115,7 @@
       "trackingDateLabel": null,
       "href": "/new/",
       "sortKey": 1737374400000,
-      "daysUntil": 26,
+      "daysUntil": 25,
       "anniversaryYears": 2,
       "nextOccurrenceIso": "2027-01-20T12:00:00.000Z",
       "nextOccurrenceLabel": "20 Jan 2027"
@@ -165,7 +166,7 @@
       "trackingDateLabel": null,
       "href": "/timeline/",
       "sortKey": 1550145600000,
-      "daysUntil": 51,
+      "daysUntil": 50,
       "anniversaryYears": 8,
       "nextOccurrenceIso": "2027-02-14T12:00:00.000Z",
       "nextOccurrenceLabel": "14 Feb 2027"
@@ -216,7 +217,7 @@
       "trackingDateLabel": null,
       "href": "/new/",
       "sortKey": 1707998400000,
-      "daysUntil": 52,
+      "daysUntil": 51,
       "anniversaryYears": 3,
       "nextOccurrenceIso": "2027-02-15T12:00:00.000Z",
       "nextOccurrenceLabel": "15 Feb 2027"
@@ -267,7 +268,7 @@
       "trackingDateLabel": null,
       "href": "/new/",
       "sortKey": 1739966400000,
-      "daysUntil": 56,
+      "daysUntil": 55,
       "anniversaryYears": 2,
       "nextOccurrenceIso": "2027-02-19T12:00:00.000Z",
       "nextOccurrenceLabel": "19 Feb 2027"
@@ -318,7 +319,7 @@
       "trackingDateLabel": null,
       "href": "/new/",
       "sortKey": 1708516800000,
-      "daysUntil": 58,
+      "daysUntil": 57,
       "anniversaryYears": 3,
       "nextOccurrenceIso": "2027-02-21T12:00:00.000Z",
       "nextOccurrenceLabel": "21 Feb 2027"
@@ -369,7 +370,7 @@
       "trackingDateLabel": null,
       "href": "/timeline/",
       "sortKey": 1678795200000,
-      "daysUntil": 79,
+      "daysUntil": 78,
       "anniversaryYears": 4,
       "nextOccurrenceIso": "2027-03-14T12:00:00.000Z",
       "nextOccurrenceLabel": "14 Mar 2027"
@@ -420,10 +421,60 @@
       "trackingDateLabel": null,
       "href": "/new/",
       "sortKey": 1678795200000,
-      "daysUntil": 79,
+      "daysUntil": 78,
       "anniversaryYears": 4,
       "nextOccurrenceIso": "2027-03-14T12:00:00.000Z",
       "nextOccurrenceLabel": "14 Mar 2027"
+    },
+    {
+      "id": "alphago-seoul-final",
+      "slug": "alphago-seoul-final",
+      "title": "AlphaGo beats Lee Sedol",
+      "summary": "DeepMind’s AlphaGo beat Lee Sedol in Seoul and turned modern AI progress into a mainstream global story.",
+      "year": 2016,
+      "month": 3,
+      "day": 15,
+      "datePrecision": "day",
+      "category": "research_breakthrough",
+      "kind": "milestone",
+      "significance": "major",
+      "providerId": "deepmind",
+      "tags": [
+        "go",
+        "deepmind",
+        "reinforcement-learning"
+      ],
+      "status": "verified",
+      "confidence": "high",
+      "homepageEligible": true,
+      "calendarEligible": true,
+      "exactAnniversaryEligible": true,
+      "sources": [
+        {
+          "label": "Google DeepMind",
+          "url": "https://blog.google/innovation-and-ai/products/what-we-learned-in-seoul-with-alphago/",
+          "sourceType": "official_research",
+          "role": "canonical"
+        }
+      ],
+      "canonicalSource": {
+        "label": "Google DeepMind",
+        "url": "https://blog.google/innovation-and-ai/products/what-we-learned-in-seoul-with-alphago/",
+        "sourceType": "official_research",
+        "role": "canonical"
+      },
+      "categoryLabel": "Research breakthrough",
+      "kindLabel": "Milestone",
+      "significanceLabel": "Major",
+      "statusLabel": "Verified",
+      "dateLabel": "15 Mar 2016",
+      "trackingDateLabel": null,
+      "href": "/timeline/",
+      "sortKey": 1458043200000,
+      "daysUntil": 79,
+      "anniversaryYears": 11,
+      "nextOccurrenceIso": "2027-03-15T12:00:00.000Z",
+      "nextOccurrenceLabel": "15 Mar 2027"
     }
   ],
   "latestLaunches": [

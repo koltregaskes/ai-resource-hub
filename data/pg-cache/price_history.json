@@ -662508,6 +662508,17 @@
     "provider_colour": "#ff6a00"
   },
   {
+    "id": 376,
+    "model_id": "qwen3.5-397b-a17b",
+    "input_price": 0.5,
+    "output_price": 3.6,
+    "recorded_at": "2026-12-26 00:00:01",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "Qwen3.5 397B A17B",
+    "provider_name": "Alibaba",
+    "provider_colour": "#ff6a00"
+  },
+  {
     "id": 3714,
     "model_id": "qwen3.5-9b",
     "input_price": 0.05,
