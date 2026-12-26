@@ -117240,9 +117240,9 @@
   {
     "id": 325,
     "model_id": "deepseek-v4.1-flash",
-    "input_price": 0.13,
-    "output_price": 0.59,
-    "recorded_at": "2026-12-26 06:01:54",
+    "input_price": 0.05,
+    "output_price": 0.24,
+    "recorded_at": "2026-12-26 11:03:57",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "DeepSeek V4.1 Flash",
     "provider_name": "DeepSeek",
