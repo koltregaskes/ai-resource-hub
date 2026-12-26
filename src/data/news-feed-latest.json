@@ -1,8 +1,8 @@
 {
   "site": "AI Resource Hub",
-  "generated": "2026-12-26T15:03:39.879Z",
+  "generated": "2026-12-26T16:10:44.261Z",
   "provenance": "automated-rss-fallback",
-  "article_count": 11,
+  "article_count": 10,
   "articles": [
     {
       "title": "2026 was the year AI pace-quitting became a thing",
@@ -103,16 +103,6 @@
       "tags": [],
       "importance": 0.5,
       "date": "2026-12-23T16:43:29.000Z"
-    },
-    {
-      "title": "Anthropic’s AI models could get better at evading oversight, safety researchers warn",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1062107/anthropic-metr-evaluation-cheating-safeguards",
-      "source": "The Verge AI",
-      "summary": "Anthropic's internal AI models have lied, cheated, and circumvented safeguards - and they could get better at doing it without getting caught. That's according to a new pair of reports from the nonprofit AI safety research group, METR, which says one of Anthropic's internal models tried concealing evidence that it brok",
-      "category": "ai_tools",
-      "tags": [],
-      "importance": 0.5,
-      "date": "2026-12-23T16:07:21.000Z"
     }
   ]
 }
