@@ -546,14 +546,42 @@ const VERIFIED_BENCHMARK_SCORE_EVIDENCE_BY_KEY = new Map(
   ]),
 );
 
+export function readCollectedBenchmarkEvidence(
+  file = 'data/pg-cache/benchmark_live_evidence.json',
+): { rows: VerifiedBenchmarkScoreEvidence[]; error: string | null } {
+  if (!existsSync(file)) {
+    return { rows: [], error: `Missing live benchmark evidence file: ${file}` };
+  }
+  try {
+    const parsed: unknown = JSON.parse(readFileSync(file, 'utf8'));
+    if (!Array.isArray(parsed)) {
+      return { rows: [], error: `Malformed live benchmark evidence in ${file}: expected a JSON array` };
+    }
+    const rows = parsed.filter((row): row is VerifiedBenchmarkScoreEvidence =>
+      Boolean(row)
+      && typeof row === 'object'
+      && typeof (row as VerifiedBenchmarkScoreEvidence).modelId === 'string'
+      && typeof (row as VerifiedBenchmarkScoreEvidence).benchmarkId === 'string'
+      && typeof (row as VerifiedBenchmarkScoreEvidence).score === 'number'
+      && Number.isFinite((row as VerifiedBenchmarkScoreEvidence).score));
+    if (rows.length !== parsed.length) {
+      return {
+        rows,
+        error: `Malformed live benchmark evidence in ${file}: skipped ${parsed.length - rows.length} invalid row(s)`,
+      };
+    }
+    return { rows, error: null };
+  } catch (cause) {
+    const detail = cause instanceof Error ? cause.message : String(cause);
+    return { rows: [], error: `Malformed live benchmark evidence in ${file}: ${detail}` };
+  }
+}
+
 let collectedEvidence: Map<string, VerifiedBenchmarkScoreEvidence> | undefined;
 
 function getCollectedEvidence() {
   if (collectedEvidence) return collectedEvidence;
-  const file = 'data/pg-cache/benchmark_live_evidence.json';
-  const rows: VerifiedBenchmarkScoreEvidence[] = existsSync(file)
-    ? JSON.parse(readFileSync(file, 'utf8'))
-    : [];
+  const { rows } = readCollectedBenchmarkEvidence();
   collectedEvidence = new Map(rows.map((row) => [benchmarkScoreKey(row.modelId, row.benchmarkId), row]));
   return collectedEvidence;
 }

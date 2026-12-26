@@ -12,6 +12,10 @@ const { DEFAULT_WORKLOAD, formatDate, getLeaders, getPoints, monthlyCost, usd } 
 const { cardFrame, frontierCard, orange, svgText } =
   await tsImport('../src/lib/frontier-card.ts', import.meta.url);
 
+const { getWhichModelData } = await tsImport('../src/data/which-model-data.ts', import.meta.url);
+const { rankTask } = await tsImport('../src/lib/which-model.ts', import.meta.url);
+const { cardRows, whichModelCard } = await tsImport('../src/lib/which-model-card.ts', import.meta.url);
+
 const { snapshot, models, historicOpus, speedAudit } = getFrontierData();
 const cost = getPoints(models, 'cost', DEFAULT_WORKLOAD, 'all');
 const speed = models.flatMap((model) => model.speed ? [{ model, x: model.speed.value }] : [])
@@ -21,6 +25,7 @@ const names = {
   pareto: '01-pareto-frontier',
   prices: '02-price-collapse',
   speed: '03-speed-kings',
+  objective: '04-objective-task-winners',
 };
 const list = new Intl.NumberFormat('en-GB');
 const money = (value) => usd(Number(value.toFixed(4)));
@@ -106,6 +111,34 @@ if (speed.length) {
   draft(names.speed, `0 recent first-party speed results`,
     'The AI Resource Hub speed comparison is waiting for recent direct API measurements.');
 }
+
+const objective = getWhichModelData();
+const evidenceTask = {
+  ...objective.tasks.at(-1),
+  id: 'independent',
+  benchmarks: objective.tasks.at(-1).benchmarks.map((benchmark) => ({
+    ...benchmark, results: benchmark.results.filter(({ independent }) => independent),
+  })),
+};
+const ranking = rankTask(evidenceTask, 'all');
+const showcase = ['swe-bench-verified', 'duellab-gamebench-2', 'gpqa-diamond', 'frontiermath-tier-4-v2', 'simpleqa-verified'];
+const objectiveRows = showcase.map((id) => {
+  const test = ranking.benchmarks.find((entry) => entry.benchmark.id === id);
+  if (!test?.count) throw new Error(`Objective share card needs a verified result for ${id}.`);
+  return cardRows({ ...ranking, benchmarks: [test] })[0];
+});
+
+// The value pick is the leader of one named test, never the best number across tests.
+const value = rankTask(objective.tasks.find(({ id }) => id === 'value'), 'budget');
+const valueRow = cardRows(value)[0];
+if (!valueRow) throw new Error('Objective share card needs a verified value pick with a cached API price.');
+objectiveRows.push(valueRow);
+
+assets.set(names.objective, whichModelCard('Objective benchmark leaders',
+  `${objective.excludedCount} preference and judge scores removed, including LM Arena`, objectiveRows,
+  'Epoch AI and DuelLab · CC BY 4.0 · Exact runs and prices at the link below'));
+draft(names.objective, 'Objective benchmark leaders',
+  'We stripped out LM Arena and four other preference or judge benchmarks. Here are five benchmark leaders and one value pick on a named test, all backed by Epoch AI or DuelLab. Compare the scores and check the run settings. https://theairesourcehub.com/which-model/');
 
 let sharp;
 try {

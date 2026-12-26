@@ -1,0 +1,126 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Results from '../components/WhichModelResults.astro';
+import { getWhichModelData } from '../data/which-model-data';
+import { formatDate } from '../lib/frontier';
+import { modelFilters, OLD_AFTER_DAYS, rankTask } from '../lib/which-model';
+import { cardRows } from '../lib/which-model-card';
+import '../styles/frontier.css';
+import '../styles/which-model.css';
+
+const { tasks, excluded, excludedCount, latest, sources, liveEvidenceUnavailable } = getWhichModelData();
+const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
+const panels = tasks.flatMap((task) => modelFilters.map((filter) => ({
+  task, filter, ranking: rankTask(task, filter.id),
+})));
+const initial = panels[0];
+const allCounts = new Map(panels.filter(({ filter }) => filter.id === 'all')
+  .map(({ task, ranking }) => [task.id, ranking.modelCount]));
+const nameOf = (id?: string) => tasks.find((task) => task.id === id)?.name;
+
+function coverageLabel(task: typeof initial.task, ranking: typeof initial.ranking) {
+  const { modelCount, populated } = ranking;
+  if (!allCounts.get(task.id)) return 'No accepted results yet';
+  return `${populated} of ${task.benchmarks.length} tests with scores · ${modelCount} ${modelCount === 1 ? 'model' : 'models'}`;
+}
+---
+<BaseLayout title="Which Model? · Objective Task Router — The AI Resource Hub"
+  description="Compare AI models by task where eligible benchmark results are available. See source links, run configurations and gaps in coverage.">
+  <div id="which-model" class="frontier-page" data-latest={latest.slice(0, 10)}>
+    <header class="frontier-intro">
+      <div>
+        <p class="frontier-kicker">Objective task router</p>
+        <h1>Which model?</h1>
+        <p>Find a model for the task in front of you. Check the benchmark, run configuration and API rate before you choose.</p>
+      </div>
+      {latest && <div class="frontier-snapshot">
+        <span>Latest eligible result</span>
+        <time datetime={latest}>{formatDate(latest.slice(0, 10))}</time>
+      </div>}
+    </header>
+
+    <section class="frontier-panel router-selection" aria-labelledby="router-task-title">
+      <h2 id="router-task-title">What are you working on?</h2>
+      <fieldset class="frontier-toggle router-tasks">
+        <legend class="sr-only">Task</legend>
+        {tasks.map(({ id, name }, i) => (
+          <label><input type="radio" name="router-task" value={id} checked={i === 0} disabled /><span>{name}{!allCounts.get(id) && <small class="router-nodata">No results yet</small>}</span></label>
+        ))}
+      </fieldset>
+      <div class="router-controls">
+        <fieldset class="frontier-toggle router-filters" disabled={!allCounts.get(initial.task.id)}>
+          <legend>Budget / Open-Weight Filter</legend>
+          {modelFilters.map(({ id, label }, i) => (
+            <label><input type="radio" name="router-filter" value={id} checked={i === 0} disabled />{label}</label>
+          ))}
+        </fieldset>
+        <p id="router-filter-note" hidden={Boolean(allCounts.get(initial.task.id))}>Filters need results. This task has none yet.</p>
+      </div>
+      <noscript><p>Enable JavaScript to switch tasks, apply filters and export a share card.</p></noscript>
+    </section>
+
+    <section class="frontier-panel" aria-labelledby="router-results-title">
+      <div class="router-heading">
+        <h2 id="router-results-title">{initial.task.name}</h2>
+        <p id="router-description">{initial.task.description}</p>
+        <p class="router-coverage" id="router-coverage" role="status">
+          {coverageLabel(initial.task, initial.ranking)}
+        </p>
+      </div>
+      {liveEvidenceUnavailable && (
+        <p class="router-warning" role="status" data-live-evidence-unavailable>
+          Live benchmark data unavailable. Showing reviewed cached results only.
+        </p>
+      )}
+      {sources.map((source) => (
+        <p class="router-warning router-source-stopped" data-router-source data-last-live={source.lastLiveAt ?? ''} hidden={!source.stopped}>
+          Updates from {source.name} have stopped. These are the last scores we received, so check each test date.
+        </p>
+      ))}
+      <div id="router-results"><Results ranking={initial.ranking} task={initial.task} filter={initial.filter.id} allCount={allCounts.get(initial.task.id)!} nearestName={nameOf(initial.task.nearest?.id)} /></div>
+      <button class="router-export" id="router-export" type="button" disabled>Export 1600×900 Share Card (PNG)</button>
+      <p id="router-export-status" role="status"></p>
+      <details class="frontier-method">
+        <summary>How the ranking and price work</summary>
+        <p>Each test is ranked on its own, because scores from different tests do not compare. Tests are listed with the closest to the task first. Only models the Hub has verified with their maker are ranked, and we say when an unverified model scores higher.</p>
+        <p>We keep one result per model and test, preferring a licensed independent run, then the newest within that evidence tier. Independent runs are ranked; maker reports are listed apart unless a test has nothing else. A result more than {OLD_AFTER_DAYS} days old is marked old. Run setups and prompts differ, so follow each result link.</p>
+        <p>The Hub selects scores from cached results. Independent sources include <a href="https://epoch.ai/benchmarks/use-this-data">Epoch AI Capabilities &amp; benchmarking</a> and <a href="https://benchmarks.duellab.org/methodology">DuelLab GameBench 2</a>, both credited under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Where Epoch tested a model at more than one effort setting or thinking budget, we show the highest score and its setting; ± is one standard error, and the date is the day that run started.</p>
+        {sources.length > 0 && <p class="router-sources">
+          {sources.map((source, index) => <>
+            {index > 0 && ' · '}
+            <strong>{source.name}</strong>:{' '}
+            {source.lastLiveAt
+              ? <>last read successfully <time datetime={source.lastLiveAt}>{formatDate(source.lastLiveAt.slice(0, 10))}</time></>
+              : 'no successful read recorded'}
+            {' '}(newest test <time datetime={source.newest}>{formatDate(source.newest)}</time>)
+          </>)}
+        </p>}
+        <p>Blended USD per million tokens uses 80% input and 20% output at the cached API rates shown. The result can vary by host, token mix and pricing tier. Open weights describe model availability. Running or hosting those weights can still cost money.</p>
+      </details>
+    </section>
+
+    <details class="frontier-panel router-transparency">
+      <summary>Why we stripped out LM Arena · {excludedCount} cached scores excluded</summary>
+      <p>Preference votes and judge ratings answer a different question from benchmark tasks with a defined answer or success condition. This router uses scored task outcomes. These are the rows in the two source caches that were removed before ranking:</p>
+      <dl>
+        {excluded.map(({ name, count }) => <div><dt>{name}</dt><dd>{count} rows</dd></div>)}
+      </dl>
+      <p>Only dated, source-backed results admitted by the Hub’s evidence policy can appear. <a href={`${base}frontier/`}>Compare intelligence and API cost in the Frontier Matrix</a>.</p>
+    </details>
+
+    {panels.map(({ task, filter, ranking }) => (
+      <template id={`router-${task.id}-${filter.id}`}
+        data-task={task.name}
+        data-description={task.description}
+        data-coverage={coverageLabel(task, ranking)}
+        data-empty={allCounts.get(task.id) ? undefined : ''}
+        data-card={JSON.stringify(cardRows(ranking))}>
+        <Results {ranking} {task} filter={filter.id} allCount={allCounts.get(task.id)!} nearestName={nameOf(task.nearest?.id)} />
+      </template>
+    ))}
+  </div>
+</BaseLayout>
+
+<script>
+  import '../scripts/which-model-ui';
+</script>
