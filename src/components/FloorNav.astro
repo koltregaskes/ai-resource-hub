@@ -1,0 +1,9 @@
+---
+const root = import.meta.env.BASE_URL.replace(/\/?$/, '/') + 'benchmarks/';
+---
+<nav aria-label="FloorBench categories" class="flex flex-wrap gap-2 mb-6">
+  {['Image','Video','Voice','Sound Effects','Music'].map(label => {
+    const href = root + label.toLowerCase().replace(' ', '-') + '/';
+    return <a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined} class="inline-flex min-h-11 items-center rounded-full border border-(--color-border) px-4 text-sm hover:text-(--color-accent) aria-[current=page]:border-(--color-accent)">{label}</a>;
+  })}
+</nav>

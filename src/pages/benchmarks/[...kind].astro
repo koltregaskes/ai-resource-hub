@@ -1,0 +1,23 @@
+---
+import '../../styles/landing.css';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FloorNav from '../../components/FloorNav.astro';
+import { getBenchmarkMatrix } from '../../db/queries';
+export function getStaticPaths() {
+  return ['Image','Video','Voice','Sound Effects','Music'].map(label => ({ params: { kind: label.toLowerCase().replace(' ', '-') }, props: { label } }));
+}
+const { label } = Astro.props;
+const root = import.meta.env.BASE_URL.replace(/\/?$/, '/') + 'benchmarks/';
+const entries = getBenchmarkMatrix().benchmarks.filter(b => String(b.category).trim().toLowerCase().replace(/[ _]+/g, '-') === Astro.params.kind);
+---
+<BaseLayout title={`FloorBench ${label} | The AI Resource Hub`} description={`Browse benchmarks categorised as ${label}.`}>
+  <section class="airh-landing max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <a class="inline-flex items-center min-h-11 text-sm hover:text-(--color-accent)" href={root}>← All benchmarks</a>
+    <header class="airh-landing-head"><h1>FloorBench {label}</h1></header>
+    <FloorNav />
+    <div class="grid gap-3 sm:grid-cols-2">
+      {entries.map(b => <article class="airh-landing-card"><h2 class="text-lg font-semibold"><a class="hover:text-(--color-accent)" href={`${root}${b.id}/`}>{b.name}</a></h2>{b.description && <p class="mt-2 text-sm">{b.description}</p>}</article>)}
+      {!entries.length && <p class="airh-landing-card text-sm">No benchmarks are currently listed under {label}.</p>}
+    </div>
+  </section>
+</BaseLayout>
