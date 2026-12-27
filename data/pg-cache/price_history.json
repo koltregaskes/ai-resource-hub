@@ -117788,6 +117788,17 @@
     "provider_colour": "#2563eb"
   },
   {
+    "id": 312,
+    "model_id": "deepseek-v4.1-flash-1017",
+    "input_price": 0.045,
+    "output_price": 0.25,
+    "recorded_at": "2026-12-27 00:02:04",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "DeepSeek V4.1 Flash 1017",
+    "provider_name": "DeepSeek",
+    "provider_colour": "#2563eb"
+  },
+  {
     "id": 282,
     "model_id": "deepseek-v4.1-flash-1214",
     "input_price": 0.1,
@@ -690002,6 +690013,17 @@
     "input_price": 0.06,
     "output_price": 1.96,
     "recorded_at": "2026-12-19 00:27:37",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "Qwen3.8 27B",
+    "provider_name": "Alibaba",
+    "provider_colour": "#ff6a00"
+  },
+  {
+    "id": 333,
+    "model_id": "qwen3.8-27b",
+    "input_price": 0.04,
+    "output_price": 2.3,
+    "recorded_at": "2026-12-27 00:02:04",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "Qwen3.8 27B",
     "provider_name": "Alibaba",
