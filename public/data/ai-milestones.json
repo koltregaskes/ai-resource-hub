@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-26T23:01:59.495Z",
+  "generatedAt": "2026-12-27T00:02:18.372Z",
   "overview": {
-    "generatedForLabel": "Saturday, 26 December 2026",
+    "generatedForLabel": "Sunday, 27 December 2026",
     "totalMilestones": 37,
     "verifiedMilestones": 35,
     "trackingMilestones": 2,
@@ -12,62 +12,10 @@
       "id": "deepseek-r1-launch",
       "title": "DeepSeek-R1 released",
       "nextOccurrenceLabel": "20 Jan 2027",
-      "daysUntil": 25
+      "daysUntil": 24
     }
   },
-  "todayMilestones": [
-    {
-      "id": "deepseek-v3-launch",
-      "slug": "deepseek-v3-launch",
-      "title": "DeepSeek-V3 released",
-      "summary": "DeepSeek-V3 turned the lab into a serious global open-model competitor late in 2024.",
-      "year": 2024,
-      "month": 12,
-      "day": 26,
-      "datePrecision": "day",
-      "category": "model_release",
-      "kind": "launch",
-      "significance": "major",
-      "providerId": "deepseek",
-      "modelId": "deepseek-v3",
-      "tags": [
-        "deepseek",
-        "open-weights",
-        "reasoning"
-      ],
-      "status": "verified",
-      "confidence": "high",
-      "homepageEligible": true,
-      "calendarEligible": true,
-      "exactAnniversaryEligible": true,
-      "sources": [
-        {
-          "label": "DeepSeek API docs",
-          "url": "https://api-docs.deepseek.com/news/news1226",
-          "sourceType": "official_docs",
-          "role": "canonical"
-        }
-      ],
-      "canonicalSource": {
-        "label": "DeepSeek API docs",
-        "url": "https://api-docs.deepseek.com/news/news1226",
-        "sourceType": "official_docs",
-        "role": "canonical"
-      },
-      "categoryLabel": "Model release",
-      "kindLabel": "Launch",
-      "significanceLabel": "Major",
-      "statusLabel": "Verified",
-      "dateLabel": "26 Dec 2024",
-      "trackingDateLabel": null,
-      "href": "/new/",
-      "sortKey": 1735214400000,
-      "daysUntil": 0,
-      "anniversaryYears": 2,
-      "nextOccurrenceIso": "2026-12-26T12:00:00.000Z",
-      "nextOccurrenceLabel": "26 Dec 2026"
-    }
-  ],
+  "todayMilestones": [],
   "upcomingMilestones": [
     {
       "id": "deepseek-r1-launch",
@@ -115,7 +63,7 @@
       "trackingDateLabel": null,
       "href": "/new/",
       "sortKey": 1737374400000,
-      "daysUntil": 25,
+      "daysUntil": 24,
       "anniversaryYears": 2,
       "nextOccurrenceIso": "2027-01-20T12:00:00.000Z",
       "nextOccurrenceLabel": "20 Jan 2027"
@@ -166,7 +114,7 @@
       "trackingDateLabel": null,
       "href": "/timeline/",
       "sortKey": 1550145600000,
-      "daysUntil": 50,
+      "daysUntil": 49,
       "anniversaryYears": 8,
       "nextOccurrenceIso": "2027-02-14T12:00:00.000Z",
       "nextOccurrenceLabel": "14 Feb 2027"
@@ -217,7 +165,7 @@
       "trackingDateLabel": null,
       "href": "/new/",
       "sortKey": 1707998400000,
-      "daysUntil": 51,
+      "daysUntil": 50,
       "anniversaryYears": 3,
       "nextOccurrenceIso": "2027-02-15T12:00:00.000Z",
       "nextOccurrenceLabel": "15 Feb 2027"
@@ -268,7 +216,7 @@
       "trackingDateLabel": null,
       "href": "/new/",
       "sortKey": 1739966400000,
-      "daysUntil": 55,
+      "daysUntil": 54,
       "anniversaryYears": 2,
       "nextOccurrenceIso": "2027-02-19T12:00:00.000Z",
       "nextOccurrenceLabel": "19 Feb 2027"
@@ -319,7 +267,7 @@
       "trackingDateLabel": null,
       "href": "/new/",
       "sortKey": 1708516800000,
-      "daysUntil": 57,
+      "daysUntil": 56,
       "anniversaryYears": 3,
       "nextOccurrenceIso": "2027-02-21T12:00:00.000Z",
       "nextOccurrenceLabel": "21 Feb 2027"
@@ -370,7 +318,7 @@
       "trackingDateLabel": null,
       "href": "/timeline/",
       "sortKey": 1678795200000,
-      "daysUntil": 78,
+      "daysUntil": 77,
       "anniversaryYears": 4,
       "nextOccurrenceIso": "2027-03-14T12:00:00.000Z",
       "nextOccurrenceLabel": "14 Mar 2027"
@@ -421,7 +369,7 @@
       "trackingDateLabel": null,
       "href": "/new/",
       "sortKey": 1678795200000,
-      "daysUntil": 78,
+      "daysUntil": 77,
       "anniversaryYears": 4,
       "nextOccurrenceIso": "2027-03-14T12:00:00.000Z",
       "nextOccurrenceLabel": "14 Mar 2027"
@@ -471,7 +419,7 @@
       "trackingDateLabel": null,
       "href": "/timeline/",
       "sortKey": 1458043200000,
-      "daysUntil": 79,
+      "daysUntil": 78,
       "anniversaryYears": 11,
       "nextOccurrenceIso": "2027-03-15T12:00:00.000Z",
       "nextOccurrenceLabel": "15 Mar 2027"
