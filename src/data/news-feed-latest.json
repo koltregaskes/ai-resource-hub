@@ -1,8 +1,8 @@
 {
   "site": "AI Resource Hub",
-  "generated": "2026-12-27T13:06:16.436Z",
+  "generated": "2026-12-27T14:01:01.740Z",
   "provenance": "automated-rss-fallback",
-  "article_count": 6,
+  "article_count": 5,
   "articles": [
     {
       "title": "North Korean crypto hacks are reportedly powered by AI and social engineering",
@@ -53,16 +53,6 @@
       "tags": [],
       "importance": 0.5,
       "date": "2026-12-24T15:00:00.000Z"
-    },
-    {
-      "title": "Meta employees knew AI answers might ‘drive traffic away from publishers’",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes",
-      "source": "The Verge AI",
-      "summary": "An unredacted filing in the copyright lawsuit between Entrepreneur magazine and Meta directly quotes Meta employees discussing the risk their AI models posed to the websites they were being trained on. One admitted that \"we're benefitting from their content without sharing the benefits($$).\" A variety of Meta employees",
-      "category": "ai_tools",
-      "tags": [],
-      "importance": 0.5,
-      "date": "2026-12-24T13:08:03.000Z"
     }
   ]
 }
