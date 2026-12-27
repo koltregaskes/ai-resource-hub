@@ -1,13 +1,13 @@
 # Recent Activity Snapshot
 
-Generated: 27 Dec 2026, 02:01 UTC
+Generated: 27 Dec 2026, 03:59 UTC
 
 This is the repo-readable mirror of the latest visible site and data activity.
 
 | Date | Category | Title | Detail | Route / source |
 | --- | --- | --- | --- | --- |
-| 27 Dec 2026, 02:00 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
-| 27 Dec 2026, 00:00 UTC | jobs | Jobs market snapshot refreshed | 1,095 open roles across 10 tracked companies. | `/jobs/` |
+| 27 Dec 2026, 03:59 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
+| 27 Dec 2026, 00:00 UTC | jobs | Jobs market snapshot refreshed | 1,100 open roles across 10 tracked companies. | `/jobs/` |
 | 26 Dec 2026, 21:30 UTC | digest | North Korean crypto hacks are reportedly powered by AI and social engineering | TechCrunch AI featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/) |
 | 26 Dec 2026, 21:30 UTC | digest | Published the 2026-12-26 daily digest | 2 stories captured from 1 sources. | `/news/` |
 | 26 Dec 2026, 18:25 UTC | digest | Study finds AI chatbots abandon safe medical advice when users push back | TechCrunch AI featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/) |
