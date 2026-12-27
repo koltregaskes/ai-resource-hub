@@ -1,8 +1,8 @@
 {
   "site": "AI Resource Hub",
-  "generated": "2026-12-27T14:32:07.154Z",
+  "generated": "2026-12-27T16:01:47.784Z",
   "provenance": "automated-rss-fallback",
-  "article_count": 5,
+  "article_count": 4,
   "articles": [
     {
       "title": "North Korean crypto hacks are reportedly powered by AI and social engineering",
@@ -43,16 +43,6 @@
       "tags": [],
       "importance": 0.5,
       "date": "2026-12-24T22:32:42.000Z"
-    },
-    {
-      "title": "Popular to-do app Things now works with ChatGPT and Claude",
-      "url": "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/",
-      "source": "TechCrunch AI",
-      "summary": "Users can now ask their preferred AI assistant to create to-dos, organize projects, and manage their schedules in Things.",
-      "category": "ai_tools",
-      "tags": [],
-      "importance": 0.5,
-      "date": "2026-12-24T15:00:00.000Z"
     }
   ]
 }
