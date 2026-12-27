@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T14:32:00.638Z",
+  "generatedAt": "2026-12-27T16:01:41.859Z",
   "releaseWindowDays": 120,
   "relatedStoryWindowDays": 30,
   "newestVerifiedRelease": "2026-12-11",
@@ -205,6 +205,11 @@
     ],
     "google": [
       {
+        "title": "Dedicated cryptanalysis safeguards for Gemini",
+        "date": "2026-12-27",
+        "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/"
+      },
+      {
         "title": "Bringing real-time security oversight to AI agents",
         "date": "2026-12-22",
         "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/"
@@ -258,11 +263,6 @@
         "title": "A more helpful creative agent in Google Flow",
         "date": "2026-12-15",
         "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/"
-      },
-      {
-        "title": "3 things we learned from 60 million AI interactions",
-        "date": "2026-12-15",
-        "url": "https://blog.google/innovation-and-ai/technology/ai/ai-economy-atlas-december-2026/"
       }
     ],
     "minimax": [

@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-27T14:31:50.206Z",
+  "generatedAt": "2026-12-27T16:01:31.779Z",
   "newestMeasuredAt": "2026-12-27T14:00:04.000Z",
-  "status": "live",
+  "status": "cached",
   "source": "llm-bench (OpenRouter)",
   "rows": [
     {
@@ -45,28 +45,12 @@
       "measuredAt": "2026-12-27T13:00:01.000Z"
     },
     {
-      "modelId": "gemini-3.8-flash",
-      "modelName": "Gemini 3.8 Flash",
-      "speed": 218.27969214996375,
-      "ttft": 685,
-      "sourceUrl": "https://github.com/Jwrede/llm-bench-data/blob/main/data/2026-12/2026-12-27.jsonl#L143",
-      "measuredAt": "2026-12-27T09:00:01.000Z"
-    },
-    {
       "modelId": "gemini-4-neon",
       "modelName": "Gemini 4 Neon",
       "speed": 141.51954059360656,
       "ttft": 1689,
       "sourceUrl": "https://github.com/Jwrede/llm-bench-data/blob/main/data/2026-12/2026-12-27.jsonl#L172",
       "measuredAt": "2026-12-27T11:00:02.000Z"
-    },
-    {
-      "modelId": "gemini-helium",
-      "modelName": "Gemini Helium",
-      "speed": 683.3019020152589,
-      "ttft": 820,
-      "sourceUrl": "https://github.com/Jwrede/llm-bench-data/blob/main/data/2026-12/2026-12-27.jsonl#L159",
-      "measuredAt": "2026-12-27T10:00:02.000Z"
     },
     {
       "modelId": "gpt-6-luna",
