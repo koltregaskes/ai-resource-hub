@@ -506913,6 +506913,17 @@
     "provider_colour": "#0a66ff"
   },
   {
+    "id": 283,
+    "model_id": "muse-glimmer-1.5",
+    "input_price": 0.29,
+    "output_price": 1.2,
+    "recorded_at": "2026-12-27 06:03:12",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "Muse Glimmer 1.5",
+    "provider_name": "Meta",
+    "provider_colour": "#0a66ff"
+  },
+  {
     "id": 337,
     "model_id": "muse-glimmer-30b",
     "input_price": 0.35,
