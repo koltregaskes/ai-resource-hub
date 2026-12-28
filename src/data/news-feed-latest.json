@@ -1,9 +1,19 @@
 {
   "site": "AI Resource Hub",
-  "generated": "2026-12-28T15:02:41.331Z",
+  "generated": "2026-12-28T16:01:25.112Z",
   "provenance": "automated-rss-fallback",
-  "article_count": 7,
+  "article_count": 8,
   "articles": [
+    {
+      "title": "Trump refuses to sign tougher AI export control bill — but will let it become law",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act",
+      "source": "The Verge AI",
+      "summary": "President Donald Trump says he won't sign an export control bill limiting China's access to advanced AI chips, but will allow it to become law, as reported earlier by CNBC. In a Truth Social post on Sunday, Trump writes that the new legislation is \"misguided\" and will do \"serious damage to our relationship with China.\"",
+      "category": "ai_tools",
+      "tags": [],
+      "importance": 0.5,
+      "date": "2026-12-28T15:13:10.000Z"
+    },
     {
       "title": "2026 was the year that AI changed security forever",
       "url": "https://arstechnica.com/security/2026/12/2026-was-the-year-that-ai-changed-security-forever/",
