@@ -1,6 +1,6 @@
 # Refresh Matrix
 
-Generated: 28 Dec 2026, 16:01 UTC
+Generated: 28 Dec 2026, 16:41 UTC
 
 This mirrors the public updates page in a repo-readable format so contributors can see what is automated, what is mixed, and where manual review still exists.
 
@@ -12,9 +12,9 @@ This mirrors the public updates page in a repo-readable format so contributors c
 | Regional availability | Manual review with official-source refresh | Mixed | 05 Dec 2026, 23:57 UTC |
 | Models and releases | Hourly automated refresh | Mixed | 19 Nov 2026, 12:00 UTC |
 | Benchmarks and evals | Hourly collection attempts; measurement dates vary | Automated | 27 Dec 2026, 00:05 UTC |
-| Pricing and value | Hourly automated refresh | Automated | 28 Dec 2026, 16:01 UTC |
-| News and release watch | After each central news export | Mixed | 28 Dec 2026, 13:00 UTC |
-| Provider status | Hourly automated refresh | Automated | 28 Dec 2026, 16:01 UTC |
+| Pricing and value | Hourly automated refresh | Automated | 28 Dec 2026, 16:41 UTC |
+| News and release watch | After each central news export | Mixed | 28 Dec 2026, 15:13 UTC |
+| Provider status | Hourly automated refresh | Automated | 28 Dec 2026, 16:41 UTC |
 | Guides and learning | Manual editorial review | Manual | Not yet tracked |
 
 ## AI milestones
@@ -98,7 +98,7 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 - Cadence: Hourly automated refresh
 - Automation: Automated
-- Last refreshed: 28 Dec 2026, 16:01 UTC
+- Last refreshed: 28 Dec 2026, 16:41 UTC
 - Category route: `/compare/llm/`
 
 
@@ -110,13 +110,13 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 ### Last Visible Updates
 
-- 28 Dec 2026, 16:01 UTC: OpenRouter pricing refresh - Pulled live routed endpoint pricing and model discovery data. (`/compare/llm/`)
+- 28 Dec 2026, 16:41 UTC: OpenRouter pricing refresh - Pulled live routed endpoint pricing and model discovery data. (`/compare/llm/`)
 
 ## News and release watch
 
 - Cadence: After each central news export
 - Automation: Mixed
-- Last refreshed: 28 Dec 2026, 13:00 UTC
+- Last refreshed: 28 Dec 2026, 15:13 UTC
 - Category route: `/news/`
 
 
@@ -127,15 +127,15 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 ### Last Visible Updates
 
+- 28 Dec 2026, 15:13 UTC: Trump refuses to sign tougher AI export control bill — but will let it become law - The Verge AI (Policy) ([source](https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act))
 - 28 Dec 2026, 13:00 UTC: 2026 was the year that AI changed security forever - Ars Technica AI (Tools) ([source](https://arstechnica.com/security/2026/12/2026-was-the-year-that-ai-changed-security-forever/))
 - 28 Dec 2026, 13:00 UTC: I’m ready to hand my inbox over to AI - The Verge AI (Tools) ([source](https://www.theverge.com/ai-artificial-intelligence/1062169/gmail-ai-inbox-meta-muse-chatgpt-dots-agents))
-- 28 Dec 2026, 12:30 UTC: The year AI broke our faith in the written world - The Verge AI (Tools) ([source](https://www.theverge.com/tech/1062023/pangram-ai-writing-2026))
 
 ## Provider status
 
 - Cadence: Hourly automated refresh
 - Automation: Automated
-- Last refreshed: 28 Dec 2026, 16:01 UTC
+- Last refreshed: 28 Dec 2026, 16:41 UTC
 - Category route: `/status/`
 
 
@@ -146,9 +146,9 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 ### Last Visible Updates
 
-- 28 Dec 2026, 16:01 UTC: Fireworks AI - Partial outage ([source](https://status.fireworks.ai))
-- 28 Dec 2026, 16:01 UTC: Together AI - Under maintenance ([source](https://status.together.ai))
-- 28 Dec 2026, 16:01 UTC: Anthropic - All Systems Operational ([source](https://status.claude.com))
+- 28 Dec 2026, 16:41 UTC: Fireworks AI - Partial outage ([source](https://status.fireworks.ai))
+- 28 Dec 2026, 16:41 UTC: Anthropic - All Systems Operational ([source](https://status.claude.com))
+- 28 Dec 2026, 16:41 UTC: Cohere - All systems operational ([source](https://status.cohere.io))
 
 ## Guides and learning
 
