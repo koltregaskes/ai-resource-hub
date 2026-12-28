@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, readFileSync, symlinkSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
@@ -279,4 +279,335 @@ test('dated Epoch AI scores retain their setting, standard error, data-file labe
   assert.deepEqual(data.sources.map(({ id }) => id), ['epoch-ai', 'duellab']);
   const stale = getWhichModelData(new Date(Date.now() + 72 * 3_600_000));
   assert.ok(stale.sources.every(({ stopped }) => stopped));
+});
+
+test('malformed live rows and mixed arrays never throw and match the reported evidence status and notice', () => {
+  const repoRoot = process.cwd();
+  const loaderUrl = path.resolve(repoRoot, 'src/data/which-model-data.ts');
+  const verifiedModels = new Set(
+    getModels()
+      .filter((row) => row.category === 'llm' && isPubliclyVerifiedModel(row))
+      .map((row) => row.id),
+  );
+  const liveRows = JSON.parse(
+    readFileSync(path.join(repoRoot, 'data', 'pg-cache', 'benchmark_live_evidence.json'), 'utf8'),
+  ) as Array<Record<string, unknown>>;
+  const validCandidates = liveRows
+    .filter((row) =>
+      row.benchmarkId === 'gpqa-diamond'
+      && row.source === 'Epoch AI'
+      && typeof row.evidenceNote === 'string'
+      && row.evidenceNote.includes('CC BY 4.0')
+      && typeof row.modelId === 'string'
+      && verifiedModels.has(row.modelId)
+      && typeof row.measuredAt === 'string')
+    .sort((a, b) => String(b.measuredAt).localeCompare(String(a.measuredAt)));
+  assert.ok(validCandidates.length >= 2, 'expected at least two verified Epoch AI gpqa-diamond rows');
+  const validRow = validCandidates[0];
+  const otherRow = validCandidates.find((row) => row.modelId !== validRow.modelId)!;
+  const nowIso = new Date(Date.parse(String(validRow.measuredAt)) + 86_400_000).toISOString();
+
+  const { evidenceNote: _omitted, ...missingNote } = otherRow;
+  const malformedRows = [
+    missingNote,
+    { ...otherRow, evidenceNote: null },
+    { ...otherRow, evidenceNote: 999 },
+    { ...otherRow, source: '' },
+    { ...otherRow, sourceUrl: 'not-a-valid-url' },
+    { ...otherRow, measuredAt: '2025-02-30' },
+    { ...otherRow, modelVersion: 42 },
+    { ...otherRow, stderr: 'bad-stderr' },
+  ];
+
+  function runPayload(label: string, payload: unknown[]) {
+    const dir = mkdtempSync(path.join(tmpdir(), `airh-which-model-${label}-`));
+    try {
+      mkdirSync(path.join(dir, 'data', 'pg-cache'), { recursive: true });
+      mkdirSync(path.join(dir, 'public', 'data'), { recursive: true });
+      for (const name of ['models.json', 'benchmarks.json', 'benchmark_scores.json']) {
+        symlinkSync(path.join(repoRoot, 'data', 'pg-cache', name), path.join(dir, 'data', 'pg-cache', name));
+      }
+      symlinkSync(
+        path.join(repoRoot, 'public', 'data', 'benchmarks-latest.json'),
+        path.join(dir, 'public', 'data', 'benchmarks-latest.json'),
+      );
+      writeFileSync(path.join(dir, 'data', 'pg-cache', 'benchmark_live_evidence.json'), JSON.stringify(payload), 'utf8');
+
+      const probe = spawnSync(
+        process.execPath,
+        [
+          '--import',
+          path.join(repoRoot, 'node_modules', 'tsx', 'dist', 'loader.mjs'),
+          '--input-type=module',
+          '-e',
+          `import { getWhichModelData } from ${JSON.stringify(loaderUrl)};
+           const out = getWhichModelData(new Date(${JSON.stringify(nowIso)}));
+           const gpqa = out.tasks.find((t) => t.id === 'reasoning').benchmarks.find((b) => b.id === 'gpqa-diamond');
+           console.log(JSON.stringify({
+             tasks: out.tasks.length,
+             status: out.liveEvidenceStatus,
+             unavailable: out.liveEvidenceUnavailable,
+             skippedCount: out.liveEvidenceSkippedCount,
+             error: out.liveEvidenceError,
+             independentIds: gpqa.results.filter((r) => r.independent).map((r) => r.model.id),
+           }));`,
+        ],
+        { cwd: dir, encoding: 'utf8' },
+      );
+      assert.equal(probe.status, 0, `${label} fixture crashed: ${probe.stderr || probe.stdout}`);
+      return JSON.parse(probe.stdout.trim().split('\n').at(-1)!) as {
+        tasks: number;
+        status: string;
+        unavailable: boolean;
+        skippedCount: number;
+        error: string | null;
+        independentIds: string[];
+      };
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  }
+
+  const allInvalid = runPayload('all-invalid', malformedRows);
+  assert.equal(allInvalid.tasks, 6);
+  assert.equal(allInvalid.status, 'unavailable');
+  assert.equal(allInvalid.unavailable, true);
+  assert.equal(allInvalid.skippedCount, malformedRows.length);
+  assert.match(allInvalid.error ?? '', new RegExp(`skipped ${malformedRows.length} invalid row\\(s\\)`));
+  assert.deepEqual(allInvalid.independentIds, []);
+
+  const mixed = runPayload('mixed', [validRow, ...malformedRows]);
+  assert.equal(mixed.tasks, 6);
+  assert.equal(mixed.status, 'partial');
+  assert.equal(mixed.unavailable, false);
+  assert.equal(mixed.skippedCount, malformedRows.length);
+  assert.match(mixed.error ?? '', new RegExp(`skipped ${malformedRows.length} invalid row\\(s\\)`));
+  assert.deepEqual(mixed.independentIds, [String(validRow.modelId)]);
+
+  // Verify liveEvidencePath option stays isolated from the default cache file in-process.
+  const optionDir = mkdtempSync(path.join(tmpdir(), 'airh-which-model-opt-'));
+  try {
+    const emptyFile = path.join(optionDir, 'empty.json');
+    writeFileSync(emptyFile, '[]', 'utf8');
+    const emptyOut = getWhichModelData(new Date(nowIso), { liveEvidencePath: emptyFile });
+    assert.equal(emptyOut.liveEvidenceStatus, 'available');
+    assert.equal(emptyOut.liveEvidenceUnavailable, false);
+    assert.equal(emptyOut.liveEvidenceSkippedCount, 0);
+    const emptyIndep = emptyOut.tasks.find((t) => t.id === 'reasoning')!
+      .benchmarks.find((b) => b.id === 'gpqa-diamond')!
+      .results.filter((r) => r.independent);
+    assert.deepEqual(emptyIndep, []);
+
+    const mixedFile = path.join(optionDir, 'mixed.json');
+    writeFileSync(mixedFile, JSON.stringify([validRow, missingNote]), 'utf8');
+    const mixedOut = getWhichModelData(new Date(nowIso), { liveEvidencePath: mixedFile });
+    assert.equal(mixedOut.liveEvidenceStatus, 'partial');
+    assert.equal(mixedOut.liveEvidenceUnavailable, false);
+    assert.equal(mixedOut.liveEvidenceSkippedCount, 1);
+    const mixedIndep = mixedOut.tasks.find((t) => t.id === 'reasoning')!
+      .benchmarks.find((b) => b.id === 'gpqa-diamond')!
+      .results.filter((r) => r.independent)
+      .map((r) => r.model.id);
+    assert.deepEqual(mixedIndep, [String(validRow.modelId)]);
+  } finally {
+    rmSync(optionDir, { recursive: true, force: true });
+  }
+
+  // Verify real default data remains available with zero skipped rows.
+  const realOut = getWhichModelData(new Date(nowIso));
+  assert.equal(realOut.liveEvidenceStatus, 'available');
+  assert.equal(realOut.liveEvidenceUnavailable, false);
+  assert.equal(realOut.liveEvidenceSkippedCount, 0);
+  assert.equal(realOut.liveEvidenceError, null);
+
+  // Verify which-model.astro keeps unavailable (cached-only) and partial notices distinct.
+  const pageSource = readFileSync(path.resolve(repoRoot, 'src/pages/which-model.astro'), 'utf8');
+  const unavailableBlock = /\{liveEvidenceStatus === 'unavailable' && \(([\s\S]*?)\)\}/.exec(pageSource);
+  assert.ok(unavailableBlock, 'which-model.astro must guard the cached-only banner on liveEvidenceStatus === "unavailable"');
+  assert.match(unavailableBlock[1], /data-live-evidence-unavailable/);
+  assert.match(unavailableBlock[1], /cached results only/i);
+
+  const partialBlock = /\{liveEvidenceStatus === 'partial' && \(([\s\S]*?)\)\}/.exec(pageSource);
+  assert.ok(partialBlock, 'which-model.astro must render a distinct partial-data banner on liveEvidenceStatus === "partial"');
+  assert.match(partialBlock[1], /data-live-evidence-status="partial"/);
+  assert.match(partialBlock[1], /skipped/i);
+  assert.match(partialBlock[1], /remaining valid live results alongside reviewed cached results/i);
+  assert.doesNotMatch(partialBlock[1], /cached results only/i);
+  assert.doesNotMatch(partialBlock[1], /data-live-evidence-unavailable/);
+});
+
+test('warming the default lookup before the live feed becomes invalid or partial never leaks stale live rows', () => {
+  const repoRoot = process.cwd();
+  const loaderUrl = path.resolve(repoRoot, 'src/data/which-model-data.ts');
+  const evidenceUrl = path.resolve(repoRoot, 'scripts/benchmark-score-evidence.ts');
+  const verifiedModels = new Set(
+    getModels()
+      .filter((row) => row.category === 'llm' && isPubliclyVerifiedModel(row))
+      .map((row) => row.id),
+  );
+  const liveRows = JSON.parse(
+    readFileSync(path.join(repoRoot, 'data', 'pg-cache', 'benchmark_live_evidence.json'), 'utf8'),
+  ) as Array<Record<string, unknown>>;
+  const validRow = liveRows
+    .filter((row) =>
+      row.benchmarkId === 'gpqa-diamond'
+      && row.source === 'Epoch AI'
+      && typeof row.evidenceNote === 'string'
+      && row.evidenceNote.includes('CC BY 4.0')
+      && typeof row.modelId === 'string'
+      && verifiedModels.has(row.modelId)
+      && typeof row.measuredAt === 'string')
+    .sort((a, b) => String(b.measuredAt).localeCompare(String(a.measuredAt)))[0];
+  assert.ok(validRow, 'expected a verified Epoch AI gpqa-diamond live row');
+  const nowIso = new Date(Date.parse(String(validRow.measuredAt)) + 86_400_000).toISOString();
+
+  function setupDir(label: string) {
+    const dir = mkdtempSync(path.join(tmpdir(), `airh-which-model-${label}-`));
+    mkdirSync(path.join(dir, 'data', 'pg-cache'), { recursive: true });
+    mkdirSync(path.join(dir, 'public', 'data'), { recursive: true });
+    for (const name of ['models.json', 'benchmarks.json', 'benchmark_scores.json']) {
+      symlinkSync(path.join(repoRoot, 'data', 'pg-cache', name), path.join(dir, 'data', 'pg-cache', name));
+    }
+    symlinkSync(
+      path.join(repoRoot, 'public', 'data', 'benchmarks-latest.json'),
+      path.join(dir, 'public', 'data', 'benchmarks-latest.json'),
+    );
+    return dir;
+  }
+
+  function runScript(cwd: string, script: string) {
+    const probe = spawnSync(
+      process.execPath,
+      [
+        '--import',
+        path.join(repoRoot, 'node_modules', 'tsx', 'dist', 'loader.mjs'),
+        '--input-type=module',
+        '-e',
+        script,
+      ],
+      { cwd, encoding: 'utf8' },
+    );
+    assert.equal(probe.status, 0, `probe failed: ${probe.stderr || probe.stdout}`);
+    return JSON.parse(probe.stdout.trim().split('\n').at(-1)!);
+  }
+
+  const summaryHelper = `
+    function summarise(out) {
+      const pairs = new Set();
+      const modelSources = new Set();
+      const allKeys = new Set();
+      for (const task of out.tasks) {
+        for (const bench of task.benchmarks) {
+          for (const res of bench.results) {
+            allKeys.add(bench.id + '|' + res.model.id + '|' + res.source + '|' + res.score);
+            if (res.independent) {
+              pairs.add(bench.id + '|' + res.model.id + '|' + res.source);
+              modelSources.add(res.model.id + '|' + res.source);
+            }
+          }
+        }
+      }
+      return {
+        status: out.liveEvidenceStatus,
+        unavailable: out.liveEvidenceUnavailable,
+        skippedCount: out.liveEvidenceSkippedCount,
+        independentPairs: [...pairs].sort(),
+        independentModelSources: [...modelSources].sort(),
+        allKeys: [...allKeys].sort(),
+        sources: out.sources.map((s) => s.id).sort(),
+        heldBack: out.tasks.flatMap((t) => t.benchmarks.map((b) => b.id + ':' + b.heldBack.length)).sort(),
+      };
+    }
+  `;
+
+  // Cold baseline with [null].
+  const coldDir = setupDir('cold-null');
+  let coldNull: { status: string; unavailable: boolean; skippedCount: number; independentPairs: string[]; allKeys: string[]; sources: string[]; heldBack: string[] };
+  let coldPartial: { status: string; unavailable: boolean; skippedCount: number; independentPairs: string[]; allKeys: string[]; sources: string[]; heldBack: string[] };
+  try {
+    writeFileSync(path.join(coldDir, 'data', 'pg-cache', 'benchmark_live_evidence.json'), '[null]', 'utf8');
+    coldNull = runScript(
+      coldDir,
+      `import { getWhichModelData } from ${JSON.stringify(loaderUrl)};
+       ${summaryHelper}
+       console.log(JSON.stringify(summarise(getWhichModelData(new Date(${JSON.stringify(nowIso)})))));`,
+    );
+  } finally {
+    rmSync(coldDir, { recursive: true, force: true });
+  }
+
+  const coldPartialDir = setupDir('cold-partial');
+  try {
+    writeFileSync(path.join(coldPartialDir, 'data', 'pg-cache', 'benchmark_live_evidence.json'), JSON.stringify([validRow, null]), 'utf8');
+    coldPartial = runScript(
+      coldPartialDir,
+      `import { getWhichModelData } from ${JSON.stringify(loaderUrl)};
+       ${summaryHelper}
+       console.log(JSON.stringify(summarise(getWhichModelData(new Date(${JSON.stringify(nowIso)})))));`,
+    );
+  } finally {
+    rmSync(coldPartialDir, { recursive: true, force: true });
+  }
+
+  // Same-process warm -> [null] -> [validRow, null] with default liveEvidencePath (undefined).
+  const warmDir = setupDir('warm-default');
+  try {
+    copyFileSync(
+      path.join(repoRoot, 'data', 'pg-cache', 'benchmark_live_evidence.json'),
+      path.join(warmDir, 'data', 'pg-cache', 'benchmark_live_evidence.json'),
+    );
+    const result = runScript(
+      warmDir,
+      `import { writeFileSync } from 'node:fs';
+       import { getWhichModelData } from ${JSON.stringify(loaderUrl)};
+       import { findVerifiedBenchmarkScoreEvidence } from ${JSON.stringify(evidenceUrl)};
+       ${summaryHelper}
+       const now = new Date(${JSON.stringify(nowIso)});
+       // Warm both the router and the shared module-level lookup.
+       const warmed = summarise(getWhichModelData(now));
+       findVerifiedBenchmarkScoreEvidence({
+         model_id: ${JSON.stringify(validRow.modelId)},
+         benchmark_id: ${JSON.stringify(validRow.benchmarkId)},
+         score: ${JSON.stringify(validRow.score)},
+         source: ${JSON.stringify(validRow.source)},
+         source_url: ${JSON.stringify(validRow.sourceUrl)},
+         measured_at: ${JSON.stringify(validRow.measuredAt)},
+       });
+       writeFileSync('data/pg-cache/benchmark_live_evidence.json', '[null]', 'utf8');
+       const afterNull = summarise(getWhichModelData(now));
+       writeFileSync('data/pg-cache/benchmark_live_evidence.json', ${JSON.stringify(JSON.stringify([validRow, null]))}, 'utf8');
+       const afterPartial = summarise(getWhichModelData(now));
+       console.log(JSON.stringify({ warmed, afterNull, afterPartial }));`,
+    ) as {
+      warmed: { status: string; independentPairs: string[]; independentModelSources: string[] };
+      afterNull: { status: string; unavailable: boolean; skippedCount: number; independentPairs: string[]; independentModelSources: string[]; allKeys: string[]; sources: string[]; heldBack: string[] };
+      afterPartial: { status: string; unavailable: boolean; skippedCount: number; independentPairs: string[]; independentModelSources: string[]; allKeys: string[]; sources: string[]; heldBack: string[] };
+    };
+
+    assert.equal(result.warmed.status, 'available');
+    assert.ok(result.warmed.independentPairs.length > 10, 'expected warmed run to include live independent scores');
+
+    assert.equal(result.afterNull.status, 'unavailable');
+    assert.equal(result.afterNull.unavailable, true);
+    assert.equal(result.afterNull.skippedCount, 1);
+    assert.equal(
+      result.afterNull.independentModelSources.length,
+      0,
+      `expected 0 leaked independent model/source pairs after [null], got ${result.afterNull.independentModelSources.length}`,
+    );
+    assert.deepEqual(result.afterNull.independentPairs, []);
+    assert.deepEqual(result.afterNull.allKeys, coldNull.allKeys);
+    assert.deepEqual(result.afterNull.sources, coldNull.sources);
+    assert.deepEqual(result.afterNull.heldBack, coldNull.heldBack);
+
+    assert.equal(result.afterPartial.status, 'partial');
+    assert.equal(result.afterPartial.unavailable, false);
+    assert.equal(result.afterPartial.skippedCount, 1);
+    assert.deepEqual(result.afterPartial.independentPairs, coldPartial.independentPairs);
+    assert.deepEqual(result.afterPartial.allKeys, coldPartial.allKeys);
+    assert.deepEqual(result.afterPartial.sources, coldPartial.sources);
+    assert.deepEqual(result.afterPartial.heldBack, coldPartial.heldBack);
+  } finally {
+    rmSync(warmDir, { recursive: true, force: true });
+  }
 });

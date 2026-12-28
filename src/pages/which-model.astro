@@ -8,7 +8,7 @@ import { cardRows } from '../lib/which-model-card';
 import '../styles/frontier.css';
 import '../styles/which-model.css';
 
-const { tasks, excluded, excludedCount, latest, sources, liveEvidenceUnavailable } = getWhichModelData();
+const { tasks, excluded, excludedCount, latest, sources, liveEvidenceStatus, liveEvidenceSkippedCount } = getWhichModelData();
 const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
 const panels = tasks.flatMap((task) => modelFilters.map((filter) => ({
   task, filter, ranking: rankTask(task, filter.id),
@@ -67,9 +67,14 @@ function coverageLabel(task: typeof initial.task, ranking: typeof initial.rankin
           {coverageLabel(initial.task, initial.ranking)}
         </p>
       </div>
-      {liveEvidenceUnavailable && (
-        <p class="router-warning" role="status" data-live-evidence-unavailable>
+      {liveEvidenceStatus === 'unavailable' && (
+        <p class="router-warning" role="status" data-live-evidence-unavailable data-live-evidence-status="unavailable">
           Live benchmark data unavailable. Showing reviewed cached results only.
+        </p>
+      )}
+      {liveEvidenceStatus === 'partial' && (
+        <p class="router-warning" role="status" data-live-evidence-status="partial">
+          Some live benchmark rows were skipped ({liveEvidenceSkippedCount} invalid {liveEvidenceSkippedCount === 1 ? 'row' : 'rows'}). Showing the remaining valid live results alongside reviewed cached results.
         </p>
       )}
       {sources.map((source) => (

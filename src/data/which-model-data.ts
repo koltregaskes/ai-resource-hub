@@ -87,11 +87,20 @@ function readFreshnessFile(freshnessPath: string): BenchmarkFreshnessFile | null
   }
 }
 
+// Keep the raw-score fallback strictly on reviewed cached evidence so a warmed
+// or stale default live-evidence lookup can never leak into a later call.
+const REVIEWED_EVIDENCE_ONLY: ReadonlyMap<string, VerifiedBenchmarkScoreEvidence> = new Map();
+
 export function getWhichModelData(now = new Date(), options: { liveEvidencePath?: string; freshnessPath?: string } = {}) {
   const raw = getAllBenchmarkScores();
-  const { rows: collected, error: liveEvidenceError } = readCollectedBenchmarkEvidence(options.liveEvidencePath);
+  const {
+    rows: collected,
+    error: liveEvidenceError,
+    status: liveEvidenceStatus,
+    skippedCount: liveEvidenceSkippedCount,
+  } = readCollectedBenchmarkEvidence(options.liveEvidencePath);
   if (liveEvidenceError) console.warn(`[which-model] ${liveEvidenceError}`);
-  const liveEvidenceUnavailable = liveEvidenceError !== null;
+  const liveEvidenceUnavailable = liveEvidenceStatus === 'unavailable';
 
   const ids = new Set(taskDefinitions.flatMap(({ tests }) => tests));
   const excluded = excludedTests.map((test) => ({
@@ -150,7 +159,7 @@ export function getWhichModelData(now = new Date(), options: { liveEvidencePath?
   for (const row of collected) admit(row, true);
   for (const row of raw) {
     if (!ids.has(row.benchmark_id)) continue;
-    const evidence = findVerifiedBenchmarkScoreEvidence(row);
+    const evidence = findVerifiedBenchmarkScoreEvidence(row, REVIEWED_EVIDENCE_ONLY);
     if (evidence) admit(evidence, false);
   }
 
@@ -199,6 +208,8 @@ export function getWhichModelData(now = new Date(), options: { liveEvidencePath?
     latest,
     sources,
     liveEvidenceUnavailable,
+    liveEvidenceStatus,
+    liveEvidenceSkippedCount,
     liveEvidenceError,
   };
 }

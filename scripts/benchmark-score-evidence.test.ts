@@ -1,11 +1,14 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { tmpdir } from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { assessBenchmarkProvenance } from './benchmark-provenance';
 import {
   benchmarkScoreKey,
   findVerifiedBenchmarkScoreEvidence,
+  isVerifiedBenchmarkScoreEvidence,
+  readCollectedBenchmarkEvidence,
   UNRESOLVED_BENCHMARK_SCORE_REVIEWS,
   VERIFIED_BENCHMARK_SCORE_EVIDENCE,
   VERIFIED_LABEL_ONLY_REMEDIATION_KEYS,
@@ -91,5 +94,138 @@ test('unresolved evidence scope covers label-only rows and generic Arena discove
       { id: cached.benchmark_id, url: benchmarkUrl },
     );
     assert.equal(assessment.rankable, false, `${key} must remain non-rankable`);
+  }
+});
+
+test('isVerifiedBenchmarkScoreEvidence validates required and optional fields consumed downstream', () => {
+  const validBase = {
+    modelId: 'example-model',
+    benchmarkId: 'gpqa-diamond',
+    score: 72.5,
+    source: 'Epoch AI',
+    sourceUrl: 'https://logs.epoch.ai/inspect-viewer/example/viewer.html',
+    measuredAt: '2026-08-06T22:17:56.000Z',
+    evidenceNote: 'Epoch AI (CC BY 4.0) example run.',
+  };
+
+  assert.equal(isVerifiedBenchmarkScoreEvidence(validBase), true);
+  assert.equal(isVerifiedBenchmarkScoreEvidence({ ...validBase, measuredAt: '2026-08-06' }), true);
+  assert.equal(isVerifiedBenchmarkScoreEvidence({ ...validBase, modelVersion: 'example-model-2026', stderr: 0 }), true);
+  assert.equal(isVerifiedBenchmarkScoreEvidence({ ...validBase, stderr: 1.25 }), true);
+
+  for (const evidence of VERIFIED_BENCHMARK_SCORE_EVIDENCE) {
+    assert.equal(isVerifiedBenchmarkScoreEvidence(evidence), true, `verified entry ${evidence.modelId}:${evidence.benchmarkId}`);
+  }
+
+  const liveResult = readCollectedBenchmarkEvidence();
+  const rawLive = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', 'pg-cache', 'benchmark_live_evidence.json'), 'utf8')) as unknown[];
+  assert.equal(liveResult.status, 'available');
+  assert.equal(liveResult.error, null);
+  assert.equal(liveResult.skippedCount, 0);
+  assert.equal(liveResult.rows.length, rawLive.length);
+
+  const invalidCases: Array<[string, unknown]> = [
+    ['null row', null],
+    ['primitive row', 'bad'],
+    ['array row', []],
+    ['missing modelId', { ...validBase, modelId: undefined }],
+    ['blank modelId', { ...validBase, modelId: '   ' }],
+    ['numeric benchmarkId', { ...validBase, benchmarkId: 42 }],
+    ['string score', { ...validBase, score: '72.5' }],
+    ['NaN score', { ...validBase, score: Number.NaN }],
+    ['Infinity score', { ...validBase, score: Number.POSITIVE_INFINITY }],
+    ['missing source', { ...validBase, source: undefined }],
+    ['blank source', { ...validBase, source: '' }],
+    ['non-string source', { ...validBase, source: ['Epoch AI'] }],
+    ['missing sourceUrl', { ...validBase, sourceUrl: undefined }],
+    ['non-URL sourceUrl', { ...validBase, sourceUrl: 'not-a-url' }],
+    ['javascript sourceUrl', { ...validBase, sourceUrl: 'javascript:alert(1)' }],
+    ['ftp sourceUrl', { ...validBase, sourceUrl: 'ftp://example.com/file' }],
+    ['credentialed sourceUrl', { ...validBase, sourceUrl: 'https://user:pass@example.com/run' }],
+    ['missing measuredAt', { ...validBase, measuredAt: undefined }],
+    ['non-date measuredAt', { ...validBase, measuredAt: 'not-a-date' }],
+    ['non-ISO measuredAt', { ...validBase, measuredAt: 'August 6, 2026' }],
+    ['impossible calendar date', { ...validBase, measuredAt: '2025-02-30' }],
+    ['impossible month', { ...validBase, measuredAt: '2026-13-01T00:00:00Z' }],
+    ['invalid ISO time', { ...validBase, measuredAt: '2026-08-06T99:99:99Z' }],
+    ['missing evidenceNote', (() => { const { evidenceNote: _, ...rest } = validBase; return rest; })()],
+    ['null evidenceNote', { ...validBase, evidenceNote: null }],
+    ['blank evidenceNote', { ...validBase, evidenceNote: '  ' }],
+    ['numeric evidenceNote', { ...validBase, evidenceNote: 123 }],
+    ['object evidenceNote', { ...validBase, evidenceNote: { text: 'CC BY 4.0' } }],
+    ['null modelVersion', { ...validBase, modelVersion: null }],
+    ['blank modelVersion', { ...validBase, modelVersion: '' }],
+    ['numeric modelVersion', { ...validBase, modelVersion: 2 }],
+    ['null stderr', { ...validBase, stderr: null }],
+    ['string stderr', { ...validBase, stderr: '1.2' }],
+    ['negative stderr', { ...validBase, stderr: -0.1 }],
+    ['NaN stderr', { ...validBase, stderr: Number.NaN }],
+    ['Infinity stderr', { ...validBase, stderr: Number.POSITIVE_INFINITY }],
+  ];
+  for (const [label, candidate] of invalidCases) {
+    assert.equal(isVerifiedBenchmarkScoreEvidence(candidate), false, `expected invalid: ${label}`);
+  }
+});
+
+test('readCollectedBenchmarkEvidence distinguishes available, partial, and unavailable states', () => {
+  const dir = fs.mkdtempSync(path.join(tmpdir(), 'airh-evidence-status-'));
+  const validRow = {
+    modelId: 'example-model',
+    benchmarkId: 'gpqa-diamond',
+    score: 72.5,
+    source: 'Epoch AI',
+    sourceUrl: 'https://logs.epoch.ai/inspect-viewer/example/viewer.html',
+    measuredAt: '2026-08-06T22:17:56.000Z',
+    evidenceNote: 'Epoch AI (CC BY 4.0) example run.',
+  };
+  try {
+    const missing = readCollectedBenchmarkEvidence(path.join(dir, 'missing.json'));
+    assert.equal(missing.status, 'unavailable');
+    assert.equal(missing.rows.length, 0);
+    assert.equal(missing.skippedCount, 0);
+    assert.ok(missing.error);
+
+    const brokenPath = path.join(dir, 'broken.json');
+    fs.writeFileSync(brokenPath, '{not json', 'utf8');
+    const broken = readCollectedBenchmarkEvidence(brokenPath);
+    assert.equal(broken.status, 'unavailable');
+    assert.equal(broken.rows.length, 0);
+    assert.equal(broken.skippedCount, 0);
+    assert.ok(broken.error);
+
+    const objPath = path.join(dir, 'object.json');
+    fs.writeFileSync(objPath, '{"rows":[]}', 'utf8');
+    const obj = readCollectedBenchmarkEvidence(objPath);
+    assert.equal(obj.status, 'unavailable');
+    assert.equal(obj.rows.length, 0);
+    assert.equal(obj.skippedCount, 0);
+    assert.ok(obj.error);
+
+    const emptyPath = path.join(dir, 'empty.json');
+    fs.writeFileSync(emptyPath, '[]', 'utf8');
+    const empty = readCollectedBenchmarkEvidence(emptyPath);
+    assert.equal(empty.status, 'available');
+    assert.equal(empty.rows.length, 0);
+    assert.equal(empty.skippedCount, 0);
+    assert.equal(empty.error, null);
+
+    const mixedPath = path.join(dir, 'mixed.json');
+    fs.writeFileSync(mixedPath, JSON.stringify([validRow, { ...validRow, evidenceNote: null }, { bad: true }]), 'utf8');
+    const mixed = readCollectedBenchmarkEvidence(mixedPath);
+    assert.equal(mixed.status, 'partial');
+    assert.equal(mixed.rows.length, 1);
+    assert.equal(mixed.skippedCount, 2);
+    assert.match(mixed.error ?? '', /skipped 2 invalid row\(s\)/);
+
+    const allBadPath = path.join(dir, 'all-bad.json');
+    const { evidenceNote: _, ...withoutNote } = validRow;
+    fs.writeFileSync(allBadPath, JSON.stringify([withoutNote, { ...validRow, stderr: -1 }]), 'utf8');
+    const allBad = readCollectedBenchmarkEvidence(allBadPath);
+    assert.equal(allBad.status, 'unavailable');
+    assert.equal(allBad.rows.length, 0);
+    assert.equal(allBad.skippedCount, 2);
+    assert.match(allBad.error ?? '', /skipped 2 invalid row\(s\)/);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
   }
 });
