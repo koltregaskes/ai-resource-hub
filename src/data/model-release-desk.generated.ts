@@ -1,5 +1,5 @@
 export const modelReleaseDesk = {
-  "generatedAt": "2026-12-27T23:48:44.732Z",
+  "generatedAt": "2026-12-28T01:01:17.911Z",
   "releaseWindowDays": 120,
   "relatedStoryWindowDays": 30,
   "newestVerifiedRelease": "2026-12-11",
@@ -540,7 +540,7 @@ export const modelReleaseDesk = {
   "releases": [
     {
       "id": "kimi-k3.2-flash",
-      "fileSlug": "2026-12-27-kimi-k3-2-flash-release-brief",
+      "fileSlug": "2026-12-28-kimi-k3-2-flash-release-brief",
       "modelName": "Kimi K3.2 Flash",
       "providerId": "moonshot",
       "providerName": "Moonshot AI",
@@ -551,7 +551,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-25",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 2,
+      "ageDays": 3,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -613,14 +613,14 @@ export const modelReleaseDesk = {
       ],
       "benchmarkHighlights": [],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-12-27-kimi-k3-2-flash-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-28-kimi-k3-2-flash-release-brief.md",
       "benchmarkCount": 0,
       "storyCount": 0,
       "sourceCount": 0
     },
     {
       "id": "claude-opus-5.6",
-      "fileSlug": "2026-12-27-claude-opus-5-6-release-brief",
+      "fileSlug": "2026-12-28-claude-opus-5-6-release-brief",
       "modelName": "Claude Opus 5.6",
       "providerId": "anthropic",
       "providerName": "Anthropic",
@@ -631,7 +631,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-21",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 6,
+      "ageDays": 7,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -742,14 +742,14 @@ export const modelReleaseDesk = {
         }
       ],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-12-27-claude-opus-5-6-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-28-claude-opus-5-6-release-brief.md",
       "benchmarkCount": 4,
       "storyCount": 0,
       "sourceCount": 0
     },
     {
       "id": "claude-sonnet-5.6",
-      "fileSlug": "2026-12-27-claude-sonnet-5-6-release-brief",
+      "fileSlug": "2026-12-28-claude-sonnet-5-6-release-brief",
       "modelName": "Claude Sonnet 5.6",
       "providerId": "anthropic",
       "providerName": "Anthropic",
@@ -760,7 +760,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-21",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 6,
+      "ageDays": 7,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -871,14 +871,14 @@ export const modelReleaseDesk = {
         }
       ],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-12-27-claude-sonnet-5-6-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-28-claude-sonnet-5-6-release-brief.md",
       "benchmarkCount": 4,
       "storyCount": 0,
       "sourceCount": 0
     },
     {
       "id": "gpt-6.2-cyber",
-      "fileSlug": "2026-12-27-gpt-6-2-cyber-release-brief",
+      "fileSlug": "2026-12-28-gpt-6-2-cyber-release-brief",
       "modelName": "GPT-6.2 Cyber",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -889,7 +889,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-21",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 6,
+      "ageDays": 7,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -951,14 +951,14 @@ export const modelReleaseDesk = {
       ],
       "benchmarkHighlights": [],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-12-27-gpt-6-2-cyber-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-28-gpt-6-2-cyber-release-brief.md",
       "benchmarkCount": 0,
       "storyCount": 0,
       "sourceCount": 0
     },
     {
       "id": "gemini-helium",
-      "fileSlug": "2026-12-27-gemini-helium-release-brief",
+      "fileSlug": "2026-12-28-gemini-helium-release-brief",
       "modelName": "Gemini Helium",
       "providerId": "google",
       "providerName": "Google",
@@ -969,7 +969,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-18",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 9,
+      "ageDays": 10,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -1092,14 +1092,14 @@ export const modelReleaseDesk = {
         }
       ],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-12-27-gemini-helium-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-28-gemini-helium-release-brief.md",
       "benchmarkCount": 5,
       "storyCount": 0,
       "sourceCount": 0
     },
     {
       "id": "muse-glimmer-1.5",
-      "fileSlug": "2026-12-27-muse-glimmer-1-5-release-brief",
+      "fileSlug": "2026-12-28-muse-glimmer-1-5-release-brief",
       "modelName": "Muse Glimmer 1.5",
       "providerId": "meta",
       "providerName": "Meta",
@@ -1110,7 +1110,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-19",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 9,
+      "ageDays": 10,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -1185,14 +1185,14 @@ export const modelReleaseDesk = {
         }
       ],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-12-27-muse-glimmer-1-5-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-28-muse-glimmer-1-5-release-brief.md",
       "benchmarkCount": 1,
       "storyCount": 0,
       "sourceCount": 0
     },
     {
       "id": "mistral-5-flash",
-      "fileSlug": "2026-12-27-mistral-5-flash-release-brief",
+      "fileSlug": "2026-12-28-mistral-5-flash-release-brief",
       "modelName": "Mistral 5 Flash",
       "providerId": "mistral",
       "providerName": "Mistral",
@@ -1203,7 +1203,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-17",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 10,
+      "ageDays": 11,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -1278,14 +1278,14 @@ export const modelReleaseDesk = {
         }
       ],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-12-27-mistral-5-flash-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-28-mistral-5-flash-release-brief.md",
       "benchmarkCount": 1,
       "storyCount": 0,
       "sourceCount": 0
     },
     {
       "id": "mistral-5-nano",
-      "fileSlug": "2026-12-27-mistral-5-nano-release-brief",
+      "fileSlug": "2026-12-28-mistral-5-nano-release-brief",
       "modelName": "Mistral 5 Nano",
       "providerId": "mistral",
       "providerName": "Mistral",
@@ -1296,7 +1296,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-17",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 10,
+      "ageDays": 11,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -1371,14 +1371,14 @@ export const modelReleaseDesk = {
         }
       ],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-12-27-mistral-5-nano-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-28-mistral-5-nano-release-brief.md",
       "benchmarkCount": 1,
       "storyCount": 0,
       "sourceCount": 0
     },
     {
       "id": "deepseek-v4.1-flash-1214",
-      "fileSlug": "2026-12-27-deepseek-v4-1-flash-1214-release-brief",
+      "fileSlug": "2026-12-28-deepseek-v4-1-flash-1214-release-brief",
       "modelName": "DeepSeek V4.1 Flash 1214",
       "providerId": "deepseek",
       "providerName": "DeepSeek",
@@ -1389,7 +1389,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-14",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 13,
+      "ageDays": 14,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -1464,7 +1464,7 @@ export const modelReleaseDesk = {
         }
       ],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-12-27-deepseek-v4-1-flash-1214-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-28-deepseek-v4-1-flash-1214-release-brief.md",
       "benchmarkCount": 1,
       "storyCount": 0,
       "sourceCount": 0
@@ -1486,7 +1486,7 @@ export const modelReleaseDesk = {
         "date": "2026-12-11",
         "url": "https://openai.com/index/introducing-gpt-6-3-astra"
       },
-      "ageDays": 16,
+      "ageDays": 17,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -1612,7 +1612,7 @@ export const modelReleaseDesk = {
     },
     {
       "id": "muse-ember-1.1",
-      "fileSlug": "2026-12-27-muse-ember-1-1-release-brief",
+      "fileSlug": "2026-12-28-muse-ember-1-1-release-brief",
       "modelName": "Muse Ember 1.1",
       "providerId": "meta",
       "providerName": "Meta",
@@ -1623,7 +1623,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-16",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 19,
+      "ageDays": 20,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -1746,14 +1746,14 @@ export const modelReleaseDesk = {
         }
       ],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-12-27-muse-ember-1-1-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-28-muse-ember-1-1-release-brief.md",
       "benchmarkCount": 5,
       "storyCount": 0,
       "sourceCount": 0
     },
     {
       "id": "gemini-nano-banana-3",
-      "fileSlug": "2026-12-27-nano-banana-3-release-brief",
+      "fileSlug": "2026-12-28-nano-banana-3-release-brief",
       "modelName": "Nano Banana 3",
       "providerId": "google",
       "providerName": "Google",
@@ -1764,7 +1764,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-08",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 19,
+      "ageDays": 20,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -1826,7 +1826,7 @@ export const modelReleaseDesk = {
       ],
       "benchmarkHighlights": [],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-12-27-nano-banana-3-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-28-nano-banana-3-release-brief.md",
       "benchmarkCount": 0,
       "storyCount": 0,
       "sourceCount": 0
@@ -1848,7 +1848,7 @@ export const modelReleaseDesk = {
         "date": "2026-12-04",
         "url": "https://github.com/QwenLM/Qwen4"
       },
-      "ageDays": 23,
+      "ageDays": 24,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -1977,7 +1977,7 @@ export const modelReleaseDesk = {
         "date": "2026-12-03",
         "url": "https://platform.minimax.io/docs/release-notes/models"
       },
-      "ageDays": 24,
+      "ageDays": 25,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -2082,7 +2082,7 @@ export const modelReleaseDesk = {
         "date": "2026-12-01",
         "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html"
       },
-      "ageDays": 26,
+      "ageDays": 27,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -2162,7 +2162,7 @@ export const modelReleaseDesk = {
         "date": "2026-11-23",
         "url": "https://z.ai/blog/glm-5.4"
       },
-      "ageDays": 34,
+      "ageDays": 35,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -2288,7 +2288,7 @@ export const modelReleaseDesk = {
     },
     {
       "id": "pixtral-large-2502",
-      "fileSlug": "2026-12-27-pixtral-large-2502-release-brief",
+      "fileSlug": "2026-12-28-pixtral-large-2502-release-brief",
       "modelName": "Pixtral Large 2502",
       "providerId": "mistral",
       "providerName": "Mistral",
@@ -2299,7 +2299,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 37,
+      "ageDays": 38,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -2361,7 +2361,7 @@ export const modelReleaseDesk = {
       ],
       "benchmarkHighlights": [],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-12-27-pixtral-large-2502-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-28-pixtral-large-2502-release-brief.md",
       "benchmarkCount": 0,
       "storyCount": 0,
       "sourceCount": 0
@@ -2379,7 +2379,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-16",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 38,
+      "ageDays": 39,
       "status": "active",
       "category": "image",
       "fieldStates": {
@@ -2462,7 +2462,7 @@ export const modelReleaseDesk = {
         "date": "2026-11-18",
         "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/"
       },
-      "ageDays": 39,
+      "ageDays": 40,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -2608,7 +2608,7 @@ export const modelReleaseDesk = {
         "date": "2026-11-17",
         "url": "https://openai.com/index/introducing-gpt-6-2-astra-sol/"
       },
-      "ageDays": 40,
+      "ageDays": 41,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -2739,7 +2739,7 @@ export const modelReleaseDesk = {
     },
     {
       "id": "gpt-6.2-astra-pro",
-      "fileSlug": "2026-12-27-gpt-6-2-astra-pro-release-brief",
+      "fileSlug": "2026-12-28-gpt-6-2-astra-pro-release-brief",
       "modelName": "GPT-6.2 Astra Pro",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -2750,7 +2750,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 40,
+      "ageDays": 41,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -2825,7 +2825,7 @@ export const modelReleaseDesk = {
         }
       ],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-12-27-gpt-6-2-astra-pro-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-28-gpt-6-2-astra-pro-release-brief.md",
       "benchmarkCount": 1,
       "storyCount": 0,
       "sourceCount": 0
@@ -2847,7 +2847,7 @@ export const modelReleaseDesk = {
         "date": "2026-11-17",
         "url": "https://openai.com/index/introducing-gpt-6-2-astra-sol/"
       },
-      "ageDays": 40,
+      "ageDays": 41,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -2978,7 +2978,7 @@ export const modelReleaseDesk = {
     },
     {
       "id": "gpt-6.2-sol-pro",
-      "fileSlug": "2026-12-27-gpt-6-2-sol-pro-release-brief",
+      "fileSlug": "2026-12-28-gpt-6-2-sol-pro-release-brief",
       "modelName": "GPT-6.2 Sol Pro",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -2989,7 +2989,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 40,
+      "ageDays": 41,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -3064,7 +3064,7 @@ export const modelReleaseDesk = {
         }
       ],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-12-27-gpt-6-2-sol-pro-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-28-gpt-6-2-sol-pro-release-brief.md",
       "benchmarkCount": 1,
       "storyCount": 0,
       "sourceCount": 0
@@ -3086,7 +3086,7 @@ export const modelReleaseDesk = {
         "date": "2026-11-16",
         "url": "https://data.alibabagroup.com/ecms-files/1532295521/cecc5998-4c9c-4267-9e18-dafbfe2aa10f/%5BPress%20Release%5D%20Alibaba%20Unveils%20Qwen4-Max.pdf"
       },
-      "ageDays": 41,
+      "ageDays": 42,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -3227,7 +3227,7 @@ export const modelReleaseDesk = {
         "date": "2026-11-12",
         "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/"
       },
-      "ageDays": 45,
+      "ageDays": 46,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -3373,7 +3373,7 @@ export const modelReleaseDesk = {
         "date": "2026-11-10",
         "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/"
       },
-      "ageDays": 47,
+      "ageDays": 48,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -3519,7 +3519,7 @@ export const modelReleaseDesk = {
         "date": "2026-11-09",
         "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2"
       },
-      "ageDays": 48,
+      "ageDays": 49,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -3665,7 +3665,7 @@ export const modelReleaseDesk = {
         "date": "2026-11-09",
         "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2"
       },
-      "ageDays": 48,
+      "ageDays": 49,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -3741,7 +3741,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 48,
+      "ageDays": 49,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -3833,7 +3833,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-16",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 48,
+      "ageDays": 49,
       "status": "active",
       "category": "image",
       "fieldStates": {
@@ -3916,7 +3916,7 @@ export const modelReleaseDesk = {
         "date": "2026-11-05",
         "url": "https://blog.google/innovation-and-ai/technology/developers-tools/introducing-gemini-omni-1-2-flash/"
       },
-      "ageDays": 52,
+      "ageDays": 53,
       "status": "active",
       "category": "llm",
       "fieldStates": {
@@ -3984,7 +3984,7 @@ export const modelReleaseDesk = {
     },
     {
       "id": "claude-mythos-5",
-      "fileSlug": "2026-12-27-claude-mythos-5-release-brief",
+      "fileSlug": "2026-12-28-claude-mythos-5-release-brief",
       "modelName": "Claude Mythos 5",
       "providerId": "anthropic",
       "providerName": "Anthropic",
@@ -3995,7 +3995,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 59,
+      "ageDays": 60,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -4057,14 +4057,14 @@ export const modelReleaseDesk = {
       ],
       "benchmarkHighlights": [],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-12-27-claude-mythos-5-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-28-claude-mythos-5-release-brief.md",
       "benchmarkCount": 0,
       "storyCount": 0,
       "sourceCount": 0
     },
     {
       "id": "claude-mythos-5.1",
-      "fileSlug": "2026-12-27-claude-mythos-5-1-release-brief",
+      "fileSlug": "2026-12-28-claude-mythos-5-1-release-brief",
       "modelName": "Claude Mythos 5.1",
       "providerId": "anthropic",
       "providerName": "Anthropic",
@@ -4075,7 +4075,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 59,
+      "ageDays": 60,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -4137,14 +4137,14 @@ export const modelReleaseDesk = {
       ],
       "benchmarkHighlights": [],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-12-27-claude-mythos-5-1-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-28-claude-mythos-5-1-release-brief.md",
       "benchmarkCount": 0,
       "storyCount": 0,
       "sourceCount": 0
     },
     {
       "id": "gpt-5.6-cyber",
-      "fileSlug": "2026-12-27-gpt-5-6-cyber-release-brief",
+      "fileSlug": "2026-12-28-gpt-5-6-cyber-release-brief",
       "modelName": "GPT-5.6 Cyber",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -4155,7 +4155,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 59,
+      "ageDays": 60,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -4217,7 +4217,7 @@ export const modelReleaseDesk = {
       ],
       "benchmarkHighlights": [],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-12-27-gpt-5-6-cyber-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-28-gpt-5-6-cyber-release-brief.md",
       "benchmarkCount": 0,
       "storyCount": 0,
       "sourceCount": 0
@@ -4239,7 +4239,7 @@ export const modelReleaseDesk = {
         "date": "2026-10-26",
         "url": "https://openai.com/index/introducing-gpt-6-1-terra"
       },
-      "ageDays": 62,
+      "ageDays": 63,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -4370,7 +4370,7 @@ export const modelReleaseDesk = {
     },
     {
       "id": "gpt-6.1-terra-pro",
-      "fileSlug": "2026-12-27-gpt-6-1-terra-pro-release-brief",
+      "fileSlug": "2026-12-28-gpt-6-1-terra-pro-release-brief",
       "modelName": "GPT-6.1 Terra Pro",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -4381,7 +4381,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 62,
+      "ageDays": 63,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -4456,14 +4456,14 @@ export const modelReleaseDesk = {
         }
       ],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-12-27-gpt-6-1-terra-pro-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-28-gpt-6-1-terra-pro-release-brief.md",
       "benchmarkCount": 1,
       "storyCount": 0,
       "sourceCount": 0
     },
     {
       "id": "kimi-k3.1-pro",
-      "fileSlug": "2026-12-27-kimi-k3-1-pro-release-brief",
+      "fileSlug": "2026-12-28-kimi-k3-1-pro-release-brief",
       "modelName": "Kimi K3.1 Pro",
       "providerId": "moonshot",
       "providerName": "Moonshot AI",
@@ -4474,7 +4474,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 65,
+      "ageDays": 66,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -4561,7 +4561,7 @@ export const modelReleaseDesk = {
         }
       ],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-12-27-kimi-k3-1-pro-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-28-kimi-k3-1-pro-release-brief.md",
       "benchmarkCount": 2,
       "storyCount": 0,
       "sourceCount": 0
@@ -4584,7 +4584,7 @@ export const modelReleaseDesk = {
         "url": "https://www.minimax.io/blog/minimax-m31f",
         "modelName": "MiniMax M3.1 Flash"
       },
-      "ageDays": 69,
+      "ageDays": 70,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -4655,7 +4655,7 @@ export const modelReleaseDesk = {
     },
     {
       "id": "deepseek-v4.1-flash-1017",
-      "fileSlug": "2026-12-27-deepseek-v4-1-flash-1017-release-brief",
+      "fileSlug": "2026-12-28-deepseek-v4-1-flash-1017-release-brief",
       "modelName": "DeepSeek V4.1 Flash 1017",
       "providerId": "deepseek",
       "providerName": "DeepSeek",
@@ -4666,7 +4666,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 71,
+      "ageDays": 72,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -4789,7 +4789,7 @@ export const modelReleaseDesk = {
         }
       ],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-12-27-deepseek-v4-1-flash-1017-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-28-deepseek-v4-1-flash-1017-release-brief.md",
       "benchmarkCount": 5,
       "storyCount": 0,
       "sourceCount": 0
@@ -4807,7 +4807,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-16",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 73,
+      "ageDays": 74,
       "status": "active",
       "category": "video",
       "fieldStates": {
@@ -4886,7 +4886,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 73,
+      "ageDays": 74,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -4981,7 +4981,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 73,
+      "ageDays": 74,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -5063,7 +5063,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 76,
+      "ageDays": 77,
       "status": "active",
       "category": "llm",
       "fieldStates": {
@@ -5156,7 +5156,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 81,
+      "ageDays": 82,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -5302,7 +5302,7 @@ export const modelReleaseDesk = {
         "date": "2026-09-29",
         "url": "https://openai.com/index/introducing-gpt-6-1-sol"
       },
-      "ageDays": 89,
+      "ageDays": 90,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -5428,7 +5428,7 @@ export const modelReleaseDesk = {
     },
     {
       "id": "gpt-6.1-sol-pro",
-      "fileSlug": "2026-12-27-gpt-6-1-sol-pro-release-brief",
+      "fileSlug": "2026-12-28-gpt-6-1-sol-pro-release-brief",
       "modelName": "GPT-6.1 Sol Pro",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -5439,7 +5439,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 89,
+      "ageDays": 90,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -5514,7 +5514,7 @@ export const modelReleaseDesk = {
         }
       ],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-12-27-gpt-6-1-sol-pro-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-28-gpt-6-1-sol-pro-release-brief.md",
       "benchmarkCount": 1,
       "storyCount": 0,
       "sourceCount": 0
@@ -5532,7 +5532,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 90,
+      "ageDays": 91,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -5663,7 +5663,7 @@ export const modelReleaseDesk = {
     },
     {
       "id": "glm-5.3-prime",
-      "fileSlug": "2026-12-27-glm-5-3-prime-release-brief",
+      "fileSlug": "2026-12-28-glm-5-3-prime-release-brief",
       "modelName": "GLM 5.3 Prime",
       "providerId": "zhipu",
       "providerName": "Zhipu AI",
@@ -5674,7 +5674,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 95,
+      "ageDays": 96,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -5736,14 +5736,14 @@ export const modelReleaseDesk = {
       ],
       "benchmarkHighlights": [],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-12-27-glm-5-3-prime-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-28-glm-5-3-prime-release-brief.md",
       "benchmarkCount": 0,
       "storyCount": 0,
       "sourceCount": 0
     },
     {
       "id": "qwen3.8-max-prime",
-      "fileSlug": "2026-12-27-qwen3-8-max-prime-release-brief",
+      "fileSlug": "2026-12-28-qwen3-8-max-prime-release-brief",
       "modelName": "Qwen3.8 Max Prime",
       "providerId": "alibaba",
       "providerName": "Alibaba",
@@ -5754,7 +5754,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 95,
+      "ageDays": 96,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -5816,7 +5816,7 @@ export const modelReleaseDesk = {
       ],
       "benchmarkHighlights": [],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-12-27-qwen3-8-max-prime-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-28-qwen3-8-max-prime-release-brief.md",
       "benchmarkCount": 0,
       "storyCount": 0,
       "sourceCount": 0
@@ -5834,7 +5834,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 96,
+      "ageDays": 97,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -5976,7 +5976,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 96,
+      "ageDays": 97,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -6107,7 +6107,7 @@ export const modelReleaseDesk = {
     },
     {
       "id": "gpt-6-luna-pro",
-      "fileSlug": "2026-12-27-gpt-6-luna-pro-release-brief",
+      "fileSlug": "2026-12-28-gpt-6-luna-pro-release-brief",
       "modelName": "GPT-6 Luna Pro",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -6118,7 +6118,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 96,
+      "ageDays": 97,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -6180,14 +6180,14 @@ export const modelReleaseDesk = {
       ],
       "benchmarkHighlights": [],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-12-27-gpt-6-luna-pro-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-28-gpt-6-luna-pro-release-brief.md",
       "benchmarkCount": 0,
       "storyCount": 0,
       "sourceCount": 0
     },
     {
       "id": "gpt-6-sol",
-      "fileSlug": "2026-12-27-gpt-6-sol-release-brief",
+      "fileSlug": "2026-12-28-gpt-6-sol-release-brief",
       "modelName": "GPT-6 Sol",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -6198,7 +6198,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 96,
+      "ageDays": 97,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -6321,14 +6321,14 @@ export const modelReleaseDesk = {
         }
       ],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-12-27-gpt-6-sol-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-28-gpt-6-sol-release-brief.md",
       "benchmarkCount": 5,
       "storyCount": 0,
       "sourceCount": 0
     },
     {
       "id": "gpt-6-sol-pro",
-      "fileSlug": "2026-12-27-gpt-6-sol-pro-release-brief",
+      "fileSlug": "2026-12-28-gpt-6-sol-pro-release-brief",
       "modelName": "GPT-6 Sol Pro",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -6339,7 +6339,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 96,
+      "ageDays": 97,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -6401,7 +6401,7 @@ export const modelReleaseDesk = {
       ],
       "benchmarkHighlights": [],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-12-27-gpt-6-sol-pro-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-28-gpt-6-sol-pro-release-brief.md",
       "benchmarkCount": 0,
       "storyCount": 0,
       "sourceCount": 0
@@ -6419,7 +6419,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 97,
+      "ageDays": 98,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -6550,7 +6550,7 @@ export const modelReleaseDesk = {
     },
     {
       "id": "deepseek-v4.1-flash",
-      "fileSlug": "2026-12-27-deepseek-v4-1-flash-release-brief",
+      "fileSlug": "2026-12-28-deepseek-v4-1-flash-release-brief",
       "modelName": "DeepSeek V4.1 Flash",
       "providerId": "deepseek",
       "providerName": "DeepSeek",
@@ -6561,7 +6561,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 108,
+      "ageDays": 109,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -6684,7 +6684,7 @@ export const modelReleaseDesk = {
         }
       ],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-12-27-deepseek-v4-1-flash-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-28-deepseek-v4-1-flash-release-brief.md",
       "benchmarkCount": 5,
       "storyCount": 0,
       "sourceCount": 0
@@ -6702,7 +6702,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 114,
+      "ageDays": 115,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -6828,7 +6828,7 @@ export const modelReleaseDesk = {
     },
     {
       "id": "gpt-6-astra-pro",
-      "fileSlug": "2026-12-27-gpt-6-astra-pro-release-brief",
+      "fileSlug": "2026-12-28-gpt-6-astra-pro-release-brief",
       "modelName": "GPT-6 Astra Pro",
       "providerId": "openai",
       "providerName": "OpenAI",
@@ -6839,7 +6839,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 114,
+      "ageDays": 115,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -6914,14 +6914,14 @@ export const modelReleaseDesk = {
         }
       ],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-12-27-gpt-6-astra-pro-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-28-gpt-6-astra-pro-release-brief.md",
       "benchmarkCount": 1,
       "storyCount": 0,
       "sourceCount": 0
     },
     {
       "id": "gemini-3.8-flash",
-      "fileSlug": "2026-12-27-gemini-3-8-flash-release-brief",
+      "fileSlug": "2026-12-28-gemini-3-8-flash-release-brief",
       "modelName": "Gemini 3.8 Flash",
       "providerId": "google",
       "providerName": "Google",
@@ -6932,7 +6932,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 116,
+      "ageDays": 117,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -7055,7 +7055,7 @@ export const modelReleaseDesk = {
         }
       ],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-12-27-gemini-3-8-flash-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-28-gemini-3-8-flash-release-brief.md",
       "benchmarkCount": 5,
       "storyCount": 0,
       "sourceCount": 0
@@ -7073,7 +7073,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 116,
+      "ageDays": 117,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -7206,7 +7206,7 @@ export const modelReleaseDesk = {
         "url": "https://docs.qwencloud.com/changelog/models#september-2-2026",
         "modelName": "qwen3.8-max-0902"
       },
-      "ageDays": 116,
+      "ageDays": 117,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -7332,7 +7332,7 @@ export const modelReleaseDesk = {
     },
     {
       "id": "claude-fable-5.1",
-      "fileSlug": "2026-12-27-claude-fable-5-1-release-brief",
+      "fileSlug": "2026-12-28-claude-fable-5-1-release-brief",
       "modelName": "Claude Fable 5.1",
       "providerId": "anthropic",
       "providerName": "Anthropic",
@@ -7343,7 +7343,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 117,
+      "ageDays": 118,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -7466,7 +7466,7 @@ export const modelReleaseDesk = {
         }
       ],
       "relatedStories": [],
-      "draftPath": "editorial/release-drafts/2026-12-27-claude-fable-5-1-release-brief.md",
+      "draftPath": "editorial/release-drafts/2026-12-28-claude-fable-5-1-release-brief.md",
       "benchmarkCount": 5,
       "storyCount": 0,
       "sourceCount": 0
@@ -7484,7 +7484,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 156,
+      "ageDays": 157,
       "status": "active",
       "category": "llm",
       "fieldStates": {
@@ -7618,7 +7618,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 159,
+      "ageDays": 160,
       "status": "active",
       "category": "llm",
       "fieldStates": {
@@ -7752,7 +7752,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 171,
+      "ageDays": 172,
       "status": "active",
       "category": "llm",
       "fieldStates": {
@@ -7886,7 +7886,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 180,
+      "ageDays": 181,
       "status": "active",
       "category": "llm",
       "fieldStates": {
@@ -8020,7 +8020,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 201,
+      "ageDays": 202,
       "status": "active",
       "category": "llm",
       "fieldStates": {
@@ -8154,7 +8154,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 264,
+      "ageDays": 265,
       "status": "preview",
       "category": "llm",
       "fieldStates": {
@@ -8229,7 +8229,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 269,
+      "ageDays": 270,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -8305,7 +8305,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 269,
+      "ageDays": 270,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -8427,7 +8427,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 271,
+      "ageDays": 272,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -8500,7 +8500,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 274,
+      "ageDays": 275,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -8603,7 +8603,7 @@ export const modelReleaseDesk = {
         "url": "https://www.minimax.io/news/minimax-m27-en",
         "modelName": "MiniMax M2.7"
       },
-      "ageDays": 284,
+      "ageDays": 285,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -8676,7 +8676,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 287,
+      "ageDays": 288,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -8753,7 +8753,7 @@ export const modelReleaseDesk = {
         "date": "2026-03-05",
         "url": "https://openai.com/index/introducing-gpt-5-4"
       },
-      "ageDays": 297,
+      "ageDays": 298,
       "status": "active",
       "category": "llm",
       "fieldStates": {
@@ -8887,7 +8887,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 311,
+      "ageDays": 312,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -8973,7 +8973,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 313,
+      "ageDays": 314,
       "status": "active",
       "category": "llm",
       "fieldStates": {
@@ -9100,7 +9100,7 @@ export const modelReleaseDesk = {
         "url": "https://docs.z.ai/release-notes/new-released#2026-02-12",
         "modelName": "GLM-5"
       },
-      "ageDays": 318,
+      "ageDays": 319,
       "status": "tracking",
       "category": "llm",
       "fieldStates": {
@@ -9198,7 +9198,7 @@ export const modelReleaseDesk = {
       "firstSeen": "2026-12-05",
       "officialSourceDate": null,
       "officialEvidence": null,
-      "ageDays": 325,
+      "ageDays": 326,
       "status": "active",
       "category": "llm",
       "fieldStates": {
