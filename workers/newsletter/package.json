@@ -5,7 +5,8 @@
   "description": "AI Resource Hub daily edition sign-up and send Worker. Local only until Kol approves accounts and deploy.",
   "scripts": {
     "build": "esbuild src/index.ts --bundle --format=esm --platform=browser --conditions=workerd,worker,browser --target=es2022 --outfile=dist/worker.js",
-    "test": "npm run build && esbuild test/recovery-entry.ts --bundle --format=esm --platform=browser --conditions=workerd,worker,browser --target=es2022 --outfile=dist/recovery-test.js && node --test test/worker.test.mjs test/recovery.test.mjs"
+    "check:email": "python3 -B -m unittest src/test_email_logo_acceptance_check.py && python3 -B src/email_logo_acceptance_check.py --template src/email.ts",
+    "test": "npm run build && esbuild test/recovery-entry.ts --bundle --format=esm --platform=browser --conditions=workerd,worker,browser --target=es2022 --outfile=dist/recovery-test.js && node --test test/worker.test.mjs test/recovery.test.mjs && npm run check:email"
   },
   "dependencies": {
     "@neondatabase/serverless": "1.2.0"

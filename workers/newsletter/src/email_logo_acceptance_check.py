@@ -8,11 +8,19 @@ sending email or calling live APIs:
 - Extracts visible text via HTMLParser, ignoring <head>, <title>, <style>, <script>,
   <noscript>, <template>, <svg>, <iframe>, HTML comments, hidden / aria-hidden="true",
   and inline CSS hiding (display:none, visibility:hidden/collapse, opacity:0, font-size:0).
-- Verifies a visible logo-email.png <img> and live visible branding text accompany each
-  other so blocked images or broken URLs still display understandable branding.
+- Verifies a visible logo-email.png <img> uses an absolute HTTPS URL on the expected
+  host and path (default https://theairesourcehub.com/logo-email.png), with no query,
+  fragment, credentials, explicit port, or backslash, and that live visible branding text
+  accompanies it so blocked images or broken URLs still display understandable branding.
 - Checks multiple colour pairs and parses inline-styled HTML / TypeScript template files
   (such as workers/newsletter/src/email.ts) against the resolved background colour.
-- Validates PNG signature, IHDR length, and non-zero width/height bytes offline.
+- Validates PNG signature, IHDR length, and non-zero width/height bytes offline (via
+  inspect_png_header or CLI --png-file).
+
+Known limits:
+- TypeScript extraction scans backtick template literals rather than a full TS AST.
+- Only inline styles are inspected; <style> blocks, dark-mode overrides, and actual
+  email client rendering are not verified by this offline checker.
 """
 
 from __future__ import annotations
@@ -25,9 +33,12 @@ import sys
 from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple, Union
+from urllib.parse import urlsplit
 
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 DEFAULT_MIN_RATIO = 4.5
+DEFAULT_EXPECTED_LOGO_HOST = "theairesourcehub.com"
+DEFAULT_EXPECTED_LOGO_PATH = "/logo-email.png"
 
 _VOID_TAGS = frozenset({
     "area", "base", "br", "col", "embed", "hr", "img",
@@ -38,7 +49,6 @@ _SKIP_TEXT_TAGS = frozenset({
 })
 _HEX_TOKEN_RE = re.compile(r"#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b")
 _CSS_COMMENT_RE = re.compile(r"/\*.*?\*/", re.DOTALL)
-_LOGO_SRC_RE = re.compile(r"(?:^|/)logo-email\.png(?:[?#].*)?$", re.IGNORECASE)
 _STRICT_ZERO_RE = re.compile(r"^0+(?:\.0+)?(?:%|px|pt|em|rem|ex|ch|cm|mm|in|pc)?$", re.IGNORECASE)
 _TS_BLOCK_COMMENT_RE = re.compile(r"/\*.*?\*/", re.DOTALL)
 _TS_LINE_COMMENT_RE = re.compile(r"(^|[^\:])//[^\n]*")
@@ -92,6 +102,50 @@ def inspect_png_header(data: bytes) -> Dict[str, object]:
     if width == 0 or height == 0:
         return {"valid": False, "reason": "zero_dimensions"}
     return {"valid": True, "width": width, "height": height}
+
+
+def is_valid_logo_url(
+    src: str,
+    *,
+    expected_host: str = DEFAULT_EXPECTED_LOGO_HOST,
+    expected_path: str = DEFAULT_EXPECTED_LOGO_PATH,
+) -> bool:
+    """Return True only for an exact absolute HTTPS URL on the expected host and path."""
+    if not isinstance(src, str) or not src:
+        return False
+    if "\\" in src or "?" in src or "#" in src:
+        return False
+    if any(ch.isspace() or ord(ch) < 32 for ch in src):
+        return False
+    try:
+        parsed = urlsplit(src)
+        _ = parsed.port
+    except ValueError:
+        return False
+    if parsed.scheme.lower() != "https":
+        return False
+    if parsed.username is not None or parsed.password is not None:
+        return False
+    if "@" in parsed.netloc or ":" in parsed.netloc:
+        return False
+    expected_h = expected_host.strip().lower()
+    if not expected_h or not expected_path:
+        return False
+    if (parsed.hostname or "").lower() != expected_h:
+        return False
+    if parsed.netloc.lower() != expected_h:
+        return False
+    if parsed.path != expected_path:
+        return False
+    return True
+
+
+def _is_logo_candidate_src(src: str, expected_path: str) -> bool:
+    low = src.lower()
+    if "logo-email.png" in low:
+        return True
+    basename = expected_path.rsplit("/", 1)[-1].lower()
+    return bool(basename) and basename in low
 
 
 def _parse_style(style_value: Optional[str]) -> Dict[str, str]:
@@ -160,13 +214,23 @@ def _extract_bg_hex(props: Dict[str, str]) -> Optional[str]:
 
 
 class _EmailHtmlInspector(HTMLParser):
-    def __init__(self, default_bg: Optional[str] = None) -> None:
+    def __init__(
+        self,
+        default_bg: Optional[str] = None,
+        *,
+        expected_host: str = DEFAULT_EXPECTED_LOGO_HOST,
+        expected_path: str = DEFAULT_EXPECTED_LOGO_PATH,
+    ) -> None:
         super().__init__(convert_charrefs=True)
         # Stack entries: (tag, inherited_hidden, effective_bg)
         self._stack: List[Tuple[str, bool, Optional[str]]] = []
         self._default_bg = normalise_hex(default_bg) if default_bg else None
+        self._expected_host = expected_host
+        self._expected_path = expected_path
         self.visible_chunks: List[str] = []
         self.has_visible_logo_img = False
+        self.logo_srcs: List[str] = []
+        self.invalid_logo_srcs: List[str] = []
         self.body_bg: Optional[str] = None
         self.has_color_scheme_meta = False
         self.colour_occurrences: List[Dict[str, Optional[str]]] = []
@@ -196,8 +260,15 @@ class _EmailHtmlInspector(HTMLParser):
 
         if tag_l == "img" and not hidden:
             src = (attr_map.get("src") or "").strip()
-            if src and _LOGO_SRC_RE.search(src):
+            if src and is_valid_logo_url(
+                src, expected_host=self._expected_host, expected_path=self._expected_path
+            ):
                 self.has_visible_logo_img = True
+                if src not in self.logo_srcs:
+                    self.logo_srcs.append(src)
+            elif src and _is_logo_candidate_src(src, self._expected_path):
+                if src not in self.invalid_logo_srcs:
+                    self.invalid_logo_srcs.append(src)
 
         if not hidden and "color" in props:
             fg = _extract_hex_from_value(props["color"])
@@ -315,6 +386,8 @@ def check_email_logo_html(
     *,
     min_ratio: float = DEFAULT_MIN_RATIO,
     extra_pairs: Optional[Sequence[PairInput]] = None,
+    expected_host: str = DEFAULT_EXPECTED_LOGO_HOST,
+    expected_path: str = DEFAULT_EXPECTED_LOGO_PATH,
 ) -> Dict[str, object]:
     issues: List[str] = []
     raw_ratio = contrast_ratio(fg_hex, bg_hex)
@@ -330,11 +403,15 @@ def check_email_logo_html(
                 f"PAIR_CONTRAST_BELOW_AA_NORMAL:{fail['label']}:{fail['fg']}_on_{fail['bg']}:{fail['ratio_exact']:.4f}"
             )
 
-    inspector = _EmailHtmlInspector(default_bg=bg_hex)
+    inspector = _EmailHtmlInspector(
+        default_bg=bg_hex, expected_host=expected_host, expected_path=expected_path
+    )
     inspector.feed(html)
     inspector.close()
 
     has_img = inspector.has_visible_logo_img
+    for bad_src in inspector.invalid_logo_srcs:
+        issues.append(f"INVALID_EMAIL_LOGO_URL:{bad_src}")
     if not has_img:
         issues.append("MISSING_EMAIL_LOGO_IMG")
 
@@ -349,6 +426,7 @@ def check_email_logo_html(
         "contrast_ratio": rounded_ratio,
         "contrast_ratio_exact": round(raw_ratio, 6),
         "has_logo_img": has_img,
+        "logo_srcs": list(inspector.logo_srcs),
         "has_live_brand_text": has_brand,
         "issues": issues,
     }
@@ -413,6 +491,8 @@ def check_email_template_file(
     *,
     expected_brand_text: str = "The AI Resource Hub",
     min_ratio: float = DEFAULT_MIN_RATIO,
+    expected_host: str = DEFAULT_EXPECTED_LOGO_HOST,
+    expected_path: str = DEFAULT_EXPECTED_LOGO_PATH,
 ) -> Dict[str, Any]:
     template_path = Path(path)
     source = template_path.read_text(encoding="utf-8")
@@ -437,17 +517,27 @@ def check_email_template_file(
         issues.append("MISSING_BODY_BACKGROUND")
 
     has_logo_img = False
+    logo_srcs: List[str] = []
+    invalid_logo_srcs: List[str] = []
     has_brand_text = False
     expected_norm = re.sub(r"\s+", " ", expected_brand_text).strip()
     merged_pairs: Dict[Tuple[str, str], Dict[str, Any]] = {}
     unresolved_pairs = 0
 
     for frag in fragments:
-        insp = _EmailHtmlInspector(default_bg=body_bg)
+        insp = _EmailHtmlInspector(
+            default_bg=body_bg, expected_host=expected_host, expected_path=expected_path
+        )
         insp.feed(frag)
         insp.close()
         if insp.has_visible_logo_img:
             has_logo_img = True
+        for good_src in insp.logo_srcs:
+            if good_src not in logo_srcs:
+                logo_srcs.append(good_src)
+        for bad_src in insp.invalid_logo_srcs:
+            if bad_src not in invalid_logo_srcs:
+                invalid_logo_srcs.append(bad_src)
         vis = re.sub(r"\s+", " ", "".join(insp.visible_chunks)).strip()
         if expected_norm and expected_norm in vis:
             has_brand_text = True
@@ -466,6 +556,8 @@ def check_email_template_file(
             if tag and tag not in merged_pairs[key]["tags"]:
                 merged_pairs[key]["tags"].append(tag)
 
+    for bad_src in invalid_logo_srcs:
+        issues.append(f"INVALID_EMAIL_LOGO_URL:{bad_src}")
     if not has_logo_img:
         issues.append("MISSING_EMAIL_LOGO_IMG")
     if not has_brand_text:
@@ -492,6 +584,7 @@ def check_email_template_file(
         "template": str(template_path.name),
         "body_background": body_bg,
         "has_logo_img": has_logo_img,
+        "logo_srcs": logo_srcs,
         "has_live_brand_text": has_brand_text,
         "has_color_scheme_meta": has_color_scheme_meta,
         "min_ratio": min_ratio,
@@ -508,6 +601,9 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     parser.add_argument("--brand", default="The AI Resource Hub", help="Expected live visible brand text.")
     parser.add_argument("--fg", help="Foreground hex colour (required with --html).")
     parser.add_argument("--bg", help="Background hex colour (required with --html).")
+    parser.add_argument("--expected-host", default=DEFAULT_EXPECTED_LOGO_HOST, help="Expected HTTPS hostname for the logo URL.")
+    parser.add_argument("--expected-path", default=DEFAULT_EXPECTED_LOGO_PATH, help="Expected path for the logo URL.")
+    parser.add_argument("--png-file", type=Path, help="Optional local PNG asset to validate with inspect_png_header.")
     parser.add_argument("--min-ratio", type=float, default=DEFAULT_MIN_RATIO, help="Minimum WCAG contrast ratio.")
     parser.add_argument("--json", action="store_true", help="Emit JSON output.")
     args = parser.parse_args(argv)
@@ -515,15 +611,31 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     try:
         if args.template is not None:
             result = check_email_template_file(
-                args.template, expected_brand_text=args.brand, min_ratio=args.min_ratio
+                args.template,
+                expected_brand_text=args.brand,
+                min_ratio=args.min_ratio,
+                expected_host=args.expected_host,
+                expected_path=args.expected_path,
             )
         else:
             if not args.fg or not args.bg:
                 parser.error("--fg and --bg are required with --html")
             html_text = args.html.read_text(encoding="utf-8")
             result = check_email_logo_html(
-                html_text, args.brand, args.fg, args.bg, min_ratio=args.min_ratio
+                html_text,
+                args.brand,
+                args.fg,
+                args.bg,
+                min_ratio=args.min_ratio,
+                expected_host=args.expected_host,
+                expected_path=args.expected_path,
             )
+        if args.png_file is not None:
+            png_info = inspect_png_header(args.png_file.read_bytes())
+            result["png"] = png_info
+            if not png_info["valid"]:
+                result["issues"].append(f"INVALID_PNG:{png_info['reason']}")
+                result["ok"] = False
     except (OSError, ValueError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 2

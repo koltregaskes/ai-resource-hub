@@ -11,6 +11,7 @@ if str(_SRC_DIR) not in sys.path:
     sys.path.insert(0, str(_SRC_DIR))
 
 from email_logo_acceptance_check import (  # noqa: E402
+    DEFAULT_EXPECTED_LOGO_HOST,
     PNG_SIGNATURE,
     check_colour_pairs,
     check_email_logo_html,
@@ -19,6 +20,7 @@ from email_logo_acceptance_check import (  # noqa: E402
     extract_html_colour_pairs,
     extract_visible_text,
     inspect_png_header,
+    is_valid_logo_url,
 )
 
 EMAIL_TEMPLATE = _SRC_DIR / "email.ts"
@@ -211,6 +213,106 @@ class EmailLogoAcceptanceTests(unittest.TestCase):
     def test_known_wcag_black_white(self):
         self.assertAlmostEqual(contrast_ratio("#000000", "#FFFFFF"), 21.0, places=2)
 
+
+    def test_logo_url_requires_https_and_expected_host_and_path(self):
+        self.assertEqual(DEFAULT_EXPECTED_LOGO_HOST, "theairesourcehub.com")
+        self.assertTrue(is_valid_logo_url("https://theairesourcehub.com/logo-email.png"))
+        self.assertTrue(is_valid_logo_url("HTTPS://THEAIRESOURCEHUB.COM/logo-email.png"))
+        self.assertTrue(is_valid_logo_url("https://cdn.example.org/logo-email.png", expected_host="cdn.example.org"))
+
+        bad_urls = [
+            "/logo-email.png",
+            "logo-email.png",
+            "./logo-email.png",
+            "//theairesourcehub.com/logo-email.png",
+            "http://theairesourcehub.com/logo-email.png",
+            "https://example.invalid/logo-email.png",
+            "https://evil-theairesourcehub.com/logo-email.png",
+            "https://theairesourcehub.com.evil.com/logo-email.png",
+            "https://theairesourcehub.com@evil.example/logo-email.png",
+            "https://user:pass@theairesourcehub.com/logo-email.png",
+            "https://theairesourcehub.com:8443/logo-email.png",
+            "https://theairesourcehub.com:99999/logo-email.png",
+            "https://theairesourcehub.com/static/logo-email.png",
+            "https://theairesourcehub.com/logo-email.png?v=1",
+            "https://theairesourcehub.com/logo-email.png#top",
+            "https://theairesourcehub.com\\@evil.example/logo-email.png",
+            "https://theairesourcehub.com/logo-email.png.svg",
+            "data:image/png;base64,iVBORw0KGgo=",
+            "",
+        ]
+        for bad in bad_urls:
+            with self.subTest(bad=bad):
+                self.assertFalse(is_valid_logo_url(bad))
+                html = f'<img src="{bad}" width="36" height="36" alt=""><span>The AI Resource Hub</span>'
+                res = check_email_logo_html(html, "The AI Resource Hub", "#111827", "#FFFFFF")
+                self.assertFalse(res["ok"])
+                self.assertFalse(res["has_logo_img"])
+                self.assertIn("MISSING_EMAIL_LOGO_IMG", res["issues"])
+                if "logo-email.png" in bad.lower():
+                    self.assertTrue(
+                        any(i.startswith("INVALID_EMAIL_LOGO_URL:") for i in res["issues"]),
+                        f"expected INVALID_EMAIL_LOGO_URL for {bad}, got {res['issues']}",
+                    )
+
+    def test_template_rejects_relative_or_wrong_host_logo_url(self):
+        source = EMAIL_TEMPLATE.read_text(encoding="utf-8")
+        for replacement in ("/logo-email.png", "https://example.invalid/logo-email.png"):
+            with self.subTest(replacement=replacement), tempfile.TemporaryDirectory() as td:
+                bad = Path(td) / "email.ts"
+                bad.write_text(source.replace("https://theairesourcehub.com/logo-email.png", replacement), encoding="utf-8")
+                report = check_email_template_file(bad)
+                self.assertFalse(report["ok"])
+                self.assertFalse(report["has_logo_img"])
+                self.assertIn("MISSING_EMAIL_LOGO_IMG", report["issues"])
+                self.assertIn(f"INVALID_EMAIL_LOGO_URL:{replacement}", report["issues"])
+
+    def test_alt_text_alone_does_not_satisfy_live_brand_text(self):
+        res = check_email_logo_html(
+            '<img src="https://theairesourcehub.com/logo-email.png" width="36" height="36" alt="The AI Resource Hub">',
+            "The AI Resource Hub",
+            "#111827",
+            "#FFFFFF",
+        )
+        self.assertFalse(res["ok"])
+        self.assertTrue(res["has_logo_img"])
+        self.assertFalse(res["has_live_brand_text"])
+        self.assertIn("MISSING_LIVE_BRAND_TEXT", res["issues"])
+
+    def test_cli_png_file_and_expected_host_flags(self):
+        script = _SRC_DIR / "email_logo_acceptance_check.py"
+        ihdr = struct.pack(">I", 13) + b"IHDR" + struct.pack(">II", 192, 192) + b"\x08\x06\x00\x00\x00"
+        with tempfile.TemporaryDirectory() as td:
+            good_png = Path(td) / "good.png"
+            good_png.write_bytes(PNG_SIGNATURE + ihdr)
+            bad_png = Path(td) / "bad.png"
+            bad_png.write_bytes(b"not-a-png")
+            ok_proc = subprocess.run(
+                [sys.executable, str(script), "--template", str(EMAIL_TEMPLATE), "--png-file", str(good_png), "--json"],
+                capture_output=True, text=True,
+            )
+            self.assertEqual(ok_proc.returncode, 0, ok_proc.stderr)
+            payload = json.loads(ok_proc.stdout)
+            self.assertEqual(payload["logo_srcs"], ["https://theairesourcehub.com/logo-email.png"])
+            self.assertEqual(payload["png"], {"valid": True, "width": 192, "height": 192})
+
+            bad_png_proc = subprocess.run(
+                [sys.executable, str(script), "--template", str(EMAIL_TEMPLATE), "--png-file", str(bad_png)],
+                capture_output=True, text=True,
+            )
+            self.assertEqual(bad_png_proc.returncode, 1)
+
+            wrong_host_proc = subprocess.run(
+                [sys.executable, str(script), "--template", str(EMAIL_TEMPLATE), "--expected-host", "other.example"],
+                capture_output=True, text=True,
+            )
+            self.assertEqual(wrong_host_proc.returncode, 1)
+
+            missing_png_proc = subprocess.run(
+                [sys.executable, str(script), "--template", str(EMAIL_TEMPLATE), "--png-file", str(Path(td) / "nope.png")],
+                capture_output=True, text=True,
+            )
+            self.assertEqual(missing_png_proc.returncode, 2)
 
 if __name__ == "__main__":
     unittest.main()
