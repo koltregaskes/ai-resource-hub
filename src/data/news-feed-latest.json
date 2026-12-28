@@ -1,9 +1,19 @@
 {
   "site": "AI Resource Hub",
-  "generated": "2026-12-28T21:00:23.553Z",
+  "generated": "2026-12-28T22:05:54.600Z",
   "provenance": "automated-rss-fallback",
   "article_count": 10,
   "articles": [
+    {
+      "title": "Can a word-guessing game keep AI under control?",
+      "url": "https://techcrunch.com/2026/12/28/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/",
+      "source": "TechCrunch AI",
+      "summary": "Perplexity offers a way to accurately measure the capabilities of frontier AI models — but it's not as simple as it sounds.",
+      "category": "ai_tools",
+      "tags": [],
+      "importance": 0.5,
+      "date": "2026-12-28T21:27:00.000Z"
+    },
     {
       "title": "When OpenAI ships your roadmap: 5 lessons for AI founders in 2027",
       "url": "https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027/",
@@ -63,16 +73,6 @@
       "tags": [],
       "importance": 0.5,
       "date": "2026-12-28T12:00:00.000Z"
-    },
-    {
-      "title": "Can a word-guessing game keep AI under control?",
-      "url": "https://techcrunch.com/2026/12/28/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/",
-      "source": "TechCrunch AI",
-      "summary": "Perplexity offers a way to accurately measure the capabilities of frontier AI models — but it's not as simple as it sounds.",
-      "category": "ai_tools",
-      "tags": [],
-      "importance": 0.5,
-      "date": "2026-12-28T08:55:00.000Z"
     },
     {
       "title": "North Korean crypto hacks are reportedly powered by AI and social engineering",
