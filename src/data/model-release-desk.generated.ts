@@ -1,5 +1,5 @@
 export const modelReleaseDesk = {
-  "generatedAt": "2026-12-28T16:01:18.804Z",
+  "generatedAt": "2026-12-28T16:41:33.112Z",
   "releaseWindowDays": 120,
   "relatedStoryWindowDays": 30,
   "newestVerifiedRelease": "2026-12-11",
@@ -205,6 +205,11 @@ export const modelReleaseDesk = {
     ],
     "google": [
       {
+        "title": "6 ways to stick to your 2027 resolutions with Search",
+        "date": "2026-12-28",
+        "url": "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/"
+      },
+      {
         "title": "Dedicated cryptanalysis safeguards for Gemini",
         "date": "2026-12-27",
         "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/"
@@ -258,11 +263,6 @@ export const modelReleaseDesk = {
         "title": "How Gemini 4 is helping scientists accelerate their research",
         "date": "2026-12-15",
         "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/"
-      },
-      {
-        "title": "A more helpful creative agent in Google Flow",
-        "date": "2026-12-15",
-        "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/"
       }
     ],
     "minimax": [
