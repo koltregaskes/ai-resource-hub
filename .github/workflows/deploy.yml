@@ -78,6 +78,13 @@ jobs:
         if: inputs.skip_gate
         run: echo "::warning title=Release gate::Skipped by ${{ github.actor }} for this run"
 
+      - name: Plan IndexNow and WebSub pings
+        id: seo_plan
+        # Pings are best effort: a planning failure must never block the deploy.
+        # If planning fails, this run sends nothing and any IndexNow backlog is lost.
+        continue-on-error: true
+        run: node scripts/seo-ping.mjs plan --dist dist
+
       # Stale data warns here: holding the deploy would keep even older data live.
       - name: Gate the Pages artifact
         if: ${{ !inputs.skip_gate }}
@@ -98,13 +105,6 @@ jobs:
           path: release-gate-report.json
           if-no-files-found: ignore
           overwrite: true
-
-      - name: Plan IndexNow and WebSub pings
-        id: seo_plan
-        # Pings are best effort: a planning failure must never block the deploy.
-        # If planning fails, this run sends nothing and any IndexNow backlog is lost.
-        continue-on-error: true
-        run: node scripts/seo-ping.mjs plan --dist dist
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
