@@ -1,32 +1,32 @@
 {
-  "generatedAt": "2026-12-28T01:59:39.949Z",
-  "newestMeasuredAt": "2026-12-28T01:00:06.000Z",
+  "generatedAt": "2026-12-28T02:58:38.562Z",
+  "newestMeasuredAt": "2026-12-28T02:00:07.000Z",
   "status": "live",
   "source": "llm-bench (OpenRouter)",
   "rows": [
     {
       "modelId": "claude-haiku-5.5",
       "modelName": "Claude Haiku 5.5",
-      "speed": 415.0353383435122,
-      "ttft": 633,
-      "sourceUrl": "https://github.com/Jwrede/llm-bench-data/blob/main/data/2026-12/2026-12-28.jsonl#L20",
-      "measuredAt": "2026-12-28T01:00:00.000Z"
+      "speed": 171.30092776582478,
+      "ttft": 725,
+      "sourceUrl": "https://github.com/Jwrede/llm-bench-data/blob/main/data/2026-12/2026-12-28.jsonl#L35",
+      "measuredAt": "2026-12-28T02:00:00.000Z"
     },
     {
       "modelId": "claude-opus-5.5",
       "modelName": "Claude Opus 5.5",
-      "speed": 57.8283255538608,
-      "ttft": 1270,
-      "sourceUrl": "https://github.com/Jwrede/llm-bench-data/blob/main/data/2026-12/2026-12-28.jsonl#L19",
-      "measuredAt": "2026-12-28T01:00:01.000Z"
+      "speed": 53.85423570988049,
+      "ttft": 1374,
+      "sourceUrl": "https://github.com/Jwrede/llm-bench-data/blob/main/data/2026-12/2026-12-28.jsonl#L34",
+      "measuredAt": "2026-12-28T02:00:01.000Z"
     },
     {
       "modelId": "claude-sonnet-5.5",
       "modelName": "Claude Sonnet 5.5",
-      "speed": 111.69636816705845,
-      "ttft": 483,
-      "sourceUrl": "https://github.com/Jwrede/llm-bench-data/blob/main/data/2026-12/2026-12-28.jsonl#L21",
-      "measuredAt": "2026-12-28T01:00:01.000Z"
+      "speed": 145.90340952506648,
+      "ttft": 531,
+      "sourceUrl": "https://github.com/Jwrede/llm-bench-data/blob/main/data/2026-12/2026-12-28.jsonl#L36",
+      "measuredAt": "2026-12-28T02:00:01.000Z"
     },
     {
       "modelId": "deepseek-v4.1-flash",
@@ -45,14 +45,6 @@
       "measuredAt": "2026-12-27T22:00:02.000Z"
     },
     {
-      "modelId": "deepseek-v4.1-flash-1214",
-      "modelName": "DeepSeek V4.1 Flash 1214",
-      "speed": 678.8293425069426,
-      "ttft": 405,
-      "sourceUrl": "https://github.com/Jwrede/llm-bench-data/blob/main/data/2026-12/2026-12-27.jsonl#L310",
-      "measuredAt": "2026-12-27T20:00:02.000Z"
-    },
-    {
       "modelId": "gemini-4-neon",
       "modelName": "Gemini 4 Neon",
       "speed": 950.0754811217864,
@@ -63,18 +55,18 @@
     {
       "modelId": "gemini-helium",
       "modelName": "Gemini Helium",
-      "speed": 1583.0908170125904,
-      "ttft": 883,
-      "sourceUrl": "https://github.com/Jwrede/llm-bench-data/blob/main/data/2026-12/2026-12-28.jsonl#L24",
-      "measuredAt": "2026-12-28T01:00:02.000Z"
+      "speed": 1889.246869683246,
+      "ttft": 800,
+      "sourceUrl": "https://github.com/Jwrede/llm-bench-data/blob/main/data/2026-12/2026-12-28.jsonl#L39",
+      "measuredAt": "2026-12-28T02:00:02.000Z"
     },
     {
       "modelId": "gpt-6-luna",
       "modelName": "GPT-6 Luna",
-      "speed": 125.43921829563385,
-      "ttft": 737,
-      "sourceUrl": "https://github.com/Jwrede/llm-bench-data/blob/main/data/2026-12/2026-12-28.jsonl#L16",
-      "measuredAt": "2026-12-28T01:00:00.000Z"
+      "speed": 170.7117620512688,
+      "ttft": 750,
+      "sourceUrl": "https://github.com/Jwrede/llm-bench-data/blob/main/data/2026-12/2026-12-28.jsonl#L31",
+      "measuredAt": "2026-12-28T02:00:01.000Z"
     },
     {
       "modelId": "gpt-6.1-sol",
@@ -87,42 +79,42 @@
     {
       "modelId": "gpt-6.2-sol",
       "modelName": "GPT-6.2 Sol",
-      "speed": 115.22524235613288,
-      "ttft": 1022,
-      "sourceUrl": "https://github.com/Jwrede/llm-bench-data/blob/main/data/2026-12/2026-12-28.jsonl#L17",
-      "measuredAt": "2026-12-28T01:00:01.000Z"
+      "speed": 146.37198667982986,
+      "ttft": 1390,
+      "sourceUrl": "https://github.com/Jwrede/llm-bench-data/blob/main/data/2026-12/2026-12-28.jsonl#L32",
+      "measuredAt": "2026-12-28T02:00:01.000Z"
     },
     {
       "modelId": "gpt-6.3-astra",
       "modelName": "GPT-6.3 Astra",
-      "speed": 86.00893626231694,
-      "ttft": 1814,
-      "sourceUrl": "https://github.com/Jwrede/llm-bench-data/blob/main/data/2026-12/2026-12-28.jsonl#L18",
-      "measuredAt": "2026-12-28T01:00:02.000Z"
+      "speed": 224.89983350665324,
+      "ttft": 7340,
+      "sourceUrl": "https://github.com/Jwrede/llm-bench-data/blob/main/data/2026-12/2026-12-28.jsonl#L33",
+      "measuredAt": "2026-12-28T02:00:07.000Z"
     },
     {
       "modelId": "grok-4.3",
       "modelName": "Grok 4.3",
-      "speed": 1110.4227860729786,
-      "ttft": 1866,
-      "sourceUrl": "https://github.com/Jwrede/llm-bench-data/blob/main/data/2026-12/2026-12-28.jsonl#L29",
-      "measuredAt": "2026-12-28T01:00:04.000Z"
+      "speed": 1224.2999714662376,
+      "ttft": 1669,
+      "sourceUrl": "https://github.com/Jwrede/llm-bench-data/blob/main/data/2026-12/2026-12-28.jsonl#L44",
+      "measuredAt": "2026-12-28T02:00:04.000Z"
     },
     {
       "modelId": "grok-4.5",
       "modelName": "Grok 4.5",
-      "speed": 201.19543839317794,
-      "ttft": 3638,
-      "sourceUrl": "https://github.com/Jwrede/llm-bench-data/blob/main/data/2026-12/2026-12-28.jsonl#L30",
-      "measuredAt": "2026-12-28T01:00:06.000Z"
+      "speed": 143.42343235185513,
+      "ttft": 1629,
+      "sourceUrl": "https://github.com/Jwrede/llm-bench-data/blob/main/data/2026-12/2026-12-28.jsonl#L45",
+      "measuredAt": "2026-12-28T02:00:04.000Z"
     },
     {
       "modelId": "grok-4.7",
       "modelName": "Grok 4.7",
-      "speed": 432.46641737154175,
-      "ttft": 1705,
-      "sourceUrl": "https://github.com/Jwrede/llm-bench-data/blob/main/data/2026-12/2026-12-28.jsonl#L28",
-      "measuredAt": "2026-12-28T01:00:04.000Z"
+      "speed": 375.096446673851,
+      "ttft": 971,
+      "sourceUrl": "https://github.com/Jwrede/llm-bench-data/blob/main/data/2026-12/2026-12-28.jsonl#L43",
+      "measuredAt": "2026-12-28T02:00:03.000Z"
     }
   ]
 }
