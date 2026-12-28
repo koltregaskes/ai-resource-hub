@@ -1,12 +1,12 @@
 # Recent Activity Snapshot
 
-Generated: 28 Dec 2026, 09:04 UTC
+Generated: 28 Dec 2026, 10:05 UTC
 
 This is the repo-readable mirror of the latest visible site and data activity.
 
 | Date | Category | Title | Detail | Route / source |
 | --- | --- | --- | --- | --- |
-| 28 Dec 2026, 09:04 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
+| 28 Dec 2026, 10:05 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
 | 28 Dec 2026, 00:00 UTC | jobs | Jobs market snapshot refreshed | 1,100 open roles across 10 tracked companies. | `/jobs/` |
 | 26 Dec 2026, 21:30 UTC | digest | North Korean crypto hacks are reportedly powered by AI and social engineering | TechCrunch AI featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/) |
 | 26 Dec 2026, 21:30 UTC | digest | Published the 2026-12-26 daily digest | 2 stories captured from 1 sources. | `/news/` |
