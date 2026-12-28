@@ -1,17 +1,17 @@
 # Recent Activity Snapshot
 
-Generated: 28 Dec 2026, 16:41 UTC
+Generated: 28 Dec 2026, 18:00 UTC
 
 This is the repo-readable mirror of the latest visible site and data activity.
 
 | Date | Category | Title | Detail | Route / source |
 | --- | --- | --- | --- | --- |
-| 28 Dec 2026, 16:41 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
+| 28 Dec 2026, 18:00 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
 | 28 Dec 2026, 15:13 UTC | digest | Published the 2026-12-28 daily digest | 5 stories captured from 2 sources. | `/news/` |
 | 28 Dec 2026, 15:13 UTC | digest | Trump refuses to sign tougher AI export control bill — but will let it become law | The Verge AI featured in the latest daily brief. | [open](https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act) |
 | 28 Dec 2026, 13:00 UTC | digest | 2026 was the year that AI changed security forever | Ars Technica AI featured in the latest daily brief. | [open](https://arstechnica.com/security/2026/12/2026-was-the-year-that-ai-changed-security-forever/) |
 | 28 Dec 2026, 13:00 UTC | digest | I’m ready to hand my inbox over to AI | The Verge AI featured in the latest daily brief. | [open](https://www.theverge.com/ai-artificial-intelligence/1062169/gmail-ai-inbox-meta-muse-chatgpt-dots-agents) |
-| 28 Dec 2026, 00:00 UTC | jobs | Jobs market snapshot refreshed | 1,100 open roles across 10 tracked companies. | `/jobs/` |
+| 28 Dec 2026, 00:00 UTC | jobs | Jobs market snapshot refreshed | 1,102 open roles across 10 tracked companies. | `/jobs/` |
 | 19 Nov 2026, 12:00 UTC | models | Ideogram 4.6 released | Model from Ideogram. View its catalogue entry. | `/models/ideogram-4.6/` |
 | 14 Nov 2026, 12:00 UTC | blog | An embedding upgrade is an index migration | Explainer · 5 min read. | `/blog/embedding-upgrade-reindex-plan/` |
 | 14 Nov 2026, 12:00 UTC | blog | Find out whether your RAG system found the answer first | Explainer · 5 min read. | `/blog/rag-retrieval-before-answer-quality/` |
