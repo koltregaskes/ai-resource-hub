@@ -1,14 +1,14 @@
 # Provider Coverage Snapshot
 
-Generated: 28 Dec 2026, 11:03 UTC
+Generated: 28 Dec 2026, 14:03 UTC
 
 This table shows how much of each provider's public model surface is currently represented in the site cache.
 
 | Provider | Active | Tracking | Preview | Latest release | Status page | Docs |
 | --- | --- | --- | --- | --- | --- | --- |
 | OpenAI | 28 | 15 | 0 | GPT-6.2 Cyber (21 Dec 2026) | [status](https://status.openai.com) | [docs](https://platform.openai.com/docs/models) |
-| Google | 13 | 14 | 1 | Gemini Helium (18 Dec 2026) | [status](https://status.cloud.google.com) | [docs](https://ai.google.dev/gemini-api/docs/models) |
 | Anthropic | 12 | 12 | 1 | Claude Opus 5.6 (21 Dec 2026) | [status](https://status.claude.com) | [docs](https://docs.anthropic.com) |
+| Google | 12 | 12 | 1 | Gemini Helium (18 Dec 2026) | [status](https://status.cloud.google.com) | [docs](https://ai.google.dev/gemini-api/docs/models) |
 | Meta | 6 | 1 | 1 | Muse Glimmer 1.5 (18 Dec 2026) | n/a | [docs](https://llama.meta.com/docs) |
 | Alibaba | 5 | 8 | 0 | Qwen4 35B A3B (4 Dec 2026) | n/a | [docs](https://help.aliyun.com/zh/model-studio/model-pricing) |
 | Amazon | 4 | 3 | 0 | Amazon Ergo (1 Dec 2026) | [status](https://health.aws.amazon.com) | [docs](https://docs.aws.amazon.com/bedrock) |

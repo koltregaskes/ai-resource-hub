@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-28T11:03:30.669Z",
+  "generatedAt": "2026-12-28T14:03:23.943Z",
   "overview": {
-    "generatedAt": "2026-12-28T11:03:30.693Z",
+    "generatedAt": "2026-12-28T14:03:23.971Z",
     "totalRules": 4,
     "providerBaselines": 3,
     "modelSpecificRules": 1,
-    "surfacedModels": 88,
+    "surfacedModels": 85,
     "latestVerification": "2026-12-05T23:57:40Z"
   },
   "entries": [
@@ -159,7 +159,7 @@
           "gemma-"
         ]
       },
-      "matchingModelCount": 27,
+      "matchingModelCount": 24,
       "matchingModelIds": [
         "gemini-4-carbon",
         "gemini-4-hydrogen",
@@ -177,7 +177,6 @@
         "imagen-3",
         "gemini-2.5-pro",
         "gemini-3.5-flash-lite",
-        "gemini-3.1-flash-lite",
         "gemini-2.5-flash-lite",
         "gemini-1.5-pro",
         "gemini-1.5-flash",
@@ -185,9 +184,7 @@
         "gemini-3-flash",
         "gemini-omni-1.1-flash",
         "gemini-omni-1.2-flash",
-        "gemini-3.1-flash-image",
-        "gemini-nano-banana-2.1",
-        "gemini-3-pro-image"
+        "gemini-nano-banana-2.1"
       ],
       "matchingModelNames": [
         "Gemini 4 Carbon",
@@ -206,7 +203,6 @@
         "Imagen 3",
         "Gemini 2.5 Pro",
         "Gemini 3.5 Flash-Lite",
-        "Gemini 3.1 Flash Lite",
         "Gemini 2.5 Flash Lite",
         "Gemini 1.5 Pro",
         "Gemini 1.5 Flash",
@@ -214,9 +210,7 @@
         "Gemini 3 Flash",
         "Gemini Omni 1.1 Flash",
         "Gemini Omni 1.2 Flash",
-        "Nano Banana 2 (Gemini 3.1 Flash Image)",
-        "Nano Banana 2.1",
-        "Nano Banana Pro (Gemini 3 Pro Image)"
+        "Nano Banana 2.1"
       ],
       "surfaceLabel": "API + Web"
     },
