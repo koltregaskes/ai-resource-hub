@@ -464,12 +464,7 @@ export const modelReleaseDesk = {
       {
         "title": "GLM-5.4 Is Live in AutoClaw: Z.ai's Flagship That Sees, Reads More and Thinks Deeper",
         "date": "2026-12-03",
-        "url": "https://autoclaw.z.ai/en/blog/model/GLM-5.4/"
-      },
-      {
-        "title": "Meet GLM-5.4 in AutoClaw.",
-        "date": "2026-11-23",
-        "url": "https://autoclaw.z.ai/en/blog/model/fdbcf670-a0a2-4aed-8e9b-7f1ccca63027/"
+        "url": "https://docs.z.ai/guides/llm/glm-5.4"
       },
       {
         "title": "GLM-5.4: Toward Generalized Coding with Our First Loop Transformer",
@@ -479,17 +474,17 @@ export const modelReleaseDesk = {
       {
         "title": "GLM-5.3-Flash: More Intelligence with Less Compute",
         "date": "2026-11-19",
-        "url": "https://autoclaw.z.ai/en/blog/model/glm-5.3-flash/"
+        "url": "https://z.ai/blog/glm-5.3-flash"
       },
       {
         "title": "GLM-5.3-flashX-Legal Is Now Available in AutoClaw",
         "date": "2026-11-13",
-        "url": "https://autoclaw.z.ai/en/blog/model/GLM-5.3-flashX-Legal/"
+        "url": "https://docs.z.ai/guides/vlm/glm-5.3-flash"
       },
       {
         "title": "GLM-Legal: Advancing Agentic Legal Intelligence",
         "date": "2026-10-13",
-        "url": "https://autoclaw.z.ai/en/blog/model/GLM-Legal/"
+        "url": "https://z.ai/blog/glm-legal"
       },
       {
         "title": "GLM-5.3-Flash",
