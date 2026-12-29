@@ -1,0 +1,211 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import test from 'node:test';
+import { fileURLToPath } from 'node:url';
+
+import {
+  CATALOGUE_PROVENANCE,
+  applySiteFilter,
+  parseRss,
+  refreshRoutedFeed,
+  shouldSkipForFreshCentralExport,
+} from './refresh-routed-feed.mjs';
+
+const SCRIPT_PATH = fileURLToPath(new URL('./refresh-routed-feed.mjs', import.meta.url));
+const HARDCODED_RSS_FALLBACK_URLS = [
+  'https://techcrunch.com/category/artificial-intelligence/feed/',
+  'https://www.theverge.com/rss/ai-artificial-intelligence/index.xml',
+  'https://www.technologyreview.com/topic/artificial-intelligence/feed/',
+  'https://huggingface.co/blog/feed.xml',
+  'https://feeds.arstechnica.com/arstechnica/technology-lab',
+  'https://openai.com/news/rss.xml',
+];
+const FALLBACK_ONLY_URLS = [
+  'https://www.theverge.com/rss/ai-artificial-intelligence/index.xml',
+  'https://feeds.arstechnica.com/arstechnica/technology-lab',
+  'https://openai.com/news/rss.xml',
+];
+
+const siteFilter = {
+  name: 'AI Resource Hub',
+  include_tags: ['model_release', 'research_paper', 'open_source'],
+  exclude_tags: ['crypto'],
+  min_importance_score: 0.5,
+  max_articles_per_run: 20,
+};
+
+function pipeline(dir, sources) {
+  fs.mkdirSync(path.join(dir, 'config'), { recursive: true });
+  fs.writeFileSync(path.join(dir, 'site-filters.json'), JSON.stringify({
+    tag_keywords: {},
+    sites: { 'ai-resource-hub': siteFilter },
+  }));
+  fs.writeFileSync(path.join(dir, 'config', 'sources.json'), JSON.stringify({ sources }));
+}
+
+function rssItem({ title, url, date, summary }) {
+  return `<rss version="2.0"><channel><item><title>${title}</title><link>${url}</link><pubDate>${date}</pubDate><description>${summary}</description></item></channel></rss>`;
+}
+
+test('public refresh script does not keep the six-URL RSS fallback', () => {
+  const source = fs.readFileSync(SCRIPT_PATH, 'utf8');
+  assert.doesNotMatch(source, /automated-rss-fallback/);
+  assert.doesNotMatch(source, /const FEEDS\s*=/);
+  for (const url of FALLBACK_ONLY_URLS) {
+    assert.equal(source.includes(url), false, `refresh script still names fallback URL ${url}`);
+  }
+  assert.match(source, /sources\.json/);
+  assert.match(source, /site-filters\.json/);
+  assert.match(source, /shared-gatherer-catalogue/);
+});
+
+test('a fresh central export is left untouched and no source is fetched', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hub-routed-feed-'));
+  const outputPath = path.join(dir, 'news-feed-latest.json');
+  const previous = {
+    site: 'AI Resource Hub',
+    generated: '2026-12-29T12:00:00.000Z',
+    provenance: 'central-routed-export',
+    article_count: 1,
+    articles: [{ title: 'Central story', url: 'https://example.com/central', source: 'Central', date: '2026-12-29T11:00:00.000Z' }],
+  };
+  fs.writeFileSync(outputPath, `${JSON.stringify(previous, null, 2)}\n`);
+  pipeline(dir, [{
+    id: 'catalogue-lab',
+    name: 'Catalogue Lab',
+    adapter: 'rss',
+    url: 'https://catalogue.example/feed.xml',
+    tags: ['research_paper'],
+    sites: ['ai-resource-hub'],
+  }]);
+
+  let fetches = 0;
+  const result = await refreshRoutedFeed({
+    pipelineDir: dir,
+    outputPath,
+    now: new Date('2026-12-29T18:00:00.000Z'),
+    retries: 1,
+    fetchImpl: async () => {
+      fetches += 1;
+      throw new Error('fresh central export must not fetch');
+    },
+  });
+
+  assert.equal(fetches, 0);
+  assert.equal(result.skipped, true);
+  assert.equal(shouldSkipForFreshCentralExport(previous, Date.parse('2026-12-29T18:00:00.000Z')), true);
+  assert.deepEqual(JSON.parse(fs.readFileSync(outputPath, 'utf8')), previous);
+});
+
+test('a stale central export fetches the shared catalogue and hub filter, not the hardcoded RSS fallback', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hub-routed-feed-'));
+  const outputPath = path.join(dir, 'news-feed-latest.json');
+  fs.writeFileSync(outputPath, `${JSON.stringify({
+    site: 'AI Resource Hub',
+    generated: '2026-12-27T00:00:00.000Z',
+    provenance: 'automated-rss-fallback',
+    article_count: 1,
+    articles: [{
+      title: 'Old fallback story about AI',
+      url: 'https://openai.com/news/old',
+      source: 'OpenAI News',
+      summary: 'Stale fallback.',
+      category: 'ai_research',
+      tags: [],
+      importance: 0.5,
+      date: '2026-12-27T00:00:00.000Z',
+    }],
+  }, null, 2)}\n`);
+
+  const catalogueUrl = 'https://catalogue.example/research.xml';
+  pipeline(dir, [
+    {
+      id: 'catalogue-lab',
+      name: 'Catalogue Lab',
+      adapter: 'rss',
+      url: catalogueUrl,
+      tags: ['research_paper'],
+      categories: ['research-lab'],
+      sites: ['ai-resource-hub'],
+    },
+    {
+      id: 'other-site',
+      name: 'Other Site Feed',
+      adapter: 'rss',
+      url: 'https://other.example/feed.xml',
+      tags: ['research_paper'],
+      sites: ['kols-korner'],
+    },
+  ]);
+
+  const requested = [];
+  const result = await refreshRoutedFeed({
+    pipelineDir: dir,
+    outputPath,
+    now: new Date('2026-12-29T18:00:00.000Z'),
+    retries: 1,
+    fetchImpl: async (url) => {
+      requested.push(url);
+      if (HARDCODED_RSS_FALLBACK_URLS.includes(url) || FALLBACK_ONLY_URLS.includes(url)) {
+        throw new Error(`public refresh fell back to hardcoded RSS URL ${url}`);
+      }
+      if (url !== catalogueUrl) {
+        throw new Error(`unexpected fetch ${url}`);
+      }
+      return {
+        ok: true,
+        status: 200,
+        text: async () => rssItem({
+          title: 'Anthropic publishes an AI evaluation paper',
+          url: 'https://catalogue.example/eval-paper',
+          date: 'Tue, 29 Dec 2026 12:00:00 +0000',
+          summary: 'The research paper reports a new AI benchmark.',
+        }),
+      };
+    },
+  });
+
+  assert.deepEqual(requested, [catalogueUrl]);
+  assert.equal(result.wrote, true);
+  assert.equal(result.feed.provenance, CATALOGUE_PROVENANCE);
+  const written = JSON.parse(fs.readFileSync(outputPath, 'utf8'));
+  assert.equal(written.provenance, 'shared-gatherer-catalogue');
+  assert.equal(written.article_count, 1);
+  assert.equal(written.articles[0].url, 'https://catalogue.example/eval-paper');
+  assert.equal(written.articles[0].source, 'Catalogue Lab');
+  assert.deepEqual(written.articles[0].tags, ['research_paper']);
+});
+
+test('arXiv replacement announcements are not treated as new public stories', () => {
+  const xml = `<?xml version="1.0"?><rss version="2.0"><channel>
+    <item><title>Old replacement paper</title><link>https://arxiv.org/abs/1806.06931</link><pubDate>Tue, 29 Dec 2026 00:00:00 -0500</pubDate><description>arXiv:1806.06931v2 Announce Type: replace Abstract: Old work.</description></item>
+    <item><title>New AI training paper</title><link>https://arxiv.org/abs/2612.41475</link><pubDate>Tue, 29 Dec 2026 00:00:00 -0500</pubDate><description>arXiv:2612.41475v1 Announce Type: new Abstract: New work.</description></item>
+  </channel></rss>`;
+  const entries = parseRss(xml, { url: 'https://rss.arxiv.org/rss/cs.LG', maxItems: 40 });
+  assert.deepEqual(entries.map((entry) => entry.url), ['https://arxiv.org/abs/2612.41475']);
+});
+
+test('the hub site filter drops stories that miss include tags', () => {
+  const kept = applySiteFilter([{
+    title: 'Open model release',
+    url: 'https://example.com/release',
+    date: '2026-12-29T12:00:00.000Z',
+    source: 'Lab',
+    tags: ['model_release'],
+    importance: 0.5,
+    summary: 'A model release.',
+    category: 'research-lab',
+  }, {
+    title: 'Funding round',
+    url: 'https://example.com/funding',
+    date: '2026-12-29T11:00:00.000Z',
+    source: 'Desk',
+    tags: ['funding'],
+    importance: 0.5,
+    summary: 'A funding story.',
+    category: 'industry-media',
+  }], siteFilter, new Date('2026-12-29T18:00:00.000Z'));
+  assert.deepEqual(kept.map((item) => item.url), ['https://example.com/release']);
+});

@@ -1,138 +1,104 @@
 {
   "site": "AI Resource Hub",
-  "generated": "2026-12-29T22:48:54.268Z",
-  "provenance": "automated-rss-fallback",
-  "article_count": 13,
+  "generated": "2026-12-29T23:10:19.927Z",
+  "provenance": "shared-gatherer-catalogue",
+  "article_count": 6,
   "articles": [
     {
-      "title": "XPeng CEO says humanoid robots could become more profitable than its cars",
-      "url": "https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/",
-      "source": "TechCrunch AI",
-      "summary": "XPeng founder and CEO Xiaopeng told TechCrunch that he expects the company’s humanoid robotics business to generate more profit than its automotive business within three to four years.",
-      "category": "ai_tools",
-      "tags": [],
+      "title": "Tim Sweeney wants AI degradation warnings, not a guessing game",
+      "url": "https://www.digg.com/ai/8c36blkg",
+      "source": "Digg AI",
+      "summary": "After reporting faster, incorrect Astra 6.3 answers, Sweeney wants providers to flag degraded performance and explain what’s happening.",
+      "category": "industry-media",
+      "tags": [
+        "announcement",
+        "model_release",
+        "open_source",
+        "ai_agents",
+        "research_paper",
+        "industry_move"
+      ],
       "importance": 0.5,
-      "date": "2026-12-29T20:15:00.000Z"
+      "date": "2026-12-29T22:25:50.465Z"
     },
     {
-      "title": "Nvidia’s biggest startup bets since 2023, from AI labs to robots",
-      "url": "https://techcrunch.com/2026/12/29/nvidias-ai-empire-a-look-at-its-top-startup-investments/",
-      "source": "TechCrunch AI",
-      "summary": "Over the last few years, Nvidia has used its ballooning fortunes to invest in more than 100 AI startups. Here are the semiconductor giant's largest investments.",
-      "category": "ai_tools",
-      "tags": [],
+      "title": "NYT: Meta AI chief used ableist slur, told founders AI would replace them",
+      "url": "https://www.digg.com/ai/gphk3uyn",
+      "source": "Digg AI",
+      "summary": "NYT reports Meta’s AI chief told startup founders AI would replace them at a private retreat.",
+      "category": "industry-media",
+      "tags": [
+        "announcement",
+        "model_release",
+        "open_source",
+        "ai_agents",
+        "research_paper",
+        "industry_move"
+      ],
       "importance": 0.5,
-      "date": "2026-12-29T16:05:00.000Z"
+      "date": "2026-12-29T21:54:54.589Z"
     },
     {
-      "title": "AI will get cheaper to use, and pricier to build, in 2027",
-      "url": "https://techcrunch.com/2026/12/29/ai-will-get-cheaper-to-use-and-pricier-to-build-in-2027/",
-      "source": "TechCrunch AI",
-      "summary": "AI investors and founders predict cheaper intelligence, infrastructure consolidation, and pressure on frontier labs’ pricing power in 2027, reshaping how AI companies compete and where investors place their next bets.",
-      "category": "ai_tools",
-      "tags": [],
+      "title": "Sequence says its AI pitch helped beat buyout rivals to a $7.7 billion Baldwin deal",
+      "url": "https://www.digg.com/ai/td5yn22q",
+      "source": "Digg AI",
+      "summary": "Michael Dell’s family office committed $4.6 billion to back the AI holding company’s deal to take Baldwin private.",
+      "category": "industry-media",
+      "tags": [
+        "announcement",
+        "model_release",
+        "open_source",
+        "ai_agents",
+        "research_paper",
+        "industry_move"
+      ],
       "importance": 0.5,
-      "date": "2026-12-29T15:45:00.000Z"
+      "date": "2026-12-29T20:18:00.534Z"
     },
     {
-      "title": "PlayStation has been training AI on your personal data for months",
-      "url": "https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training",
-      "source": "The Verge AI",
-      "summary": "Sony may have been using personal data it automatically collects from PlayStation accounts to train its AI systems for the last few months despite informing users of the change only last week. According to a notification sent to PlayStation owners (including Verge editor Tom Warren) as of December 26th, Sony's updated",
-      "category": "ai_tools",
-      "tags": [],
+      "title": "Generalization through Bayesian Prediction in Diffusion Models",
+      "url": "https://arxiv.org/abs/2612.45077",
+      "source": "arXiv cs.LG",
+      "summary": "arXiv:2612.45077v1 Announce Type: new Abstract: Why diffusion models generalize from limited data is an intriguing and fundamental question in machine learning and in the statistical mechanical analysis of generative models. Recent analyses have identified conditions that favor generalization, including early stopping and low model complexity. Yet the underlying mechanism remains unclear. We propose that by implicitly learning the Bayesian predictive distribution, diffusion models can approach the true distribution even with relatively few training examples. We recast diffusion models in a Bayesian framework and use the replica method to derive the Bayes generalization loss analytically. Our",
+      "category": "research-feed",
+      "tags": [
+        "research_paper",
+        "training",
+        "architecture",
+        "evaluation"
+      ],
       "importance": 0.5,
-      "date": "2026-12-29T13:57:14.000Z"
+      "date": "2026-12-29T05:00:00.000Z"
     },
     {
-      "title": "Anthropic removes Claude feature that silently scanned your devices",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
-      "source": "The Verge AI",
-      "summary": "Anthropic has removed an intrusive module from the Claude Desktop app that was used to silently gather information about some users' devices, following backlash that described the inspection feature as \"spyware.\" The undisclosed \"Umber Finch\" module was uncovered by Chinese developer WildVariable, who found that it per",
-      "category": "ai_tools",
-      "tags": [],
+      "title": "Fire and Forget: Simulating a Spiking GPT-2 Spread Across Unreliable Volunteers",
+      "url": "https://arxiv.org/abs/2612.45097",
+      "source": "arXiv cs.LG",
+      "summary": "arXiv:2612.45097v1 Announce Type: cross Abstract: Could a language model too large for any one home computer run on a swarm of volunteers, each hosting a bunch of its neurons and exchanging nothing but spikes? We test the idea in simulation on GPT-2 small, cut into 720 pieces, with machines that die, machines that lie, and messages that get lost. With ordinary activations, three copies and 30% of machines dead, the result depends on what the receiver knows. If it adds what it hears and divides by three, next-token accuracy falls from 35.3% to 17.1%. If we tell it which copies survived, averaging them gives 34.1%. A receiver that knows only how loud each neuron used to be can adjust the volum",
+      "category": "research-feed",
+      "tags": [
+        "research_paper",
+        "training",
+        "architecture",
+        "evaluation"
+      ],
       "importance": 0.5,
-      "date": "2026-12-29T11:11:29.000Z"
+      "date": "2026-12-29T05:00:00.000Z"
     },
     {
-      "title": "AI’s gift to workers in 2027 could be more security holes to patch",
-      "url": "https://techcrunch.com/2026/12/28/ais-gift-to-workers-in-2027-could-be-more-security-holes-to-patch/",
-      "source": "TechCrunch AI",
-      "summary": "AI hasn't brought a job apocalypse yet, but it's squeezing junior programmers while creating construction work and, potentially, more demand for people to defend against cyber threats.",
-      "category": "ai_tools",
-      "tags": [],
+      "title": "There's Something Inside Me: Racing Through a Spiking Language Model",
+      "url": "https://arxiv.org/abs/2612.45098",
+      "source": "arXiv cs.LG",
+      "summary": "arXiv:2612.45098v1 Announce Type: cross Abstract: The idea is a game in which playing changes the weights of a neural network, while the network resists. The network is a small language model, Gemma 3 270M, converted so that its artificial neurons signal in spikes, short pulses like a brain's. Each player is an intruder, one extra spike racing through the model's layers, and the first across picks the next word of a sentence that starts \"There's something inside me\". Every finished run then teaches the model the word it arrived at, by one step of ordinary training. What pushes back is the model's own traffic: running into one of its spikes slows a racer down. We test in simulation how much t",
+      "category": "research-feed",
+      "tags": [
+        "research_paper",
+        "training",
+        "architecture",
+        "evaluation"
+      ],
       "importance": 0.5,
-      "date": "2026-12-28T22:30:28.000Z"
-    },
-    {
-      "title": "Can a word-guessing game keep AI under control?",
-      "url": "https://techcrunch.com/2026/12/28/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/",
-      "source": "TechCrunch AI",
-      "summary": "Perplexity offers a way to accurately measure the capabilities of frontier AI models — but it's not as simple as it sounds.",
-      "category": "ai_tools",
-      "tags": [],
-      "importance": 0.5,
-      "date": "2026-12-28T21:27:00.000Z"
-    },
-    {
-      "title": "When OpenAI ships your roadmap: 5 lessons for AI founders in 2027",
-      "url": "https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027/",
-      "source": "TechCrunch AI",
-      "summary": "As OpenAI and Anthropic expand into new markets, a venture capitalist and two tech executives share five lessons for AI startup founders looking to stay competitive and succeed in 2027.",
-      "category": "ai_tools",
-      "tags": [],
-      "importance": 0.5,
-      "date": "2026-12-28T20:33:01.000Z"
-    },
-    {
-      "title": "Trump refuses to sign tougher AI export control bill — but will let it become law",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act",
-      "source": "The Verge AI",
-      "summary": "President Donald Trump says he won't sign an export control bill limiting China's access to advanced AI chips, but will allow it to become law, as reported earlier by CNBC. In a Truth Social post on Sunday, Trump writes that the new legislation is \"misguided\" and will do \"serious damage to our relationship with China.\"",
-      "category": "ai_tools",
-      "tags": [],
-      "importance": 0.5,
-      "date": "2026-12-28T15:13:10.000Z"
-    },
-    {
-      "title": "2026 was the year that AI changed security forever",
-      "url": "https://arstechnica.com/security/2026/12/2026-was-the-year-that-ai-changed-security-forever/",
-      "source": "Ars Technica AI",
-      "summary": "The good, the bad, and the hype of AI's role in today's security regimens.",
-      "category": "ai_tools",
-      "tags": [],
-      "importance": 0.5,
-      "date": "2026-12-28T13:00:38.000Z"
-    },
-    {
-      "title": "I’m ready to hand my inbox over to AI",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1062169/gmail-ai-inbox-meta-muse-chatgpt-dots-agents",
-      "source": "The Verge AI",
-      "summary": "I never want to look directly into my email inbox ever again. I delete the emails, then they come right back the next day. I unsubscribe from a list, and then somehow I'm signed right back up. Managing an inbox is a chore that's rarely worth the effort. But I think the time is near […]",
-      "category": "ai_tools",
-      "tags": [],
-      "importance": 0.5,
-      "date": "2026-12-28T13:00:00.000Z"
-    },
-    {
-      "title": "The year AI broke our faith in the written world",
-      "url": "https://www.theverge.com/tech/1062023/pangram-ai-writing-2026",
-      "source": "The Verge AI",
-      "summary": "AI writing is everywhere: on fanfiction websites and the opinion pages of major newspapers, in small literary journals you've never heard of, and magazines you have. Publishers are pulling books whose authors have been credibly accused of using AI; literary prizes are being awarded to stories likely generated, or perha",
-      "category": "ai_tools",
-      "tags": [],
-      "importance": 0.5,
-      "date": "2026-12-28T12:30:00.000Z"
-    },
-    {
-      "title": "The AI race to where?",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1061012/ai-race-rush-openai-anthropic-win",
-      "source": "The Verge AI",
-      "summary": "Whatever it is we're trying to achieve with AI, it feels like we're not doing it fast enough. We hear so much about the great AI race - the wonderfully versatile excuse for everything from spending extraordinary sums of money on compute and unleashing torrents of slop to relaxing safety standards and accelerating the d",
-      "category": "ai_tools",
-      "tags": [],
-      "importance": 0.5,
-      "date": "2026-12-28T12:00:00.000Z"
+      "date": "2026-12-29T05:00:00.000Z"
     }
   ]
 }
