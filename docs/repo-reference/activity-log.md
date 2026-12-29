@@ -1,12 +1,12 @@
 # Recent Activity Snapshot
 
-Generated: 29 Dec 2026, 19:03 UTC
+Generated: 29 Dec 2026, 20:00 UTC
 
 This is the repo-readable mirror of the latest visible site and data activity.
 
 | Date | Category | Title | Detail | Route / source |
 | --- | --- | --- | --- | --- |
-| 29 Dec 2026, 19:03 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
+| 29 Dec 2026, 20:00 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
 | 29 Dec 2026, 16:05 UTC | digest | Nvidia’s biggest startup bets since 2023, from AI labs to robots | TechCrunch AI featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/29/nvidias-ai-empire-a-look-at-its-top-startup-investments/) |
 | 29 Dec 2026, 16:05 UTC | digest | Published the 2026-12-29 daily digest | 4 stories captured from 2 sources. | `/news/` |
 | 29 Dec 2026, 15:45 UTC | digest | AI will get cheaper to use, and pricier to build, in 2027 | TechCrunch AI featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/29/ai-will-get-cheaper-to-use-and-pricier-to-build-in-2027/) |
