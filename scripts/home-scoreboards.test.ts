@@ -36,6 +36,25 @@ test('scores are shown as published, equal scores share a rank, and other tests 
   assert.deepEqual([board.oldestShown, board.newestShown], ['2027-03-01T00:00:00Z', '2027-03-03T00:00:00Z']);
 });
 
+test('each model appears once, with its newest run', () => {
+  const board = facts([run('a', 95, '2027-03-01T00:00:00Z'), run('a', 70, '2027-03-05T00:00:00Z'), run('b', 80, '2027-03-02T00:00:00Z')]);
+  assert.deepEqual(board.rows.map(({ modelId, score }) => [modelId, score]), [['b', 80], ['a', 70]]);
+  assert.equal(board.measuredCount, 2);
+});
+
+test('scores that print the same share a rank, and a tie for the last place is never cut in half', () => {
+  const date = '2027-03-01T00:00:00Z';
+  const board = facts([run('a', 90.04, date), run('b', 90.01, date), run('c', 80, date), run('d', 70, date), run('e', 60, date), run('f', 60, date), run('g', 50, date)]);
+  assert.deepEqual(board.rows.map(({ modelId, rank, tied }) => [modelId, rank, tied]),
+    [['a', 1, true], ['b', 1, true], ['c', 3, false], ['d', 4, false], ['e', 5, true], ['f', 5, true]]);
+});
+
+test('a board names every source it shows, or none', () => {
+  const date = '2027-03-01T00:00:00Z';
+  assert.equal(facts([run('a', 90, date), run('b', 80, date, { source: 'Second source' })]).source, 'Sample source and Second source');
+  assert.equal(facts([run('a', 90, date, { source: null })]).source, null);
+});
+
 test('there are two boards, each headed by a plain question, and the missing tests are named without a score', () => {
   assert.deepEqual(SCOREBOARDS.map(({ question }) => question), ['Does it get basic facts right?', 'How does it do on the hardest problems?']);
   assert.equal(QUESTIONS_WITHOUT_A_SCORE.length, 2);
@@ -45,7 +64,7 @@ test('there are two boards, each headed by a plain question, and the missing tes
 test('every real row on a board matches one published score exactly', () => {
   const scores = getBenchmarkScores();
   for (const board of buildScoreboards(scores, new Date())) {
-    assert.ok(board.rows.length <= SCOREBOARD_ROWS);
+    assert.ok(board.rows.every((row) => row.rank <= SCOREBOARD_ROWS));
     for (const row of board.rows) {
       assert.ok(row.sourceUrl?.startsWith('https://'));
       assert.equal(scores.filter((score) => score.model_id === row.modelId && score.benchmark_id === board.benchmarkId

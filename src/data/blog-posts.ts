@@ -18,7 +18,7 @@ export interface BlogPost {
 export const blogPosts: BlogPost[] = [
   {
     slug: 'weekly-letter-21-to-27-december-2026',
-    title: 'Weekly letter: Opus 5.6 gets far more facts right than 5.5 did',
+    title: 'Weekly letter: Opus 5.6 beats Opus 5.5 by 17 points on a facts test',
     description:
       'The AI week of 21 to 27 December 2026, then a closer look at which models to try first for facts and for hard problems, using dated test results.',
     date: '2026-12-29',

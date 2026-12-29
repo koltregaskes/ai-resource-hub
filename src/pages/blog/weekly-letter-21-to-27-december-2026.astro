@@ -16,11 +16,15 @@ const results = [
   ['Gemini 4 Carbon', '77.7', '95.1', '2 Nov'],
   ['GPT-6.3 Astra', '76.4', '100.0', '11 Dec'],
   ['Gemini 4 Neon', '75.2', '97.6', '19 Nov'],
+  ['Gemini Helium', '72.7', '87.8', '21 Dec'],
   ['Claude Sonnet 5.6', '72.4', 'No score', '21 Dec'],
   ['Gemini 4 Hydrogen', '70.9', '87.8', '13 Nov'],
   ['GPT-6.2 Sol', '70.8', '95.1', '27 Nov'],
   ['Qwen4 Max', '54.1', '53.7', '20 Nov'],
+  ['GLM 5.4', '37.0', '41.5', '3 Dec'],
   ['Muse Ember 1.1', '29.6', '65.9', '10 Dec'],
+  ['Qwen4 35B A3B', '12.9', '14.6', '8 Dec'],
+  ['Qwen3.8 27B', '9.7', 'No score', '1 Dec'],
 ];
 ---
 <InsightArticle
@@ -30,7 +34,7 @@ const results = [
   type="News"
   readTime={post.readTime}
   snapshot="2026-12-29"
-  standfirst="Anthropic released two models, OpenAI restarted tests on an experiment it had paused, and Congress passed three chip bills. Then: which model to try first when you need facts."
+  standfirst="Anthropic released two models, OpenAI restarted tests on an experiment it had paused, and Congress passed three chip bills. Then: which model to try first when you need facts, going by one test."
 >
   <h2>The week in brief</h2>
   <p>Anthropic released Claude Opus 5.6 and Claude Sonnet 5.6 on Monday 21 December. TechCrunch reports <a href="https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/">better 3D skills and unchanged prices</a>. The Verge led on something else: Anthropic is <a href="https://www.theverge.com/ai-artificial-intelligence/1060317/claude-opus-sonnet-5-6-ai-restrictions">blocking its models from helping with more kinds of AI research</a>. If that is your field, test your own tasks before you switch.</p>
@@ -43,13 +47,13 @@ const results = [
 
   <h2>Which model should you try first?</h2>
   <p>If you need facts, try Claude Fable 5.2 or Claude Opus 5.6 first. If you need help with very hard problems, several models are too close to separate, so choose on price and on how they handle your own work.</p>
-  <p>That advice comes from two tests run by Epoch AI. <a href={`${base}benchmarks/simpleqa-verified/`}>SimpleQA Verified</a> asks 1,000 short factual questions and reports the percentage a model gets right. <a href={`${base}benchmarks/frontiermath-tier-4-v2/`}>FrontierMath Tier 4</a> sets research-level maths problems and reports the percentage solved. The table shows ten models measured since the start of November.</p>
+  <p>That advice comes from two tests run by Epoch AI. <a href={`${base}benchmarks/simpleqa-verified/`}>SimpleQA Verified</a> asks 1,000 short factual questions and reports the percentage a model gets right. <a href={`${base}benchmarks/frontiermath-tier-4-v2/`}>FrontierMath Tier 4</a> sets research-level maths problems and reports the percentage solved, out of 41 it keeps private. The table shows all 14 models we hold with a facts result since the start of November.</p>
   <WorkedTable
     headers={['Model', 'Facts', 'Maths', 'Run']}
     rows={results}
     caption="Percentage correct. Source: Epoch AI."
   />
-  <p>“Run” is the 2026 date of the facts test. “No score” means we hold no maths result yet. The figures are Epoch AI's (CC BY 4.0), as stored by the Hub on 29 December 2026. Effort was set to maximum, except high for Gemini 4 Carbon and extra high for Gemini 4 Neon, Gemini 4 Hydrogen and Qwen4 Max.</p>
+  <p>“Run” is the 2026 date of the facts test. The maths test ran on the same day, except for Qwen4 35B A3B, which ran on 10 December. “No score” means we hold no maths result yet. The figures are Epoch AI's (CC BY 4.0), as stored by the Hub on 29 December 2026. Each model used the same effort setting in both tests: maximum, except high for Gemini 4 Carbon and extra high for the other Gemini models and all three Qwen models.</p>
 
   <h3>Facts: a clear gap at the top</h3>
   <p>Fable 5.2 scored 94.0 and Opus 5.6 scored 89.1. The next model, Gemini 4 Carbon, scored 77.7. Epoch gives a margin of about one point either way on each of these, so the gap of more than 11 points is not noise.</p>
@@ -66,14 +70,14 @@ const results = [
 
   <h3>What it costs</h3>
   <p>On <a href="https://platform.claude.com/docs/en/about-claude/pricing">Anthropic's price page</a>, which we checked on 29 December, Fable 5.2 costs $8 per million input tokens and $40 per million output tokens. A token is a chunk of text, often part of a word. Opus 5.6 costs $4 and $20, half as much and the same as Opus 5.5.</p>
-  <p>So Opus 5.6 gives you most of Fable's accuracy for half the price per token. GPT-6.2 Sol costs $2 and $10, checked on 17 December, and suits work where you supply the facts yourself.</p>
-  <p>All these results used high or maximum effort settings, which let a model think for longer. That usually means more output tokens and a bigger bill. A lower setting may score differently, and we don't have those results.</p>
+  <p>So on this test, Opus 5.6 gets most of Fable's accuracy for half the price per token. GPT-6.2 Sol is cheaper still, at $2 and $10 when we checked on 17 December, but it scored 18 points lower than Opus 5.6 on facts.</p>
+  <p>A price per token isn't the price of a job. All these results used high, extra-high or maximum effort settings, which let a model think for longer. That usually means more output tokens and a bigger bill. A lower setting may score differently, and we don't have those results.</p>
 
   <h3>A first pick for four jobs</h3>
   <ul>
     <li><strong>Looking things up.</strong> Start with Opus 5.6. Move to Fable 5.2 if mistakes are costly enough to justify paying twice as much.</li>
     <li><strong>Working from your own documents.</strong> This table can't tell you. We have no current test of whether answers match the sources they're given, so try your own files and check the quotes.</li>
-    <li><strong>High volumes on a budget.</strong> Compare Gemini 4 Hydrogen with GPT-6.2 Sol. They're level on facts, at 70.9 and 70.8. Hydrogen was cheaper when we checked on 15 December, at $1.50 and $7.50 per million tokens.</li>
+    <li><strong>High volumes on a budget.</strong> Compare Gemini 4 Hydrogen with GPT-6.2 Sol. They're level on facts, at 70.9 and 70.8. Hydrogen was cheaper when we checked on 15 December, at $1.50 and $7.50 per million tokens. Check both prices again before you commit.</li>
     <li><strong>Writing, coding or images.</strong> Neither test covers these. Don't read the table as a guide to them.</li>
   </ul>
   <p>One more limit matters for facts. The test tells models to give their best guess, so it doesn't reward a model for saying “I don't know”. In your own trial, include a question that has no answer and see what comes back.</p>

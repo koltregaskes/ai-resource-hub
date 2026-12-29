@@ -448,11 +448,14 @@ const tableLinks = [
                     </table>
                   </>
                 ) : (
-                  <p class="airh-scoreboard-none">No score yet</p>
+                  <>
+                    <p class="airh-scoreboard-test">{board.test}</p>
+                    <p class="airh-scoreboard-none">No run in the last {SCOREBOARD_MAX_AGE_DAYS} days</p>
+                  </>
                 )}
                 <p class="airh-scoreboard-note">{board.note}</p>
                 <div class="airh-table-foot">
-                  <span>{board.rows.length > 0 ? `${board.source} · top ${board.rows.length} of ${board.measuredCount}` : 'No current evidence'}</span>
+                  <span>{board.rows.length > 0 ? `${board.source ?? 'Source not recorded'} · top ${board.rows.length} of ${board.measuredCount}` : 'No recent run'}</span>
                   <a href={`${base}${board.link.path}`}>{board.link.label} &rarr;</a>
                 </div>
               </article>
