@@ -1,5 +1,5 @@
 export const modelReleaseDesk = {
-  "generatedAt": "2026-12-29T17:26:44.845Z",
+  "generatedAt": "2026-12-29T19:03:44.452Z",
   "releaseWindowDays": 120,
   "relatedStoryWindowDays": 30,
   "newestVerifiedRelease": "2026-12-11",
@@ -205,6 +205,16 @@ export const modelReleaseDesk = {
     ],
     "google": [
       {
+        "title": "The latest AI news we announced in December 2026",
+        "date": "2026-12-29",
+        "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/"
+      },
+      {
+        "title": "60 of our biggest announcements in 2026",
+        "date": "2026-12-29",
+        "url": "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/"
+      },
+      {
         "title": "6 ways to stick to your 2027 resolutions with Search",
         "date": "2026-12-28",
         "url": "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/"
@@ -253,16 +263,6 @@ export const modelReleaseDesk = {
         "title": "Advancing frontier cyber defense with Gemini Titanium",
         "date": "2026-12-16",
         "url": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/"
-      },
-      {
-        "title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
-        "date": "2026-12-16",
-        "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/"
-      },
-      {
-        "title": "How Gemini 4 is helping scientists accelerate their research",
-        "date": "2026-12-15",
-        "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/"
       }
     ],
     "minimax": [
