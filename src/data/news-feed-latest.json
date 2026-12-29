@@ -1,9 +1,19 @@
 {
   "site": "AI Resource Hub",
-  "generated": "2026-12-29T11:05:55.000Z",
+  "generated": "2026-12-29T12:11:39.591Z",
   "provenance": "automated-rss-fallback",
-  "article_count": 10,
+  "article_count": 11,
   "articles": [
+    {
+      "title": "Anthropic removes Claude feature that silently scanned your devices",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
+      "source": "The Verge AI",
+      "summary": "Anthropic has removed an intrusive module from the Claude Desktop app that was used to silently gather information about some users' devices, following backlash that described the inspection feature as \"spyware.\" The undisclosed \"Umber Finch\" module was uncovered by Chinese developer WildVariable, who found that it per",
+      "category": "ai_tools",
+      "tags": [],
+      "importance": 0.5,
+      "date": "2026-12-29T11:11:29.000Z"
+    },
     {
       "title": "AI’s gift to workers in 2027 could be more security holes to patch",
       "url": "https://techcrunch.com/2026/12/28/ais-gift-to-workers-in-2027-could-be-more-security-holes-to-patch/",
