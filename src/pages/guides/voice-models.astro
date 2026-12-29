@@ -21,7 +21,7 @@ const sources = [
   checked="2026-12-29"
   sources={sources}
 >
-  <p class="note"><strong>Check this first:</strong> OpenAI <a href="https://developers.openai.com/api/docs/deprecations" rel="noopener">gives 6 January 2027</a> as the shutdown date for the text-to-speech models in its API: <code>tts-1</code>, <code>tts-1-hd</code> and <code>gpt-4o-mini-tts</code>, including its dated versions. The API is what developers and other companies’ apps use. These dates aren’t about the voice feature inside ChatGPT.</p>
+  <p class="note"><strong>Check this first:</strong> OpenAI <a href="https://developers.openai.com/api/docs/deprecations" rel="noopener">gives 6 January 2027</a> as the scheduled shutdown date for the text-to-speech models in its API: <code>tts-1</code>, <code>tts-1-hd</code> and <code>gpt-4o-mini-tts</code>, including its dated versions. The API is what developers and other companies’ apps use. These dates aren’t about the voice feature inside ChatGPT.</p>
   <p>Don’t start a new project on those models. If you already use one, OpenAI recommends <code>gpt-realtime-2.1-mini</code>. It only works through the Realtime API, so you’ll need to change your code, not just the model name. OpenAI also warns that it may not read your text word for word. If the exact words matter, check the whole recording against your script.</p>
 
   <h2>Text to speech: reading aloud</h2>
@@ -48,7 +48,7 @@ const sources = [
     <li>hasn’t been properly tested at telling speakers apart;</li>
     <li>can’t translate with the turbo size, so use “medium” or “large” for that.</li>
   </ul>
-  <p>If you need to know who spoke, look for “speaker labels” or “diarisation”. Check the dates here too. In OpenAI’s API, <code>whisper-1</code>, <code>gpt-4o-transcribe</code>, <code>gpt-4o-mini-transcribe</code> and the version that labels speakers all shut down on 26 February 2027. OpenAI recommends <code>gpt-transcribe</code> or <code>gpt-live-transcribe</code> instead. This is about the service OpenAI runs, not the Whisper you download and run yourself.</p>
+  <p>If you need to know who spoke, look for “speaker labels” or “diarisation”. Check the dates here too. In OpenAI’s API, <code>whisper-1</code>, <code>gpt-4o-transcribe</code>, <code>gpt-4o-mini-transcribe</code> and the version that labels speakers are all scheduled to shut down on 26 February 2027. OpenAI recommends <code>gpt-transcribe</code> or <code>gpt-live-transcribe</code> instead. This is about the service OpenAI runs, not the Whisper you download and run yourself.</p>
 
   <h2>How to compare transcripts</h2>
   <ol>

@@ -31,7 +31,7 @@ const rows = ids.flatMap((id) => priceRows.filter((row) => row.id === id && row.
           <tr>
             <td><a href={row.source_url} rel="noopener">{row.product}</a></td>
             <td>{row.price}</td>
-            <td><time datetime={row.checked_at}>{day.format(new Date(row.checked_at))}</time>{row.old && <span class="old">over {staleAfterDays} days ago</span>}</td>
+            <td><time datetime={row.checked_at}>{day.format(new Date(row.checked_at))}</time>{row.old && <span class="old">may have changed</span>}</td>
           </tr>
         ))}
       </tbody>
