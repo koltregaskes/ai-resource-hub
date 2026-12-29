@@ -32,6 +32,15 @@ const MONTHS = {
   jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5,
   jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11,
 };
+const ARXIV_API = 'https://export.arxiv.org/api/query';
+const ARXIV_HOSTS = new Set(['arxiv.org', 'rss.arxiv.org', 'export.arxiv.org']);
+// Meta AI listing cards keep the date in these classes. Stack Scout reads the same markup.
+const HTML_DATE_RULES = {
+  'meta-ai-blog': {
+    htmlCardClasses: ['_amda', '_amc_'],
+    htmlDateClasses: ['_amdj', '_amun'],
+  },
+};
 
 function cleanText(value) {
   return String(value || '')
@@ -199,19 +208,41 @@ function isCardClass(value) {
   ));
 }
 
-function enclosingClassCard(html, index) {
+function enclosingClassCard(html, index, matchesClass = isCardClass) {
   const lower = html.toLowerCase();
   const pattern = /<([a-z0-9]+)\b[^>]*\bclass\s*=\s*["']([^"']*)["'][^>]*>/gi;
   let best = '';
   for (const match of html.matchAll(pattern)) {
     const start = match.index ?? -1;
-    if (start === -1 || start >= index || !isCardClass(match[2])) continue;
+    if (start === -1 || start >= index || !matchesClass(match[2])) continue;
     const end = elementEnd(lower, start, match[1].toLowerCase());
     if (end === -1 || end < index) continue;
     const slice = html.slice(start, end);
     if (!best || slice.length < best.length) best = slice;
   }
   return best;
+}
+
+function withHtmlDateRules(source) {
+  const rules = HTML_DATE_RULES[source?.id];
+  return rules ? { ...source, ...rules } : source;
+}
+
+function dateInConfiguredCard(html, index, source) {
+  const cardClasses = source.htmlCardClasses || [];
+  const dateClasses = source.htmlDateClasses || [];
+  if (!cardClasses.length || !dateClasses.length) return '';
+  const card = enclosingClassCard(html, index, (classes) => (
+    classes.split(/\s+/).some((name) => cardClasses.includes(name))
+  ));
+  if (!card) return '';
+  const fields = card.matchAll(/<div\b[^>]*\bclass=["']([^"']+)["'][^>]*>([^<>]*)<\/div>/gi);
+  for (const [, classes, value] of fields) {
+    if (!classes.split(/\s+/).some((name) => dateClasses.includes(name))) continue;
+    const date = parseTimestamp(cleanText(value));
+    if (date) return date;
+  }
+  return '';
 }
 
 function dateFromScope(scope) {
@@ -300,7 +331,9 @@ export function parseHtml(html, source) {
     const title = cleanText(anchor[2]);
     const current = found.get(href);
     if (current && title.length <= current.title.length) continue;
-    const date = dateInCard(html, anchor.index) || dateNearSlug(html, href);
+    const date = source.htmlDateClasses
+      ? dateInConfiguredCard(html, anchor.index, source)
+      : dateInCard(html, anchor.index) || dateNearSlug(html, href);
     const summaryMatch = html.slice(anchor.index, anchor.index + 2500).match(/<p\b[^>]*>([\s\S]*?)<\/p>/i);
     found.set(href, {
       title: title.length >= (current?.title.length || 0) ? title : current.title,
@@ -426,7 +459,7 @@ function sourceServesHub(source) {
   return sites.includes('all') || sites.includes(SITE_SLUG);
 }
 
-async function fetchText(url, fetchImpl, retries) {
+async function fetchDocument(url, fetchImpl, retries) {
   let lastError = 'fetch failed';
   const attempts = Math.max(1, retries);
   for (let attempt = 1; attempt <= attempts; attempt += 1) {
@@ -438,7 +471,7 @@ async function fetchText(url, fetchImpl, retries) {
           signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
         });
         const text = await response.text();
-        if (response.ok) return text;
+        if (response.ok) return { text, url: response.url || url };
         lastError = `HTTP ${response.status}`;
         if (!RETRY_STATUSES.has(response.status) && response.status !== 400) {
           const failure = new Error(lastError);
@@ -457,11 +490,137 @@ async function fetchText(url, fetchImpl, retries) {
   throw new Error(lastError);
 }
 
+async function fetchText(url, fetchImpl, retries) {
+  return (await fetchDocument(url, fetchImpl, retries)).text;
+}
+
+function readAttr(tag, name) {
+  const quoted = new RegExp(`\\b${name}\\s*=\\s*["']([^"']+)["']`, 'i').exec(tag);
+  if (quoted) return quoted[1];
+  const bare = new RegExp(`\\b${name}\\s*=\\s*([^\\s>]+)`, 'i').exec(tag);
+  return bare ? bare[1].replace(/\/$/, '') : '';
+}
+
+function advertisedFeedUrls(html, pageUrl) {
+  const found = [];
+  const seen = new Set();
+  const add = (href) => {
+    if (!href) return;
+    try {
+      const url = new URL(href, pageUrl).href;
+      if (!/^https?:\/\//i.test(url) || seen.has(url)) return;
+      seen.add(url);
+      found.push(url);
+    } catch {
+      // Ignore a malformed alternate link and keep the catalogue listing.
+    }
+  };
+  for (const tag of html.matchAll(/<link\b[^>]*>/gi)) {
+    const rel = readAttr(tag[0], 'rel');
+    const type = readAttr(tag[0], 'type');
+    const href = readAttr(tag[0], 'href');
+    if (!/alternate/i.test(rel)) continue;
+    if (!/(rss|atom)\+xml/i.test(type) && !/(?:rss|atom|feed)/i.test(href)) continue;
+    add(href);
+  }
+  for (const anchor of html.matchAll(/<a\b[^>]*href=["']([^"']+)["'][^>]*>/gi)) {
+    if (/(?:\/feed\/?|\/rss(?:\/|\.|$)|rss\.xml|atom\.xml)/i.test(anchor[1])) add(anchor[1]);
+  }
+  let listingPath = '';
+  try {
+    listingPath = new URL(pageUrl).pathname.toLowerCase();
+  } catch {
+    listingPath = '';
+  }
+  const tokens = listingPath.split('/').filter((token) => token && token !== 'blog' && token !== 'rss');
+  return found.sort((left, right) => feedScore(right, tokens) - feedScore(left, tokens));
+}
+
+function feedScore(url, tokens) {
+  let pathName = '';
+  try {
+    pathName = new URL(url).pathname.toLowerCase();
+  } catch {
+    return 0;
+  }
+  return tokens.reduce((score, token) => score + (pathName.includes(token) ? 1 : 0), 0);
+}
+
+function arxivCategory(sourceUrl) {
+  try {
+    const parsed = new URL(sourceUrl);
+    if (!ARXIV_HOSTS.has(parsed.hostname)) return '';
+    return /^\/rss\/([a-z-]+(?:\.[a-z-]+)?)\/?$/i.exec(parsed.pathname)?.[1] || '';
+  } catch {
+    return '';
+  }
+}
+
+function arxivRssUrl(category) {
+  return `https://rss.arxiv.org/rss/${category}`;
+}
+
+function arxivApiUrl(category, maxItems) {
+  const api = new URL(ARXIV_API);
+  api.search = new URLSearchParams({
+    search_query: `cat:${category}`,
+    max_results: String(Math.min(Number(maxItems) > 0 ? Number(maxItems) : 40, 100)),
+    sortBy: 'submittedDate',
+    sortOrder: 'descending',
+  });
+  return api.href;
+}
+
+async function recoverEmptyArxiv(source, fetchImpl, retries) {
+  const category = arxivCategory(source.url);
+  if (!category) return [];
+  const rssUrl = arxivRssUrl(category);
+  if (rssUrl !== source.url) {
+    try {
+      const entries = parseRss(await fetchText(rssUrl, fetchImpl, retries), { ...source, url: rssUrl });
+      if (entries.length) return entries;
+    } catch (error) {
+      console.warn(`refresh-routed-feed: ${source.id} category RSS recovery failed: ${error.message}`);
+    }
+  }
+  try {
+    return parseRss(await fetchText(arxivApiUrl(category, source.maxItems), fetchImpl, retries), source);
+  } catch (error) {
+    console.warn(`refresh-routed-feed: ${source.id} arXiv API recovery failed: ${error.message}`);
+    return [];
+  }
+}
+
+async function recoverHtmlFromAdvertisedFeed(html, source, listingUrl, fetchImpl, retries) {
+  for (const feedUrl of advertisedFeedUrls(html, listingUrl || source.url)) {
+    try {
+      const entries = parseRss(await fetchText(feedUrl, fetchImpl, retries), source);
+      if (entries.length) {
+        console.log(`refresh-routed-feed: ${source.id} listing had no dated items; read ${entries.length} from ${feedUrl}.`);
+        return entries;
+      }
+    } catch (error) {
+      console.warn(`refresh-routed-feed: ${source.id} advertised feed ${feedUrl} failed: ${error.message}`);
+    }
+  }
+  return [];
+}
+
 async function fetchSource(source, fetchImpl, retries) {
   if (!source?.url) throw new Error('source URL is missing');
-  const body = await fetchText(source.url, fetchImpl, retries);
-  if (source.adapter === 'rss') return parseRss(body, source);
-  if (source.adapter === 'html') return parseHtml(body, source);
+  const page = await fetchDocument(source.url, fetchImpl, retries);
+  const body = page.text;
+  if (source.adapter === 'rss') {
+    const entries = parseRss(body, source);
+    if (entries.length) return entries;
+    return recoverEmptyArxiv(source, fetchImpl, retries);
+  }
+  if (source.adapter === 'html') {
+    const datedSource = withHtmlDateRules(source);
+    const entries = parseHtml(body, datedSource);
+    if (entries.length) return entries;
+    return recoverHtmlFromAdvertisedFeed(body, source, page.url, fetchImpl, retries);
+  }
   if (source.adapter === 'huggingnews') return parseHuggingNews(body, source);
   throw new Error(`unsupported adapter ${source.adapter || 'missing'}`);
 }

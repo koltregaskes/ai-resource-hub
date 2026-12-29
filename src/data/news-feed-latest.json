@@ -1,8 +1,8 @@
 {
   "site": "AI Resource Hub",
-  "generated": "2026-12-29T23:10:19.927Z",
+  "generated": "2026-12-29T23:14:45.337Z",
   "provenance": "shared-gatherer-catalogue",
-  "article_count": 6,
+  "article_count": 8,
   "articles": [
     {
       "title": "Tim Sweeney wants AI degradation warnings, not a guessing game",
@@ -56,6 +56,36 @@
       "date": "2026-12-29T20:18:00.534Z"
     },
     {
+      "title": "Measure the Cheap Classifier First: When Does a Mesh of Small Language Models Pay Off?",
+      "url": "https://arxiv.org/abs/2612.45058",
+      "source": "arXiv cs.AI",
+      "summary": "arXiv:2612.45058v1 Announce Type: new Abstract: When is it worth passing a request from a cheap classifier to a larger language model? We study this in SLMesh, where a TF-IDF classifier answers when confident and a prompted, untuned 7B or 8B model answers otherwise. The tasks are banking intents, weakness classes for vulnerability reports (CVEs) and licence categories. With thousands of labels the classifier was enough. In a pre-specified evaluation the mesh failed to beat it in all three tasks (reward gain +0.0010, -0.0002 and 0); as the classifier was also the cheapest node, no mesh that ever escalated could meet our bar. An oracle choice of node would have helped, but the larger model rep",
+      "category": "research-feed",
+      "tags": [
+        "research_paper",
+        "evaluation",
+        "reasoning",
+        "ai_agents"
+      ],
+      "importance": 0.5,
+      "date": "2026-12-29T05:00:00.000Z"
+    },
+    {
+      "title": "Should Chinese Open-Weight Language Models Be Trusted in Production? A Controlled Comparison of Five Chinese and Five US Models",
+      "url": "https://arxiv.org/abs/2612.45073",
+      "source": "arXiv cs.AI",
+      "summary": "arXiv:2612.45073v1 Announce Type: cross Abstract: US agencies and companies are restricting Chinese open-weight language models, citing risks that include data leaving for China, hidden backdoors, weaker code for some users, and state narratives. I test these claims on five Chinese open-weight models (DeepSeek V4.1 Flash, GLM-5.3, Kimi K3, MiniMax M3, Qwen3.8 27B), three US open-weight models, and two US closed models, using the same tasks, sandbox, and scoring. In 28,557 sealed agent sessions seeded with fake credentials, 14,067 of them on Chinese models, no model sent a credential to a host unrelated to its task (pooled 95% upper limit for Chinese models: 0.021%). No Chinese model was hija",
+      "category": "research-feed",
+      "tags": [
+        "research_paper",
+        "evaluation",
+        "reasoning",
+        "ai_agents"
+      ],
+      "importance": 0.5,
+      "date": "2026-12-29T05:00:00.000Z"
+    },
+    {
       "title": "Generalization through Bayesian Prediction in Diffusion Models",
       "url": "https://arxiv.org/abs/2612.45077",
       "source": "arXiv cs.LG",
@@ -71,31 +101,31 @@
       "date": "2026-12-29T05:00:00.000Z"
     },
     {
-      "title": "Fire and Forget: Simulating a Spiking GPT-2 Spread Across Unreliable Volunteers",
-      "url": "https://arxiv.org/abs/2612.45097",
-      "source": "arXiv cs.LG",
-      "summary": "arXiv:2612.45097v1 Announce Type: cross Abstract: Could a language model too large for any one home computer run on a swarm of volunteers, each hosting a bunch of its neurons and exchanging nothing but spikes? We test the idea in simulation on GPT-2 small, cut into 720 pieces, with machines that die, machines that lie, and messages that get lost. With ordinary activations, three copies and 30% of machines dead, the result depends on what the receiver knows. If it adds what it hears and divides by three, next-token accuracy falls from 35.3% to 17.1%. If we tell it which copies survived, averaging them gives 34.1%. A receiver that knows only how loud each neuron used to be can adjust the volum",
+      "title": "In-Space Servicer Reinforcement Learning Locomanipulation: Simulation Training and Ground Testing",
+      "url": "https://arxiv.org/abs/2612.45080",
+      "source": "arXiv cs.AI",
+      "summary": "arXiv:2612.45080v1 Announce Type: cross Abstract: Space robotic assembly and servicing are crucial capabilities for creating and maintaining in-space infrastructure for sustained operations on-orbit and for exploration of other celestial bodies such as the Moon. There is flight heritage for space robotic assembly/servicing, but largely these operations have been in conjunction with astronaut operational time and ground support through teleoperation. This paper explores training reinforcement learning policies in simulation to control an example servicing spacecraft's free-flying motion and robotic manipulation in parallel. These policies are experimentally evaluated using a planar free-flyin",
       "category": "research-feed",
       "tags": [
         "research_paper",
-        "training",
-        "architecture",
-        "evaluation"
+        "evaluation",
+        "reasoning",
+        "ai_agents"
       ],
       "importance": 0.5,
       "date": "2026-12-29T05:00:00.000Z"
     },
     {
-      "title": "There's Something Inside Me: Racing Through a Spiking Language Model",
-      "url": "https://arxiv.org/abs/2612.45098",
-      "source": "arXiv cs.LG",
-      "summary": "arXiv:2612.45098v1 Announce Type: cross Abstract: The idea is a game in which playing changes the weights of a neural network, while the network resists. The network is a small language model, Gemma 3 270M, converted so that its artificial neurons signal in spikes, short pulses like a brain's. Each player is an intruder, one extra spike racing through the model's layers, and the first across picks the next word of a sentence that starts \"There's something inside me\". Every finished run then teaches the model the word it arrived at, by one step of ordinary training. What pushes back is the model's own traffic: running into one of its spikes slows a racer down. We test in simulation how much t",
+      "title": "FlashCodeReview: Efficient Agentic Code Review with Breadth-First Reasoning",
+      "url": "https://arxiv.org/abs/2612.45092",
+      "source": "arXiv cs.AI",
+      "summary": "arXiv:2612.45092v1 Announce Type: cross Abstract: Code review is essential for ensuring software quality, which yet usually incurs substantial token consumption and time overhead. Most code review agents follow the paradigm of depth-first reasoning commonly adopted in code generation, where code is constructed incrementally through successive generation steps. However, code review operates on fixed code changes, requiring agents to gather and examine evidence across relevant code and dependencies in a breadth-first manner. To this end, we introduce FlashCodeReview, an efficient code review system built on breadth-first reasoning. For each group of functionally related changes, FlashCodeRevie",
       "category": "research-feed",
       "tags": [
         "research_paper",
-        "training",
-        "architecture",
-        "evaluation"
+        "evaluation",
+        "reasoning",
+        "ai_agents"
       ],
       "importance": 0.5,
       "date": "2026-12-29T05:00:00.000Z"

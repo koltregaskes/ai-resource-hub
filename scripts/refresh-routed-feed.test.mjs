@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import {
   CATALOGUE_PROVENANCE,
   applySiteFilter,
+  parseHtml,
   parseRss,
   refreshRoutedFeed,
   shouldSkipForFreshCentralExport,
@@ -185,6 +186,176 @@ test('arXiv replacement announcements are not treated as new public stories', ()
   </channel></rss>`;
   const entries = parseRss(xml, { url: 'https://rss.arxiv.org/rss/cs.LG', maxItems: 40 });
   assert.deepEqual(entries.map((entry) => entry.url), ['https://arxiv.org/abs/2612.41475']);
+});
+
+test('an HTML listing with no dated items reads the advertised RSS feed', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hub-routed-feed-'));
+  const outputPath = path.join(dir, 'news-feed-latest.json');
+  fs.writeFileSync(outputPath, `${JSON.stringify({
+    provenance: 'automated-rss-fallback',
+    generated: '2026-12-27T00:00:00.000Z',
+    articles: [],
+  }, null, 2)}\n`);
+  const listingUrl = 'https://catalogue.example/ai-listing';
+  const feedUrl = 'https://catalogue.example/rss/ai-listing/index.xml';
+  pipeline(dir, [{
+    id: 'catalogue-listing',
+    name: 'Catalogue Listing',
+    adapter: 'html',
+    url: listingUrl,
+    articleLinkPattern: '^https://catalogue\\.example/\\d{4}/',
+    tags: ['research_paper'],
+    sites: ['ai-resource-hub'],
+  }]);
+
+  const requested = [];
+  const result = await refreshRoutedFeed({
+    pipelineDir: dir,
+    outputPath,
+    now: new Date('2026-12-29T18:00:00.000Z'),
+    retries: 1,
+    fetchImpl: async (url) => {
+      requested.push(url);
+      if (FALLBACK_ONLY_URLS.includes(url)) {
+        throw new Error(`public refresh fell back to hardcoded RSS URL ${url}`);
+      }
+      if (url === listingUrl) {
+        return {
+          ok: true,
+          status: 200,
+          text: async () => `<html><head><link rel="alternate" type="application/rss+xml" href="/rss/ai-listing/index.xml"></head><body><a href="https://catalogue.example/ai-listing/current-story">Current AI story</a></body></html>`,
+        };
+      }
+      if (url === feedUrl) {
+        return {
+          ok: true,
+          status: 200,
+          text: async () => rssItem({
+            title: 'Catalogue listing publishes an AI research paper',
+            url: 'https://catalogue.example/research-paper',
+            date: 'Tue, 29 Dec 2026 12:00:00 +0000',
+            summary: 'The research paper reports a new AI benchmark.',
+          }),
+        };
+      }
+      throw new Error(`unexpected fetch ${url}`);
+    },
+  });
+
+  assert.deepEqual(requested, [listingUrl, feedUrl]);
+  assert.equal(result.wrote, true);
+  assert.equal(result.feed.articles[0].url, 'https://catalogue.example/research-paper');
+});
+
+test('an empty arXiv catalogue channel reads the category RSS feed', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hub-routed-feed-'));
+  const outputPath = path.join(dir, 'news-feed-latest.json');
+  fs.writeFileSync(outputPath, `${JSON.stringify({
+    provenance: 'automated-rss-fallback',
+    generated: '2026-12-27T00:00:00.000Z',
+    articles: [],
+  }, null, 2)}\n`);
+  const catalogueUrl = 'https://export.arxiv.org/rss/cs.AI';
+  const categoryUrl = 'https://rss.arxiv.org/rss/cs.AI';
+  pipeline(dir, [{
+    id: 'arxiv-cs-ai',
+    name: 'arXiv cs.AI',
+    adapter: 'rss',
+    url: catalogueUrl,
+    tags: ['research_paper'],
+    sites: ['ai-resource-hub'],
+  }]);
+
+  const requested = [];
+  const result = await refreshRoutedFeed({
+    pipelineDir: dir,
+    outputPath,
+    now: new Date('2026-12-29T18:00:00.000Z'),
+    retries: 1,
+    fetchImpl: async (url) => {
+      requested.push(url);
+      if (url === catalogueUrl) {
+        return {
+          ok: true,
+          status: 200,
+          text: async () => '<?xml version="1.0"?><rss version="2.0"><channel><title>cs.AI</title></channel></rss>',
+        };
+      }
+      if (url === categoryUrl) {
+        return {
+          ok: true,
+          status: 200,
+          text: async () => rssItem({
+            title: 'New language model evaluation paper',
+            url: 'https://arxiv.org/abs/2612.49999',
+            date: 'Tue, 29 Dec 2026 00:00:00 -0500',
+            summary: 'arXiv:2612.49999v1 Announce Type: new Abstract: A new AI evaluation.',
+          }),
+        };
+      }
+      throw new Error(`unexpected fetch ${url}`);
+    },
+  });
+
+  assert.deepEqual(requested, [catalogueUrl, categoryUrl]);
+  assert.equal(result.wrote, true);
+  assert.equal(result.feed.articles[0].url, 'https://arxiv.org/abs/2612.49999');
+});
+
+test('Meta AI listing cards supply a publication date', async () => {
+  const html = `<html><body>
+    <div class="_amda">
+      <a href="https://ai.meta.com/blog/assistive-robotics-university-of-pittsburgh-sam-dino/">Reimagining Independence with Meta AI models</a>
+      <div class="_amdj">Open Source</div>
+      <div class="_amdj">Jul 27, 2026</div>
+    </div>
+  </body></html>`;
+  const source = {
+    id: 'meta-ai-blog',
+    name: 'Meta AI Blog',
+    adapter: 'html',
+    url: 'https://ai.meta.com/blog/',
+    articleLinkPattern: '^https://ai\\.meta\\.com/blog/[^/?#]+/?$',
+    tags: ['research_paper'],
+    sites: ['ai-resource-hub'],
+    maxItems: 5,
+  };
+  const entries = parseHtml(html, {
+    ...source,
+    htmlCardClasses: ['_amda', '_amc_'],
+    htmlDateClasses: ['_amdj', '_amun'],
+  });
+  assert.equal(entries.length, 1);
+  assert.equal(entries[0].date, '2026-07-27T00:00:00.000Z');
+
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hub-routed-feed-'));
+  const outputPath = path.join(dir, 'news-feed-latest.json');
+  fs.writeFileSync(outputPath, `${JSON.stringify({
+    provenance: 'central-routed-export',
+    generated: '2026-12-20T00:00:00.000Z',
+    articles: [{
+      title: 'Older central AI story',
+      url: 'https://example.com/old',
+      source: 'Central',
+      date: '2026-12-20T00:00:00.000Z',
+    }],
+  }, null, 2)}\n`);
+  pipeline(dir, [source]);
+  const requested = [];
+  const result = await refreshRoutedFeed({
+    pipelineDir: dir,
+    outputPath,
+    now: new Date('2026-07-27T12:00:00.000Z'),
+    retries: 1,
+    fetchImpl: async (url) => {
+      requested.push(url);
+      if (url !== source.url) throw new Error(`unexpected fetch ${url}`);
+      return { ok: true, status: 200, text: async () => html };
+    },
+  });
+  assert.deepEqual(requested, [source.url]);
+  assert.equal(result.wrote, true);
+  assert.equal(result.feed.articles[0].date, '2026-07-27T00:00:00.000Z');
 });
 
 test('the hub site filter drops stories that miss include tags', () => {
