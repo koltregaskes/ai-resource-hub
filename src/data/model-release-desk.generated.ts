@@ -1,5 +1,5 @@
 export const modelReleaseDesk = {
-  "generatedAt": "2026-12-29T11:05:47.787Z",
+  "generatedAt": "2026-12-29T16:03:26.311Z",
   "releaseWindowDays": 120,
   "relatedStoryWindowDays": 30,
   "newestVerifiedRelease": "2026-12-11",
@@ -462,34 +462,9 @@ export const modelReleaseDesk = {
     ],
     "zhipu": [
       {
-        "title": "GLM-5.4 Is Live in AutoClaw: Z.ai's Flagship That Sees, Reads More and Thinks Deeper",
-        "date": "2026-12-03",
-        "url": "https://autoclaw.z.ai/en/blog/model/GLM-5.4/"
-      },
-      {
-        "title": "Meet GLM-5.4 in AutoClaw.",
-        "date": "2026-11-23",
-        "url": "https://autoclaw.z.ai/en/blog/model/fdbcf670-a0a2-4aed-8e9b-7f1ccca63027/"
-      },
-      {
         "title": "GLM-5.4: Toward Generalized Coding with Our First Loop Transformer",
         "date": "2026-11-23",
         "url": "https://z.ai/blog/glm-5.4"
-      },
-      {
-        "title": "GLM-5.3-Flash: More Intelligence with Less Compute",
-        "date": "2026-11-19",
-        "url": "https://autoclaw.z.ai/en/blog/model/glm-5.3-flash/"
-      },
-      {
-        "title": "GLM-5.3-flashX-Legal Is Now Available in AutoClaw",
-        "date": "2026-11-13",
-        "url": "https://autoclaw.z.ai/en/blog/model/GLM-5.3-flashX-Legal/"
-      },
-      {
-        "title": "GLM-Legal: Advancing Agentic Legal Intelligence",
-        "date": "2026-10-13",
-        "url": "https://autoclaw.z.ai/en/blog/model/GLM-Legal/"
       },
       {
         "title": "GLM-5.3-Flash",
@@ -3554,10 +3529,10 @@ export const modelReleaseDesk = {
       "outputPrice": 40,
       "outputPriceState": "verified",
       "pricingSource": "https://platform.claude.com/docs/en/about-claude/pricing",
-      "pricingUpdated": "2026-12-28",
+      "pricingUpdated": "2026-12-29",
       "tokenPriceCitation": {
         "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
-        "checkedAt": "2026-12-28",
+        "checkedAt": "2026-12-29",
         "tier": "standard",
         "stale": false
       },
@@ -4274,10 +4249,10 @@ export const modelReleaseDesk = {
       "outputPrice": 5,
       "outputPriceState": "verified",
       "pricingSource": "https://developers.openai.com/api/docs/pricing.md",
-      "pricingUpdated": "2026-12-28",
+      "pricingUpdated": "2026-12-29",
       "tokenPriceCitation": {
         "sourceUrl": "https://developers.openai.com/api/docs/pricing.md",
-        "checkedAt": "2026-12-28",
+        "checkedAt": "2026-12-29",
         "tier": "short context",
         "stale": false
       },
@@ -5191,10 +5166,10 @@ export const modelReleaseDesk = {
       "outputPrice": 0.5,
       "outputPriceState": "verified",
       "pricingSource": "https://platform.claude.com/docs/en/about-claude/pricing",
-      "pricingUpdated": "2026-12-28",
+      "pricingUpdated": "2026-12-29",
       "tokenPriceCitation": {
         "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
-        "checkedAt": "2026-12-28",
+        "checkedAt": "2026-12-29",
         "tier": "prompts up to 100,000 tokens",
         "stale": false
       },
@@ -5567,10 +5542,10 @@ export const modelReleaseDesk = {
       "outputPrice": 10,
       "outputPriceState": "verified",
       "pricingSource": "https://platform.claude.com/docs/en/about-claude/pricing",
-      "pricingUpdated": "2026-12-28",
+      "pricingUpdated": "2026-12-29",
       "tokenPriceCitation": {
         "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
-        "checkedAt": "2026-12-28",
+        "checkedAt": "2026-12-29",
         "tier": "standard",
         "stale": false
       },
@@ -5869,10 +5844,10 @@ export const modelReleaseDesk = {
       "outputPrice": 20,
       "outputPriceState": "verified",
       "pricingSource": "https://platform.claude.com/docs/en/about-claude/pricing",
-      "pricingUpdated": "2026-12-28",
+      "pricingUpdated": "2026-12-29",
       "tokenPriceCitation": {
         "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
-        "checkedAt": "2026-12-28",
+        "checkedAt": "2026-12-29",
         "tier": "standard",
         "stale": false
       },
@@ -6011,10 +5986,10 @@ export const modelReleaseDesk = {
       "outputPrice": 0.5,
       "outputPriceState": "verified",
       "pricingSource": "https://developers.openai.com/api/docs/pricing.md",
-      "pricingUpdated": "2026-12-28",
+      "pricingUpdated": "2026-12-29",
       "tokenPriceCitation": {
         "sourceUrl": "https://developers.openai.com/api/docs/pricing.md",
-        "checkedAt": "2026-12-28",
+        "checkedAt": "2026-12-29",
         "tier": "short context",
         "stale": false
       },
@@ -6454,10 +6429,10 @@ export const modelReleaseDesk = {
       "outputPrice": 6,
       "outputPriceState": "verified",
       "pricingSource": "https://docs.x.ai/developers/models",
-      "pricingUpdated": "2026-12-28",
+      "pricingUpdated": "2026-12-29",
       "tokenPriceCitation": {
         "sourceUrl": "https://docs.x.ai/developers/models",
-        "checkedAt": "2026-12-28",
+        "checkedAt": "2026-12-29",
         "tier": "prompts under 200k tokens",
         "stale": false
       },
