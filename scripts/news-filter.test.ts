@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import NewsFilter from '../src/components/NewsFilter';
+import NewsFilter, { inLastDay } from '../src/components/NewsFilter';
 
 function localDate(): string {
   const now = new Date();
@@ -24,6 +24,7 @@ interface TestStory {
   readerCategory: string;
   tags: string[];
   digestDate: string;
+  publishedAt?: string;
 }
 
 function story(overrides: Partial<TestStory> = {}): TestStory {
@@ -61,6 +62,18 @@ test('an unknown reader category never hides a story', () => {
   assert.match(html, /Showing 1 of 1 articles/);
   assert.match(html, /A useful AI tools story/);
   assert.doesNotMatch(html, /No articles found/);
+});
+
+test('topic controls appear only when stories carry real topics', () => {
+  assert.doesNotMatch(renderNews([story()]), />Topics<\/h3>/);
+  assert.match(renderNews([story({ tags: ['benchmark'] })]), />Topics<\/h3>/);
+});
+
+test('Last 24h means the last 24 hours, not since yesterday', () => {
+  const now = Date.parse('2026-12-29T18:00:00Z');
+  assert.ok(inLastDay(story({ publishedAt: '2026-12-28T18:00:00Z' }), now));
+  assert.ok(!inLastDay(story({ publishedAt: '2026-12-28T17:59:59Z' }), now));
+  assert.ok(!inLastDay(story(), now));
 });
 
 test('explicit content exclusions still apply', () => {
