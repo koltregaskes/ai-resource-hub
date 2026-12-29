@@ -1,10 +1,10 @@
 /**
- * The four homepage scoreboards (hub #618).
+ * The homepage scoreboards (hub #618).
  *
- * The names come from our own June 2026 benchmark plan, which has no current
- * scores. Until it does, a board shows one outside test as its source published
- * it, or "No score yet". Nothing here blends, averages, estimates or carries a
- * score forward: a row is one model, one test, one dated run.
+ * Each board asks one plain question and shows one outside test as its source
+ * published it. Nothing here blends, averages, estimates or carries a score
+ * forward: a row is one model, one test, one dated run. A question we hold no
+ * current test for is named in one line under the boards, with no score.
  */
 import { effortLabel } from '../data/benchmark-freshness';
 import { COMPOSITE_MEASUREMENT_MAX_AGE_DAYS } from '../data/benchmark-provenance';
@@ -25,21 +25,19 @@ export interface ScoreRow {
 }
 
 export interface ScoreboardDefinition {
-  id: 'floor' | 'operating' | 'frontier' | 'research';
-  name: string;
+  id: 'facts' | 'hardest';
   question: string;
-  /** The one outside test this board shows. Null when we hold none that fits. */
-  benchmarkId: string | null;
-  test: string | null;
-  /** What to do with the board, or why it is empty. */
+  /** The one outside test this board shows. */
+  benchmarkId: string;
+  test: string;
+  /** What to do with the board. */
   note: string;
   link: { path: string; label: string };
 }
 
 export const SCOREBOARDS: ScoreboardDefinition[] = [
   {
-    id: 'floor',
-    name: 'Floor Capability',
+    id: 'facts',
     question: 'Does it get basic facts right?',
     benchmarkId: 'simpleqa-verified',
     test: 'SimpleQA Verified: 1,000 short factual questions. Higher is better, out of 100.',
@@ -47,32 +45,19 @@ export const SCOREBOARDS: ScoreboardDefinition[] = [
     link: { path: 'benchmarks/simpleqa-verified/', label: 'About this test' },
   },
   {
-    id: 'frontier',
-    name: 'Frontier Reality',
+    id: 'hardest',
     question: 'How does it do on the hardest problems?',
     benchmarkId: 'frontiermath-tier-4-v2',
     test: 'FrontierMath Tier 4: 43 research-level maths problems. Higher is better, out of 100.',
     note: 'One answer moves a score by more than two points, so don’t choose between close scores. OpenAI funded this test and has access to part of it.',
     link: { path: 'benchmarks/frontiermath-tier-4-v2/', label: 'About this test' },
   },
-  {
-    id: 'operating',
-    name: 'Operating Envelope',
-    question: 'What does a finished job cost in money and time?',
-    benchmarkId: null,
-    test: null,
-    note: 'Our current speed readings time one short greeting per model. That is too little to rank on, so use the raw readings and list prices for now.',
-    link: { path: 'speed/', label: 'Speed readings' },
-  },
-  {
-    id: 'research',
-    name: 'Research Trust',
-    question: 'Do its answers match its sources?',
-    benchmarkId: null,
-    test: null,
-    note: 'We hold no current test of whether answers match the sources they cite. Open the source before you rely on a citation.',
-    link: { path: 'reliability-floor/', label: 'What we want to measure' },
-  },
+];
+
+/** Questions we want to answer and hold no current test for. Shown as one line, never as an empty board. */
+export const QUESTIONS_WITHOUT_A_SCORE = [
+  'what a finished job costs in money and time',
+  'whether answers match their sources',
 ];
 
 export interface ScoreboardRow {
@@ -107,7 +92,7 @@ function plainEffort(modelVersion: string | null | undefined): string | null {
 export function buildScoreboards(scores: ScoreRow[], now: Date, definitions = SCOREBOARDS): Scoreboard[] {
   const earliest = now.getTime() - SCOREBOARD_MAX_AGE_DAYS * 86_400_000;
   return definitions.map((definition) => {
-    const current = definition.benchmarkId === null ? [] : scores
+    const current = scores
       .filter((row) => {
         const measured = Date.parse(row.measured_at ?? '');
         return row.benchmark_id === definition.benchmarkId && Number.isFinite(row.score)

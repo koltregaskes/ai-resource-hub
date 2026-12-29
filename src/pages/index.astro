@@ -12,7 +12,7 @@ import {
   normaliseDateTime,
 } from '../data/hub-dashboard';
 import { getBenchmarkScores } from '../db/queries';
-import { buildScoreboards, SCOREBOARD_MAX_AGE_DAYS } from '../lib/home-scoreboards';
+import { buildScoreboards, QUESTIONS_WITHOUT_A_SCORE, SCOREBOARD_MAX_AGE_DAYS } from '../lib/home-scoreboards';
 import { getEditions } from '../data/newsletter-editions';
 import { storyPathForUrl } from '../data/news-stories';
 import { modelReleaseDesk } from '../data/model-release-desk.generated';
@@ -414,9 +414,9 @@ const tableLinks = [
         </div>
         <section class="airh-scoreboards" aria-labelledby="airh-scoreboards-title">
           <div class="airh-scoreboards-head">
-            <h2 id="airh-scoreboards-title">Four scoreboards</h2>
+            <h2 id="airh-scoreboards-title">How the models score</h2>
             <p>
-              We have no current scores of our own, so each board shows one outside test, or says there is no score yet.
+              We have no current scores of our own, so each board shows one outside test.
               We never blend tests, and a run drops off after {SCOREBOARD_MAX_AGE_DAYS} days.
               The method we drafted in June 2026 is <a href={`${base}benchmarks/meta/`}>in the archive</a>.
             </p>
@@ -425,14 +425,13 @@ const tableLinks = [
             {scoreboards.map((board) => (
               <article class="airh-table-card airh-scoreboard" data-scoreboard={board.id} data-scored={board.rows.length > 0 ? 'yes' : 'no'}>
                 <div class="airh-scoreboard-head">
-                  <span class="airh-home-kicker">{board.name}</span>
                   <h3>{board.question}</h3>
                 </div>
                 {board.rows.length > 0 ? (
                   <>
                     <p class="airh-scoreboard-test">{board.test}</p>
                     <table>
-                      <caption class="sr-only">{board.name}: top {board.rows.length} of {board.measuredCount} models measured in the last {SCOREBOARD_MAX_AGE_DAYS} days</caption>
+                      <caption class="sr-only">{board.question} Top {board.rows.length} of {board.measuredCount} models measured in the last {SCOREBOARD_MAX_AGE_DAYS} days</caption>
                       <thead><tr><th scope="col">Rank</th><th scope="col">Model</th><th scope="col">Score</th></tr></thead>
                       <tbody>
                         {board.rows.map((row) => (
@@ -459,6 +458,7 @@ const tableLinks = [
               </article>
             ))}
           </div>
+          <p class="airh-scoreboards-missing"><strong>No score yet:</strong> {QUESTIONS_WITHOUT_A_SCORE.join(', and ')}.</p>
         </section>
         <div class="airh-home-signals" aria-label="Today on the hub">
           {latestDigest && (
@@ -630,7 +630,7 @@ const tableLinks = [
         min-height: 1.5rem;
       }
 
-      /* Four scoreboards (hub #618). */
+      /* Homepage scoreboards (hub #618). */
       .airh-scoreboards { margin-top: calc(var(--airh-panel-gap) * 1.5); }
 
       .airh-scoreboards-head h2 {
@@ -646,6 +646,15 @@ const tableLinks = [
         font-size: 0.9rem;
         line-height: 1.55;
       }
+
+      .airh-scoreboards-missing {
+        margin: 0.9rem 0 0;
+        color: var(--color-text-secondary);
+        font-size: 0.9rem;
+        line-height: 1.5;
+      }
+
+      .airh-scoreboards-missing strong { color: var(--color-text-primary); }
 
       .airh-scoreboards a { color: var(--color-accent); }
       .airh-scoreboards a:hover { text-decoration: underline; }
