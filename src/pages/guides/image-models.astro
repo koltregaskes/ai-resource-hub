@@ -1,0 +1,63 @@
+---
+import GuideArticle from '../../components/GuideArticle.astro';
+import GuidePrices from '../../components/GuidePrices.astro';
+const rawBase = import.meta.env.BASE_URL;
+const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
+const sources = [
+  { label: 'Hugging Face Diffusers: text-to-image', url: 'https://github.com/huggingface/diffusers/blob/main/docs/source/en/using-diffusers/conditional_image_generation.md' },
+  { label: 'Hugging Face Diffusers: image-to-image', url: 'https://github.com/huggingface/diffusers/blob/main/docs/source/en/using-diffusers/img2img.md' },
+  { label: 'Hugging Face Diffusers: inpainting', url: 'https://github.com/huggingface/diffusers/blob/main/docs/source/en/using-diffusers/inpaint.md' },
+  { label: 'Black Forest Labs: FLUX models and licences', url: 'https://github.com/black-forest-labs/flux/blob/main/README.md' },
+  { label: 'Stable Diffusion v1: README (bias, watermark, licence)', url: 'https://github.com/CompVis/stable-diffusion/blob/main/README.md' },
+  { label: 'OpenAI API specification: images and provenance checks', url: 'https://github.com/openai/openai-openapi/blob/master/openapi.yaml' },
+  { label: 'Content Authenticity Initiative: C2PA library', url: 'https://github.com/contentauth/c2pa-rs/blob/main/README.md' },
+];
+---
+<GuideArticle
+  slug="image-models"
+  intro="Don’t pick an image model from its gallery. Pick it by the job you need done, the licence, and how it handles your own prompts."
+  checked="2026-12-29"
+  sources={sources}
+>
+  <p class="note"><strong>Short answer:</strong> test two services with the same three prompts from your own work. If you’ll sell or publish the result, read the licence before you start, not after.</p>
+
+  <h2>Match the tool to the job</h2>
+  <ul>
+    <li><strong>A new picture from words.</strong> Any text-to-image model does this. Most of this guide is about choosing one.</li>
+    <li><strong>A new version of a picture you have.</strong> Look for “image-to-image”. It starts from your picture and changes it to fit your prompt.</li>
+    <li><strong>One part of a picture changed.</strong> Look for “inpainting”. You mark the area to replace and the rest stays as it was.</li>
+    <li><strong>A logo or cut-out with no background.</strong> Check for transparent backgrounds. OpenAI’s image API has a setting for this.</li>
+  </ul>
+
+  <h2>What to test</h2>
+  <p>Many image models start from random noise and clear it step by step, guided by your words. That’s why the same prompt can give a different picture each time. Judge a model on several tries, not its best one.</p>
+  <ol>
+    <li><strong>A crowded scene.</strong> Ask for exact numbers and positions, such as “three red mugs to the left of a blue teapot”. Count them.</li>
+    <li><strong>Words in the picture.</strong> Ask for a sign with a name and a date. Check every letter.</li>
+    <li><strong>A person at work.</strong> Ask for a nurse, a builder or a chief executive with no other detail, and run it five times. The makers of Stable Diffusion warn that their model repeats biases from the pictures it learned from. See whose faces you get.</li>
+    <li><strong>Your real size.</strong> Models have sizes they work best at. Going smaller than a model was built for can lower the quality, so test at the size you’ll use.</li>
+  </ol>
+
+  <h2>What it costs</h2>
+  <GuidePrices
+    ids={['google:gemini-nano-banana-2.1', 'xai:grok-imagine-image-2.0', 'midjourney:basic', 'krea:basic']}
+    caption="From our checked price list. An old date means the price may have changed, so confirm it with the seller."
+  />
+  <p>Some services charge for each picture and others charge a monthly fee, so work out the cost of a picture you’d actually use. If you keep one in four, multiply the price by four. The <a href={`${base}model-prices/`}>full price list</a> has more.</p>
+
+  <h2>Can you use the picture commercially?</h2>
+  <p>It depends on the exact model, not only the company. FLUX is a clear example. The FLUX.1 [schnell] version has the Apache 2.0 licence. The FLUX.1 [dev] version has a non-commercial licence, and business use needs a separate one. The names differ by one word.</p>
+  <p>For anything important, save a copy of the terms on the day you made the picture. This guide isn’t legal advice, and copyright rules for AI pictures vary by country.</p>
+
+  <h2>What a content label proves</h2>
+  <p>Some files carry signed details of where they came from, using a standard called C2PA. Some also have a hidden watermark. A label that’s there is useful evidence.</p>
+  <p>A missing label proves nothing. OpenAI says so about its own checking tool: a picture can still have come from its models if the details were stripped or the watermark was damaged, and the tool doesn’t currently detect other companies’ models.</p>
+
+  <h2>Before you publish</h2>
+  <ul>
+    <li>Look at hands, text, reflections and anything you can count.</li>
+    <li>Keep the original file, the prompt and the model name.</li>
+    <li>Don’t use a real person’s likeness without permission.</li>
+    <li>Say it’s AI-made if a reader could take it for a photo.</li>
+  </ul>
+</GuideArticle>

@@ -1,0 +1,64 @@
+---
+import GuideArticle from '../../components/GuideArticle.astro';
+import GuidePrices from '../../components/GuidePrices.astro';
+const rawBase = import.meta.env.BASE_URL;
+const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
+const sources = [
+  { label: 'OpenAI API specification: speech, transcription, voices and shutdown dates', url: 'https://github.com/openai/openai-openapi/blob/master/openapi.yaml' },
+  { label: 'OpenAI Whisper: README (sizes, memory, licence)', url: 'https://github.com/openai/whisper/blob/main/README.md' },
+  { label: 'OpenAI Whisper: model card (limits)', url: 'https://github.com/openai/whisper/blob/main/model-card.md' },
+  { label: 'Piper: README', url: 'https://github.com/OHF-Voice/piper1-gpl/blob/main/README.md' },
+  { label: 'Kokoro: README', url: 'https://github.com/hexgrad/kokoro/blob/main/README.md' },
+  { label: 'Chatterbox: README (watermarking)', url: 'https://github.com/resemble-ai/chatterbox/blob/master/README.md' },
+  { label: 'JiWER: README (word error rate)', url: 'https://github.com/jitsi/jiwer/blob/master/README.md' },
+];
+---
+<GuideArticle
+  slug="voice-models"
+  intro="Voice models do two different jobs: reading text aloud, and turning speech into text. Decide which one you need first, because the best choice for each is different."
+  checked="2026-12-29"
+  sources={sources}
+>
+  <p class="note"><strong>Check this first:</strong> OpenAI’s documentation says all its text-to-speech models (<code>tts-1</code>, <code>tts-1-hd</code> and <code>gpt-4o-mini-tts</code>) are due to shut down on 6 January 2027. Don’t start a new project on them. If you already use one, plan your move now.</p>
+
+  <h2>Text to speech: reading aloud</h2>
+  <p>Pick by where the voice will run.</p>
+  <ul>
+    <li><strong>On your own device, for privacy or no running cost:</strong> try Piper, which is built to be fast and local. The NVDA screen reader and Home Assistant are among the projects that use it. Kokoro is another small model, with a licence (Apache) that allows business use.</li>
+    <li><strong>For narration with little setup:</strong> compare paid services. We list checked ElevenLabs prices below.</li>
+    <li><strong>For a live conversation:</strong> OpenAI points new projects to its Realtime service instead of the models that are closing.</li>
+  </ul>
+  <p>Test with your own script, not the demo. Use a full page, because a voice that sounds fine for one line can grate after five minutes. Include names, dates, prices and abbreviations, and note each one it gets wrong.</p>
+  <GuidePrices
+    ids={['elevenlabs:free', 'elevenlabs:starter', 'elevenlabs:creator']}
+    caption="From our checked price list. Check how much audio each plan includes before you choose."
+  />
+
+  <h2>Speech to text: transcripts</h2>
+  <p>Whisper is a sensible first try if your recordings are private. OpenAI released it under the MIT licence, and it runs on your own computer. Its “turbo” size needs about 6 GB of graphics memory and is about eight times as fast as the largest size, with a small loss in accuracy. The smallest sizes need about 1 GB.</p>
+  <p>Know its limits before you rely on it. OpenAI’s own notes say Whisper:</p>
+  <ul>
+    <li>can write words that nobody said;</li>
+    <li>is less accurate in some languages and accents than in others;</li>
+    <li>shouldn’t be used for high-risk decisions, or on people recorded without their consent;</li>
+    <li>hasn’t been properly tested at telling speakers apart;</li>
+    <li>can’t translate with the turbo size, so use “medium” or “large” for that.</li>
+  </ul>
+  <p>If you need to know who spoke, look for “speaker labels” or “diarisation”. Check the dates here too: OpenAI’s documentation says the older models behind its speaker labels and timestamps shut down on 26 February 2027.</p>
+
+  <h2>How to compare transcripts</h2>
+  <ol>
+    <li>Choose five minutes of your own audio, including the worst of it: background noise, two people at once, local names.</li>
+    <li>Type out a correct version by hand.</li>
+    <li>Run each service and count the words that are wrong, missing or added.</li>
+    <li>Divide by the number of words in your correct version. This is the word error rate, and lower is better.</li>
+    <li>Then read the errors. One wrong “not” matters more than ten missed “ums”.</li>
+  </ol>
+
+  <h2>Copying a voice needs permission</h2>
+  <p>Some services can copy a voice from a short recording. Get the person’s clear agreement in writing, and say what it covers. OpenAI’s service asks for a recorded consent before it will make a voice from a sample. If a service never asks, that’s your cue to be more careful, not less.</p>
+  <p>Tell listeners when a voice is AI. Some tools help. Chatterbox, for example, adds a hidden watermark to everything it makes, though its makers no longer support it.</p>
+  <p>To protect yourself, treat a familiar voice asking for money as unproven. Hang up and ring back on a number you already have.</p>
+
+  <p>For more services, see our <a href={`${base}compare/voice/`}>voice</a> and <a href={`${base}compare/speech/`}>speech-to-text</a> tables. Many prices there have no recorded check date, so confirm them with the seller.</p>
+</GuideArticle>

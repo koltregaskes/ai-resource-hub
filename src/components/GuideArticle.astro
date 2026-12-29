@@ -1,0 +1,76 @@
+---
+/**
+ * Shared shell for guide pages: the same look as the older guides, plus a
+ * dated sources list so every factual claim can be traced.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { guides } from '../data/guides';
+
+interface Props {
+  slug: string;
+  intro: string;
+  /** ISO date on which every source below was opened and read. */
+  checked: string;
+  sources: Array<{ label: string; url: string }>;
+}
+
+const { slug, intro, checked, sources } = Astro.props;
+const guide = guides.find((entry) => entry.slug === slug)!;
+const rawBase = import.meta.env.BASE_URL;
+const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
+const checkedLabel = new Date(checked).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+---
+
+<BaseLayout title={`${guide.title} - The AI Resource Hub`} description={guide.description}>
+  <article class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+    <nav class="text-xs text-(--color-text-muted) mb-4" aria-label="Breadcrumb">
+      <a href={base} class="hover:text-(--color-text-secondary) transition-colors">Home</a>
+      <span class="mx-2">/</span>
+      <a href={`${base}guides/`} class="hover:text-(--color-text-secondary) transition-colors">Guides</a>
+      <span class="mx-2">/</span>
+      <span class="text-(--color-text-secondary)">{guide.title}</span>
+    </nav>
+
+    <header class="mb-8">
+      <div class="flex flex-wrap items-center gap-3 mb-3 text-xs text-(--color-text-muted)">
+        <span class="px-2 py-0.5 rounded-full bg-(--color-bg-tertiary) text-(--color-text-primary)">{guide.category}</span>
+        <span>{guide.readTime}</span>
+        <span>Sources checked <time datetime={checked}>{checkedLabel}</time></span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-(--color-text-primary) mb-4">{guide.title}</h1>
+      <p class="text-lg text-(--color-text-secondary)">{intro}</p>
+    </header>
+
+    <div class="guide-body space-y-5 text-(--color-text-secondary) leading-relaxed">
+      <slot />
+    </div>
+
+    <section class="mt-12 p-5 rounded-xl bg-(--color-bg-card) border border-(--color-border)" aria-labelledby="guide-sources">
+      <h2 id="guide-sources" class="text-lg font-semibold text-(--color-text-primary) mb-3">Sources</h2>
+      <ul class="text-sm space-y-2 list-disc pl-5">
+        {sources.map((source) => (
+          <li><a href={source.url} class="text-(--color-accent) underline underline-offset-2 hover:text-(--color-accent-hover)" rel="noopener">{source.label}</a></li>
+        ))}
+      </ul>
+    </section>
+
+    <p class="mt-8"><a href={`${base}guides/`} class="inline-flex min-h-6 items-center text-(--color-accent) underline underline-offset-2">All guides</a></p>
+  </article>
+</BaseLayout>
+
+<style>
+  .guide-body :global(h2) { margin-top: 2.5rem; color: var(--color-text-primary); font-size: 1.5rem; font-weight: 700; }
+  .guide-body :global(ul) { list-style: disc; padding-left: 1.5rem; }
+  .guide-body :global(ol) { list-style: decimal; padding-left: 1.5rem; }
+  .guide-body :global(li) { margin-top: 0.4rem; }
+  .guide-body :global(a) { color: var(--color-accent); text-decoration: underline; text-underline-offset: 2px; }
+  .guide-body :global(a:hover) { color: var(--color-accent-hover); }
+  .guide-body :global(strong) { color: var(--color-text-primary); }
+  .guide-body :global(.note) {
+    padding: 1rem 1.25rem;
+    border: 1px solid color-mix(in srgb, var(--color-accent) 20%, transparent);
+    border-radius: 0.75rem;
+    background: var(--color-accent-glow);
+    color: var(--color-text-primary);
+  }
+</style>
