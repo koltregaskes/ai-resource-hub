@@ -11,16 +11,23 @@ import {
 } from '../src/data/hub-dashboard';
 import {
   getBenchmarkScores,
+  getBenchmarks,
   getRankableModelsByCategory,
 } from '../src/db/pg-cache';
 
 function expectedWithheldIds(now = Date.now()): string[] {
   const earliest = now - COMPOSITE_MEASUREMENT_MAX_AGE_DAYS * 86_400_000;
   const rankedIds = new Set(getMetaLeaderboard(Infinity).map((entry) => entry.id));
+  const weightedBenchmarkIds = new Set(
+    getBenchmarks()
+      .filter((benchmark) => Number(benchmark.weight) > 0)
+      .map((benchmark) => benchmark.id),
+  );
   const scoresByModel = new Map<string, ReturnType<typeof getBenchmarkScores>>();
 
   for (const score of getBenchmarkScores()) {
     if (score.model_category !== 'llm') continue;
+    if (!weightedBenchmarkIds.has(score.benchmark_id)) continue;
     const rows = scoresByModel.get(score.model_id) ?? [];
     rows.push(score);
     scoresByModel.set(score.model_id, rows);
@@ -76,7 +83,23 @@ test('a stale model is withheld on the public leaderboard rather than silently o
     assert.equal(rankedIds.has(entry.id), false, `${entry.id} cannot be both ranked and withheld`);
     assert.match(entry.withholdReason, /^Withheld\./);
     assert.equal('metaScore' in entry, false);
+    if (!entry.latestMeasurementAt) {
+      assert.equal(
+        entry.withholdReason,
+        'Withheld. Measurement dates are missing or incomplete.',
+        `${entry.id} has no measurement date, so it must not be labelled outside the 60-day window`,
+      );
+      assert.doesNotMatch(entry.withholdReason, /outside the 60-day window/);
+    }
   }
+
+  const dated = withheld.filter((entry) => entry.latestMeasurementAt);
+  const undated = withheld.filter((entry) => !entry.latestMeasurementAt);
+  assert.deepEqual(
+    withheld.map((entry) => entry.id),
+    [...dated, ...undated].map((entry) => entry.id),
+    'undated withheld rows must sort after dated rows',
+  );
 
   const staleOutsideWindow = withheld.filter((entry) => entry.inWindowBenchmarkCount === 0);
   assert.ok(staleOutsideWindow.length > 0, 'fixture should include a model whose evidence is entirely outside the window');
@@ -84,6 +107,11 @@ test('a stale model is withheld on the public leaderboard rather than silently o
     staleOutsideWindow.some((entry) => entry.id === 'o1'),
     'o1 is a current cache model whose public measurements sit outside the 60-day window',
   );
+
+  const dashboard = readFileSync(new URL('../src/data/hub-dashboard.ts', import.meta.url), 'utf8');
+  assert.match(dashboard, /Withheld\. Measurement dates are missing or incomplete\./);
+  assert.match(dashboard, /Number\.NEGATIVE_INFINITY/);
+  assert.match(dashboard, /toNumber\(benchmark\.weight\) > 0/);
 
   assert.match(page, /getWithheldCompositeModels/);
   assert.match(page, /id="withheld-composite"/);
@@ -94,4 +122,6 @@ test('a stale model is withheld on the public leaderboard rather than silently o
   assert.ok(withheldSection.length > 0, 'leaderboard page must keep a visible withheld section');
   assert.match(withheldSection, /Withheld/);
   assert.doesNotMatch(withheldSection, /metaScore/);
+  assert.doesNotMatch(withheldSection, /text-\[(?:10|11)px\]/);
+  assert.match(withheldSection, /text-xs/);
 });

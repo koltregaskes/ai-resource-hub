@@ -377,7 +377,7 @@ function formatReleaseDate(value: string | null): string {
     </p>
 
     <section class="mt-10" id="withheld-composite" aria-labelledby="withheld-composite-heading">
-      <p class="text-[11px] font-semibold uppercase tracking-[0.28em] text-(--color-text-muted)">Freshness window</p>
+      <p class="text-xs font-semibold uppercase tracking-[0.28em] text-(--color-text-muted)">Freshness window</p>
       <h2 id="withheld-composite-heading" class="mt-2 text-2xl font-bold text-(--color-text-primary)">Withheld from the evaluated composite</h2>
       <p class="mt-2 max-w-3xl text-sm leading-6 text-(--color-text-secondary)">
         These models have source-backed measurements on at least two benchmarks, but they do not have two distinct measurements from the last 60 days.
@@ -404,7 +404,7 @@ function formatReleaseDate(value: string | null): string {
                       <span class="w-2 h-2 rounded-full shrink-0" style={`background-color: ${model.providerColour}`}></span>
                       <span class="font-medium">{model.name}</span>
                     </a>
-                    <span class="text-[10px] text-(--color-text-muted)">{model.provider}</span>
+                    <span class="text-xs text-(--color-text-muted)">{model.provider}</span>
                     <p class="mt-1 text-xs text-(--color-text-muted) sm:hidden">
                       {model.latestMeasurementAt ? <>Latest measurement <time datetime={model.latestMeasurementAt}>{formatReleaseDate(model.latestMeasurementAt)}</time></> : 'Latest measurement undated'}
                     </p>

@@ -577,14 +577,40 @@ export function getMetaLeaderboard(limit = 10): MetaLeaderboardEntry[] {
     .slice(0, limit);
 }
 
+function withheldMeasurementSortValue(measuredAt: string | null): number {
+  if (!measuredAt) return Number.NEGATIVE_INFINITY;
+  const timestamp = Date.parse(measuredAt);
+  return Number.isFinite(timestamp) ? timestamp : Number.NEGATIVE_INFINITY;
+}
+
+function withheldCompositeReason(
+  latestMeasurementAt: string | null,
+  datesComplete: boolean,
+  now: number,
+): string {
+  if (!datesComplete || !latestMeasurementAt) {
+    return 'Withheld. Measurement dates are missing or incomplete.';
+  }
+  if (!isMeasurementInCompositeWindow(latestMeasurementAt, now)) {
+    return `Withheld. Latest measurement is outside the ${COMPOSITE_MEASUREMENT_MAX_AGE_DAYS}-day window.`;
+  }
+  return `Withheld. Fewer than two distinct benchmarks from the last ${COMPOSITE_MEASUREMENT_MAX_AGE_DAYS} days.`;
+}
+
 export function getWithheldCompositeModels(): WithheldCompositeEntry[] {
   const rankedIds = new Set(getMetaLeaderboard(Infinity).map((entry) => entry.id));
   const models = getRankableModelsByCategory('llm');
   const now = Date.now();
+  const weightedBenchmarkIds = new Set(
+    getBenchmarks()
+      .filter((benchmark) => toNumber(benchmark.weight) > 0)
+      .map((benchmark) => benchmark.id),
+  );
   const scoresByModel = new Map<string, BenchmarkScoreRow[]>();
 
   for (const score of getBenchmarkScores()) {
     if (score.model_category !== 'llm') continue;
+    if (!weightedBenchmarkIds.has(score.benchmark_id)) continue;
     if (!scoresByModel.has(score.model_id)) scoresByModel.set(score.model_id, []);
     scoresByModel.get(score.model_id)?.push(score);
   }
@@ -608,9 +634,6 @@ export function getWithheldCompositeModels(): WithheldCompositeEntry[] {
       const datesComplete = measurements.length === scores.length;
       const latestMeasurementAt = datesComplete ? measurements.at(-1) ?? null : null;
       const oldestMeasurementAt = datesComplete ? measurements[0] ?? null : null;
-      const latestIsOutsideWindow = latestMeasurementAt
-        ? !isMeasurementInCompositeWindow(latestMeasurementAt, now)
-        : true;
 
       return [{
         id: model.id,
@@ -621,13 +644,11 @@ export function getWithheldCompositeModels(): WithheldCompositeEntry[] {
         oldestMeasurementAt,
         benchmarkCount,
         inWindowBenchmarkCount,
-        withholdReason: latestIsOutsideWindow
-          ? `Withheld. Latest measurement is outside the ${COMPOSITE_MEASUREMENT_MAX_AGE_DAYS}-day window.`
-          : `Withheld. Fewer than two distinct benchmarks from the last ${COMPOSITE_MEASUREMENT_MAX_AGE_DAYS} days.`,
+        withholdReason: withheldCompositeReason(latestMeasurementAt, datesComplete, now),
       }];
     })
     .sort((a, b) =>
-      Date.parse(b.latestMeasurementAt ?? '') - Date.parse(a.latestMeasurementAt ?? '')
+      withheldMeasurementSortValue(b.latestMeasurementAt) - withheldMeasurementSortValue(a.latestMeasurementAt)
       || a.name.localeCompare(b.name));
 }
 
