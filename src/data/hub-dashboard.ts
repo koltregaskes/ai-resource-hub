@@ -453,14 +453,37 @@ function getFrontierEvidence(
 
 export const MIN_EVALUATED_BENCHMARKS = 2;
 
+export interface WithheldCompositeEntry {
+  id: string;
+  name: string;
+  provider: string;
+  providerColour: string;
+  latestMeasurementAt: string | null;
+  oldestMeasurementAt: string | null;
+  benchmarkCount: number;
+  inWindowBenchmarkCount: number;
+  withholdReason: string;
+}
+
+function compositeWindowBounds(now = Date.now()): { earliestMeasurement: number; now: number } {
+  return {
+    earliestMeasurement: now - COMPOSITE_MEASUREMENT_MAX_AGE_DAYS * 86_400_000,
+    now,
+  };
+}
+
+function isMeasurementInCompositeWindow(measuredAt: string | null | undefined, now = Date.now()): boolean {
+  const timestamp = Date.parse(measuredAt ?? '');
+  const { earliestMeasurement } = compositeWindowBounds(now);
+  return timestamp >= earliestMeasurement && timestamp <= now;
+}
+
 export function getMetaLeaderboard(limit = 10): MetaLeaderboardEntry[] {
   const models = getRankableModelsByCategory('llm');
   const now = Date.now();
-  const earliestMeasurement = now - COMPOSITE_MEASUREMENT_MAX_AGE_DAYS * 86_400_000;
-  const benchmarkScores = getBenchmarkScores().filter((row) => {
-    const measuredAt = Date.parse(row.measured_at ?? '');
-    return row.model_category === 'llm' && measuredAt >= earliestMeasurement && measuredAt <= now;
-  });
+  const benchmarkScores = getBenchmarkScores().filter((row) => (
+    row.model_category === 'llm' && isMeasurementInCompositeWindow(row.measured_at, now)
+  ));
   const measuredBenchmarkIds = new Set(benchmarkScores.map((row) => row.benchmark_id));
   const benchmarks = getBenchmarks().filter((benchmark) =>
     measuredBenchmarkIds.has(benchmark.id) && toNumber(benchmark.weight) > 0,
@@ -552,6 +575,60 @@ export function getMetaLeaderboard(limit = 10): MetaLeaderboardEntry[] {
       b.benchmarkCount - a.benchmarkCount ||
       a.name.localeCompare(b.name))
     .slice(0, limit);
+}
+
+export function getWithheldCompositeModels(): WithheldCompositeEntry[] {
+  const rankedIds = new Set(getMetaLeaderboard(Infinity).map((entry) => entry.id));
+  const models = getRankableModelsByCategory('llm');
+  const now = Date.now();
+  const scoresByModel = new Map<string, BenchmarkScoreRow[]>();
+
+  for (const score of getBenchmarkScores()) {
+    if (score.model_category !== 'llm') continue;
+    if (!scoresByModel.has(score.model_id)) scoresByModel.set(score.model_id, []);
+    scoresByModel.get(score.model_id)?.push(score);
+  }
+
+  return models
+    .flatMap((model): WithheldCompositeEntry[] => {
+      if (rankedIds.has(model.id)) return [];
+
+      const scores = scoresByModel.get(model.id) ?? [];
+      const benchmarkCount = new Set(scores.map((score) => score.benchmark_id)).size;
+      if (benchmarkCount < MIN_EVALUATED_BENCHMARKS) return [];
+
+      const inWindowScores = scores.filter((score) => isMeasurementInCompositeWindow(score.measured_at, now));
+      const inWindowBenchmarkCount = new Set(inWindowScores.map((score) => score.benchmark_id)).size;
+      if (inWindowBenchmarkCount >= MIN_EVALUATED_BENCHMARKS) return [];
+
+      const measurements = scores
+        .map((score) => normaliseDateTime(score.measured_at))
+        .filter((date): date is string => date !== null)
+        .sort((a, b) => Date.parse(a) - Date.parse(b));
+      const datesComplete = measurements.length === scores.length;
+      const latestMeasurementAt = datesComplete ? measurements.at(-1) ?? null : null;
+      const oldestMeasurementAt = datesComplete ? measurements[0] ?? null : null;
+      const latestIsOutsideWindow = latestMeasurementAt
+        ? !isMeasurementInCompositeWindow(latestMeasurementAt, now)
+        : true;
+
+      return [{
+        id: model.id,
+        name: model.name,
+        provider: model.provider_name,
+        providerColour: model.provider_colour,
+        latestMeasurementAt,
+        oldestMeasurementAt,
+        benchmarkCount,
+        inWindowBenchmarkCount,
+        withholdReason: latestIsOutsideWindow
+          ? `Withheld. Latest measurement is outside the ${COMPOSITE_MEASUREMENT_MAX_AGE_DAYS}-day window.`
+          : `Withheld. Fewer than two distinct benchmarks from the last ${COMPOSITE_MEASUREMENT_MAX_AGE_DAYS} days.`,
+      }];
+    })
+    .sort((a, b) =>
+      Date.parse(b.latestMeasurementAt ?? '') - Date.parse(a.latestMeasurementAt ?? '')
+      || a.name.localeCompare(b.name));
 }
 
 export function getFrontierNow(limit = 10): FrontierNowEntry[] {
@@ -710,7 +787,8 @@ export function hasCurrentCompositeMeasurements(
 ): boolean {
   const oldest = Date.parse(entry.oldestMeasurementAt ?? '');
   const latest = Date.parse(entry.latestMeasurementAt ?? '');
-  return oldest >= now - COMPOSITE_MEASUREMENT_MAX_AGE_DAYS * 86_400_000 && latest <= now;
+  return isMeasurementInCompositeWindow(entry.oldestMeasurementAt, now)
+    && isMeasurementInCompositeWindow(entry.latestMeasurementAt, now);
 }
 
 export function getDataPulse(basePath = '/', { currentCompositesOnly = false } = {}): DataPulseEntry[] {
