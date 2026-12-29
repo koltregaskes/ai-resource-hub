@@ -1,5 +1,5 @@
 export const modelReleaseDesk = {
-  "generatedAt": "2026-12-29T10:07:07.127Z",
+  "generatedAt": "2026-12-29T20:00:26.338Z",
   "releaseWindowDays": 120,
   "relatedStoryWindowDays": 30,
   "newestVerifiedRelease": "2026-12-11",
@@ -205,6 +205,16 @@ export const modelReleaseDesk = {
     ],
     "google": [
       {
+        "title": "The latest AI news we announced in December 2026",
+        "date": "2026-12-29",
+        "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/"
+      },
+      {
+        "title": "60 of our biggest announcements in 2026",
+        "date": "2026-12-29",
+        "url": "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/"
+      },
+      {
         "title": "6 ways to stick to your 2027 resolutions with Search",
         "date": "2026-12-28",
         "url": "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/"
@@ -253,16 +263,6 @@ export const modelReleaseDesk = {
         "title": "Advancing frontier cyber defense with Gemini Titanium",
         "date": "2026-12-16",
         "url": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/"
-      },
-      {
-        "title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
-        "date": "2026-12-16",
-        "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/"
-      },
-      {
-        "title": "How Gemini 4 is helping scientists accelerate their research",
-        "date": "2026-12-15",
-        "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/"
       }
     ],
     "minimax": [
@@ -462,34 +462,9 @@ export const modelReleaseDesk = {
     ],
     "zhipu": [
       {
-        "title": "GLM-5.4 Is Live in AutoClaw: Z.ai's Flagship That Sees, Reads More and Thinks Deeper",
-        "date": "2026-12-03",
-        "url": "https://autoclaw.z.ai/en/blog/model/GLM-5.4/"
-      },
-      {
-        "title": "Meet GLM-5.4 in AutoClaw.",
-        "date": "2026-11-23",
-        "url": "https://autoclaw.z.ai/en/blog/model/fdbcf670-a0a2-4aed-8e9b-7f1ccca63027/"
-      },
-      {
         "title": "GLM-5.4: Toward Generalized Coding with Our First Loop Transformer",
         "date": "2026-11-23",
         "url": "https://z.ai/blog/glm-5.4"
-      },
-      {
-        "title": "GLM-5.3-Flash: More Intelligence with Less Compute",
-        "date": "2026-11-19",
-        "url": "https://autoclaw.z.ai/en/blog/model/glm-5.3-flash/"
-      },
-      {
-        "title": "GLM-5.3-flashX-Legal Is Now Available in AutoClaw",
-        "date": "2026-11-13",
-        "url": "https://autoclaw.z.ai/en/blog/model/GLM-5.3-flashX-Legal/"
-      },
-      {
-        "title": "GLM-Legal: Advancing Agentic Legal Intelligence",
-        "date": "2026-10-13",
-        "url": "https://autoclaw.z.ai/en/blog/model/GLM-Legal/"
       },
       {
         "title": "GLM-5.3-Flash",
@@ -526,6 +501,18 @@ export const modelReleaseDesk = {
         "date": "2026-01-14",
         "url": "https://docs.z.ai/release-notes/new-released#2026-01-14",
         "modelName": "GLM-Image"
+      },
+      {
+        "title": "GLM-4.7",
+        "date": "2025-12-22",
+        "url": "https://docs.z.ai/release-notes/new-released#2025-12-22",
+        "modelName": "GLM-4.7"
+      },
+      {
+        "title": "GLM-4.6",
+        "date": "2025-09-30",
+        "url": "https://docs.z.ai/release-notes/new-released#2025-09-30",
+        "modelName": "GLM-4.6"
       }
     ]
   },
@@ -592,9 +579,9 @@ export const modelReleaseDesk = {
       "pricingUpdated": null,
       "tokenPriceCitation": null,
       "summary": "Kimi K3.2 Flash is a currently tracked release from Moonshot AI. Auto-tracked from OpenRouter discovery (moonshotai/kimi-k3.2-flash); awaiting official verification. This is a discovery-only record. It must stay on the watchlist until a model-level primary source confirms it.",
-      "dek": "Moonshot AI's Kimi K3.2 Flash is on the release desk with 0 related stories and 0 benchmark signals to review.",
+      "dek": "Moonshot AI's Kimi K3.2 Flash is on the release desk with 0 related stories and 2 benchmark signals to review.",
       "whyItMatters": [
-        "Benchmark coverage is still thin, so the first post should separate launch claims from verified performance.",
+        "There are already 2 benchmark signal(s) attached, so we can compare claims against measured results quickly.",
         "This still needs outside coverage gathering, so the editor should expect a source-light draft first."
       ],
       "checklist": [
@@ -607,14 +594,39 @@ export const modelReleaseDesk = {
       "threadPlan": [
         "Lead with the hook: what Moonshot AI actually launched with Kimi K3.2 Flash, and why it matters now.",
         "Follow with the official facts only: availability, context window, pricing, access level, and any stated positioning against the previous family.",
-        "Be explicit that benchmark and eval coverage is still thin, so the first take should stay launch-first rather than overclaiming performance.",
+        "Add the benchmark and eval slide next so readers can separate launch claims from measured evidence.",
         "Flag the missing outside reaction lane so the editor knows to top up community or analyst feedback before publish.",
         "Keep the chronology explicit: this release landed on 25 Dec 2026 and should be framed against the models it is replacing or competing with."
       ],
-      "benchmarkHighlights": [],
+      "benchmarkHighlights": [
+        {
+          "benchmark_id": "gpqa-diamond",
+          "benchmark_name": "GPQA Diamond",
+          "category": "reasoning",
+          "score": 92.10858586,
+          "scale_max": 100,
+          "source": "Epoch AI",
+          "sourceUrl": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FR3rEcLn2pbYJRDnRMwurGN.eval",
+          "measuredAt": "2026-12-29T13:33:07.000Z",
+          "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), gpqa_diamond.csv, run R3rEcLn2pbYJRDnRMwurGN, kimi-k3.2-flash_max. Best score across scorers; date is the evaluation start.",
+          "evidenceState": "verified-row"
+        },
+        {
+          "benchmark_id": "simpleqa-verified",
+          "benchmark_name": "SimpleQA Verified",
+          "category": "knowledge",
+          "score": 34.8,
+          "scale_max": 100,
+          "source": "Epoch AI",
+          "sourceUrl": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FXppLwXeBYxFqEdAcPUcLFh.eval",
+          "measuredAt": "2026-12-29T13:33:21.000Z",
+          "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), simpleqa_verified.csv, run XppLwXeBYxFqEdAcPUcLFh, kimi-k3.2-flash_max. Best score across scorers; date is the evaluation start.",
+          "evidenceState": "verified-row"
+        }
+      ],
       "relatedStories": [],
       "draftPath": "editorial/release-drafts/2026-12-29-kimi-k3-2-flash-release-brief.md",
-      "benchmarkCount": 0,
+      "benchmarkCount": 2,
       "storyCount": 0,
       "sourceCount": 0
     },
@@ -3554,10 +3566,10 @@ export const modelReleaseDesk = {
       "outputPrice": 40,
       "outputPriceState": "verified",
       "pricingSource": "https://platform.claude.com/docs/en/about-claude/pricing",
-      "pricingUpdated": "2026-12-28",
+      "pricingUpdated": "2026-12-29",
       "tokenPriceCitation": {
         "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
-        "checkedAt": "2026-12-28",
+        "checkedAt": "2026-12-29",
         "tier": "standard",
         "stale": false
       },
@@ -4274,10 +4286,10 @@ export const modelReleaseDesk = {
       "outputPrice": 5,
       "outputPriceState": "verified",
       "pricingSource": "https://developers.openai.com/api/docs/pricing.md",
-      "pricingUpdated": "2026-12-28",
+      "pricingUpdated": "2026-12-29",
       "tokenPriceCitation": {
         "sourceUrl": "https://developers.openai.com/api/docs/pricing.md",
-        "checkedAt": "2026-12-28",
+        "checkedAt": "2026-12-29",
         "tier": "short context",
         "stale": false
       },
@@ -5191,10 +5203,10 @@ export const modelReleaseDesk = {
       "outputPrice": 0.5,
       "outputPriceState": "verified",
       "pricingSource": "https://platform.claude.com/docs/en/about-claude/pricing",
-      "pricingUpdated": "2026-12-28",
+      "pricingUpdated": "2026-12-29",
       "tokenPriceCitation": {
         "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
-        "checkedAt": "2026-12-28",
+        "checkedAt": "2026-12-29",
         "tier": "prompts up to 100,000 tokens",
         "stale": false
       },
@@ -5567,10 +5579,10 @@ export const modelReleaseDesk = {
       "outputPrice": 10,
       "outputPriceState": "verified",
       "pricingSource": "https://platform.claude.com/docs/en/about-claude/pricing",
-      "pricingUpdated": "2026-12-28",
+      "pricingUpdated": "2026-12-29",
       "tokenPriceCitation": {
         "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
-        "checkedAt": "2026-12-28",
+        "checkedAt": "2026-12-29",
         "tier": "standard",
         "stale": false
       },
@@ -5869,10 +5881,10 @@ export const modelReleaseDesk = {
       "outputPrice": 20,
       "outputPriceState": "verified",
       "pricingSource": "https://platform.claude.com/docs/en/about-claude/pricing",
-      "pricingUpdated": "2026-12-28",
+      "pricingUpdated": "2026-12-29",
       "tokenPriceCitation": {
         "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
-        "checkedAt": "2026-12-28",
+        "checkedAt": "2026-12-29",
         "tier": "standard",
         "stale": false
       },
@@ -6011,10 +6023,10 @@ export const modelReleaseDesk = {
       "outputPrice": 0.5,
       "outputPriceState": "verified",
       "pricingSource": "https://developers.openai.com/api/docs/pricing.md",
-      "pricingUpdated": "2026-12-28",
+      "pricingUpdated": "2026-12-29",
       "tokenPriceCitation": {
         "sourceUrl": "https://developers.openai.com/api/docs/pricing.md",
-        "checkedAt": "2026-12-28",
+        "checkedAt": "2026-12-29",
         "tier": "short context",
         "stale": false
       },
@@ -6454,10 +6466,10 @@ export const modelReleaseDesk = {
       "outputPrice": 6,
       "outputPriceState": "verified",
       "pricingSource": "https://docs.x.ai/developers/models",
-      "pricingUpdated": "2026-12-28",
+      "pricingUpdated": "2026-12-29",
       "tokenPriceCitation": {
         "sourceUrl": "https://docs.x.ai/developers/models",
-        "checkedAt": "2026-12-28",
+        "checkedAt": "2026-12-29",
         "tier": "prompts under 200k tokens",
         "stale": false
       },

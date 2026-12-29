@@ -3820,6 +3820,28 @@
     "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), simpleqa_verified.csv, run mZLWt2JSYvJyGhMvji7CT8, kimi-k3_max. Best score across scorers; date is the evaluation start."
   },
   {
+    "modelId": "kimi-k3.2-flash",
+    "benchmarkId": "gpqa-diamond",
+    "score": 92.10858586,
+    "modelVersion": "kimi-k3.2-flash_max",
+    "stderr": 1.69602595,
+    "source": "Epoch AI",
+    "sourceUrl": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FR3rEcLn2pbYJRDnRMwurGN.eval",
+    "measuredAt": "2026-12-29T13:33:07.000Z",
+    "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), gpqa_diamond.csv, run R3rEcLn2pbYJRDnRMwurGN, kimi-k3.2-flash_max. Best score across scorers; date is the evaluation start."
+  },
+  {
+    "modelId": "kimi-k3.2-flash",
+    "benchmarkId": "simpleqa-verified",
+    "score": 34.8,
+    "modelVersion": "kimi-k3.2-flash_max",
+    "stderr": 1.50706046,
+    "source": "Epoch AI",
+    "sourceUrl": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FXppLwXeBYxFqEdAcPUcLFh.eval",
+    "measuredAt": "2026-12-29T13:33:21.000Z",
+    "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), simpleqa_verified.csv, run XppLwXeBYxFqEdAcPUcLFh, kimi-k3.2-flash_max. Best score across scorers; date is the evaluation start."
+  },
+  {
     "modelId": "llama-3.1-70b",
     "benchmarkId": "gpqa-diamond",
     "score": 44.19191919,

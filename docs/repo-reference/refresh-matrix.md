@@ -1,6 +1,6 @@
 # Refresh Matrix
 
-Generated: 29 Dec 2026, 10:07 UTC
+Generated: 29 Dec 2026, 20:00 UTC
 
 This mirrors the public updates page in a repo-readable format so contributors can see what is automated, what is mixed, and where manual review still exists.
 
@@ -11,10 +11,10 @@ This mirrors the public updates page in a repo-readable format so contributors c
 | AI milestones | Curated updates as research lands | Mixed | Not yet tracked |
 | Regional availability | Manual review with official-source refresh | Mixed | 05 Dec 2026, 23:57 UTC |
 | Models and releases | Hourly automated refresh | Mixed | 19 Nov 2026, 12:00 UTC |
-| Benchmarks and evals | Hourly collection attempts; measurement dates vary | Automated | 27 Dec 2026, 00:05 UTC |
-| Pricing and value | Hourly automated refresh | Automated | 29 Dec 2026, 10:06 UTC |
-| News and release watch | After each central news export | Mixed | 28 Dec 2026, 22:30 UTC |
-| Provider status | Hourly automated refresh | Automated | 29 Dec 2026, 10:06 UTC |
+| Benchmarks and evals | Hourly collection attempts; measurement dates vary | Automated | 29 Dec 2026, 13:33 UTC |
+| Pricing and value | Hourly automated refresh | Automated | 29 Dec 2026, 20:00 UTC |
+| News and release watch | After each central news export | Mixed | 29 Dec 2026, 16:05 UTC |
+| Provider status | Hourly automated refresh | Automated | 29 Dec 2026, 20:00 UTC |
 | Guides and learning | Manual editorial review | Manual | Not yet tracked |
 
 ## AI milestones
@@ -79,7 +79,7 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 - Cadence: Hourly collection attempts; measurement dates vary
 - Automation: Automated
-- Last refreshed: 27 Dec 2026, 00:05 UTC
+- Last refreshed: 29 Dec 2026, 13:33 UTC
 - Category route: `/benchmarks/`
 
 
@@ -92,13 +92,13 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 ### Last Visible Updates
 
-- 27 Dec 2026, 00:05 UTC: Latest dated benchmark result - The date the result was measured. (`/benchmarks/`)
+- 29 Dec 2026, 13:33 UTC: Latest dated benchmark result - The date the result was measured. (`/benchmarks/`)
 
 ## Pricing and value
 
 - Cadence: Hourly automated refresh
 - Automation: Automated
-- Last refreshed: 29 Dec 2026, 10:06 UTC
+- Last refreshed: 29 Dec 2026, 20:00 UTC
 - Category route: `/compare/llm/`
 
 
@@ -110,13 +110,13 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 ### Last Visible Updates
 
-- 29 Dec 2026, 10:06 UTC: OpenRouter pricing refresh - Pulled live routed endpoint pricing and model discovery data. (`/compare/llm/`)
+- 29 Dec 2026, 20:00 UTC: OpenRouter pricing refresh - Pulled live routed endpoint pricing and model discovery data. (`/compare/llm/`)
 
 ## News and release watch
 
 - Cadence: After each central news export
 - Automation: Mixed
-- Last refreshed: 28 Dec 2026, 22:30 UTC
+- Last refreshed: 29 Dec 2026, 16:05 UTC
 - Category route: `/news/`
 
 
@@ -127,15 +127,15 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 ### Last Visible Updates
 
-- 28 Dec 2026, 22:30 UTC: AI’s gift to workers in 2027 could be more security holes to patch - TechCrunch AI (Tools) ([source](https://techcrunch.com/2026/12/28/ais-gift-to-workers-in-2027-could-be-more-security-holes-to-patch/))
-- 28 Dec 2026, 21:27 UTC: Can a word-guessing game keep AI under control? - TechCrunch AI (Tools) ([source](https://techcrunch.com/2026/12/28/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/))
-- 28 Dec 2026, 20:33 UTC: When OpenAI ships your roadmap: 5 lessons for AI founders in 2027 - TechCrunch AI (Tools) ([source](https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027/))
+- 29 Dec 2026, 16:05 UTC: Nvidia’s biggest startup bets since 2023, from AI labs to robots - TechCrunch AI (Tools) ([source](https://techcrunch.com/2026/12/29/nvidias-ai-empire-a-look-at-its-top-startup-investments/))
+- 29 Dec 2026, 15:45 UTC: AI will get cheaper to use, and pricier to build, in 2027 - TechCrunch AI (Tools) ([source](https://techcrunch.com/2026/12/29/ai-will-get-cheaper-to-use-and-pricier-to-build-in-2027/))
+- 29 Dec 2026, 13:57 UTC: PlayStation has been training AI on your personal data for months - The Verge AI (Tools) ([source](https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training))
 
 ## Provider status
 
 - Cadence: Hourly automated refresh
 - Automation: Automated
-- Last refreshed: 29 Dec 2026, 10:06 UTC
+- Last refreshed: 29 Dec 2026, 20:00 UTC
 - Category route: `/status/`
 
 
@@ -146,9 +146,9 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 ### Last Visible Updates
 
-- 29 Dec 2026, 10:06 UTC: Fireworks AI - Partial outage ([source](https://status.fireworks.ai))
-- 29 Dec 2026, 10:06 UTC: Anthropic - All Systems Operational ([source](https://status.claude.com))
-- 29 Dec 2026, 10:06 UTC: Cohere - All systems operational ([source](https://status.cohere.io))
+- 29 Dec 2026, 20:00 UTC: Fireworks AI - Partial outage ([source](https://status.fireworks.ai))
+- 29 Dec 2026, 20:00 UTC: Anthropic - All Systems Operational ([source](https://status.claude.com))
+- 29 Dec 2026, 20:00 UTC: Cohere - All systems operational ([source](https://status.cohere.io))
 
 ## Guides and learning
 
