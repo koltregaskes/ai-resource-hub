@@ -11,10 +11,8 @@ import {
   getMetaLeaderboard,
   normaliseDateTime,
 } from '../data/hub-dashboard';
-import {
-  getMetaBenchmarkOverview,
-  type MetaBenchmarkLeaderboardEntry,
-} from '../data/internal-meta-benchmarks';
+import { getBenchmarkScores } from '../db/queries';
+import { buildScoreboards, SCOREBOARD_MAX_AGE_DAYS } from '../lib/home-scoreboards';
 import { getEditions } from '../data/newsletter-editions';
 import { storyPathForUrl } from '../data/news-stories';
 import { modelReleaseDesk } from '../data/model-release-desk.generated';
@@ -56,65 +54,6 @@ type HomeRow = {
 };
 
 const metaLeaderboardAll = getMetaLeaderboard(250);
-
-// The internal Kol benchmark is retained as a historical snapshot until the
-// versioned runner produces fresh, reproducible evidence.
-const metaOverview = getMetaBenchmarkOverview();
-const metaRanked = metaOverview.leaderboard.filter((entry) => entry.rankStatus === 'ranked');
-const metaPartialCount = metaOverview.leaderboard.length - metaRanked.length;
-const CONFIDENCE_TIP =
-  'Confidence describes how strong the evidence is for this provisional score. It is not another model grade.';
-const DEEPSWE_URL = 'https://deepswe.datacurve.ai/';
-
-type MetaLane = {
-  id: string;
-  label: string;
-  tip: string;
-  scoreLabel: string;
-  scoreOf: (entry: MetaBenchmarkLeaderboardEntry) => number;
-};
-
-const metaLanes: MetaLane[] = [
-  {
-    id: 'floor',
-    label: 'Floor Capability',
-    tip: 'Dependable everyday capability: accuracy, instruction discipline, honesty, reasoning floor, agent/coding, operating envelope. 0-100 saturation scale; 100 means routine failures have effectively disappeared.',
-    scoreLabel: 'Floor score',
-    scoreOf: (entry) => entry.metaScores.floorCapability,
-  },
-  {
-    id: 'operating',
-    label: 'Operating Envelope',
-    tip: 'Cost, time, output tokens, speed, and operational friction. 0-100 saturation scale.',
-    scoreLabel: 'Ops score',
-    scoreOf: (entry) => entry.metaScores.operatingEnvelope,
-  },
-  {
-    id: 'frontier',
-    label: 'Frontier Reality',
-    tip: 'Peak capability on the hardest current evidence. 0-100 saturation scale.',
-    scoreLabel: 'Frontier score',
-    scoreOf: (entry) => entry.metaScores.frontierReality,
-  },
-  {
-    id: 'research',
-    label: 'Research Trust',
-    tip: 'How far the evidence trail can be trusted for research-grade use. 0-100 saturation scale.',
-    scoreLabel: 'Research score',
-    scoreOf: (entry) => entry.metaScores.researchTrust,
-  },
-];
-
-const metaLaneRows = metaLanes.map((lane) => ({
-  lane,
-  rows: [...metaRanked].sort((a, b) => lane.scoreOf(b) - lane.scoreOf(a)),
-}));
-
-function dsweCompact(entry: MetaBenchmarkLeaderboardEntry): string {
-  const dswe = entry.dsweMetrics;
-  if (!dswe) return 'pending';
-  return `${dswe.passAt1Pct}% · $${dswe.averageCostUsd.toFixed(2)} · ${dswe.averageTimeMinutes}m · ${dswe.outputTokensK}k`;
-}
 
 const dataPulse = getDataPulse(base, { currentCompositesOnly: true })
   .flatMap((lane) => lane.updatedAt ? [{ ...lane, updatedAt: lane.updatedAt }] : []);
@@ -303,7 +242,8 @@ const latestTimestamp = [
 
 const tickerItems = pinActivity(
   activities.map((entry) => ({
-    time: formatRelativeTime(entry.date),
+    // Posts carry a date but no time, so an age in hours would be made up.
+    time: entry.category === 'blog' ? formatDateLabel(entry.date) : formatRelativeTime(entry.date),
     label: entry.title,
     detail: entry.detail,
     href: entry.href ?? `${base}changelog/`,
@@ -314,7 +254,7 @@ const tickerItems = pinActivity(
     const essay = getNewestBlogActivity(base);
     if (!essay) return null;
     return {
-      time: formatRelativeTime(essay.date),
+      time: formatDateLabel(essay.date),
       label: essay.title,
       detail: essay.detail,
       href: essay.href ?? `${base}blog/`,
@@ -350,6 +290,8 @@ const officialReleases = modelReleaseDesk.releases
 const latestReleases = modelReleaseDesk.releases.slice(0, 6);
 const confirmedLast30 = officialReleases.filter((release) => release.ageDays !== null && release.ageDays <= 30).length;
 const pulseDate = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', day: 'numeric', month: 'short', year: 'numeric' });
+
+const scoreboards = buildScoreboards(getBenchmarkScores(), new Date());
 
 const tableLinks = [
   { href: `${base}cheapest/`, label: 'Lowest-cost AI models' },
@@ -470,6 +412,54 @@ const tableLinks = [
             </ol>
           </section>
         </div>
+        <section class="airh-scoreboards" aria-labelledby="airh-scoreboards-title">
+          <div class="airh-scoreboards-head">
+            <h2 id="airh-scoreboards-title">Four scoreboards</h2>
+            <p>
+              We have no current scores of our own, so each board shows one outside test, or says there is no score yet.
+              We never blend tests, and a run drops off after {SCOREBOARD_MAX_AGE_DAYS} days.
+              The method we drafted in June 2026 is <a href={`${base}benchmarks/meta/`}>in the archive</a>.
+            </p>
+          </div>
+          <div class="airh-scoreboards-grid">
+            {scoreboards.map((board) => (
+              <article class="airh-table-card airh-scoreboard" data-scoreboard={board.id} data-scored={board.rows.length > 0 ? 'yes' : 'no'}>
+                <div class="airh-scoreboard-head">
+                  <span class="airh-home-kicker">{board.name}</span>
+                  <h3>{board.question}</h3>
+                </div>
+                {board.rows.length > 0 ? (
+                  <>
+                    <p class="airh-scoreboard-test">{board.test}</p>
+                    <table>
+                      <caption class="sr-only">{board.name}: top {board.rows.length} of {board.measuredCount} models measured in the last {SCOREBOARD_MAX_AGE_DAYS} days</caption>
+                      <thead><tr><th scope="col">Rank</th><th scope="col">Model</th><th scope="col">Score</th></tr></thead>
+                      <tbody>
+                        {board.rows.map((row) => (
+                          <tr>
+                            <td>{row.rank}{row.tied && '='}</td>
+                            <th scope="row">
+                              <a href={`${base}models/${row.modelId}/`}>{row.modelName}</a>
+                              <small>Run <time datetime={row.measuredAt}>{pulseDate.format(new Date(row.measuredAt))}</time>{row.effort && ` · ${row.effort}`}</small>
+                            </th>
+                            <td>{row.sourceUrl ? <a href={row.sourceUrl} rel="noopener" target="_blank" aria-label={`${row.score.toFixed(1)}, source run for ${row.modelName}`}>{row.score.toFixed(1)}</a> : row.score.toFixed(1)}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </>
+                ) : (
+                  <p class="airh-scoreboard-none">No score yet</p>
+                )}
+                <p class="airh-scoreboard-note">{board.note}</p>
+                <div class="airh-table-foot">
+                  <span>{board.rows.length > 0 ? `${board.source} · top ${board.rows.length} of ${board.measuredCount}` : 'No current evidence'}</span>
+                  <a href={`${base}${board.link.path}`}>{board.link.label} &rarr;</a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
         <div class="airh-home-signals" aria-label="Today on the hub">
           {latestDigest && (
             <a href={`${base}news/`}>
@@ -578,36 +568,6 @@ const tableLinks = [
   </script>
 
   <script is:inline>
-    (() => {
-      const laneButtons = Array.from(document.querySelectorAll('[data-airh-meta-lane]'));
-      if (!laneButtons.length) return;
-      const panels = Array.from(document.querySelectorAll('[data-airh-meta-panel]'));
-      const title = document.querySelector('[data-airh-meta-title]');
-      const summary = document.querySelector('[data-airh-meta-summary]');
-      const rankedCount = panels.length
-        ? panels[0].querySelectorAll('tbody tr').length
-        : 0;
-
-      laneButtons.forEach((button) => {
-        button.addEventListener('click', () => {
-          const lane = button.getAttribute('data-airh-meta-lane');
-          const label = button.textContent.replace(/\d+\s*$/, '').trim();
-          laneButtons.forEach((other) => {
-            const active = other === button;
-            other.classList.toggle('is-active', active);
-            other.setAttribute('aria-selected', String(active));
-          });
-          panels.forEach((panel) => {
-            panel.hidden = panel.getAttribute('data-airh-meta-panel') !== lane;
-          });
-          if (title) title.textContent = `${label} - historical benchmark snapshot`;
-          if (summary) summary.textContent = `${rankedCount} historical rows - snapshot from 12 June 2026`;
-        });
-      });
-    })();
-  </script>
-
-  <script is:inline>
     // Browsers leave a partly visible link where it is on Tab; bring the whole of it into view.
     document.querySelector('.airh-ticker-window')?.addEventListener('focusin', (event) => {
       if (event.target.matches('a:focus-visible')) event.target.scrollIntoView({ block: 'nearest', inline: 'nearest' });
@@ -669,6 +629,103 @@ const tableLinks = [
         align-items: center;
         min-height: 1.5rem;
       }
+
+      /* Four scoreboards (hub #618). */
+      .airh-scoreboards { margin-top: calc(var(--airh-panel-gap) * 1.5); }
+
+      .airh-scoreboards-head h2 {
+        margin: 0;
+        font: 650 clamp(1.6rem, 3vw, 2.3rem)/1.1 var(--font-display);
+        color: var(--color-text-primary);
+      }
+
+      .airh-scoreboards-head p {
+        max-width: 70ch;
+        margin: 0.4rem 0 0.9rem;
+        color: var(--color-text-secondary);
+        font-size: 0.9rem;
+        line-height: 1.55;
+      }
+
+      .airh-scoreboards a { color: var(--color-accent); }
+      .airh-scoreboards a:hover { text-decoration: underline; }
+
+      .airh-scoreboards-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--airh-panel-gap);
+      }
+
+      @media (min-width: 761px) {
+        .airh-scoreboards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+
+      .airh-scoreboard {
+        display: flex;
+        flex-direction: column;
+        border-radius: var(--airh-panel-radius);
+      }
+
+      .airh-scoreboard-head {
+        padding: 0.75rem var(--airh-panel-padding);
+        border-bottom: 1px solid var(--color-border);
+        background: var(--airh-panel-tint);
+      }
+
+      .airh-scoreboard h3 {
+        margin: 0.15rem 0 0;
+        color: var(--color-text-primary);
+        font: 650 1.25rem/1.2 var(--font-display);
+      }
+
+      .airh-scoreboard > p { margin: 0.75rem var(--airh-panel-padding) 0; }
+
+      .airh-scoreboard :is(.airh-scoreboard-test, .airh-scoreboard-note) {
+        color: var(--color-text-secondary);
+        font-size: 0.85rem;
+        line-height: 1.5;
+      }
+
+      .airh-scoreboard .airh-scoreboard-note { margin-bottom: 0.85rem; }
+
+      .airh-scoreboard .airh-scoreboard-none {
+        color: var(--color-text-primary);
+        font: 650 1.6rem/1.2 var(--font-display);
+      }
+
+      .airh-scoreboard table {
+        width: calc(100% - 2 * var(--airh-panel-padding));
+        margin: 0.5rem var(--airh-panel-padding) 0;
+        border-collapse: collapse;
+      }
+
+      .airh-scoreboard :is(th, td) {
+        padding: 0.45rem 0.5rem 0.45rem 0;
+        border-top: 1px solid var(--color-border);
+        color: var(--color-text-primary);
+        font-size: 0.9rem;
+        text-align: left;
+        vertical-align: baseline;
+      }
+
+      .airh-scoreboard thead th {
+        border-top: 0;
+        color: var(--color-text-secondary);
+        font: 650 0.75rem/1.4 var(--font-mono);
+      }
+
+      .airh-scoreboard :is(th, td):first-child { width: 3.25rem; }
+      .airh-scoreboard :is(th, td):last-child { padding-right: 0; text-align: right; font-variant-numeric: tabular-nums; }
+      .airh-scoreboard tbody a { display: inline-flex; align-items: center; min-height: 1.5rem; }
+
+      .airh-scoreboard tbody small {
+        display: block;
+        color: var(--color-text-secondary);
+        font-size: 0.75rem;
+        font-weight: 400;
+      }
+
+      .airh-scoreboard .airh-table-foot { margin-top: auto; font-size: 0.75rem; }
 
       .airh-home-signals {
         display: grid;
