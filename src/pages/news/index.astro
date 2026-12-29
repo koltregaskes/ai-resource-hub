@@ -1,15 +1,16 @@
 ---
 import '../../styles/landing.css';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import NewsFilter from '../../components/NewsFilter';
+import NewsFilter, { shouldDisplayItem } from '../../components/NewsFilter';
 import { loadNewsItems } from '../../data/news-digests';
 
 const news = loadNewsItems();
+const visibleNews = news.filter((item) => shouldDisplayItem(item));
 const rawBase = import.meta.env.BASE_URL;
 const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
 
-const sourceCount = new Set(news.map((item) => item.source)).size;
-const latestAvailable = news[0]?.date ?? null;
+const sourceCount = new Set(visibleNews.map((item) => item.source)).size;
+const latestStory = visibleNews[0];
 ---
 
 <BaseLayout
@@ -39,8 +40,8 @@ const latestAvailable = news[0]?.date ?? null;
     <header class="airh-landing-head">
       <div>
         <h1>AI News</h1>
-        {latestAvailable ? (
-          <p>{news.length} articles · {sourceCount} sources · Latest story <time datetime={latestAvailable}>{news[0].dateLabel}</time></p>
+        {latestStory ? (
+          <p>{visibleNews.length} articles · {sourceCount} sources · Latest story <time datetime={latestStory.date}>{latestStory.dateLabel}</time></p>
         ) : <p>Browse past coverage in the edition archive.</p>}
       </div>
       <div class="airh-landing-actions">
