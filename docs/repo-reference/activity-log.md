@@ -1,17 +1,17 @@
 # Recent Activity Snapshot
 
-Generated: 29 Dec 2026, 10:07 UTC
+Generated: 29 Dec 2026, 22:48 UTC
 
 This is the repo-readable mirror of the latest visible site and data activity.
 
 | Date | Category | Title | Detail | Route / source |
 | --- | --- | --- | --- | --- |
-| 29 Dec 2026, 10:06 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
-| 29 Dec 2026, 00:00 UTC | jobs | Jobs market snapshot refreshed | 1,101 open roles across 10 tracked companies. | `/jobs/` |
-| 28 Dec 2026, 22:30 UTC | digest | AI’s gift to workers in 2027 could be more security holes to patch | TechCrunch AI featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/28/ais-gift-to-workers-in-2027-could-be-more-security-holes-to-patch/) |
-| 28 Dec 2026, 22:30 UTC | digest | Published the 2026-12-28 daily digest | 8 stories captured from 3 sources. | `/news/` |
-| 28 Dec 2026, 21:27 UTC | digest | Can a word-guessing game keep AI under control? | TechCrunch AI featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/28/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/) |
-| 28 Dec 2026, 20:33 UTC | digest | When OpenAI ships your roadmap: 5 lessons for AI founders in 2027 | TechCrunch AI featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027/) |
+| 29 Dec 2026, 22:48 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
+| 29 Dec 2026, 20:15 UTC | digest | Published the 2026-12-29 daily digest | 5 stories captured from 2 sources. | `/news/` |
+| 29 Dec 2026, 20:15 UTC | digest | XPeng CEO says humanoid robots could become more profitable than its cars | TechCrunch AI featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/) |
+| 29 Dec 2026, 16:05 UTC | digest | Nvidia’s biggest startup bets since 2023, from AI labs to robots | TechCrunch AI featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/29/nvidias-ai-empire-a-look-at-its-top-startup-investments/) |
+| 29 Dec 2026, 15:45 UTC | digest | AI will get cheaper to use, and pricier to build, in 2027 | TechCrunch AI featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/29/ai-will-get-cheaper-to-use-and-pricier-to-build-in-2027/) |
+| 29 Dec 2026, 00:00 UTC | jobs | Jobs market snapshot refreshed | 1,103 open roles across 10 tracked companies. | `/jobs/` |
 | 19 Nov 2026, 12:00 UTC | models | Ideogram 4.6 released | Model from Ideogram. View its catalogue entry. | `/models/ideogram-4.6/` |
 | 14 Nov 2026, 12:00 UTC | blog | An embedding upgrade is an index migration | Explainer · 5 min read. | `/blog/embedding-upgrade-reindex-plan/` |
 | 14 Nov 2026, 12:00 UTC | blog | Find out whether your RAG system found the answer first | Explainer · 5 min read. | `/blog/rag-retrieval-before-answer-quality/` |

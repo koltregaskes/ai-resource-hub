@@ -8,6 +8,7 @@ import {
   getStoryTagCount,
 } from '../../data/content-curation';
 import { loadNewsItems } from '../../data/news-digests';
+import { shouldDisplayItem } from '../../components/NewsFilter';
 import { getMetaLeaderboard } from '../../data/hub-dashboard';
 
 const rawBase = import.meta.env.BASE_URL;
@@ -143,7 +144,7 @@ function formatRefreshLabel(value: string | null): string {
         <p class="text-xs text-(--color-text-muted)">People Tracked</p>
       </a>
       <a href={`${base}news/`} class="block p-4 rounded-xl bg-(--color-bg-card) border border-(--color-border) text-center hover:border-(--color-accent)/50 transition-colors">
-        <p class="text-2xl font-bold text-(--color-text-primary)">{newsArticles.length}</p>
+        <p class="text-2xl font-bold text-(--color-text-primary)">{newsArticles.filter(shouldDisplayItem).length}</p>
         <p class="text-xs text-(--color-text-muted)">News Articles</p>
       </a>
       <a href={`${base}jobs/`} class="block p-4 rounded-xl bg-(--color-bg-card) border border-(--color-border) text-center hover:border-(--color-accent)/50 transition-colors">

@@ -36,6 +36,7 @@ jobs:
       - name: Test news categories
         run: |
           npm run test:news-categories
+          npm run test:news-filter
           npx tsx --test scripts/routed-news.test.ts
 
       - name: Test SEO sitemaps and ping safeguards
@@ -80,8 +81,14 @@ jobs:
       - name: Build Astro site
         run: npm run build
 
+      - name: Test news header matches visible stories
+        run: npx tsx --test scripts/news-page-built.test.ts
+
       - name: Check public page content
         run: node scripts/launch/content.mjs --baseline=scripts/launch/content-exceptions.json --report=content-audit.json
+
+      - name: Check key routes and every FloorBench picture, clip and sound
+        run: npm run verify:routes
 
       - name: Upload public content report
         if: always()
