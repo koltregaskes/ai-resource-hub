@@ -113,6 +113,7 @@ export function getWhichModelData(now = new Date(), options: { liveEvidencePath?
     .filter((row) => row.category === 'llm' && isPubliclyVerifiedModel(row))
     .map((row) => [row.id, row]));
   const results = new Map<string, Map<string, RouterResult>>();
+  const liveResultKeys = new Set<string>();
   const unverified = new Set(getModels()
     .filter((row) => !isPubliclyVerifiedModel(row))
     .map((row) => row.id));
@@ -154,6 +155,9 @@ export function getWhichModelData(now = new Date(), options: { liveEvidencePath?
       ...(row.stderr != null ? { stderr: row.stderr } : {}),
     });
     results.set(benchmark.id, byModel);
+    const resultKey = `${benchmark.id}|${model.id}`;
+    if (collectedRow) liveResultKeys.add(resultKey);
+    else liveResultKeys.delete(resultKey);
   }
 
   for (const row of collected) admit(row, true);
@@ -210,6 +214,7 @@ export function getWhichModelData(now = new Date(), options: { liveEvidencePath?
     liveEvidenceUnavailable,
     liveEvidenceStatus,
     liveEvidenceSkippedCount,
+    liveEvidenceAdmittedCount: liveResultKeys.size,
     liveEvidenceError,
   };
 }

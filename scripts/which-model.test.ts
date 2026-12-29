@@ -8,6 +8,7 @@ import { effortLabel } from '../src/data/benchmark-freshness';
 import { isPubliclyVerifiedModel } from '../src/data/model-verification';
 import { getModels } from '../src/db/pg-cache';
 import { getWhichModelData } from '../src/data/which-model-data';
+import { readCollectedBenchmarkEvidence } from './benchmark-score-evidence';
 import {
   modelFilters,
   normalisedScore,
@@ -609,5 +610,80 @@ test('warming the default lookup before the live feed becomes invalid or partial
     assert.deepEqual(result.afterPartial.heldBack, coldPartial.heldBack);
   } finally {
     rmSync(warmDir, { recursive: true, force: true });
+  }
+});
+
+test('partial-data notice does not claim live results are displayed when admission excludes the only surviving row', () => {
+  const repoRoot = process.cwd();
+  const evidenceUrl = path.resolve(repoRoot, 'scripts/benchmark-score-evidence.ts');
+  const verifiedModels = new Set(
+    getModels()
+      .filter((row) => row.category === 'llm' && isPubliclyVerifiedModel(row))
+      .map((row) => row.id),
+  );
+  const validRow = JSON.parse(readFileSync(path.resolve(repoRoot, 'data/pg-cache/benchmark_live_evidence.json'), 'utf8'))
+    .find((row: Record<string, unknown>) => row.source === 'Epoch AI' && row.benchmarkId === 'gpqa-diamond' && verifiedModels.has(String(row.modelId)));
+  assert.ok(validRow, 'expected at least one verified Epoch AI GPQA Diamond live row');
+  const nowIso = new Date(Date.parse(String(validRow.measuredAt)) + 86_400_000).toISOString();
+
+  const unlicensedRow = {
+    ...validRow,
+    evidenceNote: 'Epoch AI benchmark run; licence metadata pending review.',
+  };
+
+  const optionDir = mkdtempSync(path.join(tmpdir(), 'airh-which-model-f5-'));
+  try {
+    const admittedFile = path.join(optionDir, 'admitted-partial.json');
+    const excludedFile = path.join(optionDir, 'excluded-partial.json');
+    writeFileSync(admittedFile, JSON.stringify([validRow, null]), 'utf8');
+    writeFileSync(excludedFile, JSON.stringify([unlicensedRow, null]), 'utf8');
+
+    const admittedOut = getWhichModelData(new Date(nowIso), { liveEvidencePath: admittedFile });
+    const excludedOut = getWhichModelData(new Date(nowIso), { liveEvidencePath: excludedFile });
+
+    const admittedIndep = admittedOut.tasks.flatMap((t) => t.benchmarks.flatMap((b) => b.results.filter((r) => r.independent)));
+    const excludedIndep = excludedOut.tasks.flatMap((t) => t.benchmarks.flatMap((b) => b.results.filter((r) => r.independent)));
+
+    assert.equal(admittedOut.liveEvidenceStatus, 'partial');
+    assert.equal(admittedOut.liveEvidenceSkippedCount, 1);
+    assert.ok(admittedIndep.length > 0, 'control fixture with CC BY 4.0 note must rank live results');
+
+    assert.equal(excludedOut.liveEvidenceStatus, 'partial');
+    assert.equal(excludedOut.liveEvidenceSkippedCount, 1);
+    assert.equal(excludedIndep.length, 0, 'well-formed row lacking CC BY 4.0 marker must be excluded from ranking');
+
+    // Also confirm readCollectedBenchmarkEvidence keeps the unlicensed row structurally valid (only null skipped).
+    const parsed = readCollectedBenchmarkEvidence(excludedFile);
+    assert.equal(parsed.status, 'partial');
+    assert.equal(parsed.skippedCount, 1);
+    assert.equal(parsed.rows.length, 1);
+
+    // Render the exact partial-data notice expression from src/pages/which-model.astro.
+    const pageSource = readFileSync(path.resolve(repoRoot, 'src/pages/which-model.astro'), 'utf8');
+    const partialBlock = /\{liveEvidenceStatus === 'partial' && \(([\s\S]*?)\)\}/.exec(pageSource);
+    if (!partialBlock) throw new Error('expected partial-data warning block in which-model.astro');
+    const pTextMatch = /<p[^>]*>([\s\S]*?)<\/p>/.exec(partialBlock[1]);
+    if (!pTextMatch) throw new Error('expected <p> notice inside partial-data warning block');
+
+    const renderNotice = (data: Record<string, unknown>) => {
+      const expr = '`' + pTextMatch[1].trim().replace(/\{([^}]+)\}/g, '${$1}') + '`';
+      const fn = new Function('liveEvidenceSkippedCount', 'liveEvidenceAdmittedCount', `return ${expr};`);
+      return String(fn(data.liveEvidenceSkippedCount, data.liveEvidenceAdmittedCount));
+    };
+
+    const admittedNotice = renderNotice(admittedOut as unknown as Record<string, unknown>);
+    assert.match(admittedNotice, /1 invalid row/i);
+    assert.match(admittedNotice, /Showing the remaining valid live results alongside reviewed cached results/i);
+
+    const excludedNotice = renderNotice(excludedOut as unknown as Record<string, unknown>);
+    assert.match(excludedNotice, /1 invalid row/i);
+    assert.doesNotMatch(excludedNotice, /Showing the remaining valid live results/i);
+    assert.doesNotMatch(excludedNotice, /remaining valid live results alongside/i);
+    assert.equal(
+      (excludedOut as unknown as { liveEvidenceAdmittedCount?: number }).liveEvidenceAdmittedCount,
+      0,
+    );
+  } finally {
+    rmSync(optionDir, { recursive: true, force: true });
   }
 });
