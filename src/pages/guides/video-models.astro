@@ -8,6 +8,7 @@ const sources = [
   { label: 'Lightricks: LTX-Video README (older versions, clip length, 8 GB version)', url: 'https://github.com/Lightricks/LTX-Video/blob/main/README.md' },
   { label: 'Lightricks: LTX-2.5 README (prompts, memory settings, licences)', url: 'https://github.com/Lightricks/LTX-2/blob/main/README.md' },
   { label: 'Wan 2.2: README (sizes and memory)', url: 'https://github.com/Wan-Video/Wan2.2/blob/main/README.md' },
+  { label: 'xAI: Grok Imagine Video 1.5 prices by resolution', url: 'https://docs.grok.com/developers/models/grok-imagine-video-1.5' },
   { label: 'HunyuanVideo: README (memory)', url: 'https://github.com/Tencent-Hunyuan/HunyuanVideo/blob/main/README.md' },
 ];
 ---
@@ -40,15 +41,16 @@ const sources = [
   <GuidePrices
     ids={['xai:grok-imagine-video-1.5', 'google:veo-gemini-api']}
     caption="From our checked price list. Services with no confirmed price are left out. An old date means the price may have changed."
+    notes={{ 'xai:grok-imagine-video-1.5': 'The lowest rate, for 480p. It’s $0.14 at 720p and $0.25 at 1080p. Each picture you send in costs $0.01, and video you send in costs extra too.' }}
   />
-  <p>Work out the cost of a finished second. If a service charges $0.08 a second and you keep one clip in four, each second you use costs $0.32. The <a href={`${base}model-prices/`}>full price list</a> shows other services, including those that sell credits.</p>
+  <p>Work out the cost of a finished second, at the resolution you need. At $0.08 a second, keeping one clip in four costs $0.32 for each second you use. At $0.25 a second, the same success rate costs $1, so a one-minute film costs $60 rather than $19.20. If you trim clips, divide the whole bill by the seconds that end up in your film. The <a href={`${base}model-prices/`}>full price list</a> shows other services, including those that sell credits.</p>
 
   <h2>Can you run one yourself?</h2>
   <p>Yes, but it takes a powerful graphics card. Check how much of the card’s own memory each version needs:</p>
   <ul>
-    <li>Wan 2.2’s small 5B model needs at least 24 GB, which its makers match to an RTX 4090 card. It makes 720p video.</li>
+    <li>Wan 2.2’s small 5B model makes 720p video. Its makers’ example command runs on a card with at least 24 GB, such as an RTX 4090. Other setups may differ.</li>
     <li>Wan 2.2’s larger models need at least 80 GB with the standard single-card command.</li>
-    <li>HunyuanVideo needs at least 60 GB for a 720p clip. Its makers recommend 80 GB.</li>
+    <li>The original HunyuanVideo model needs at least 60 GB for a 720p clip of 129 frames. Its makers recommend 80 GB.</li>
   </ul>
   <p>There are lighter options, but they can be out of date. A community version of the old LTX-Video model makes small 720 by 480 clips on an 8 GB card. Lightricks now recommends LTX-2.5 for all new projects. Its page has settings that use less memory, but it doesn’t name a minimum card, so find that out before you buy one. If that isn’t for you, use an online service. Check the licence too. The LTX code is open source, but the models have their own licences with their own terms.</p>
 

@@ -69,7 +69,7 @@ function cost(job: { input: number; output: number }, row: typeof low): string {
         Understanding AI Pricing
       </h1>
       <p class="text-lg text-(--color-text-secondary)">
-        You pay for AI in one of two ways: a monthly plan, or a charge for each piece of text.
+        The two most common ways to pay for text AI are a monthly plan and a charge for each piece of text.
         This guide shows how to estimate a bill before you get one.
       </p>
     </header>
@@ -78,7 +78,7 @@ function cost(job: { input: number; output: number }, row: typeof low): string {
       <section>
         <h2 class="text-2xl font-bold text-(--color-text-primary) mb-4">What Are Tokens?</h2>
         <p class="text-(--color-text-secondary) leading-relaxed mb-4">
-          AI models don't read whole words. They read <strong class="text-(--color-text-primary)">tokens</strong>.
+          AI models read text in small units called <strong class="text-(--color-text-primary)">tokens</strong>. A token can be a whole word, part of a word or a punctuation mark.
           In English, a token averages about four characters, or three-quarters of a word. The exact count depends on the model. As a rough guide:
         </p>
 
@@ -157,7 +157,7 @@ function cost(job: { input: number; output: number }, row: typeof low): string {
       <section>
         <h2 class="text-2xl font-bold text-(--color-text-primary) mb-4">Consumer Subscriptions vs API Pricing</h2>
         <p class="text-(--color-text-secondary) leading-relaxed mb-4">
-          There are two ways to pay for AI:
+          These are the two common ways to pay for text AI. Pictures, audio, video and extras such as web search can have their own charges.
         </p>
 
         <div class="grid sm:grid-cols-2 gap-4 mb-4">
@@ -202,8 +202,8 @@ function cost(job: { input: number; output: number }, row: typeof low): string {
             <p class="text-sm text-(--color-text-secondary)">Every word in your prompt costs tokens. Be specific but not repetitive. Remove filler text.</p>
           </div>
           <div class="p-4 rounded-lg bg-(--color-bg-card) border border-(--color-border)">
-            <h3 class="font-semibold text-(--color-text-primary) text-sm mb-1">3. Set max output limits</h3>
-            <p class="text-sm text-(--color-text-secondary)">Tell the AI to keep responses concise. "In 3 sentences..." saves tokens compared to getting a 5-paragraph essay.</p>
+            <h3 class="font-semibold text-(--color-text-primary) text-sm mb-1">3. Ask for short answers, and set a limit</h3>
+            <p class="text-sm text-(--color-text-secondary)">Asking for "three sentences" usually saves tokens, but it's a request, not a cap. If you use an API, set its maximum output tokens as well. Set it too low and the answer will be cut off.</p>
           </div>
           <div class="p-4 rounded-lg bg-(--color-bg-card) border border-(--color-border)">
             <h3 class="font-semibold text-(--color-text-primary) text-sm mb-1">4. Check benchmark value</h3>

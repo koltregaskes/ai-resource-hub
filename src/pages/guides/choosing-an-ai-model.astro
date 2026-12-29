@@ -125,7 +125,7 @@ function formatPrice(price: number): string {
         <h2 class="text-2xl font-bold text-(--color-text-primary) mb-4">Choose Based on What You Need</h2>
 
         <div class="overflow-x-auto">
-          <table class="w-full text-sm">
+          <table class="choice-table w-full text-sm">
             <thead>
               <tr class="border-b border-(--color-border)">
                 <th class="text-left py-3 px-3 text-(--color-text-muted) font-medium">If you need...</th>
@@ -235,6 +235,11 @@ function formatPrice(price: number): string {
           </div>
         </div>
 
+        <p class="text-sm text-(--color-text-secondary) mb-3">
+          “Most Affordable” shows US dollars for a million tokens: input first, then output. These prices come from our wider list and
+          have no check date here, so confirm them with the seller. Our <a href={`${base}model-prices/`} class="text-(--color-accent) underline underline-offset-2">official price list</a> has the prices we’ve checked, with dates.
+        </p>
+
         <p class="text-sm text-(--color-text-muted)">
           See the full comparison: <a href={`${base}compare/llm/`} class="text-(--color-accent) hover:text-(--color-accent-hover) transition-colors">LLM Comparison Table</a>
         </p>
@@ -254,7 +259,7 @@ function formatPrice(price: number): string {
               <li>Use AI a few times a day</li>
               <li>Don't need the absolute best model</li>
               <li>Can handle occasional usage limits</li>
-              <li>Don't need advanced features (Deep Research, image gen, etc.)</li>
+              <li>Only make images or run deep research now and then. ChatGPT and Gemini both include some for free</li>
             </ul>
           </div>
           <div class="p-5 rounded-xl bg-(--color-bg-card) border border-(--color-border)">
@@ -262,7 +267,7 @@ function formatPrice(price: number): string {
             <ul class="text-sm text-(--color-text-secondary) space-y-2">
               <li>Use AI heavily for work</li>
               <li>Need the smartest models consistently</li>
-              <li>Want image generation or deep research</li>
+              <li>Need more images or deep research than the free plan gives you</li>
               <li>Hit free tier limits frequently</li>
               <li>Need priority access during peak times</li>
             </ul>
@@ -299,3 +304,11 @@ function formatPrice(price: number): string {
     </div>
   </article>
 </BaseLayout>
+
+<style>
+  /* On a phone the three columns wrap to fit, so no answer is cut off at the edge. */
+  @media (max-width: 640px) {
+    .choice-table { min-width: 0 !important; font-size: 0.8rem; }
+    .choice-table :is(th, td) { padding: 0.6rem 0.35rem; }
+  }
+</style>

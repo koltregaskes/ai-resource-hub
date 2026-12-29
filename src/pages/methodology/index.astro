@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getProviders, getBenchmarks } from '../../db/queries';
 import { RELIABILITY_DIMENSIONS, RELIABILITY_SOURCES } from '../../data/reliability-floor';
+import { SPEED_PROBE_MAX_AGE_MS } from '../../data/speed-provenance';
 
 const rawBase = import.meta.env.BASE_URL;
 const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
@@ -451,7 +452,7 @@ const benchmarks = getBenchmarks();
       <ul class="text-sm text-(--color-text-secondary) space-y-2 list-disc list-inside">
         <li><strong>Benchmarks have known issues</strong> — data contamination, narrow evaluation, and saturation effects mean no single benchmark tells the full story. We use multiple benchmarks and flag known issues.</li>
         <li><strong>Pricing changes frequently</strong> — AI model pricing can change without notice. We refresh hourly, but a provider page or upstream cache can still lag briefly before the site catches up.</li>
-        <li><strong>No speed data for now.</strong> We only publish numbers from sources whose terms let us republish them, and we don't have a licensed speed source yet. For live latency measurements, see <a href="https://artificialanalysis.ai" target="_blank" rel="noopener noreferrer" class="text-(--color-accent) hover:text-(--color-accent-hover)">Artificial Analysis</a> on its own site.</li>
+        <li><strong>Speed readings are limited.</strong> They come from an outside project called llm-bench, which times one very short request through OpenRouter. We hide each reading after {SPEED_PROBE_MAX_AGE_MS / 3_600_000} hours, so a model may show none. For fuller latency measurements, see <a href="https://artificialanalysis.ai" target="_blank" rel="noopener noreferrer" class="text-(--color-accent) hover:text-(--color-accent-hover)">Artificial Analysis</a> on its own site.</li>
         <li><strong>Licensed sources only.</strong> Before we use a data source, we check its terms. Sources whose terms bar reuse on a comparison site are listed in our source policy and kept out of every page, export and score.</li>
         <li><strong>Coverage is curated</strong> — we focus on models available via API and major consumer products. Some niche or regional models may not be listed.</li>
         <li><strong>Model quality scores require evidence</strong>. The method, source and measurement date must be verifiable before a score can appear in rankings.</li>

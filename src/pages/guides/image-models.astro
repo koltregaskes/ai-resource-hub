@@ -8,6 +8,9 @@ const sources = [
   { label: 'Hugging Face Diffusers: image-to-image', url: 'https://github.com/huggingface/diffusers/blob/main/docs/source/en/using-diffusers/img2img.md' },
   { label: 'Hugging Face Diffusers: inpainting', url: 'https://github.com/huggingface/diffusers/blob/main/docs/source/en/using-diffusers/inpaint.md' },
   { label: 'Black Forest Labs: FLUX models and licences', url: 'https://github.com/black-forest-labs/flux/blob/main/README.md' },
+  { label: 'Black Forest Labs: FLUX.1 [dev] licence (what you can do with pictures)', url: 'https://github.com/black-forest-labs/flux/blob/main/model_licenses/LICENSE-FLUX1-dev' },
+  { label: 'xAI: Grok Imagine Image 2.0 prices by size and quality', url: 'https://docs.grok.com/developers/models/grok-imagine-image-2.0' },
+  { label: 'Google: Gemini API prices', url: 'https://ai.google.dev/gemini-api/docs/pricing' },
   { label: 'Stable Diffusion v1: README (bias, watermark, licence)', url: 'https://github.com/CompVis/stable-diffusion/blob/main/README.md' },
   { label: 'OpenAI API specification: images and origin checks', url: 'https://github.com/openai/openai-openapi/blob/master/openapi.yaml' },
   { label: 'Content Authenticity Initiative: C2PA library', url: 'https://github.com/contentauth/c2pa-rs/blob/main/README.md' },
@@ -25,7 +28,7 @@ const sources = [
   <ul>
     <li><strong>A new picture from words.</strong> Any text-to-image model does this. Most of this guide is about choosing one.</li>
     <li><strong>A new version of a picture you have.</strong> Look for “image-to-image”. It starts from your picture and changes it to fit your prompt.</li>
-    <li><strong>One part of a picture changed.</strong> Look for “inpainting”. You mark the area to replace and the rest stays as it was.</li>
+    <li><strong>One part of a picture changed.</strong> Look for “inpainting”. You mark the area to change. Some tools alter the rest of the picture too, so compare it with the original. If the rest must stay identical, use an editor that puts the original pixels back.</li>
     <li><strong>A logo or cut-out with no background.</strong> Check for transparent backgrounds. OpenAI’s image API has a setting for this.</li>
   </ul>
 
@@ -42,11 +45,15 @@ const sources = [
   <GuidePrices
     ids={['google:gemini-nano-banana-2.1', 'xai:grok-imagine-image-2.0', 'midjourney:basic', 'krea:basic']}
     caption="From our checked price list. An old date means the price may have changed, so confirm it with the seller."
+    notes={{
+      'google:gemini-nano-banana-2.1': 'For the picture only. Google also charges for what you send and any text it writes.',
+      'xai:grok-imagine-image-2.0': 'The lowest rate: 1K size, low quality. It rises to $0.08 for 2K at medium quality. Each picture you send in costs $0.01.',
+    }}
   />
-  <p>Some services charge for each picture and others charge a monthly fee, so work out the cost of a picture you’d actually use. If you keep one in four, multiply the price by four. The <a href={`${base}model-prices/`}>full price list</a> has more.</p>
+  <p>Some services charge for each picture and others charge a monthly fee, so work out the cost of a picture you’d actually use. Start from the price for your size and quality, not the lowest one. If you keep one in four, multiply it by four. The <a href={`${base}model-prices/`}>full price list</a> has more.</p>
 
   <h2>Can you use the picture commercially?</h2>
-  <p>It depends on the exact model, not only the company. FLUX is a clear example. The FLUX.1 [schnell] version has the Apache 2.0 licence. The FLUX.1 [dev] version has a non-commercial licence, and business use needs a separate one. The names differ by one word.</p>
+  <p>It depends on the exact model, not only the company. FLUX is a clear example. The FLUX.1 [schnell] version has the Apache 2.0 licence. The FLUX.1 [dev] version has a non-commercial licence, so running that model for business needs a separate one. But the same licence says you may use the pictures it makes for any purpose, including commercial ones, apart from a few it rules out. So check two things: what you can do with the model, and what you can do with the pictures. If you use a website or app to make them, read its terms too.</p>
   <p>For anything important, save a copy of the terms on the day you made the picture. This guide isn’t legal advice, and copyright rules for AI pictures vary by country.</p>
 
   <h2>What a content label proves</h2>

@@ -14,6 +14,8 @@ const sources = [
   { label: 'Our model export (the data behind the tables)', url: 'https://theairesourcehub.com/data/models-latest.json' },
   { label: 'Our methodology', url: 'https://theairesourcehub.com/methodology/' },
   { label: 'Our official price list', url: 'https://theairesourcehub.com/model-prices/' },
+  { label: 'Our speed readings', url: 'https://theairesourcehub.com/speed/' },
+  { label: 'Open Source Initiative: what counts as open source AI', url: 'https://opensource.org/ai/open-source-ai-definition' },
 ];
 ---
 <GuideArticle
@@ -32,9 +34,9 @@ const sources = [
   <ul>
     <li><strong>Input and output price.</strong> US dollars for a million tokens. Input is what you send and output is what the model writes. Output often costs several times more, so compare both. Discounts for reused text or overnight jobs may not be shown.</li>
     <li><strong>Context.</strong> The most text a model can take in at once. A bigger number isn’t always better. See <a href={`${base}blog/context-windows-explained/`}>context windows explained</a>.</li>
-    <li><strong>Speed.</strong> How fast the words arrive. We only show a reading for {SPEED_PROBE_MAX_AGE_MS / 3_600_000} hours, and each comes from one very short request, so don’t choose on speed alone.</li>
+    <li><strong>Speed.</strong> How fast the words arrive. The readings come from an outside project called llm-bench, which times each model through a service called OpenRouter. We only show a reading for {SPEED_PROBE_MAX_AGE_MS / 3_600_000} hours, and each comes from one very short request, so don’t choose on speed alone.</li>
     <li><strong>Quality and value.</strong> In the export built on {day.format(new Date(exported.generated))}, {withoutQuality === exported.model_count ? `none of our ${exported.model_count} models has a` : `${withoutQuality} of our ${exported.model_count} models have no`} quality score. We withhold a score when we can’t trace it to reviewed evidence.</li>
-    <li><strong>Open source.</strong> This means the model can be downloaded. It doesn’t mean you may use it for business. Read its licence.</li>
+    <li><strong>Open source.</strong> Our tables use this label for models you can download, which many people call “open weights”. That’s looser than the Open Source Initiative’s definition, which says you must also be free to use, study, change and share the system for any purpose. So our label doesn’t mean you may use a model for business. Read its licence.</li>
     <li><strong>Status.</strong> “Active” is a model we list as current. “Tracking” is one we list but haven’t confirmed as current. “Preview” is an early version from its maker that may change.</li>
   </ul>
   <p>Picture, video and voice tables use other units, such as dollars per image, per second or per million characters. Don’t compare a number in one table with a number in another.</p>
