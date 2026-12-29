@@ -1,17 +1,15 @@
 # Recent Activity Snapshot
 
-Generated: 29 Dec 2026, 12:11 UTC
+Generated: 29 Dec 2026, 13:02 UTC
 
 This is the repo-readable mirror of the latest visible site and data activity.
 
 | Date | Category | Title | Detail | Route / source |
 | --- | --- | --- | --- | --- |
-| 29 Dec 2026, 12:11 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
+| 29 Dec 2026, 13:02 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
+| 29 Dec 2026, 11:11 UTC | digest | Anthropic removes Claude feature that silently scanned your devices | The Verge AI featured in the latest daily brief. | [open](https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner) |
+| 29 Dec 2026, 11:11 UTC | digest | Published the 2026-12-29 daily digest | 1 stories captured from 1 sources. | `/news/` |
 | 29 Dec 2026, 00:00 UTC | jobs | Jobs market snapshot refreshed | 1,101 open roles across 10 tracked companies. | `/jobs/` |
-| 28 Dec 2026, 22:30 UTC | digest | AI’s gift to workers in 2027 could be more security holes to patch | TechCrunch AI featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/28/ais-gift-to-workers-in-2027-could-be-more-security-holes-to-patch/) |
-| 28 Dec 2026, 22:30 UTC | digest | Published the 2026-12-28 daily digest | 8 stories captured from 3 sources. | `/news/` |
-| 28 Dec 2026, 21:27 UTC | digest | Can a word-guessing game keep AI under control? | TechCrunch AI featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/28/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/) |
-| 28 Dec 2026, 20:33 UTC | digest | When OpenAI ships your roadmap: 5 lessons for AI founders in 2027 | TechCrunch AI featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027/) |
 | 19 Nov 2026, 12:00 UTC | models | Ideogram 4.6 released | Model from Ideogram. View its catalogue entry. | `/models/ideogram-4.6/` |
 | 14 Nov 2026, 12:00 UTC | blog | An embedding upgrade is an index migration | Explainer · 5 min read. | `/blog/embedding-upgrade-reindex-plan/` |
 | 14 Nov 2026, 12:00 UTC | blog | Find out whether your RAG system found the answer first | Explainer · 5 min read. | `/blog/rag-retrieval-before-answer-quality/` |
@@ -26,3 +24,5 @@ This is the repo-readable mirror of the latest visible site and data activity.
 | 02 Apr 2026, 16:33 UTC | data | Google I/O appears in the events watchlist | Tracked as a tech_conference signal date in the hub calendar. | `/events/` |
 | 02 Apr 2026, 16:33 UTC | data | AAAI-26 appears in the events watchlist | Tracked as a conference signal date in the hub calendar. | `/events/` |
 | 02 Apr 2026, 16:33 UTC | data | The State of AI is tracked in the reports index | McKinsey is now part of the recurring reports watchlist. | `/reports/` |
+| 02 Apr 2026, 16:33 UTC | data | AI Index is tracked in the reports index | Stanford HAI is now part of the recurring reports watchlist. | `/reports/` |
+| 24 Feb 2026, 10:00 UTC | site | Shipped specialist leaderboards and provider comparison routes | Added fastest, cheapest, best value, multimodal, context, reasoning, and provider comparison pages. | `/leaderboard/` |
