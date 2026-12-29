@@ -11,7 +11,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { loadNewsItems, type NewsItem } from './news-digests';
-import { getNewsCategory, NEWS_CATEGORIES, type NewsCategoryId, type NewsTagId } from './news-categories';
+import { loadRoutedHold } from './routed-news';
+import { compareCodePoints, describeUnplaced, gateRows } from '../../shared/edition-gate.mjs';
+import { getNewsCategory, NEWS_CATEGORIES, NEWS_CATEGORY_IDS, type NewsCategoryId, type NewsTagId } from './news-categories';
 
 export const EDITION_TIMEZONE = 'Europe/London';
 export const MAX_STORIES_PER_EDITION = 15;
@@ -146,6 +148,30 @@ function loadSourceStories(): SourceStory[] {
   return (loadNewsItems() as SourceStory[]).filter((item) => item.publishedAt && item.readerCategory);
 }
 
+const SITE = 'AI Resource Hub';
+
+/**
+ * Splits stories into those an edition may use and the reasons to hold it.
+ * While `hold` has anything in it, no unfrozen edition is built, frozen or sent.
+ */
+export function assessStories(stories: SourceStory[]): { stories: SourceStory[]; hold: string[] } {
+  const rows: unknown[] = [];
+  rows.length = stories.length;
+  for (let i = 0; i < stories.length; i++) {
+    if (!Object.hasOwn(stories, i)) continue;
+    const story = stories[i] as SourceStory & { site?: unknown };
+    rows[i] = story && typeof story === 'object'
+      ? { site: story.site === undefined ? SITE : story.site, id: story.id, main: [story.readerCategory] }
+      : story;
+  }
+  const { ready, unplaced } = gateRows(rows, { site: SITE, categories: NEWS_CATEGORY_IDS });
+  const usable = new Set<string>(ready);
+  // Same-category copies of one story count once: the first in edition order.
+  const eligible = stories.filter((story) => story && usable.has(story.id)).sort(byEditionOrder)
+    .filter((story) => usable.delete(story.id));
+  return { stories: eligible, hold: describeUnplaced(unplaced) };
+}
+
 /** Every relevant story in the central export, as archive records, grouped by UK day (all of them, not just the edition picks). */
 export function liveStoriesByDay(now: Date = new Date()): Map<string, ArchivedStory[]> {
   const today = ukDate(now);
@@ -166,7 +192,7 @@ export function liveStoriesByDay(now: Date = new Date()): Map<string, ArchivedSt
       importance: story.importanceScore ?? story.importance_score ?? 0,
     });
   }
-  for (const list of out.values()) list.sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+  for (const list of out.values()) list.sort((a, b) => compareCodePoints(b.publishedAt, a.publishedAt) || compareCodePoints(a.id, b.id));
   return out;
 }
 
@@ -207,6 +233,13 @@ export function isSettled(date: string, now: Date): boolean {
 
 const importanceOf = (story: SourceStory) => story.importanceScore ?? story.importance_score ?? 0;
 
+/** Importance, then newest, then id by code point, so ties fall the same way on every machine. */
+function byEditionOrder(a: SourceStory, b: SourceStory): number {
+  return importanceOf(b) - importanceOf(a)
+    || compareCodePoints(b.publishedAt ?? '', a.publishedAt ?? '')
+    || compareCodePoints(a.id, b.id);
+}
+
 /** Group live stories by UK day and pick each day's top stories, before any editorial reordering. */
 export function pickDays(stories: SourceStory[], now: Date): Map<string, { picked: ArchivedStory[]; totalAvailable: number }> {
   const today = ukDate(now);
@@ -221,7 +254,7 @@ export function pickDays(stories: SourceStory[], now: Date): Map<string, { picke
   const out = new Map<string, { picked: ArchivedStory[]; totalAvailable: number }>();
   for (const [date, raw] of byDay) {
     const picked = [...raw]
-      .sort((a, b) => importanceOf(b) - importanceOf(a) || b.publishedAt!.localeCompare(a.publishedAt!))
+      .sort(byEditionOrder)
       .slice(0, MAX_STORIES_PER_EDITION)
       .map((story) => ({
         id: story.id,
@@ -248,7 +281,8 @@ export function isArchivedDay(value: unknown, date?: string): value is ArchivedD
     (date === undefined || day.date === date) &&
     Array.isArray(day.stories) &&
     day.stories.length > 0 &&
-    day.stories.every((story) => typeof story?.url === 'string' && typeof story.title === 'string' && typeof story.publishedAt === 'string' && NEWS_CATEGORIES.some((c) => c.id === story.category))
+    // Array.from turns a gap into undefined; every() alone would skip it.
+    Array.from(day.stories).every((story) => typeof story?.url === 'string' && typeof story.title === 'string' && typeof story.publishedAt === 'string' && NEWS_CATEGORIES.some((c) => c.id === story.category))
   );
 }
 
@@ -270,13 +304,16 @@ export interface BuildEditionsInput {
   stories: SourceStory[];
   archive: Map<string, ArchivedDay>;
   now: Date;
+  /** Reasons already found upstream to hold every unfrozen edition. */
+  hold?: string[];
   editorialFor?: (date: string) => EditorialFile | null;
 }
 
 /** Pure: archived days win; live stories fill only days with no archive file. */
-export function buildEditions({ stories, archive, now, editorialFor = loadEditorial }: BuildEditionsInput): Edition[] {
+export function buildEditions({ stories, archive, now, hold = [], editorialFor = loadEditorial }: BuildEditionsInput): Edition[] {
   const today = ukDate(now);
-  const days = pickDays(stories, now);
+  const assessed = assessStories(stories);
+  const days: ReturnType<typeof pickDays> = hold.length || assessed.hold.length ? new Map() : pickDays(assessed.stories, now);
   for (const [date, day] of archive) {
     if (date > today) continue;
     days.set(date, { picked: day.stories, totalAvailable: day.totalAvailable });
@@ -362,13 +399,27 @@ let cache: Edition[] | null = null;
 
 export function getEditions(now: Date = new Date()): Edition[] {
   if (cache) return cache;
-  cache = buildEditions({ stories: loadSourceStories(), archive: loadArchive(), now });
+  const { stories, hold } = loadAssessed();
+  cache = buildEditions({ stories, archive: loadArchive(), now, hold });
   return cache;
+}
+
+function loadAssessed(): { stories: SourceStory[]; hold: string[] } {
+  const routed = loadRoutedHold();
+  const assessed = assessStories(loadSourceStories().filter((story) => !routed.held.includes(story.id)));
+  return { stories: assessed.stories, hold: [...routed.hold, ...assessed.hold] };
+}
+
+/** Why no new edition can be built, frozen or sent right now. Empty means nothing is holding it. */
+export function getEditionHold(): string[] {
+  return loadAssessed().hold;
 }
 
 /** For the snapshot script: live picks for every settled day. */
 export function settledLiveDays(now: Date = new Date()) {
-  return [...pickDays(loadSourceStories(), now)].filter(([date]) => isSettled(date, now));
+  const { stories, hold } = loadAssessed();
+  if (hold.length) return [];
+  return [...pickDays(stories, now)].filter(([date]) => isSettled(date, now));
 }
 export function getEdition(date: string): Edition | undefined {
   return getEditions().find((edition) => edition.date === date);

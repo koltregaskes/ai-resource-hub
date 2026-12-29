@@ -369,3 +369,29 @@ test('a failed first batch releases its claims, so the retry sends everyone', as
 test('no outbound call went anywhere except the mocks', () => {
   for (const entry of outbound) assert.match(entry.url, /^https:\/\/(api\.resend\.com|edition\.example\.test)\//);
 });
+
+test('a held, damaged or gappy edition sends nothing, even with force', async () => {
+  const original = edition.stories;
+  const batches = () => outbound.filter((entry) => entry.url.endsWith('/emails/batch')).length;
+  const before = batches();
+  await at(`${API}/__test/seed`, T0, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ count: 2, categories: ['models'], prefix: 'hold' }) });
+  const attempt = async (label, change) => {
+    Object.assign(edition, change);
+    const response = await send();
+    const result = await response.json();
+    assert.equal(response.status, 200, `${label}: must stop cleanly, not crash`);
+    assert.equal(result.reason, 'edition is on hold; nothing sent', label);
+    assert.ok(result.hold.length > 0, label);
+    assert.equal(batches(), before, `${label}: no email request`);
+  };
+  try {
+    await attempt('damaged copy with a misspelt site', { stories: [...original, { ...original[0], site: 'Al Resource Hub', category: 'tools' }] });
+    await attempt('copy with no address', { stories: [...original, { ...original[0], url: ' ', category: 'tools' }] });
+    await attempt('two copies, two categories', { stories: [...original, { ...original[0], category: 'tools' }] });
+    await attempt('gap in the list', { stories: [original[0], , original[1]] });
+    await attempt('site says hold', { stories: original, hold: ['row 3: unknown site'] });
+  } finally {
+    edition.stories = original;
+    delete edition.hold;
+  }
+});

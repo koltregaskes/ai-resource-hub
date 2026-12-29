@@ -1,7 +1,7 @@
 import { readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { ROUTED_FEED_FILE, ROUTED_FEED_SITE, selectRoutedArticles } from '../src/data/routed-news-input.mjs';
+import { auditRoutedArticles, holdFields, ROUTED_FEED_FILE, ROUTED_FEED_SITE, selectRoutedArticles } from '../src/data/routed-news-input.mjs';
 
 const MAX_CENTRAL_AGE_MS = 24 * 3_600_000;
 const FETCH_TIMEOUT_MS = 15_000;
@@ -68,7 +68,8 @@ function parseFeedXml(xml, feed) {
     const rawSummary = tagText(block, 'description') || tagText(block, 'summary') || tagText(block, 'content');
     const summary = stripHtml(rawSummary).slice(0, 320);
 
-    if (!title || !url || !rawDate) continue;
+    // A story with no link stays in, so the audit can hold the edition for it.
+    if (!title || !rawDate) continue;
     const parsedDate = Date.parse(rawDate);
     if (!Number.isFinite(parsedDate)) continue;
 
@@ -146,6 +147,7 @@ async function main() {
     generated: new Date(nowMs).toISOString(),
     provenance: 'automated-rss-fallback',
     article_count: articles.length,
+    ...holdFields(auditRoutedArticles(collected, nowMs)),
     articles,
   };
 
@@ -156,6 +158,7 @@ async function main() {
   } finally {
     rmSync(tempPath, { force: true });
   }
+  if (payload.unplaced) console.warn(`::warning::${payload.unplaced.length} row(s) can't be placed on a site; the daily edition is on hold.`);
   console.log(`refresh-routed-feed: wrote ${payload.article_count} AI stories to ${ROUTED_FEED_FILE} (newest ${articles[0].date}).`);
 }
 

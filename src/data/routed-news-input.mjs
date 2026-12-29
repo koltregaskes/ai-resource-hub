@@ -1,3 +1,6 @@
+import categoriesConfig from '../../shared/news-categories.json' with { type: 'json' };
+import { compareCodePoints, gateRows } from '../../shared/edition-gate.mjs';
+
 export const ROUTED_FEED_SITE = 'AI Resource Hub';
 export const ROUTED_FEED_FILE = 'src/data/news-feed-latest.json';
 
@@ -36,6 +39,54 @@ function text(value) {
   return typeof value === 'string' ? value.trim() : '';
 }
 
+const FEED_WINDOW_MS = 3 * 86_400_000;
+const feedCategories = categoriesConfig.legacyMap.newsFeed;
+
+function storyId(value) {
+  const url = URL.parse(text(value));
+  if (!url || !/^https?:$/.test(url.protocol)) return null;
+  url.hash = '';
+  return url.href;
+}
+
+/**
+ * What the edition must wait for. Reads the feed as it arrived, before
+ * selectRoutedArticles drops bad rows and merges duplicates.
+ *   unplaced: rows no site can claim (these hold the whole edition)
+ *   held:     stories whose copies disagree on the category (left out of the edition)
+ * Rows with a valid date outside the feed's three-day window are ignored.
+ */
+export function auditRoutedArticles(articles, generatedMs) {
+  const rows = [];
+  rows.length = articles.length;
+  for (let i = 0; i < articles.length; i++) {
+    if (!Object.hasOwn(articles, i)) continue;
+    const article = articles[i];
+    if (!article || typeof article !== 'object' || Array.isArray(article)) { rows[i] = article; continue; }
+    const category = text(article.category);
+    const mapped = Object.hasOwn(feedCategories, category) ? feedCategories[category] : 'industry';
+    rows[i] = {
+      site: article.site === undefined ? ROUTED_FEED_SITE : article.site,
+      id: storyId(article.url),
+      // An excluded topic (null) still has to agree with any other copy of the same story.
+      main: [mapped ?? 'excluded'],
+    };
+  }
+  const { held, unplaced } = gateRows(rows, {
+    site: ROUTED_FEED_SITE,
+    categories: [...categoriesConfig.categories.map(({ id }) => id), 'excluded'],
+  });
+  return {
+    held,
+    unplaced: unplaced.filter(({ row }) => !(generatedMs - Date.parse(text(articles[row - 1]?.date)) > FEED_WINDOW_MS)),
+  };
+}
+
+/** Only written when there is something to report, so a clean feed file keeps its shape. */
+export function holdFields({ held, unplaced }) {
+  return { ...(held.length ? { held } : {}), ...(unplaced.length ? { unplaced } : {}) };
+}
+
 export function selectRoutedArticles(articles, generatedMs) {
   const byUrl = new Map();
   for (const article of articles) {
@@ -45,7 +96,7 @@ export function selectRoutedArticles(articles, generatedMs) {
     const date = Date.parse(text(article?.date));
     const url = URL.parse(text(article?.url));
     if (!title || !source || !url || url.protocol !== 'https:' || url.username || url.password) continue;
-    if (!Number.isFinite(date) || date > generatedMs || generatedMs - date > 3 * 86_400_000) continue;
+    if (!Number.isFinite(date) || date > generatedMs || generatedMs - date > FEED_WINDOW_MS) continue;
     const category = text(article.category);
     if (!hasReportingDate(url, date) || !relevant({ title, summary, category }, url)) continue;
     url.hash = '';
@@ -54,5 +105,5 @@ export function selectRoutedArticles(articles, generatedMs) {
     const item = { title, url: url.href, source, summary, category, tags, importance, date: new Date(date).toISOString() };
     byUrl.set(item.url, item);
   }
-  return [...byUrl.values()].sort((a, b) => b.date.localeCompare(a.date) || a.url.localeCompare(b.url));
+  return [...byUrl.values()].sort((a, b) => compareCodePoints(b.date, a.date) || compareCodePoints(a.url, b.url));
 }

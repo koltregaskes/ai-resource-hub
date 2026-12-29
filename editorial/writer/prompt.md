@@ -9,6 +9,7 @@ You write **one file only**: `src/data/newsletter-editorial/<YYYY-MM-DD>.json` i
 2. Run `node scripts/editorial-precheck.mjs` and read the JSON it prints.
    - If `ok` is `false`, **write nothing** and stop. Put the JSON line in your run log.
    - If the reason is `stale`, also post one signed comment on hub #1497, unless one was already posted for this `date`: "Editorial writer skipped <date>: newest story is <ageHours> hours old (limit 36). The news feed may have stopped." A stale feed means the scrape has failed, and someone should know.
+   - If the reason is `held`, stop. `hold` says which story can't be placed. The edition and the email both wait until the feed is corrected.
    - For `already-written`, `not-yesterday` or `not-frozen`, stop quietly. (`not-frozen` means the hourly scrape hasn't frozen yesterday's edition yet; the 06:45 backup run tries again.)
 3. Read the frozen edition at the precheck's `archive` path (`src/data/newsletter-archive/<date>.json`). These are exactly the stories readers see, and the validator checks against them. Use only its `stories`: their `title`, `source`, `summary`, `category` and `url`. Don't browse the web or add anything from memory.
 4. Write the file (shape below) at the precheck's `path`.
