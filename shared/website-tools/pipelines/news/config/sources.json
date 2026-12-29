@@ -365,6 +365,34 @@
         "ghost-in-the-models"
       ],
       "articleLinkPattern": "^https://www\\.bensbites\\.(?:co|com)/p/"
+    },
+    {
+      "id": "gimp-news",
+      "name": "GIMP News",
+      "adapter": "rss",
+      "url": "https://www.gimp.org/feeds/rss.xml",
+      "status": "active",
+      "maxItems": 5,
+      "tags": [
+        "photo_editing"
+      ],
+      "sites": [
+        "kol-tregaskes-photography"
+      ]
+    },
+    {
+      "id": "wikimedia-diff-photography",
+      "name": "Wikimedia Diff (Photography)",
+      "adapter": "rss",
+      "url": "https://diff.wikimedia.org/tag/photography/feed/",
+      "status": "active",
+      "maxItems": 5,
+      "tags": [
+        "photography"
+      ],
+      "sites": [
+        "kol-tregaskes-photography"
+      ]
     }
   ]
 }
