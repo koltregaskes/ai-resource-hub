@@ -3,6 +3,10 @@ export const KIND_LABELS = {measured:'Measured',survey_estimate:'Survey estimate
 export function isStale(observation, source, now = new Date()) {
   return now.getTime()-Date.parse(observation.vintage) > source.refresh_cadence_days*1.5*86400000;
 }
+export function sourceFreshnessLabel(observation, source, now = new Date()) {
+  if(isStale(observation,source,now)) return 'Stale: refresh overdue';
+  return source.id==='indeed' ? 'Latest figures from Indeed' : 'Within source refresh window';
+}
 function requireFields(row, fields) { for(const field of fields) if(row[field] == null || row[field]==='') throw Error(`Missing ${field}`); }
 function uncertainty(row) {
  if(!['published','not_published'].includes(row.uncertainty_status)) throw Error('Unchecked uncertainty');
@@ -98,7 +102,8 @@ export function publicationRows(data, section='happening') {
   const series=data.jobs_series.find(s=>s.id===row.version.series_id);
   const source=data.jobs_sources.find(s=>s.id===series.source_id);
   return {...row,series,source,kind:series.kind,rights:rightsForSeries(data,series,source)};
- }).filter(row=>permitted.includes(row.kind));
+ }).filter(row=>permitted.includes(row.kind) &&
+   (!row.source.publish_current_release_only || row.source_url===row.source.access_route));
 }
 // Per-series rendering. Everything a page or export prints about a figure comes from that
 // figure's own series, observation and rights record, never from a page-wide assumption.

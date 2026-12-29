@@ -1,5 +1,6 @@
 """Pinned public CSV -> append-only review candidate. No keys, environment or network calls."""
 import csv, json, hashlib, sys
+from datetime import date, timedelta
 from pathlib import Path
 
 raw, commit, vintage, retrieved, output, *previous_paths = sys.argv[1:]
@@ -12,20 +13,29 @@ if set(rows[0]) != {'date', 'jobcountry', 'AI_share_postings'}:
 url = f'https://github.com/hiring-lab/ai-tracker/blob/{commit}/AI_posting.csv'
 method_commit = 'bca9fe5176050c03643b86989669778ef671454a'
 method = f'https://github.com/hiring-lab/ai-tracker/blob/{method_commit}/README.md'
+latest_day = date.fromisoformat(max(r['date'] for r in rows))
+previous_month = latest_day.replace(day=1) - timedelta(days=1)
+two_months_back = previous_month.replace(day=1) - timedelta(days=1)
+selected_days = {latest_day.isoformat(), previous_month.isoformat(), two_months_back.isoformat()}
+try:
+    selected_days.add(latest_day.replace(year=latest_day.year - 1).isoformat())
+except ValueError:
+    # A leap day has no exact-date counterpart in the preceding year.
+    pass
 data = {key: [] for key in ['jobs_rights','jobs_sources','jobs_series','jobs_series_versions','jobs_observations','jobs_studies','jobs_study_results','jobs_company_claims']}
 data.update({'retrieved_at':retrieved,'upstream_commit':commit,'raw_sha256':hashlib.sha256(content).hexdigest(),
-    'selection':'Latest daily observation per country plus the observation on the same date one year earlier, if available. These are selected daily snapshots, not monthly means.'})
+    'selection':'From one source release: latest observation, the two preceding month ends, and the same date one year earlier where available. Each figure is a seven-day trailing average ending on that date.'})
 data['jobs_rights'] = [{'id':'indeed-ai-tracker','scope':'dataset','covers':'hiring-lab/ai-tracker:AI_posting.csv',
     'licence':'CC BY 4.0','licence_url':f'https://github.com/hiring-lab/ai-tracker/blob/{method_commit}/LICENSE',
     'attribution_text':'Source: Indeed Hiring Lab. Licensed under CC BY 4.0. Selected observations; formatting adapted by AIRH.',
     'commercial_use':'allowed','verified_on':'2026-11-14','verified_by':'Codex worker B2','evidence_url':method,'status':'confirmed'}]
 data['jobs_sources'] = [{'id':'indeed','publisher':'Indeed Hiring Lab','name':'Indeed AI Tracker','source_type':'job_postings','rights_id':'indeed-ai-tracker',
-    'access_route':url,'method_url':method,'refresh_cadence_days':30}]
+    'access_route':url,'method_url':method,'refresh_cadence_days':30,'publish_current_release_only':True}]
 for country in sorted(set(r['jobcountry'] for r in rows)):
     own = sorted([r for r in rows if r['jobcountry']==country],key=lambda r:r['date'])
-    latest = own[-1]
-    prior_date = str(int(latest['date'][:4])-1)+latest['date'][4:]
-    selected = [r for r in own if r['date'] in (latest['date'],prior_date)]
+    if own[-1]['date'] != latest_day.isoformat():
+        raise ValueError(f'{country}: latest observation does not match the release cutoff')
+    selected = [r for r in own if r['date'] in selected_days]
     series_id = f'indeed-ai-{country.lower()}'
     version_id = series_id+'-keywords-v1'
     data['jobs_series'].append({'id':series_id,'source_id':'indeed','title':'Share of AI job postings','geography':country,
