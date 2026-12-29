@@ -170,6 +170,8 @@ test('every current vendor reading is what the built pages and downloads show', 
     const calc = calculator.find(chunk => chunk.includes(`href="/models/${id}/"`)) ?? '';
     const shown = [...calc.matchAll(/>\$([\d.]+)<\/td>/g)].slice(0, 2).map(m => Number(m[1]));
     assert.deepEqual(shown, expected, `${id}: calculator row`);
-    assert.match(calc, new RegExp(`data-input-price="${reading.input}" data-output-price="${reading.output}"`), `${id}: calculator sum`);
+    // Read the numbers the calculator multiplies, not the text beside them.
+    const sum = name => Number(calc.match(new RegExp(`\\bdata-${name}-price="([^"]+)"`))?.[1]);
+    assert.deepEqual([sum('input'), sum('output')], expected, `${id}: calculator sum`);
   }
 });
