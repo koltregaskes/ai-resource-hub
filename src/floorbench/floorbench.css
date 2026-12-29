@@ -136,6 +136,7 @@ button.fb-row:hover { background: rgba(255, 255, 255, 0.03); }
 .fb-bar i { display: block; height: 100%; background: var(--muted); border-radius: 2px; }
 .fb-board [data-first='true'] .fb-bar i { background: var(--accent); }
 .fb-held { color: var(--quiet); }
+.fb-provisional { color: var(--part); max-width: 70ch; } .fb-provisional strong { font-weight: 600; }
 .fb-open { padding: 0.4rem 0 1.4rem 3.4rem; }
 .fb-split { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.9rem 1.6rem; margin-bottom: 1.2rem; }
 .fb-split > div { display: grid; grid-template-columns: 1fr auto; gap: 0.2rem 0.6rem; align-items: end; }
@@ -179,10 +180,12 @@ button.fb-row:hover { background: rgba(255, 255, 255, 0.03); }
 .fb-jump { display: flex; flex-wrap: wrap; gap: 0 1.3rem; } .fb-jump a { display: inline-flex; align-items: center; min-height: 44px; }
 .fb-test { padding: clamp(26px, 4vw, 48px) 0 0; margin-top: clamp(20px, 3vw, 34px); border-top: 1px solid var(--warm-line); }
 .fb-test:first-of-type { margin-top: 0.6rem; }
+.fb-clip { scroll-margin-top: 12px; } .fb-clip:focus { outline: 0; } .fb-clip:focus .fb-cap strong { color: var(--accent); }
 .fb-test > h2, .fb-part > h2 { font-size: clamp(1.7rem, 3vw, 2.6rem); margin-bottom: 0.4rem; }
 .fb-part + .fb-part { margin-top: clamp(32px, 4vw, 54px); }
 .fb-given { display: flex; flex-wrap: wrap; align-items: start; gap: 0 1.6rem; margin-top: 0.6rem; }
-.fb-given figure { width: 230px; margin-bottom: 1rem; } .fb-given img, .fb-given video { width: 100%; border-radius: 4px; } .fb-given details { flex: 1 1 300px; min-width: 0; }
+.fb-given figure { width: 230px; margin-bottom: 1rem; } /* Space is held before these load, so a link to a clip below doesn't drift. */
+.fb-given img, .fb-given video { width: 100%; border-radius: 4px; aspect-ratio: 16 / 9; } #T2 .fb-given img { aspect-ratio: 960 / 1286; } .fb-given details { flex: 1 1 300px; min-width: 0; }
 .fb-clips { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 1.8rem clamp(14px, 1.6vw, 24px); margin: 0.6rem 0 1rem; }
 .fb-clip video { width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 4px; }
 .fb-clip > p, .fb-sound > p { margin-top: 0.35rem; font-size: 0.94rem; color: var(--muted); }

@@ -4,7 +4,7 @@ import edits from '../data/image-1.1.json';
 import { file } from '../site';
 import { Bar, ModelPage, Place, Tabs, pct, useAddress } from '../shared';
 import { Viewer, type Shown } from './Viewer';
-import { ImageMethod } from './ImageMethod';
+import { ImageMethod, keyChecks } from './ImageMethod';
 
 type Picture = (typeof one.images)[number];
 type Entry = (typeof one.entries)[number];
@@ -12,7 +12,7 @@ type Result = { id: string; model: string; tool: string; score: number; checks: 
 type Step = { id: string; title: string; prompt: string; before: string | null; previous: string | null; results: Result[] };
 const families: { title: string; steps: Step[] }[] = edits.families;
 type Go = (change: Partial<typeof start>, step?: boolean) => void;
-const start = { v: '1.0', view: 'gallery', test: '', shot: '1', maker: '', img: '' };
+const start = { v: '1.0', view: 'gallery', test: '', shot: '1', maker: '', img: '', board: '' };
 type State = typeof start;
 const shotName = ['', 'First picture', 'Edit 1', 'Edit 2'];
 const scoreText = (score: number | null) => (score === null ? 'Not scored' : pct(score));
@@ -61,6 +61,7 @@ function Gallery({ state, go }: { state: State; go: Go }) {
       <Tabs label="Picture" value={String(shot)} options={[1, 2, 3].map((id) => ({ id: String(id), label: shotName[id] }))} onChange={(id) => go({ shot: id })} />
     </div>
     <p className="fb-count" role="status">{pictures.length} {pictures.length === 1 ? 'picture' : 'pictures'}, best score first.{shot === 1 && !state.maker && ` ${passed || 'None'} of ${counted} passed every key check.`} Tap one to zoom in and see why.</p>
+    {shot === 1 && <p className="fb-count"><strong>Key checks:</strong> {keyChecks[prompt.id]} Miss one and a quarter of the marks come off.</p>}
     <details className="fb-prompt"><summary>Exact prompt</summary><pre>{text}</pre></details>
     {pictures.length ? <ul className="fb-grid">{pictures.map((picture) => { const { model, tool } = one.entries[picture.e]; return <Card key={picture.id} name={model} sub={`${tool}${picture.v ? ' · alternate wording' : ''}`} score={scoreText(picture.score)} src={file(picture.small)} alt="" flag={shot === 1 && picture.key ? picture.key === 'Y' : null} onClick={() => go({ img: String(picture.id) })} />; })}</ul>
       : <p>{state.maker} has no picture for this step. <button type="button" className="fb-link" onClick={() => go({ maker: '' })}>Show all makers</button></p>}
@@ -80,12 +81,12 @@ function EntryDetail({ entry, index, editing, go }: { entry: Entry; index: numbe
   </div>;
 }
 
-function Scores({ go }: { go: Go }) {
-  const [editing, setEditing] = useState(false); const [open, setOpen] = useState(-1);
+function Scores({ editing, go }: { editing: boolean; go: Go }) {
+  const [open, setOpen] = useState(-1);
   const rows = one.entries.map((entry, index) => ({ entry, index })).filter(({ entry }) => !editing || entry.edit).sort((a, b) => (editing ? a.entry.edit!.place - b.entry.edit!.place : a.index - b.index));
   return <section aria-label="Scores">
-    <div className="fb-tools"><Tabs label="Board" value={editing ? 'edit' : 'first'} options={[{ id: 'first', label: 'First pictures' }, { id: 'edit', label: 'Editing' }]} onChange={(id) => { setEditing(id === 'edit'); setOpen(-1); }} /></div>
-    <p className="fb-count">{editing ? 'Half the score is making the change that was asked. Half is leaving everything else alone. Two edits on each prompt.' : 'Average across six prompts, one try each. A dash means that service couldn’t run every prompt, so it has a score but no place.'} Tap a model to see its pictures.</p>
+    <div className="fb-tools"><Tabs label="Board" value={editing ? 'edit' : 'first'} options={[{ id: 'first', label: 'First pictures' }, { id: 'edit', label: 'Editing' }]} onChange={(id) => { go({ board: id === 'edit' ? id : '' }); setOpen(-1); }} /></div>
+    <p className="fb-count">{editing ? 'Half the score is making the change that was asked. Half is leaving everything else alone. Two edits on each prompt.' : 'Average across six prompts, one try each. A dash means that service couldn’t run every prompt, so it has a score but no place, and the next model’s number skips one.'} The judge’s marks moved by up to about six points when it scored some pictures again, so treat small gaps as a tie. Tap a model to see its pictures.</p>
     <ol className="fb-board">{rows.map(({ entry, index }) => {
       const score = editing ? entry.edit!.score : entry.overall; const on = open === index;
       return <li key={index} data-first={(editing ? entry.edit!.place : entry.place) === 1}>
@@ -161,7 +162,7 @@ export default function ImageBench() {
       <Tabs label="View" value={view} options={views} onChange={(id) => go({ view: id, img: '' })} />
     </div>
     {view === 'gallery' && (second ? <EditGallery state={state} go={go} /> : <Gallery state={state} go={go} />)}
-    {view === 'scores' && (second ? <EditScores go={go} /> : <Scores go={go} />)}
+    {view === 'scores' && (second ? <EditScores go={go} /> : <Scores editing={state.board === 'edit'} go={go} />)}
     {view === 'prompts' && (second ? <EditPrompts /> : <Prompts />)}
     {view === 'method' && <ImageMethod second={second} />}
   </>;

@@ -20,7 +20,7 @@ const rows = [
   { name: 'Image', href: at('image/'), line: `${image.entries.length} entries, six prompts built to catch them out, ${image.images.length} pictures.`, boards: [
     { label: 'First pictures', href: at('image/?view=scores'), top: top(image.entries.filter(({ place }) => place)) }, { label: 'Editing test', href: at('image/?v=1.1&view=scores'), top: top(edits.entries) }] },
   { name: 'Video', href: at('video/'), line: `${video.models.length} models, five tests, ${video.results.length} clips. Do people survive walking behind a pillar?`, boards: [
-    { label: 'Overall', href: at('video/?view=scores'), top: top(video.overall, 0) }, { label: 'Changing one thing in a clip', href: at('video/?test=T5'), top: top(video.modes.find(({ id }) => id === 'video-edit')!.rows, 0) }] },
+    { label: 'Overall, provisional', href: at('video/?view=scores'), top: top(video.overall, 0) }, { label: 'Changing one thing in a clip', href: at('video/?test=T5'), top: top(video.modes.find(({ id }) => id === 'video-edit')!.rows, 0) }] },
   { name: 'Audio', href: at('audio/'), line: `${audio.clips.length} clips. Sounds that have to land on time, and voices that have to read money and dates.`, boards: [
     { label: 'Sound effects', href: at('audio/?view=scores'), top: top(sound.rows.filter(({ place }) => place)) }, { label: 'Voices', href: at('audio/?view=scores&kind=voice'), top: top(voice.rows.filter(({ place }) => place)) }] },
 ];

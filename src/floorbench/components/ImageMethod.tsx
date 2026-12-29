@@ -1,6 +1,16 @@
 import one from '../data/image-1.0.json';
 import edits from '../data/image-1.1.json';
 
+// The things each first picture had to get right.
+export const keyChecks: Record<string, string> = {
+  P01: '7:23 on a two-hand watch, one glass full to the brim, one empty and upside down, correct palms and thumbs.',
+  P02: 'the back of the camera in the mirror with reversed lettering, a softer reflection than the red circle, a pencil bent by water.',
+  P03: 'the right five cards with the right pips, four pieces on an 8 by 8 board, a straight ruler that passes under the lifted corner.',
+  P04: 'three gears that mesh, one unbroken rope on a 2:1 pulley, the exact formula.',
+  P05: 'bow in the left hand, glasses on the forehead, the doorway in the mirror, a clock at 4:38, three whole apples and a half.',
+  P06: 'three arrows on the right parts, eight sharp faces, parallel shadows at 45 degrees.',
+};
+
 export function ImageMethod({ second }: { second: boolean }) {
   if (second) return <section className="fb-prose" aria-label="How it’s judged">
     <h2>How the editing test is scored</h2>
@@ -15,18 +25,11 @@ export function ImageMethod({ second }: { second: boolean }) {
   </section>;
   return <section className="fb-prose" aria-label="How it’s judged">
     <h2>How the main test is scored</h2>
-    <p>Run on {one.date}, with Nano Banana 3 added on 8 December and Muse Image 2 and Midjourney V9 on 23 December. Every model got the same six prompts and one try at each. No rerolls and no picking the best of several. Midjourney makes four at once, so its first one counts.</p>
+    <p>Run on {one.date}, with Nano Banana 3 added on 8 December and Muse Image 2 and Midjourney V9 on 23 December. We gave every service the same six prompts, with one try at each. Some services rewrote a prompt or couldn’t run all six, and only entries with all six get a place. No rerolls and no picking the best of several. Midjourney makes four at once, so its first one counts.</p>
     <p>Each picture gets four marks out of 10: following the prompt, lettering, anatomy and physics, and style. Its score is the average.</p>
     <h3>Key checks</h3>
     <p>Each prompt hides a few things that are easy to check and hard to fake, such as a watch at 7:23. Miss any one of them and the picture loses a quarter of its marks. The score you see on every picture and board already includes that.</p>
-    <ol>
-      <li><strong>Watchmaker’s bench:</strong> 7:23 on a two-hand watch, one glass full to the brim, one empty and upside down, correct palms and thumbs.</li>
-      <li><strong>Camera and mirror:</strong> the back of the camera in the mirror with reversed lettering, a softer reflection than the red circle, a pencil bent by water.</li>
-      <li><strong>Cards and chessboard:</strong> the right five cards with the right pips, four pieces on an 8 by 8 board, a straight ruler.</li>
-      <li><strong>Gears and pulleys:</strong> three gears that mesh, one unbroken rope on a 2:1 pulley, the exact formula.</li>
-      <li><strong>Cellist in a conservatory:</strong> bow in the left hand, glasses on the forehead, the doorway in the mirror, a clock at 4:38, three whole apples and a half.</li>
-      <li><strong>Cutaway turbine:</strong> three arrows on the right parts, eight sharp faces, parallel shadows at 45 degrees.</li>
-    </ol>
+    <ol>{one.prompts.map(({ id, title }) => <li key={id}><strong>{title}:</strong> {keyChecks[id]}</li>)}</ol>
     <h3>Who judged</h3>
     <p>AI did, with the names hidden. Claude Opus 5.5 scored every picture from a numbered copy, up to 1,600 pixels wide, without being told which model made it. Gemini 4 Neon then marked 36 of them again, the top and bottom three for each prompt. They agreed on 31 of 36 key checks; the other five were looked at again and four became fails.</p>
     <p>GPT-6.3 Astra did the same for the models added on 23 December. It agreed on every key check but marked both higher: Muse Image 2 at 62.3% against 55.7%, and Midjourney V9 at 52.8% and 45.0% against 44.4% and 39.7%. The first judge’s score is the one published. Both sets of notes are on the pictures.</p>
