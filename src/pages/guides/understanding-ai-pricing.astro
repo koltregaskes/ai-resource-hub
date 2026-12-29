@@ -16,12 +16,21 @@ function formatPrice(price: number): string {
 const today = new Date().toISOString().slice(0, 10);
 const checked = getModelPrices().rows.filter((row) => row.category === 'text' && row.unit === 'usd_per_1m_tokens' && row.status === 'verified'
   && row.prices.input && row.prices.output && (!row.effective_from || row.effective_from <= today) && (!row.effective_to || row.effective_to >= today))
-  .sort((a, b) => a.prices.output! - b.prices.output! || a.prices.input! - b.prices.input!);
+  .sort((a, b) => a.prices.output! - b.prices.output! || a.prices.input! - b.prices.input! || b.checked_at.localeCompare(a.checked_at));
 // Examples use flat rates only: some models charge more once a prompt gets long, which would make one sum wrong.
 const flat = checked.filter((row) => row.variant === 'standard');
 const low = flat[0];
-const high = flat[flat.length - 1];
-const ratios = checked.map((row) => row.prices.output! / row.prices.input!);
+// On a tie for the highest price, show the row we checked most recently.
+const newestOf = (rows: typeof flat, pick: (row: typeof low) => number) => rows.filter((row) => pick(row) === Math.max(...rows.map(pick)))
+  .sort((a, b) => b.checked_at.localeCompare(a.checked_at))[0];
+const high = newestOf(flat, (row) => row.prices.output!);
+// The model with the cheapest output isn't always the one with the cheapest input, so find each on its own.
+const lowInput = newestOf(flat, (row) => -row.prices.input!);
+const highInput = newestOf(flat, (row) => row.prices.input!);
+// Round outwards, so "between X and Y" always covers every row. The first rounding clears floating-point dust.
+const ratios = checked.map((row) => Number((row.prices.output! / row.prices.input!).toFixed(3)));
+const ratioLow = Math.floor(Math.min(...ratios));
+const ratioHigh = Math.ceil(Math.max(...ratios));
 const day = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 
 // Our own round-number assumptions about size, at about four tokens for every three words.
@@ -56,7 +65,7 @@ function cost(job: { input: number; output: number }, row: typeof low): string {
         <span class="text-xs px-2 py-0.5 rounded-full bg-green-500/10 text-green-400">Beginner</span>
         <span class="text-xs text-(--color-text-muted)">7 min read</span>
       </div>
-      <h1 class="text-3xl sm:text-4xl font-extrabold text-(--color-text-primary) mb-4">
+      <h1 id="guide-title" class="text-3xl sm:text-4xl font-extrabold text-(--color-text-primary) mb-4">
         Understanding AI Pricing
       </h1>
       <p class="text-lg text-(--color-text-secondary)">
@@ -98,7 +107,7 @@ function cost(job: { input: number; output: number }, row: typeof low): string {
         <h2 class="text-2xl font-bold text-(--color-text-primary) mb-4">Why Input and Output Are Priced Differently</h2>
         <p class="text-(--color-text-secondary) leading-relaxed mb-4">
           Most AI APIs charge separately for input tokens (what you send) and output tokens (what the AI writes back).
-          Output costs more. Every text price in our checked list charges between {Math.min(...ratios).toFixed(0)} and {Math.max(...ratios).toFixed(0)} times as much for output as for input.
+          Output usually costs more.{ratios.length > 0 && ` Every text price in our checked list charges ${ratioLow === ratioHigh ? ratioLow : `between ${ratioLow} and ${ratioHigh}`} times as much for output as for input.`}
         </p>
 
         <div class="p-4 rounded-xl bg-(--color-accent-glow) border border-(--color-accent)/20 mb-4">
@@ -109,16 +118,15 @@ function cost(job: { input: number; output: number }, row: typeof low): string {
         </div>
 
         <p class="text-(--color-text-secondary) leading-relaxed">
-          Among the models we've checked that charge one flat rate, a million input tokens costs from {formatPrice(low.prices.input!)} with {low.product} to {formatPrice(high.prices.input!)} with {high.product}.
-          Those were checked on {day.format(new Date(low.checked_at))} and {day.format(new Date(high.checked_at))}.
+          {flat.length > 1 && `Among the models we've checked that charge one flat rate, a million input tokens costs from ${formatPrice(lowInput.prices.input!)} with ${lowInput.product} (checked ${day.format(new Date(lowInput.checked_at))}) to ${formatPrice(highInput.prices.input!)} with ${highInput.product} (checked ${day.format(new Date(highInput.checked_at))}). `}
           Some models cost less for short prompts and more for long ones, so read the seller's page before you send anything big.
         </p>
       </section>
 
-      <section>
+      {flat.length > 1 && <section>
         <h2 class="text-2xl font-bold text-(--color-text-primary) mb-4">How Much Does Typical Usage Cost?</h2>
         <p class="text-(--color-text-secondary) leading-relaxed mb-4">
-          For short jobs, very little. These sums use the lowest and highest flat rates in our checked list. The token counts are our own round estimates.
+          For short jobs, very little. These sums use the flat-rate models with the lowest and highest output prices in our checked list. The token counts are our own round estimates.
         </p>
 
         <div class="overflow-x-auto">
@@ -144,7 +152,7 @@ function cost(job: { input: number; output: number }, row: typeof low): string {
             </tbody>
           </table>
         </div>
-      </section>
+      </section>}
 
       <section>
         <h2 class="text-2xl font-bold text-(--color-text-primary) mb-4">Consumer Subscriptions vs API Pricing</h2>
@@ -222,4 +230,6 @@ function cost(job: { input: number; output: number }, row: typeof low): string {
 <style>
   /* Three short columns fit a phone, so skip the site-wide 768px table minimum. */
   .guide-costs { min-width: 0 !important; }
+  /* At the site-wide phone size, "Understanding" is a hair too wide and breaks mid-word. */
+  @media (max-width: 480px) { :global(html body) h1#guide-title#guide-title { font-size: 2.1rem !important; } }
 </style>

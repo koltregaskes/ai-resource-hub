@@ -4,10 +4,12 @@ import GuidePrices from '../../components/GuidePrices.astro';
 const rawBase = import.meta.env.BASE_URL;
 const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
 const sources = [
-  { label: 'OpenAI API specification: speech, transcription, voices and shutdown dates', url: 'https://github.com/openai/openai-openapi/blob/master/openapi.yaml' },
+  { label: 'OpenAI API: shutdown dates and replacements', url: 'https://developers.openai.com/api/docs/deprecations' },
+  { label: 'OpenAI API specification: speech, transcription and voices', url: 'https://github.com/openai/openai-openapi/blob/master/openapi.yaml' },
   { label: 'OpenAI Whisper: README (sizes, memory, licence)', url: 'https://github.com/openai/whisper/blob/main/README.md' },
   { label: 'OpenAI Whisper: model card (limits)', url: 'https://github.com/openai/whisper/blob/main/model-card.md' },
   { label: 'Piper: README', url: 'https://github.com/OHF-Voice/piper1-gpl/blob/main/README.md' },
+  { label: 'Piper: voices and their licences', url: 'https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/VOICES.md' },
   { label: 'Kokoro: README', url: 'https://github.com/hexgrad/kokoro/blob/main/README.md' },
   { label: 'Chatterbox: README (watermarking)', url: 'https://github.com/resemble-ai/chatterbox/blob/master/README.md' },
   { label: 'JiWER: README (word error rate)', url: 'https://github.com/jitsi/jiwer/blob/master/README.md' },
@@ -19,13 +21,15 @@ const sources = [
   checked="2026-12-29"
   sources={sources}
 >
-  <p class="note"><strong>Check this first:</strong> OpenAI’s documentation says all its text-to-speech models (<code>tts-1</code>, <code>tts-1-hd</code> and <code>gpt-4o-mini-tts</code>) are scheduled to shut down on 6 January 2027. Don’t start a new project on them. If you already use one, plan your move now.</p>
+  <p class="note"><strong>Check this first:</strong> OpenAI <a href="https://developers.openai.com/api/docs/deprecations" rel="noopener">gives 6 January 2027</a> as the shutdown date for the text-to-speech models in its API: <code>tts-1</code>, <code>tts-1-hd</code> and <code>gpt-4o-mini-tts</code>, including its dated versions. The API is what developers and other companies’ apps use. These dates aren’t about the voice feature inside ChatGPT.</p>
+  <p>Don’t start a new project on those models. If you already use one, OpenAI recommends <code>gpt-realtime-2.1-mini</code>. It only works through the Realtime API, so you’ll need to change your code, not just the model name. OpenAI also warns that it may not read your text word for word. If the exact words matter, check the whole recording against your script.</p>
 
   <h2>Text to speech: reading aloud</h2>
   <p>Pick by where the voice will run.</p>
   <ul>
-    <li><strong>On your own device, for privacy or no running cost:</strong> try Piper, which is built to be fast and local. The NVDA screen reader and Home Assistant are among the projects that use it. Kokoro is another small model, with a licence (Apache) that allows business use.</li>
-    <li><strong>For narration with little setup:</strong> compare paid services. We list checked ElevenLabs prices below.</li>
+    <li><strong>On your own device, for privacy or no running cost:</strong> try <a href="https://github.com/OHF-Voice/piper1-gpl" rel="noopener">Piper</a>, which is built to be fast and local. You can <a href="https://rhasspy.github.io/piper-samples" rel="noopener">listen to its voices</a> first. Its makers say it’s meant for personal use and research, and that some voices have restrictive licences, so read the one for your voice.</li>
+    <li><strong>On your own device, for business use:</strong> look at <a href="https://github.com/hexgrad/kokoro" rel="noopener">Kokoro</a>, another small model. Its licence (Apache) allows it.</li>
+    <li><strong>For narration with little setup:</strong> compare paid services such as ElevenLabs. Check what each plan lets you do with the audio, as well as how much you get.</li>
     <li><strong>For a live conversation:</strong> OpenAI points new projects to its Realtime service instead of the models that are closing.</li>
   </ul>
   <p>Test with your own script, not the demo. Use a full page, because a voice that sounds fine for one line can grate after five minutes. Include names, dates, prices and abbreviations, and note each one it gets wrong.</p>
@@ -35,7 +39,7 @@ const sources = [
   />
 
   <h2>Speech to text: transcripts</h2>
-  <p>Whisper is a sensible first try if your recordings are private. OpenAI released it under the MIT licence, and it runs on your own computer. Its “turbo” size needs about 6 GB of graphics memory and is about eight times as fast as the largest size, with a small loss in accuracy. The smallest sizes need about 1 GB.</p>
+  <p><a href="https://github.com/openai/whisper" rel="noopener">Whisper</a> is a sensible first try if your recordings are private. OpenAI released it under the MIT licence, and it runs on your own computer. Its “turbo” size needs about 6 GB of graphics memory and is about eight times as fast as the largest size, with a small loss in accuracy. The smallest sizes need about 1 GB. You install and run it by typing commands, and its page has the steps.</p>
   <p>Know its limits before you rely on it. OpenAI’s own notes say Whisper:</p>
   <ul>
     <li>can write words that nobody said;</li>
@@ -44,7 +48,7 @@ const sources = [
     <li>hasn’t been properly tested at telling speakers apart;</li>
     <li>can’t translate with the turbo size, so use “medium” or “large” for that.</li>
   </ul>
-  <p>If you need to know who spoke, look for “speaker labels” or “diarisation”. Check the dates here too: OpenAI’s documentation says the older models behind its speaker labels and timestamps are scheduled to shut down on 26 February 2027.</p>
+  <p>If you need to know who spoke, look for “speaker labels” or “diarisation”. Check the dates here too. In OpenAI’s API, <code>whisper-1</code>, <code>gpt-4o-transcribe</code>, <code>gpt-4o-mini-transcribe</code> and the version that labels speakers all shut down on 26 February 2027. OpenAI recommends <code>gpt-transcribe</code> or <code>gpt-live-transcribe</code> instead. This is about the service OpenAI runs, not the Whisper you download and run yourself.</p>
 
   <h2>How to compare transcripts</h2>
   <ol>

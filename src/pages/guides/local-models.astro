@@ -22,9 +22,9 @@ const sources = [
 
   <h2>Which app to pick</h2>
   <ul>
-    <li><strong>Ollama</strong> if you’re happy to type one command. It runs on Mac, Windows and Linux. After installing it, <code>ollama run gemma4</code> starts a chat with the Gemma 4 model.</li>
-    <li><strong>LM Studio</strong> if you want an app that spells out what your computer needs. It also covers Mac, Windows and Linux. On a Mac you need an Apple chip (M1 or later), because Intel Macs aren’t supported.</li>
-    <li><strong>llama.cpp</strong> if you want more control. It comes with a chat app and a server that other software can talk to.</li>
+    <li><strong><a href="https://ollama.com/download" rel="noopener">Ollama</a></strong> if you’re happy to type one command. It runs on Mac, Windows and Linux. After installing it, open Terminal (PowerShell on Windows), type <code>ollama run gemma4</code> and press Enter. That starts a chat with the Gemma 4 model.</li>
+    <li><strong><a href="https://lmstudio.ai/download" rel="noopener">LM Studio</a></strong> if you want an app that spells out what your computer needs. It also covers Mac, Windows and Linux. On a Mac you need an Apple chip (M1 or later), because Intel Macs aren’t supported.</li>
+    <li><strong><a href="https://github.com/ggml-org/llama.cpp" rel="noopener">llama.cpp</a></strong> if you want more control. It comes with a chat app and a server that other software can talk to.</li>
   </ul>
   <p>Many local models are shared as GGUF files, a format created by the developer of llama.cpp. If an app says it supports GGUF, it can use that wide choice of models.</p>
 
@@ -39,7 +39,7 @@ const sources = [
   <p>To see what’s happening, load a model and run <code>ollama ps</code>. “100% GPU” means it fits on your graphics card. A split between CPU and GPU means it doesn’t. Ollama advises avoiding that split for the best performance, so try a smaller model.</p>
 
   <h2>Is it really private?</h2>
-  <p>It can be, but check the settings. Ollama says it doesn’t see your prompts when a model runs on your computer. It also offers cloud models, and those do process your prompts on its servers. To rule that out, turn the cloud features off: Ollama’s FAQ shows how to set <code>disable_ollama_cloud</code>. You lose its web search as well.</p>
+  <p>It can be, but check the settings. Ollama says it doesn’t see your prompts when a model runs on your computer. It also offers cloud models, and those do process your prompts on its servers. To rule that out, turn the cloud features off: <a href="https://github.com/ollama/ollama/blob/main/docs/faq.mdx" rel="noopener">Ollama’s FAQ</a> shows how to set <code>disable_ollama_cloud</code>. You lose its web search as well.</p>
 
   <h2>Two limits to expect</h2>
   <ul>

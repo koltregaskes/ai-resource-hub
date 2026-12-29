@@ -18,7 +18,7 @@ export const guides: GuideEntry[] = [
   { slug: 'local-models', title: 'Running AI Models on Your Own Computer', description: 'Which app to start with, what size of model your computer can run, and how to keep your prompts private.', category: 'Practical', readTime: '3 min read' },
   { slug: 'image-models', title: 'How to Choose an AI Image Model', description: 'What to test first, which licence lets you sell the result, and what a content label can and can’t prove.', category: 'Practical', readTime: '3 min read' },
   { slug: 'video-models', title: 'How to Choose an AI Video Model', description: 'How to plan a short clip, what to test before you pay, and what running one yourself really needs.', category: 'Practical', readTime: '3 min read' },
-  { slug: 'voice-models', title: 'How to Choose an AI Voice Model', description: 'Speech from text and text from speech: what to pick, what to check, and which OpenAI models are about to shut down.', category: 'Practical', readTime: '3 min read' },
+  { slug: 'voice-models', title: 'How to Choose an AI Voice Model', description: 'Speech from text and text from speech: what to pick, what to check, and which OpenAI API models close in January and February 2027.', category: 'Practical', readTime: '3 min read' },
 ];
 
 /** Subjects already explained on the blog. The guides index links to these instead of repeating them. */

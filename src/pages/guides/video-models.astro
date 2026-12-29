@@ -5,8 +5,8 @@ const rawBase = import.meta.env.BASE_URL;
 const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
 const sources = [
   { label: 'Hugging Face Diffusers: video generation', url: 'https://github.com/huggingface/diffusers/blob/main/docs/source/en/using-diffusers/text-img2vid.md' },
-  { label: 'Lightricks: LTX-Video README (prompts, clip length, licences)', url: 'https://github.com/Lightricks/LTX-Video/blob/main/README.md' },
-  { label: 'Lightricks: LTX-2 README (model licences)', url: 'https://github.com/Lightricks/LTX-2/blob/main/README.md' },
+  { label: 'Lightricks: LTX-Video README (older versions, clip length, 8 GB version)', url: 'https://github.com/Lightricks/LTX-Video/blob/main/README.md' },
+  { label: 'Lightricks: LTX-2.5 README (prompts, memory settings, licences)', url: 'https://github.com/Lightricks/LTX-2/blob/main/README.md' },
   { label: 'Wan 2.2: README (sizes and memory)', url: 'https://github.com/Wan-Video/Wan2.2/blob/main/README.md' },
   { label: 'HunyuanVideo: README (memory)', url: 'https://github.com/Tencent-Hunyuan/HunyuanVideo/blob/main/README.md' },
 ];
@@ -21,14 +21,14 @@ const sources = [
 
   <h2>Why clips are short</h2>
   <p>A video model has to keep faces, objects and movement consistent from one frame to the next. Hugging Face’s documentation calls this a big challenge for long, high-resolution video. So plan short shots, and cut between them the way a film does.</p>
-  <p>Check the length limit of the exact version you’ll use, because it varies a lot. When Lightricks announced its LTX-2 model in October 2025, it quoted clips of up to 10 seconds with sound. An earlier LTX version went up to 60 seconds.</p>
+  <p>Check the length limit of the exact version you’ll use, because it varies a lot. In July 2025 Lightricks quoted up to 60 seconds for one version of its LTX model. In October it announced LTX-2, with clips of up to 10 seconds with sound. LTX-2.5 replaced both in August 2026.</p>
 
   <h2>What to test before you pay</h2>
   <ol>
     <li><strong>Start from a still.</strong> Give it a picture you’ve already approved. This fixes the look before you spend money on movement.</li>
     <li><strong>One clear action.</strong> Someone picks up a cup and drinks. Watch the hand, the cup and the face.</li>
     <li><strong>Camera moves.</strong> Ask for a slow pan, then for a fixed camera. See whether it does as it’s told.</li>
-    <li><strong>Sound.</strong> Some models, including LTX-2, make sound with the picture. If yours doesn’t, allow time to add it.</li>
+    <li><strong>Sound.</strong> Some models, including LTX-2.5, make sound with the picture. If yours doesn’t, allow time to add it.</li>
     <li><strong>The same shot three times.</strong> You’ll learn how many tries a usable clip takes.</li>
   </ol>
 
@@ -50,7 +50,7 @@ const sources = [
     <li>Wan 2.2’s larger models need at least 80 GB with the standard single-card command.</li>
     <li>HunyuanVideo needs at least 60 GB for a 720p clip. Its makers recommend 80 GB.</li>
   </ul>
-  <p>There are lighter options. LTX’s page lists a community version that makes small 720 by 480 clips on an 8 GB card. Expect lower resolution and more setting up. If that isn’t for you, use an online service. Check the licence too. The LTX code is open source, but the models have their own licences with their own terms.</p>
+  <p>There are lighter options, but they can be out of date. A community version of the old LTX-Video model makes small 720 by 480 clips on an 8 GB card. Lightricks now recommends LTX-2.5 for all new projects. Its page has settings that use less memory, but it doesn’t name a minimum card, so find that out before you buy one. If that isn’t for you, use an online service. Check the licence too. The LTX code is open source, but the models have their own licences with their own terms.</p>
 
   <h2>Before you publish</h2>
   <ul>

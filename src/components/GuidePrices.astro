@@ -1,19 +1,20 @@
 ---
-/** A few rows from our checked price list, always with the date each was checked. Unverified rows never show. */
-import priceList from '../../data/model-prices.json';
+/** A few rows from our checked price list, always with the date each was checked. Unverified rows, and rates not in force today, never show. */
+import { getModelPrices, isStale, rateWindow } from '../data/model-prices';
 
 interface Props { ids: string[]; caption: string }
 const { ids, caption } = Astro.props;
-type Row = { id: string; product: string; prices: Record<string, number | null>; rate_status: Record<string, string>; checked_at: string; status: string; source_url: string };
+const { rows: priceRows, stale_after_days: staleAfterDays } = getModelPrices();
 
 const LABELS: Record<string, string> = {
   per_image: 'per image', '1k_image': 'per 1K image', '2k_image': 'per 2K image', '4k_image': 'per 4K image',
   per_second: 'per second of video', monthly_billing_per_month: 'a month', annual_billing_per_year: 'a year',
 };
 const day = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
-const rows = ids.flatMap((id) => (priceList.rows as unknown as Row[]).filter((row) => row.id === id && row.status === 'verified'))
+const rows = ids.flatMap((id) => priceRows.filter((row) => row.id === id && row.status === 'verified' && row.currency === 'USD' && rateWindow(row) === 'current'))
   .map((row) => ({
     ...row,
+    old: isStale(row, staleAfterDays),
     price: Object.entries(row.prices)
       .filter(([key, value]) => value !== null && row.rate_status[key] === 'verified' && LABELS[key])
       .map(([key, value]) => `$${value!.toLocaleString('en-GB', { maximumFractionDigits: 4 })} ${LABELS[key]}`).join(', '),
@@ -30,7 +31,7 @@ const rows = ids.flatMap((id) => (priceList.rows as unknown as Row[]).filter((ro
           <tr>
             <td><a href={row.source_url} rel="noopener">{row.product}</a></td>
             <td>{row.price}</td>
-            <td><time datetime={row.checked_at}>{day.format(new Date(row.checked_at))}</time></td>
+            <td><time datetime={row.checked_at}>{day.format(new Date(row.checked_at))}</time>{row.old && <span class="old">over {staleAfterDays} days ago</span>}</td>
           </tr>
         ))}
       </tbody>
@@ -43,4 +44,5 @@ const rows = ids.flatMap((id) => (priceList.rows as unknown as Row[]).filter((ro
   .guide-prices caption { caption-side: bottom; padding-top: 0.6rem; text-align: left; font-size: 0.8rem; color: var(--color-text-secondary); }
   .guide-prices :is(th, td) { padding: 0.55rem 0.75rem 0.55rem 0; border-bottom: 1px solid var(--color-border); text-align: left; vertical-align: top; }
   .guide-prices td:last-child { padding-right: 0; }
+  .guide-prices .old { display: block; font-size: 0.8rem; }
 </style>
