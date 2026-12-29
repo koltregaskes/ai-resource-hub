@@ -36,6 +36,7 @@ jobs:
       - name: Test news categories
         run: |
           npm run test:news-categories
+          npm run test:news-filter
           npx tsx --test scripts/routed-news.test.ts
 
       - name: Test SEO sitemaps and ping safeguards
