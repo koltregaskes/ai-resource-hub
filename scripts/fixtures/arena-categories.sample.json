@@ -1,0 +1,27 @@
+{
+  "synthetic": true,
+  "dataset": "made-up-sample",
+  "datasetUrl": "https://example.com/made-up-sample",
+  "licence": "none",
+  "licenceUrl": "https://example.com/made-up-sample",
+  "credit": "Made-up sample. These models and numbers are not real.",
+  "changes": "Written by hand to test the page.",
+  "retrievedAt": "2026-01-02T00:00:00.000Z",
+  "categories": [
+    {
+      "id": "text:overall", "label": "Text", "test": "Made-up text board",
+      "results": [
+        { "model": "Sample model A", "modelId": null, "rank": 1, "score": 1200, "sourceUrl": "https://example.com/made-up-sample", "date": "2026-01-01", "detail": null },
+        { "model": "Sample model B", "modelId": null, "rank": 2, "score": 1150, "sourceUrl": "https://example.com/made-up-sample", "date": "2026-01-01", "detail": null },
+        { "model": "Sample model C", "modelId": null, "rank": 3, "score": 1100, "sourceUrl": "https://example.com/made-up-sample", "date": "2026-01-01", "detail": null }
+      ]
+    },
+    {
+      "id": "vision:overall", "label": "Vision", "test": "Made-up vision board",
+      "results": [
+        { "model": "Sample model C", "modelId": null, "rank": 1, "score": 1180, "sourceUrl": "https://example.com/made-up-sample", "date": "2026-01-01", "detail": null },
+        { "model": "Sample model A", "modelId": null, "rank": 10, "score": 1020, "sourceUrl": "https://example.com/made-up-sample", "date": "2026-01-01", "detail": null }
+      ]
+    }
+  ]
+}

@@ -34,7 +34,10 @@ const scoredBenchmarks = matrix.benchmarks.filter((benchmark) =>
         <h1>AI Model Benchmarks</h1>
         <p>Compare dated benchmark results. Each score links to its source.</p>
       </div>
-      <a href={`${base}benchmarks/archive/`} class="airh-landing-link">Benchmark archive &rarr;</a>
+      <div class="airh-landing-actions">
+        <a href={`${base}benchmarks/categories/`}>Ranks by category &rarr;</a>
+        <a href={`${base}benchmarks/archive/`}>Benchmark archive &rarr;</a>
+      </div>
     </header>
 
     <BenchmarkSourceStatus scores={matrix.models.flatMap((model) => Object.values(model.evidence))} />

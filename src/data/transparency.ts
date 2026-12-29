@@ -153,8 +153,8 @@ export const sources: TransparencySource[] = [
     shownOn: ['Benchmarks', 'Leaderboard'],
     caveat: 'No article on this site is built on Arena ratings.',
     whenBlocked: {
-      how: 'No longer collected. Its ratings are dropped before any page, export or score is built.',
-      caveat: 'Arena ratings have been removed from the site and from our composite scores. No article on this site is built on them.',
+      how: 'Nothing is collected from the Arena website, and its older ratings are dropped before any page, export or score is built. The one exception is the separate Hugging Face dataset, marked CC BY 4.0, read about once a day for the Arena view on Ranks by category.',
+      caveat: 'Arena ratings don’t count towards any score on this site. No article on this site is built on them.',
     },
     reviewed: REVIEWED,
   },
