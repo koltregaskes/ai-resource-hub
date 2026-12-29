@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import NewsFilter from '../src/components/NewsFilter';
+import NewsFilter, { inLastDay } from '../src/components/NewsFilter';
 
 function localDate(): string {
   const now = new Date();
@@ -24,6 +24,7 @@ interface TestStory {
   readerCategory: string;
   tags: string[];
   digestDate: string;
+  publishedAt?: string;
 }
 
 function story(overrides: Partial<TestStory> = {}): TestStory {
@@ -61,6 +62,39 @@ test('an unknown reader category never hides a story', () => {
   assert.match(html, /Showing 1 of 1 articles/);
   assert.match(html, /A useful AI tools story/);
   assert.doesNotMatch(html, /No articles found/);
+});
+
+test('topic controls appear only when stories carry real topics', () => {
+  assert.doesNotMatch(renderNews([story()]), />Topics<\/h3>/);
+  assert.match(renderNews([story({ tags: ['benchmark'] })]), />Topics<\/h3>/);
+});
+
+test('Last 24h means the last 24 hours, not since yesterday', () => {
+  const now = Date.parse('2026-12-29T18:00:00Z');
+  assert.ok(inLastDay(story({ publishedAt: '2026-12-28T18:00:00Z' }), now));
+  assert.ok(!inLastDay(story({ publishedAt: '2026-12-28T17:59:59Z' }), now));
+  assert.ok(!inLastDay(story(), now));
+  assert.ok(!inLastDay(story({ publishedAt: '2026-12-29T12:00:00' }), now));
+  assert.ok(!inLastDay(story({ publishedAt: '2026-12-29' }), now));
+  assert.ok(inLastDay(story({ publishedAt: '2026-12-29T07:00:00-07:00' }), now));
+  assert.ok(!inLastDay(story({ publishedAt: '2026-12T12:00:00Z' }), now));
+  assert.ok(!inLastDay(story({ publishedAt: '2026-13-01T12:00:00Z' }), now));
+  assert.ok(!inLastDay(story({ publishedAt: '2026-02-30T12:00:00Z' }), Date.parse('2026-03-02T18:00:00Z')));
+  assert.ok(!inLastDay(story({ publishedAt: '2026-12-29T18:00:01Z' }), now));
+});
+
+test('the Last 24h list itself uses publication time', () => {
+  const ago = (hours: number) => new Date(Date.now() - hours * 3_600_000).toISOString();
+  const html = renderToStaticMarkup(createElement(NewsFilter, {
+    baseUrl: '/',
+    initialDateRange: '24h',
+    news: [
+      story({ publishedAt: ago(1) }),
+      story({ id: 'story-2', title: 'Yesterday but too old', publishedAt: ago(25) }),
+    ],
+  })).replaceAll('<!-- -->', '');
+  assert.match(html, /Showing 1 of 2 articles/);
+  assert.doesNotMatch(html, /Yesterday but too old/);
 });
 
 test('explicit content exclusions still apply', () => {
