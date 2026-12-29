@@ -2,6 +2,7 @@
 import './floorbench.css';
 import sora from './fonts/Sora.woff2?url';
 import { at, pages, site } from './site';
+import { serializeJsonLd } from '../lib/json-ld';
 interface Props { title: string; description: string; path?: string }
 const { title, description, path = '' } = Astro.props;
 const url = `${site.origin}${at(path)}`;
@@ -19,7 +20,7 @@ const about = { '@context': 'https://schema.org', '@type': path ? 'CollectionPag
     <link rel="icon" type="image/svg+xml" href={at('icon.svg')} />
     <link rel="preload" href={sora} as="font" type="font/woff2" crossorigin />
     <link rel="alternate" type="application/rss+xml" title="The AI Resource Hub RSS" href={`${new URL(site.hub).origin === site.origin ? '/' : site.hub}rss.xml`} />
-    <script type="application/ld+json" is:inline set:html={JSON.stringify(about)} />
+    <script type="application/ld+json" set:html={serializeJsonLd(about)} />
     <meta name="theme-color" content="#07080d" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
