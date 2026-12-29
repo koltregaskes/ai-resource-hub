@@ -1,12 +1,12 @@
 # Recent Activity Snapshot
 
-Generated: 29 Dec 2026, 22:03 UTC
+Generated: 29 Dec 2026, 22:48 UTC
 
 This is the repo-readable mirror of the latest visible site and data activity.
 
 | Date | Category | Title | Detail | Route / source |
 | --- | --- | --- | --- | --- |
-| 29 Dec 2026, 22:02 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
+| 29 Dec 2026, 22:48 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
 | 29 Dec 2026, 20:15 UTC | digest | Published the 2026-12-29 daily digest | 5 stories captured from 2 sources. | `/news/` |
 | 29 Dec 2026, 20:15 UTC | digest | XPeng CEO says humanoid robots could become more profitable than its cars | TechCrunch AI featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/) |
 | 29 Dec 2026, 16:05 UTC | digest | Nvidia’s biggest startup bets since 2023, from AI labs to robots | TechCrunch AI featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/29/nvidias-ai-empire-a-look-at-its-top-startup-investments/) |
