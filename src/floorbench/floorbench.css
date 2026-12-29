@@ -43,6 +43,7 @@ b { font-weight: 600; }
 .fb-top nav { display: flex; gap: clamp(0.4rem, 2vw, 1.4rem); }
 .fb-top nav a { display: flex; align-items: center; min-height: 44px; padding: 0 0.45rem; color: var(--muted); text-decoration: none; border-bottom: 2px solid transparent; }
 .fb-top nav a:hover { color: var(--strong); }
+@media (max-width: 359px) { .fb-top { gap: 0.4rem; } .fb-top nav { gap: 0; } .fb-top nav a { padding: 0 0.4rem; font-size: 0.92rem; } }
 .fb-top nav a[aria-current] { color: var(--strong); border-bottom-color: var(--accent); }
 .fb-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; padding: 28px var(--gutter) 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
 

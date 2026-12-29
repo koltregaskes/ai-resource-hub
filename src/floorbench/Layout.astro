@@ -34,12 +34,12 @@ const about = { '@context': 'https://schema.org', '@type': path ? 'CollectionPag
     <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
-    <a class="fb-skip" href="#main">Skip to the results</a>
+    <a class="fb-skip" href="#main-content">Skip to content</a>
     <header class="fb-top">
       <a class="fb-brand" href={at()} aria-current={path === '' ? 'page' : undefined}>Floor<b>Bench</b></a>
       <nav aria-label="Benchmarks">{pages.map((page) => <a href={at(page.path)} aria-current={page.path === path ? 'page' : undefined}>{page.label}</a>)}</nav>
     </header>
-    <main id="main" tabindex="-1"><slot /></main>
+    <main id="main-content" tabindex="-1"><slot /></main>
     <footer class="fb-foot">
       <p>One try per model on every test. Scores are for that try, on the service named beside it.</p>
       <p>Part of <a href={site.hub}>the AI Resource Hub</a>. <a href={`${site.hub}contact/`}>Think a score is wrong? Tell us.</a></p>
