@@ -1,6 +1,6 @@
 # Refresh Matrix
 
-Generated: 29 Dec 2026, 17:06 UTC
+Generated: 29 Dec 2026, 17:26 UTC
 
 This mirrors the public updates page in a repo-readable format so contributors can see what is automated, what is mixed, and where manual review still exists.
 
@@ -12,9 +12,9 @@ This mirrors the public updates page in a repo-readable format so contributors c
 | Regional availability | Manual review with official-source refresh | Mixed | 05 Dec 2026, 23:57 UTC |
 | Models and releases | Hourly automated refresh | Mixed | 19 Nov 2026, 12:00 UTC |
 | Benchmarks and evals | Hourly collection attempts; measurement dates vary | Automated | 29 Dec 2026, 13:33 UTC |
-| Pricing and value | Hourly automated refresh | Automated | 29 Dec 2026, 17:05 UTC |
-| News and release watch | After each central news export | Mixed | 29 Dec 2026, 15:45 UTC |
-| Provider status | Hourly automated refresh | Automated | 29 Dec 2026, 17:05 UTC |
+| Pricing and value | Hourly automated refresh | Automated | 29 Dec 2026, 17:26 UTC |
+| News and release watch | After each central news export | Mixed | 29 Dec 2026, 16:05 UTC |
+| Provider status | Hourly automated refresh | Automated | 29 Dec 2026, 17:26 UTC |
 | Guides and learning | Manual editorial review | Manual | Not yet tracked |
 
 ## AI milestones
@@ -98,7 +98,7 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 - Cadence: Hourly automated refresh
 - Automation: Automated
-- Last refreshed: 29 Dec 2026, 17:05 UTC
+- Last refreshed: 29 Dec 2026, 17:26 UTC
 - Category route: `/compare/llm/`
 
 
@@ -110,13 +110,13 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 ### Last Visible Updates
 
-- 29 Dec 2026, 17:05 UTC: OpenRouter pricing refresh - Pulled live routed endpoint pricing and model discovery data. (`/compare/llm/`)
+- 29 Dec 2026, 17:26 UTC: OpenRouter pricing refresh - Pulled live routed endpoint pricing and model discovery data. (`/compare/llm/`)
 
 ## News and release watch
 
 - Cadence: After each central news export
 - Automation: Mixed
-- Last refreshed: 29 Dec 2026, 15:45 UTC
+- Last refreshed: 29 Dec 2026, 16:05 UTC
 - Category route: `/news/`
 
 
@@ -127,15 +127,15 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 ### Last Visible Updates
 
+- 29 Dec 2026, 16:05 UTC: Nvidia’s biggest startup bets since 2023, from AI labs to robots - TechCrunch AI (Tools) ([source](https://techcrunch.com/2026/12/29/nvidias-ai-empire-a-look-at-its-top-startup-investments/))
 - 29 Dec 2026, 15:45 UTC: AI will get cheaper to use, and pricier to build, in 2027 - TechCrunch AI (Tools) ([source](https://techcrunch.com/2026/12/29/ai-will-get-cheaper-to-use-and-pricier-to-build-in-2027/))
 - 29 Dec 2026, 13:57 UTC: PlayStation has been training AI on your personal data for months - The Verge AI (Tools) ([source](https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training))
-- 29 Dec 2026, 11:11 UTC: Anthropic removes Claude feature that silently scanned your devices - The Verge AI (Tools) ([source](https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner))
 
 ## Provider status
 
 - Cadence: Hourly automated refresh
 - Automation: Automated
-- Last refreshed: 29 Dec 2026, 17:05 UTC
+- Last refreshed: 29 Dec 2026, 17:26 UTC
 - Category route: `/status/`
 
 
@@ -146,9 +146,9 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 ### Last Visible Updates
 
-- 29 Dec 2026, 17:05 UTC: Fireworks AI - Partial outage ([source](https://status.fireworks.ai))
-- 29 Dec 2026, 17:05 UTC: Anthropic - All Systems Operational ([source](https://status.claude.com))
-- 29 Dec 2026, 17:05 UTC: Cohere - All systems operational ([source](https://status.cohere.io))
+- 29 Dec 2026, 17:26 UTC: Fireworks AI - Partial outage ([source](https://status.fireworks.ai))
+- 29 Dec 2026, 17:26 UTC: Anthropic - All Systems Operational ([source](https://status.claude.com))
+- 29 Dec 2026, 17:26 UTC: Cohere - All systems operational ([source](https://status.cohere.io))
 
 ## Guides and learning
 
