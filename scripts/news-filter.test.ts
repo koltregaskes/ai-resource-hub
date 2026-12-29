@@ -77,6 +77,10 @@ test('Last 24h means the last 24 hours, not since yesterday', () => {
   assert.ok(!inLastDay(story({ publishedAt: '2026-12-29T12:00:00' }), now));
   assert.ok(!inLastDay(story({ publishedAt: '2026-12-29' }), now));
   assert.ok(inLastDay(story({ publishedAt: '2026-12-29T07:00:00-07:00' }), now));
+  assert.ok(!inLastDay(story({ publishedAt: '2026-12T12:00:00Z' }), now));
+  assert.ok(!inLastDay(story({ publishedAt: '2026-13-01T12:00:00Z' }), now));
+  assert.ok(!inLastDay(story({ publishedAt: '2026-02-30T12:00:00Z' }), Date.parse('2026-03-02T18:00:00Z')));
+  assert.ok(!inLastDay(story({ publishedAt: '2026-12-29T18:00:01Z' }), now));
 });
 
 test('the Last 24h list itself uses publication time', () => {

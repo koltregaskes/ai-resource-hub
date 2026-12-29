@@ -172,8 +172,11 @@ function getTopicGroup(item: NewsItem): string {
 
 export function inLastDay(item: NewsItem, now: number): boolean {
   const stamp = item.publishedAt ?? '';
-  // A time with no zone means a different instant on the server and in each browser.
-  if (!/T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:?\d{2})$/.test(stamp)) return false;
+  // Needs a full, real calendar date and a zone: without one, server and browser disagree.
+  const day = /^(\d{4}-\d{2}-\d{2})T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:?\d{2})$/.exec(stamp)?.[1];
+  const midnight = Date.parse(`${day}T00:00:00Z`);
+  // JavaScript reads 30 February as 2 March, so the day must survive the round trip.
+  if (!day || Number.isNaN(midnight) || !new Date(midnight).toISOString().startsWith(day)) return false;
   const age = now - Date.parse(stamp);
   return age >= 0 && age <= 86_400_000;
 }
