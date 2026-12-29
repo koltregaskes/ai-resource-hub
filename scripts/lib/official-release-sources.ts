@@ -37,12 +37,15 @@ const modelCardOwners: Record<string, Record<string, readonly string[]>> = {
 export function isOfficialLabUrl(provider: string, value: string): boolean {
   const url = URL.parse(value);
   if (!url || url.protocol !== 'https:' || url.username || url.password || url.port || url.pathname === '/') return false;
+  const host = url.hostname.replace(/^www\./, '');
+  // AutoClaw's English model archive returns 404 for both the index and the articles.
+  if (host === 'autoclaw.z.ai' && /^\/en\/blog\/model(?:\/|$)/i.test(url.pathname)) return false;
   const [, owner, repo, section] = url.pathname.toLowerCase().split('/');
   if (Object.hasOwn(modelCardOwners, url.hostname)) {
     return Boolean(repo && (!section || section === 'releases') &&
       modelCardOwners[url.hostname][provider]?.includes(owner));
   }
-  return (providerHosts[provider] ?? []).includes(url.hostname.replace(/^www\./, ''));
+  return (providerHosts[provider] ?? []).includes(host);
 }
 
 export function isCalendarDay(value: string): boolean {
