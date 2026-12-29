@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { shouldDisplayItem } from '../src/components/NewsFilter';
+import { newsDateCutoff, shouldDisplayItem } from '../src/components/NewsFilter';
 import { loadNewsItems } from '../src/data/news-digests';
 
 // Exercise the production predicate, not a second copy of the exclusion rules.
@@ -13,10 +13,14 @@ test('news header counts only stories eligible for the list', () => {
   const excludedTitles = news.filter((item) => !shouldDisplayItem(item)).map((item) => item.title);
   const html = readFileSync('dist/news/index.html', 'utf8').replaceAll('<!-- -->', '');
 
-  assert.ok(
-    html.includes(`Showing ${visibleNews.length} of ${visibleNews.length} articles`),
-    'The built list should show every eligible story',
-  );
+  if (news.length > 0) {
+    const cutoff = newsDateCutoff(7);
+    const recentCount = visibleNews.filter((item) => item.date >= cutoff).length;
+    assert.ok(
+      html.includes(`Showing ${recentCount} of ${visibleNews.length} articles`),
+      'The default list should show eligible stories from the last seven days',
+    );
+  }
 
   if (visibleNews.length === 0) {
     assert.ok(html.includes('Browse past coverage in the edition archive.'));

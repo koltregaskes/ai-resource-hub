@@ -86,6 +86,12 @@ const TAG_COLOURS: Record<string, string> = {
 type DateRange = '24h' | '7d' | 'all';
 type GroupBy = 'date' | 'tag';
 
+export function newsDateCutoff(days: number): string {
+  const cutoff = new Date();
+  cutoff.setDate(cutoff.getDate() - days);
+  return cutoff.toISOString().split('T')[0];
+}
+
 const DISALLOWED_NEWS_TAGS = new Set([
   'image_gen',
   'video_gen',
@@ -261,14 +267,10 @@ export default function NewsFilter({ news }: Props) {
       if (customFrom) items = items.filter((item) => item.date >= customFrom);
       if (customTo) items = items.filter((item) => item.date <= customTo);
     } else if (dateRange === '24h') {
-      const yesterday = new Date();
-      yesterday.setDate(yesterday.getDate() - 1);
-      const cutoff = yesterday.toISOString().split('T')[0];
+      const cutoff = newsDateCutoff(1);
       items = items.filter((item) => item.date >= cutoff);
     } else if (dateRange === '7d') {
-      const weekAgo = new Date();
-      weekAgo.setDate(weekAgo.getDate() - 7);
-      const cutoff = weekAgo.toISOString().split('T')[0];
+      const cutoff = newsDateCutoff(7);
       items = items.filter((item) => item.date >= cutoff);
     }
 
