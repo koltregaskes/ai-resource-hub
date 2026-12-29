@@ -1,0 +1,47 @@
+---
+import './floorbench.css';
+import sora from './fonts/Sora.woff2?url';
+import { at, pages, site } from './site';
+interface Props { title: string; description: string; path?: string }
+const { title, description, path = '' } = Astro.props;
+const url = `${site.origin}${at(path)}`;
+const image = `${site.origin}${at('og.png')}`;
+const about = { '@context': 'https://schema.org', '@type': path ? 'CollectionPage' : 'WebSite', name: title, description, url, image, inLanguage: 'en-GB' };
+---
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <link rel="icon" type="image/svg+xml" href={at('icon.svg')} />
+    <link rel="preload" href={sora} as="font" type="font/woff2" crossorigin />
+    <link rel="alternate" type="application/rss+xml" title="The AI Resource Hub RSS" href={`${new URL(site.hub).origin === site.origin ? '/' : site.hub}rss.xml`} />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(about)} />
+    <meta name="theme-color" content="#07080d" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Six AI-made pocket watches. One reads 7:23, as asked. The other five don’t." />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="fb-skip" href="#main">Skip to the results</a>
+    <header class="fb-top">
+      <a class="fb-brand" href={at()} aria-current={path === '' ? 'page' : undefined}>Floor<b>Bench</b></a>
+      <nav aria-label="Benchmarks">{pages.map((page) => <a href={at(page.path)} aria-current={page.path === path ? 'page' : undefined}>{page.label}</a>)}</nav>
+    </header>
+    <main id="main" tabindex="-1"><slot /></main>
+    <footer class="fb-foot">
+      <p>One try per model on every test. Scores are for that try, on the service named beside it.</p>
+      <p>Part of <a href={site.hub}>the AI Resource Hub</a>. <a href={`${site.hub}contact/`}>Think a score is wrong? Tell us.</a></p>
+    </footer>
+  </body>
+</html>

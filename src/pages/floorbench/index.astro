@@ -1,0 +1,53 @@
+---
+import Layout from '../../floorbench/Layout.astro';
+import image from '../../floorbench/data/image-1.0.json';
+import edits from '../../floorbench/data/image-1.1.json';
+import video from '../../floorbench/data/video.json';
+import audio from '../../floorbench/data/audio.json';
+import { at, file } from '../../floorbench/site';
+
+const tries = image.images.filter(({ p, s, v }) => p === 'P01' && s === 1 && !v);
+const passed = tries.filter(({ key }) => key === 'Y');
+const words = ['None', 'One', 'Two', 'Three', 'Four', 'Five', 'Six'];
+// The times are the judges' own readings, from the notes on each picture.
+const watches = [
+  { id: 13, reads: '7:23', right: true }, { id: 2, reads: '10:10' }, { id: 393, reads: '3:53' },
+  { id: 6, reads: '8:24' }, { id: 357, reads: '4:20' }, { id: 22, reads: '10:35?' },
+].map((watch) => ({ ...watch, name: image.entries[tries.find(({ id }) => id === watch.id)!.e].model.replace(' (Thinking on)', '') }));
+const top = (rows: { model: string; overall?: number; score?: number }[], digits = 1) => rows.slice(0, 3).map((row) => ({ name: row.model, score: `${(row.overall ?? row.score)!.toFixed(digits)}%` }));
+const [sound, voice] = audio.boards;
+const rows = [
+  { name: 'Image', href: at('image/'), line: `${image.entries.length} entries, six prompts built to catch them out, ${image.images.length} pictures.`, boards: [
+    { label: 'First pictures', href: at('image/?view=scores'), top: top(image.entries.filter(({ place }) => place)) }, { label: 'Editing test', href: at('image/?v=1.1&view=scores'), top: top(edits.entries) }] },
+  { name: 'Video', href: at('video/'), line: `${video.models.length} models, five tests, ${video.results.length} clips. Do people survive walking behind a pillar?`, boards: [
+    { label: 'Overall', href: at('video/?view=scores'), top: top(video.overall, 0) }, { label: 'Changing one thing in a clip', href: at('video/?test=T5'), top: top(video.modes.find(({ id }) => id === 'video-edit')!.rows, 0) }] },
+  { name: 'Audio', href: at('audio/'), line: `${audio.clips.length} clips. Sounds that have to land on time, and voices that have to read money and dates.`, boards: [
+    { label: 'Sound effects', href: at('audio/?view=scores'), top: top(sound.rows.filter(({ place }) => place)) }, { label: 'Voices', href: at('audio/?view=scores&kind=voice'), top: top(voice.rows.filter(({ place }) => place)) }] },
+];
+---
+<Layout title="FloorBench: AI models, same prompt, every result" description={`We asked for a pocket watch at 7:23. ${tries.length} AI image entries tried and ${words[passed.length].toLowerCase()} passed every check. See every picture, clip and score.`}>
+  <section class="fb-hero">
+    <h1>We asked AI for a watch at <b>7:23</b>.</h1>
+    <ul class="fb-watches">
+      {watches.map(({ id, name, reads, right }) => <li data-right={right}><a href={at(`image/?img=${id}`)} aria-label={`${name}: ${right ? 'reads 7:23, as asked' : `reads ${reads.replace('?', '')}, not 7:23`}. See the whole picture`}>
+        <img src={file(`hero/watch-${id}.webp`)} alt="" width="480" height="480" /><span><b>{reads}</b><small>{name}</small></span></a></li>)}
+    </ul>
+    <p class="fb-lede">Same prompt, {tries.length} tries. {words[passed.length]} got everything we checked right. FloorBench gives rival AI models the same hard job, once, and shows you everything they made.</p>
+    <p><a class="fb-go" href={at('image/')}>See all {tries.length} watches</a></p>
+  </section>
+  <section class="fb-hub" aria-label="The benchmarks">
+    {rows.map((row) => <article>
+      <div><h2><a href={row.href}>{row.name}</a></h2><p>{row.line}</p></div>
+      <div class="fb-tops">{row.boards.map((board) => <a href={board.href}><span class="fb-label">{board.label}</span><ol>{board.top.map(({ name, score }) => <li><span>{name}</span><b>{score}</b></li>)}</ol></a>)}</div>
+    </article>)}
+    <p class="fb-soon">Writing and music tests are next.</p>
+  </section>
+  <section class="fb-rules" aria-label="The rules">
+    <h2>How it works</h2>
+    <ul>
+      <li><strong>One try.</strong> Every model gets the same words and one go. We don’t pick the best of several.</li>
+      <li><strong>Small, checkable traps.</strong> A clock time, a ball count, a date read aloud. You can check our marking yourself.</li>
+      <li><strong>AI judges, names hidden where we could.</strong> Every page says who judged, where they disagreed and what still needs a person.</li>
+    </ul>
+  </section>
+</Layout>

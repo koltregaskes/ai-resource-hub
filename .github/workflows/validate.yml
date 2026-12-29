@@ -87,6 +87,9 @@ jobs:
       - name: Check public page content
         run: node scripts/launch/content.mjs --baseline=scripts/launch/content-exceptions.json --report=content-audit.json
 
+      - name: Check key routes and every FloorBench picture, clip and sound
+        run: npm run verify:routes
+
       - name: Upload public content report
         if: always()
         uses: actions/upload-artifact@v6
