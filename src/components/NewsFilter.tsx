@@ -30,13 +30,16 @@ interface NewsItem {
   date: string;
   dateLabel: string;
   category: string;
+  readerCategory?: string;
   tags: string[];
   digestDate: string;
+  publishedAt?: string;
 }
 
 interface Props {
   news: NewsItem[];
   baseUrl: string;
+  initialDateRange?: DateRange;
 }
 
 function getRelativeDateLabel(dateStr: string): string {
@@ -84,6 +87,12 @@ const TAG_COLOURS: Record<string, string> = {
 
 type DateRange = '24h' | '7d' | 'all';
 type GroupBy = 'date' | 'tag';
+
+export function newsDateCutoff(days: number): string {
+  const cutoff = new Date();
+  cutoff.setDate(cutoff.getDate() - days);
+  return cutoff.toISOString().split('T')[0];
+}
 
 const DISALLOWED_NEWS_TAGS = new Set([
   'image_gen',
@@ -139,7 +148,40 @@ const TOPIC_LABELS: Record<string, string> = {
   open_source: 'Open Source',
 };
 
-function shouldDisplayItem(item: NewsItem): boolean {
+const READER_CATEGORY_ORDER = ['models', 'tools', 'agents', 'research', 'industry', 'policy', 'voices'] as const;
+const READER_CATEGORY_LABELS: Record<(typeof READER_CATEGORY_ORDER)[number], string> = {
+  models: 'Models',
+  tools: 'Tools',
+  agents: 'Agents',
+  research: 'Research',
+  industry: 'Industry',
+  policy: 'Policy',
+  voices: 'Voices',
+};
+const TOPIC_GROUP_ORDER: string[] = [...TOPIC_ORDER, ...READER_CATEGORY_ORDER, 'other'];
+const TOPIC_GROUP_LABELS: Record<string, string> = { ...TOPIC_LABELS, ...READER_CATEGORY_LABELS, other: 'Other' };
+
+function getTopicGroup(item: NewsItem): string {
+  const topic = TOPIC_ORDER.find((tag) => item.tags.includes(tag));
+  if (topic) return topic;
+  if (item.readerCategory && (READER_CATEGORY_ORDER as readonly string[]).includes(item.readerCategory)) {
+    return item.readerCategory;
+  }
+  return READER_CATEGORY_ORDER.find((id) => READER_CATEGORY_LABELS[id] === item.category) ?? 'other';
+}
+
+export function inLastDay(item: NewsItem, now: number): boolean {
+  const stamp = item.publishedAt ?? '';
+  // Needs a full, real calendar date and a zone: without one, server and browser disagree.
+  const day = /^(\d{4}-\d{2}-\d{2})T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:?\d{2})$/.exec(stamp)?.[1];
+  const midnight = Date.parse(`${day}T00:00:00Z`);
+  // JavaScript reads 30 February as 2 March, so the day must survive the round trip.
+  if (!day || Number.isNaN(midnight) || !new Date(midnight).toISOString().startsWith(day)) return false;
+  const age = now - Date.parse(stamp);
+  return age >= 0 && age <= 86_400_000;
+}
+
+export function shouldDisplayItem(item: NewsItem): boolean {
   const tags = item.tags ?? [];
   if (tags.some((tag) => DISALLOWED_NEWS_TAGS.has(tag))) {
     return false;
@@ -150,12 +192,13 @@ function shouldDisplayItem(item: NewsItem): boolean {
     return false;
   }
 
-  return tags.some((tag) => TOPIC_ORDER.includes(tag));
+  // Routing and the exclusions above decide eligibility; tags only refine grouping.
+  return true;
 }
 
-export default function NewsFilter({ news }: Props) {
+export default function NewsFilter({ news, initialDateRange = '7d' }: Props) {
   const [searchQuery, setSearchQuery] = useState('');
-  const [dateRange, setDateRange] = useState<DateRange>('7d');
+  const [dateRange, setDateRange] = useState<DateRange>(initialDateRange);
   const [customFrom, setCustomFrom] = useState('');
   const [customTo, setCustomTo] = useState('');
   const [favourites, setFavourites] = useState<Set<string>>(new Set());
@@ -237,14 +280,10 @@ export default function NewsFilter({ news }: Props) {
       if (customFrom) items = items.filter((item) => item.date >= customFrom);
       if (customTo) items = items.filter((item) => item.date <= customTo);
     } else if (dateRange === '24h') {
-      const yesterday = new Date();
-      yesterday.setDate(yesterday.getDate() - 1);
-      const cutoff = yesterday.toISOString().split('T')[0];
-      items = items.filter((item) => item.date >= cutoff);
+      const now = Date.now();
+      items = items.filter((item) => inLastDay(item, now));
     } else if (dateRange === '7d') {
-      const weekAgo = new Date();
-      weekAgo.setDate(weekAgo.getDate() - 7);
-      const cutoff = weekAgo.toISOString().split('T')[0];
+      const cutoff = newsDateCutoff(7);
       items = items.filter((item) => item.date >= cutoff);
     }
 
@@ -259,9 +298,7 @@ export default function NewsFilter({ news }: Props) {
     const groups: Record<string, NewsItem[]> = {};
 
     filtered.forEach((item) => {
-      const key = groupBy === 'tag'
-        ? TOPIC_ORDER.find((tag) => item.tags.includes(tag)) ?? 'other'
-        : item.date;
+      const key = groupBy === 'tag' ? getTopicGroup(item) : item.date;
 
       if (!groups[key]) groups[key] = [];
       groups[key].push(item);
@@ -270,7 +307,7 @@ export default function NewsFilter({ news }: Props) {
     const sorted: Record<string, NewsItem[]> = {};
     Object.keys(groups).sort((left, right) => {
       if (groupBy === 'tag') {
-        return TOPIC_ORDER.indexOf(left) - TOPIC_ORDER.indexOf(right);
+        return TOPIC_GROUP_ORDER.indexOf(left) - TOPIC_GROUP_ORDER.indexOf(right);
       }
       return right.localeCompare(left);
     }).forEach((key) => {
@@ -386,34 +423,36 @@ export default function NewsFilter({ news }: Props) {
             />
           </div>
 
-          <div>
-            <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--color-text-muted)' }}>Topics</h3>
-            <div className="flex flex-wrap gap-1.5">
-              <button
-                onClick={() => setActiveTag('')}
-                className="rounded-full px-2.5 py-1 text-[11px] font-medium"
-                style={{
-                  backgroundColor: activeTag === '' ? 'var(--color-accent)' : 'var(--color-bg-tertiary)',
-                  color: activeTag === '' ? 'var(--color-bg-primary)' : 'var(--color-text-secondary)',
-                }}
-              >
-                All topics
-              </button>
-              {availableTags.map((tag) => (
+          {availableTags.length > 0 && (
+            <div>
+              <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--color-text-muted)' }}>Topics</h3>
+              <div className="flex flex-wrap gap-1.5">
                 <button
-                  key={tag}
-                  onClick={() => setActiveTag((current) => (current === tag ? '' : tag))}
+                  onClick={() => setActiveTag('')}
                   className="rounded-full px-2.5 py-1 text-[11px] font-medium"
                   style={{
-                    backgroundColor: activeTag === tag ? 'var(--color-accent)' : 'var(--color-bg-tertiary)',
-                    color: activeTag === tag ? 'var(--color-bg-primary)' : 'var(--color-text-secondary)',
+                    backgroundColor: activeTag === '' ? 'var(--color-accent)' : 'var(--color-bg-tertiary)',
+                    color: activeTag === '' ? 'var(--color-bg-primary)' : 'var(--color-text-secondary)',
                   }}
                 >
-                  {TOPIC_LABELS[tag] ?? tag}
+                  All topics
                 </button>
-              ))}
+                {availableTags.map((tag) => (
+                  <button
+                    key={tag}
+                    onClick={() => setActiveTag((current) => (current === tag ? '' : tag))}
+                    className="rounded-full px-2.5 py-1 text-[11px] font-medium"
+                    style={{
+                      backgroundColor: activeTag === tag ? 'var(--color-accent)' : 'var(--color-bg-tertiary)',
+                      color: activeTag === tag ? 'var(--color-bg-primary)' : 'var(--color-text-secondary)',
+                    }}
+                  >
+                    {TOPIC_LABELS[tag] ?? tag}
+                  </button>
+                ))}
+              </div>
             </div>
-          </div>
+          )}
 
           <div>
             <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--color-text-muted)' }}>Date Range</h3>
@@ -558,7 +597,7 @@ export default function NewsFilter({ news }: Props) {
                   className="airh-news-group-title mb-3 border-b pb-1 text-sm font-semibold"
                   style={{ color: 'var(--color-text-primary)', borderBottomColor: 'var(--color-border)' }}
                 >
-                  {groupBy === 'tag' ? (TOPIC_LABELS[key] ?? key) : getRelativeDateLabel(key)}
+                  {groupBy === 'tag' ? (TOPIC_GROUP_LABELS[key] ?? key) : getRelativeDateLabel(key)}
                   <span className="ml-2 font-normal" style={{ color: 'var(--color-text-muted)' }}>
                     ({items.length})
                   </span>

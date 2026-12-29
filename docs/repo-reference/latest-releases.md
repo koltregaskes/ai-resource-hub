@@ -1,6 +1,6 @@
 # Latest Releases Snapshot
 
-Generated: 29 Dec 2026, 08:18 UTC
+Generated: 29 Dec 2026, 21:07 UTC
 
 This is the current release-desk view of the newest tracked launches. It is intended for quick repo-side review before editorial work or data promotion.
 
@@ -8,7 +8,7 @@ This is the current release-desk view of the newest tracked launches. It is inte
 
 | Date | Model | Provider | Status | Priority | Editor state | Benchmarks | Stories | Official |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 25 Dec 2026 | Kimi K3.2 Flash | Moonshot AI | tracking | high | watch only | 0 | 0 | n/a |
+| 25 Dec 2026 | Kimi K3.2 Flash | Moonshot AI | tracking | high | watch only | 2 | 0 | n/a |
 | 21 Dec 2026 | Claude Opus 5.6 | Anthropic | tracking | high | watch only | 4 | 0 | n/a |
 | 21 Dec 2026 | Claude Sonnet 5.6 | Anthropic | tracking | high | watch only | 4 | 0 | n/a |
 | 21 Dec 2026 | GPT-6.2 Cyber | OpenAI | tracking | high | watch only | 0 | 0 | n/a |

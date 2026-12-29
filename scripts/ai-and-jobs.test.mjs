@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {validateJobs,currentObservations,publicationRows,isStale} from '../src/lib/ai-and-jobs.mjs';
+import {validateJobs,currentObservations,publicationRows,isStale,sourceFreshnessLabel} from '../src/lib/ai-and-jobs.mjs';
 const data=JSON.parse(readFileSync('data/ai-and-jobs/2026-11-14.json','utf8'));
 const copy=()=>structuredClone(data);
 test('source snapshot is licensed, dated, typed and finite',()=>{assert.equal(validateJobs(data),data);assert.ok(publicationRows(data).length>0);assert.ok(publicationRows(data).every(r=>r.kind==='measured'));});
@@ -30,6 +30,15 @@ test('staleness uses source release, never retrieval restamping',()=>{
  const observation={vintage:'2026-01-01',retrieved_at:'2026-11-14'};
  assert.equal(isStale(observation,{refresh_cadence_days:30},new Date('2026-02-16')),true);
  assert.equal(isStale(observation,{refresh_cadence_days:30},new Date('2026-02-14')),false);
+});
+test('Indeed uses its plain-language freshness label until the source is overdue',()=>{
+ const observation={vintage:'2026-12-16'};
+ const source={id:'indeed',refresh_cadence_days:30};
+ const onTime=new Date('2026-12-29');
+ const overdue=new Date('2027-02-01');
+ assert.equal(sourceFreshnessLabel(observation,source,onTime),'Latest figures from Indeed');
+ assert.equal(sourceFreshnessLabel(observation,source,overdue),'Stale: refresh overdue');
+ assert.equal(sourceFreshnessLabel(observation,{...source,id:'other'},onTime),'Within source refresh window');
 });
 test('claims require direct channels, independent checking and explicit attribution',()=>{
  const claim={company:'Example',claim_type:'job_cuts',ai_role:'one_of_several_reasons',quote:'AI was one reason.',statement_url:'https://example.com/statement',statement_channel:'company_page',statement_date:'2026-01-01',context_url:'https://example.com/statement',added_by:'collector',checked_by:'reviewer',status:'company_claim',allowed_domains:['example.com'],ai_attributed_change:null};
@@ -277,4 +286,92 @@ test("Indeed's real data is unchanged by the chain rule",()=>{
  assert.equal(Buffer.byteLength(exported),42168);
  assert.equal(createHash('sha256').update(exported).digest('hex'),'7e84a6cec7775e40f79931d952ea4add5be2e3c7b1f733c5f3e9565abbc57a12');
  assert.equal(validateJobs(data),data);
+});
+
+import {postingComparison, pointChange} from '../src/lib/job-posting-comparisons.mjs';
+
+function pairedExample() {
+ const snapshot = JSON.parse(readFileSync('data/ai-and-jobs/2026-12-13.json','utf8'));
+ const rows = publicationRows(snapshot);
+ const [group] = displayGroups(rows);
+ return {rows,group};
+}
+test('October uses the matching prior October from its own release for all nine series',()=>{
+ const {rows,group} = pairedExample();
+ const graph = postingComparison(group,rows.reverse());
+ assert.equal(rows.length,36);
+ assert.equal(graph.items.length,9);
+ assert.equal(graph.period,'2026-10-31');
+ assert.equal(graph.yearBefore,'2025-10-31');
+ assert.equal(graph.ceiling,25);
+ for(const {then,now,change} of graph.items){
+  assert.equal(then.period,'2025-10-31');
+  assert.equal(now.period,'2026-10-31');
+  assert.equal(then.series_version_id,now.series_version_id);
+  assert.equal(then.vintage,now.vintage);
+  assert.equal(then.source_url,now.source_url);
+  assert.equal(change,now.value-then.value);
+ }
+ const gb=graph.items.find(x=>x.now.series.geography==='GB');
+ assert.equal(pointChange(gb.change),'+4.87');
+ assert.notEqual((Number(gb.now.value.toFixed(2))-Number(gb.then.value.toFixed(2))).toFixed(2),'4.87');
+});
+test('November publishes four dates per country from one release and retains the previous snapshot',()=>{
+ const previous = JSON.parse(readFileSync('data/ai-and-jobs/2026-12-13.json','utf8'));
+ const snapshot = JSON.parse(readFileSync('data/ai-and-jobs/2026-12-29.json','utf8'));
+ validateJobs(snapshot,previous);
+ const rows = publicationRows(snapshot);
+ const dates = ['2025-11-30','2026-09-30','2026-10-31','2026-11-30'];
+ assert.equal(rows.length,36);
+ assert.equal(new Set(rows.map(r=>r.series.geography)).size,9);
+ assert.deepEqual([...new Set(rows.map(r=>r.source_url))],[snapshot.jobs_sources[0].access_route]);
+ assert.ok(rows.every(r=>r.vintage==='2026-12-16' && r.retrieved_at==='2026-12-29'));
+ for (const country of new Set(rows.map(r=>r.series.geography))) {
+  assert.deepEqual(rows.filter(r=>r.series.geography===country).map(r=>r.period).sort(),dates);
+ }
+ const gbSeptember = rows.find(r=>r.series.geography==='GB' && r.period==='2026-09-30');
+ assert.equal(gbSeptember.value.toFixed(2),'9.52');
+ assert.equal(previous.jobs_observations.find(r=>r.series_version_id===gbSeptember.series_version_id && r.period===gbSeptember.period).value.toFixed(2),'9.92');
+ const chart = postingComparison(displayGroups(rows)[0],rows);
+ assert.ok(chart.items.every(({now,then})=>now.period===dates[3] && then?.period===dates[0]));
+});
+test('never fill a missing date with a different day, vintage, series, unit, method or forecast',()=>{
+ const {rows,group}=pairedExample();
+ const selected=group.rows[0];
+ const index=rows.findIndex(r=>r.period==='2025-10-31'&&r.series.id===selected.series.id);
+ assert.ok(index>=0);
+ const previous=rows[index];
+ const matched=(records)=>postingComparison(group,records).items[0].then;
+ for(const substitute of [
+  {period:'2025-10-30'}, {vintage:'2026-11-16'}, {series_version_id:'old'},
+  {series:{...previous.series,unit:'positions'}}, {series:{...previous.series,id:'other'}},
+  {series:{...previous.series,geography:'FR'}}, {kind:'projection'}, {kind:'modelled_exposure'},
+  {source_url:previous.source_url+'?other'}, {value:NaN}, {value:-1}, {value:101},
+ ]){
+  assert.equal(matched(rows.with(index,{...previous,...substitute})),null);
+ }
+ assert.equal(matched(rows.filter((_,i)=>i!==index)),null);
+ assert.equal(matched([...rows,previous]),null);
+ assert.equal(pointChange(null),'No match');
+});
+test('mixed releases never share a headline and a leap day has no made-up comparator',()=>{
+ const {rows,group}=pairedExample();
+ const first=group.rows[0];
+ for(const replacement of [{period:'2026-10-30'},{vintage:'2026-11-16'},{value:NaN},{kind:'projection'}]){
+  assert.equal(postingComparison({...group,rows:group.rows.with(0,{...first,...replacement})},rows),null);
+ }
+ const leap=postingComparison({...group,rows:[{...first,period:'2024-02-29'}]},[{...first,period:'2023-02-29'}]);
+ assert.equal(leap.yearBefore,null);
+ assert.equal(leap.items[0].then,null);
+ assert.equal(pointChange(0),'0.00');
+ assert.equal(pointChange(-0.002),'−<0.01');
+ assert.equal(pointChange(-2.957),'−2.96');
+});
+test('a zero observation is valid and a previously higher observation fits the chart',()=>{
+ const {rows,group}=pairedExample();
+ const now={...group.rows[0],value:0};
+ const chart=postingComparison({...group,rows:[now]},[{...now,period:'2025-10-31',value:99}]);
+ assert.equal(chart.ceiling,100);
+ assert.equal(chart.items[0].change,-99);
+ assert.equal(postingComparison({...group,rows:[now]},[]).ceiling,5);
 });
