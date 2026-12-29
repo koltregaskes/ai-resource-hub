@@ -5,7 +5,7 @@ import './lib/register-typescript.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-const { getModels, getModelsByCategory } = await import('../src/db/pg-cache.ts');
+const { getModels, getModelsByCategory, isCurrentlyPricedModel } = await import('../src/db/pg-cache.ts');
 const { hasScopedModelFields } = await import('./lib/public-model-fields.ts');
 const { isPubliclyVerifiedModel } = await import('../src/data/model-verification.ts');
 
@@ -15,6 +15,12 @@ const officiallyPriced = getModels().filter(model =>
   && model.token_price_citation
   && model.input_price != null && model.output_price != null
   && !hasScopedModelFields(model.id));
+
+test('a retired or redirected model is never current, even with a cited price', () => {
+  const cited = officiallyPriced[0];
+  assert.equal(isCurrentlyPricedModel(cited), true);
+  for (const status of ['retired', 'deprecated']) assert.equal(isCurrentlyPricedModel({ ...cited, status }), false, status);
+});
 
 test('the official price list covers some language models', () => {
   assert.ok(officiallyPriced.length > 0, 'fixture is empty: no language model has an official token price');

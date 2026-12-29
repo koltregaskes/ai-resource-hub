@@ -370,7 +370,9 @@ function hasComparablePrices<T extends CachedModel>(model: T): model is T & Pric
 // or when its price is read from the vendor's own page on the official price
 // list. Field-reviewed flagships stay "tracking" in the registry, so a status
 // test alone ranked older models and left out the ones readers look for.
+// A retired or redirected model is never current, whatever price it still cites.
 export function isCurrentlyPricedModel(model: CachedModel): boolean {
+  if (model.status === 'retired' || model.status === 'deprecated') return false;
   return model.status === 'active'
     || (isPubliclyVerifiedModel(model) && Boolean(model.token_price_citation));
 }

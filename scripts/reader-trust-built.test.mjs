@@ -37,12 +37,12 @@ test('historical models do not advertise live offers in JSON-LD or downloads', (
   const gone = models.filter(m => m.lifecycle);
   assert.ok(gone.length >= 40, `only ${gone.length} retired or redirected records`);
   assert.deepEqual(gone.filter(m => m.input_price != null || m.output_price != null).map(m => m.id), []);
-  const [header, ...lines] = read('data/ai-models-comparison.csv').split(/\r?\n/);
-  const status = header.split(',').indexOf('Status');
-  for (const line of lines) {
-    // Model, Provider, Category, Status, quality, input, output: plain cells before any quoted text.
-    const cells = line.split(',');
-    if (cells[status] === 'retired') assert.deepEqual(cells.slice(status + 2, status + 4), ['', ''], cells[0]);
+  // Retired and redirected rows alike, matched by name and provider.
+  const rows = csvRows();
+  for (const model of gone) {
+    const row = rows.find(r => r.Model === model.model && r.Provider === model.provider);
+    assert.ok(row, `${model.id} is missing from the CSV`);
+    assert.deepEqual([row['Input or unit price (USD)'], row['Output price (USD)']], ['', ''], `${model.id} is priced in the CSV`);
   }
   assert.match(read('data/ai-models-comparison.csv'), /^Model,Provider,Category,Status,.*Price unit/);
   assert.equal(models.find(m => m.id === 'gpt-5.6-luna')?.input_price, 0.2);
@@ -127,4 +127,49 @@ test('the Epoch caption states the 365-day window instead of promising the highe
   assert.ok(!/we show the highest score and its setting\./.test(body), 'caption still promises "the highest score" without a time limit');
   assert.match(body, /from runs started in the last 365 days/);
   assert.match(body, /older run at a higher setting is not shown/i);
+});
+
+function csvRows() {
+  const records = [[]];
+  let cell = '', quoted = false;
+  const source = read('data/ai-models-comparison.csv');
+  for (let i = 0; i < source.length; i++) {
+    const char = source[i];
+    if (quoted) {
+      if (char === '"' && source[i + 1] === '"') { cell += '"'; i++; }
+      else if (char === '"') quoted = false;
+      else cell += char;
+    } else if (char === '"') quoted = true;
+    else if (char === ',') { records.at(-1).push(cell); cell = ''; }
+    else if (char === '\n') { records.at(-1).push(cell.replace(/\r$/, '')); cell = ''; records.push([]); }
+    else cell += char;
+  }
+  if (cell || records.at(-1).length) records.at(-1).push(cell);
+  const [header, ...rows] = records.filter(record => record.length);
+  return rows.map(row => Object.fromEntries(header.map((name, i) => [name, row[i] ?? ''])));
+}
+
+test('every current vendor reading is what the built pages and downloads show', () => {
+  const today = new Date().toISOString().slice(0, 10);
+  const { readings } = JSON.parse(fs.readFileSync(new URL('./fixtures/vendor-price-readings.json', import.meta.url), 'utf8'));
+  const current = readings.filter(r => r.applies_from <= today && (!r.applies_to || today <= r.applies_to));
+  assert.ok(current.length > 0, `no reading applies on ${today}`);
+  const rows = csvRows();
+  const calculator = read('calculator/index.html').split('<tr ');
+  for (const reading of current) {
+    const id = reading.model_id;
+    const expected = [reading.input, reading.output];
+    const model = models.find(m => m.id === id);
+    assert.ok(model, `${id} is missing from the JSON download`);
+    assert.deepEqual([model.input_price, model.output_price], expected, `${id}: JSON download`);
+    const row = rows.find(r => r.Model === model.model && r.Provider === model.provider);
+    assert.deepEqual([Number(row?.['Input or unit price (USD)']), Number(row?.['Output price (USD)'])], expected, `${id}: CSV download`);
+    const body = main(read(`models/${id}/index.html`));
+    const card = label => Number(body.match(new RegExp(`>${label} Price</p>\\s*<p[^>]*>\\$([\\d.]+)<`))?.[1]);
+    assert.deepEqual([card('Input'), card('Output')], expected, `${id}: model page`);
+    const calc = calculator.find(chunk => chunk.includes(`href="/models/${id}/"`)) ?? '';
+    const shown = [...calc.matchAll(/>\$([\d.]+)<\/td>/g)].slice(0, 2).map(m => Number(m[1]));
+    assert.deepEqual(shown, expected, `${id}: calculator row`);
+    assert.match(calc, new RegExp(`data-input-price="${reading.input}" data-output-price="${reading.output}"`), `${id}: calculator sum`);
+  }
 });
