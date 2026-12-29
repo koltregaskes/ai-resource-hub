@@ -74,6 +74,23 @@ test('Last 24h means the last 24 hours, not since yesterday', () => {
   assert.ok(inLastDay(story({ publishedAt: '2026-12-28T18:00:00Z' }), now));
   assert.ok(!inLastDay(story({ publishedAt: '2026-12-28T17:59:59Z' }), now));
   assert.ok(!inLastDay(story(), now));
+  assert.ok(!inLastDay(story({ publishedAt: '2026-12-29T12:00:00' }), now));
+  assert.ok(!inLastDay(story({ publishedAt: '2026-12-29' }), now));
+  assert.ok(inLastDay(story({ publishedAt: '2026-12-29T07:00:00-07:00' }), now));
+});
+
+test('the Last 24h list itself uses publication time', () => {
+  const ago = (hours: number) => new Date(Date.now() - hours * 3_600_000).toISOString();
+  const html = renderToStaticMarkup(createElement(NewsFilter, {
+    baseUrl: '/',
+    initialDateRange: '24h',
+    news: [
+      story({ publishedAt: ago(1) }),
+      story({ id: 'story-2', title: 'Yesterday but too old', publishedAt: ago(25) }),
+    ],
+  })).replaceAll('<!-- -->', '');
+  assert.match(html, /Showing 1 of 2 articles/);
+  assert.doesNotMatch(html, /Yesterday but too old/);
 });
 
 test('explicit content exclusions still apply', () => {

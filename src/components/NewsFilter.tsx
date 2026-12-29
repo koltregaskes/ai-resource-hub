@@ -39,6 +39,7 @@ interface NewsItem {
 interface Props {
   news: NewsItem[];
   baseUrl: string;
+  initialDateRange?: DateRange;
 }
 
 function getRelativeDateLabel(dateStr: string): string {
@@ -170,7 +171,10 @@ function getTopicGroup(item: NewsItem): string {
 }
 
 export function inLastDay(item: NewsItem, now: number): boolean {
-  const age = now - Date.parse(item.publishedAt ?? '');
+  const stamp = item.publishedAt ?? '';
+  // A time with no zone means a different instant on the server and in each browser.
+  if (!/T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:?\d{2})$/.test(stamp)) return false;
+  const age = now - Date.parse(stamp);
   return age >= 0 && age <= 86_400_000;
 }
 
@@ -189,9 +193,9 @@ export function shouldDisplayItem(item: NewsItem): boolean {
   return true;
 }
 
-export default function NewsFilter({ news }: Props) {
+export default function NewsFilter({ news, initialDateRange = '7d' }: Props) {
   const [searchQuery, setSearchQuery] = useState('');
-  const [dateRange, setDateRange] = useState<DateRange>('7d');
+  const [dateRange, setDateRange] = useState<DateRange>(initialDateRange);
   const [customFrom, setCustomFrom] = useState('');
   const [customTo, setCustomTo] = useState('');
   const [favourites, setFavourites] = useState<Set<string>>(new Set());
