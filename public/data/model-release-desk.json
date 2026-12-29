@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T16:03:26.311Z",
+  "generatedAt": "2026-12-29T17:05:57.433Z",
   "releaseWindowDays": 120,
   "relatedStoryWindowDays": 30,
   "newestVerifiedRelease": "2026-12-11",
@@ -501,6 +501,18 @@
         "date": "2026-01-14",
         "url": "https://docs.z.ai/release-notes/new-released#2026-01-14",
         "modelName": "GLM-Image"
+      },
+      {
+        "title": "GLM-4.7",
+        "date": "2025-12-22",
+        "url": "https://docs.z.ai/release-notes/new-released#2025-12-22",
+        "modelName": "GLM-4.7"
+      },
+      {
+        "title": "GLM-4.6",
+        "date": "2025-09-30",
+        "url": "https://docs.z.ai/release-notes/new-released#2025-09-30",
+        "modelName": "GLM-4.6"
       }
     ]
   },
@@ -567,9 +579,9 @@
       "pricingUpdated": null,
       "tokenPriceCitation": null,
       "summary": "Kimi K3.2 Flash is a currently tracked release from Moonshot AI. Auto-tracked from OpenRouter discovery (moonshotai/kimi-k3.2-flash); awaiting official verification. This is a discovery-only record. It must stay on the watchlist until a model-level primary source confirms it.",
-      "dek": "Moonshot AI's Kimi K3.2 Flash is on the release desk with 0 related stories and 0 benchmark signals to review.",
+      "dek": "Moonshot AI's Kimi K3.2 Flash is on the release desk with 0 related stories and 2 benchmark signals to review.",
       "whyItMatters": [
-        "Benchmark coverage is still thin, so the first post should separate launch claims from verified performance.",
+        "There are already 2 benchmark signal(s) attached, so we can compare claims against measured results quickly.",
         "This still needs outside coverage gathering, so the editor should expect a source-light draft first."
       ],
       "checklist": [
@@ -582,14 +594,39 @@
       "threadPlan": [
         "Lead with the hook: what Moonshot AI actually launched with Kimi K3.2 Flash, and why it matters now.",
         "Follow with the official facts only: availability, context window, pricing, access level, and any stated positioning against the previous family.",
-        "Be explicit that benchmark and eval coverage is still thin, so the first take should stay launch-first rather than overclaiming performance.",
+        "Add the benchmark and eval slide next so readers can separate launch claims from measured evidence.",
         "Flag the missing outside reaction lane so the editor knows to top up community or analyst feedback before publish.",
         "Keep the chronology explicit: this release landed on 25 Dec 2026 and should be framed against the models it is replacing or competing with."
       ],
-      "benchmarkHighlights": [],
+      "benchmarkHighlights": [
+        {
+          "benchmark_id": "gpqa-diamond",
+          "benchmark_name": "GPQA Diamond",
+          "category": "reasoning",
+          "score": 92.10858586,
+          "scale_max": 100,
+          "source": "Epoch AI",
+          "sourceUrl": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FR3rEcLn2pbYJRDnRMwurGN.eval",
+          "measuredAt": "2026-12-29T13:33:07.000Z",
+          "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), gpqa_diamond.csv, run R3rEcLn2pbYJRDnRMwurGN, kimi-k3.2-flash_max. Best score across scorers; date is the evaluation start.",
+          "evidenceState": "verified-row"
+        },
+        {
+          "benchmark_id": "simpleqa-verified",
+          "benchmark_name": "SimpleQA Verified",
+          "category": "knowledge",
+          "score": 34.8,
+          "scale_max": 100,
+          "source": "Epoch AI",
+          "sourceUrl": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FXppLwXeBYxFqEdAcPUcLFh.eval",
+          "measuredAt": "2026-12-29T13:33:21.000Z",
+          "evidenceNote": "Epoch AI, Capabilities & benchmarking (CC BY 4.0), simpleqa_verified.csv, run XppLwXeBYxFqEdAcPUcLFh, kimi-k3.2-flash_max. Best score across scorers; date is the evaluation start.",
+          "evidenceState": "verified-row"
+        }
+      ],
       "relatedStories": [],
       "draftPath": "editorial/release-drafts/2026-12-29-kimi-k3-2-flash-release-brief.md",
-      "benchmarkCount": 0,
+      "benchmarkCount": 2,
       "storyCount": 0,
       "sourceCount": 0
     },
