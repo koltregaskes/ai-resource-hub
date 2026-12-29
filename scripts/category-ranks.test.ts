@@ -8,6 +8,7 @@ import {
   ARENA_DATASET, ARENA_DATASET_URL, ARENA_LICENCE, checkArenaSnapshot, parseArenaBoard, type ArenaSnapshot,
 } from '../src/data/arena-categories';
 import { EPOCH_CATEGORIES, getEpochCategories, placeByScore } from '../src/data/category-ranks';
+import { getAllModelIds } from '../src/db/pg-cache';
 import { isBlockedSource } from '../src/data/source-policy';
 import { ARENA_FILE, collectArena } from './scrapers/arena-categories';
 
@@ -88,6 +89,7 @@ test('equal scores share a place and the next place is skipped', () => {
 
 test('every Epoch value has a rank, a source link and a date', () => {
   const categories = getEpochCategories();
+  const withPage = new Set(getAllModelIds());
   assert.equal(categories.length, EPOCH_CATEGORIES.length);
   for (const { label, results } of categories) {
     assert.ok(results.length > 1, label);
@@ -95,6 +97,7 @@ test('every Epoch value has a rank, a source link and a date', () => {
     for (const r of results) {
       assert.match(r.sourceUrl, /^https:\/\/([a-z]+\.)?epoch\.ai\//, `${label} ${r.model}`);
       assert.ok(Number.isFinite(Date.parse(r.date)), `${label} ${r.model}`);
+      assert.ok(r.modelId === null || withPage.has(r.modelId), `${r.model} links to a page that does not exist`);
     }
   }
 });

@@ -1,4 +1,4 @@
-import { getBenchmarkById, getScoresForBenchmark } from '../db/pg-cache';
+import { getAllModelIds, getBenchmarkById, getScoresForBenchmark } from '../db/pg-cache';
 import { effortLabel } from './benchmark-freshness';
 
 /** One model's result in one category. Every value carries its own source link and date. */
@@ -36,6 +36,7 @@ export function placeByScore<T extends { score: number }>(rows: T[]): (T & { ran
 }
 
 export function getEpochCategories(): Category[] {
+  const withPage = new Set(getAllModelIds());
   return EPOCH_CATEGORIES.map(([id, label]) => ({
     id,
     label,
@@ -44,7 +45,7 @@ export function getEpochCategories(): Category[] {
       getScoresForBenchmark(id).filter((row) => row.source === 'Epoch AI' && row.source_url && row.measured_at),
     ).map((row) => ({
       model: row.model_name,
-      modelId: row.model_id,
+      modelId: withPage.has(row.model_id) ? row.model_id : null,
       rank: row.rank,
       score: row.score,
       sourceUrl: row.source_url!,
