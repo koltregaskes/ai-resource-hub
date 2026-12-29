@@ -33,6 +33,9 @@ jobs:
       - name: Test benchmark provenance
         run: npm run test:benchmark-provenance
 
+      - name: Test benchmark method panel
+        run: npx tsx --test scripts/benchmark-method.test.ts
+
       - name: Test news categories
         run: |
           npm run test:news-categories
@@ -93,6 +96,9 @@ jobs:
 
       - name: Check chronology of published and queued articles
         run: node scripts/check-article-chronology.mjs
+
+      - name: Verify the method panel on every built benchmark page
+        run: node --test scripts/benchmark-method-built.test.mjs
 
       - name: Verify AI and jobs rendered evidence labels and exports
         run: node --test scripts/ai-and-jobs-built.test.mjs

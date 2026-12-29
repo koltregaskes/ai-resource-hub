@@ -2,6 +2,7 @@
 import { serializeJsonLd } from '../../lib/json-ld';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import BenchmarkScoreDetail from '../../components/BenchmarkScoreDetail.astro';
+import BenchmarkMethodPanel from '../../components/BenchmarkMethodPanel.astro';
 import BenchmarkSourceStatus from '../../components/BenchmarkSourceStatus.astro';
 import { getAllBenchmarkIds, getAllModelIds, getBenchmarkById, getScoresForBenchmark } from '../../db/queries';
 
@@ -355,6 +356,7 @@ const structuredData = {
       <h2 class="text-xl font-bold text-(--color-text-primary) mb-4">
         Leaderboard — {benchmark.name}
       </h2>
+      <a href="#method-heading" class="inline-flex min-h-6 items-center text-sm text-(--color-accent) underline">How far to trust these scores</a>
       <BenchmarkSourceStatus scores={scores.map((s) => ({ source: s.source, measuredAt: s.measured_at }))} />
 
       {scores.length > 0 ? (
@@ -442,6 +444,8 @@ const structuredData = {
         </div>
       )}
     </div>
+
+    <BenchmarkMethodPanel benchmarkId={id} scores={scores} />
 
     <!-- Back -->
     <a
