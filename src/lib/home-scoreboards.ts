@@ -34,7 +34,7 @@ export interface ScoreboardDefinition {
   /** How to read the board. Left off when the board is empty. */
   note: string;
   link: { path: string; label: string };
-  /** Epoch AI's readable page for the test. Its stored links open a data download or a log viewer. */
+  /** Epoch AI's readable page for the test, used for every Epoch row. Its stored links open a data download or a log viewer. */
   epochPage: string;
 }
 
@@ -103,12 +103,15 @@ function newestPerModel(scores: ScoreRow[]): ScoreRow[] {
 }
 
 const isWebLink = (url: string | null) => URL.canParse(url ?? '') && new URL(url!).protocol === 'https:';
-const day = (row: ScoreRow) => new Date(row.measured_at!).toISOString().slice(0, 10);
+/** The day in London, because that is the day the page prints. */
+const londonDay = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/London', year: 'numeric', month: '2-digit', day: '2-digit' });
+const day = (row: ScoreRow) => londonDay.format(new Date(row.measured_at!));
 
-/** Later day first, then higher score. The last two only make the pick the same every time. */
+/** Later day first, then higher score. The rest only make the pick the same every time. */
 function compareRuns(a: ScoreRow, b: ScoreRow): number {
   return day(a).localeCompare(day(b)) || a.score - b.score
-    || (a.model_version ?? '').localeCompare(b.model_version ?? '') || a.source_url!.localeCompare(b.source_url!);
+    || (a.model_version ?? '').localeCompare(b.model_version ?? '') || a.source_url!.localeCompare(b.source_url!)
+    || Date.parse(a.measured_at!) - Date.parse(b.measured_at!) || a.source!.localeCompare(b.source!);
 }
 
 /** "effort: xhigh" as a reader would say it. */

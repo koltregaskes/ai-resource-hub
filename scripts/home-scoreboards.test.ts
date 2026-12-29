@@ -72,6 +72,18 @@ test('with several runs on the newest day the best score shows, whatever order t
   }
 });
 
+test('two runs that print the same London date count as the same day in summer time', () => {
+  const rows = [run('a', 95, '2027-07-01T23:30:00Z'), run('a', 70, '2027-07-02T00:30:00Z')];
+  for (const order of [rows, [...rows].reverse()]) {
+    assert.equal(buildScoreboards(order, new Date('2027-07-05T12:00:00Z'))[0].rows[0].score, 95);
+  }
+});
+
+test('the same score twice on one day picks the same run in any order', () => {
+  const rows = [run('a', 95, '2027-03-01T09:00:00Z'), run('a', 95, '2027-03-01T10:00:00Z')];
+  for (const order of [rows, [...rows].reverse()]) assert.equal(facts(order).rows[0].measuredAt, '2027-03-01T10:00:00Z');
+});
+
 test('scores that print the same share a rank, and a tie for the last place is never cut in half', () => {
   const date = '2027-03-01T00:00:00Z';
   const board = facts([run('a', 90.04, date), run('b', 90.01, date), run('c', 80, date), run('d', 70, date), run('e', 60, date), run('f', 60, date), run('g', 50, date)]);
