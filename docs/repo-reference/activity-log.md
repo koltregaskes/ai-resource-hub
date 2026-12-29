@@ -1,12 +1,12 @@
 # Recent Activity Snapshot
 
-Generated: 29 Dec 2026, 15:00 UTC
+Generated: 29 Dec 2026, 16:03 UTC
 
 This is the repo-readable mirror of the latest visible site and data activity.
 
 | Date | Category | Title | Detail | Route / source |
 | --- | --- | --- | --- | --- |
-| 29 Dec 2026, 14:59 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
+| 29 Dec 2026, 16:02 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
 | 29 Dec 2026, 13:57 UTC | digest | PlayStation has been training AI on your personal data for months | The Verge AI featured in the latest daily brief. | [open](https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training) |
 | 29 Dec 2026, 13:57 UTC | digest | Published the 2026-12-29 daily digest | 2 stories captured from 1 sources. | `/news/` |
 | 29 Dec 2026, 11:11 UTC | digest | Anthropic removes Claude feature that silently scanned your devices | The Verge AI featured in the latest daily brief. | [open](https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner) |
