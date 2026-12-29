@@ -6,7 +6,7 @@
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { Miniflare } from 'miniflare';
+import { Miniflare, convertV4MiniflareOptions } from 'miniflare';
 
 const API = 'https://newsletter.example.test';
 const SITE = 'https://theairesourcehub.com';
@@ -32,7 +32,7 @@ const edition = {
 let mf;
 
 before(async () => {
-  mf = new Miniflare({
+  mf = new Miniflare(convertV4MiniflareOptions({
     modules: true,
     script: readFileSync(new URL('../dist/worker.js', import.meta.url), 'utf8'),
     compatibilityDate: '2026-08-01',
@@ -62,21 +62,25 @@ before(async () => {
       }
       return new Response('unexpected outbound call', { status: 599 });
     },
-  });
+  }));
 });
 
 after(async () => {
   await mf?.dispose();
 });
 
-const call = (path, init = {}) => mf.dispatchFetch(`${API}${path}`, { redirect: 'manual', ...init });
+const at = (url, now, init = {}) => mf.dispatchFetch(url, {
+  redirect: 'manual',
+  ...init,
+  headers: { ...(init.headers ?? {}), 'x-test-now': String(now) },
+});
+const call = (path, init = {}) => at(`${API}${path}`, T0, init);
 const subscribe = (email, categories, { ip = '198.51.100.1', now = T0 } = {}) =>
-  call('/subscribe', {
+  at(`${API}/subscribe`, now, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'CF-Connecting-IP': ip, 'x-test-now': String(now) },
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'CF-Connecting-IP': ip },
     body: JSON.stringify({ email, categories }),
   });
-const at = (url, now, init = {}) => mf.dispatchFetch(url, { redirect: 'manual', ...init, headers: { ...(init.headers ?? {}), 'x-test-now': String(now) } });
 const state = async () => (await call('/__test/state')).json();
 const reader = async (email) => (await state()).subscribers.find((s) => s.email === email);
 const confirmLinkFor = (email) => {
@@ -84,7 +88,7 @@ const confirmLinkFor = (email) => {
   return sent ? linkFrom(JSON.parse(sent.body).text, 'confirm') : undefined;
 };
 const confirmEmailsTo = (email) => outbound.filter((entry) => entry.url === 'https://api.resend.com/emails' && JSON.parse(entry.body).to[0] === email).length;
-const send = (now = T0) => call('/send-daily?force=1', { method: 'POST', headers: { Authorization: 'Bearer send-token-for-tests', 'x-test-now': String(now) } });
+const send = (now = T0) => at(`${API}/send-daily?force=1`, now, { method: 'POST', headers: { Authorization: 'Bearer send-token-for-tests' } });
 const lastResend = (path) => [...outbound].reverse().find((entry) => entry.url === `https://api.resend.com${path}`);
 const linkFrom = (text, route) => text.match(new RegExp(`${API.replace(/\./g, '\\.')}/${route}\\?t=[A-Za-z0-9_\\-.]+`))?.[0];
 
@@ -117,14 +121,14 @@ test('subscribe stores a pending reader and sends a confirmation email', async (
 });
 
 test('a tampered confirmation link is refused', async () => {
-  const response = await mf.dispatchFetch(`${confirmUrl}x`, { redirect: 'manual' });
+  const response = await at(`${confirmUrl}x`, T0);
   assert.equal(response.status, 303);
   assert.match(response.headers.get('Location'), /status=expired/);
 });
 
 let manageUrl;
 test('the confirmation link subscribes the reader (double opt-in)', async () => {
-  const response = await mf.dispatchFetch(confirmUrl, { redirect: 'manual' });
+  const response = await at(confirmUrl, T0);
   assert.equal(response.status, 303);
   const location = new URL(response.headers.get('Location'));
   assert.equal(location.searchParams.get('status'), 'confirmed');
@@ -142,9 +146,9 @@ let unsubscribeUrl;
 test('daily send: only the reader\'s categories, a prose opening, and RFC 8058 headers', async () => {
   await subscribe('policy-only@example.com', ['policy']);
   const policyConfirm = linkFrom(JSON.parse(lastResend('/emails').body).text, 'confirm');
-  await mf.dispatchFetch(policyConfirm, { redirect: 'manual' });
+  await at(policyConfirm, T0);
 
-  const response = await call('/send-daily?force=1', { method: 'POST', headers: { Authorization: 'Bearer send-token-for-tests' } });
+  const response = await send();
   assert.equal(response.status, 200);
   const result = await response.json();
   assert.equal(result.sent, 1);
@@ -165,28 +169,28 @@ test('daily send: only the reader\'s categories, a prose opening, and RFC 8058 h
 });
 
 test('running the send again does not email anyone twice', async () => {
-  const result = await (await call('/send-daily?force=1', { method: 'POST', headers: { Authorization: 'Bearer send-token-for-tests' } })).json();
+  const result = await (await send()).json();
   assert.equal(result.sent, 0);
 });
 
 test('an unsubscribe token cannot open the preferences page', async () => {
   const wrongPurpose = manageUrl.replace(/t=.*/, unsubscribeUrl.split('t=')[1] ? `t=${unsubscribeUrl.split('t=')[1]}` : '');
-  assert.equal((await mf.dispatchFetch(wrongPurpose)).status, 400);
+  assert.equal((await at(wrongPurpose, T0)).status, 400);
 });
 
 test('preferences page changes categories', async () => {
-  const get = await mf.dispatchFetch(manageUrl);
+  const get = await at(manageUrl, T0);
   assert.equal(get.status, 200);
   assert.match(await get.text(), /value="models" checked/);
   const form = new URLSearchParams([['categories', 'research'], ['categories', 'policy']]);
-  const post = await mf.dispatchFetch(manageUrl, { method: 'POST', body: form, headers: { 'Content-Type': 'application/x-www-form-urlencoded' } });
+  const post = await at(manageUrl, T0, { method: 'POST', body: form, headers: { 'Content-Type': 'application/x-www-form-urlencoded' } });
   assert.equal(post.status, 200);
   const state = await (await call('/__test/state')).json();
   assert.deepEqual(state.subscribers.find((s) => s.email === 'reader@example.com').categories, ['research', 'policy']);
 });
 
 test('GET on the unsubscribe link does not unsubscribe (link scanners)', async () => {
-  const response = await mf.dispatchFetch(unsubscribeUrl);
+  const response = await at(unsubscribeUrl, T0);
   assert.equal(response.status, 200);
   assert.match(await response.text(), /Yes, unsubscribe me/);
   const state = await (await call('/__test/state')).json();
@@ -194,7 +198,7 @@ test('GET on the unsubscribe link does not unsubscribe (link scanners)', async (
 });
 
 test('one-click unsubscribe POST (RFC 8058) unsubscribes', async () => {
-  const response = await mf.dispatchFetch(unsubscribeUrl, {
+  const response = await at(unsubscribeUrl, T0, {
     method: 'POST',
     body: 'List-Unsubscribe=One-Click',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
@@ -266,8 +270,8 @@ test('[P1] a confirmation link cannot restore consent after unsubscribe, before 
   assert.equal(again.searchParams.get('status'), 'confirmed');
   assert.equal(again.searchParams.get('manage'), null);
 
-  const unsubscribeUrl = (await (await mf.dispatchFetch(manage)).text()).match(/href="([^"]*\/unsubscribe\?t=[^"]+)"/)[1].replace(/&amp;/g, '&');
-  await mf.dispatchFetch(unsubscribeUrl, { method: 'POST', body: 'List-Unsubscribe=One-Click', headers: { 'Content-Type': 'application/x-www-form-urlencoded' } });
+  const unsubscribeUrl = (await (await at(manage, base + 2000)).text()).match(/href="([^"]*\/unsubscribe\?t=[^"]+)"/)[1].replace(/&amp;/g, '&');
+  await at(unsubscribeUrl, base + 2500, { method: 'POST', body: 'List-Unsubscribe=One-Click', headers: { 'Content-Type': 'application/x-www-form-urlencoded' } });
   assert.equal((await reader(email)).status, 'unsubscribed');
 
   // Replay before a new sign-up.
@@ -284,7 +288,7 @@ test('[P1] a confirmation link cannot restore consent after unsubscribe, before 
   assert.deepEqual((await reader(email)).categories, ['tools']);
 
   // The manage link issued before the unsubscribe stays dead after re-subscribing.
-  assert.equal((await mf.dispatchFetch(manage)).status, 400);
+  assert.equal((await at(manage, base + HOUR + 2000)).status, 400);
 });
 
 test('[P1] an unsigned sign-up cannot change an active reader\'s categories', async () => {

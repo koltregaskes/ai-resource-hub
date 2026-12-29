@@ -1,0 +1,56 @@
+{
+  "site_id": "gametrackdaily",
+  "site_name": "GameTrackDaily",
+  "repo": "koltregaskes/gametrackdaily",
+  "live_url": "https://koltregaskes.github.io/gametrackdaily/",
+  "release_route": "GitHub Pages deploy on push to main (.github/workflows/deploy.yml)",
+  "journeys": [
+    {
+      "path": "/",
+      "must_contain": [
+        "GameTrackDaily"
+      ],
+      "min_bytes": 10000
+    },
+    {
+      "path": "/news.html",
+      "must_contain": [
+        "News"
+      ]
+    },
+    {
+      "path": "/releases.html",
+      "must_contain": [
+        "Releases"
+      ]
+    },
+    {
+      "path": "/calendar.html",
+      "must_contain": [
+        "Release Calendar"
+      ]
+    },
+    {
+      "path": "/data/games-news.json",
+      "must_contain": [
+        "\"generated\""
+      ]
+    }
+  ],
+  "freshness": [
+    {
+      "name": "games news feed",
+      "path": "/data/games-news.json",
+      "kind": "json_timestamp",
+      "pointer": "generated",
+      "max_age_hours": 96
+    },
+    {
+      "name": "release calendar",
+      "path": "/data/release-calendar.json",
+      "kind": "json_timestamp",
+      "pointer": "updatedAt",
+      "max_age_hours": 504
+    }
+  ]
+}

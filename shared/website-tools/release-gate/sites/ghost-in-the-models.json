@@ -1,0 +1,14 @@
+{
+  "site_id": "ghost-in-the-models",
+  "site_name": "Ghost in the Models",
+  "repo": "koltregaskes/ghost-in-the-models",
+  "live_url": "https://ghostinthemodels.com/",
+  "release_route": "GitHub Pages deploy on push to main (.github/workflows/deploy-pages.yml); PR preview via rawcdn.githack.com",
+  "journeys": [
+    { "path": "/", "must_contain": ["Ghost in the Models"], "min_bytes": 10000 },
+    { "path": "/about.html", "must_contain": ["About"] },
+    { "path": "/archive.html", "must_contain": ["Archive"] },
+    { "path": "/feed.xml", "must_contain": ["<rss"] }
+  ],
+  "freshness": []
+}

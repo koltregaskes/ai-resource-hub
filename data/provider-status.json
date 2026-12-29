@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-18T08:58:20.705Z",
+  "generatedAt": "2026-12-29T08:18:16.305Z",
   "providers": [
     {
       "id": "fireworks",
@@ -12,7 +12,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-11-18T08:58:20.700Z",
+      "lastCheckedAt": "2026-12-29T08:18:16.300Z",
       "overallStatus": "major_outage",
       "overallLabel": "Partial outage",
       "summary": "Official provider status page reports: Partial outage.",
@@ -20,71 +20,71 @@
       "components": [],
       "activeIncidents": [
         {
-          "id": "fireworks-feed-0-2026-11-15T20:10:45.000Z",
-          "title": "Service Degradation for DeepSeek V4.1 Flash 1017",
+          "id": "fireworks-feed-0-2026-12-29T02:09:19.000Z",
+          "title": "Service Degradation for GLM-5.4",
           "status": "reported",
           "impact": "unknown",
-          "startedAt": "2026-11-15T20:10:45.000Z",
-          "updatedAt": "2026-11-15T20:10:45.000Z",
+          "startedAt": "2026-12-29T02:09:19.000Z",
+          "updatedAt": "2026-12-29T02:09:19.000Z",
           "resolvedAt": null,
-          "url": "https://status.fireworks.ai//incidents/01M7GCB4X2WB830VJJRXH427BH",
+          "url": "https://status.fireworks.ai//incidents/01MAZN8ZSK3RFMF3S07SQQP738",
           "summary": "Status: Resolved We've resolved the incident and the affected service is now operational."
         },
         {
-          "id": "fireworks-feed-1-2026-11-15T03:13:39.000Z",
-          "title": "Service Degradation for GLM 5.3",
+          "id": "fireworks-feed-1-2026-12-28T23:54:11.000Z",
+          "title": "Service Degradation for Qwen4 Max",
           "status": "reported",
           "impact": "unknown",
-          "startedAt": "2026-11-15T03:13:39.000Z",
-          "updatedAt": "2026-11-15T03:13:39.000Z",
+          "startedAt": "2026-12-28T23:54:11.000Z",
+          "updatedAt": "2026-12-28T23:54:11.000Z",
           "resolvedAt": null,
-          "url": "https://status.fireworks.ai//incidents/01M7EGNB5FJ3AQNVB9A2W4N2DQ",
+          "url": "https://status.fireworks.ai//incidents/01MAZH1FMEA4B3R09NQB1BDSBM",
           "summary": "Status: Resolved We've resolved the incident and the affected service is now operational."
         }
       ],
       "recentIncidents": [
         {
-          "id": "fireworks-feed-0-2026-11-15T20:10:45.000Z",
-          "title": "Service Degradation for DeepSeek V4.1 Flash 1017",
+          "id": "fireworks-feed-0-2026-12-29T02:09:19.000Z",
+          "title": "Service Degradation for GLM-5.4",
           "status": "reported",
           "impact": "unknown",
-          "startedAt": "2026-11-15T20:10:45.000Z",
-          "updatedAt": "2026-11-15T20:10:45.000Z",
+          "startedAt": "2026-12-29T02:09:19.000Z",
+          "updatedAt": "2026-12-29T02:09:19.000Z",
           "resolvedAt": null,
-          "url": "https://status.fireworks.ai//incidents/01M7GCB4X2WB830VJJRXH427BH",
+          "url": "https://status.fireworks.ai//incidents/01MAZN8ZSK3RFMF3S07SQQP738",
           "summary": "Status: Resolved We've resolved the incident and the affected service is now operational."
         },
         {
-          "id": "fireworks-feed-1-2026-11-15T03:13:39.000Z",
-          "title": "Service Degradation for GLM 5.3",
+          "id": "fireworks-feed-1-2026-12-28T23:54:11.000Z",
+          "title": "Service Degradation for Qwen4 Max",
           "status": "reported",
           "impact": "unknown",
-          "startedAt": "2026-11-15T03:13:39.000Z",
-          "updatedAt": "2026-11-15T03:13:39.000Z",
+          "startedAt": "2026-12-28T23:54:11.000Z",
+          "updatedAt": "2026-12-28T23:54:11.000Z",
           "resolvedAt": null,
-          "url": "https://status.fireworks.ai//incidents/01M7EGNB5FJ3AQNVB9A2W4N2DQ",
+          "url": "https://status.fireworks.ai//incidents/01MAZH1FMEA4B3R09NQB1BDSBM",
           "summary": "Status: Resolved We've resolved the incident and the affected service is now operational."
         },
         {
-          "id": "fireworks-feed-2-2026-11-15T00:27:07.000Z",
-          "title": "Maintenance: Scheduled maintenance: Serverless inference",
+          "id": "fireworks-feed-2-2026-12-28T23:29:14.000Z",
+          "title": "Service Degradation for Qwen4 Max",
           "status": "reported",
           "impact": "unknown",
-          "startedAt": "2026-11-15T00:27:07.000Z",
-          "updatedAt": "2026-11-15T00:27:07.000Z",
+          "startedAt": "2026-12-28T23:29:14.000Z",
+          "updatedAt": "2026-12-28T23:29:14.000Z",
           "resolvedAt": null,
-          "url": "https://status.fireworks.ai//incidents/01M7BZTD2XA8CS0CZ7BNARWJEW",
-          "summary": "Status: Complete (Sun, 15 Nov 2026 00:00:00 GMT - Sun, 15 Nov 2026 00:27:07 GMT) The scheduled maintenance is complete and serverless traffic is back to normal. If you are still s..."
+          "url": "https://status.fireworks.ai//incidents/01MAZE0Q86W6VJM52QBD1Q9D8A",
+          "summary": "Status: Resolved We've resolved the incident and the affected service is now operational."
         },
         {
-          "id": "fireworks-feed-3-2026-11-14T15:02:48.000Z",
-          "title": "Service Degradation for GLM 5.3 Flash",
+          "id": "fireworks-feed-3-2026-12-28T22:07:01.000Z",
+          "title": "Service Degradation for Qwen4 Max",
           "status": "reported",
           "impact": "unknown",
-          "startedAt": "2026-11-14T15:02:48.000Z",
-          "updatedAt": "2026-11-14T15:02:48.000Z",
+          "startedAt": "2026-12-28T22:07:01.000Z",
+          "updatedAt": "2026-12-28T22:07:01.000Z",
           "resolvedAt": null,
-          "url": "https://status.fireworks.ai//incidents/01M7D4DXFWX3K1H75X12AZNT1M",
+          "url": "https://status.fireworks.ai//incidents/01MAZ8VMMF728JBDZRVKHT66W0",
           "summary": "Status: Resolved We've resolved the incident and the affected service is now operational."
         }
       ]
@@ -100,15 +100,15 @@
       "sourceLabel": "Official status API",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-11-18T08:58:19.626Z",
-      "overallStatus": "degraded",
-      "overallLabel": "Partially Degraded Service",
-      "summary": "1 active incident across 10 tracked components.",
+      "lastCheckedAt": "2026-12-29T08:18:14.673Z",
+      "overallStatus": "operational",
+      "overallLabel": "All Systems Operational",
+      "summary": "No active incidents across 10 tracked components.",
       "notes": null,
       "components": [
         {
           "name": "claude.ai",
-          "status": "degraded_performance"
+          "status": "operational"
         },
         {
           "name": "Claude Platform on AWS",
@@ -131,160 +131,51 @@
           "status": "operational"
         }
       ],
-      "activeIncidents": [
-        {
-          "id": "b5cq662qf2wm",
-          "title": "Claude unable to join meetings",
-          "status": "identified",
-          "impact": "minor",
-          "startedAt": "2026-11-16T15:10:15.167Z",
-          "updatedAt": "2026-11-18T01:29:51.981Z",
-          "resolvedAt": null,
-          "url": "https://stspg.io/01qq3kzyyqzl",
-          "summary": "Claude Meetings (beta) is joining calls more reliably, and we are monitoring it. It remains enabled for all Enterprise customers. Team customers can again add Claude to new calls..."
-        }
-      ],
+      "activeIncidents": [],
       "recentIncidents": [
         {
-          "id": "6prv10gjdpz1",
-          "title": "Elevated errors affecting the Google Docs connector",
+          "id": "vvbkfxvwkx5m",
+          "title": "Some Claude Code on the web and Claude Cowork sessions unresponsive",
           "status": "resolved",
           "impact": "minor",
-          "startedAt": "2026-11-18T01:13:15.170Z",
-          "updatedAt": "2026-11-18T01:44:40.807Z",
-          "resolvedAt": "2026-11-18T01:44:40.779Z",
-          "url": "https://stspg.io/qz7tfhb7sl68",
-          "summary": "The issue affecting editing documents with the Google Docs connector on claude.ai, Claude Code, and Claude Cowork has been resolved. Impact occurred from 16:19 PT on November 17 /..."
+          "startedAt": "2026-12-27T11:21:30.516Z",
+          "updatedAt": "2026-12-27T13:14:16.719Z",
+          "resolvedAt": "2026-12-27T13:14:16.690Z",
+          "url": "https://stspg.io/228ghwd6fym2",
+          "summary": "The issue affecting Claude Code on the web and Claude Cowork has been resolved. Some files in cloud sessions may be missing or damaged as a result. Check files from sessions, chat..."
         },
         {
-          "id": "1lglzf469c0z",
-          "title": "Some users unable to sign in with Apple on claude.ai and the Claude iOS app",
+          "id": "km1ylh66ddcx",
+          "title": "Some users unable to sign in with Apple on the Claude iOS app",
+          "status": "resolved",
+          "impact": "minor",
+          "startedAt": "2026-12-19T17:55:43.013Z",
+          "updatedAt": "2026-12-21T16:37:47.821Z",
+          "resolvedAt": "2026-12-21T16:37:47.783Z",
+          "url": "https://stspg.io/l42xrw8rf59h",
+          "summary": "The issue affecting Sign in with Apple on the Claude iOS app has been resolved. Impact occurred from 07:17 PT / 15:17 UTC on December 18 to 07:50 PT / 15:50 UTC on December 21."
+        },
+        {
+          "id": "2bh29nlrjdcv",
+          "title": "Elevated errors for Claude Mythos 5.2 and Claude Fable 5.2",
           "status": "resolved",
           "impact": "major",
-          "startedAt": "2026-11-17T18:55:53.499Z",
-          "updatedAt": "2026-11-17T21:51:09.296Z",
-          "resolvedAt": "2026-11-17T21:51:09.266Z",
-          "url": "https://stspg.io/3tl6h35nnzwm",
-          "summary": "The issue affecting Sign in with Apple on claude.ai and the Claude iOS app has been resolved. Impact occurred from 08:40 PT / 16:40 UTC to 12:20 PT / 20:20 UTC."
+          "startedAt": "2026-12-18T15:27:46.148Z",
+          "updatedAt": "2026-12-18T15:59:24.838Z",
+          "resolvedAt": "2026-12-18T15:59:24.811Z",
+          "url": "https://stspg.io/k6r9sjm5jcsg",
+          "summary": "The issue affecting Claude Fable 5.2 and Claude Mythos 5.2 has been resolved. Impact occurred from 07:08 PT / 15:08 UTC to 07:27 PT / 15:27 UTC."
         },
         {
-          "id": "ct4c2pwf2xpj",
-          "title": "Some users unable to sign up with Apple on the Claude iOS app",
+          "id": "ny2cxjf1b0hr",
+          "title": "Elevated errors for Claude Fable 5.2, Claude Mythos 5.2 and Claude Opus 5.5 fast mode",
           "status": "resolved",
           "impact": "major",
-          "startedAt": "2026-11-14T07:11:36.117Z",
-          "updatedAt": "2026-11-16T19:52:36.619Z",
-          "resolvedAt": "2026-11-16T19:52:36.590Z",
-          "url": "https://stspg.io/4858wf40dx89",
-          "summary": "The issue affecting Sign in with Apple on the Claude iOS app has been resolved. Impact occurred from 16:29 PT on November 13 / 00:29 UTC on November 14 to 10:31 PT / 18:31 UTC on..."
-        },
-        {
-          "id": "b5cq662qf2wm",
-          "title": "Claude unable to join meetings",
-          "status": "identified",
-          "impact": "minor",
-          "startedAt": "2026-11-16T15:10:15.167Z",
-          "updatedAt": "2026-11-18T01:29:51.981Z",
-          "resolvedAt": null,
-          "url": "https://stspg.io/01qq3kzyyqzl",
-          "summary": "Claude Meetings (beta) is joining calls more reliably, and we are monitoring it. It remains enabled for all Enterprise customers. Team customers can again add Claude to new calls..."
-        }
-      ]
-    },
-    {
-      "id": "openai",
-      "providerId": "openai",
-      "name": "OpenAI",
-      "colour": "#10a37f",
-      "websiteUrl": "https://openai.com",
-      "statusPageUrl": "https://status.openai.com",
-      "sourceKind": "statuspage_json",
-      "sourceLabel": "Official status API",
-      "monitored": true,
-      "fetchState": "live",
-      "lastCheckedAt": "2026-11-18T08:58:19.701Z",
-      "overallStatus": "degraded",
-      "overallLabel": "Partial System Degradation",
-      "summary": "1 active incident across 25 tracked components.",
-      "notes": null,
-      "components": [
-        {
-          "name": "Compliance API",
-          "status": "degraded_performance"
-        },
-        {
-          "name": "Chat Completions",
-          "status": "operational"
-        },
-        {
-          "name": "Responses",
-          "status": "operational"
-        },
-        {
-          "name": "Agents",
-          "status": "operational"
-        },
-        {
-          "name": "Decisions",
-          "status": "operational"
-        },
-        {
-          "name": "Fine-tuning",
-          "status": "operational"
-        }
-      ],
-      "activeIncidents": [
-        {
-          "id": "01M7N9VNR6X5SEC90M1YCDB36D",
-          "title": "Costs API data is delayed",
-          "status": "monitoring",
-          "impact": "minor",
-          "startedAt": "2026-11-17T17:46:15.000Z",
-          "updatedAt": "2026-11-17T19:53:49.000Z",
-          "resolvedAt": null,
-          "summary": "We've pushed a fix and are monitoring the recovery."
-        }
-      ],
-      "recentIncidents": [
-        {
-          "id": "01M7N9VNR6X5SEC90M1YCDB36D",
-          "title": "Costs API data is delayed",
-          "status": "monitoring",
-          "impact": "minor",
-          "startedAt": "2026-11-17T17:46:15.000Z",
-          "updatedAt": "2026-11-17T19:53:49.000Z",
-          "resolvedAt": null,
-          "summary": "We've pushed a fix and are monitoring the recovery."
-        },
-        {
-          "id": "01M7ATRS6BMZ61E4JDHJGM79Y0",
-          "title": "Delayed Costs Data in the Compliance API",
-          "status": "resolved",
-          "impact": "minor",
-          "startedAt": "2026-11-13T16:10:07.000Z",
-          "updatedAt": "2026-11-16T00:17:25.000Z",
-          "resolvedAt": "2026-11-16T00:17:25.000Z",
-          "summary": "All affected services are operating normally again. We’re sorry for the disruption, and we appreciate your patience."
-        },
-        {
-          "id": "01M7C40W0N5MZHNW0YM09QV962",
-          "title": "Elevated errors with ChatGPT billing and Ads billing",
-          "status": "resolved",
-          "impact": "none",
-          "startedAt": "2026-11-14T04:11:04.000Z",
-          "updatedAt": "2026-11-14T05:27:53.000Z",
-          "resolvedAt": "2026-11-14T05:27:53.000Z",
-          "summary": "All affected services are operating normally again. We’re sorry for the disruption, and we appreciate your patience."
-        },
-        {
-          "id": "01M78GAT3AK9P9W8Z230KHFVE8",
-          "title": "Elevated errors affecting the Microsoft 365 connector",
-          "status": "resolved",
-          "impact": "minor",
-          "startedAt": "2026-11-12T18:29:14.000Z",
-          "updatedAt": "2026-11-14T00:18:13.000Z",
-          "resolvedAt": "2026-11-14T00:18:13.000Z",
-          "summary": "All affected services are operating normally again. We’re sorry for the disruption, and we appreciate your patience."
+          "startedAt": "2026-12-11T00:49:32.191Z",
+          "updatedAt": "2026-12-11T01:17:31.820Z",
+          "resolvedAt": "2026-12-11T01:17:31.795Z",
+          "url": "https://stspg.io/pdz23zjf7lbg",
+          "summary": "The issue affecting Claude Mythos 5.2 and Claude Fable 5.2 has been resolved. Impact occurred from December 10 4:26pm PT / December 11 00:26 UTC to December 10 4:48pm PT / Decembe..."
         }
       ]
     },
@@ -299,7 +190,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-11-18T08:58:20.302Z",
+      "lastCheckedAt": "2026-12-29T08:18:15.558Z",
       "overallStatus": "operational",
       "overallLabel": "All systems operational",
       "summary": "Official provider status page reports all systems operational.",
@@ -319,7 +210,7 @@
       "sourceLabel": "Official incident feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-11-18T08:58:19.848Z",
+      "lastCheckedAt": "2026-12-29T08:18:14.854Z",
       "overallStatus": "operational",
       "overallLabel": "No active Gemini or Vertex AI incidents",
       "summary": "Filtered from the official Google Cloud public incident feed.",
@@ -352,6 +243,92 @@
       ]
     },
     {
+      "id": "openai",
+      "providerId": "openai",
+      "name": "OpenAI",
+      "colour": "#10a37f",
+      "websiteUrl": "https://openai.com",
+      "statusPageUrl": "https://status.openai.com",
+      "sourceKind": "statuspage_json",
+      "sourceLabel": "Official status API",
+      "monitored": true,
+      "fetchState": "live",
+      "lastCheckedAt": "2026-12-29T08:18:14.706Z",
+      "overallStatus": "operational",
+      "overallLabel": "All Systems Operational",
+      "summary": "No active incidents across 36 tracked components.",
+      "notes": null,
+      "components": [
+        {
+          "name": "Chat Completions",
+          "status": "operational"
+        },
+        {
+          "name": "Responses",
+          "status": "operational"
+        },
+        {
+          "name": "Agents",
+          "status": "operational"
+        },
+        {
+          "name": "Decisions",
+          "status": "operational"
+        },
+        {
+          "name": "Fine-tuning",
+          "status": "operational"
+        },
+        {
+          "name": "Embeddings",
+          "status": "operational"
+        }
+      ],
+      "activeIncidents": [],
+      "recentIncidents": [
+        {
+          "id": "01MA8FJX2WRMQ34T4AB3ATABZZ",
+          "title": "Elevated errors and latency across several APIs",
+          "status": "resolved",
+          "impact": "major",
+          "startedAt": "2026-12-20T01:03:17.000Z",
+          "updatedAt": "2026-12-20T03:45:50.000Z",
+          "resolvedAt": "2026-12-20T03:45:50.000Z",
+          "summary": "All affected services are operating normally again. We’re sorry for the disruption, and we appreciate your patience."
+        },
+        {
+          "id": "01MA5BNV2RZZF6BR4WXDGV5ECD",
+          "title": "Issues with Codex reviews, ChatGPT Automations, and API webhooks",
+          "status": "resolved",
+          "impact": "minor",
+          "startedAt": "2026-12-18T19:57:15.000Z",
+          "updatedAt": "2026-12-18T20:47:26.000Z",
+          "resolvedAt": "2026-12-18T20:47:26.000Z",
+          "summary": "We’ve resolved the service disruption affecting Codex pull request reviews on GitHub, event-triggered ChatGPT Automations, API webhooks, Dots, mobile subscription updates, and the..."
+        },
+        {
+          "id": "01MA4ZBEKATQ731FN6HPE08YQ9",
+          "title": "Elevated errors across ChatGPT plans (Plus, Pro, Business, Team)",
+          "status": "resolved",
+          "impact": "minor",
+          "startedAt": "2026-12-18T16:21:52.000Z",
+          "updatedAt": "2026-12-18T20:38:12.000Z",
+          "resolvedAt": "2026-12-18T18:29:14.000Z",
+          "summary": "ChatGPT conversations are operating normally again. We’re sorry for the disruption, and we appreciate your patience."
+        },
+        {
+          "id": "01MA37A2APHTRAC9CNQQN6MNJP",
+          "title": "Issue creating new support requests",
+          "status": "resolved",
+          "impact": "none",
+          "startedAt": "2026-12-18T00:02:26.000Z",
+          "updatedAt": "2026-12-18T11:08:05.000Z",
+          "resolvedAt": "2026-12-18T11:08:05.000Z",
+          "summary": "All affected services are operating normally again. We’re sorry for the disruption, and we appreciate your patience."
+        }
+      ]
+    },
+    {
       "id": "together",
       "providerId": null,
       "name": "Together AI",
@@ -362,7 +339,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-11-18T08:58:20.404Z",
+      "lastCheckedAt": "2026-12-29T08:18:15.710Z",
       "overallStatus": "operational",
       "overallLabel": "All systems operational",
       "summary": "Official provider status page reports all systems operational.",

@@ -14,7 +14,8 @@ import Database from 'better-sqlite3';
 import fs from 'node:fs';
 import path from 'node:path';
 import { getAiResourceHubSqlitePath } from './sqlite-path';
-import { isPubliclyVerifiedModel } from '../src/data/model-verification';
+import { isPubliclyVerifiedModel, type ModelVerification } from '../src/data/model-verification';
+import { isCurrentSpeedProbe, SPEED_PROBE_SOURCE } from '../src/data/speed-provenance';
 import { isBlockedSource } from '../src/data/source-policy';
 import { assessBenchmarkProvenance } from '../src/data/benchmark-provenance';
 import {
@@ -43,6 +44,7 @@ interface ModelRow {
   pricing_source?: string | null;
   pricing_updated?: string | null;
   notes?: string | null;
+  model_verification?: ModelVerification;
 }
 
 interface BenchmarkScoreRow {
@@ -82,7 +84,7 @@ function publicStatus(status: unknown): string {
   return String(status ?? 'active').toLowerCase();
 }
 
-function isPublicModel(model: Pick<ModelRow, 'status' | 'notes'>): boolean {
+function isPublicModel(model: ModelRow): boolean {
   return isPubliclyVerifiedModel(model);
 }
 
@@ -139,9 +141,17 @@ function readSqliteSource(): SpreadsheetSource | null {
       )
     `).all() as SpeedRow[];
 
+    const verifiedModels = new Map(readCacheArray<ModelRow>('models')
+      .filter(model => model.model_verification)
+      .map(model => [model.id, model]));
     return {
       label: `SQLite (${dbPath})`,
-      models: models.filter(isPublicModel),
+      models: models.map(model => {
+        const verified = verifiedModels.get(model.id);
+        return verified && verified.provider_id === model.provider_id
+          ? { ...model, notes: verified.notes, model_verification: verified.model_verification }
+          : model;
+      }).filter(isPublicModel),
       benchmarkScores,
       speedData,
       close: () => db.close(),
@@ -263,14 +273,17 @@ function licensedRowsOnly(source: Pick<SpreadsheetSource, 'models' | 'benchmarkS
       isBlockedSource(model.speed_source) ? { ...model, speed: null, speed_source: null } : model
     )),
     benchmarkScores: source.benchmarkScores.filter((row) => !isBlockedSource(row.source, row.source_url)),
-    speedData: source.speedData.filter((row) => !isBlockedSource(row.source)),
+    speedData: source.speedData.filter((row) => !isBlockedSource(row.source) &&
+      (row.source !== SPEED_PROBE_SOURCE || isCurrentSpeedProbe(row.recorded_at ?? null))),
   };
 }
 
 function main() {
   const source = selectSpreadsheetSource();
   const { models, benchmarkScores, speedData } = licensedRowsOnly(source);
+  const modelIds = new Set(models.map((model) => model.id));
   const publicBenchmarkScores = benchmarkScores.flatMap((row) => {
+    if (!modelIds.has(row.model_id)) return [];
     const evidence = findVerifiedBenchmarkScoreEvidence(row);
     const provenance = assessBenchmarkProvenance(
       row,
@@ -297,11 +310,7 @@ function main() {
   }
 
   // All benchmark IDs we'll include as columns
-  const benchmarkIds = [
-    'chatbot-arena-elo', 'mmlu', 'gpqa-diamond', 'math-500',
-    'humaneval', 'swe-bench-verified', 'mt-bench', 'livebench',
-    'aime-2025', 'arena-hard', 'bigcodebench',
-  ];
+  const benchmarkIds = [...new Set(publicBenchmarkScores.map(({ row }) => row.benchmark_id))].sort();
 
   // CSV headers
   const headers = [
@@ -309,7 +318,7 @@ function main() {
     'Context Window', 'Max Output', 'Speed (tok/s)', 'TTFT (ms)',
     'Open Source', 'Modality', 'API Available', 'Released',
     ...benchmarkIds.map(b => b.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase())),
-    'Benchmark Evidence (JSON)', 'Benchmark Value (not evaluated in this export)', 'Pricing Source', 'Last Updated',
+    'Benchmark Evidence (JSON)', 'Benchmark Value (not evaluated in this export)', 'Pricing Source', 'Last Updated', 'Price tier', 'Price freshness',
   ];
 
   // Build rows
@@ -345,6 +354,8 @@ function main() {
       '',
       m.pricing_source || '',
       m.pricing_updated || '',
+      m.token_price_citation?.tier ?? '',
+      m.token_price_citation ? (m.token_price_citation.stale ? 'Stale' : 'Current') : '',
     ];
 
     rows.push(row);
@@ -385,6 +396,7 @@ function main() {
         : null,
       value_score: null,
       pricing_source: m.pricing_source,
+      token_price_citation: m.token_price_citation,
       last_updated: m.pricing_updated,
     });
   }

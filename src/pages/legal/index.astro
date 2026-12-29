@@ -1,4 +1,5 @@
 ---
+import CatalogueGap from '../../components/CatalogueGap.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getModelsByCategory, getModelBenchmarks, getBenchmarks } from '../../db/queries';
 
@@ -101,7 +102,7 @@ const bestOSS = ranked.filter(m => m.openSource)[0];
         Best AI Models for Legal
       </h1>
       <p class="text-(--color-text-secondary) max-w-2xl">
-        {ranked.length} models ranked by legal benchmark performance on LegalBench — covering issue-spotting, rule-recall, legal interpretation, and rhetorical analysis.
+        Compare models by legal benchmark performance on LegalBench — covering issue-spotting, rule-recall, legal interpretation, and rhetorical analysis.
       </p>
     </div>
 
@@ -140,61 +141,66 @@ const bestOSS = ranked.filter(m => m.openSource)[0];
       </div>
     )}
 
-    <div class="mb-10">
-      <div class="rounded-xl border border-(--color-border) bg-(--color-bg-card) overflow-x-auto">
-        <table class="w-full text-sm">
-          <thead>
-            <tr class="border-b border-(--color-border)">
-              <th class="text-center py-3 px-2 text-(--color-text-muted) font-medium w-10">#</th>
-              <th class="text-left py-3 px-4 text-(--color-text-muted) font-medium">Model</th>
-              <th class="text-right py-3 px-4 text-(--color-text-muted) font-medium">Legal Avg</th>
-              {Object.entries(legalBenchmarkNames).map(([_, name]) => (
-                <th class="text-right py-3 px-4 text-(--color-text-muted) font-medium text-xs hidden lg:table-cell">{name}</th>
-              ))}
-              <th class="text-right py-3 px-4 text-(--color-text-muted) font-medium hidden sm:table-cell">Quality</th>
-              <th class="text-right py-3 px-4 text-(--color-text-muted) font-medium">Price</th>
-            </tr>
-          </thead>
-          <tbody>
-            {ranked.map((m, i) => (
-              <tr class={`border-b border-(--color-border)/50 hover:bg-(--color-bg-hover) transition-colors ${i < 3 ? 'bg-(--color-accent)/5' : ''}`}>
-                <td class="py-3 px-2 text-center">
-                  <span class={`text-sm font-bold ${i === 0 ? 'text-amber-400' : i === 1 ? 'text-gray-400' : i === 2 ? 'text-amber-600' : 'text-(--color-text-muted)'}`}>
-                    {i + 1}
-                  </span>
-                </td>
-                <td class="py-3 px-4">
-                  <a href={`${base}models/${m.id}/`} class="flex items-center gap-2 text-(--color-text-primary) hover:text-(--color-accent) transition-colors">
-                    <span class="w-2 h-2 rounded-full shrink-0" style={`background-color: ${m.colour}`}></span>
-                    <span class="font-medium">{m.name}</span>
-                    {m.openSource && <span class="text-[9px] px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-400">OSS</span>}
-                  </a>
-                  <span class="text-[10px] text-(--color-text-muted)">{m.provider}</span>
-                </td>
-                <td class="py-3 px-4 text-right">
-                  <span class="font-mono font-bold text-(--color-accent)">{m.domainAvg.toFixed(1)}</span>
-                </td>
-                {Object.keys(legalBenchmarkNames).map(bid => (
-                  <td class="py-3 px-4 text-right text-xs font-mono hidden lg:table-cell">
-                    {m.domainScores[bid] !== undefined ? (
-                      <span class="text-(--color-text-primary)">{m.domainScores[bid].toFixed(1)}</span>
-                    ) : (
-                      <span class="text-(--color-text-muted)">—</span>
-                    )}
-                  </td>
+    {ranked.length > 0 ? (
+      <div class="mb-10">
+        <div class="rounded-xl border border-(--color-border) bg-(--color-bg-card) overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="border-b border-(--color-border)">
+                <th class="text-center py-3 px-2 text-(--color-text-muted) font-medium w-10">#</th>
+                <th class="text-left py-3 px-4 text-(--color-text-muted) font-medium">Model</th>
+                <th class="text-right py-3 px-4 text-(--color-text-muted) font-medium">Legal Avg</th>
+                {Object.entries(legalBenchmarkNames).map(([_, name]) => (
+                  <th class="text-right py-3 px-4 text-(--color-text-muted) font-medium text-xs hidden lg:table-cell">{name}</th>
                 ))}
-                <td class="py-3 px-4 text-right hidden sm:table-cell">
-                  <span class="font-mono text-xs text-(--color-text-muted)">--</span>
-                </td>
-                <td class="py-3 px-4 text-right font-mono text-xs text-(--color-text-secondary)">
-                  {m.inputPrice > 0 ? `$${m.inputPrice.toFixed(2)}` : 'Free'}
-                </td>
+                <th class="text-right py-3 px-4 text-(--color-text-muted) font-medium hidden sm:table-cell">Quality</th>
+                <th class="text-right py-3 px-4 text-(--color-text-muted) font-medium">Price</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {ranked.map((m, i) => (
+                <tr class={`border-b border-(--color-border)/50 hover:bg-(--color-bg-hover) transition-colors ${i < 3 ? 'bg-(--color-accent)/5' : ''}`}>
+                  <td class="py-3 px-2 text-center">
+                    <span class={`text-sm font-bold ${i === 0 ? 'text-amber-400' : i === 1 ? 'text-gray-400' : i === 2 ? 'text-amber-600' : 'text-(--color-text-muted)'}`}>
+                      {i + 1}
+                    </span>
+                  </td>
+                  <td class="py-3 px-4">
+                    <a href={`${base}models/${m.id}/`} class="flex items-center gap-2 text-(--color-text-primary) hover:text-(--color-accent) transition-colors">
+                      <span class="w-2 h-2 rounded-full shrink-0" style={`background-color: ${m.colour}`}></span>
+                      <span class="font-medium">{m.name}</span>
+                      {m.openSource && <span class="text-[9px] px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-400">OSS</span>}
+                    </a>
+                    <span class="text-[10px] text-(--color-text-muted)">{m.provider}</span>
+                  </td>
+                  <td class="py-3 px-4 text-right">
+                    <span class="font-mono font-bold text-(--color-accent)">{m.domainAvg.toFixed(1)}</span>
+                  </td>
+                  {Object.keys(legalBenchmarkNames).map(bid => (
+                    <td class="py-3 px-4 text-right text-xs font-mono hidden lg:table-cell">
+                      {m.domainScores[bid] !== undefined ? (
+                        <span class="text-(--color-text-primary)">{m.domainScores[bid].toFixed(1)}</span>
+                      ) : (
+                        <span class="text-(--color-text-muted)">—</span>
+                      )}
+                    </td>
+                  ))}
+                  <td class="py-3 px-4 text-right hidden sm:table-cell">
+                    <span class="font-mono text-xs text-(--color-text-muted)">--</span>
+                  </td>
+                  <td class="py-3 px-4 text-right font-mono text-xs text-(--color-text-secondary)">
+                    {m.inputPrice > 0 ? `$${m.inputPrice.toFixed(2)}` : 'Free'}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
-    </div>
+    ) : (
+      <CatalogueGap message="we had no results with the source and measurement date required for this ranking." sourceUrl="https://hazyresearch.stanford.edu/legalbench/" sourceLabel="LegalBench" />
+    )}
+
 
     <div class="rounded-xl bg-(--color-bg-card) border border-(--color-border) p-6 mb-8">
       <h2 class="text-lg font-bold text-(--color-text-primary) mb-3">About Legal AI Benchmarks</h2>

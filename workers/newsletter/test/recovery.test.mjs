@@ -1,13 +1,13 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { Miniflare } from 'miniflare';
+import { Miniflare, convertV4MiniflareOptions } from 'miniflare';
 const NOW = Date.UTC(2026, 10, 12, 9);
 async function fixture(mode, loseResponse = false, holdResponse = false, settings = {}) {
   let release, started; const waiting = new Promise(resolve => { release = resolve; }); const providerStarted = new Promise(resolve => { started = resolve; });
   const edition = { date: '2026-11-12', dateLabel: '12 November', url: 'https://site.example.test/newsletter/2026-11-12/', sixtySeconds: 'Model news.', stories: [{ rank: 0, title: 'A model update', summary: 'Source summary.', url: 'https://source.example.test/a', source: 'Example', category: 'models', categoryLabel: 'Models', company: null, whyItMatters: null }] };
   const accepted = new Map(), requests = [], deliveries = new Map();
-  const mf = new Miniflare({ modules: true, script: readFileSync(new URL('../dist/recovery-test.js', import.meta.url), 'utf8'), compatibilityDate: '2026-08-01',
+  const mf = new Miniflare(convertV4MiniflareOptions({ modules: true, script: readFileSync(new URL('../dist/recovery-test.js', import.meta.url), 'utf8'), compatibilityDate: '2026-08-01',
     bindings: { TEST_READERS: settings.readers||2, ENVIRONMENT: 'test', FAIL_MODE: mode, SITE_URL: 'https://site.example.test', API_URL: 'https://worker.example.test', EDITION_JSON_URL: 'https://edition.example.test/latest.json', RESEND_API_BASE: 'https://provider.example.test', RESEND_API_KEY: 'test-only', SIGNING_KEY: 'test-only-local-recovery-signing-material', FROM_EMAIL: 'edition@example.test', POSTAL_ADDRESS: 'Test address' },
     outboundService: async request => {
       if (request.url === 'https://edition.example.test/latest.json') return Response.json(edition);
@@ -28,7 +28,7 @@ async function fixture(mode, loseResponse = false, holdResponse = false, setting
       if (loseResponse) { loseResponse = false; return Response.json({ message: 'response lost after acceptance' }, { status: 504 }); }
       return Response.json({ data: ids.map(id => ({ id })) });
     },
-  });
+  }));
   return { mf, edition, requests, deliveries, release, providerStarted, run: now => mf.dispatchFetch('https://worker.example.test/run', { method: 'POST', body: JSON.stringify({ now }) }), state: async () => (await mf.dispatchFetch('https://worker.example.test/state')).json() };
 }
 

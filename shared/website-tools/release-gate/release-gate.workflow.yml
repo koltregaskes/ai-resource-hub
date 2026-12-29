@@ -1,0 +1,57 @@
+# Template: copy to <site-repo>/.github/workflows/release-gate.yml and set the
+# SITE_ID, BUILD_STEPS and SERVE commands for that site's release route.
+# The gate itself lives in koltregaskes/ai-resource-hub under
+# shared/website-tools/release-gate and is sparse-checked out at runtime.
+name: Release gate (pre-promotion preview check)
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  release-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout PR head
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+
+      # --- site-specific: produce the exact artifact Pages would deploy ---
+      # Static allowlist sites: nothing to build; serve the repo root or the
+      # allowlisted output dir. Build sites: run the same build the deploy
+      # workflow runs and serve its output.
+      - name: Build release artifact
+        run: |
+          # npm ci && npm run build   # example for build sites
+          true
+
+      # --- serve the artifact on loopback (the deployed preview) ---
+      - name: Serve preview artifact
+        run: |
+          cd dist   # or the allowlisted output directory
+          python3 -m http.server 8765 --bind 127.0.0.1 &
+          sleep 1
+
+      # --- fetch the shared gate (public repo, no token needed) ---
+      - name: Checkout release gate
+        uses: actions/checkout@v6
+        with:
+          repository: koltregaskes/ai-resource-hub
+          ref: main
+          path: .release-gate
+          sparse-checkout: shared/website-tools/release-gate
+          sparse-checkout-cone-mode: true
+          persist-credentials: false
+
+      - name: Run release gate against the preview
+        run: >
+          node .release-gate/shared/website-tools/release-gate/gate.mjs
+          --site SITE_ID
+          --base http://127.0.0.1:8765
+          --report release-gate-report.json

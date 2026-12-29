@@ -11,9 +11,12 @@ import { applyModelFieldEvidence, hasScopedModelFields } from '../../scripts/lib
 import { readFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { getRenderableCliTools } from '../data/cli-tools';
-import { isPubliclyVerifiedModel } from '../data/model-verification';
+import { isPubliclyVerifiedModel, type ModelVerification } from '../data/model-verification';
 import { assessBenchmarkProvenance } from '../data/benchmark-provenance';
+import { isCurrentSpeedProbe, SPEED_PROBE_SOURCE } from '../data/speed-provenance';
 import { findVerifiedBenchmarkScoreEvidence } from '../../scripts/benchmark-score-evidence';
+import type { TokenPriceCitation } from '../data/model-prices';
+import type { LLMComparisonModel, LLMModel } from '../types/models';
 import { isBlockedSource } from '../data/source-policy';
 
 const CACHE_DIR = path.join(process.cwd(), 'data', 'pg-cache');
@@ -38,6 +41,8 @@ function loadCache<T = Record<string, unknown>>(name: string): T[] {
 // ─── Type helpers ───────────────────────────────────────────────
 
 interface CachedModel {
+  model_verification?: ModelVerification;
+  token_price_citation?: TokenPriceCitation | null;
   field_states?: Record<string, 'verified' | 'unverified'>;
   id: string;
   name: string;
@@ -45,8 +50,8 @@ interface CachedModel {
   provider_name: string;
   provider_colour: string;
   provider_website: string | null;
-  input_price: number;
-  output_price: number;
+  input_price: number | null;
+  output_price: number | null;
   context_window: number;
   max_output: number;
   speed: number;
@@ -101,6 +106,8 @@ interface CachedBenchmark {
 }
 
 interface CachedBenchmarkScore {
+  model_version?: string | null;
+  stderr?: number | null;
   model_id: string;
   benchmark_id: string;
   score: number;
@@ -328,7 +335,8 @@ export function getModels(): CachedModel[] {
   return loadCache<CachedModel>('models').map((model) => {
     // Hub #1569: speed figures from a source whose terms bar our use are dropped here,
     // before any page or export sees them. The raw cache row is left as it is.
-    const speedBlocked = isBlockedSource(model.speed_source);
+    const speedBlocked = isBlockedSource(model.speed_source) ||
+      (model.speed_source === SPEED_PROBE_SOURCE && !isCurrentSpeedProbe(model.speed_updated));
     return applyModelFieldEvidence({
     ...model,
     name: getDisplayModelName(model.id, model.name),
@@ -349,12 +357,27 @@ export function getModels(): CachedModel[] {
   });
 }
 
-export function getModelsByCategory(category: string, models: CachedModel[] = getModels()): CachedModel[] {
-  return models.map(applyModelFieldEvidence).filter(m => !hasScopedModelFields(m.id) && m.input_price != null && m.output_price != null && m.category === category && m.status === 'active');
+type PricedModel = CachedModel & { input_price: number; output_price: number };
+
+function hasComparablePrices<T extends CachedModel>(model: T): model is T & PricedModel {
+  return !hasScopedModelFields(model.id) && model.input_price != null && model.output_price != null;
 }
 
-export function getPublicModelsByCategory(category: string, models: CachedModel[] = getModels()): CachedModel[] {
-  return models.map(applyModelFieldEvidence).filter((model) => !hasScopedModelFields(model.id) && model.input_price != null && model.output_price != null && model.category === category && isPubliclyVerifiedModel(model));
+export function getModelsByCategory(category: string, models: CachedModel[] = getModels()): PricedModel[] {
+  return models.map(applyModelFieldEvidence).filter(hasComparablePrices).filter(m => m.category === category && m.status === 'active');
+}
+
+export function getPublicModelsByCategory(category: string, models: CachedModel[] = getModels()): PricedModel[] {
+  return models.map(applyModelFieldEvidence).filter(hasComparablePrices).filter((model) => model.category === category && isPubliclyVerifiedModel(model));
+}
+
+// Benchmark and comparison views can show an officially verified identity
+// even when there is no comparable global token price.
+export function getRankableModelsByCategory(category: string): CachedModel[] {
+  const models = getModels();
+  const eligible = new Set(getPublicModelsByCategory(category, models).map(model => model.id));
+  return models.filter(model => eligible.has(model.id)
+    || (model.model_verification && model.category === category && isPubliclyVerifiedModel(model)));
 }
 
 export function getModelById(id: string): CachedModel | null {
@@ -384,11 +407,15 @@ export function getAllProviderIds(): string[] {
   return getProviders().map(p => p.id);
 }
 
-export function getProvidersWithCounts(): Array<CachedProvider & { modelCount: number }> {
-  const models = getModels().filter(m => m.status === 'active');
-  return getProviders().map(p => ({
-    ...p,
-    modelCount: models.filter(m => m.provider_id === p.id).length,
+export function getProvidersWithCounts(scope: 'active' | 'catalogue' = 'active'): Array<CachedProvider & { modelCount: number }> {
+  const counts = new Map<string, number>();
+  for (const model of getModels()) {
+    if (scope === 'active' && model.status !== 'active') continue;
+    counts.set(model.provider_id, (counts.get(model.provider_id) ?? 0) + 1);
+  }
+  return getProviders().map(provider => ({
+    ...provider,
+    modelCount: counts.get(provider.id) ?? 0,
   })).sort((a, b) => b.modelCount - a.modelCount || a.name.localeCompare(b.name));
 }
 
@@ -423,11 +450,12 @@ export function getAllBenchmarkScores(): CachedBenchmarkScore[] {
  */
 export function getBenchmarkScores(): CachedBenchmarkScore[] {
   const benchmarks = new Map(getBenchmarks().map((benchmark) => [benchmark.id, benchmark]));
-  return getAllBenchmarkScores().filter((score) => (
-    !isBlockedSource(score.source, score.source_url)
-    && findVerifiedBenchmarkScoreEvidence(score) !== null
-    && assessBenchmarkProvenance(score, benchmarks.get(score.benchmark_id)).rankable
-  ));
+  return getAllBenchmarkScores().flatMap((score) => {
+    if (isBlockedSource(score.source, score.source_url)) return [];
+    const evidence = findVerifiedBenchmarkScoreEvidence(score);
+    if (!evidence || !assessBenchmarkProvenance(score, benchmarks.get(score.benchmark_id)).rankable) return [];
+    return [{ ...score, model_version: evidence.modelVersion ?? null, stderr: evidence.stderr ?? null }];
+  });
 }
 
 export function getModelBenchmarks(modelId: string): CachedBenchmarkScore[] {
@@ -450,6 +478,7 @@ export function getBenchmarkMatrix() {
     provider: string;
     providerColour: string;
     scores: Record<string, number>;
+    evidence: Record<string, { source: string | null; sourceUrl: string | null; measuredAt: string | null }>;
   }>();
 
   for (const s of scores) {
@@ -460,9 +489,14 @@ export function getBenchmarkMatrix() {
         provider: s.provider_name,
         providerColour: s.provider_colour,
         scores: {},
+        evidence: {},
       });
     }
-    modelMap.get(s.model_id)!.scores[s.benchmark_id] = s.score;
+    const model = modelMap.get(s.model_id)!;
+    model.scores[s.benchmark_id] = s.score;
+    model.evidence[s.benchmark_id] = {
+      source: s.source, sourceUrl: s.source_url, measuredAt: s.measured_at ?? null,
+    };
   }
 
   return { benchmarks, models: Array.from(modelMap.values()) };
@@ -517,11 +551,16 @@ export function getEvents(): CachedEvent[] {
 }
 
 export function getPriceHistory(): CachedPriceHistory[] {
-  return loadCache<CachedPriceHistory>('price_history').map((entry) => ({
-    ...entry,
-    input_price: toNumber(entry.input_price),
-    output_price: toNumber(entry.output_price),
-  }));
+  const promotedModels = new Set(getModels()
+    .filter(model => model.model_verification)
+    .map(model => model.id));
+  return loadCache<CachedPriceHistory>('price_history')
+    .filter(entry => !promotedModels.has(entry.model_id))
+    .map(entry => ({
+      ...entry,
+      input_price: toNumber(entry.input_price),
+      output_price: toNumber(entry.output_price),
+    }));
 }
 
 export function getModelPriceHistory(modelId: string): CachedPriceHistory[] {
@@ -536,8 +575,10 @@ export function getModelsWithPriceHistory(): CachedPriceHistory[] {
 // These match the old queries.ts signatures that Astro pages expect.
 // Values that were SQLite integers (0/1) are now proper booleans from Postgres.
 
-export function getLLMModelsFromDB() {
-  return getModelsByCategory('llm').map(m => {
+export function getLLMModelsFromDB(): LLMModel[];
+export function getLLMModelsFromDB(models: CachedModel[]): LLMComparisonModel[];
+export function getLLMModelsFromDB(models?: CachedModel[]): LLMModel[] | LLMComparisonModel[] {
+  const rows = (models ?? getModelsByCategory('llm')).map(m => {
     return {
       id: m.id,
       name: m.name,
@@ -559,10 +600,13 @@ export function getLLMModelsFromDB() {
       released: m.released || '',
       openSource: !!m.open_source,
       modality: (m.modality || 'text').split(',').map((s: string) => s.trim()),
-      apiAvailable: m.api_available !== false,
+      apiAvailable: Boolean(m.api_available),
       notes: m.notes || undefined,
+      tokenPriceCitation: m.token_price_citation ?? null,
     };
   });
+  if (models) return rows;
+  return rows.map((model) => ({ ...model, inputPrice: model.inputPrice ?? 0, outputPrice: model.outputPrice ?? 0 }));
 }
 
 export function getGlossaryTerms(): CachedGlossaryTerm[] {

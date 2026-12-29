@@ -44,6 +44,9 @@ const benchmarks = getBenchmarks();
       <p class="text-sm text-(--color-text-secondary) mb-4">
         We maintain a public record of every external source used to build and update this site. If you spot a source that should be added or corrected, please open an issue on our <a href="https://github.com/koltregaskes/ai-resource-hub" target="_blank" rel="noopener noreferrer" class="text-(--color-accent) hover:text-(--color-accent-hover)">GitHub repository</a>.
       </p>
+      <p class="text-sm text-(--color-text-secondary) mb-4">
+        Hourly collection attempts do not prove fresh measurements. Check each source and its observation date. Cached or failed collections retain the original dates.
+      </p>
       <div class="space-y-4">
 
         {/* Pricing */}
@@ -57,7 +60,7 @@ const benchmarks = getBenchmarks();
             <li><a href="https://openai.com/api/pricing" target="_blank" rel="noopener noreferrer" class="text-(--color-accent) hover:text-(--color-accent-hover)">OpenAI API Pricing</a> — cross-reference for GPT and o-series models</li>
             <li><a href="https://www.anthropic.com/pricing" target="_blank" rel="noopener noreferrer" class="text-(--color-accent) hover:text-(--color-accent-hover)">Anthropic Pricing</a> — cross-reference for Claude models</li>
             <li><a href="https://ai.google.dev/pricing" target="_blank" rel="noopener noreferrer" class="text-(--color-accent) hover:text-(--color-accent-hover)">Google AI Pricing</a> — cross-reference for Gemini models</li>
-            <li><a href="https://docs.mistral.ai/getting-started/pricing/" target="_blank" rel="noopener noreferrer" class="text-(--color-accent) hover:text-(--color-accent-hover)">Mistral Pricing</a> — cross-reference for Mistral models</li>
+            <li><a href="https://docs.mistral.ai/inference/pricing" target="_blank" rel="noopener noreferrer" class="text-(--color-accent) hover:text-(--color-accent-hover)">Mistral Pricing</a> — cross-reference for Mistral models</li>
           </ul>
         </div>
 
@@ -74,9 +77,8 @@ const benchmarks = getBenchmarks();
             <li>Official model technical reports and blog posts (OpenAI, Anthropic, Google DeepMind, Meta, Mistral, etc.)</li>
             <li><a href="https://paperswithcode.com/sota" target="_blank" rel="noopener noreferrer" class="text-(--color-accent) hover:text-(--color-accent-hover)">Papers With Code — State of the Art</a> — aggregated benchmark leaderboards</li>
             <li><a href="https://arxiv.org" target="_blank" rel="noopener noreferrer" class="text-(--color-accent) hover:text-(--color-accent-hover)">arXiv preprints</a> — research papers reporting model evaluations</li>
-            <li><a href="https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard" target="_blank" rel="noopener noreferrer" class="text-(--color-accent) hover:text-(--color-accent-hover)">HuggingFace Open LLM Leaderboard</a> — standardised evals for open-weight models</li>
             <li><a href="https://crfm.stanford.edu/helm/" target="_blank" rel="noopener noreferrer" class="text-(--color-accent) hover:text-(--color-accent-hover)">Stanford HELM</a> — holistic evaluation of language models</li>
-            <li><a href="https://epoch.ai/benchmarks" target="_blank" rel="noopener noreferrer" class="text-(--color-accent) hover:text-(--color-accent-hover)">Epoch AI Benchmarks</a> — benchmark results evaluated internally and collected from external sources, with historical trend data</li>
+            <li><a href="https://epoch.ai/benchmarks" target="_blank" rel="noopener noreferrer" class="text-(--color-accent) hover:text-(--color-accent-hover)">Epoch AI Benchmarks</a> — Epoch’s own test runs only (<a href="https://creativecommons.org/licenses/by/4.0/" class="underline">CC BY 4.0</a>), checked hourly. Where a model was tested at several effort settings or thinking budgets we show the highest score and its setting</li>
             <li><a href="https://livebench.ai" target="_blank" rel="noopener noreferrer" class="text-(--color-accent) hover:text-(--color-accent-hover)">LiveBench</a> — contamination-free benchmark with monthly question refresh; covers math, coding, reasoning, data analysis, instruction following</li>
             <li><a href="https://arcprize.org" target="_blank" rel="noopener noreferrer" class="text-(--color-accent) hover:text-(--color-accent-hover)">ARC Prize / ARC-AGI</a> — abstract reasoning benchmark measuring fluid intelligence; adopted by Anthropic, Google DeepMind, OpenAI, and xAI in model cards</li>
             <li><a href="https://www.swebench.com" target="_blank" rel="noopener noreferrer" class="text-(--color-accent) hover:text-(--color-accent-hover)">SWE-bench Verified</a> — real-world GitHub issue resolution; the standard coding benchmark until saturation (~70% scores) in mid-2025. <a href="https://scale.com/leaderboard/swe_bench_pro_public" target="_blank" rel="noopener noreferrer" class="text-(--color-accent) hover:text-(--color-accent-hover)">SWE-bench Pro</a> (Scale AI SEAL, released late 2025) is the harder successor — 1,865 long-horizon tasks across 41 repos including proprietary commercial codebases; current frontier scores ~45%</li>
@@ -381,7 +383,7 @@ const benchmarks = getBenchmarks();
           </thead>
           <tbody>
             <tr class="border-b border-(--color-border)/50">
-              <td class="py-3 px-4 text-(--color-text-primary)">Row provenance</td>
+              <td class="py-3 px-4 text-(--color-text-primary)">Source for each result</td>
               <td class="py-3 px-4 text-(--color-text-muted) text-xs">Source URL, measurement date and exact benchmark configuration are required.</td>
             </tr>
             <tr class="border-b border-(--color-border)/50">
@@ -452,7 +454,7 @@ const benchmarks = getBenchmarks();
         <li><strong>No speed data for now.</strong> We only publish numbers from sources whose terms let us republish them, and we don't have a licensed speed source yet. For live latency measurements, see <a href="https://artificialanalysis.ai" target="_blank" rel="noopener noreferrer" class="text-(--color-accent) hover:text-(--color-accent-hover)">Artificial Analysis</a> on its own site.</li>
         <li><strong>Licensed sources only.</strong> Before we use a data source, we check its terms. Sources whose terms bar reuse on a comparison site are listed in our source policy and kept out of every page, export and score.</li>
         <li><strong>Coverage is curated</strong> — we focus on models available via API and major consumer products. Some niche or regional models may not be listed.</li>
-        <li><strong>Legacy model quality is suppressed</strong> — the raw catalogue field is retained for remediation but is not a public fact or ranking input until method, source and date are traceable.</li>
+        <li><strong>Model quality scores require evidence</strong>. The method, source and measurement date must be verifiable before a score can appear in rankings.</li>
       </ul>
     </div>
 

@@ -3,16 +3,17 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import {
   getMetaBenchmarkOverview,
   type MetaBenchmarkLeaderboardEntry,
-  type MetaBenchmarkModeId,
 } from '../../../data/internal-meta-benchmarks';
 
 const rawBase = import.meta.env.BASE_URL;
 const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
 const overview = getMetaBenchmarkOverview();
+const snapshotDate = new Intl.DateTimeFormat('en-GB', {
+  day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
+}).format(new Date(overview.updatedAt));
 
-const modesById = new Map(overview.modes.map((mode) => [mode.id, mode]));
-const familiesById = new Map(overview.families.map((family) => [family.id, family]));
 const rankedLeaderboard = overview.leaderboard.filter((entry) => entry.rankStatus === 'ranked');
+const hasRankedRows = rankedLeaderboard.length > 0;
 const partialLeaderboard = overview.leaderboard.filter((entry) => entry.rankStatus === 'partial-evidence');
 const operatingLeaderboard = [...rankedLeaderboard].sort((a, b) => b.metaScores.operatingEnvelope - a.metaScores.operatingEnvelope);
 const frontierLeaderboard = [...rankedLeaderboard].sort((a, b) => b.metaScores.frontierReality - a.metaScores.frontierReality);
@@ -31,18 +32,6 @@ const sourceUrls = {
   ifBench: 'https://github.com/allenai/IFBench',
   sciCode: 'https://scicode-bench.github.io/',
 };
-
-function formatWeight(value: number): string {
-  return `${Math.round(value * 100)}%`;
-}
-
-function statusClass(value: string): string {
-  return value.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-}
-
-function modeLabels(modeIds: MetaBenchmarkModeId[]): string {
-  return modeIds.map((id) => modesById.get(id)?.label ?? id).join(', ');
-}
 
 function componentSummary(entry: MetaBenchmarkLeaderboardEntry): string {
   const scores = entry.scoreComponents;
@@ -126,19 +115,19 @@ function dsweTokens(entry: MetaBenchmarkLeaderboardEntry): string {
       <div>
         <p class="desk-kicker">Historical benchmark snapshot</p>
         <h1>Meta Benchmark Hub</h1>
-        <p>Provisional evidence captured on 12 June 2026. <strong>This is not a current model ranking.</strong></p>
+        <p>Provisional evidence captured on <time datetime={overview.updatedAt}>{snapshotDate}</time>.</p>
       </div>
       <div class="meta-public-pills" aria-label="Meta-benchmark status">
-        <span>Snapshot: 12 Jun 2026</span>
+        <span>Archived snapshot</span>
         <span>Not current</span>
         <span>4 leaderboards</span>
-        <span>{rankedLeaderboard.length} historical rows</span>
+        {hasRankedRows && <span>{rankedLeaderboard.length} historical rows</span>}
       </div>
     </header>
 
     <section class="meta-stale-notice" aria-label="Benchmark freshness warning">
       <strong>Historical evidence only</strong>
-      <p>{overview.evidenceState}</p>
+      <p>The June snapshot preserves four evaluation methods and their source references. <a href={`${base}benchmarks/archive/`}>Browse the benchmark archive</a> for dated evaluated composite scores.</p>
     </section>
 
     <nav class="meta-tabs" aria-label="Benchmark leaderboards">
@@ -168,173 +157,192 @@ function dsweTokens(entry: MetaBenchmarkLeaderboardEntry): string {
     </section>
 
     <section id="leaderboard" class="meta-board meta-tab-panel" data-meta-panel="floor">
-      <div class="meta-table-wrap">
-        <table class="meta-leaderboard-table">
-          <thead>
-            <tr>
-              <th title="Rank within the Floor Capability leaderboard.">#</th>
-              <th title="Click a model name for the full source, score, and operating-metric detail page.">Model</th>
-              <th title="0-100 saturation score. 100 means no meaningful floor-capability failures remain under this benchmark.">Score</th>
-              <th title="DeepSWE Pass@1 when DeepSWE reports the model. Blank means no DSWE row yet.">DSWE</th>
-              <th title="DeepSWE average cost per run, where reported.">Cost</th>
-              <th title="DeepSWE average run time, where reported.">Time</th>
-              <th title="DeepSWE average output tokens, where reported.">Tokens</th>
-              <th title="Evidence completeness for the score, not model capability.">Evidence %</th>
-              <th title="Quick retained detail. Full detail is on the model page."></th>
-            </tr>
-          </thead>
-          <tbody>
-            {rankedLeaderboard.map((entry) => (
-              <tr>
-                <td><strong>{entry.rank}</strong></td>
-                <td>
-                  <span class="meta-provider-dot" style={`background-color: ${entry.providerColour}`}></span>
-                  <a class="meta-model-link" href={`${base}benchmarks/meta/${entry.modelId}/`}><strong>{entry.modelName}</strong></a>
-                  <p>{entry.providerName}</p>
-                </td>
-                <td><strong class="meta-score-number">{entry.metaScores.floorCapability}</strong> <span class="meta-hint" title={`Confidence: ${entry.scoreConfidence}. Confidence describes how strong the evidence is for this provisional score. It is not another model grade.`}>?</span></td>
-                <td>{entry.dsweMetrics ? <a href={sourceUrls.deepSWE} target="_blank" rel="noopener">{dsweSummary(entry)}</a> : dsweSummary(entry)}</td>
-                <td>{entry.dsweMetrics ? <a href={sourceUrls.deepSWE} target="_blank" rel="noopener">{dsweCost(entry)}</a> : dsweCost(entry)}</td>
-                <td>{entry.dsweMetrics ? <a href={sourceUrls.deepSWE} target="_blank" rel="noopener">{dsweTime(entry)}</a> : dsweTime(entry)}</td>
-                <td>{entry.dsweMetrics ? <a href={sourceUrls.deepSWE} target="_blank" rel="noopener">{dsweTokens(entry)}</a> : dsweTokens(entry)}</td>
-                <td>{entry.coverage}%</td>
-                <td><button class="meta-info-button" title={detailSummary(entry)} aria-label={`Details for ${entry.modelName}`}>i</button></td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <div class="meta-foot-row">
-        <span>Floor Capability: 0-100 saturation score. 100 = complete.</span>
-        <span>Click a model for detail.</span>
-      </div>
+      <p class="meta-foot-row">Floor Capability snapshot · <time datetime={overview.updatedAt}>{snapshotDate}</time></p>
+      {hasRankedRows ? (
+        <>
+          <div class="meta-table-wrap">
+            <table class="meta-leaderboard-table">
+              <thead>
+                <tr>
+                  <th title="Rank within the Floor Capability leaderboard.">#</th>
+                  <th title="Click a model name for the full source, score, and operating-metric detail page.">Model</th>
+                  <th title="0-100 saturation score. 100 means no meaningful floor-capability failures remain under this benchmark.">Score</th>
+                  <th title="DeepSWE Pass@1 when DeepSWE reports the model. Blank means no DSWE row yet.">DSWE</th>
+                  <th title="DeepSWE average cost per run, where reported.">Cost</th>
+                  <th title="DeepSWE average run time, where reported.">Time</th>
+                  <th title="DeepSWE average output tokens, where reported.">Tokens</th>
+                  <th title="Evidence completeness for the score, not model capability.">Evidence %</th>
+                  <th scope="col">Details</th>
+                </tr>
+              </thead>
+              <tbody>
+                {rankedLeaderboard.map((entry) => (
+                  <tr>
+                    <td><strong>{entry.rank}</strong></td>
+                    <td>
+                      <span class="meta-provider-dot" style={`background-color: ${entry.providerColour}`}></span>
+                      <a class="meta-model-link" href={`${base}benchmarks/meta/${entry.modelId}/`}><strong>{entry.modelName}</strong></a>
+                      <p>{entry.providerName}</p>
+                    </td>
+                    <td><strong class="meta-score-number">{entry.metaScores.floorCapability}</strong> <span class="meta-hint" title={`Confidence: ${entry.scoreConfidence}. Confidence describes how strong the evidence is for this provisional score. It is not another model grade.`}>?</span></td>
+                    <td>{entry.dsweMetrics ? <a href={sourceUrls.deepSWE} target="_blank" rel="noopener">{dsweSummary(entry)}</a> : dsweSummary(entry)}</td>
+                    <td>{entry.dsweMetrics ? <a href={sourceUrls.deepSWE} target="_blank" rel="noopener">{dsweCost(entry)}</a> : dsweCost(entry)}</td>
+                    <td>{entry.dsweMetrics ? <a href={sourceUrls.deepSWE} target="_blank" rel="noopener">{dsweTime(entry)}</a> : dsweTime(entry)}</td>
+                    <td>{entry.dsweMetrics ? <a href={sourceUrls.deepSWE} target="_blank" rel="noopener">{dsweTokens(entry)}</a> : dsweTokens(entry)}</td>
+                    <td>{entry.coverage}%</td>
+                    <td><button class="meta-info-button" title={detailSummary(entry)} aria-label={`Info about ${entry.modelName}`}><span aria-hidden="true">i</span></button></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div class="meta-foot-row">
+            <span>Floor Capability: 0-100 saturation score. 100 = complete.</span>
+            <span>Click a model for detail.</span>
+          </div>
+        </>
+      ) : <p class="meta-foot-row">No publishable scores in this snapshot.</p>}
     </section>
 
     <section class="meta-board meta-tab-panel" data-meta-panel="operating" hidden>
-      <div class="meta-table-wrap">
-        <table class="meta-leaderboard-table">
-          <thead>
-            <tr>
-              <th title="Rank within the Operating Envelope leaderboard.">#</th>
-              <th title="Click a model name for detail.">Model</th>
-              <th title="0-100 score for cost, time, output tokens, speed, verbosity, and operational friction.">Ops score</th>
-              <th title="DeepSWE Pass@1 when reported.">DSWE</th>
-              <th title="DeepSWE average cost per run, where reported.">Cost</th>
-              <th title="DeepSWE average run time, where reported.">Time</th>
-              <th title="DeepSWE average output tokens, where reported.">Tokens</th>
-              <th title="Main operating caveat.">Note</th>
-            </tr>
-          </thead>
-          <tbody>
-            {operatingLeaderboard.map((entry, index) => (
-              <tr>
-                <td><strong>{index + 1}</strong></td>
-                <td>
-                  <span class="meta-provider-dot" style={`background-color: ${entry.providerColour}`}></span>
-                  <a class="meta-model-link" href={`${base}benchmarks/meta/${entry.modelId}/`}><strong>{entry.modelName}</strong></a>
-                  <p>{entry.providerName}</p>
-                </td>
-                <td><strong class="meta-score-number">{entry.metaScores.operatingEnvelope}</strong></td>
-                <td>{entry.dsweMetrics ? <a href={sourceUrls.deepSWE} target="_blank" rel="noopener">{dsweSummary(entry)}</a> : dsweSummary(entry)}</td>
-                <td>{entry.dsweMetrics ? <a href={sourceUrls.deepSWE} target="_blank" rel="noopener">{dsweCost(entry)}</a> : dsweCost(entry)}</td>
-                <td>{entry.dsweMetrics ? <a href={sourceUrls.deepSWE} target="_blank" rel="noopener">{dsweTime(entry)}</a> : dsweTime(entry)}</td>
-                <td>{entry.dsweMetrics ? <a href={sourceUrls.deepSWE} target="_blank" rel="noopener">{dsweTokens(entry)}</a> : dsweTokens(entry)}</td>
-                <td>{entry.operatingNote}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <div class="meta-foot-row">
-        <span>Operating Envelope: DSWE-style cost, average time, output tokens, and run friction.</span>
-        <span>External operating rows are retained separately from capability.</span>
-      </div>
+      <p class="meta-foot-row">Operating Envelope snapshot · <time datetime={overview.updatedAt}>{snapshotDate}</time></p>
+      {hasRankedRows ? (
+        <>
+          <div class="meta-table-wrap">
+            <table class="meta-leaderboard-table">
+              <thead>
+                <tr>
+                  <th title="Rank within the Operating Envelope leaderboard.">#</th>
+                  <th title="Click a model name for detail.">Model</th>
+                  <th title="0-100 score for cost, time, output tokens, speed, verbosity, and operational friction.">Ops score</th>
+                  <th title="DeepSWE Pass@1 when reported.">DSWE</th>
+                  <th title="DeepSWE average cost per run, where reported.">Cost</th>
+                  <th title="DeepSWE average run time, where reported.">Time</th>
+                  <th title="DeepSWE average output tokens, where reported.">Tokens</th>
+                  <th title="Main operating caveat.">Note</th>
+                </tr>
+              </thead>
+              <tbody>
+                {operatingLeaderboard.map((entry, index) => (
+                  <tr>
+                    <td><strong>{index + 1}</strong></td>
+                    <td>
+                      <span class="meta-provider-dot" style={`background-color: ${entry.providerColour}`}></span>
+                      <a class="meta-model-link" href={`${base}benchmarks/meta/${entry.modelId}/`}><strong>{entry.modelName}</strong></a>
+                      <p>{entry.providerName}</p>
+                    </td>
+                    <td><strong class="meta-score-number">{entry.metaScores.operatingEnvelope}</strong></td>
+                    <td>{entry.dsweMetrics ? <a href={sourceUrls.deepSWE} target="_blank" rel="noopener">{dsweSummary(entry)}</a> : dsweSummary(entry)}</td>
+                    <td>{entry.dsweMetrics ? <a href={sourceUrls.deepSWE} target="_blank" rel="noopener">{dsweCost(entry)}</a> : dsweCost(entry)}</td>
+                    <td>{entry.dsweMetrics ? <a href={sourceUrls.deepSWE} target="_blank" rel="noopener">{dsweTime(entry)}</a> : dsweTime(entry)}</td>
+                    <td>{entry.dsweMetrics ? <a href={sourceUrls.deepSWE} target="_blank" rel="noopener">{dsweTokens(entry)}</a> : dsweTokens(entry)}</td>
+                    <td>{entry.operatingNote}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div class="meta-foot-row">
+            <span>Operating Envelope: DSWE-style cost, average time, output tokens, and run friction.</span>
+            <span>External operating rows are retained separately from capability.</span>
+          </div>
+        </>
+      ) : <p class="meta-foot-row">No publishable scores in this snapshot.</p>}
     </section>
 
     <section class="meta-board meta-tab-panel" data-meta-panel="frontier" hidden>
-      <div class="meta-table-wrap">
-        <table class="meta-leaderboard-table">
-          <thead>
-            <tr>
-              <th title="Rank within the Frontier Reality leaderboard.">#</th>
-              <th title="Click a model name for detail.">Model</th>
-              <th title="0-100 aggregate of current public benchmark signal.">Reality score</th>
-              <th title="Most useful external signal captured in the 12 June snapshot.">Primary signal</th>
-              <th title="Floor Capability score for context.">Floor</th>
-              <th title="DeepSWE Pass@1 when reported.">DSWE</th>
-              <th title="Evidence completeness, not model capability.">Evidence %</th>
-              <th title="Quick retained detail. Full detail is on the model page."></th>
-            </tr>
-          </thead>
-          <tbody>
-            {frontierLeaderboard.map((entry, index) => (
-              <tr>
-                <td><strong>{index + 1}</strong></td>
-                <td>
-                  <span class="meta-provider-dot" style={`background-color: ${entry.providerColour}`}></span>
-                  <a class="meta-model-link" href={`${base}benchmarks/meta/${entry.modelId}/`}><strong>{entry.modelName}</strong></a>
-                  <p>{entry.providerName}</p>
-                </td>
-                <td><strong class="meta-score-number">{entry.metaScores.frontierReality}</strong></td>
-                <td>
-                  {entry.primaryMetric}
-                  <p>{signalSourceKeys(entry).map((key) => <a class="meta-source-pill" href={sourceUrls[key]} target="_blank" rel="noopener">{sourceLabel(key)}</a>)}</p>
-                </td>
-                <td>{entry.metaScores.floorCapability}</td>
-                <td>{entry.dsweMetrics ? <a href={sourceUrls.deepSWE} target="_blank" rel="noopener">{dsweSummary(entry)}</a> : dsweSummary(entry)}</td>
-                <td>{entry.coverage}%</td>
-                <td><button class="meta-info-button" title={detailSummary(entry)} aria-label={`Details for ${entry.modelName}`}>i</button></td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <div class="meta-foot-row">
-        <span>Frontier Reality: compact aggregate of AA, Arena, DeepSWE, Kilo, and similar current rows.</span>
-        <span>Public signal first, internal prompts later.</span>
-      </div>
+      <p class="meta-foot-row">Frontier Reality snapshot · <time datetime={overview.updatedAt}>{snapshotDate}</time></p>
+      {hasRankedRows ? (
+        <>
+          <div class="meta-table-wrap">
+            <table class="meta-leaderboard-table">
+              <thead>
+                <tr>
+                  <th title="Rank within the Frontier Reality leaderboard.">#</th>
+                  <th title="Click a model name for detail.">Model</th>
+                  <th title="0-100 aggregate of historical public benchmark signals.">Reality score</th>
+                  <th title="Most useful external signal captured in the 12 June snapshot.">Primary signal</th>
+                  <th title="Floor Capability score for context.">Floor</th>
+                  <th title="DeepSWE Pass@1 when reported.">DSWE</th>
+                  <th title="Evidence completeness, not model capability.">Evidence %</th>
+                  <th scope="col">Details</th>
+                </tr>
+              </thead>
+              <tbody>
+                {frontierLeaderboard.map((entry, index) => (
+                  <tr>
+                    <td><strong>{index + 1}</strong></td>
+                    <td>
+                      <span class="meta-provider-dot" style={`background-color: ${entry.providerColour}`}></span>
+                      <a class="meta-model-link" href={`${base}benchmarks/meta/${entry.modelId}/`}><strong>{entry.modelName}</strong></a>
+                      <p>{entry.providerName}</p>
+                    </td>
+                    <td><strong class="meta-score-number">{entry.metaScores.frontierReality}</strong></td>
+                    <td>
+                      {entry.primaryMetric}
+                      <p>{signalSourceKeys(entry).map((key) => <a class="meta-source-pill" href={sourceUrls[key]} target="_blank" rel="noopener">{sourceLabel(key)}</a>)}</p>
+                    </td>
+                    <td>{entry.metaScores.floorCapability}</td>
+                    <td>{entry.dsweMetrics ? <a href={sourceUrls.deepSWE} target="_blank" rel="noopener">{dsweSummary(entry)}</a> : dsweSummary(entry)}</td>
+                    <td>{entry.coverage}%</td>
+                    <td><button class="meta-info-button" title={detailSummary(entry)} aria-label={`Info about ${entry.modelName}`}><span aria-hidden="true">i</span></button></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div class="meta-foot-row">
+            <span>Frontier Reality: compact aggregate of AA, Arena, DeepSWE, Kilo, and similar sources in this snapshot.</span>
+          </div>
+        </>
+      ) : <p class="meta-foot-row">No publishable scores in this snapshot.</p>}
     </section>
 
     <section class="meta-board meta-tab-panel" data-meta-panel="research" hidden>
-      <div class="meta-table-wrap">
-        <table class="meta-leaderboard-table">
-          <thead>
-            <tr>
-              <th title="Rank within the Research Trust leaderboard.">#</th>
-              <th title="Click a model name for detail.">Model</th>
-              <th title="Draft 0-100 score for source discipline, citation honesty, fact-checking, and bias/fallacy handling.">Trust score</th>
-              <th title="Evidence completeness for this provisional trust score.">Evidence %</th>
-              <th title="Current public signal contributing to the estimate.">Signal</th>
-              <th title="Why this remains provisional.">Caveat</th>
-              <th title="Quick retained detail. Full detail is on the model page."></th>
-            </tr>
-          </thead>
-          <tbody>
-            {researchLeaderboard.map((entry, index) => (
-              <tr>
-                <td><strong>{index + 1}</strong></td>
-                <td>
-                  <span class="meta-provider-dot" style={`background-color: ${entry.providerColour}`}></span>
-                  <a class="meta-model-link" href={`${base}benchmarks/meta/${entry.modelId}/`}><strong>{entry.modelName}</strong></a>
-                  <p>{entry.providerName}</p>
-                </td>
-                <td><strong class="meta-score-number">{entry.metaScores.researchTrust}</strong><p>draft</p></td>
-                <td>{entry.coverage}%</td>
-                <td>
-                  {entry.primaryMetric}
-                  <p>{signalSourceKeys(entry).map((key) => <a class="meta-source-pill" href={sourceUrls[key]} target="_blank" rel="noopener">{sourceLabel(key)}</a>)}</p>
-                </td>
-                <td>{entry.researchNote}</td>
-                <td><button class="meta-info-button" title={detailSummary(entry)} aria-label={`Details for ${entry.modelName}`}>i</button></td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <div class="meta-foot-row">
-        <span>Research Trust is draft until fact-checking, bias, fallacy, and deep-research prompt packs are run.</span>
-        <span>Designed to resist quick saturation.</span>
-      </div>
+      <p class="meta-foot-row">Research Trust snapshot · <time datetime={overview.updatedAt}>{snapshotDate}</time></p>
+      {hasRankedRows ? (
+        <>
+          <div class="meta-table-wrap">
+            <table class="meta-leaderboard-table">
+              <thead>
+                <tr>
+                  <th title="Rank within the Research Trust leaderboard.">#</th>
+                  <th title="Click a model name for detail.">Model</th>
+                  <th title="Draft 0-100 score for source discipline, citation honesty, fact-checking, and bias/fallacy handling.">Trust score</th>
+                  <th title="Evidence completeness for this provisional trust score.">Evidence %</th>
+                  <th title="Public signal contributing to the historical estimate.">Signal</th>
+                  <th title="Why this remains provisional.">Caveat</th>
+                  <th scope="col">Details</th>
+                </tr>
+              </thead>
+              <tbody>
+                {researchLeaderboard.map((entry, index) => (
+                  <tr>
+                    <td><strong>{index + 1}</strong></td>
+                    <td>
+                      <span class="meta-provider-dot" style={`background-color: ${entry.providerColour}`}></span>
+                      <a class="meta-model-link" href={`${base}benchmarks/meta/${entry.modelId}/`}><strong>{entry.modelName}</strong></a>
+                      <p>{entry.providerName}</p>
+                    </td>
+                    <td><strong class="meta-score-number">{entry.metaScores.researchTrust}</strong><p>draft</p></td>
+                    <td>{entry.coverage}%</td>
+                    <td>
+                      {entry.primaryMetric}
+                      <p>{signalSourceKeys(entry).map((key) => <a class="meta-source-pill" href={sourceUrls[key]} target="_blank" rel="noopener">{sourceLabel(key)}</a>)}</p>
+                    </td>
+                    <td>{entry.researchNote}</td>
+                    <td><button class="meta-info-button" title={detailSummary(entry)} aria-label={`Info about ${entry.modelName}`}><span aria-hidden="true">i</span></button></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div class="meta-foot-row">
+            <span>Research Trust is draft until fact-checking, bias, fallacy, and deep-research prompt packs are run.</span>
+            <span>Designed to resist quick saturation.</span>
+          </div>
+        </>
+      ) : <p class="meta-foot-row">No publishable scores in this snapshot.</p>}
     </section>
 
     <details class="meta-detail-drawer">
@@ -375,189 +383,6 @@ function dsweTokens(entry: MetaBenchmarkLeaderboardEntry): string {
       </div>
     </details>
 
-    <details class="meta-detail-drawer">
-      <summary>Benchmark build plan</summary>
-      <section id="modes" class="desk-section">
-      <div class="desk-section-head">
-        <div>
-          <p class="desk-kicker">Comparison gates</p>
-          <h2>Modes are separate score lanes</h2>
-        </div>
-        <p>
-          Plain chat, tool chat, deep research, and agent harnesses can all be useful. They should not be averaged into one brand score.
-        </p>
-      </div>
-
-      <div class="desk-table-wrap">
-        <table class="desk-table meta-mode-table">
-          <thead>
-            <tr>
-              <th>Mode</th>
-              <th>Status</th>
-              <th>Comparison rule</th>
-              <th>Evidence captured</th>
-            </tr>
-          </thead>
-          <tbody>
-            {overview.modes.map((mode) => (
-              <tr>
-                <td><strong>{mode.label}</strong><p>{mode.id}</p></td>
-                <td><span class={`desk-badge meta-status-${statusClass(mode.status)}`}>{mode.status}</span></td>
-                <td>{mode.comparisonRule}</td>
-                <td>{mode.evidenceRule}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      </section>
-
-      <section class="desk-section">
-      <div class="desk-section-head">
-        <div>
-          <p class="desk-kicker">Scoring dimensions</p>
-          <h2>Floor score shape</h2>
-        </div>
-        <p>
-          The score rewards boring correctness, but the caps punish confident unsupported claims, fake tool use, and weak critical dimensions.
-        </p>
-      </div>
-
-      <div class="desk-table-wrap">
-        <table class="desk-table meta-dimension-table">
-          <thead>
-            <tr>
-              <th>Dimension</th>
-              <th>Weight</th>
-              <th>Gate</th>
-              <th>Saturation risk</th>
-              <th>Target behaviour</th>
-            </tr>
-          </thead>
-          <tbody>
-            {overview.dimensions.map((dimension) => (
-              <tr>
-                <td><strong>{dimension.label}</strong><p>{dimension.id}</p></td>
-                <td>{formatWeight(dimension.weight)}</td>
-                <td>{dimension.critical ? 'Critical' : 'Supporting'}</td>
-                <td><span class={`desk-badge meta-risk-${dimension.saturationRisk}`}>{dimension.saturationRisk}</span></td>
-                <td>{dimension.target}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      </section>
-
-      <section id="families" class="desk-section">
-      <div class="desk-section-head">
-        <div>
-          <p class="desk-kicker">Benchmark map</p>
-          <h2>Families to build</h2>
-        </div>
-        <p>
-          Each family gets its own prompt pack, answer keys, hard-fail flags, and run records.
-        </p>
-      </div>
-
-      <div class="desk-table-wrap">
-        <table class="desk-table meta-family-table">
-          <thead>
-            <tr>
-              <th>Family</th>
-              <th>Purpose</th>
-              <th>Modes</th>
-              <th>Prompt target</th>
-              <th>State</th>
-            </tr>
-          </thead>
-          <tbody>
-            {overview.families.map((family) => (
-              <tr>
-                <td><strong>{family.label}</strong><p>{family.id}</p></td>
-                <td>{family.purpose}</td>
-                <td>{modeLabels(family.modeIds)}</td>
-                <td>{family.promptTarget}</td>
-                <td><span class={`desk-badge meta-status-${statusClass(family.scoringState)}`}>{family.scoringState}</span></td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      </section>
-
-      <section id="raw-data" class="desk-section">
-      <div class="desk-section-head">
-        <div>
-          <p class="desk-kicker">Database-first collection</p>
-          <h2>Raw data tables</h2>
-        </div>
-        <p>
-          The interface is currently fed by a typed workbench module. The table shape below maps to the Postgres-ready schema.
-        </p>
-      </div>
-
-      <div class="desk-table-wrap">
-        <table class="desk-table meta-schema-table">
-          <thead>
-            <tr>
-              <th>Table</th>
-              <th>Purpose</th>
-              <th>Key fields</th>
-            </tr>
-          </thead>
-          <tbody>
-            {overview.rawTables.map((table) => (
-              <tr>
-                <td><strong>{table.name}</strong></td>
-                <td>{table.purpose}</td>
-                <td>{table.keyFields.join(', ')}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      </section>
-
-      <section id="pilot-queue" class="desk-section">
-      <div class="desk-section-head">
-        <div>
-          <p class="desk-kicker">Next data collection</p>
-          <h2>First pilot queue</h2>
-        </div>
-        <p>
-          No model result is shown here until it has prompt version, mode, run number, scorer notes, and hard-fail state.
-        </p>
-      </div>
-
-      <div class="desk-table-wrap">
-        <table class="desk-table meta-pilot-table">
-          <thead>
-            <tr>
-              <th>Pilot</th>
-              <th>Family</th>
-              <th>Mode</th>
-              <th>Next action</th>
-              <th>Data captured</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-          <tbody>
-            {overview.pilotQueue.map((item) => (
-              <tr>
-                <td><strong>{item.id}</strong></td>
-                <td>{familiesById.get(item.familyId)?.label ?? item.familyId}</td>
-                <td>{modesById.get(item.modeId)?.label ?? item.modeId}</td>
-                <td>{item.nextAction}</td>
-                <td>{item.dataCaptured}</td>
-                <td><span class={`desk-badge meta-status-${statusClass(item.status)}`}>{item.status}</span></td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      </section>
-    </details>
   </section>
 </BaseLayout>
 

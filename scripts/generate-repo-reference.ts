@@ -1,7 +1,8 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 
-import { getBenchmarks, getNews } from '../src/db/queries';
+import { getBenchmarks } from '../src/db/queries';
+import { loadRoutedNewsCards } from '../src/data/routed-news';
 import { getModels, getProviders } from '../src/db/pg-cache';
 import { formatAiMilestoneDate, getAiMilestonesOverview } from '../src/data/ai-milestones';
 import { getLatestActivities, getMetaLeaderboard, normaliseDateTime } from '../src/data/hub-dashboard';
@@ -25,7 +26,7 @@ function escapeCell(value: unknown): string {
     .replace(/\r?\n/g, '<br>');
 }
 
-function markdownTable(headers: string[], rows: string[][]): string {
+function markdownTable(headers: string[], rows: ReadonlyArray<ReadonlyArray<string | null>>): string {
   const headerLine = `| ${headers.map(escapeCell).join(' | ')} |`;
   const separatorLine = `| ${headers.map(() => '---').join(' | ')} |`;
   const body = rows.map((row) => `| ${row.map(escapeCell).join(' | ')} |`).join('\n');
@@ -59,7 +60,8 @@ function formatDate(value: string | null | undefined): string {
   });
 }
 
-function formatPrice(inputPrice: number, outputPrice: number, openSource: boolean): string {
+function formatPrice(inputPrice: number | null, outputPrice: number | null, openSource: boolean): string {
+  if (inputPrice === null || outputPrice === null) return 'Unverified';
   if (inputPrice === 0 && outputPrice === 0) return openSource ? 'Open / free' : 'Included';
   return `$${inputPrice.toFixed(2)} / $${outputPrice.toFixed(2)}`;
 }
@@ -119,7 +121,7 @@ function buildIndexDoc(generatedAt: string): string {
       ['Tracking models', String(trackingModels.length)],
       ['Preview models', String(previewModels.length)],
       ['Benchmarks', String(getBenchmarks().length)],
-      ['News items in cache', String(getNews(500).length)],
+      ['Stories in central routed export', String(loadRoutedNewsCards().length)],
       ['Release-desk entries', String(modelReleaseDesk.stats.totalReleases)],
       ['Configured news sources', String(newsPipelineSnapshot.summary.configuredSourceCount)],
       ['Availability rules', String(getAvailabilityOverview().totalRules)],
@@ -282,7 +284,7 @@ function buildReleasesDoc(generatedAt: string): string {
   const table = markdownTable(
     ['Date', 'Model', 'Provider', 'Status', 'Priority', 'Editor state', 'Benchmarks', 'Stories', 'Official'],
     releases.map((release) => [
-      release.releaseDateLabel,
+      release.releaseDateLabel ?? 'Date undisclosed',
       release.modelName,
       release.providerName,
       release.status,
@@ -316,7 +318,7 @@ function buildProviderCoverageDoc(generatedAt: string): string {
   const latestReleaseByProvider = new Map<string, typeof modelReleaseDesk.releases[number]>();
   for (const release of modelReleaseDesk.releases) {
     const current = latestReleaseByProvider.get(release.providerId);
-    if (!current || release.releaseDate > current.releaseDate) {
+    if (!current || (release.releaseDate ?? '') > (current.releaseDate ?? '')) {
       latestReleaseByProvider.set(release.providerId, release);
     }
   }

@@ -1,0 +1,37 @@
+{
+  "site_id": "stackscout",
+  "site_name": "Stack Scout",
+  "repo": "koltregaskes/stackscout",
+  "live_url": "https://koltregaskes.github.io/stackscout/",
+  "release_route": "GitHub Pages branch-based build; deploy-pages.yml requests the build on main",
+  "journeys": [
+    {
+      "path": "/",
+      "must_contain": [
+        "Stack Scout"
+      ],
+      "min_bytes": 10000
+    },
+    {
+      "path": "/updates/",
+      "must_contain": [
+        "Stack Scout"
+      ]
+    },
+    {
+      "path": "/collections/",
+      "must_contain": [
+        "Collections"
+      ]
+    }
+  ],
+  "freshness": [
+    {
+      "name": "updates manifest",
+      "path": "/data/updates-manifest.json",
+      "kind": "json_timestamp",
+      "pointer": "generatedAt",
+      "max_age_hours": 384
+    }
+  ]
+}

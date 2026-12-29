@@ -1,4 +1,5 @@
 ---
+import { formatUkTime } from "../../lib/uk-date";
 import InsightArticle from '../../layouts/InsightArticle.astro';
 import ColumnChart from '../../components/insights/ColumnChart.astro';
 import DataNote from '../../components/insights/DataNote.astro';
@@ -11,7 +12,7 @@ const series = insights.outputInputRatio.series;
 const first = series[0];
 const last = series[series.length - 1];
 const pct = (a: number, b: number) => `${Math.round((a / b) * 100)}%`;
-const snapDate = new Date(insights.snapshotDate).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const snapDate = new Date(insights.snapshotDate).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/London' });
 const usd = (v: number) => `$${v.toFixed(2)}`;
 
 // All of these are computed by scripts/insights/compute-insights.mjs.
@@ -217,7 +218,7 @@ const n = (v: number) => v.toLocaleString('en-GB');
     </li>
   </ul>
 
-  <DataNote anchor="calc-output-input-ratio" snapshot={`${snapDate} (catalogue rebuilt ${insights.cacheGeneratedAt.slice(11, 16)} UTC)`}>
+  <DataNote anchor="calc-output-input-ratio" snapshot={`${snapDate} (catalogue rebuilt ${formatUkTime(insights.cacheGeneratedAt)})`}>
     <ul>
       <li>
         <strong>What we counted.</strong> For the trend, every language model with a release date and both prices above zero,

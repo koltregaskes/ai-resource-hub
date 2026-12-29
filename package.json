@@ -5,7 +5,9 @@
   "private": true,
   "scripts": {
     "dev": "node scripts/run-astro.mjs dev",
+    "prebuild": "node scripts/run-model-price-check.mjs",
     "build": "node scripts/run-astro.mjs build",
+    "check:model-prices": "node scripts/run-model-price-check.mjs",
     "preview": "node scripts/run-astro.mjs preview",
     "check": "node scripts/run-astro.mjs check",
     "seed": "tsx scripts/seed-db.ts && tsx scripts/seed-glossary.ts",
@@ -16,7 +18,7 @@
     "scrape:openrouter": "tsx scripts/scrapers/openrouter.ts",
     "scrape:benchmarks": "tsx scripts/scrapers/benchmarks.ts",
     "scrape:speed": "tsx scripts/scrapers/speed.ts",
-    "scrape:news": "tsx scripts/scrapers/news.ts",
+    "import:routed-news": "node scripts/import-routed-feed.mjs",
     "scrape:status": "node scripts/scrapers/status-pages.mjs",
     "scrape:jobs": "tsx scripts/scrapers/jobs.ts",
     "scrape:events": "tsx scripts/scrapers/events.ts",
@@ -24,7 +26,6 @@
     "check:staleness": "tsx scripts/check-staleness.ts",
     "import:news": "tsx scripts/import-news-digests.ts",
     "generate:digest": "tsx scripts/generate-digest.ts",
-    "generate:homepage-digest": "node scripts/generate-homepage-digest.mjs",
     "sync:news-pipeline": "node scripts/sync-news-pipeline-data.mjs",
     "validate:milestones": "tsx scripts/validate-ai-milestones.ts",
     "sync:milestones": "tsx scripts/sync-ai-milestones.ts",
@@ -50,7 +51,7 @@
     "backfill:news-categories": "tsx scripts/backfill-news-categories.ts",
     "test:seo": "node --test scripts/seo-ping.test.mjs && tsx --test scripts/seo-feeds.test.ts",
     "test:editorial": "node --test scripts/editorial.test.mjs && node scripts/validate-editorial.mjs",
-    "test:model-fields": "node --test scripts/model-field-publication.test.mjs scripts/pr89-regressions.test.mjs && tsx --test scripts/model-field-reviews.test.ts"
+    "test:model-fields": "node --test scripts/model-field-publication.test.mjs scripts/pr89-regressions.test.mjs && tsx --test scripts/model-field-reviews.test.ts scripts/discovered-model-verification.test.ts && node --test scripts/gpt62-model-pages.test.mjs scripts/minimax-m4-model-page.test.mjs"
   },
   "dependencies": {
     "@astrojs/prism": "^4.0.1",
@@ -77,8 +78,11 @@
     "@axe-core/playwright": "4.11.1",
     "@playwright/test": "1.59.1",
     "@types/better-sqlite3": "^7.6.13",
-    "tsx": "^4.21.0",
-    "parse5": "7.3.0"
+    "@types/sax": "1.2.7",
+    "parse5": "8.1.1",
+    "satteri": "0.11.7",
+    "sax": "1.6.1",
+    "tsx": "^4.21.0"
   },
   "overrides": {
     "esbuild": "^0.28.1",
@@ -91,6 +95,11 @@
     "picomatch": "^4.0.4",
     "anymatch": {
       "picomatch": "^2.3.2"
+    },
+    "css-what": "8.1.0",
+    "svgo": {
+      "css-select": "^7.0.0",
+      "domutils": "^4.1.2"
     }
   }
 }

@@ -1,5 +1,6 @@
 ---
 import { serializeJsonLd } from '../../lib/json-ld';
+import ModelCategoryDirectory from '../../components/ModelCategoryDirectory.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ModelComparisonTable from '../../components/ModelComparisonTable';
 import { getModelsByCategory } from '../../db/queries';
@@ -7,11 +8,6 @@ import { getModelsByCategory } from '../../db/queries';
 const models = getModelsByCategory('image');
 const rawBase = import.meta.env.BASE_URL;
 const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
-const lastUpdated = new Date().toLocaleDateString('en-GB', {
-  day: 'numeric',
-  month: 'short',
-  year: 'numeric',
-});
 
 function formatPrice(v: unknown): string {
   const price = v as number;
@@ -63,23 +59,26 @@ const structuredData = {
         AI Image Generation Models
       </h1>
       <p class="text-(--color-text-secondary) max-w-2xl">
-        Compare {models.length} image generation models across pricing, resolution, generation speed,
-        and quality. Click any column header to sort.
+        Browse tools and models that generate images.
       </p>
-      <p class="text-xs text-(--color-text-muted) mt-2">
-        Last updated: {lastUpdated} &middot; Prices from official documentation
-      </p>
+      {models.length > 0 && <p class="text-xs text-(--color-text-muted) mt-2">
+        Prices from official documentation
+      </p>}
     </div>
 
-    <ModelComparisonTable
-      client:load
-      models={models}
-      columns={columns}
-      category="image"
-      baseUrl={base}
-      priceLabel="Cost per image (USD)"
-      priceUnit="standard resolution"
-    />
+    {models.length > 0 ? (
+      <ModelComparisonTable
+          client:load
+          models={models}
+          columns={columns}
+          category="image"
+          baseUrl={base}
+          priceLabel="Cost per image (USD)"
+          priceUnit="standard resolution"
+      />
+    ) : (
+      <ModelCategoryDirectory category="image" base={base} sourceUrl="https://developers.openai.com/api/docs/guides/image-generation" sourceLabel="OpenAI’s image generation guide" />
+    )}
   </section>
 
   <script type="application/ld+json" set:html={serializeJsonLd(structuredData)} />

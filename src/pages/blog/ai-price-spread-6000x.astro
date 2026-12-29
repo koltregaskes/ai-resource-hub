@@ -1,4 +1,5 @@
 ---
+import { formatUkTime } from "../../lib/uk-date";
 import InsightArticle from '../../layouts/InsightArticle.astro';
 import ColumnChart from '../../components/insights/ColumnChart.astro';
 import LogBarChart from '../../components/insights/LogBarChart.astro';
@@ -15,7 +16,7 @@ const cheapest = all[0];
 const dearest = all[all.length - 1];
 const usd = (v: number) => (v < 1 ? `$${v.toFixed(2)}` : `$${Number.isInteger(v) ? v : v.toFixed(2)}`);
 const isReseller = (source: string) => /openrouter/i.test(source);
-const snapDate = new Date(insights.snapshotDate).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const snapDate = new Date(insights.snapshotDate).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/London' });
 
 // All of these are computed by scripts/insights/compute-insights.mjs.
 const ladder = spread.ladder;
@@ -24,7 +25,7 @@ const labDearest = spread.labListDearest;
 const labRatio = Math.round(spread.labListRatio);
 const labRows = spread.rangeByLab;
 const live = check.outputPrices;
-const checkDate = new Date(check.checkedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const checkDate = new Date(check.checkedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/London' });
 const liveDearest = live.dearest.filter((m) => m.outputPerMillion === live.dearest[0].outputPerMillion);
 const liveName = (id: string) => all.find((m) => id.endsWith(`/${m.id}`))?.name ?? id;
 
@@ -189,7 +190,7 @@ const over50 = spread.bands[spread.bands.length - 1].count;
     the <a href={`${base}cheapest/`}>cheapest models page</a> keeps a current list.
   </p>
 
-  <DataNote anchor="calc-price-spread" snapshot={`${snapDate} (catalogue rebuilt ${insights.cacheGeneratedAt.slice(11, 16)} UTC)`}>
+  <DataNote anchor="calc-price-spread" snapshot={`${snapDate} (catalogue rebuilt ${formatUkTime(insights.cacheGeneratedAt)})`}>
     <ul>
       <li>
         <strong>What we counted.</strong> {spread.n} language models that we mark as active and that have an input and an

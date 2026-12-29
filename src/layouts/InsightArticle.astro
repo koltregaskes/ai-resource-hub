@@ -17,9 +17,10 @@ interface Props {
   standfirst: string;
   /** Date of the data snapshot the figures come from. */
   snapshot?: string;
+  updatedDate?: string;
 }
 
-const { title, description, date, type, readTime, standfirst, snapshot } = Astro.props;
+const { title, description, date, type, readTime, standfirst, snapshot, updatedDate = date } = Astro.props;
 const rawBase = import.meta.env.BASE_URL;
 const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
 const fmt = (iso: string) =>
@@ -40,7 +41,7 @@ const structuredData = {
   headline: title,
   description,
   datePublished: date,
-  dateModified: date,
+  dateModified: updatedDate,
   author: { '@type': 'Organization', name: 'The AI Resource Hub' },
 };
 ---

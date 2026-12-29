@@ -9,7 +9,7 @@
     "scale_max": 100,
     "higher_is_better": 1,
     "weight": 1.3,
-    "updated_at": "2026-11-18 08:58:02"
+    "updated_at": "2026-12-29 08:18:08"
   },
   {
     "id": "tau-bench",
@@ -21,7 +21,7 @@
     "scale_max": 100,
     "higher_is_better": 1,
     "weight": 1,
-    "updated_at": "2026-11-18 08:58:02"
+    "updated_at": "2026-12-29 08:18:08"
   },
   {
     "id": "webarena",
@@ -33,7 +33,7 @@
     "scale_max": 100,
     "higher_is_better": 1,
     "weight": 1.1,
-    "updated_at": "2026-11-18 08:58:02"
+    "updated_at": "2026-12-29 08:18:08"
   },
   {
     "id": "aider-polyglot",
@@ -45,7 +45,7 @@
     "scale_max": 100,
     "higher_is_better": 1,
     "weight": 1.1,
-    "updated_at": "2026-11-18 08:58:02"
+    "updated_at": "2026-12-29 08:18:08"
   },
   {
     "id": "bfcl",
@@ -57,7 +57,7 @@
     "scale_max": 100,
     "higher_is_better": 1,
     "weight": 1,
-    "updated_at": "2026-11-18 08:58:02"
+    "updated_at": "2026-12-29 08:18:08"
   },
   {
     "id": "bigcodebench",
@@ -69,7 +69,19 @@
     "scale_max": 100,
     "higher_is_better": 1,
     "weight": 1.1,
-    "updated_at": "2026-11-18 08:58:02"
+    "updated_at": "2026-12-29 08:18:08"
+  },
+  {
+    "id": "duellab-gamebench-2",
+    "name": "DuelLab GameBench 2",
+    "category": "coding",
+    "description": null,
+    "url": "https://benchmarks.duellab.org/methodology",
+    "scale_min": 0,
+    "scale_max": 100,
+    "higher_is_better": 1,
+    "weight": 1,
+    "updated_at": "2026-12-29 08:18:11"
   },
   {
     "id": "humaneval",
@@ -81,7 +93,7 @@
     "scale_max": 100,
     "higher_is_better": 1,
     "weight": 1,
-    "updated_at": "2026-11-18 08:58:02"
+    "updated_at": "2026-12-29 08:18:08"
   },
   {
     "id": "livecodebench",
@@ -93,7 +105,7 @@
     "scale_max": 100,
     "higher_is_better": 1,
     "weight": 1.2,
-    "updated_at": "2026-11-18 08:58:02"
+    "updated_at": "2026-12-29 08:18:08"
   },
   {
     "id": "swe-bench-verified",
@@ -105,7 +117,7 @@
     "scale_max": 100,
     "higher_is_better": 1,
     "weight": 1.5,
-    "updated_at": "2026-11-18 08:58:02"
+    "updated_at": "2026-12-29 08:18:08"
   },
   {
     "id": "arena-hard",
@@ -117,7 +129,7 @@
     "scale_max": 100,
     "higher_is_better": 1,
     "weight": 1.2,
-    "updated_at": "2026-11-18 08:58:02"
+    "updated_at": "2026-12-29 08:18:08"
   },
   {
     "id": "chatbot-arena-elo",
@@ -129,7 +141,7 @@
     "scale_max": 1400,
     "higher_is_better": 1,
     "weight": 1.5,
-    "updated_at": "2026-11-18 08:58:02"
+    "updated_at": "2026-12-29 08:18:08"
   },
   {
     "id": "mt-bench",
@@ -141,7 +153,7 @@
     "scale_max": 10,
     "higher_is_better": 1,
     "weight": 0.8,
-    "updated_at": "2026-11-18 08:58:02"
+    "updated_at": "2026-12-29 08:18:08"
   },
   {
     "id": "creative-writing-bench",
@@ -153,7 +165,7 @@
     "scale_max": 100,
     "higher_is_better": 1,
     "weight": 0.8,
-    "updated_at": "2026-11-18 08:58:02"
+    "updated_at": "2026-12-29 08:18:08"
   },
   {
     "id": "finqa",
@@ -165,7 +177,7 @@
     "scale_max": 100,
     "higher_is_better": 1,
     "weight": 0.8,
-    "updated_at": "2026-11-18 08:58:02"
+    "updated_at": "2026-12-29 08:18:08"
   },
   {
     "id": "financebench",
@@ -177,7 +189,7 @@
     "scale_max": 100,
     "higher_is_better": 1,
     "weight": 0.8,
-    "updated_at": "2026-11-18 08:58:02"
+    "updated_at": "2026-12-29 08:18:08"
   },
   {
     "id": "legalbench",
@@ -189,7 +201,7 @@
     "scale_max": 100,
     "higher_is_better": 1,
     "weight": 0.8,
-    "updated_at": "2026-11-18 08:58:02"
+    "updated_at": "2026-12-29 08:18:08"
   },
   {
     "id": "medqa",
@@ -201,7 +213,7 @@
     "scale_max": 100,
     "higher_is_better": 1,
     "weight": 0.8,
-    "updated_at": "2026-11-18 08:58:02"
+    "updated_at": "2026-12-29 08:18:08"
   },
   {
     "id": "wildbench-creative",
@@ -213,7 +225,7 @@
     "scale_max": 100,
     "higher_is_better": 1,
     "weight": 0.8,
-    "updated_at": "2026-11-18 08:58:02"
+    "updated_at": "2026-12-29 08:18:08"
   },
   {
     "id": "ifeval",
@@ -225,7 +237,7 @@
     "scale_max": 100,
     "higher_is_better": 1,
     "weight": 0.8,
-    "updated_at": "2026-11-18 08:58:02"
+    "updated_at": "2026-12-29 08:18:08"
   },
   {
     "id": "mmlu",
@@ -237,7 +249,7 @@
     "scale_max": 100,
     "higher_is_better": 1,
     "weight": 0.8,
-    "updated_at": "2026-11-18 08:58:02"
+    "updated_at": "2026-12-29 08:18:08"
   },
   {
     "id": "mmlu-pro",
@@ -249,7 +261,19 @@
     "scale_max": 100,
     "higher_is_better": 1,
     "weight": 1.2,
-    "updated_at": "2026-11-18 08:58:02"
+    "updated_at": "2026-12-29 08:18:08"
+  },
+  {
+    "id": "simpleqa-verified",
+    "name": "SimpleQA Verified",
+    "category": "knowledge",
+    "description": null,
+    "url": "https://epoch.ai/benchmarks",
+    "scale_min": 0,
+    "scale_max": 100,
+    "higher_is_better": 1,
+    "weight": 1,
+    "updated_at": "2026-12-29 08:18:11"
   },
   {
     "id": "mgsm",
@@ -261,7 +285,7 @@
     "scale_max": 100,
     "higher_is_better": 1,
     "weight": 0.7,
-    "updated_at": "2026-11-18 08:58:02"
+    "updated_at": "2026-12-29 08:18:08"
   },
   {
     "id": "mmmu",
@@ -273,7 +297,7 @@
     "scale_max": 100,
     "higher_is_better": 1,
     "weight": 1,
-    "updated_at": "2026-11-18 08:58:02"
+    "updated_at": "2026-12-29 08:18:08"
   },
   {
     "id": "mmmu-pro",
@@ -285,7 +309,7 @@
     "scale_max": 100,
     "higher_is_better": 1,
     "weight": 1.2,
-    "updated_at": "2026-11-18 08:58:02"
+    "updated_at": "2026-12-29 08:18:08"
   },
   {
     "id": "mathvista",
@@ -297,7 +321,7 @@
     "scale_max": 100,
     "higher_is_better": 1,
     "weight": 1,
-    "updated_at": "2026-11-18 08:58:02"
+    "updated_at": "2026-12-29 08:18:08"
   },
   {
     "id": "aime-2025",
@@ -309,7 +333,7 @@
     "scale_max": 100,
     "higher_is_better": 1,
     "weight": 1.4,
-    "updated_at": "2026-11-18 08:58:02"
+    "updated_at": "2026-12-29 08:18:08"
   },
   {
     "id": "arc-challenge",
@@ -321,7 +345,43 @@
     "scale_max": 100,
     "higher_is_better": 1,
     "weight": 0.6,
-    "updated_at": "2026-11-18 08:58:02"
+    "updated_at": "2026-12-29 08:18:08"
+  },
+  {
+    "id": "ebr-bench",
+    "name": "EBR-bench",
+    "category": "reasoning",
+    "description": null,
+    "url": "https://epoch.ai/benchmarks",
+    "scale_min": 0,
+    "scale_max": 100,
+    "higher_is_better": 1,
+    "weight": 1,
+    "updated_at": "2026-12-29 08:18:11"
+  },
+  {
+    "id": "frontiermath-tier-4-v2",
+    "name": "FrontierMath Tier 4 v2",
+    "category": "reasoning",
+    "description": null,
+    "url": "https://epoch.ai/benchmarks",
+    "scale_min": 0,
+    "scale_max": 100,
+    "higher_is_better": 1,
+    "weight": 1,
+    "updated_at": "2026-12-29 08:18:11"
+  },
+  {
+    "id": "frontiermath-tiers-1-3-v2",
+    "name": "FrontierMath Tiers 1–3 v2",
+    "category": "reasoning",
+    "description": null,
+    "url": "https://epoch.ai/benchmarks",
+    "scale_min": 0,
+    "scale_max": 100,
+    "higher_is_better": 1,
+    "weight": 1,
+    "updated_at": "2026-12-29 08:18:11"
   },
   {
     "id": "gpqa-diamond",
@@ -333,7 +393,7 @@
     "scale_max": 100,
     "higher_is_better": 1,
     "weight": 1.5,
-    "updated_at": "2026-11-18 08:58:02"
+    "updated_at": "2026-12-29 08:18:08"
   },
   {
     "id": "humanitys-last-exam",
@@ -345,7 +405,7 @@
     "scale_max": 100,
     "higher_is_better": 1,
     "weight": 1.5,
-    "updated_at": "2026-11-18 08:58:02"
+    "updated_at": "2026-12-29 08:18:08"
   },
   {
     "id": "livebench",
@@ -357,7 +417,7 @@
     "scale_max": 100,
     "higher_is_better": 1,
     "weight": 1.3,
-    "updated_at": "2026-11-18 08:58:02"
+    "updated_at": "2026-12-29 08:18:08"
   },
   {
     "id": "math-500",
@@ -369,7 +429,19 @@
     "scale_max": 100,
     "higher_is_better": 1,
     "weight": 1.3,
-    "updated_at": "2026-11-18 08:58:02"
+    "updated_at": "2026-12-29 08:18:08"
+  },
+  {
+    "id": "ship-sense",
+    "name": "Ship Sense",
+    "category": "reasoning",
+    "description": null,
+    "url": "https://dkships.github.io/ship-sense/",
+    "scale_min": 0,
+    "scale_max": 100,
+    "higher_is_better": 1,
+    "weight": 1,
+    "updated_at": "2026-12-29 08:18:11"
   },
   {
     "id": "air-bench",
@@ -381,7 +453,7 @@
     "scale_max": 100,
     "higher_is_better": 1,
     "weight": 0.8,
-    "updated_at": "2026-11-18 08:58:02"
+    "updated_at": "2026-12-29 08:18:08"
   },
   {
     "id": "simpleqa",
@@ -393,7 +465,7 @@
     "scale_max": 100,
     "higher_is_better": 1,
     "weight": 1,
-    "updated_at": "2026-11-18 08:58:02"
+    "updated_at": "2026-12-29 08:18:08"
   },
   {
     "id": "trustllm",
@@ -405,6 +477,6 @@
     "scale_max": 100,
     "higher_is_better": 1,
     "weight": 0.8,
-    "updated_at": "2026-11-18 08:58:02"
+    "updated_at": "2026-12-29 08:18:08"
   }
 ]

@@ -125,37 +125,23 @@ function main() {
     ORDER BY speed_updated ASC
   `).all() as Array<{ id: string; name: string; speed_updated: string | null }>;
 
+  const speedRun = db.prepare("SELECT status, models_updated FROM scrape_log WHERE scraper = 'speed' ORDER BY id DESC LIMIT 1")
+    .get() as { status: string; models_updated: number } | undefined;
+  if (speedRun && speedRun.status !== 'live') {
+    console.log(`WARN SPEED COVERAGE: latest collection was ${speedRun.status} (${speedRun.models_updated} rows changed)`);
+    issues.push({ id: 'speed-coverage', name: 'Speed coverage', issue: 'missing-live-speed-source',
+      detail: `Latest collection was ${speedRun.status}` });
+    warnings++;
+  }
   if (staleSpeed.length > 0) {
-    if (!process.env.AA_API_KEY) {
-      console.log(`WARN SPEED COVERAGE: ${staleSpeed.length} active models still rely on legacy speed values`);
-      console.log('    Live Artificial Analysis refresh is unavailable because AA_API_KEY is not configured.');
-      for (const model of staleSpeed.slice(0, 5)) {
-        console.log(`    ${model.name}: legacy speed value with no live refresh timestamp`);
-      }
-      if (staleSpeed.length > 5) console.log(`    ... and ${staleSpeed.length - 5} more`);
-      issues.push({
-        id: 'speed-coverage',
-        name: 'Speed coverage',
-        issue: 'missing-live-speed-source',
-        detail: `AA_API_KEY not configured; ${staleSpeed.length} active models still use legacy speed values`,
-      });
-      warnings += 1;
-    } else {
-      console.log(`WARN STALE SPEED: ${staleSpeed.length} models with speed data >30d old`);
-      for (const model of staleSpeed.slice(0, 5)) {
-        console.log(`    ${model.name}: last updated ${model.speed_updated || 'never'}`);
-        issues.push({
-          id: model.id,
-          name: model.name,
-          issue: 'stale-speed',
-          detail: `Last updated: ${model.speed_updated || 'never'}`,
-        });
-      }
-      if (staleSpeed.length > 5) console.log(`    ... and ${staleSpeed.length - 5} more`);
-      warnings += staleSpeed.length;
+    console.log(`WARN STALE SPEED: ${staleSpeed.length} models with speed data >30d old`);
+    for (const model of staleSpeed.slice(0, 5)) {
+      console.log(`    ${model.name}: last updated ${model.speed_updated || 'never'}`);
+      issues.push({ id: model.id, name: model.name, issue: 'stale-speed', detail: `Last updated: ${model.speed_updated || 'never'}` });
     }
-  } else {
-    console.log('OK All speed data is within 30 days');
+    warnings += staleSpeed.length;
+  } else if (speedRun?.status === 'live') {
+    console.log('OK All stored speed data is within 30 days');
   }
   console.log();
 

@@ -1,6 +1,6 @@
 # Refresh Matrix
 
-Generated: 18 Nov 2026, 08:58 UTC
+Generated: 29 Dec 2026, 08:18 UTC
 
 This mirrors the public updates page in a repo-readable format so contributors can see what is automated, what is mixed, and where manual review still exists.
 
@@ -8,22 +8,22 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 | Category | Cadence | Automation | Last refreshed |
 | --- | --- | --- | --- |
-| AI milestones | Curated updates as research lands | Mixed | 18 Nov 2026, 08:58 UTC |
-| Regional availability | Manual review with official-source refresh | Mixed | 09 Apr 2026, 20:49 UTC |
-| Models and releases | Hourly automated refresh | Mixed | 18 Nov 2026, 08:58 UTC |
-| Benchmarks and evals | Hourly collection attempts; measurement dates vary | Automated | 05 Feb 2026, 00:00 UTC |
-| Pricing and value | Hourly automated refresh | Automated | 18 Nov 2026, 08:58 UTC |
-| News and release watch | Hourly automated refresh plus manual newsroom watch | Mixed | 18 Nov 2026, 12:00 UTC |
-| Provider status | Hourly automated refresh | Automated | 18 Nov 2026, 08:58 UTC |
-| Guides and learning | Manual editorial review | Manual | 18 Nov 2026, 08:57 UTC |
+| AI milestones | Curated updates as research lands | Mixed | Not yet tracked |
+| Regional availability | Manual review with official-source refresh | Mixed | 05 Dec 2026, 23:57 UTC |
+| Models and releases | Hourly automated refresh | Mixed | 19 Nov 2026, 12:00 UTC |
+| Benchmarks and evals | Hourly collection attempts; measurement dates vary | Automated | 27 Dec 2026, 00:05 UTC |
+| Pricing and value | Hourly automated refresh | Automated | 29 Dec 2026, 08:18 UTC |
+| News and release watch | After each central news export | Mixed | 28 Dec 2026, 22:30 UTC |
+| Provider status | Hourly automated refresh | Automated | 29 Dec 2026, 08:18 UTC |
+| Guides and learning | Manual editorial review | Manual | Not yet tracked |
 
 ## AI milestones
 
 - Cadence: Curated updates as research lands
 - Automation: Mixed
-- Last refreshed: 18 Nov 2026, 08:58 UTC
+- Last refreshed: Not yet tracked
 - Category route: `/milestones/`
-- Note: Estimated anchors stay in tracking notes, not in the canonical public date fields.
+
 
 ### Source Types
 
@@ -33,16 +33,15 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 ### Last Visible Updates
 
-- 30 Nov 2026, 12:00 UTC: AlphaFold breakthrough at CASP14 - Next exact anniversary in 12 days. (`/milestones/`)
-- 18 Nov 2026, 08:58 UTC: Moonshot AI founded - Still marked tracking until stronger chronology evidence is sourced. (`/milestones/`)
+- 20 Jan 2027, 12:00 UTC: DeepSeek-R1 released - Upcoming anniversary. (`/milestones/`)
 
 ## Regional availability
 
 - Cadence: Manual review with official-source refresh
 - Automation: Mixed
-- Last refreshed: 09 Apr 2026, 20:49 UTC
+- Last refreshed: 05 Dec 2026, 23:57 UTC
 - Category route: `/availability/`
-- Note: This lane is intentionally official-first and cautious. Unknown availability should stay unknown until the provider documents it.
+- Note: Check the linked provider documentation for current country and platform availability.
 
 ### Source Types
 
@@ -52,17 +51,17 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 ### Last Visible Updates
 
-- 09 Apr 2026, 20:49 UTC: Sora app and Sora 2 - Model-specific rule for 2 tracked models on Web + App. (`/availability/`)
-- 09 Apr 2026, 20:47 UTC: Claude supported locations - Provider baseline rule for 20 tracked models on Web + App. (`/availability/`)
-- 09 Apr 2026, 20:41 UTC: Google AI Studio and Gemini API - Provider baseline rule for 20 tracked models on API + Web. (`/availability/`)
+- 05 Dec 2026, 23:57 UTC: Sora app and Sora 2 - Model-specific rule for 2 tracked models on Web + App + API. (`/availability/`)
+- 09 Apr 2026, 20:47 UTC: Claude supported locations - Provider baseline rule for 25 tracked models on Web + App. (`/availability/`)
+- 09 Apr 2026, 20:41 UTC: Google AI Studio and Gemini API - Provider baseline rule for 24 tracked models on API + Web. (`/availability/`)
 
 ## Models and releases
 
 - Cadence: Hourly automated refresh
 - Automation: Mixed
-- Last refreshed: 18 Nov 2026, 08:58 UTC
+- Last refreshed: 19 Nov 2026, 12:00 UTC
 - Category route: `/new/`
-- Note: Social posts are a trigger, not the source of truth. We should verify launches against official docs before the public data layer changes.
+
 
 ### Source Types
 
@@ -72,73 +71,71 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 ### Last Visible Updates
 
-- 09 Nov 2026, 12:00 UTC: Muse Ember - Meta release desk entry is needs research with 0 related stories and 0 benchmark signals attached. (`/new/`)
-- 05 Nov 2026, 12:00 UTC: Gemini Omni 1.2 Flash - Google release desk entry is ready for editor with 4 related stories and 0 benchmark signals attached. (`/new/`)
-- 12 Oct 2026, 12:00 UTC: Muse Wonder - Meta release desk entry is needs research with 0 related stories and 0 benchmark signals attached. (`/new/`)
+- 19 Nov 2026, 12:00 UTC: Ideogram 4.6 - Ideogram is in the current tracked model set. (`/models/ideogram-4.6/`)
+- 09 Nov 2026, 12:00 UTC: Seedream 5.5 - ByteDance is in the current tracked model set. (`/models/seedream-5.5/`)
+- 05 Nov 2026, 12:00 UTC: Gemini Omni 1.2 Flash - Google is in the current tracked model set. (`/models/gemini-omni-1.2-flash/`)
 
 ## Benchmarks and evals
 
 - Cadence: Hourly collection attempts; measurement dates vary
 - Automation: Automated
-- Last refreshed: 05 Feb 2026, 00:00 UTC
+- Last refreshed: 27 Dec 2026, 00:05 UTC
 - Category route: `/benchmarks/`
-- Note: Raw evidence gaps remain quarantined. Collection health and source verification require separate evidence.
+
 
 ### Source Types
 
-- Artificial Analysis and other benchmark owners
-- LMSYS / arena-style public benchmark sources
+- Epoch AI’s dated benchmark runs
+- DuelLab GameBench 2’s ranked match results
+- Ship Sense’s dated product-judgement scores
 - Research repositories and public eval feeds where intended for reuse
 
 ### Last Visible Updates
 
-- 05 Feb 2026, 00:00 UTC: Latest evidence-backed benchmark measurement - Measurement date from an exact public evidence row; not a scrape or recompute timestamp. (`/benchmarks/`)
+- 27 Dec 2026, 00:05 UTC: Latest dated benchmark result - The date the result was measured. (`/benchmarks/`)
 
 ## Pricing and value
 
 - Cadence: Hourly automated refresh
 - Automation: Automated
-- Last refreshed: 18 Nov 2026, 08:58 UTC
+- Last refreshed: 29 Dec 2026, 08:18 UTC
 - Category route: `/compare/llm/`
 
 
 ### Source Types
 
-- Official provider pricing pages
+- Official provider pricing pages (hand-checked into the model catalogue, not fetched)
 - Provider APIs and model catalogs where pricing is exposed
 - OpenRouter price index for discovery and cross-checking
 
 ### Last Visible Updates
 
-- 18 Nov 2026, 08:58 UTC: Official provider pricing cross-check - Validated tracked price rows against official pricing pages. (`/compare/llm/`)
-- 18 Nov 2026, 08:58 UTC: OpenRouter pricing refresh - Pulled live routed endpoint pricing and model discovery data. (`/compare/llm/`)
-- 18 Nov 2026, 08:58 UTC: Pricing validator pass - Ran the secondary sanity-check layer over live pricing snapshots. (`/pricing-trends/`)
+- 29 Dec 2026, 08:18 UTC: OpenRouter pricing refresh - Pulled live routed endpoint pricing and model discovery data. (`/compare/llm/`)
 
 ## News and release watch
 
-- Cadence: Hourly automated refresh plus manual newsroom watch
+- Cadence: After each central news export
 - Automation: Mixed
-- Last refreshed: 18 Nov 2026, 12:00 UTC
+- Last refreshed: 28 Dec 2026, 22:30 UTC
 - Category route: `/news/`
-- Note: X / Twitter should stay manual-review only or official API only. It can tell us when to look, but it should not be an unauthorised automated source.
+
 
 ### Source Types
 
 - Official blogs, newsroom pages, and public AI-focused feeds
-- Shared website news pipeline routing rules
 - Manual social monitoring where terms permit or official API access exists
 
 ### Last Visible Updates
 
-- 18 Nov 2026, 01:44 UTC: Nvidia’s startup stakes ballooned to $65B, but Huang’s exit puts future deals in doubt - TechCrunch (industry) ([source](https://techcrunch.com/2026/11/17/nvidias-startup-stakes-ballooned-to-65b-but-huangs-exit-puts-future-deals-in-doubt/))
-- 18 Nov 2026, 00:16 UTC: Nvidia promises that revenue will keep soaring — for now - TechCrunch (industry) ([source](https://techcrunch.com/2026/11/17/nvidia-promises-that-revenue-will-keep-soaring-for-now/))
-- 17 Nov 2026, 23:41 UTC: Satya Nadella says he’s AGI-pilled now - The Verge (industry) ([source](https://www.theverge.com/tech/1036111/satya-nadella-says-hes-agi-pilled-now))
+- 28 Dec 2026, 22:30 UTC: AI’s gift to workers in 2027 could be more security holes to patch - TechCrunch AI (Tools) ([source](https://techcrunch.com/2026/12/28/ais-gift-to-workers-in-2027-could-be-more-security-holes-to-patch/))
+- 28 Dec 2026, 21:27 UTC: Can a word-guessing game keep AI under control? - TechCrunch AI (Tools) ([source](https://techcrunch.com/2026/12/28/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/))
+- 28 Dec 2026, 20:33 UTC: When OpenAI ships your roadmap: 5 lessons for AI founders in 2027 - TechCrunch AI (Tools) ([source](https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027/))
 
 ## Provider status
 
 - Cadence: Hourly automated refresh
 - Automation: Automated
-- Last refreshed: 18 Nov 2026, 08:58 UTC
+- Last refreshed: 29 Dec 2026, 08:18 UTC
 - Category route: `/status/`
 
 
@@ -149,26 +146,24 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 ### Last Visible Updates
 
-- 18 Nov 2026, 08:58 UTC: Fireworks AI - Partial outage ([source](https://status.fireworks.ai))
-- 18 Nov 2026, 08:58 UTC: Anthropic - Partially Degraded Service ([source](https://status.claude.com))
-- 18 Nov 2026, 08:58 UTC: OpenAI - Partial System Degradation ([source](https://status.openai.com))
+- 29 Dec 2026, 08:18 UTC: Fireworks AI - Partial outage ([source](https://status.fireworks.ai))
+- 29 Dec 2026, 08:18 UTC: Anthropic - All Systems Operational ([source](https://status.claude.com))
+- 29 Dec 2026, 08:18 UTC: Cohere - All systems operational ([source](https://status.cohere.io))
 
 ## Guides and learning
 
 - Cadence: Manual editorial review
 - Automation: Manual
-- Last refreshed: 18 Nov 2026, 08:57 UTC
+- Last refreshed: Not yet tracked
 - Category route: `/guides/`
-- Note: This is the least automated part of the site today, so users should expect an editorial review rhythm rather than a live ticker.
+
 
 ### Source Types
 
-- Internal guide pages and academy content
-- Official provider docs used during refreshes
-- Release-desk drafts queued for editor review
+- Official provider documentation
+- Public research and educational references
 
 ### Last Visible Updates
 
-- 18 Nov 2026, 08:57 UTC: Ai For Research - Guide or learning page updated in the repository. (`/guides/ai-for-research/`)
-- 18 Nov 2026, 08:57 UTC: Ai For Writing - Guide or learning page updated in the repository. (`/guides/ai-for-writing/`)
-- 18 Nov 2026, 08:57 UTC: Choosing An Ai Model - Guide or learning page updated in the repository. (`/guides/choosing-an-ai-model/`)
+- Watch: AI Academy - Start with the foundations. (`/academy/`)
+- Watch: Glossary - Look up AI terms. (`/glossary/`)

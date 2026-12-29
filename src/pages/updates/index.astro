@@ -39,29 +39,11 @@ const statusMeta = {
 } as const;
 
 function formatDateTime(value: string | null): string {
-  if (!value) return 'Not yet tracked';
-  return new Date(value).toLocaleString('en-GB', {
-    day: '2-digit',
-    month: 'short',
-    year: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-    hour12: false,
-  });
-}
-
-function formatRelative(value: string | null): string {
-  if (!value) return 'Manual / on demand';
-
-  const deltaMs = Date.now() - Date.parse(value);
-  const minutes = Math.max(1, Math.round(deltaMs / (1000 * 60)));
-  if (minutes < 60) return `${minutes} min ago`;
-
-  const hours = Math.round(minutes / 60);
-  if (hours < 48) return `${hours} hr ago`;
-
-  const days = Math.round(hours / 24);
-  return `${days} day${days === 1 ? '' : 's'} ago`;
+  if (!value) return 'No recorded refresh';
+  const date = new Date(value);
+  const options: Intl.DateTimeFormatOptions = { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'Europe/London' };
+  if (/^\d{4}-\d{2}-\d{2}$/.test(value)) return date.toLocaleDateString('en-GB', options);
+  return date.toLocaleString('en-GB', { ...options, hour: '2-digit', minute: '2-digit', hour12: false }) + ' UK';
 }
 
 function isExternal(href: string | null): boolean {
@@ -84,7 +66,7 @@ function isExternal(href: string | null): boolean {
       <div class="activity-hero">
         <div class="max-w-4xl">
           <p class="activity-kicker">Updates and Freshness</p>
-          <h1 class="activity-title">What we track, how often we check it, and where the next gaps still are.</h1>
+          <h1 class="activity-title">Updates and freshness</h1>
           <p class="activity-intro">
             This is the public operations board for the hub. It shows the current data categories, their refresh cadence,
             the types of sources we rely on, and the last few changes visible in each lane. Freshness matters, but official
@@ -114,29 +96,25 @@ function isExternal(href: string | null): boolean {
 
       <div class="grid gap-4 xl:grid-cols-[minmax(0,1.6fr)_minmax(18rem,0.8fr)] mt-6">
         <div class="rounded-[1.6rem] border border-(--color-border) bg-(--color-bg-card) p-5">
-          <p class="hub-home-mini-label">Current operating model</p>
+          <p class="hub-home-mini-label">Sources</p>
           <p class="hub-home-feed-copy mt-3">
-            The hub now refreshes core data throughout the day, but not every category should be treated the same.
-            Prices, status pages, and structured benchmark feeds are strong candidates for hourly automation. Social signals
-            and editorial reactions should trigger review work, not silently overwrite the canonical data layer.
+            Each category below shows the dates available from its sources. Use the category links to find the underlying records.
           </p>
           <div class="hub-home-chip-row mt-4">
             <a href={`${base}changelog/`} class="hub-home-chip">Activity log</a>
-            <a href={`${base}news/pipeline/`} class="hub-home-chip">News pipeline</a>
             <a href={`${base}collection-policy/`} class="hub-home-chip">Collection policy</a>
             <a href={`${base}references/`} class="hub-home-chip">References</a>
           </div>
         </div>
 
         <div class="rounded-[1.6rem] border border-(--color-border-accent) bg-(--color-accent-glow) p-5">
-          <p class="hub-home-mini-label text-(--color-accent)">Manual social watch</p>
-          <h2 class="hub-home-side-title mt-2">Social can tell us when to look, not what is true.</h2>
+          <p class="hub-home-mini-label text-(--color-accent)">Publication dates</p>
+          <h2 class="hub-home-side-title mt-2">When the source was last dated</h2>
           <p class="hub-home-feed-copy mt-3">
-            X / Twitter is useful for launch timing and first impressions, but it should stay manual-review only or official API only.
-            The automated layer should still rely on official docs, pricing pages, changelogs, and status endpoints.
+            We use the date the source was published, measured or checked, depending on the record.
           </p>
           <p class="hub-home-brief-meta mt-4">
-            <span>Latest refresh</span>
+            <span>Most recent source date</span>
             <span>{formatDateTime(summary.latestRefresh)}</span>
           </p>
         </div>
@@ -160,9 +138,8 @@ function isExternal(href: string | null): boolean {
               <div class="min-w-[13rem] rounded-[1.2rem] border border-(--color-border) bg-(--color-bg-tertiary) px-4 py-3">
                 <p class="text-[11px] uppercase tracking-[0.18em] text-(--color-text-muted)">Cadence</p>
                 <p class="mt-2 text-sm font-semibold text-(--color-text-primary)">{category.cadence}</p>
-                <p class="mt-3 text-[11px] uppercase tracking-[0.18em] text-(--color-text-muted)">Last refreshed</p>
+                <p class="mt-3 text-[11px] uppercase tracking-[0.18em] text-(--color-text-muted)">Latest source date</p>
                 <p class="mt-2 text-sm font-semibold text-(--color-text-primary)">{formatDateTime(category.lastRefreshed)}</p>
-                <p class="mt-1 text-xs text-(--color-text-muted)">{formatRelative(category.lastRefreshed)}</p>
               </div>
             </div>
 
@@ -184,7 +161,7 @@ function isExternal(href: string | null): boolean {
 
               <div class="rounded-[1.25rem] border border-(--color-border) bg-(--color-bg-tertiary) p-4">
                 <div class="flex items-center justify-between gap-3">
-                  <p class="text-[11px] uppercase tracking-[0.18em] text-(--color-text-muted)">Last 3 visible updates</p>
+                  <p class="text-[11px] uppercase tracking-[0.18em] text-(--color-text-muted)">Highlights</p>
                   <a href={category.href} class="text-xs font-medium text-(--color-accent) hover:text-(--color-accent-hover)">
                     Open category
                   </a>
@@ -199,15 +176,15 @@ function isExternal(href: string | null): boolean {
                       rel={isExternal(highlight.href) ? 'noopener noreferrer' : undefined}
                     >
                       <div class="hub-home-activity-topline">
-                        <span class="hub-home-category is-data">{highlight.date ? formatRelative(highlight.date) : 'Watch'}</span>
-                        {highlight.date && <time class="hub-home-activity-date">{formatDateTime(highlight.date)}</time>}
+                        <span class="hub-home-category is-data">{highlight.detail === 'Upcoming anniversary.' ? 'Upcoming' : highlight.date ? 'Update' : 'Reference'}</span>
+                        {highlight.date && <time class="hub-home-activity-date" datetime={highlight.date}>{formatDateTime(highlight.date)}</time>}
                       </div>
                       <h3 class="hub-home-feed-title">{highlight.title}</h3>
                       <p class="hub-home-feed-copy">{highlight.detail}</p>
                     </a>
                   )) : (
                     <div class="rounded-[1.2rem] border border-dashed border-(--color-border-hover) px-4 py-5 text-sm text-(--color-text-secondary)">
-                      No recent updates are tracked for this category yet.
+                      See the linked category and sources for the latest information.
                     </div>
                   )}
                 </div>

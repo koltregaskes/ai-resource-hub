@@ -1,11 +1,18 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { modelReleaseDesk } from '../../data/model-release-desk.generated';
+import ModelPriceCitation from '../../components/ModelPriceCitation';
 import { getFrontierNow, getMetaLeaderboard } from '../../data/hub-dashboard';
 import { getReliabilityFloorOverview } from '../../data/reliability-floor';
 
 const rawBase = import.meta.env.BASE_URL;
 const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
+
+function hasPaidPricing<T extends { inputPrice: number | null; outputPrice: number | null }>(
+  model: T, requirePaidOutput = true,
+): model is T & { inputPrice: number; outputPrice: number } {
+  return model.inputPrice !== null && model.inputPrice > 0 && model.outputPrice !== null
+    && (!requirePaidOutput || model.outputPrice > 0);
+}
 
 const frontierNow = getFrontierNow(18);
 const rankedModels = getMetaLeaderboard(250);
@@ -17,19 +24,15 @@ const reliabilityRows = [
 ].slice(0, 24);
 const topMeta = rankedModels.slice(0, 24);
 const topValue = [...rankedModels]
-  .filter((model) => model.inputPrice > 0 && model.outputPrice > 0)
+  .filter((model) => hasPaidPricing(model))
   .sort((a, b) => b.valueScore - a.valueScore)
   .slice(0, 24);
 const topCheapest = [...rankedModels]
-  .filter((model) => model.inputPrice > 0)
+  .filter((model): model is typeof model & { inputPrice: number; outputPrice: number } => hasPaidPricing(model, false))
   .sort((a, b) => a.inputPrice - b.inputPrice || a.outputPrice - b.outputPrice)
   .slice(0, 24);
 const providerOptions = Array.from(new Set(rankedModels.map((model) => model.provider))).sort((a, b) => a.localeCompare(b));
 const useCaseOptions = Array.from(new Set(rankedModels.map((model) => model.bestFor))).sort((a, b) => a.localeCompare(b));
-const latestTrackedRelease = modelReleaseDesk.releases.find((release) => release.draftStatus === 'ready_for_editor')
-  ?? modelReleaseDesk.releases.find((release) => release.priority === 'high')
-  ?? modelReleaseDesk.releases[0]
-  ?? null;
 
 function formatCoverage(ratio: number): string {
   return `${Math.round(ratio * 100)}%`;
@@ -40,7 +43,8 @@ function formatContextWindow(tokens: number): string {
   return `${Math.round(tokens / 1_000)}K`;
 }
 
-function formatPricePair(inputPrice: number, outputPrice: number, openSource: boolean): string {
+function formatPricePair(inputPrice: number | null, outputPrice: number | null, openSource: boolean): string {
+  if (inputPrice === null || outputPrice === null) return 'Unverified';
   if (inputPrice === 0 && outputPrice === 0) return openSource ? 'Open / free' : 'Included';
   return `$${inputPrice.toFixed(2)} / $${outputPrice.toFixed(2)}`;
 }
@@ -70,19 +74,12 @@ function formatReleaseDate(value: string | null): string {
       <p class="text-[11px] font-semibold uppercase tracking-[0.28em] text-(--color-text-muted)">Ranking desk</p>
       <h1 class="mt-2 text-3xl sm:text-4xl font-extrabold text-(--color-text-primary)">AI Leaderboard Desk</h1>
       <p class="text-(--color-text-secondary) max-w-3xl mt-3 leading-7">
-        This page separates three different questions. <strong>Frontier now</strong> answers what is current.
-        <strong>Reliability Floor</strong> asks whether everyday basics are covered. <strong>Evaluated composite</strong>
-        ranks models inside the benchmark-backed scored set.
+        This page separates three different questions. <strong>Frontier now</strong> answers what is current. <strong>Reliability Floor</strong> asks whether everyday basics are covered. <strong>Evaluated composite</strong> ranks models with enough recent benchmark evidence.
       </p>
 
-      {latestTrackedRelease ? (
-        <div class="mt-5 rounded-2xl border border-(--color-border-accent) bg-(--color-accent-glow) p-5">
-          <p class="text-[11px] font-semibold uppercase tracking-[0.24em] text-(--color-accent)">Important</p>
-          <p class="mt-2 max-w-4xl text-sm leading-6 text-(--color-text-secondary)">
-            The old “composite leaderboard” confusion came from treating one scored table as the answer to everything. The frontier lane keeps newer launches visible immediately, while the evaluated composite only ranks models once there is enough public evidence to score them with some confidence.
-          </p>
-        </div>
-      ) : null}
+      <p class="mt-4 max-w-3xl text-sm text-(--color-text-secondary)">
+        Use the evaluated composite to compare model performance across recent benchmarks.
+      </p>
     </div>
 
     <div class="flex flex-wrap gap-2 mb-6 border-b border-(--color-border) pb-2">
@@ -124,7 +121,7 @@ function formatReleaseDate(value: string | null): string {
                     <span class="font-medium">{model.name}</span>
                   </a>
                   <span class="text-[10px] text-(--color-text-muted)">
-                    {model.provider} / {formatContextWindow(model.contextWindow)} context
+                    {model.provider}{model.contextWindow > 0 && ` / ${formatContextWindow(model.contextWindow)} context`}
                   </span>
                 </td>
                 <td class="py-3 px-4">
@@ -145,6 +142,7 @@ function formatReleaseDate(value: string | null): string {
                 </td>
                 <td class="py-3 px-4 text-right font-mono text-xs text-(--color-text-secondary)">
                   {formatPricePair(model.inputPrice, model.outputPrice, model.openSource)}
+                  <ModelPriceCitation citation={model.tokenPriceCitation} />
                 </td>
               </tr>
             ))}
@@ -220,6 +218,7 @@ function formatReleaseDate(value: string | null): string {
     </div>
 
     <div class="leaderboard-panel hidden" id="panel-meta">
+      {topMeta.length === 0 ? <p class="py-4 text-sm text-(--color-text-secondary)">No models have enough verified benchmark measurements from the last 60 days.</p> : (
       <div class="rounded-xl border border-(--color-border) bg-(--color-bg-card) overflow-x-auto">
         <table class="w-full text-sm">
           <thead>
@@ -246,29 +245,38 @@ function formatReleaseDate(value: string | null): string {
                     <span class="font-medium">{model.name}</span>
                   </a>
                   <span class="text-[10px] text-(--color-text-muted)">
-                    {model.provider} / {model.bestFor} / {formatContextWindow(model.contextWindow)} context
+                    {model.provider} / {model.bestFor}{model.contextWindow > 0 && ` / ${formatContextWindow(model.contextWindow)} context`}
+                    {model.latestMeasurementAt && <> · Latest measurement <time datetime={model.latestMeasurementAt}>{formatReleaseDate(model.latestMeasurementAt)}</time></>}
                   </span>
+                  <p class="mt-1 text-xs text-(--color-text-muted) sm:hidden">
+                    Bench {model.benchmarkScore.toFixed(1)} · {model.benchmarkCount} of {model.availableBenchmarkCount} benchmarks
+                  </p>
                 </td>
                 <td class="py-3 px-4 text-right">
                   <span class="font-mono font-medium text-(--color-accent)">{model.metaScore.toFixed(1)}</span>
                 </td>
                 <td class="py-3 px-4 text-right hidden sm:table-cell">
-                  <span class="text-xs text-(--color-text-muted)">{model.benchmarkScore.toFixed(1)} / {model.benchmarkCount}</span>
+                  <span class="block font-mono text-xs text-(--color-text-primary)">{model.benchmarkScore.toFixed(1)}</span>
+                  <span class="block text-xs text-(--color-text-muted) whitespace-nowrap">{model.benchmarkCount} of {model.availableBenchmarkCount} benchmarks</span>
                 </td>
                 <td class="py-3 px-4 text-right hidden md:table-cell">
                   <span class="text-xs text-(--color-text-muted)">{formatCoverage(model.coverageRatio)}</span>
                 </td>
                 <td class="py-3 px-4 text-right font-mono text-xs text-(--color-text-secondary)">
                   {formatPricePair(model.inputPrice, model.outputPrice, model.openSource)}
+                  <ModelPriceCitation citation={model.tokenPriceCitation} />
                 </td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
+      )}
     </div>
 
     <div class="leaderboard-panel hidden" id="panel-value">
+      {topValue.length === 0 ? <p class="py-4 text-sm text-(--color-text-secondary)">No models have both current composite evidence and comparable pricing.</p> : (
+
       <div class="rounded-xl border border-(--color-border) bg-(--color-bg-card) overflow-x-auto">
         <table class="w-full text-sm">
           <thead>
@@ -303,15 +311,19 @@ function formatReleaseDate(value: string | null): string {
                 </td>
                 <td class="py-3 px-4 text-right font-mono text-xs text-(--color-text-secondary)">
                   ${model.inputPrice.toFixed(2)} / ${model.outputPrice.toFixed(2)}
+                  <ModelPriceCitation citation={model.tokenPriceCitation} />
                 </td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
+      )}
     </div>
 
     <div class="leaderboard-panel hidden" id="panel-cheapest">
+      {topCheapest.length === 0 ? <p class="py-4 text-sm text-(--color-text-secondary)">No models have both current composite evidence and comparable pricing.</p> : (
+
       <div class="rounded-xl border border-(--color-border) bg-(--color-bg-card) overflow-x-auto">
         <table class="w-full text-sm">
           <thead>
@@ -343,6 +355,7 @@ function formatReleaseDate(value: string | null): string {
                 </td>
                 <td class="py-3 px-4 text-right font-mono text-sm text-(--color-text-secondary)">
                   ${model.outputPrice.toFixed(3)}
+                  <ModelPriceCitation citation={model.tokenPriceCitation} />
                 </td>
                 <td class="py-3 px-4 text-right hidden sm:table-cell">
                   <span class="font-mono text-xs text-(--color-text-muted)">{model.metaScore.toFixed(1)}</span>
@@ -352,12 +365,13 @@ function formatReleaseDate(value: string | null): string {
           </tbody>
         </table>
       </div>
+      )}
     </div>
 
     <p class="mt-6 text-sm text-(--color-text-secondary) max-w-3xl">
-      Evaluated composite uses only current, row-level source-backed benchmark results. Models need at least two
-      distinct rankable benchmarks; coverage and evidence-count penalties reduce thin composites. The value tab
-      divides that benchmark composite by current blended token price. The untraceable legacy quality layer is excluded.
+      The evaluated composite requires source-backed measurements on at least two distinct benchmarks from the last 60 days.
+      Coverage is the share of benchmark weight a model covers among benchmarks with at least one eligible language-model score
+      in that window. Coverage and the number of results affect the composite. Best value uses the benchmark score and current blended token price.
     </p>
 
     <div class="mt-10 rounded-2xl border border-(--color-border) bg-(--color-bg-card) p-5 sm:p-6">
@@ -447,7 +461,7 @@ function formatReleaseDate(value: string | null): string {
                     <span class="font-medium">{model.name}</span>
                   </a>
                   <p class="text-[10px] text-(--color-text-muted) mt-1">
-                    {model.provider} / {formatContextWindow(model.contextWindow)} context
+                    {model.provider}{model.contextWindow > 0 && ` / ${formatContextWindow(model.contextWindow)} context`}
                   </p>
                 </td>
                 <td class="py-3 px-3 text-right">
@@ -468,6 +482,7 @@ function formatReleaseDate(value: string | null): string {
                 </td>
                 <td class="py-3 px-3 text-right font-mono text-xs text-(--color-text-secondary)">
                   {formatPricePair(model.inputPrice, model.outputPrice, model.openSource)}
+                  <ModelPriceCitation citation={model.tokenPriceCitation} />
                 </td>
               </tr>
             ))}

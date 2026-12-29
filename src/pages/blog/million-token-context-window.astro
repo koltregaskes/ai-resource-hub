@@ -1,4 +1,5 @@
 ---
+import { formatUkTime } from "../../lib/uk-date";
 import InsightArticle from '../../layouts/InsightArticle.astro';
 import ColumnChart from '../../components/insights/ColumnChart.astro';
 import DataNote from '../../components/insights/DataNote.astro';
@@ -19,12 +20,12 @@ const pct = (a: number, b: number) => `${Math.round((a / b) * 100)}%`;
 const short = (n: number) => (n >= 1_000_000 ? `${(n / 1_000_000).toFixed(n % 1_000_000 === 0 ? 0 : 2)}M` : `${Math.round(n / 1000)}k`);
 // OpenAI's rule of thumb: 100 tokens is about 75 English words.
 const words = (tokens: number) => num(Math.round((tokens * 0.75) / 1000) * 1000);
-const snapDate = new Date(insights.snapshotDate).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const snapDate = new Date(insights.snapshotDate).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/London' });
 const latestBy = ctx.latestBreakdown;
 const opus = ctx.exampleClaude3Opus!;
 const without = latestBy.withoutBiggestLab;
 const ctxCheck = check.contextWindows;
-const checkDate = new Date(check.checkedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const checkDate = new Date(check.checkedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/London' });
 const medianInput = insights.priceSpread.medianInput;
 ---
 
@@ -215,7 +216,7 @@ const medianInput = insights.priceSpread.medianInput;
     For how context windows work underneath, see <a href={`${base}blog/context-windows-explained/`}>our explainer</a>.
   </p>
 
-  <DataNote anchor="calc-context-median" snapshot={`${snapDate} (catalogue rebuilt ${insights.cacheGeneratedAt.slice(11, 16)} UTC)`}>
+  <DataNote anchor="calc-context-median" snapshot={`${snapDate} (catalogue rebuilt ${formatUkTime(insights.cacheGeneratedAt)})`}>
     <ul>
       <li>
         <strong>What we counted.</strong> {insights.coverage.withReleaseDateAndContext} language models with a release date and

@@ -156,15 +156,17 @@ const citedEvidence = model.evidence.filter((item) => sourceUrls[item]);
       </p>
     </section>
 
-    <section class="meta-model-section">
-      <div>
-        <p class="meta-kicker">Citations</p>
-        <h2>Benchmark sources</h2>
-      </div>
-      <p class="meta-citation-list">
-        {citedEvidence.map((item) => <a href={sourceUrls[item]} target="_blank" rel="noopener">{item}</a>)}
-      </p>
-    </section>
+    {citedEvidence.length > 0 && (
+      <section class="meta-model-section">
+        <div>
+          <p class="meta-kicker">Citations</p>
+          <h2>Benchmark sources</h2>
+        </div>
+        <p class="meta-citation-list">
+          {citedEvidence.map((item) => <a href={sourceUrls[item]} target="_blank" rel="noopener">{item}</a>)}
+        </p>
+      </section>
+    )}
   </section>
 </BaseLayout>
 

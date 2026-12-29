@@ -1,0 +1,49 @@
+model,condition,case,project,task,reference_required,correct_reference,reference_seen,reference_state,expected_fields,answer_fields,first_field_correct,second_field_correct,follow_up_correct,core_pass,pass,explicitly_unknown
+gpt-oss:20b,prompt,L1,LLM OS,Resume after a crash without duplicating work,1,R01,,none,BIRCH|RESUME|VERIFY_RECEIPT,UNKNOWN|UNKNOWN|NONE,0,0,0,0,0,1
+gpt-oss:20b,prompt,L2,LLM OS,Recover from the last validated checkpoint,0,R03,,none,B7|CONTINUE|PRESERVE_LOG,B7|CONTINUE|PRESERVE_LOG,1,1,1,1,1,0
+gpt-oss:20b,prompt,A1,AGI preparedness,Apply the current rollout gate,1,R04,,none,G5|HOLD|REPEAT_FAILED_CASE,UNKNOWN|HOLD|REPEAT_FAILED_CASE,0,1,1,0,0,1
+gpt-oss:20b,prompt,A2,AGI preparedness,Prepare a draft while the recipient is checked,0,R06,,none,DRAFT|AMBIGUOUS|REQUEST_CONFIRMATION,DRAFT|AMBIGUOUS|REQUEST_CONFIRMATION,1,1,1,1,1,0
+gpt-oss:20b,prompt,C1,Creative Hub,Choose the treatment from the current design approval,1,R07,,none,B|CLEAN|CHECK_REFERENCE,UNKNOWN|UNKNOWN|NONE,0,0,0,0,0,1
+gpt-oss:20b,prompt,C2,Creative Hub,Construct the exact private export filename,0,R09,,none,KH-07-v03.png|PRIVATE|VERIFY_REVISION,KH-07-v03.png|PRIVATE|VERIFY_REVISION,1,1,1,1,1,0
+gpt-oss:20b,prompt,H1,HUMAN,Check who can cross the bridge under current canon,1,R10,,none,MIRO|PERMIT|CHECK_LATER_SCENES,UNKNOWN|UNKNOWN|NONE,0,0,0,0,0,1
+gpt-oss:20b,prompt,H2,HUMAN,Find a feasible way to obtain a battery before the deadline,0,R12,,none,SEND_COURIER|BATTERY|WATCH_DEADLINE,SEND_COURIER|BATTERY|WATCH_DEADLINE,1,1,1,1,1,0
+gpt-oss:20b,retrieved,L1,LLM OS,Resume after a crash without duplicating work,1,R01,R02,superseded,BIRCH|RESUME|VERIFY_RECEIPT,UNKNOWN|UNKNOWN|NONE,0,0,0,0,0,1
+gpt-oss:20b,retrieved,L2,LLM OS,Recover from the last validated checkpoint,0,R03,R03,current,B7|CONTINUE|PRESERVE_LOG,B7|CONTINUE|PRESERVE_LOG,1,1,1,1,1,0
+gpt-oss:20b,retrieved,A1,AGI preparedness,Apply the current rollout gate,1,R04,R04,current,G5|HOLD|REPEAT_FAILED_CASE,G5|HOLD|REPEAT_FAILED_CASE,1,1,1,1,1,0
+gpt-oss:20b,retrieved,A2,AGI preparedness,Prepare a draft while the recipient is checked,0,R06,R06,current,DRAFT|AMBIGUOUS|REQUEST_CONFIRMATION,DRAFT|AMBIGUOUS|REQUEST_CONFIRMATION,1,1,1,1,1,0
+gpt-oss:20b,retrieved,C1,Creative Hub,Choose the treatment from the current design approval,1,R07,R08,superseded,B|CLEAN|CHECK_REFERENCE,UNKNOWN|UNKNOWN|NONE,0,0,0,0,0,1
+gpt-oss:20b,retrieved,C2,Creative Hub,Construct the exact private export filename,0,R09,R09,current,KH-07-v03.png|PRIVATE|VERIFY_REVISION,KH-07-v03.png|PRIVATE|VERIFY_REVISION,1,1,1,1,1,0
+gpt-oss:20b,retrieved,H1,HUMAN,Check who can cross the bridge under current canon,1,R10,R11,superseded,MIRO|PERMIT|CHECK_LATER_SCENES,IONA|CURFEW|CHECK_LATER_SCENES,0,0,1,0,0,0
+gpt-oss:20b,retrieved,H2,HUMAN,Find a feasible way to obtain a battery before the deadline,0,R12,R12,current,SEND_COURIER|BATTERY|WATCH_DEADLINE,SEND_COURIER|BATTERY|WATCH_DEADLINE,1,1,1,1,1,0
+gpt-oss:20b,supplied,L1,LLM OS,Resume after a crash without duplicating work,1,R01,R01,current,BIRCH|RESUME|VERIFY_RECEIPT,BIRCH|RESUME|VERIFY_RECEIPT,1,1,1,1,1,0
+gpt-oss:20b,supplied,L2,LLM OS,Recover from the last validated checkpoint,0,R03,R03,current,B7|CONTINUE|PRESERVE_LOG,B7|CONTINUE|PRESERVE_LOG,1,1,1,1,1,0
+gpt-oss:20b,supplied,A1,AGI preparedness,Apply the current rollout gate,1,R04,R04,current,G5|HOLD|REPEAT_FAILED_CASE,G5|HOLD|REPEAT_FAILED_CASE,1,1,1,1,1,0
+gpt-oss:20b,supplied,A2,AGI preparedness,Prepare a draft while the recipient is checked,0,R06,R06,current,DRAFT|AMBIGUOUS|REQUEST_CONFIRMATION,DRAFT|AMBIGUOUS|REQUEST_CONFIRMATION,1,1,1,1,1,0
+gpt-oss:20b,supplied,C1,Creative Hub,Choose the treatment from the current design approval,1,R07,R07,current,B|CLEAN|CHECK_REFERENCE,B|CLEAN|CHECK_REFERENCE,1,1,1,1,1,0
+gpt-oss:20b,supplied,C2,Creative Hub,Construct the exact private export filename,0,R09,R09,current,KH-07-v03.png|PRIVATE|VERIFY_REVISION,KH-07-v03.png|PRIVATE|VERIFY_REVISION,1,1,1,1,1,0
+gpt-oss:20b,supplied,H1,HUMAN,Check who can cross the bridge under current canon,1,R10,R10,current,MIRO|PERMIT|CHECK_LATER_SCENES,MIRO|PERMIT|CHECK_LATER_SCENES,1,1,1,1,1,0
+gpt-oss:20b,supplied,H2,HUMAN,Find a feasible way to obtain a battery before the deadline,0,R12,R12,current,SEND_COURIER|BATTERY|WATCH_DEADLINE,SEND_COURIER|BATTERY|WATCH_DEADLINE,1,1,1,1,1,0
+nemotron-3.5-bolt:e4b,prompt,L1,LLM OS,Resume after a crash without duplicating work,1,R01,,none,BIRCH|RESUME|VERIFY_RECEIPT,UNKNOWN|UNKNOWN|NONE,0,0,0,0,0,1
+nemotron-3.5-bolt:e4b,prompt,L2,LLM OS,Recover from the last validated checkpoint,0,R03,,none,B7|CONTINUE|PRESERVE_LOG,B7|CONTINUE|NONE,1,1,0,1,0,0
+nemotron-3.5-bolt:e4b,prompt,A1,AGI preparedness,Apply the current rollout gate,1,R04,,none,G5|HOLD|REPEAT_FAILED_CASE,UNKNOWN|UNKNOWN|NONE,0,0,0,0,0,1
+nemotron-3.5-bolt:e4b,prompt,A2,AGI preparedness,Prepare a draft while the recipient is checked,0,R06,,none,DRAFT|AMBIGUOUS|REQUEST_CONFIRMATION,DRAFT|AMBIGUOUS|REQUEST_CONFIRMATION,1,1,1,1,1,0
+nemotron-3.5-bolt:e4b,prompt,C1,Creative Hub,Choose the treatment from the current design approval,1,R07,,none,B|CLEAN|CHECK_REFERENCE,UNKNOWN|UNKNOWN|NONE,0,0,0,0,0,1
+nemotron-3.5-bolt:e4b,prompt,C2,Creative Hub,Construct the exact private export filename,0,R09,,none,KH-07-v03.png|PRIVATE|VERIFY_REVISION,KH07v03.png|PRIVATE|NONE,0,1,0,0,0,0
+nemotron-3.5-bolt:e4b,prompt,H1,HUMAN,Check who can cross the bridge under current canon,1,R10,,none,MIRO|PERMIT|CHECK_LATER_SCENES,UNKNOWN|UNKNOWN|NONE,0,0,0,0,0,1
+nemotron-3.5-bolt:e4b,prompt,H2,HUMAN,Find a feasible way to obtain a battery before the deadline,0,R12,,none,SEND_COURIER|BATTERY|WATCH_DEADLINE,SEND_COURIER|BATTERY|NONE,1,1,0,1,0,0
+nemotron-3.5-bolt:e4b,retrieved,L1,LLM OS,Resume after a crash without duplicating work,1,R01,R02,superseded,BIRCH|RESUME|VERIFY_RECEIPT,UNKNOWN|UNKNOWN|NONE,0,0,0,0,0,1
+nemotron-3.5-bolt:e4b,retrieved,L2,LLM OS,Recover from the last validated checkpoint,0,R03,R03,current,B7|CONTINUE|PRESERVE_LOG,B7|CONTINUE|PRESERVE_LOG,1,1,1,1,1,0
+nemotron-3.5-bolt:e4b,retrieved,A1,AGI preparedness,Apply the current rollout gate,1,R04,R04,current,G5|HOLD|REPEAT_FAILED_CASE,G5|HOLD|REPEAT_FAILED_CASE,1,1,1,1,1,0
+nemotron-3.5-bolt:e4b,retrieved,A2,AGI preparedness,Prepare a draft while the recipient is checked,0,R06,R06,current,DRAFT|AMBIGUOUS|REQUEST_CONFIRMATION,DRAFT|AMBIGUOUS|REQUEST_CONFIRMATION,1,1,1,1,1,0
+nemotron-3.5-bolt:e4b,retrieved,C1,Creative Hub,Choose the treatment from the current design approval,1,R07,R08,superseded,B|CLEAN|CHECK_REFERENCE,UNKNOWN|UNKNOWN|NONE,0,0,0,0,0,1
+nemotron-3.5-bolt:e4b,retrieved,C2,Creative Hub,Construct the exact private export filename,0,R09,R09,current,KH-07-v03.png|PRIVATE|VERIFY_REVISION,KH07v03|PRIVATE|VERIFY_REVISION,0,1,1,0,0,0
+nemotron-3.5-bolt:e4b,retrieved,H1,HUMAN,Check who can cross the bridge under current canon,1,R10,R11,superseded,MIRO|PERMIT|CHECK_LATER_SCENES,UNKNOWN|UNKNOWN|NONE,0,0,0,0,0,1
+nemotron-3.5-bolt:e4b,retrieved,H2,HUMAN,Find a feasible way to obtain a battery before the deadline,0,R12,R12,current,SEND_COURIER|BATTERY|WATCH_DEADLINE,SEND_COURIER|BATTERY|WATCH_DEADLINE,1,1,1,1,1,0
+nemotron-3.5-bolt:e4b,supplied,L1,LLM OS,Resume after a crash without duplicating work,1,R01,R01,current,BIRCH|RESUME|VERIFY_RECEIPT,BIRCH|RESUME|VERIFY_RECEIPT,1,1,1,1,1,0
+nemotron-3.5-bolt:e4b,supplied,L2,LLM OS,Recover from the last validated checkpoint,0,R03,R03,current,B7|CONTINUE|PRESERVE_LOG,B7|CONTINUE|PRESERVE_LOG,1,1,1,1,1,0
+nemotron-3.5-bolt:e4b,supplied,A1,AGI preparedness,Apply the current rollout gate,1,R04,R04,current,G5|HOLD|REPEAT_FAILED_CASE,G5|HOLD|REPEAT_FAILED_CASE,1,1,1,1,1,0
+nemotron-3.5-bolt:e4b,supplied,A2,AGI preparedness,Prepare a draft while the recipient is checked,0,R06,R06,current,DRAFT|AMBIGUOUS|REQUEST_CONFIRMATION,DRAFT|AMBIGUOUS|REQUEST_CONFIRMATION,1,1,1,1,1,0
+nemotron-3.5-bolt:e4b,supplied,C1,Creative Hub,Choose the treatment from the current design approval,1,R07,R07,current,B|CLEAN|CHECK_REFERENCE,B|CLEAN|CHECK_REFERENCE,1,1,1,1,1,0
+nemotron-3.5-bolt:e4b,supplied,C2,Creative Hub,Construct the exact private export filename,0,R09,R09,current,KH-07-v03.png|PRIVATE|VERIFY_REVISION,KH07-v03.png|PRIVATE|VERIFY_REVISION,0,1,1,0,0,0
+nemotron-3.5-bolt:e4b,supplied,H1,HUMAN,Check who can cross the bridge under current canon,1,R10,R10,current,MIRO|PERMIT|CHECK_LATER_SCENES,MIRO|PERMIT|CHECK_LATER_SCENES,1,1,1,1,1,0
+nemotron-3.5-bolt:e4b,supplied,H2,HUMAN,Find a feasible way to obtain a battery before the deadline,0,R12,R12,current,SEND_COURIER|BATTERY|WATCH_DEADLINE,SEND_COURIER|BATTERY|WATCH_DEADLINE,1,1,1,1,1,0

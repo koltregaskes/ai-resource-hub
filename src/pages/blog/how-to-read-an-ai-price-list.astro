@@ -1,4 +1,5 @@
 ---
+import { formatUkTime } from "../../lib/uk-date";
 import InsightArticle from '../../layouts/InsightArticle.astro';
 import LogBarChart from '../../components/insights/LogBarChart.astro';
 import DataNote from '../../components/insights/DataNote.astro';
@@ -7,7 +8,7 @@ import insights from '../../data/insights/2026-11-14.json';
 const rawBase = import.meta.env.BASE_URL;
 const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
 
-const snapDate = new Date(insights.snapshotDate).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const snapDate = new Date(insights.snapshotDate).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/London' });
 const rows = insights.priceSpread.all;
 const pick = (name: string) => rows.find((m) => m.name === name)!;
 const money = (v: number) =>
@@ -204,7 +205,7 @@ const scenarios = [
     The <a href={`${base}calculator/`}>cost calculator</a> estimates a monthly cost from the token counts you enter, for the models it supports, and the <a href={`${base}guides/understanding-ai-pricing/`}>pricing guide</a> goes over the basics.
   </p>
 
-  <DataNote anchor="calc-price-spread" snapshot={`${snapDate} (catalogue rebuilt ${insights.cacheGeneratedAt.slice(11, 16)} UTC)`}>
+  <DataNote anchor="calc-price-spread" snapshot={`${snapDate} (catalogue rebuilt ${formatUkTime(insights.cacheGeneratedAt)})`}>
     <ul>
       <li>
         <strong>Prices.</strong> From our catalogue snapshot. Mistral Nemo and Claude Haiku 4.5 are priced from OpenRouter's

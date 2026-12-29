@@ -1,23 +1,26 @@
 import { useState, useMemo, useCallback, type ReactElement } from 'react';
-import type { LLMModel, SortField, SortDirection, SortConfig, ColumnDef } from '../types/models';
+import ModelPriceCitation from './ModelPriceCitation';
+import type { LLMComparisonModel, SortField, SortDirection, SortConfig, ColumnDef } from '../types/models';
 
 interface Props {
-  models: LLMModel[];
+  models: LLMComparisonModel[];
   baseUrl?: string;
 }
 
-function formatPrice(price: number): string {
+function formatPrice(price: number | null): string {
+  if (price === null) return 'Unverified';
+  if (price === 0) return 'Free';
   if (price < 0.01) return `<$0.01`;
   return `$${price.toFixed(2)}`;
 }
 
 function formatContext(tokens: number): string {
   if (tokens >= 1_000_000) return `${(tokens / 1_000_000).toFixed(1)}M`;
-  return `${Math.round(tokens / 1_000)}K`;
+  return tokens > 0 ? `${Math.round(tokens / 1_000)}K` : '—';
 }
 
 function formatSpeed(tps: number): string {
-  return `${tps} t/s`;
+  return tps > 0 ? `${tps} t/s` : '—';
 }
 
 /** Determine if a model is "new" (released within the last 60 days) */
@@ -29,13 +32,13 @@ function isNewModel(released: string): boolean {
 }
 
 /** Export filtered models to CSV */
-function exportCSV(models: LLMModel[]): void {
-  const headers = ['Name', 'Provider', 'Input $/1M', 'Output $/1M', 'Context', 'Max Output', 'Speed (t/s)', 'Quality', 'Value', 'Released', 'Open Source', 'Modality'];
+function exportCSV(models: LLMComparisonModel[]): void {
+  const headers = ['Name', 'Provider', 'Input $/1M', 'Output $/1M', 'Context', 'Max Output', 'Speed (t/s)', 'Quality', 'Value', 'Released', 'Open Source', 'Modality', 'Price tier', 'Price checked', 'Price freshness', 'Price source'];
   const rows = models.map((m) => [
     m.name,
     m.provider,
-    m.inputPrice.toFixed(2),
-    m.outputPrice.toFixed(2),
+    m.inputPrice?.toFixed(2) ?? '',
+    m.outputPrice?.toFixed(2) ?? '',
     m.contextWindow.toString(),
     m.maxOutput.toString(),
     m.speed.toString(),
@@ -44,6 +47,10 @@ function exportCSV(models: LLMModel[]): void {
     m.released,
     m.openSource ? 'Yes' : 'No',
     m.modality.join('; '),
+    m.tokenPriceCitation?.tier ?? '',
+    m.tokenPriceCitation?.checkedAt ?? '',
+    m.tokenPriceCitation ? (m.tokenPriceCitation.stale ? 'Stale' : 'Current') : '',
+    m.tokenPriceCitation?.sourceUrl ?? '',
   ]);
 
   const csv = [headers, ...rows].map((row) =>
@@ -80,7 +87,7 @@ const columns: ColumnDef[] = [
     field: 'inputPrice',
     label: 'Input /1M',
     shortLabel: 'In $/1M',
-    format: (v) => formatPrice(v as number),
+    format: (v) => formatPrice(v as number | null),
     align: 'right',
     defaultSort: 'asc',
   },
@@ -88,7 +95,7 @@ const columns: ColumnDef[] = [
     field: 'outputPrice',
     label: 'Output /1M',
     shortLabel: 'Out $/1M',
-    format: (v) => formatPrice(v as number),
+    format: (v) => formatPrice(v as number | null),
     align: 'right',
     defaultSort: 'asc',
   },
@@ -126,6 +133,9 @@ const columns: ColumnDef[] = [
   },
 ];
 
+const mobileFields = new Set<SortField>(['name', 'provider', 'inputPrice', 'outputPrice', 'contextWindow']);
+const mobileColumns = columns.filter((column) => mobileFields.has(column.field));
+
 function SortIcon({ active, direction }: { active: boolean; direction: SortDirection }) {
   return (
     <span className="inline-flex flex-col ml-1" aria-hidden="true">
@@ -159,7 +169,7 @@ function ProviderBadge({ provider, colour }: { provider: string; colour: string 
   );
 }
 
-function ModelBadges({ model, isBestValue }: { model: LLMModel; isBestValue: boolean }) {
+function ModelBadges({ model, isBestValue }: { model: LLMComparisonModel; isBestValue: boolean }) {
   const badges: ReactElement[] = [];
 
   if (isBestValue) {
@@ -361,14 +371,51 @@ export default function LLMComparisonTable({ models, baseUrl = '/' }: Props) {
         </div>
       </div>
 
+      <label className="mb-3 flex flex-wrap items-center gap-2 text-sm text-(--color-text-secondary) min-[761px]:hidden">
+        Sort models
+        <select
+          className="min-h-9 rounded-lg border border-(--color-border) bg-(--color-bg-card) px-2"
+          value={mobileColumns.some((column) => column.field === sort.field) ? sort.field : ''}
+          onChange={(event) => {
+            const column = mobileColumns.find((item) => item.field === event.target.value);
+            if (column) setSort({ field: column.field, direction: column.defaultSort ?? 'asc' });
+          }}
+        >
+          <option value="" disabled>Choose a sort field</option>
+          {mobileColumns.map((column) => <option key={column.field} value={column.field}>{column.label}</option>)}
+        </select>
+      </label>
+
       {/* Results count */}
       <div className="text-xs text-[var(--color-text-muted)] mb-3">
         {filteredAndSorted.length} model{filteredAndSorted.length !== 1 ? 's' : ''}
         {hasActiveFilters ? ' matching filters' : ''}
       </div>
 
-      {/* Table */}
-      <div tabIndex={0} role="region" aria-label="Scrollable comparison table" data-airh-scroll-region="true" className="table-scroll-container rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-card)]">
+      <div className="space-y-2 min-[761px]:hidden">
+        {filteredAndSorted.map((model) => (
+          <article key={model.id} className="airh-landing-card">
+            <h2 className="font-display text-lg font-semibold text-(--color-text-primary)">
+              <a className="inline-flex min-h-6 items-center hover:underline" href={`${base}models/${model.id}/`}>{model.name}</a>
+            </h2>
+            <ProviderBadge provider={model.provider} colour={model.providerColour} />
+            <dl className="mt-2 flex gap-2 border-t border-(--color-border) pt-2 text-sm">
+              {[
+                { label: 'Input / 1M', value: formatPrice(model.inputPrice) },
+                { label: 'Output / 1M', value: formatPrice(model.outputPrice) },
+                { label: 'Context', value: formatContext(model.contextWindow) },
+              ].map(({ label, value }) => (
+                <div key={label} className="min-w-0 flex-1">
+                  <dt className="text-xs text-(--color-text-secondary)">{label}</dt>
+                  <dd className="font-semibold tabular-nums text-(--color-text-primary)">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </article>
+        ))}
+      </div>
+
+      <div tabIndex={0} role="region" aria-label="Scrollable comparison table" data-airh-scroll-region="true" className="table-scroll-container hidden min-[761px]:block rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-card)]">
         <table className="w-full text-sm" role="grid">
           <thead>
             <tr className="border-b border-[var(--color-border)]">
@@ -425,6 +472,14 @@ export default function LLMComparisonTable({ models, baseUrl = '/' }: Props) {
                       isBestValue={model.id === bestValueId}
                     />
                   </div>
+                  {model.tokenPriceCitation && (
+                    <div className="max-w-52">
+                      <span className="text-xs font-normal sm:hidden">
+                        {formatPrice(model.inputPrice)} in / {formatPrice(model.outputPrice)} out per 1M
+                      </span>
+                      <ModelPriceCitation citation={model.tokenPriceCitation} />
+                    </div>
+                  )}
                 </td>
 
                 {/* Provider */}
@@ -469,12 +524,13 @@ export default function LLMComparisonTable({ models, baseUrl = '/' }: Props) {
           </tbody>
         </table>
 
-        {filteredAndSorted.length === 0 && (
-          <div className="px-4 py-12 text-center text-[var(--color-text-muted)]">
-            No models match your search. Try adjusting your filters.
-          </div>
-        )}
       </div>
+
+      {filteredAndSorted.length === 0 && (
+        <p className="airh-landing-card text-center text-(--color-text-secondary)">
+          No models match your search. Try adjusting your filters.
+        </p>
+      )}
 
       {/* Legend */}
       <div className="mt-4 flex flex-wrap gap-4 text-xs text-[var(--color-text-muted)]">

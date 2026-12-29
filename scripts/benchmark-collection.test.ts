@@ -1,97 +1,136 @@
 import assert from 'node:assert/strict';
-import test, { type TestContext } from 'node:test';
-import { DatabaseSync } from 'node:sqlite';
-import type Database from 'better-sqlite3';
-import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import path from 'node:path';
-import { getKnownArenaScores, loadAABenchmarks, parseArenaData, recordBenchmarkCollection } from './scrapers/benchmarks';
-import { benchmarkCollectionReceipt, benchmarkFreshness } from '../src/data/benchmark-freshness';
-import { assessBenchmarkProvenance } from '../src/data/benchmark-provenance';
-import { findVerifiedBenchmarkScoreEvidence } from './benchmark-score-evidence';
+import { readFileSync } from 'node:fs';
+import test from 'node:test';
+import { parseSpeedProbes } from './scrapers/speed';
+import Database from 'better-sqlite3';
+import { newestScorePerModel, storeScores } from './scrapers/benchmarks';
+import { stoppedBenchmarkSources } from './check-benchmark-sources';
+import { bestRunPerModel, collectEpochResults, createBenchmarkModelMatcher, EPOCH_TRACKS, parseDuelLabResults, parseEpochResults, parseShipSenseResults } from './scrapers/benchmark-sources';
+import { benchmarkFreshness, createBenchmarkFreshness, effortLabel } from '../src/data/benchmark-freshness';
 import { getBenchmarkScores } from '../src/db/pg-cache';
 import { getDataPulse } from '../src/data/hub-dashboard';
 import { getUpdatesDashboard } from '../src/data/updates-dashboard';
 
-function database(t: TestContext) {
-  const sqlite = new DatabaseSync(':memory:');
-  t.after(() => sqlite.close());
-  sqlite.exec(`
-    CREATE TABLE models (id TEXT PRIMARY KEY);
-    INSERT INTO models VALUES ('gpt-4o');
-    CREATE TABLE benchmark_scores (
-      model_id TEXT, benchmark_id TEXT, score REAL, source TEXT, source_url TEXT,
-      measured_at TEXT, updated_at TEXT, UNIQUE(model_id, benchmark_id)
-    );
-    CREATE TABLE scrape_log (
-      scraper TEXT, status TEXT, models_updated INTEGER, error_message TEXT, finished_at TEXT
-    );
-    INSERT INTO benchmark_scores VALUES ('gpt-4o', 'chatbot-arena-elo', 999,
-      'Existing reviewed record', 'https://example.com/result', '2020-01-01', '2020-01-02');
-  `);
-  const db = {
-    prepare: (sql: string) => sqlite.prepare(sql),
-    transaction: (fn: () => void) => () => {
-      sqlite.exec('BEGIN');
-      try { fn(); sqlite.exec('COMMIT'); } catch (error) { sqlite.exec('ROLLBACK'); throw error; }
-    },
-  } as unknown as Database.Database;
-  return { sqlite, db };
-}
+const now = new Date('2026-12-06T00:00:00Z');
+const ANTHROPIC_CARD = 'https://www-cdn.anthropic.com/0dd865075ad3132672ee0ab40b05a53f14cf5288.pdf';
+const frontier = [
+  ['gpt-6.2-sol', 'GPT-6.2 Sol', 'OpenAI/GPT-6.2 Sol'],
+  ['gpt-6.2-sol-pro', 'GPT-6.2 Sol Pro', 'gpt-6.2-sol-pro_max'],
+  ['gpt-6.2-astra', 'GPT-6.2 Astra', 'GPT-6.2 Astra'],
+  ['gpt-6.2-astra-pro', 'GPT-6.2 Astra Pro', 'gpt-6.2-astra-pro'],
+  ['gemini-4-neon', 'Gemini 4 Neon', 'gemini-4-neon_xhigh'],
+  ['gemini-4-hydrogen', 'Gemini 4 Hydrogen', 'google/Gemini 4 Hydrogen'],
+  ['qwen4-max', 'Qwen4 Max', 'qwen4-max_xhigh'],
+  ['qwen4-35b-a3b', 'Qwen4 35B A3B', 'Qwen/Qwen4-35B-A3B'],
+  ['glm-5.4', 'GLM 5.4', 'glm-5.4_max'],
+  ['minimax-m4', 'MiniMax M4', 'MiniMax-M-4'],
+  ['claude-fable-5.2', 'Claude Fable 5.2', 'claude-fable-5-2_max'],
+];
+const match = createBenchmarkModelMatcher(frontier.map(([id, name]) => ({ id, name })));
+const fixture = readFileSync(new URL('./fixtures/benchmarks/epoch-gpqa.csv', import.meta.url), 'utf8');
 
-test('cached Arena fallback preserves scores and timestamps and records a fallback attempt', (t) => {
-  const { sqlite, db } = database(t);
-  const before = sqlite.prepare('SELECT * FROM benchmark_scores').all();
-  assert.equal(recordBenchmarkCollection(db, 'benchmarks:chatbot-arena', getKnownArenaScores(), false), 0);
-  assert.deepEqual(sqlite.prepare('SELECT * FROM benchmark_scores').all(), before);
-  const log = sqlite.prepare('SELECT * FROM scrape_log').get()!;
-  assert.equal(log.status, 'fallback');
-  assert.equal(log.models_updated, 0);
-  const receipt = JSON.parse(String(log.error_message));
-  assert.equal(receipt.collectionStatus, 'cached');
-  assert.equal(receipt.sourceVerifiedAt, null);
-  assert.equal(receipt.sourceRetrievedAt, null);
-  assert.ok(receipt.attemptedAt);
+test('catalogue matcher distinguishes frontier variants and rejects unreviewed aliases', () => {
+  for (const [id, , query] of frontier) assert.equal(match(query), id, query);
+  assert.equal(match('gpt-6.2-sol-pro-experimental'), null);
+  assert.equal(match('claude-fable-5-2-fallback_max'), null);
+  const ambiguous = createBenchmarkModelMatcher([{ id: 'a', name: 'Same name' }, { id: 'b', name: 'Same-name' }]);
+  assert.equal(ambiguous('same-name'), null);
 });
 
-test('live retrieval has no invented measurement date and unchanged rows do not restamp', (t) => {
-  const { sqlite, db } = database(t);
-  const scores = parseArenaData([['gpt-4o-2024-05-13', 1285]], new Set(['gpt-4o']));
-  assert.equal(scores[0].measuredAt, undefined);
-  assert.equal(recordBenchmarkCollection(db, 'benchmarks:chatbot-arena', scores, true), 1);
-  sqlite.exec("UPDATE benchmark_scores SET updated_at = '2020-01-02'");
-  assert.equal(recordBenchmarkCollection(db, 'benchmarks:chatbot-arena', scores, true), 0);
-  const row = sqlite.prepare('SELECT * FROM benchmark_scores').get()!;
-  assert.equal(row.updated_at, '2020-01-02');
-  assert.equal(row.measured_at, null);
-  assert.equal(sqlite.prepare('SELECT status FROM scrape_log LIMIT 1').get()!.status, 'live');
-  assert.equal(benchmarkCollectionReceipt(true).sourceVerifiedAt, null);
+test('a dated snapshot matches only when it is dated around the catalogue release', () => {
+  const dated = createBenchmarkModelMatcher([
+    { id: 'claude-opus-4.5', name: 'Claude Opus 4.5', released: '2025-11-24' },
+    { id: 'claude-3.5-sonnet', name: 'Claude 3.5 Sonnet', released: '2024-10-22' },
+    { id: 'gpt-5', name: 'GPT-5', released: '2025-08-07' },
+    { id: 'undated', name: 'Undated', released: null },
+    { id: 'qwen3-max', name: 'Qwen3-Max', released: '2025-09-01' },
+  ]);
+  assert.equal(dated('claude-opus-4-5-20251101_32K'), 'claude-opus-4.5');
+  assert.equal(dated('gpt-5-2025-08-07_high'), 'gpt-5');
+  assert.equal(dated('claude-3-5-sonnet-20241022'), 'claude-3.5-sonnet');
+  assert.equal(dated('claude-3-5-sonnet-20240620'), null);
+  assert.equal(dated('undated-2025-01-01'), null);
+  assert.equal(dated('gpt-5-preview'), null);
+  assert.equal(dated('qwen3-max-2025-09-23'), null);
+  assert.equal(effortLabel('claude-opus-4-5-20251101_32K'), 'thinking budget: 32K');
+  assert.equal(effortLabel('gpt-5-2025-08-07_high'), 'effort: high');
+  assert.equal(effortLabel('gpt-5_default'), 'effort: default');
 });
 
-test('local AA report is undated cache, not a new live measurement', (t) => {
-  const root = mkdtempSync(path.join(tmpdir(), 'benchmark-report-'));
-  assert.ok(path.resolve(root).startsWith(path.resolve(tmpdir()) + path.sep));
-  t.after(() => rmSync(root, { recursive: true, force: true }));
-  const report = path.join(root, 'report.json');
-  writeFileSync(report, JSON.stringify([{ modelSlug: 'gpt-4o', mmluPro: 73 }]));
-  const scores = loadAABenchmarks(report);
-  assert.equal(scores.length, 1);
-  assert.equal(scores[0].measuredAt, undefined);
-  assert.match(scores[0].source, /cached/);
-  const { sqlite, db } = database(t);
-  assert.equal(recordBenchmarkCollection(db, 'benchmarks:artificial-analysis', scores, false), 0);
-  assert.equal(sqlite.prepare('SELECT status FROM scrape_log').get()!.status, 'fallback');
+test('Epoch AI fixture retains evaluator dates, zero scores and unmapped names', () => {
+  const result = parseEpochResults(fixture, EPOCH_TRACKS[0], match, now);
+  assert.equal(result.scores.length, 2);
+  const [glm, sol] = result.scores;
+  assert.equal(glm.measuredAt, '2026-12-03T16:41:52.000Z');
+  assert.equal(glm.score, 90.53030303);
+  assert.equal(glm.source, 'Epoch AI');
+  assert.match(glm.sourceUrl, /^https:\/\/logs\.epoch\.ai\//);
+  assert.equal(sol.modelId, 'gpt-6.2-sol');
+  assert.deepEqual(result.unmapped, ['Ergo']);
+  const header = fixture.split('\n')[0];
+  const zero = `${header}\nGPT-6.2 Sol,0,0,2026-11-17,"OpenAI, Inc.",,,,,,,2026-12-01T00:00:00Z,test-run`;
+  assert.equal(parseEpochResults(zero, EPOCH_TRACKS[0], match, now).scores[0].score, 0);
+  assert.throws(() => parseEpochResults('model,score', EPOCH_TRACKS[0], match, now), /Unexpected Epoch AI CSV/);
+  assert.equal(parseEpochResults(fixture, EPOCH_TRACKS[0], match, new Date('2025-01-01')).scores.length, 0);
 });
 
-test('historical fallback and undated live rows cannot become current verified public rankings', () => {
-  const scores = [...getKnownArenaScores(), ...parseArenaData([['gpt-4o-2024-05-13', 1285]], new Set(['gpt-4o']))];
-  for (const score of scores) {
-    const row = { model_id: score.modelId, benchmark_id: score.benchmarkId, score: score.score,
-      source: score.source, source_url: score.sourceUrl, measured_at: score.measuredAt,
-      updated_at: new Date().toISOString() };
-    assert.equal(findVerifiedBenchmarkScoreEvidence(row), null);
-    assert.equal(assessBenchmarkProvenance(row, undefined).rankable, false);
-  }
+test('DuelLab uses ranked rows, keeps the exact scores and uses the last measured match', () => {
+  const fixture = JSON.parse(readFileSync(new URL('./fixtures/benchmarks/duellab-overall.json', import.meta.url), 'utf8'));
+  const release = fixture.public_release_id;
+  const url = `https://benchmarks.duellab.org/releases/${release}/leaderboard/overall.json`;
+  const [row, pro] = parseDuelLabResults(fixture, release, url, match, now).scores;
+  assert.equal(row.modelId, 'claude-fable-5.2');
+  assert.equal(row.measuredAt, '2026-12-03T23:40:02.000Z');
+  assert.equal(row.score, fixture.rows[0].score);
+  assert.ok(row.sourceUrl.startsWith(url + '#'));
+  assert.equal(pro.modelId, 'gpt-6.2-sol-pro');
+  assert.throws(() => parseDuelLabResults(fixture, 'different-release', url, match, now), /do not match/);
+  fixture.rows[0].last_measured_at = null;
+  fixture.rows[1].ranking_status = 'provisional';
+  assert.equal(parseDuelLabResults(fixture, release, url, match, now).rejected, 2);
+});
+
+test('Ship Sense scores use only ranked rows from the current dated version', () => {
+  const fixture = JSON.parse(readFileSync(new URL('./fixtures/benchmarks/ship-sense.json', import.meta.url), 'utf8'));
+  const result = parseShipSenseResults(fixture, match, now);
+  const row = result.scores.find((score) => score.modelId === 'minimax-m4');
+  assert.ok(row);
+  assert.equal(row.measuredAt, '2026-12-03T00:00:00.000Z');
+  assert.equal(row.score, 87.6674177077403);
+  assert.match(row.sourceUrl, /2026-12-03-v4.11/);
+  fixture.runs[0].models[0].bench_version = 'v4.10';
+  assert.equal(parseShipSenseResults(fixture, match, now).rejected, 1);
+});
+
+test('speed fixture accepts complete recent measured probes and rejects zero TTFT', () => {
+  const csv = readFileSync(new URL('./fixtures/benchmarks/llm-bench-speed.jsonl', import.meta.url), 'utf8');
+  const result = parseSpeedProbes(csv, 'https://github.com/Jwrede/llm-bench-data/blob/main/sample.jsonl', match, now);
+  assert.equal(result.rows.length, 1);
+  assert.equal(result.rows[0].modelId, 'gpt-6.2-sol');
+  assert.equal(result.rows[0].ttft, 974);
+  assert.equal(result.rows[0].measuredAt, '2026-12-05T23:00:01.000Z');
+  assert.ok(result.rows[0].sourceUrl.endsWith('#L1'));
+  assert.equal(result.rejected, 1);
+  assert.equal(parseSpeedProbes(csv, 'https://example.com/', match, new Date('2026-12-07')).rows.length, 0);
+});
+
+test('latest measured run wins independently of input order', () => {
+  const [row] = parseEpochResults(fixture, EPOCH_TRACKS[0], match, now).scores;
+  const older = { ...row, measuredAt: '2026-11-20T00:00:00.000Z' };
+  assert.deepEqual(newestScorePerModel([row, older]), [row]);
+  assert.deepEqual(newestScorePerModel([older, row]), [row]);
+});
+
+test('freshness file carries attempt time, measurement time, source states and row counts', () => {
+  const sources = [
+    { id: 'live', status: 'live', rows: 2, newestMeasuredAt: '2026-12-03T16:41:52.000Z' },
+    { id: 'cached', status: 'cached', rows: 3, newestMeasuredAt: '2026-11-07T00:00:00.000Z' },
+    { id: 'error', status: 'error', rows: 0, newestMeasuredAt: null },
+  ] as const;
+  assert.deepEqual(createBenchmarkFreshness([...sources], now), {
+    generatedAt: now.toISOString(), newestMeasuredAt: '2026-12-03T16:41:52.000Z', sources,
+  });
+  assert.equal(createBenchmarkFreshness([], now).newestMeasuredAt, null);
 });
 
 test('benchmark freshness distinguishes attempts from measurements and ignores recomputation', () => {
@@ -111,4 +150,80 @@ test('benchmark freshness distinguishes attempts from measurements and ignores r
   assert.equal(card.status, 'watch');
   assert.equal(card.lastRefreshed, pulse.updatedAt);
   assert.ok(card.highlights.every((entry) => entry.date === pulse.updatedAt));
+});
+
+const epochHeader = 'Model version,Best score (across scorers),Started at,id,Log viewer,stderr';
+const epochCsv = (...rows: string[]) => [epochHeader, ...rows].join('\n');
+
+test('a later low-effort run does not replace a higher score at another effort', () => {
+  const { scores } = parseEpochResults(epochCsv(
+    'gpt-6.2-sol_max,0.90,2026-11-01T00:00:00Z,a,,0.01',
+    'gpt-6.2-sol_none,0.60,2026-12-01T00:00:00Z,b,,0.02',
+  ), EPOCH_TRACKS[0], match, now);
+  assert.equal(scores.length, 1);
+  assert.equal(scores[0].score, 90);
+  assert.equal(scores[0].stderr, 1);
+  assert.equal(scores[0].modelVersion, 'gpt-6.2-sol_max');
+  assert.equal(scores[0].measuredAt, '2026-11-01T00:00:00.000Z');
+  assert.equal(effortLabel(scores[0].modelVersion), 'effort: max');
+  assert.equal(effortLabel('gpt-6.2-sol'), null);
+});
+
+test('a later run of the same setting replaces the earlier one, even when lower', () => {
+  const [row] = parseEpochResults(fixture, EPOCH_TRACKS[0], match, now).scores;
+  const rerun = { ...row, score: 50, measuredAt: '2026-12-05T00:00:00.000Z' };
+  assert.deepEqual(bestRunPerModel([row, rerun]), [rerun]);
+  assert.deepEqual(bestRunPerModel([rerun, row]), [rerun]);
+  // A higher score that is too old to be shown must not hide a current one.
+  const old = { ...row, modelVersion: 'gpt-6.2-sol_xhigh', score: 99, measuredAt: '2025-11-01T00:00:00.000Z' };
+  const current = { ...row, modelVersion: 'gpt-6.2-sol_low', score: 10, measuredAt: '2026-12-01T00:00:00.000Z' };
+  assert.deepEqual(bestRunPerModel([old, current], now), [current]);
+  assert.deepEqual(bestRunPerModel([current, old], now), [current]);
+  assert.deepEqual(bestRunPerModel([old], now), [old]);
+});
+
+test('a changed Epoch file is refused instead of read as fewer scores', () => {
+  assert.throws(() => parseEpochResults(
+    'Model version,Best score (across scorers),Started at,id,Log viewer\n', EPOCH_TRACKS[0], match, now,
+  ), /Unexpected Epoch AI CSV columns/);
+  // Scores switching from a fraction to a percentage leaves every row unreadable.
+  assert.throws(() => parseEpochResults(
+    epochCsv('gpt-6.2-sol_max,90,2026-11-01T00:00:00Z,a,,'), EPOCH_TRACKS[0], match, now,
+  ), /rows unreadable/);
+});
+
+test('a dead Epoch source throws rather than returning an empty result', async (t) => {
+  t.mock.method(globalThis, 'fetch', async () => new Response('gone', { status: 503 }));
+  await assert.rejects(collectEpochResults(match, now), /HTTP 503/);
+});
+
+test('an older Epoch row replaces a newer Epoch row but not another source', () => {
+  const db = new Database(':memory:');
+  db.exec(`CREATE TABLE benchmark_scores (model_id TEXT, benchmark_id TEXT, score REAL, source TEXT,
+    source_url TEXT, measured_at TEXT, updated_at TEXT, UNIQUE(model_id, benchmark_id))`);
+  const [row] = parseEpochResults(fixture, EPOCH_TRACKS[0], match, now).scores;
+  storeScores(db, [{ ...row, score: 60, measuredAt: '2026-12-05T00:00:00.000Z' }]);
+  storeScores(db, [row]);
+  assert.equal((db.prepare('SELECT score FROM benchmark_scores').get() as { score: number }).score, row.score);
+  // A newer figure with no verified evidence is never shown, so it must not block the checked result.
+  db.prepare("UPDATE benchmark_scores SET source = 'Another', score = 70, measured_at = '2026-12-05'").run();
+  storeScores(db, [row]);
+  assert.equal((db.prepare('SELECT score FROM benchmark_scores').get() as { score: number }).score, row.score);
+  // A newer figure from another source that is shown keeps its place.
+  db.prepare(`UPDATE benchmark_scores SET model_id = 'claude-opus-4.5', benchmark_id = 'gpqa-diamond',
+    source = 'Anthropic evaluation', score = 87, source_url = ?, measured_at = '2026-02-05'`).run(ANTHROPIC_CARD);
+  storeScores(db, [{ ...row, modelId: 'claude-opus-4.5', benchmarkId: 'gpqa-diamond', measuredAt: '2025-11-24T00:00:00.000Z' }]);
+  assert.equal((db.prepare('SELECT score FROM benchmark_scores').get() as { score: number }).score, 87);
+  db.close();
+});
+
+test('the alarm names a source only after a day without a successful read', () => {
+  const file = (lastLiveAt: string | null) => createBenchmarkFreshness(
+    ['epoch-ai', 'duellab', 'ship-sense'].map((id) => ({
+      id, status: 'cached' as const, rows: 1, newestMeasuredAt: null, lastLiveAt,
+    })), now);
+  assert.deepEqual(stoppedBenchmarkSources(file('2026-12-05T01:00:00.000Z'), now), []);
+  assert.equal(stoppedBenchmarkSources(file('2026-12-04T23:00:00.000Z'), now).length, 3);
+  assert.equal(stoppedBenchmarkSources(file(null), now).length, 3);
+  assert.equal(stoppedBenchmarkSources(null, now).length, 3);
 });

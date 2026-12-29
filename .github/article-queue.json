@@ -1,0 +1,12 @@
+{
+  "site": "ai-resource-hub",
+  "name": "AI Resource Hub",
+  "url": "https://theairesourcehub.com/",
+  "queue": "content/queue",
+  "format": "static",
+  "landing": "guides/index.html",
+  "topic_source": "src/data/news-feed-latest.json",
+  "cadence": "daily",
+  "auto_publish": false,
+  "pangram_max_ai_probability": null
+}

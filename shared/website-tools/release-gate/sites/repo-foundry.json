@@ -1,0 +1,41 @@
+{
+  "site_id": "repo-foundry",
+  "site_name": "Repo Foundry",
+  "repo": "koltregaskes/repo-foundry",
+  "live_url": "https://koltregaskes.github.io/repo-foundry/",
+  "release_route": "GitHub Pages deploy on push to main (.github/workflows/deploy-pages.yml)",
+  "journeys": [
+    {
+      "path": "/",
+      "must_contain": [
+        "Repo Foundry"
+      ],
+      "min_bytes": 10000
+    },
+    {
+      "path": "/repos/",
+      "must_contain": [
+        "Repository"
+      ]
+    },
+    {
+      "path": "/about/",
+      "must_contain": [
+        "About"
+      ]
+    },
+    {
+      "path": "/trending/",
+      "must_contain": [
+        "Repo Foundry"
+      ]
+    },
+    {
+      "path": "/llms.txt",
+      "must_contain": [
+        "# Repo Foundry"
+      ]
+    }
+  ],
+  "freshness": []
+}

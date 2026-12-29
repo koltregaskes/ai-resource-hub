@@ -1,0 +1,17 @@
+---
+import { effortLabel } from '../data/benchmark-freshness';
+
+interface Props {
+  modelVersion?: string | null;
+  stderr?: number | null;
+}
+
+const { modelVersion, stderr } = Astro.props;
+const parts = [stderr != null ? `±${stderr.toFixed(1)}` : null, effortLabel(modelVersion)].filter(Boolean);
+---
+
+{parts.length > 0 && (
+  <span class="block text-xs font-normal text-(--color-text-muted)" title={modelVersion ? `Tested as ${modelVersion}` : undefined}>
+    {parts.join(' · ')}
+  </span>
+)}

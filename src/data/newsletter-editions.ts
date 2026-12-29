@@ -1,15 +1,8 @@
 /**
  * Daily newsletter editions (hub #1497).
  *
- * One edition per UK calendar day, built at build time from the site's news
- * store (every curated AI story, not only the tag-routed subset on /news/). The hourly rebuild refreshes
- * today's edition. Earlier days are frozen once they settle: they come from
- * snapshots in src/data/newsletter-archive/ (see buildEditions and
- * scripts/snapshot-editions.ts), and only unsettled days use the cache.
- *
- * Data source: today this is the hourly-scraped news cache in this repo. When
- * the Rooms OS to Neon sync is back on (hub #920, #1418), swap loadSourceStories()
- * for a read of Neon `news_items`; nothing else needs to change.
+ * One edition per UK calendar day from the central routed news export.
+ * Earlier days are frozen in src/data/newsletter-archive/ once they settle.
  *
  * Editorial notes are optional. A file at src/data/newsletter-editorial/<date>.json
  * can set the lead story, the "day in 60 seconds" text and "why it matters"
@@ -17,7 +10,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { loadCuratedNewsItems, type NewsItem } from './news-digests';
+import { loadNewsItems, type NewsItem } from './news-digests';
 import { getNewsCategory, NEWS_CATEGORIES, type NewsCategoryId, type NewsTagId } from './news-categories';
 
 export const EDITION_TIMEZONE = 'Europe/London';
@@ -150,10 +143,10 @@ function loadEditorial(date: string): EditorialFile | null {
 type SourceStory = NewsItem & { importanceScore?: number };
 
 function loadSourceStories(): SourceStory[] {
-  return (loadCuratedNewsItems() as SourceStory[]).filter((item) => item.publishedAt && item.readerCategory);
+  return (loadNewsItems() as SourceStory[]).filter((item) => item.publishedAt && item.readerCategory);
 }
 
-/** Every curated story in the live cache, as archive records, grouped by UK day (all of them, not just the edition picks). */
+/** Every relevant story in the central export, as archive records, grouped by UK day (all of them, not just the edition picks). */
 export function liveStoriesByDay(now: Date = new Date()): Map<string, ArchivedStory[]> {
   const today = ukDate(now);
   const out = new Map<string, ArchivedStory[]>();
@@ -181,7 +174,7 @@ export function liveStoriesByDay(now: Date = new Date()): Map<string, ArchivedSt
  * Closed editions are frozen. Once a UK day has been over for SETTLE_HOURS,
  * scripts/snapshot-editions.ts (run by the hourly scrape) writes its picked
  * stories to src/data/newsletter-archive/<date>.json and never rewrites it.
- * Builds read those files first, so the rolling news cache (getNews(250))
+ * Builds read those files first, so the rolling central export
  * can drop or add stories without changing a published edition or its URL.
  */
 export const SETTLE_HOURS = 6;

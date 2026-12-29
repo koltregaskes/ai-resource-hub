@@ -1,0 +1,50 @@
+{
+  "site_id": "kol-tregaskes-photography",
+  "site_name": "KT Photography",
+  "repo": "koltregaskes/kol-tregaskes-photography",
+  "live_url": "https://koltregaskesphotography.com/",
+  "release_route": "GitHub Pages deploy on push to main (.github/workflows/pages.yml, allowlisted build)",
+  "journeys": [
+    {
+      "path": "/",
+      "must_contain": [
+        "Kol Tregaskes"
+      ],
+      "min_bytes": 8000
+    },
+    {
+      "path": "/news.html",
+      "must_contain": [
+        "Photography News"
+      ]
+    },
+    {
+      "path": "/about.html",
+      "must_contain": [
+        "About"
+      ]
+    },
+    {
+      "path": "/contact.html",
+      "must_contain": [
+        "Contact"
+      ]
+    }
+  ],
+  "freshness": [
+    {
+      "name": "news digest index",
+      "path": "/news-digests/index.json",
+      "kind": "json_dates",
+      "max_age_hours": 120
+    },
+    {
+      "name": "routed news feed",
+      "path": "/news-digests/news-feed-latest.json",
+      "kind": "json_timestamp",
+      "pointer": "generated",
+      "max_age_hours": 720,
+      "severity": "warn"
+    }
+  ]
+}

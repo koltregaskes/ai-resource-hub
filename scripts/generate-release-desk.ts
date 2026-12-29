@@ -2,8 +2,13 @@
 import { applyModelFieldEvidence } from './lib/public-model-fields';
 import fs from 'node:fs';
 import path from 'node:path';
-import { routeAiResourceHubNews } from '../src/data/news-routing';
-import { isDiscoveryOnlyModel } from '../src/data/model-verification';
+import { homedir } from 'node:os';
+import { findOfficialRelease, isCalendarDay, isOfficialLabUrl, londonDay, readLabNewsExport, selectLabUpdates, type LabUpdate } from './lib/official-release-sources';
+import { collectProviderReleaseFeeds } from './lib/provider-release-feeds';
+import { reviewedLabUpdates, reviewedReleaseSources } from './lib/reviewed-release-sources';
+import { loadRoutedNewsCards } from '../src/data/routed-news';
+import { isDiscoveryOnlyModel, type ModelVerification } from '../src/data/model-verification';
+import { verifyDiscoveredModel } from './lib/discovered-model-verification';
 import { assessBenchmarkProvenance } from '../src/data/benchmark-provenance';
 import { findVerifiedBenchmarkScoreEvidence } from './benchmark-score-evidence';
 import { getCatalogModelsById } from './model-catalog';
@@ -11,7 +16,6 @@ import { getCatalogModelsById } from './model-catalog';
 const MODEL_CACHE_PATH = path.join(process.cwd(), 'data', 'pg-cache', 'models.json');
 const BENCHMARK_CACHE_PATH = path.join(process.cwd(), 'data', 'pg-cache', 'benchmarks.json');
 const BENCHMARK_SCORE_CACHE_PATH = path.join(process.cwd(), 'data', 'pg-cache', 'benchmark_scores.json');
-const NEWS_CACHE_PATH = path.join(process.cwd(), 'data', 'pg-cache', 'news.json');
 const GENERATED_TS_PATH = path.join(process.cwd(), 'src', 'data', 'model-release-desk.generated.ts');
 const PUBLIC_JSON_PATH = path.join(process.cwd(), 'public', 'data', 'model-release-desk.json');
 const DRAFT_DIR = path.join(process.cwd(), 'editorial', 'release-drafts');
@@ -38,6 +42,7 @@ type ReleaseModelRow = {
   api_available: boolean | number;
   modality: string;
   notes: string | null;
+  model_verification?: ModelVerification;
   pricing_source: string | null;
   pricing_updated: string | null;
 };
@@ -68,15 +73,10 @@ type BenchmarkDefinitionRow = {
   scale_max?: number | null;
 };
 
-type NewsRow = {
-  id: string;
-  title: string;
-  url: string;
-  source: string;
-  summary: string | null;
-  published_at: string | null;
-  discovered_at: string | null;
-  importance_score: number | null;
+type PreviousDesk = {
+  generatedAt?: string;
+  labUpdates?: Record<string, LabUpdate[]>;
+  releases?: Array<{ id: string; firstSeen?: string; officialEvidence?: LabUpdate | null }>;
 };
 
 type ReleasePriority = 'high' | 'watch' | 'backfill';
@@ -131,7 +131,7 @@ function formatTokens(tokens: number): string {
 
 function formatDate(date: string | null): string {
   if (!date) return 'Unknown';
-  return new Date(date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  return new Date(date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Europe/London' });
 }
 
 function daysSince(date: string | null, now = new Date()): number {
@@ -173,7 +173,7 @@ function buildSummary(
     parts.push(`Tracked context window: ${formatTokens(model.context_window)} tokens.`);
   }
 
-  if (model.input_price > 0 || model.output_price > 0) {
+  if (model.category === 'llm' && (model.input_price > 0 || model.output_price > 0)) {
     parts.push(`Current tracked pricing: $${model.input_price.toFixed(2)} in / $${model.output_price.toFixed(2)} out per million tokens.`);
   }
 
@@ -431,16 +431,22 @@ ${sourceLinks.length > 0 ? sourceLinks.join('\n') : '- Add the official launch s
 `;
 }
 
-function main() {
+async function main() {
   const now = new Date();
+  const today = londonDay(now);
+  const previous: PreviousDesk = fs.existsSync(PUBLIC_JSON_PATH)
+    ? JSON.parse(fs.readFileSync(PUBLIC_JSON_PATH, 'utf8'))
+    : {};
+  const previousDay = previous.generatedAt?.slice(0, 10);
+  const previousReleases = new Map(previous.releases?.map(release => [release.id, release]));
   const releaseCutoff = isoDaysAgo(RELEASE_WINDOW_DAYS, now);
   const storyCutoff = isoDaysAgo(RELATED_STORY_WINDOW_DAYS, now);
 
   const catalogModels = getCatalogModelsById();
-  const models = readRequiredJsonArray<ReleaseModelRow>(MODEL_CACHE_PATH, 'model')
+  const modelCache = readRequiredJsonArray<ReleaseModelRow>(MODEL_CACHE_PATH, 'model');
+  const models = modelCache
     .filter((model) => (
-      model.category === 'llm'
-      && Boolean(model.released)
+      model.released && isCalendarDay(model.released) && model.released <= today
       && ['active', 'tracking', 'preview'].includes(model.status)
     ))
     .sort((a, b) => (
@@ -473,27 +479,26 @@ function main() {
     benchmarkMap.get(row.model_id)!.push(row);
   }
 
-  const newsRows = fs.existsSync(NEWS_CACHE_PATH)
-    ? JSON.parse(fs.readFileSync(NEWS_CACHE_PATH, 'utf8')) as NewsRow[]
-    : [];
-
-  const routedStories = routeAiResourceHubNews(newsRows.map((story) => {
-    const date = (story.published_at ?? story.discovered_at ?? now.toISOString()).slice(0, 10);
-    return {
-      id: story.id,
-      title: story.title,
-      url: story.url,
-      source: story.source,
-      summary: story.summary ?? '',
-      date,
-      dateLabel: formatDate(date),
-      category: 'News',
-      tags: [],
-      digestDate: date,
-      importance_score: story.importance_score,
-    };
+  const routedStories = loadRoutedNewsCards(undefined, now).map((story) => ({
+    ...story,
+    routingTags: story.tags,
+    sourceTags: story.tags,
   }));
 
+  const labNewsPath = process.env.AIRH_LAB_NEWS_FILE
+    || path.join(homedir(), 'Rooms OS', 'data', 'rooms-os-now', 'status', 'lab-news.json');
+  const labNews = process.env.AIRH_LAB_NEWS_FILE || fs.existsSync(labNewsPath)
+    ? readLabNewsExport(labNewsPath)
+    : [];
+  const providerUpdates = process.argv.includes('--official-feeds')
+    ? await collectProviderReleaseFeeds(today)
+    : [];
+  const sourceUpdates = [...providerUpdates, ...labNews, ...routedStories];
+  const labUpdates = Object.fromEntries([...new Set(models.map(model => model.provider_id))].sort()
+    .map(provider => [provider, selectLabUpdates(provider, [
+      ...sourceUpdates, ...(previous.labUpdates?.[provider] ?? []),
+    ], today)] as const)
+    .filter(([, updates]) => updates.length > 0));
   const releaseCandidates = models.filter((model) => {
     const catalogModel = catalogModels.get(model.id);
     const isTrackedFrontier = Boolean(catalogModel?.frontier);
@@ -509,15 +514,41 @@ function main() {
     providerAliasMap.set(model.provider_id, current);
   }
 
+  const officialEvidenceByModel = new Map(models.map(model => {
+    const priorEvidence = previousReleases.get(model.id)?.officialEvidence;
+    const reviewedEvidence = reviewedReleaseSources.get(model.id);
+    const officialEvidence = reviewedEvidence && reviewedEvidence.date <= today
+      && isOfficialLabUrl(model.provider_id, reviewedEvidence.url)
+      ? reviewedEvidence
+      : findOfficialRelease(model, [
+        ...(labUpdates[model.provider_id] ?? []),
+        ...(priorEvidence ? [priorEvidence] : []),
+      ]);
+    return [model.id, officialEvidence] as const;
+  }));
+  const promotedModels = new Map(modelCache.flatMap(raw => {
+    const model = verifyDiscoveredModel(raw, officialEvidenceByModel.get(raw.id) ?? null, today);
+    if (model === raw) return [];
+    if (!raw.model_verification && model.model_verification) {
+      console.log(`Verified model ${model.id}: ${model.model_verification.sourceUrl} (checked ${model.model_verification.checkedAt})`);
+    }
+    return [[model.id, model] as const];
+  }));
+
   const releases = releaseCandidates.map((rawModel) => {
-    const model = applyModelFieldEvidence(rawModel);
+    const model = applyModelFieldEvidence(promotedModels.get(rawModel.id) ?? rawModel);
     const catalogModel = catalogModels.get(model.id);
-    const verificationState: ReleaseVerificationState = catalogModel
+    const prior = previousReleases.get(model.id);
+    const officialEvidence = officialEvidenceByModel.get(model.id) ?? null;
+    const officialUrl = officialEvidence?.url ?? model.model_verification?.sourceUrl ?? catalogModel?.officialUrl ?? null;
+    const releaseDate = officialEvidence?.date ?? rawModel.released;
+    const firstSeen = prior?.firstSeen ?? (prior && previousDay && isCalendarDay(previousDay)
+      ? previousDay : today);
+    const verificationState: ReleaseVerificationState = officialUrl
       ? 'official'
       : isDiscoveryOnlyModel(model)
         ? 'discovery_only'
         : 'unverified';
-    const officialUrl = catalogModel?.officialUrl ?? null;
     const aliases = getAliasNeedles(model, catalogModel?.aliases ?? []);
     const competingAliases = (providerAliasMap.get(model.provider_id) ?? [])
       .filter((entry) => entry.modelId !== model.id)
@@ -569,7 +600,7 @@ function main() {
         routingTags: story.routingTags,
       }));
 
-    const ageDays = daysSince(model.released, now);
+    const ageDays = daysSince(releaseDate, now);
     const priority: ReleasePriority = ageDays <= 21 || model.status === 'preview'
       ? 'high'
       : ageDays <= 60
@@ -591,7 +622,7 @@ function main() {
       openSource: Boolean(model.open_source),
       benchmarkCount: benchmarkHighlights.length,
       relatedStoryCount: relatedStories.length,
-      releaseDate: model.released,
+      releaseDate,
     });
     const draftPath = path.relative(process.cwd(), path.join(DRAFT_DIR, `${fileSlug}.md`)).replace(/\\/g, '/');
 
@@ -602,10 +633,15 @@ function main() {
       providerId: model.provider_id,
       providerName: model.provider_name,
       providerColour: model.provider_colour,
-      releaseDate: model.released,
-      releaseDateLabel: formatDate(model.released),
+      releaseDate,
+      releaseDateLabel: formatDate(releaseDate),
+      catalogueReleaseDate: rawModel.released,
+      firstSeen,
+      officialSourceDate: officialEvidence?.date ?? null,
+      officialEvidence,
       ageDays,
-      status: model.status,
+      status: rawModel.status,
+      category: rawModel.category,
       fieldStates: model.field_states,
       verificationState,
       priority,
@@ -630,6 +666,7 @@ function main() {
       outputPriceState: model.field_states.output_price ?? 'unreviewed',
       pricingSource: model.pricing_source,
       pricingUpdated: model.pricing_updated,
+      tokenPriceCitation: model.token_price_citation,
       summary,
       dek,
       whyItMatters,
@@ -643,9 +680,7 @@ function main() {
       sourceCount: relatedStories.length + (officialUrl ? 1 : 0),
     };
   }).sort((a, b) => {
-    const priorityOrder = { high: 0, watch: 1, backfill: 2 };
-    return priorityOrder[a.priority] - priorityOrder[b.priority]
-      || (b.releaseDate ?? '').localeCompare(a.releaseDate ?? '')
+    return (b.releaseDate ?? '').localeCompare(a.releaseDate ?? '')
       || a.modelName.localeCompare(b.modelName);
   });
 
@@ -662,6 +697,14 @@ function main() {
     generatedAt: now.toISOString(),
     releaseWindowDays: RELEASE_WINDOW_DAYS,
     relatedStoryWindowDays: RELATED_STORY_WINDOW_DAYS,
+    newestVerifiedRelease: releases.find(release => release.verificationState === 'official')?.releaseDate ?? null,
+    newestCatalogueRelease: models[0]?.released ?? null,
+    labUpdates: Object.fromEntries([...new Set(models.map(model => model.provider_id))].sort()
+      .map(provider => [provider, selectLabUpdates(provider, [
+        ...(labUpdates[provider] ?? []), ...reviewedLabUpdates, ...reviewedReleaseSources.values(),
+      ], today).slice(0, 12)] as const)
+      .filter(([, updates]) => updates.length > 0)),
+
     stats: {
       totalReleases: releases.length,
       highPriority: releases.filter((release) => release.priority === 'high').length,
@@ -679,6 +722,13 @@ function main() {
     'utf8',
   );
   fs.writeFileSync(PUBLIC_JSON_PATH, JSON.stringify(releaseDesk, null, 2), 'utf8');
+  if (promotedModels.size > 0) {
+    const modelCacheTempPath = MODEL_CACHE_PATH + '.tmp';
+    fs.writeFileSync(modelCacheTempPath, JSON.stringify(
+      modelCache.map(model => promotedModels.get(model.id) ?? model), null, 2,
+    ), 'utf8');
+    fs.renameSync(modelCacheTempPath, MODEL_CACHE_PATH);
+  }
 
   for (const release of process.argv.includes('--public-only') ? [] : releases) {
     const markdown = buildDraftMarkdown({

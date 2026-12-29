@@ -241,7 +241,7 @@ export const RELIABILITY_SOURCES: ReliabilitySourceDefinition[] = [
     promptContext: 'Scenario-specific HELM prompts; only reliability-relevant scenarios should be mapped into this floor.',
     harnessContext: 'Holistic Evaluation of Language Models harness with explicit scenarios, metrics, and adapters.',
     judgeContext: 'Scenario-specific automated metrics and human or model-graded evaluations where applicable.',
-    notes: 'Tracked as provenance and future context. It is not scored locally until comparable reliability-specific HELM rows are ingested.',
+    notes: 'HELM documents how models are assessed. Its reliability results are outside this comparison.',
   },
 ];
 

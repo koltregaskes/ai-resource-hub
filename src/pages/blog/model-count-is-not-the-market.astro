@@ -1,11 +1,15 @@
 ---
+import { formatUkTime } from '../../lib/uk-date';
 import InsightArticle from '../../layouts/InsightArticle.astro';
 import ColumnChart from '../../components/insights/ColumnChart.astro';
 import DataNote from '../../components/insights/DataNote.astro';
+import { blogPosts } from '../../data/blog-posts';
 import insights from '../../data/insights/2026-11-14.json';
 
 const rawBase = import.meta.env.BASE_URL;
 const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
+
+const article = blogPosts.find(({ slug }) => slug === 'model-count-is-not-the-market')!;
 
 const cov = insights.coverage;
 const all = cov.llmEntries;
@@ -14,18 +18,26 @@ const dated = cov.withReleaseDateAndContext;
 const priced = insights.priceSpread.n;
 const removed = all - afterVariants;
 const missing = afterVariants - dated;
-const snapDate = new Date(insights.snapshotDate).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const revisedAt = "2026-12-06";
+const revisionDate = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/London" }).format(new Date(revisedAt));
+const snapDate = new Date(insights.snapshotDate).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/London' });
 ---
 
 <InsightArticle
-  title="We list 268 language models. That number describes our list, not the market."
-  description="Our catalogue holds 291 language-model entries, 268 after suffix-based variant filtering, 252 with a release date and context window, and 65 that are active and priced. Why none of those is a count of all AI models."
-  date="2026-11-14"
+  title={article.title}
+  description={article.description}
+  date={article.date}
+  updatedDate={revisedAt}
   type="Analysis"
   readTime="5 min"
   snapshot={insights.snapshotDate}
   standfirst="Four different counts come out of the same catalogue, from 291 down to 65, and none of them is the number of AI models in the world. Where each count comes from, and what it can and cannot tell you."
 >
+  <p><strong>Editor's note, <time itemprop="dateModified" datetime={revisedAt}>{revisionDate}</time>.</strong>
+    The original headline used the filtered count of {afterVariants}. It now states the full count of {all} entries
+    in the {snapDate} snapshot. The analysis still uses that snapshot. See the <a href={`${base}models/`}>model directory</a>
+    for today's catalogue.
+  </p>
   <p>
     On {snapDate}, our catalogue held {all} language-model entries. Apply our variant filter and {afterVariants} remain. Those are fair numbers to quote about
     the AI Resource Hub. They are poor numbers to quote about AI.
@@ -111,7 +123,7 @@ const snapDate = new Date(insights.snapshotDate).toLocaleDateString('en-GB', { d
     any "number of AI models" headline, ours included, with its denominator beside it.
   </p>
 
-  <DataNote anchor="calc-variant-rule" snapshot={`${snapDate} (catalogue rebuilt ${insights.cacheGeneratedAt.slice(11, 16)} UTC)`}>
+  <DataNote anchor="calc-variant-rule" snapshot={`${snapDate} (catalogue rebuilt ${formatUkTime(insights.cacheGeneratedAt)})`}>
     <ul>
       <li>
         <strong>The counts</strong> are read from the frozen snapshot file for this date. The variant filter is a naming rule: it drops an entry whose id ends in a date stamp or in "-fast". It does not check that another entry for the same model exists (a "-fast" entry with no standard sibling is dropped too), and it is not a review of model families, so some versions that are really the same model remain.

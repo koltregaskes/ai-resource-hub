@@ -1,5 +1,26 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 
+const INERT_MARK = 'data-news-drawer-inert';
+
+function setBackgroundInert(on: boolean): void {
+  if (typeof document === 'undefined') return;
+  if (!on) {
+    document.querySelectorAll(`[${INERT_MARK}]`).forEach((el) => {
+      el.removeAttribute('inert');
+      el.removeAttribute(INERT_MARK);
+    });
+    return;
+  }
+  const panel = document.getElementById('news-filters-panel');
+  for (let node: HTMLElement | null = panel; node && node !== document.body; node = node.parentElement) {
+    for (const sibling of Array.from(node.parentElement?.children ?? [])) {
+      if (sibling === node || sibling.hasAttribute('data-news-drawer-backdrop') || sibling.hasAttribute('inert') || ['SCRIPT', 'STYLE'].includes(sibling.tagName)) continue;
+      sibling.setAttribute('inert', '');
+      sibling.setAttribute(INERT_MARK, '');
+    }
+  }
+}
+
 interface NewsItem {
   id: string;
   title: string;
@@ -140,7 +161,22 @@ export default function NewsFilter({ news }: Props) {
   const [favourites, setFavourites] = useState<Set<string>>(new Set());
   const [highlightsOnly, setHighlightsOnly] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const closeSidebar = () => { setSidebarOpen(false); requestAnimationFrame(() => document.getElementById('news-filters-toggle')?.focus()); };
+  const closeSidebar = () => { setBackgroundInert(false); setSidebarOpen(false); requestAnimationFrame(() => document.getElementById('news-filters-toggle')?.focus()); };
+  // On phones the open filter drawer is modal: make everything behind it inert
+  // so it cannot be focused, tapped or announced until the drawer closes.
+  useEffect(() => {
+    if (!sidebarOpen) return;
+    // Only modal below the lg breakpoint; widening the window turns the drawer back into the static sidebar,
+    // so lift the inertness (and narrowing again restores it).
+    const phone = window.matchMedia('(max-width: 1023.98px)');
+    const apply = () => setBackgroundInert(phone.matches);
+    apply();
+    phone.addEventListener('change', apply);
+    return () => {
+      phone.removeEventListener('change', apply);
+      setBackgroundInert(false);
+    };
+  }, [sidebarOpen]);
   const [archiveMonth, setArchiveMonth] = useState('');
   const [activeTag, setActiveTag] = useState('');
   const [groupBy, setGroupBy] = useState<GroupBy>('date');
@@ -488,7 +524,7 @@ export default function NewsFilter({ news }: Props) {
         </div>
       </aside>
 
-      {sidebarOpen ? <div className="fixed inset-0 z-30 bg-black/50 lg:hidden" onClick={() => setSidebarOpen(false)} /> : null}
+      {sidebarOpen ? <div data-news-drawer-backdrop className="fixed inset-0 z-30 bg-black/50 lg:hidden" onClick={closeSidebar} /> : null}
 
       <div className="min-w-0 flex-1">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
@@ -519,7 +555,7 @@ export default function NewsFilter({ news }: Props) {
             {Object.entries(grouped).map(([key, items]) => (
               <div key={key}>
                 <h3
-                  className="mb-3 border-b pb-1 text-sm font-semibold"
+                  className="airh-news-group-title mb-3 border-b pb-1 text-sm font-semibold"
                   style={{ color: 'var(--color-text-primary)', borderBottomColor: 'var(--color-border)' }}
                 >
                   {groupBy === 'tag' ? (TOPIC_LABELS[key] ?? key) : getRelativeDateLabel(key)}
@@ -573,7 +609,7 @@ function NewsCard({
   return (
     <div
       id={item.id}
-      className="group relative rounded-xl p-4 transition-colors"
+      className="airh-news-story group relative rounded-xl p-4 transition-colors"
       style={{
         backgroundColor: 'var(--color-bg-card)',
         border: isFavourite
@@ -586,8 +622,9 @@ function NewsCard({
           event.preventDefault();
           toggleFavourite(item.id);
         }}
-        className="absolute right-3 top-3 rounded p-1 opacity-40 transition-opacity group-hover:opacity-100"
+        className="airh-news-highlight absolute right-3 top-3 rounded p-1 opacity-70 transition-opacity group-hover:opacity-100 focus-visible:opacity-100"
         title={isFavourite ? 'Remove highlight' : 'Highlight'}
+        aria-pressed={isFavourite}
       >
         <svg
           className="h-4 w-4"
@@ -616,7 +653,7 @@ function NewsCard({
         href={item.url}
         target="_blank"
         rel="noopener noreferrer"
-        className="mb-1 block text-sm font-semibold leading-snug hover:underline"
+        className="airh-news-story-title mb-1 block text-sm font-semibold leading-snug hover:underline"
         style={{ color: 'var(--color-text-primary)' }}
       >
         {item.title}
@@ -626,7 +663,7 @@ function NewsCard({
       </a>
 
       {item.summary ? (
-        <p className="mb-2 line-clamp-2 text-xs leading-relaxed" style={{ color: 'var(--color-text-secondary)' }}>
+        <p className="mb-2 text-xs leading-relaxed" style={{ color: 'var(--color-text-secondary)' }}>
           {item.summary}
         </p>
       ) : null}

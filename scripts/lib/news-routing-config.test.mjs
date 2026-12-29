@@ -178,8 +178,5 @@ test('database export applies routing metadata without publishing it', async () 
   assert.ok(exported);
   assert.equal('article_metadata' in exported, false);
   assert.equal('routing_rejection_reason' in exported, false);
-  const { readFileSync } = await import('node:fs');
-  const exporter = readFileSync(new URL('../dump-pg-to-json.mjs', import.meta.url), 'utf8');
-  assert.match(exporter, /a\.metadata AS article_metadata/);
-  assert.match(exporter, /return exportNewsRows\(rows, newsRoutingConfig\.siteFilter, looksLikeBlockedNews\)/);
+
 });

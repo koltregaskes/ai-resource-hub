@@ -1,0 +1,233 @@
+[
+  {
+    "route": "/benchmarks",
+    "kind": "internal-copy",
+    "detail": "Useful as a provenance model for the Reliability Floor because it treats prompt, harness, scenario, and metric choices as part of the result rather than invisib",
+    "count": 1,
+    "reason": "Benchmark owner is updating this page in fix/benchmarks-fresh-daily."
+  },
+  {
+    "route": "/benchmarks",
+    "kind": "internal-copy",
+    "detail": "What we learned • Final delivery and destination readback are weaker than intermediate implementation and test output. • Permission and authority checks need to",
+    "count": 1,
+    "reason": "Benchmark owner is updating this page in fix/benchmarks-fresh-daily."
+  },
+  {
+    "route": "/benchmarks",
+    "kind": "internal-copy",
+    "detail": "• Missing model, effort, tool and intervention provenance is now itself a measurable benchmark gap.",
+    "count": 1,
+    "reason": "Benchmark owner is updating this page in fix/benchmarks-fresh-daily."
+  },
+  {
+    "route": "/benchmarks/meta/mistral-watchlist",
+    "kind": "empty-section",
+    "detail": "Citations Benchmark sources",
+    "count": 1,
+    "reason": "Benchmark owner is updating this page in fix/benchmarks-fresh-daily."
+  },
+  {
+    "route": "/blog/ai-price-spread-6000x",
+    "kind": "non-uk-time",
+    "detail": "14 November 2026 (catalogue rebuilt 06:55 UTC)",
+    "count": 1,
+    "reason": "Article owner is updating this content in content/article-queue-fill."
+  },
+  {
+    "route": "/blog/ai-price-spread-6000x",
+    "kind": "non-uk-time",
+    "detail": "Data snapshot: 14 November 2026 (catalogue rebuilt 06:55 UTC) . The exact formula, the script that produces it and the known gaps are on the transparency page .",
+    "count": 1,
+    "reason": "Article owner is updating this content in content/article-queue-fill."
+  },
+  {
+    "route": "/blog/bench-maxing-personal-benchmarks",
+    "kind": "internal-copy",
+    "detail": "We track formal benchmarks because standardised evidence can support directional comparisons across model families and capability categories. Public rankings no",
+    "count": 1,
+    "reason": "Article owner is updating this content in content/article-queue-fill."
+  },
+  {
+    "route": "/blog/how-to-read-an-ai-price-list",
+    "kind": "non-uk-time",
+    "detail": "14 November 2026 (catalogue rebuilt 06:55 UTC)",
+    "count": 1,
+    "reason": "Article owner is updating this content in content/article-queue-fill."
+  },
+  {
+    "route": "/blog/how-to-read-an-ai-price-list",
+    "kind": "non-uk-time",
+    "detail": "Data snapshot: 14 November 2026 (catalogue rebuilt 06:55 UTC) . The exact formula, the script that produces it and the known gaps are on the transparency page .",
+    "count": 1,
+    "reason": "Article owner is updating this content in content/article-queue-fill."
+  },
+  {
+    "route": "/blog/million-token-context-window",
+    "kind": "non-uk-time",
+    "detail": "14 November 2026 (catalogue rebuilt 06:55 UTC)",
+    "count": 1,
+    "reason": "Article owner is updating this content in content/article-queue-fill."
+  },
+  {
+    "route": "/blog/million-token-context-window",
+    "kind": "non-uk-time",
+    "detail": "Data snapshot: 14 November 2026 (catalogue rebuilt 06:55 UTC) . The exact formula, the script that produces it and the known gaps are on the transparency page .",
+    "count": 1,
+    "reason": "Article owner is updating this content in content/article-queue-fill."
+  },
+  {
+    "route": "/blog/model-count-is-not-the-market",
+    "kind": "non-uk-time",
+    "detail": "14 November 2026 (catalogue rebuilt 06:55 UTC)",
+    "count": 1,
+    "reason": "Article owner is updating this content in content/article-queue-fill."
+  },
+  {
+    "route": "/blog/model-count-is-not-the-market",
+    "kind": "non-uk-time",
+    "detail": "Data snapshot: 14 November 2026 (catalogue rebuilt 06:55 UTC) . The exact formula, the script that produces it and the known gaps are on the transparency page .",
+    "count": 1,
+    "reason": "Article owner is updating this content in content/article-queue-fill."
+  },
+  {
+    "route": "/blog/output-tokens-cost-five-times-input",
+    "kind": "non-uk-time",
+    "detail": "14 November 2026 (catalogue rebuilt 06:55 UTC)",
+    "count": 1,
+    "reason": "Article owner is updating this content in content/article-queue-fill."
+  },
+  {
+    "route": "/blog/output-tokens-cost-five-times-input",
+    "kind": "non-uk-time",
+    "detail": "Data snapshot: 14 November 2026 (catalogue rebuilt 06:55 UTC) . The exact formula, the script that produces it and the known gaps are on the transparency page .",
+    "count": 1,
+    "reason": "Article owner is updating this content in content/article-queue-fill."
+  },
+  {
+    "route": "/blog/price-history-repeats",
+    "kind": "non-uk-time",
+    "detail": "14 November 2026 (cache rebuilt 15:55 UTC)",
+    "count": 1,
+    "reason": "Article owner is updating this content in content/article-queue-fill."
+  },
+  {
+    "route": "/blog/price-history-repeats",
+    "kind": "non-uk-time",
+    "detail": "Data snapshot: 14 November 2026 (cache rebuilt 15:55 UTC) . The exact formula, the script that produces it and the known gaps are on the transparency page .",
+    "count": 1,
+    "reason": "Article owner is updating this content in content/article-queue-fill."
+  },
+  {
+    "route": "/labs",
+    "kind": "zero-items",
+    "detail": "0 models",
+    "count": 9,
+    "reason": "Labs owner is updating this page in fix/releases-labs-fresh."
+  },
+  {
+    "route": "/labs",
+    "kind": "zero-items",
+    "detail": "01.AI 0 models",
+    "count": 1,
+    "reason": "Labs owner is updating this page in fix/releases-labs-fresh."
+  },
+  {
+    "route": "/labs",
+    "kind": "zero-items",
+    "detail": "AI21 Labs 0 models",
+    "count": 1,
+    "reason": "Labs owner is updating this page in fix/releases-labs-fresh."
+  },
+  {
+    "route": "/labs",
+    "kind": "zero-items",
+    "detail": "Google Veo 0 models",
+    "count": 1,
+    "reason": "Labs owner is updating this page in fix/releases-labs-fresh."
+  },
+  {
+    "route": "/labs",
+    "kind": "zero-items",
+    "detail": "Inflection 0 models",
+    "count": 1,
+    "reason": "Labs owner is updating this page in fix/releases-labs-fresh."
+  },
+  {
+    "route": "/labs",
+    "kind": "zero-items",
+    "detail": "MiniMax 0 models",
+    "count": 1,
+    "reason": "Labs owner is updating this page in fix/releases-labs-fresh."
+  },
+  {
+    "route": "/labs",
+    "kind": "zero-items",
+    "detail": "Moonshot AI 0 models",
+    "count": 1,
+    "reason": "Labs owner is updating this page in fix/releases-labs-fresh."
+  },
+  {
+    "route": "/labs",
+    "kind": "zero-items",
+    "detail": "NVIDIA 0 models",
+    "count": 1,
+    "reason": "Labs owner is updating this page in fix/releases-labs-fresh."
+  },
+  {
+    "route": "/labs",
+    "kind": "zero-items",
+    "detail": "Safe Superintelligence 0 models",
+    "count": 1,
+    "reason": "Labs owner is updating this page in fix/releases-labs-fresh."
+  },
+  {
+    "route": "/labs",
+    "kind": "zero-items",
+    "detail": "xAI 0 models",
+    "count": 1,
+    "reason": "Labs owner is updating this page in fix/releases-labs-fresh."
+  },
+  {
+    "route": "/labs/standings",
+    "kind": "empty-list",
+    "detail": "ul",
+    "count": 3,
+    "reason": "Labs owner is updating this page in fix/releases-labs-fresh."
+  },
+  {
+    "route": "/labs/standings",
+    "kind": "non-uk-time",
+    "detail": "Snapshots are immutable. New snapshots are proposed through the normal PR pipeline, every Monday at 06:00 UTC; publication waits for review.",
+    "count": 1,
+    "reason": "Labs owner is updating this page in fix/releases-labs-fresh."
+  },
+  {
+    "route": "/labs/standings/2026-11-14",
+    "kind": "empty-list",
+    "detail": "ul",
+    "count": 3,
+    "reason": "Labs owner is updating this page in fix/releases-labs-fresh."
+  },
+  {
+    "route": "/labs/standings/2026-11-14",
+    "kind": "non-uk-time",
+    "detail": "Snapshots are immutable. New snapshots are proposed through the normal PR pipeline, every Monday at 06:00 UTC; publication waits for review.",
+    "count": 1,
+    "reason": "Labs owner is updating this page in fix/releases-labs-fresh."
+  },
+  {
+    "route": "/news/2026-12-03/intuit-and-openai-build-nightfalcon-to-secure-complex-workflows-4cb875",
+    "kind": "internal-copy",
+    "detail": "NightFalcon combines Intuit’s business context with OpenAI’s cyber capabilities to automate investigations and guide remediation.",
+    "count": 1,
+    "reason": "The publisher uses this word for security incident response in the original story."
+  },
+  {
+    "route": "/news/2026-12-03/intuit-and-openai-build-nightfalcon-to-secure-complex-workflows-4cb875",
+    "kind": "internal-copy",
+    "detail": "OpenAI's summary NightFalcon combines Intuit’s business context with OpenAI’s cyber capabilities to automate investigations and guide remediation.",
+    "count": 1,
+    "reason": "The publisher uses this word for security incident response in the original story."
+  }
+]

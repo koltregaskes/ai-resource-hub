@@ -1,9 +1,10 @@
 ---
 import { serializeJsonLd } from '../lib/json-ld';
+import { PAGE_COUNT_ENDPOINT, SITE_SERVICES_ORIGIN } from '../lib/site-services';
 import '../styles/global.css';
+import routeStyles from '../styles/reference-routes.css?url';
 import GlobalSearch from '../components/GlobalSearch.astro';
 import { activityTypeLabel, getLatestActivities, getNewestBlogActivity, pinActivity } from '../data/hub-dashboard';
-import { getSearchIndex } from '../data/search-index';
 import { getOgCardForPath, ogImagePathForCard } from '../data/og-cards';
 import {
   buildAlternateTranslations,
@@ -46,10 +47,12 @@ const {
 const canonicalURL = new URL(Astro.url.pathname === "/404/" ? "/404.html" : Astro.url.pathname, Astro.site);
 const rawBase = import.meta.env.BASE_URL;
 const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
-const searchIndex = getSearchIndex(base);
 const basePath = new URL(base, Astro.site).pathname;
 const currentPath = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
 const isHomePage = currentPath === basePath;
+const fontStylesheet = 'https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,700&display=optional';
+// Keep the first mobile homepage paint on fonts already available on the device.
+const fontMedia = isHomePage ? '(min-width: 761px)' : 'all';
 const localeMeta = getLocaleMeta(locale);
 const localeSwitcherLinks = buildLocaleSwitcherLinks(base, locale, localeMenuLinks);
 // hreflang targets must be fully qualified URLs (Google ignores relative ones).
@@ -74,7 +77,8 @@ const contentSecurityPolicy = [
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' https://fonts.gstatic.com data:",
   `script-src 'self' 'unsafe-inline'${turnstileOrigin ? ` ${turnstileOrigin}` : ''}`,
-  `connect-src 'self'${newsletterApiOrigin ? ` ${newsletterApiOrigin}` : ''}`,
+  // The Hub's own sign-up and page-count service is the only other address pages may call.
+  `connect-src 'self' ${SITE_SERVICES_ORIGIN}${newsletterApiOrigin ? ` ${newsletterApiOrigin}` : ''}`,
   ...(turnstileOrigin ? [`frame-src ${turnstileOrigin}`] : []),
   "object-src 'none'",
   "base-uri 'self'",
@@ -133,6 +137,7 @@ const primaryNav = [
     href: `${base}compare/llm/`,
     children: [
       { href: `${base}compare/llm/`, label: 'LLM Comparison', note: 'Pricing, speed, context, quality' },
+      { href: `${base}frontier/`, label: 'Frontier Matrix', note: 'Intelligence vs API cost and output speed' },
       { href: `${base}compare/head-to-head/`, label: 'Head-to-Head', note: 'Compare two models directly' },
       { href: `${base}reliability-floor/`, label: 'Reliability Floor', note: 'Everyday trust basics with missing evidence shown' },
       { href: `${base}best-value/`, label: 'Best Value', note: 'Cost-performance ratio' },
@@ -160,6 +165,7 @@ const primaryNav = [
       { href: `${base}calculator/`, label: 'Pricing Calculator', note: 'Estimate API spend before you commit' },
       { href: `${base}cheapest/`, label: 'Cheapest Models', note: 'Lowest cost per million tokens' },
       { href: `${base}pricing-trends/`, label: 'Pricing Trends', note: 'How costs are moving over time' },
+      { href: `${base}model-prices/`, label: 'Official Price List', note: 'Vendor list prices with sources and check dates' },
       { href: `${base}token-counter/`, label: 'Token Counter', note: 'Count tokens and estimate cost' },
       { href: `${base}fastest/`, label: 'Fastest Models', note: 'Ranked by tokens per second' },
       { href: `${base}speed/`, label: 'Speed Comparison', note: 'TTFT and output speed references' },
@@ -216,6 +222,7 @@ const mobileSections = [
     links: [
       { href: `${base}models/`, label: 'Model Directory' },
       { href: `${base}compare/llm/`, label: 'LLM Comparison' },
+      { href: `${base}frontier/`, label: 'Frontier Matrix' },
       { href: `${base}compare/head-to-head/`, label: 'Head-to-Head' },
       { href: `${base}leaderboard/`, label: 'Leaderboard Desk' },
       { href: `${base}reliability-floor/`, label: 'Reliability Floor' },
@@ -226,6 +233,7 @@ const mobileSections = [
     title: 'Benchmarks and prices',
     links: [
       { href: `${base}benchmarks/`, label: 'Benchmark Library' },
+      { href: `${base}model-prices/`, label: 'Official Price List' },
       { href: `${base}calculator/`, label: 'Pricing Calculator' },
       { href: `${base}fastest/`, label: 'Fastest Models' },
       { href: `${base}cheapest/`, label: 'Cheapest Models' },
@@ -255,6 +263,7 @@ const mobileSections = [
       { href: `${base}blog/`, label: 'Blog' },
       { href: `${base}academy/`, label: 'AI Academy' },
       { href: `${base}glossary/`, label: 'Glossary' },
+      { href: `${base}tools/`, label: 'Tool Guide' },
       { href: `${base}quiz/`, label: 'Which AI?' },
       { href: `${base}references/`, label: 'References' },
       { href: `${base}finds/`, label: 'AI Finds' },
@@ -301,7 +310,9 @@ const footerSections = [
   {
     title: 'Contact and social',
     links: [
-      { href: `${base}about/`, label: 'About this hub' },
+      { href: `${base}about/`, label: 'About' },
+      { href: `${base}contact/`, label: 'Contact' },
+      { href: `${base}privacy/`, label: 'Privacy' },
       { href: `${base}collection-policy/`, label: 'Collection policy' },
       { href: `${base}methodology/`, label: 'Methodology' },
       { href: `${base}transparency/`, label: 'Transparency' },
@@ -346,6 +357,7 @@ const compactNav = [
     href: `${base}compare/llm/`,
     children: [
       { href: `${base}compare/llm/`, label: 'LLM Compare', note: 'Prices, speed, context, and quality' },
+      { href: `${base}frontier/`, label: 'Frontier Matrix', note: 'Intelligence vs API cost and output speed' },
       { href: `${base}compare/head-to-head/`, label: 'Head-to-Head', note: 'Compare two models directly' },
       { href: `${base}best-value/`, label: 'Best Value', note: 'Quality per blended cost' },
     ],
@@ -368,16 +380,8 @@ const compactNav = [
 
 function formatTickerTime(value: string): string {
   const parsed = new Date(value);
-  if (Number.isNaN(parsed.getTime())) return 'live';
-
-  const diffHours = Math.floor((Date.now() - parsed.getTime()) / (1000 * 60 * 60));
-  if (diffHours < 1) return 'now';
-  if (diffHours < 24) return `${diffHours}h`;
-
-  const diffDays = Math.floor(diffHours / 24);
-  if (diffDays < 10) return `${diffDays}d`;
-
-  return parsed.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+  if (Number.isNaN(parsed.getTime())) return '';
+  return parsed.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Europe/London' });
 }
 
 const latestActivities = getLatestActivities(10, base);
@@ -389,7 +393,6 @@ const globalTickerItems = tickerActivities.map((item) => ({
   title: item.title,
   category: activityTypeLabel(item),
 }));
-const latestTickerDate = latestActivities[0]?.date ?? null;
 const routeSegments = currentPath
   .replace(basePath, '')
   .split('/')
@@ -397,10 +400,7 @@ const routeSegments = currentPath
 const routeLabel = routeSegments.length > 0
   ? routeSegments.map((segment) => segment.replace(/-/g, ' ')).join(' / ')
   : 'home';
-const routeTemplateTickerItems = globalTickerItems.length > 0
-  ? globalTickerItems
-  : [{ href: `${base}updates/`, time: 'live', title: 'Source pipeline ready', category: 'data' }];
-const routeTemplateRefreshLabel = latestTickerDate ? `Refreshed ${formatTickerTime(latestTickerDate)}` : 'Refreshed live';
+const routeTemplateTickerItems = globalTickerItems;
 const routeTerminalPath = routeSegments.length > 0 ? `/${routeSegments.join('/')}/` : '/';
 const routeTerminalCommand = routeSegments.length > 0 ? `open ${routeTerminalPath}` : 'home';
 const routeTerminalStatusItems = routeTemplateTickerItems.slice(0, 4);
@@ -428,11 +428,28 @@ const routeTerminalStatusItems = routeTemplateTickerItems.slice(0, 4);
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,700&display=swap"
-      rel="stylesheet"
-    />
+    <link id="airh-web-fonts" href={isHomePage ? undefined : fontStylesheet} data-font-href={isHomePage ? fontStylesheet : undefined} rel="stylesheet" media="print" data-screen-media={fontMedia} />
+    <script is:inline>
+      (() => {
+        const link = document.getElementById('airh-web-fonts');
+        const showFonts = () => { link.media = link.dataset.screenMedia; };
+        if (link.sheet) showFonts();
+        else link.addEventListener('load', showFonts, { once: true });
+        if (link.dataset.fontHref) {
+          const desktop = window.matchMedia(link.dataset.screenMedia);
+          const loadDesktopFonts = () => {
+            if (!desktop.matches) return;
+            link.href = link.dataset.fontHref;
+            desktop.removeEventListener('change', loadDesktopFonts);
+          };
+          desktop.addEventListener('change', loadDesktopFonts);
+          loadDesktopFonts();
+        }
+      })();
+    </script>
+    <noscript><link rel="stylesheet" href={fontStylesheet} media={fontMedia} /></noscript>
 
+    {!isHomePage && <link rel="stylesheet" href={routeStyles} />}
     <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
     <link rel="apple-touch-icon" href={`${base}apple-touch-icon.png`} />
     <link rel="alternate" type="application/rss+xml" title="The AI Resource Hub RSS" href={`${base}rss.xml`} />
@@ -547,7 +564,7 @@ const routeTerminalStatusItems = routeTemplateTickerItems.slice(0, 4);
           </div>
 
           <div class="airh-compact-actions">
-            <GlobalSearch items={searchIndex} baseUrl={base} variant="compact" />
+            <GlobalSearch baseUrl={base} variant="compact" />
 
             <details class="airh-theme-menu">
               <summary class="airh-tool-icon" data-airh-tip="Pick a colour palette for the site.">
@@ -563,26 +580,25 @@ const routeTerminalStatusItems = routeTemplateTickerItems.slice(0, 4);
               </div>
             </details>
 
-            <button type="button" class="airh-signin-placeholder" data-airh-tip="Coming soon: sign in to save filters, watchlist, and layout.">Sign in</button>
           </div>
         </nav>
       </header>
     )}
 
     {compactChrome && !isHomePage && globalTickerItems.length > 0 && (
-      <div class="airh-site-ticker" aria-label="Latest AI Resource Hub updates">
+      <div class="airh-site-ticker">
         <div class="airh-site-ticker-inner">
           <a
             href={`${base}updates/`}
             class="airh-site-ticker-stamp"
-            data-airh-tip={latestTickerDate ? `Latest source activity: ${new Date(latestTickerDate).toLocaleString('en-GB')}.` : 'Latest source activity from the Hub data pipeline.'}
+            data-airh-tip="Recent activity across the Hub."
           >
             <span class="airh-pulse-dot"></span>
             What's new
           </a>
-          <div class="airh-site-ticker-window">
+          <div class="airh-site-ticker-window" role="region" aria-label="Latest AI Resource Hub updates" data-airh-scroll-region tabindex="0">
             <div class="airh-site-ticker-stream">
-              {[...globalTickerItems, ...globalTickerItems].map((item) => (
+              {globalTickerItems.map((item) => (
                 <a href={item.href} class="airh-site-ticker-item">
                   <span>{item.time}</span>
                   <b data-ticker-type={item.category.toLowerCase()}>{item.category}</b>
@@ -671,7 +687,7 @@ const routeTerminalStatusItems = routeTemplateTickerItems.slice(0, 4);
             </div>
           </details>
 
-          <GlobalSearch items={searchIndex} baseUrl={base} />
+          <GlobalSearch baseUrl={base} />
 
           <button
             id="theme-toggle"
@@ -776,14 +792,14 @@ const routeTerminalStatusItems = routeTemplateTickerItems.slice(0, 4);
               <h2>Every card is a fact.</h2>
             </div>
             <div>
-              <span>{routeTemplateRefreshLabel}</span>
+              <span>Recent hub activity</span>
               <span>{routeLabel}</span>
-              <span>{routeTemplateTickerItems.length} freshness lanes</span>
+              {routeTemplateTickerItems.length > 0 && <span>{routeTemplateTickerItems.length} recent updates</span>}
             </div>
           </header>
 
           <div class="airh-route-template-chrome airh-route-dossier-ticker" aria-hidden="true">
-            <a href={`${base}updates/`}><span class="airh-pulse-dot"></span> Updated</a>
+            <a href={`${base}updates/`}><span class="airh-pulse-dot"></span> Updates</a>
             <div>
               {[...routeTemplateTickerItems, ...routeTemplateTickerItems].map((item) => (
                 <a href={item.href}><span>{item.time}</span><strong>{item.title}</strong></a>
@@ -797,7 +813,7 @@ const routeTerminalStatusItems = routeTemplateTickerItems.slice(0, 4);
               <span>Monitor</span>
             </div>
             <a href={`${base}models/`}>Search models, benchmarks, news <span>Cmd K</span></a>
-            <p><span class="airh-pulse-dot"></span> Hourly source check is green.</p>
+            <p><span class="airh-pulse-dot"></span> Recent hub activity</p>
           </header>
 
           <div class="airh-route-template-chrome airh-route-monitor-tabs" aria-hidden="true">
@@ -818,7 +834,7 @@ const routeTerminalStatusItems = routeTemplateTickerItems.slice(0, 4);
                 <span>v2 / terminal</span>
               </div>
               <div>
-                <span>{routeTemplateRefreshLabel}</span>
+                <span>Recent hub activity</span>
                 <span>{routeLabel}</span>
                 <span>[?] help - [esc] visual</span>
               </div>
@@ -854,18 +870,18 @@ const routeTerminalStatusItems = routeTemplateTickerItems.slice(0, 4);
             <div class="airh-route-monitor-live">
               <span class="airh-pulse-dot"></span>
               <div>
-                <p>Since you were last here</p>
-                <strong>Just now</strong>
+                <p>AI Resource Hub</p>
+                <strong>Recent updates</strong>
               </div>
             </div>
-            <section>
-              <h2>Now rail</h2>
+            {routeTemplateTickerItems.length > 0 && <section>
+              <h2>Latest activity</h2>
               <ul>
                 {routeTemplateTickerItems.slice(0, 5).map((item) => (
                   <li><a href={item.href}><span>{item.time}</span>{item.title}</a></li>
                 ))}
               </ul>
-            </section>
+            </section>}
             <section>
               <h2>Route feed</h2>
               <p>{routeLabel}</p>
@@ -878,7 +894,7 @@ const routeTerminalStatusItems = routeTemplateTickerItems.slice(0, 4);
       )}
     </main>
 
-    <footer class="relative mt-auto border-t border-(--color-border-strong) bg-(--color-bg-secondary)">
+    <footer data-site-footer class="relative mt-auto border-t border-(--color-border-strong) bg-(--color-bg-secondary)">
       <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-(--color-accent)/40 to-transparent"></div>
       <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div class="grid gap-10 lg:grid-cols-[1.35fr_1fr_1fr_1fr_1fr]">
@@ -1036,6 +1052,7 @@ const routeTerminalStatusItems = routeTemplateTickerItems.slice(0, 4);
       });
     </script>
     <script src={`${base}cross-site-nav.js`} defer></script>
+    <script is:inline src={`${base}visit-count.js`} data-endpoint={PAGE_COUNT_ENDPOINT} defer></script>
   <script>
  const markTables=()=>{document.querySelectorAll('table').forEach(table=>{if(table.parentElement?.hasAttribute('data-airh-scroll-region'))return;const region=document.createElement('div');region.className='airh-table-scroll';region.tabIndex=0;region.setAttribute('role','region');region.setAttribute('aria-label','Scrollable data table');region.dataset.airhScrollRegion='true';table.before(region);region.append(table);});};
  markTables();new MutationObserver(markTables).observe(document.body,{childList:true,subtree:true});

@@ -239,8 +239,13 @@ async function main() {
   const pgCount = await writeToPostgres(allScores);
   console.log(`  Postgres: ${pgCount} scores written`);
 
-  logScrapeRun(db, 'creative-benchmarks', isLive ? 'live' : 'fallback', allScores.length);
-  console.log(`\n  Source: ${isLive ? 'LIVE from Artificial Analysis' : 'CACHED fallback data'}`);
+  const status = allScores.length === 0 ? 'error' : isLive ? 'live' : 'cached';
+  logScrapeRun(db, 'creative-benchmarks', status, sqliteCount, JSON.stringify({
+    rows: allScores.length, postgresRows: pgCount,
+    reason: aaBlocked?.reason ?? (status === 'error' ? 'No permitted creative scores returned' : null),
+  }));
+  db.close();
+  console.log(`\n  Source: ${status}`);
   console.log('  Done.');
 }
 

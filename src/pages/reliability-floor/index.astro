@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import FirstPartyReliability from '../../components/FirstPartyReliability.astro';
 import {
   getReliabilityFloorOverview,
   RELIABILITY_DIMENSIONS,
@@ -90,11 +91,14 @@ const sourceRows = overview.sources.map((source) => ({
     </div>
 
     <div class="desk-tabs" aria-label="Reliability Floor sections">
+      <a href="#first-party">Our benchmark</a>
       <a href="#floor-table">Floor table</a>
       <a href="#dimensions">Dimensions</a>
       <a href="#sources">Sources and harness context</a>
       <a href={`${base}methodology/`}>Methodology</a>
     </div>
+
+    <FirstPartyReliability {base} />
 
     <section id="floor-table" class="desk-section">
       <div class="desk-section-head">

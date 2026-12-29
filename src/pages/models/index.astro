@@ -1,5 +1,8 @@
 ---
-import { MODEL_FIELD_REVIEWS } from '../../../scripts/lib/model-field-reviews';
+import { MODEL_FIELD_REVIEWS, MODEL_PAGE_REVIEWS } from '../../../scripts/lib/model-field-reviews';
+import ModelPriceCitation from '../../components/ModelPriceCitation';
+import ReleaseList from '../../components/ReleaseList.astro';
+import { modelReleaseDesk } from '../../data/model-release-desk.generated';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getBenchmarkScores, getLastScrapeTime, getPublicModelsByCategory } from '../../db/queries';
 
@@ -13,6 +16,8 @@ const models = categories
     const releasedDelta = Date.parse(b.released ?? '') - Date.parse(a.released ?? '');
     return releasedDelta || a.provider_name.localeCompare(b.provider_name) || a.name.localeCompare(b.name);
   });
+const listedIds = new Set([...models.map(model => model.id), ...MODEL_PAGE_REVIEWS.map(model => model.id)]);
+const otherReleases = modelReleaseDesk.releases.filter(release => !listedIds.has(release.id));
 const benchmarkCounts = new Map<string, number>();
 
 for (const row of getBenchmarkScores()) {
@@ -32,6 +37,7 @@ function formatDate(value: string | null | undefined): string {
     day: 'numeric',
     month: 'short',
     year: 'numeric',
+    timeZone: 'Europe/London',
   });
 }
 
@@ -88,18 +94,24 @@ function formatPrice(value: number): string {
         </div>
       </div>
     </header>
-
     <div class="desk-note">
       This directory is intentionally factual. It does not decide which model is best; for scored views use
       <a href={`${base}leaderboard/`}>the leaderboard desk</a>, <a href={`${base}reliability-floor/`}>Reliability Floor</a>,
       or <a href={`${base}compare/head-to-head/`}>head-to-head comparison</a>.
     </div>
 
+    {otherReleases.length > 0 && (
+      <section class="desk-section" aria-labelledby="tracked-releases-title">
+        <h2 id="tracked-releases-title">Recent model releases</h2>
+        <ReleaseList releases={otherReleases} showProvider />
+      </section>
+    )}
+
     <section class="desk-section" aria-labelledby="reviewed-models-title">
       <h2 id="reviewed-models-title">Vendor field reviews</h2>
-      <p>Specifications and prices have individual source links and check dates. Missing values are marked unverified.</p>
+      <p>Specifications and prices show their sources and check dates. Missing values are marked unverified.</p>
       <ul>
-        {MODEL_FIELD_REVIEWS.map(review => <li><a href={base + 'models/' + review.id + '/'}>{String(review.fields.name.value ?? review.id)}</a> - {review.fields.name.verification === 'verified' ? (review.fields.status.value === 'retired' ? 'Retired' : 'Vendor-confirmed identity') : 'Discovery only, unverified'}</li>)}
+        {MODEL_PAGE_REVIEWS.map(review => <li><a href={base + 'models/' + review.id + '/'}>{String(review.fields.name.value ?? review.id)}</a> - {review.fields.name.verification === 'verified' ? (review.fields.status?.value === 'retired' ? 'Retired' : 'Vendor-confirmed identity') : 'Discovery only, unverified'}</li>)}
       </ul>
     </section>
 
@@ -156,7 +168,7 @@ function formatPrice(value: number): string {
           <tbody id="model-directory-body">
             {models.map((model) => {
               const count = benchmarkCounts.get(model.id) ?? 0;
-              const modalities = model.modality.split(',').map((item: string) => item.trim()).filter(Boolean);
+              const modalities = (model.modality ?? '').split(',').map((item: string) => item.trim()).filter(Boolean);
 
               return (
                 <tr
@@ -186,7 +198,7 @@ function formatPrice(value: number): string {
                   </td>
                   <td>{formatDate(model.released)}</td>
                   <td>{model.context_window > 0 ? formatTokens(model.context_window) : 'Unknown'}</td>
-                  <td>{formatPrice(model.input_price)} / {formatPrice(model.output_price)}</td>
+                  <td>{formatPrice(model.input_price)} / {formatPrice(model.output_price)}<ModelPriceCitation citation={model.token_price_citation} /></td>
                   <td>{count > 0 ? `${count} rows` : 'No comparable evidence yet'}</td>
                 </tr>
               );

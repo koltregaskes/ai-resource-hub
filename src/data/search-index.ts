@@ -43,7 +43,7 @@ export function getSearchIndex(base: string): SearchItem[] {
       title: model.name,
       type: 'model',
       category: model.category,
-      description: model.notes ?? `${model.category.toUpperCase()} model by ${model.provider_name}`,
+      description: `${model.category.toUpperCase()} catalogue entry from ${model.provider_name}`,
       url: `${base}models/${model.id}/`,
       provider: model.provider_name,
     });
@@ -149,6 +149,7 @@ export function getSearchIndex(base: string): SearchItem[] {
   }
 
   const sectionPages = [
+    { id: 'model-prices', title: 'Official AI Model Pricing', description: 'Vendor list prices, billing units and verification dates' },
     { id: 'models', title: 'AI Model Directory', description: 'Search and filter tracked AI models by provider, category, status, release date, pricing, and benchmark coverage' },
     { id: 'benchmarks', title: 'AI Benchmark Library', description: 'Benchmark matrix, external benchmark sources, and reliability-eval references' },
     { id: 'reliability-floor', title: 'Reliability Floor', description: 'Everyday trust benchmark for factuality, grounding, retrieval, memory, abstention, and instruction following' },
@@ -175,6 +176,7 @@ export function getSearchIndex(base: string): SearchItem[] {
     { id: 'pricing-trends', title: 'AI Pricing Trends', description: 'Track AI model pricing trends — how costs have dropped and where pricing is heading' },
     { id: 'fastest', title: 'Fastest AI Models', description: 'Ranked list of the fastest AI language models by tokens per second' },
     { id: 'cheapest', title: 'Cheapest AI Models', description: 'Find the most affordable AI language models ranked by price per million tokens' },
+    { id: 'frontier', title: 'Frontier Matrix', description: 'Compare model intelligence, output speed and annual API costs on your workload' },
     { id: 'best-value', title: 'Best Value AI Models', description: 'AI models ranked by source-backed benchmark composite per dollar' },
     { id: 'multimodal', title: 'Multimodal AI Models', description: 'AI models that can process text, images, audio, and video' },
     { id: 'context-window', title: 'Context Window Comparison', description: 'Compare AI model context window sizes from 4K to 4M+ tokens' },

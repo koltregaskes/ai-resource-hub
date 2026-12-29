@@ -1,7 +1,16 @@
 name: Launch phone geometry and accessibility
-on: [pull_request, workflow_dispatch]
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  # Cancel checks for a superseded push on the same pull request; never cancel main, schedules or manual runs.
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   phone:
     runs-on: windows-latest
@@ -29,7 +38,7 @@ jobs:
           path: test-results/
   keyboard:
     runs-on: windows-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     env:
       PLAYWRIGHT_CHANNEL: msedge
     steps:

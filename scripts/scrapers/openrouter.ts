@@ -245,6 +245,7 @@ function resolveDbId(orModel: OpenRouterModel, validModelIds: Set<string>): stri
   const mapped = MODEL_MAP[orModel.id];
   if (mapped) return mapped;
 
+  // Resolve existing IDs before discovery so a later scrape preserves their review state.
   const derived = deriveModelIdFromOpenRouterId(orModel.id);
   if (validModelIds.has(derived)) return derived;
 

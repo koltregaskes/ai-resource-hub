@@ -1,0 +1,33 @@
+{
+  "capturedAt": "2026-12-06",
+  "results": [
+    {
+      "id": "gpt-5.2",
+      "name": "GPT-5.2",
+      "metaScore": 52.1,
+      "firstMeasurementDate": "2025-12-11",
+      "lastMeasurementDate": "2025-12-11"
+    },
+    {
+      "id": "gemini-3-pro",
+      "name": "Gemini 3 Pro",
+      "metaScore": 51.4,
+      "firstMeasurementDate": "2026-02-05",
+      "lastMeasurementDate": "2026-02-05"
+    },
+    {
+      "id": "claude-opus-4.5",
+      "name": "Claude Opus 4.5",
+      "metaScore": 51.4,
+      "firstMeasurementDate": "2026-02-05",
+      "lastMeasurementDate": "2026-02-05"
+    },
+    {
+      "id": "claude-sonnet-4.5",
+      "name": "Claude Sonnet 4.5",
+      "metaScore": 49.1,
+      "firstMeasurementDate": "2026-02-05",
+      "lastMeasurementDate": "2026-02-05"
+    }
+  ]
+}

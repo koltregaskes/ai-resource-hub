@@ -252,10 +252,10 @@ Used only when the script's pattern list can't tell whether a reply is `answered
   - **Planning bound:** every request once at its task's output limit, plus a 15% allowance for retries. The harness refuses to start if this is above the remaining cap. The fix is then a shorter model list in the run config, never a silently lower limit.
   - **Absolute bound:** every slot using all 3 permitted requests at the output limit. This is printed for information only.
 - **The 15% is a planning allowance, not a guarantee.** If retries run above it, the per-request reservation still stops spending at the cap, and the run ends as "interrupted by cap", with its unstarted slots listed. We accept that risk in exchange for not reserving three requests for every slot. An interrupted run isn't published as a result.
-  - Why the default limit is 4,096: the first review put four OpenAI models at about $101 worst case at 8,192 output tokens, above the $90 cap before judges or retries.
+  - Why the default limit is 4,096: the first review put four OpenAI models at about $101 worst case at 8,192 output tokens, above the OpenAI cap before judges or retries.
 - **Canary first:** the first paid step is 2 public tasks per model with 1 repeat, inside the same ledger and counted in the pre-flight figures above, with its permitted retries. It isn't a result and isn't published. The adapters, usage fields, finish reasons and charges are reviewed before the full run starts.
 - **Judging:** every checklist task with a judged check × 3 slots × 2 judges per model, plus the qualification calls, all reserved the same way. The pre-flight counts them from the admitted task set. Judge cost is reported separately from model cost.
-- **Order:** every call that spends OpenAI credit finishes before 20 Nov 2026, including OpenAI judging of Anthropic answers. So the Anthropic model runs that need an OpenAI judge are scheduled before that date too.
+- **Order:** every call that spends OpenAI credit finishes before that credit expires (date private), including OpenAI judging of Anthropic answers. So the Anthropic model runs that need an OpenAI judge are scheduled before then too.
 
 ## Keys and safety
 
@@ -277,7 +277,7 @@ Used only when the script's pattern list can't tell whether a reply is `answered
 ## New models
 
 - A new model is run on the current task-set version, under the same settings rule, when we have API access.
-- After the current credits expire (OpenAI 20 Nov, Anthropic 27 Nov 2026), any further paid run is new spending and needs Kol's yes first.
+- Once the current prepaid credit is used or expires, any further paid run is new spending and needs Kol's yes first.
 
 ## On the page (`/benchmarks/day-to-day/`)
 
@@ -302,7 +302,7 @@ Used only when the script's pattern list can't tell whether a reply is `answered
 3. **Judges:** one call per judge per answer; judge failures are `judge_unresolved` and never the model's failure; the dispute rate is defined; qualification is per checklist item on a balanced, frozen set.
 4. **Bootstrap fully specified** (stratified by family, 20,000 resamples, percentile, fixed seed), with degenerate cases flagged. The "±8 to ±12" claim is removed.
 5. **Interval overlap is a display label only.** There are no tied rank groups from overlap; comparisons stay descriptive.
-6. **Budget:** dated price receipts from providers' own pages; worst-case reservation in place of an average estimate; judges inside the caps; OpenAI judging before 20 Nov. The $18 example is removed.
+6. **Budget:** dated price receipts from providers' own pages; worst-case reservation in place of an average estimate; judges inside the caps; OpenAI judging before that credit expires. The $18 example is removed.
 7. **Keys:** per Kol's instruction, the harness loads exactly two named entries from his private key file into memory at run time. Keys never enter an environment variable, and a missing name stops the run with "key not found".
 8. **Rotation arithmetic fixed** (10 public tasks retire each quarter, so the set stays 40 and 20). Private and public run records are separated by an allowlist, and the leak claim is narrowed.
 9. **Harness contract:** timeout scope, output-limit mapping, truncation, tools policy, missing usage, and cost and time definitions.

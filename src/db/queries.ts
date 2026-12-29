@@ -1,3 +1,5 @@
+import type { TokenPriceCitation } from '../data/model-prices';
+import type { ModelVerification } from '../data/model-verification';
 import { applyModelFieldEvidence } from '../../scripts/lib/public-model-fields';
 /**
  * Database query functions for The AI Resource Hub.
@@ -295,6 +297,9 @@ export interface CategoryModel {
 }
 
 type CompatModel = DBModelDetail & CategoryModel & {
+  field_states: ReturnType<typeof applyModelFieldEvidence>['field_states'];
+  model_verification?: ModelVerification;
+  token_price_citation?: TokenPriceCitation | null;
   provider_name: string;
   provider_colour: string;
   provider_website: string | null;
@@ -379,6 +384,8 @@ export interface BenchmarkDetail {
 }
 
 export interface BenchmarkModelScore {
+  model_version: string | null;
+  stderr: number | null;
   model_id: string;
   benchmark_id: string;
   benchmark_name: string;
@@ -523,6 +530,8 @@ export function getModelBenchmarks(modelId: string): BenchmarkModelScore[] {
     source: score.source ?? null,
     source_url: score.source_url ?? null,
     measured_at: score.measured_at ?? null,
+    model_version: score.model_version ?? null,
+    stderr: score.stderr ?? null,
     category: score.category ?? score.model_category ?? '',
   }));
 }
@@ -540,6 +549,8 @@ export function getScoresForBenchmark(benchmarkId: string): BenchmarkModelScore[
     source: score.source ?? null,
     source_url: score.source_url ?? null,
     measured_at: score.measured_at ?? null,
+    model_version: score.model_version ?? null,
+    stderr: score.stderr ?? null,
     category: score.category ?? score.model_category ?? '',
   }));
 }

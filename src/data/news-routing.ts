@@ -159,7 +159,7 @@ function getImportanceScore(value: number | string | null | undefined): number {
   return Number.isFinite(parsed) ? parsed : 0;
 }
 
-export function routeAiResourceHubNews<T extends NewsRouteCandidate>(items: T[]): RoutedNewsItem[] {
+export function routeAiResourceHubNews<T extends NewsRouteCandidate>(items: T[]): Array<T & RoutedNewsItem> {
   const curated = curateNewsItems(items);
   const includeTags = new Set<string>(AI_RESOURCE_HUB_SITE?.includeTags ?? []);
   const excludeTags = new Set<string>(AI_RESOURCE_HUB_SITE?.excludeTags ?? []);

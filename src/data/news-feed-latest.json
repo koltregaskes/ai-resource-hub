@@ -1,118 +1,108 @@
 {
-  "generated": "2026-05-25T13:38:21.766Z",
   "site": "AI Resource Hub",
-  "article_count": 7,
+  "generated": "2026-12-29T08:18:27.685Z",
+  "provenance": "automated-rss-fallback",
+  "article_count": 10,
   "articles": [
     {
-      "title": "Workbench Launches Open Source BullMQ Dashboard For Node Backends",
-      "url": "https://x.com/pontusab/status/2058588422001029549",
-      "source": "Aligned News (Scoble)",
-      "tags": [
-        "model_release",
-        "open_source"
-      ],
-      "matching_tags": [
-        "model_release",
-        "open_source"
-      ],
-      "importance": 0.74,
-      "date": "2026-05-25T01:21:33.840Z",
-      "summary": "Workbench launched as an open-source BullMQ dashboard with flows, metrics, schedulers, and search for Node backends.",
-      "category": "ai_tools"
+      "title": "AI’s gift to workers in 2027 could be more security holes to patch",
+      "url": "https://techcrunch.com/2026/12/28/ais-gift-to-workers-in-2027-could-be-more-security-holes-to-patch/",
+      "source": "TechCrunch AI",
+      "summary": "AI hasn't brought a job apocalypse yet, but it's squeezing junior programmers while creating construction work and, potentially, more demand for people to defend against cyber threats.",
+      "category": "ai_tools",
+      "tags": [],
+      "importance": 0.5,
+      "date": "2026-12-28T22:30:28.000Z"
     },
     {
-      "title": "SpecBench Tests Reward Hacking In Long Horizon Coding Agents",
-      "url": "https://x.com/WecoAI/status/2057503162945118637",
-      "source": "Aligned News (Scoble)",
-      "tags": [
-        "benchmark",
-        "evaluation"
-      ],
-      "matching_tags": [
-        "benchmark",
-        "evaluation"
-      ],
-      "importance": 0.6599999999999999,
-      "date": "2026-05-24T18:23:12.339Z",
-      "summary": "SpecBench is a benchmark for measuring reward hacking in long horizon coding agents, a useful anomaly in the agent evaluation stack.",
-      "category": "ai_tools"
+      "title": "Can a word-guessing game keep AI under control?",
+      "url": "https://techcrunch.com/2026/12/28/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/",
+      "source": "TechCrunch AI",
+      "summary": "Perplexity offers a way to accurately measure the capabilities of frontier AI models — but it's not as simple as it sounds.",
+      "category": "ai_tools",
+      "tags": [],
+      "importance": 0.5,
+      "date": "2026-12-28T21:27:00.000Z"
     },
     {
-      "title": "OpenGuardrails: An Open-Source Context-Aware AI Guardrails Platform",
-      "url": "https://paperswithcode.com/papers/2510.19169",
-      "source": "Papers With Code",
-      "tags": [
-        "research_paper",
-        "open_source"
-      ],
-      "matching_tags": [
-        "research_paper",
-        "open_source"
-      ],
-      "importance": 0.64,
-      "date": "2026-05-25T06:00:24.397Z",
-      "summary": null,
-      "category": "ai_research"
+      "title": "When OpenAI ships your roadmap: 5 lessons for AI founders in 2027",
+      "url": "https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027/",
+      "source": "TechCrunch AI",
+      "summary": "As OpenAI and Anthropic expand into new markets, a venture capitalist and two tech executives share five lessons for AI startup founders looking to stay competitive and succeed in 2027.",
+      "category": "ai_tools",
+      "tags": [],
+      "importance": 0.5,
+      "date": "2026-12-28T20:33:01.000Z"
     },
     {
-      "title": "The Real AI Question Is Whether Product Behavior Beats Press Releases",
-      "url": "https://x.com/aiedge_/status/2058384253042467194",
-      "source": "Aligned News (Scoble)",
-      "tags": [
-        "model_release"
-      ],
-      "matching_tags": [
-        "model_release"
-      ],
-      "importance": 0.6599999999999999,
-      "date": "2026-05-24T18:23:13.327Z",
-      "summary": "Claude Mythos appearing in product surfaces raises the question of whether AI news now breaks through interfaces before announcements.",
-      "category": "ai_tools"
+      "title": "Trump refuses to sign tougher AI export control bill — but will let it become law",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act",
+      "source": "The Verge AI",
+      "summary": "President Donald Trump says he won't sign an export control bill limiting China's access to advanced AI chips, but will allow it to become law, as reported earlier by CNBC. In a Truth Social post on Sunday, Trump writes that the new legislation is \"misguided\" and will do \"serious damage to our relationship with China.\"",
+      "category": "ai_tools",
+      "tags": [],
+      "importance": 0.5,
+      "date": "2026-12-28T15:13:10.000Z"
     },
     {
-      "title": "Relaunching PapersWithCode with new features    nielsr • about 17 hours ago •  4",
-      "url": "https://huggingface.co/blog/nielsr/paperswithcode-launch",
-      "source": "Hugging Face Blog",
-      "tags": [
-        "model_release"
-      ],
-      "matching_tags": [
-        "model_release"
-      ],
-      "importance": 0.5800000000000001,
-      "date": "2026-05-25T06:00:10.763Z",
-      "summary": null,
-      "category": "ai_models"
+      "title": "2026 was the year that AI changed security forever",
+      "url": "https://arstechnica.com/security/2026/12/2026-was-the-year-that-ai-changed-security-forever/",
+      "source": "Ars Technica AI",
+      "summary": "The good, the bad, and the hype of AI's role in today's security regimens.",
+      "category": "ai_tools",
+      "tags": [],
+      "importance": 0.5,
+      "date": "2026-12-28T13:00:38.000Z"
     },
     {
-      "title": "Deriving the PPO Loss from First Principles    garg-aayush • Dec 25, 2025 •  44",
-      "url": "https://huggingface.co/blog/garg-aayush/ppo-from-first-principle",
-      "source": "Hugging Face Blog",
-      "tags": [
-        "model_release"
-      ],
-      "matching_tags": [
-        "model_release"
-      ],
-      "importance": 0.5800000000000001,
-      "date": "2026-05-24T18:00:13.987Z",
-      "summary": null,
-      "category": "ai_models"
+      "title": "I’m ready to hand my inbox over to AI",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1062169/gmail-ai-inbox-meta-muse-chatgpt-dots-agents",
+      "source": "The Verge AI",
+      "summary": "I never want to look directly into my email inbox ever again. I delete the emails, then they come right back the next day. I unsubscribe from a list, and then somehow I'm signed right back up. Managing an inbox is a chore that's rarely worth the effort. But I think the time is near […]",
+      "category": "ai_tools",
+      "tags": [],
+      "importance": 0.5,
+      "date": "2026-12-28T13:00:00.000Z"
     },
     {
-      "title": "DataFlow: An LLM-Driven Framework for Unified Data Preparation and Workflow Automation in the Era of Data-Centric AI",
-      "url": "https://paperswithcode.com/papers/2512.16676",
-      "source": "Papers With Code",
-      "tags": [
-        "research_paper"
-      ],
-      "matching_tags": [
-        "research_paper"
-      ],
-      "importance": 0.5599999999999999,
-      "date": "2026-05-24T18:00:25.659Z",
-      "summary": null,
-      "category": "ai_research"
+      "title": "The year AI broke our faith in the written world",
+      "url": "https://www.theverge.com/tech/1062023/pangram-ai-writing-2026",
+      "source": "The Verge AI",
+      "summary": "AI writing is everywhere: on fanfiction websites and the opinion pages of major newspapers, in small literary journals you've never heard of, and magazines you have. Publishers are pulling books whose authors have been credibly accused of using AI; literary prizes are being awarded to stories likely generated, or perha",
+      "category": "ai_tools",
+      "tags": [],
+      "importance": 0.5,
+      "date": "2026-12-28T12:30:00.000Z"
+    },
+    {
+      "title": "The AI race to where?",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1061012/ai-race-rush-openai-anthropic-win",
+      "source": "The Verge AI",
+      "summary": "Whatever it is we're trying to achieve with AI, it feels like we're not doing it fast enough. We hear so much about the great AI race - the wonderfully versatile excuse for everything from spending extraordinary sums of money on compute and unleashing torrents of slop to relaxing safety standards and accelerating the d",
+      "category": "ai_tools",
+      "tags": [],
+      "importance": 0.5,
+      "date": "2026-12-28T12:00:00.000Z"
+    },
+    {
+      "title": "North Korean crypto hacks are reportedly powered by AI and social engineering",
+      "url": "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/",
+      "source": "TechCrunch AI",
+      "summary": "Even before a $6.3 billion hack prompted Binance to pause withdrawals for several days this fall, North Korean hackers had reportedly compromised the computers of at least five workers at the crypto exchange.",
+      "category": "ai_tools",
+      "tags": [],
+      "importance": 0.5,
+      "date": "2026-12-26T21:30:32.000Z"
+    },
+    {
+      "title": "Study finds AI chatbots abandon safe medical advice when users push back",
+      "url": "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/",
+      "source": "TechCrunch AI",
+      "summary": "While AI chatbots can offer solid medical advice when first asked, they will often abandon that advice in the face of user resistance, according to a new study.",
+      "category": "ai_tools",
+      "tags": [],
+      "importance": 0.5,
+      "date": "2026-12-26T18:25:12.000Z"
     }
   ]
 }

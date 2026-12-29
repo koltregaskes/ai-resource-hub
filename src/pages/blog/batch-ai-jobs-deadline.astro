@@ -7,7 +7,7 @@ import examples from '../../data/insights/2026-11-14-operations.json';
 const e = practitionerB2[0];
 ---
 <InsightArticle title={e.title} description={e.description} date="2026-11-14" type="Analysis" readTime="5 min" standfirst="A 50% batch discount is a price condition, and the workflow also needs a completion window, a way to spot missing results and time to recover them.">
-  <p>Overnight tagging looks like an obvious candidate for batch processing. Nobody is watching a chat window, the requests are independent and the results can arrive together. Before moving it, write down the actual deadline. “Ready for tomorrow” is too vague if the next system starts at six in the morning.</p>
+  <p>Overnight tagging looks like an obvious candidate for batch processing. Nobody is watching a chat window, the requests are independent and the results can arrive together. Before moving it, write down the actual deadline. “Ready by morning” is too vague if the next system starts at six.</p>
   <p>Anthropic's <a href={e.sources[0].url}>Message Batches guide</a>, read on 14 November 2026, offers a 50% discount and says batches expire after 24 hours. A job submitted at ten in the evening therefore needs more planning than the word “overnight” suggests. A completion window extending into the following evening does not promise results by breakfast.</p>
   <h2>What recovery does to the price</h2>
   <p>Take 1,000 independent jobs. Assume an ordinary request costs $0.02 and the batch version costs $0.01. These are invented rates. Assume too that an expired request is unbilled and can be completed with one ordinary request. Anthropic documents unbilled expiries; the number of expiries and successful recoveries below are assumptions.</p>

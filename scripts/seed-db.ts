@@ -334,7 +334,7 @@ const providers = [
   // Image generation providers
   ['stability', 'Stability AI', '#a855f7', 'https://stability.ai', null, 'https://platform.stability.ai/docs', 'Creator of Stable Diffusion open-source image generation models.', '2019-01-01', 'London, UK', 'Prem Akkaraju', '$200M+'],
   ['midjourney', 'Midjourney', '#5865f2', 'https://midjourney.com', 'https://status.midjourney.com', null, 'Independent research lab producing top-tier AI image generation.', '2021-08-01', 'San Francisco, CA', 'David Holz', 'Self-funded'],
-  ['blackforest', 'Black Forest Labs', '#1a1a2e', 'https://blackforestlabs.ai', null, null, 'Created FLUX image generation models. Founded by ex-Stability AI researchers.', '2024-03-01', 'Freiburg, Germany', 'Robin Rombach', '$31M'],
+  ['blackforest', 'Black Forest Labs', '#1a1a2e', 'https://blackforestlabs.ai', null, null, 'Develops the FLUX image generation models.', '2024-03-01', 'Freiburg, Germany', 'Robin Rombach', '$31M'],
   ['ideogram', 'Ideogram', '#ff6b6b', 'https://ideogram.ai', null, 'https://developer.ideogram.ai/docs', 'AI image generation specialising in text rendering within images.', '2023-08-01', 'Toronto, Canada', 'Mohammad Norouzi', '$80M+'],
   ['leonardo', 'Leonardo AI', '#9333ea', 'https://leonardo.ai', null, null, 'AI image and video generation platform for creative professionals.', '2022-01-01', 'Sydney, Australia', 'JJ Fiasson', '$31M'],
 
@@ -351,7 +351,7 @@ const providers = [
   ['01ai', '01.AI', '#ff3366', 'https://www.lingyiwanwu.com/en', null, null, 'Chinese AI company founded by Kai-Fu Lee. Creator of Yi model series.', '2023-03-01', 'Beijing, China', 'Kai-Fu Lee', '$1B+'],
   ['nvidia', 'NVIDIA', '#76b900', 'https://www.nvidia.com/en-us/ai/', null, 'https://docs.nvidia.com/nim/', 'Leading GPU maker and AI infrastructure provider. Creator of Nemotron models.', '1993-01-01', 'Santa Clara, CA', 'Jensen Huang', 'Public company'],
   ['inflection', 'Inflection AI', '#ff6b35', 'https://inflection.ai', null, 'https://docs.inflection.ai', 'Creator of Pi personal AI assistant and Inflection models.', '2022-01-01', 'Palo Alto, CA', 'Sean White', '$1.5B+'],
-  ['ssi', 'Safe Superintelligence', '#000000', 'https://ssi.inc', null, null, 'AI safety startup founded by Ilya Sutskever. Focused solely on safe superintelligence.', '2024-06-19', 'Palo Alto, CA', 'Ilya Sutskever', '$1B+'],
+  ['ssi', 'Safe Superintelligence', '#000000', 'https://ssi.inc', null, null, 'AI lab focused on safe superintelligence.', '2024-06-19', 'Palo Alto, CA', 'Ilya Sutskever', '$1B+'],
 
   // Audio, speech, voice, and sound providers
   ['elevenlabs', 'ElevenLabs', '#2563eb', 'https://elevenlabs.io', 'https://status.elevenlabs.io', 'https://elevenlabs.io/docs', 'Leading AI voice synthesis and cloning platform. Realistic speech generation.', '2022-01-01', 'New York, NY', 'Mati Staniszewski', '$101M+'],

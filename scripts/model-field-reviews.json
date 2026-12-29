@@ -489,22 +489,22 @@
         "checkedAt": "2026-11-13"
       },
       "inputPrice": {
-        "value": 2,
+        "value": 4,
         "verification": "verified",
         "sourceUrl": "https://ai.google.dev/gemini-api/docs/pricing#gemini-4-argon",
-        "checkedAt": "2026-11-13"
+        "checkedAt": "2026-12-11"
       },
       "outputPrice": {
-        "value": 10,
+        "value": 20,
         "verification": "verified",
         "sourceUrl": "https://ai.google.dev/gemini-api/docs/pricing#gemini-4-argon",
-        "checkedAt": "2026-11-13"
+        "checkedAt": "2026-12-11"
       },
       "cachedInputPrice": {
-        "value": 0.1,
+        "value": 0.2,
         "verification": "verified",
         "sourceUrl": "https://ai.google.dev/gemini-api/docs/pricing#gemini-4-argon",
-        "checkedAt": "2026-11-13"
+        "checkedAt": "2026-12-11"
       },
       "currency": {
         "value": "USD",
@@ -519,10 +519,10 @@
         "checkedAt": "2026-11-13"
       },
       "pricingConditions": {
-        "value": "Standard API pricing through 30 November 2026. From 1 December: USD 4 input, 20 output, 0.20 cached input per 1M tokens. Follow-up: https://github.com/koltregaskes/rooms-os-hub/issues/1535",
+        "value": "Standard API pricing: USD 4 input, 20 output, 0.20 cached input per 1M tokens, not available on the free tier (Google AI pricing page, re-read 11 Dec 2026). Google deprecates direct Argon selection on 15 Dec 2026; requests then route to Gemini 4 Carbon at Carbon rates. Follow-up: https://github.com/koltregaskes/rooms-os-hub/issues/1535",
         "verification": "verified",
         "sourceUrl": "https://ai.google.dev/gemini-api/docs/pricing#gemini-4-argon",
-        "checkedAt": "2026-11-13"
+        "checkedAt": "2026-12-11"
       }
     }
   },
@@ -953,7 +953,7 @@
         "checkedAt": "2026-11-13"
       },
       "pricingConditions": {
-        "value": "Off-peak input $0.66, output $1.98, cached input $0.022; peak input $1.32, output $3.96, cached input $0.044. Peak: 01:00-04:00 and 06:00-10:00 UTC Monday to Friday excluding Chinese public holidays.",
+        "value": "Off-peak input $0.66, output $1.98, cached input $0.022; peak input $1.32, output $3.96, cached input $0.044. Peak hours in the UK are 01:00–04:00 and 06:00–10:00 in winter (GMT), or 02:00–05:00 and 07:00–11:00 in summer (BST), Monday to Friday excluding Chinese public holidays.",
         "verification": "verified",
         "sourceUrl": "https://api-docs.deepseek.com/quick_start/pricing/",
         "checkedAt": "2026-11-13"
@@ -2901,6 +2901,1314 @@
         "sourceUrl": "https://docs.z.ai/llms.txt",
         "checkedAt": "2026-11-13",
         "reason": "Unverified: the vendor documentation index, GLM-5.3 model page and official pricing page do not identify this exact Prime variant. Base-model specifications are not inherited."
+      }
+    }
+  },
+  {
+    "id": "gpt-6.2-astra",
+    "summary": "Astra is the higher-priced option in the new pair. OpenAI positions it for complex projects; the figures below describe its published API contract, not a Hub performance assessment.",
+    "fields": {
+      "name": {
+        "value": "GPT-6.2 Astra",
+        "verification": "verified",
+        "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-6.2-astra",
+        "checkedAt": "2026-11-17"
+      },
+      "providerId": {
+        "value": "openai",
+        "verification": "verified",
+        "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-6.2-astra",
+        "checkedAt": "2026-11-17"
+      },
+      "released": {
+        "value": "2026-11-17",
+        "verification": "verified",
+        "sourceUrl": "https://developers.openai.com/api/docs/changelog",
+        "checkedAt": "2026-11-17",
+        "reason": "API release date from the dated changelog entry."
+      },
+      "contextWindow": {
+        "value": 1050000,
+        "verification": "verified",
+        "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-6.2-astra",
+        "checkedAt": "2026-11-17"
+      },
+      "maxOutput": {
+        "value": 128000,
+        "verification": "verified",
+        "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-6.2-astra",
+        "checkedAt": "2026-11-17"
+      },
+      "maxInput": {
+        "value": 922000,
+        "verification": "verified",
+        "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-6.2-astra",
+        "checkedAt": "2026-11-17"
+      },
+      "modality": {
+        "value": "Text and image input; text output",
+        "verification": "verified",
+        "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-6.2-astra",
+        "checkedAt": "2026-11-17",
+        "reason": "OpenAI's claim about supported modalities; not independently exercised in this review."
+      },
+      "inputPrice": {
+        "value": 8,
+        "verification": "verified",
+        "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-6.2-astra",
+        "checkedAt": "2026-11-17",
+        "reason": "Standard short-context text input, excluding tools and other processing tiers."
+      },
+      "outputPrice": {
+        "value": 40,
+        "verification": "verified",
+        "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-6.2-astra",
+        "checkedAt": "2026-11-17",
+        "reason": "Standard short-context text output, excluding tools and other processing tiers."
+      },
+      "cachedInputPrice": {
+        "value": 0.4,
+        "verification": "verified",
+        "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-6.2-astra",
+        "checkedAt": "2026-11-17",
+        "reason": "Cached reads, not cache writes."
+      },
+      "currency": {
+        "value": "USD",
+        "verification": "verified",
+        "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-6.2-astra",
+        "checkedAt": "2026-11-17"
+      },
+      "pricingUnit": {
+        "value": "per 1M tokens",
+        "verification": "verified",
+        "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-6.2-astra",
+        "checkedAt": "2026-11-17"
+      },
+      "pricingConditions": {
+        "value": "Standard text rates for requests with at most 272,000 input tokens. Above that threshold, input and cache rates double and output rates multiply by 1.5 for the entire request. Tools and other processing tiers are separate; consult the linked pricing documentation before estimating a bill.",
+        "verification": "verified",
+        "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-6.2-astra",
+        "checkedAt": "2026-11-17"
+      },
+      "apiId": {
+        "value": "gpt-6.2-astra",
+        "verification": "verified",
+        "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-6.2-astra",
+        "checkedAt": "2026-11-17"
+      },
+      "knowledgeCutoff": {
+        "value": "2026-05-18",
+        "verification": "verified",
+        "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-6.2-astra",
+        "checkedAt": "2026-11-17"
+      },
+      "cacheWritePrice": {
+        "value": 10,
+        "verification": "verified",
+        "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-6.2-astra",
+        "checkedAt": "2026-11-17",
+        "reason": "30-minute cache writes."
+      }
+    },
+    "claims": [
+      {
+        "text": "On its internal GDPval v2 evaluation, OpenAI reports a 6.2 percentage-point improvement over GPT-6 Astra. This is a change from the predecessor, not an absolute pass rate.",
+        "sourceUrl": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+        "checkedAt": "2026-11-18",
+        "reportedAt": "2026-11-17",
+        "evaluatedAt": "Unknown",
+        "effort": "Unknown",
+        "snapshot": "Unknown"
+      }
+    ],
+    "pageOnly": true,
+    "snapshotStatus": "Unknown",
+    "availability": [
+      {
+        "surface": "API",
+        "value": "Available from 17 November 2026.",
+        "sourceUrl": "https://developers.openai.com/api/docs/changelog",
+        "checkedAt": "2026-11-17",
+        "qualifiers": [
+          {
+            "text": "Ultrafast is available for this model in the API at launch.",
+            "sourceUrl": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+            "checkedAt": "2026-12-05"
+          }
+        ]
+      },
+      {
+        "surface": "ChatGPT Work",
+        "value": "Announced for Plus, Pro, Enterprise and Edu as part of the 17 November rollout.",
+        "sourceUrl": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+        "checkedAt": "2026-11-18",
+        "qualifiers": [
+          {
+            "text": "Enterprise and Edu: eligible users get access only once their workspace admin enables it.",
+            "sourceUrl": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+            "checkedAt": "2026-12-05"
+          },
+          {
+            "text": "Released as a preview in Work. In a managed workspace, which models a user sees depends on their seat and workspace settings.",
+            "sourceUrl": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+            "checkedAt": "2026-12-05"
+          },
+          {
+            "text": "Ultrafast: available with this model to Pro 500 subscribers. Pro 200 subscribers are getting Ultrafast starting with GPT-6.2 Sol; the announcement gives no date for Pro 200 Ultrafast on this model.",
+            "sourceUrl": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+            "checkedAt": "2026-12-05"
+          }
+        ]
+      },
+      {
+        "surface": "Codex",
+        "value": "Announced for Plus, Pro, Enterprise and Edu as part of the 17 November rollout.",
+        "sourceUrl": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+        "checkedAt": "2026-11-18",
+        "qualifiers": [
+          {
+            "text": "Enterprise and Edu: eligible users get access only once their workspace admin enables it.",
+            "sourceUrl": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+            "checkedAt": "2026-12-05"
+          },
+          {
+            "text": "Released as a preview in the Codex desktop app. In a managed workspace, which models a user sees depends on their seat and workspace settings.",
+            "sourceUrl": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+            "checkedAt": "2026-12-05"
+          },
+          {
+            "text": "Ultrafast: available with this model to Pro 500 subscribers. Pro 200 subscribers are getting Ultrafast starting with GPT-6.2 Sol; the announcement gives no date for Pro 200 Ultrafast on this model.",
+            "sourceUrl": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+            "checkedAt": "2026-12-05"
+          }
+        ]
+      },
+      {
+        "surface": "ChatGPT Chat",
+        "value": "Outside the 17 November rollout.",
+        "sourceUrl": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+        "checkedAt": "2026-11-17"
+      }
+    ],
+    "pricingEffective": {
+      "date": "2026-11-17",
+      "sourceUrl": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+      "scope": "the standard API input, cached-input and output rates",
+      "note": "The announcement does not give a date for the cache-write charge."
+    },
+    "independentResults": {
+      "sourceUrl": "https://artificialanalysis.ai/articles/openai-has-the-2-model-in-the-intelligence-index-with-the-release-of-gpt-6-2-astra-and-gpt-6-2-sol",
+      "checkedAt": "2026-11-18"
+    }
+  },
+  {
+    "id": "gpt-6.2-sol",
+    "summary": "Sol is the lower-priced option in the new pair. OpenAI positions it for routine coding and agent work; suitability still depends on the task and independent testing.",
+    "fields": {
+      "name": {
+        "value": "GPT-6.2 Sol",
+        "verification": "verified",
+        "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+        "checkedAt": "2026-11-17"
+      },
+      "providerId": {
+        "value": "openai",
+        "verification": "verified",
+        "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+        "checkedAt": "2026-11-17"
+      },
+      "released": {
+        "value": "2026-11-17",
+        "verification": "verified",
+        "sourceUrl": "https://developers.openai.com/api/docs/changelog",
+        "checkedAt": "2026-11-17",
+        "reason": "API release date from the dated changelog entry."
+      },
+      "contextWindow": {
+        "value": 1050000,
+        "verification": "verified",
+        "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+        "checkedAt": "2026-11-17"
+      },
+      "maxOutput": {
+        "value": 128000,
+        "verification": "verified",
+        "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+        "checkedAt": "2026-11-17"
+      },
+      "maxInput": {
+        "value": 922000,
+        "verification": "verified",
+        "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+        "checkedAt": "2026-11-17"
+      },
+      "modality": {
+        "value": "Text and image input; text output",
+        "verification": "verified",
+        "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+        "checkedAt": "2026-11-17",
+        "reason": "OpenAI's claim about supported modalities; not independently exercised in this review."
+      },
+      "inputPrice": {
+        "value": 2,
+        "verification": "verified",
+        "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+        "checkedAt": "2026-11-17",
+        "reason": "Standard short-context text input, excluding tools and other processing tiers."
+      },
+      "outputPrice": {
+        "value": 10,
+        "verification": "verified",
+        "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+        "checkedAt": "2026-11-17",
+        "reason": "Standard short-context text output, excluding tools and other processing tiers."
+      },
+      "cachedInputPrice": {
+        "value": 0.1,
+        "verification": "verified",
+        "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+        "checkedAt": "2026-11-17",
+        "reason": "Cached reads, not cache writes."
+      },
+      "currency": {
+        "value": "USD",
+        "verification": "verified",
+        "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+        "checkedAt": "2026-11-17"
+      },
+      "pricingUnit": {
+        "value": "per 1M tokens",
+        "verification": "verified",
+        "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+        "checkedAt": "2026-11-17"
+      },
+      "pricingConditions": {
+        "value": "Standard text rates for requests with at most 272,000 input tokens. Above that threshold, input and cache rates double and output rates multiply by 1.5 for the entire request. Tools and other processing tiers are separate; consult the linked pricing documentation before estimating a bill.",
+        "verification": "verified",
+        "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+        "checkedAt": "2026-11-17"
+      },
+      "apiId": {
+        "value": "gpt-6.2-sol",
+        "verification": "verified",
+        "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+        "checkedAt": "2026-11-17"
+      },
+      "knowledgeCutoff": {
+        "value": "2026-06-01",
+        "verification": "verified",
+        "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+        "checkedAt": "2026-11-17"
+      },
+      "cacheWritePrice": {
+        "value": 2.5,
+        "verification": "verified",
+        "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+        "checkedAt": "2026-11-17",
+        "reason": "30-minute cache writes."
+      }
+    },
+    "claims": [
+      {
+        "text": "On its internal GDPval v2 evaluation, OpenAI reports a 5.3-point improvement over GPT-6.1 Sol. This is a change from the predecessor, not an absolute pass rate.",
+        "sourceUrl": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+        "checkedAt": "2026-11-18",
+        "reportedAt": "2026-11-17",
+        "evaluatedAt": "Unknown",
+        "effort": "Unknown",
+        "snapshot": "Unknown"
+      }
+    ],
+    "pageOnly": true,
+    "snapshotStatus": "Unknown",
+    "availability": [
+      {
+        "surface": "API",
+        "value": "Available from 17 November 2026.",
+        "sourceUrl": "https://developers.openai.com/api/docs/changelog",
+        "checkedAt": "2026-11-17",
+        "qualifiers": [
+          {
+            "text": "Ultrafast is available for this model in the API at launch.",
+            "sourceUrl": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+            "checkedAt": "2026-12-05"
+          }
+        ]
+      },
+      {
+        "surface": "ChatGPT Work",
+        "value": "Announced for Plus, Pro, Enterprise and Edu as part of the 17 November rollout.",
+        "sourceUrl": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+        "checkedAt": "2026-11-18",
+        "qualifiers": [
+          {
+            "text": "Enterprise and Edu: eligible users get access only once their workspace admin enables it.",
+            "sourceUrl": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+            "checkedAt": "2026-12-05"
+          },
+          {
+            "text": "Released as a preview in Work. In a managed workspace, which models a user sees depends on their seat and workspace settings.",
+            "sourceUrl": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+            "checkedAt": "2026-12-05"
+          },
+          {
+            "text": "Ultrafast: available with this model to Pro 500 subscribers, and to Pro 200 subscribers, for whom Ultrafast starts with this model.",
+            "sourceUrl": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+            "checkedAt": "2026-12-05"
+          }
+        ]
+      },
+      {
+        "surface": "Codex",
+        "value": "Announced for Plus, Pro, Enterprise and Edu as part of the 17 November rollout.",
+        "sourceUrl": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+        "checkedAt": "2026-11-18",
+        "qualifiers": [
+          {
+            "text": "Enterprise and Edu: eligible users get access only once their workspace admin enables it.",
+            "sourceUrl": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+            "checkedAt": "2026-12-05"
+          },
+          {
+            "text": "Released as a preview in the Codex desktop app. In a managed workspace, which models a user sees depends on their seat and workspace settings.",
+            "sourceUrl": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+            "checkedAt": "2026-12-05"
+          },
+          {
+            "text": "Ultrafast: available with this model to Pro 500 subscribers, and to Pro 200 subscribers, for whom Ultrafast starts with this model.",
+            "sourceUrl": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+            "checkedAt": "2026-12-05"
+          }
+        ]
+      },
+      {
+        "surface": "ChatGPT Chat",
+        "value": "Outside the 17 November rollout.",
+        "sourceUrl": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+        "checkedAt": "2026-11-17"
+      }
+    ],
+    "pricingEffective": {
+      "date": "2026-11-17",
+      "sourceUrl": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+      "scope": "the standard API input, cached-input and output rates",
+      "note": "The announcement does not give a date for the cache-write charge."
+    },
+    "independentResults": {
+      "sourceUrl": "https://artificialanalysis.ai/articles/openai-has-the-2-model-in-the-intelligence-index-with-the-release-of-gpt-6-2-astra-and-gpt-6-2-sol",
+      "checkedAt": "2026-11-18"
+    }
+  },
+  {
+    "id": "gpt-6.1-sol",
+    "summary": "This page retains the predecessor model’s own published prices. The successor link lets readers inspect the newer release without attributing its results to this model.",
+    "fields": {
+      "name": {
+        "value": "GPT-6.1 Sol",
+        "verification": "verified",
+        "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-6.1-sol",
+        "checkedAt": "2026-11-17"
+      },
+      "providerId": {
+        "value": "openai",
+        "verification": "verified",
+        "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-6.1-sol",
+        "checkedAt": "2026-11-17"
+      },
+      "contextWindow": {
+        "value": 1050000,
+        "verification": "verified",
+        "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-6.1-sol",
+        "checkedAt": "2026-11-17"
+      },
+      "maxOutput": {
+        "value": 128000,
+        "verification": "verified",
+        "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-6.1-sol",
+        "checkedAt": "2026-11-17"
+      },
+      "modality": {
+        "value": "Text and image input; text output",
+        "verification": "verified",
+        "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-6.1-sol",
+        "checkedAt": "2026-11-17",
+        "reason": "OpenAI's claim about supported modalities; not independently exercised in this review."
+      },
+      "inputPrice": {
+        "value": 2,
+        "verification": "verified",
+        "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-6.1-sol",
+        "checkedAt": "2026-11-17",
+        "reason": "Standard short-context text input, excluding tools and other processing tiers."
+      },
+      "outputPrice": {
+        "value": 10,
+        "verification": "verified",
+        "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-6.1-sol",
+        "checkedAt": "2026-11-17",
+        "reason": "Standard short-context text output, excluding tools and other processing tiers."
+      },
+      "cachedInputPrice": {
+        "value": 0.1,
+        "verification": "verified",
+        "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-6.1-sol",
+        "checkedAt": "2026-11-17",
+        "reason": "Cached reads, not cache writes."
+      },
+      "currency": {
+        "value": "USD",
+        "verification": "verified",
+        "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-6.1-sol",
+        "checkedAt": "2026-11-17"
+      },
+      "pricingUnit": {
+        "value": "per 1M tokens",
+        "verification": "verified",
+        "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-6.1-sol",
+        "checkedAt": "2026-11-17"
+      },
+      "pricingConditions": {
+        "value": "Standard text rates for requests with at most 272,000 input tokens. Above that threshold, input and cache rates double and output rates multiply by 1.5 for the entire request. Cache writes, tools and other processing tiers are separate; consult the linked pricing documentation before estimating a bill.",
+        "verification": "verified",
+        "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-6.1-sol",
+        "checkedAt": "2026-11-17"
+      }
+    },
+    "successor": {
+      "id": "gpt-6.2-sol",
+      "name": "GPT-6.2 Sol",
+      "sourceUrl": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+      "checkedAt": "2026-11-18"
+    },
+    "pageOnly": true
+  },
+  {
+    "id": "gpt-6-astra",
+    "summary": "This page retains the predecessor model’s own published prices. Its successor has a separate specification and evidence record.",
+    "fields": {
+      "name": {
+        "value": "GPT-6 Astra",
+        "verification": "verified",
+        "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-6-astra",
+        "checkedAt": "2026-11-17"
+      },
+      "providerId": {
+        "value": "openai",
+        "verification": "verified",
+        "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-6-astra",
+        "checkedAt": "2026-11-17"
+      },
+      "contextWindow": {
+        "value": 1050000,
+        "verification": "verified",
+        "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-6-astra",
+        "checkedAt": "2026-11-17"
+      },
+      "maxOutput": {
+        "value": 128000,
+        "verification": "verified",
+        "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-6-astra",
+        "checkedAt": "2026-11-17"
+      },
+      "modality": {
+        "value": "Text and image input; text output",
+        "verification": "verified",
+        "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-6-astra",
+        "checkedAt": "2026-11-17",
+        "reason": "OpenAI's claim about supported modalities; not independently exercised in this review."
+      },
+      "inputPrice": {
+        "value": 10,
+        "verification": "verified",
+        "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-6-astra",
+        "checkedAt": "2026-11-17",
+        "reason": "Standard short-context text input, excluding tools and other processing tiers."
+      },
+      "outputPrice": {
+        "value": 50,
+        "verification": "verified",
+        "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-6-astra",
+        "checkedAt": "2026-11-17",
+        "reason": "Standard short-context text output, excluding tools and other processing tiers."
+      },
+      "cachedInputPrice": {
+        "value": 1,
+        "verification": "verified",
+        "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-6-astra",
+        "checkedAt": "2026-11-17",
+        "reason": "Cached reads, not cache writes."
+      },
+      "currency": {
+        "value": "USD",
+        "verification": "verified",
+        "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-6-astra",
+        "checkedAt": "2026-11-17"
+      },
+      "pricingUnit": {
+        "value": "per 1M tokens",
+        "verification": "verified",
+        "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-6-astra",
+        "checkedAt": "2026-11-17"
+      },
+      "pricingConditions": {
+        "value": "Standard text rates for requests with at most 272,000 input tokens. Above that threshold, input and cache rates double and output rates multiply by 1.5 for the entire request. Cache writes, tools and other processing tiers are separate; consult the linked pricing documentation before estimating a bill.",
+        "verification": "verified",
+        "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-6-astra",
+        "checkedAt": "2026-11-17"
+      }
+    },
+    "successor": {
+      "id": "gpt-6.2-astra",
+      "name": "GPT-6.2 Astra",
+      "sourceUrl": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+      "checkedAt": "2026-11-18"
+    },
+    "pageOnly": true
+  },
+  {
+    "id": "minimax-m4",
+    "summary": "MiniMax's new flagship, offered through its own API, M Plan and MiniMax Code. MiniMax itself says a gap to the strongest proprietary models remains; the benchmark figures below are its own and are not Hub rankings.",
+    "fields": {
+      "name": {
+        "value": "MiniMax M4",
+        "verification": "verified",
+        "sourceUrl": "https://platform.minimax.io/docs/guides/text-generation",
+        "checkedAt": "2026-12-05"
+      },
+      "providerId": {
+        "value": "minimax",
+        "verification": "verified",
+        "sourceUrl": "https://platform.minimax.io/docs/guides/text-generation",
+        "checkedAt": "2026-12-05"
+      },
+      "apiId": {
+        "value": "MiniMax-M4",
+        "verification": "verified",
+        "sourceUrl": "https://platform.minimax.io/docs/guides/text-generation",
+        "checkedAt": "2026-12-05"
+      },
+      "released": {
+        "value": "2026-12-03",
+        "verification": "verified",
+        "sourceUrl": "https://platform.minimax.io/docs/release-notes/models",
+        "checkedAt": "2026-12-05",
+        "reason": "Date-only entry in MiniMax's model release notes; no release time is published, and the M4 blog page's metadata gives 4 December 2026."
+      },
+      "contextWindow": {
+        "value": 1000000,
+        "verification": "verified",
+        "sourceUrl": "https://platform.minimax.io/docs/guides/text-generation",
+        "checkedAt": "2026-12-05"
+      },
+      "maxOutput": {
+        "value": null,
+        "verification": "unverified",
+        "sourceUrl": "https://platform.minimax.io/docs/guides/text-generation",
+        "checkedAt": "2026-12-05",
+        "reason": "No maximum output is stated on the model guide."
+      },
+      "modality": {
+        "value": null,
+        "verification": "unverified",
+        "sourceUrl": "https://platform.minimax.io/docs/guides/text-generation",
+        "checkedAt": "2026-12-05",
+        "reason": "MiniMax describes M4 as natively multimodal but its API guide does not list supported input and output types."
+      },
+      "openSource": {
+        "value": false,
+        "verification": "verified",
+        "sourceUrl": "https://www.minimax.io/blog/m4",
+        "checkedAt": "2026-12-05",
+        "reason": "Weights not yet published. MiniMax says it will release them after internal and third-party safety evaluations and hopes to do so within a few weeks; no date or licence is given."
+      },
+      "apiAvailable": {
+        "value": true,
+        "verification": "verified",
+        "sourceUrl": "https://platform.minimax.io/docs/guides/text-generation",
+        "checkedAt": "2026-12-05"
+      },
+      "category": {
+        "value": "llm",
+        "verification": "verified",
+        "sourceUrl": "https://platform.minimax.io/docs/guides/text-generation",
+        "checkedAt": "2026-12-05"
+      },
+      "inputPrice": {
+        "value": 0.8,
+        "verification": "verified",
+        "sourceUrl": "https://platform.minimax.io/docs/pricing/overview",
+        "checkedAt": "2026-12-05",
+        "reason": "Standard uncached input."
+      },
+      "outputPrice": {
+        "value": 3.1,
+        "verification": "verified",
+        "sourceUrl": "https://platform.minimax.io/docs/pricing/overview",
+        "checkedAt": "2026-12-05"
+      },
+      "cachedInputPrice": {
+        "value": 0.05,
+        "verification": "verified",
+        "sourceUrl": "https://platform.minimax.io/docs/pricing/overview",
+        "checkedAt": "2026-12-05",
+        "reason": "Cached reads."
+      },
+      "currency": {
+        "value": "USD",
+        "verification": "verified",
+        "sourceUrl": "https://platform.minimax.io/docs/pricing/overview",
+        "checkedAt": "2026-12-05"
+      },
+      "pricingUnit": {
+        "value": "per 1M tokens",
+        "verification": "verified",
+        "sourceUrl": "https://platform.minimax.io/docs/pricing/overview",
+        "checkedAt": "2026-12-05"
+      },
+      "pricingConditions": {
+        "value": "Standard rates for MiniMax-M4. MiniMax's pricing page shows no long-context or priority tier for M4. Cache writes, tools and taxes are not covered here.",
+        "verification": "verified",
+        "sourceUrl": "https://platform.minimax.io/docs/pricing/overview",
+        "checkedAt": "2026-12-05"
+      }
+    },
+    "claims": [
+      {
+        "text": "On FrontierCode-AA 2.0, MiniMax reports 33.0 for M4, against 28.2 for the best open-weight model it compared and 44.4 to 48.8 for the proprietary models it compared. Its report says this row was evaluated by Artificial Analysis.",
+        "sourceUrl": "https://github.com/MiniMax-AI/MiniMax-M4/blob/main/docs/MiniMax_M4_Technical_Report.pdf",
+        "checkedAt": "2026-12-05",
+        "reportedAt": "2026-12-03",
+        "evaluatedAt": "Unknown",
+        "effort": "Max",
+        "snapshot": "Unknown"
+      },
+      {
+        "text": "MiniMax reports the highest score among the open-weight models it compared on 27 of the 30 benchmarks in its technical report table.",
+        "sourceUrl": "https://github.com/MiniMax-AI/MiniMax-M4/blob/main/docs/MiniMax_M4_Technical_Report.pdf",
+        "checkedAt": "2026-12-05",
+        "reportedAt": "2026-12-03",
+        "evaluatedAt": "Unknown",
+        "effort": "Max",
+        "snapshot": "Unknown"
+      },
+      {
+        "text": "MiniMax's technical report says its cryptanalysis and repository-audit results came from an internal cybersecurity checkpoint, not the public model.",
+        "sourceUrl": "https://github.com/MiniMax-AI/MiniMax-M4/blob/main/docs/MiniMax_M4_Technical_Report.pdf",
+        "checkedAt": "2026-12-05",
+        "reportedAt": "2026-12-03",
+        "evaluatedAt": "Unknown",
+        "effort": "Unknown",
+        "snapshot": "Internal cybersecurity checkpoint"
+      },
+      {
+        "text": "MiniMax says it attenuated some cybersecurity capabilities in the public release and will offer a separate Cyber edition to compliant security research institutions.",
+        "sourceUrl": "https://www.minimax.io/blog/m4",
+        "checkedAt": "2026-12-05",
+        "reportedAt": "2026-12-04",
+        "evaluatedAt": "Unknown",
+        "effort": "Unknown",
+        "snapshot": "Unknown"
+      }
+    ],
+    "pageOnly": true,
+    "snapshotStatus": "Unknown",
+    "availability": [
+      {
+        "surface": "API",
+        "value": "Model ID MiniMax-M4, with adjustable effort (low to max; thinking cannot be turned off).",
+        "sourceUrl": "https://platform.minimax.io/docs/guides/text-generation",
+        "checkedAt": "2026-12-05"
+      },
+      {
+        "surface": "M Plan",
+        "value": "Listed by MiniMax as a way to use M4.",
+        "sourceUrl": "https://code.minimax.io/tools/minimax-m4",
+        "checkedAt": "2026-12-05"
+      },
+      {
+        "surface": "MiniMax Code",
+        "value": "Listed by MiniMax as a way to use M4.",
+        "sourceUrl": "https://code.minimax.io/tools/minimax-m4",
+        "checkedAt": "2026-12-05"
+      },
+      {
+        "surface": "Open weights",
+        "value": "Not yet released; promised after safety evaluations, no date.",
+        "sourceUrl": "https://www.minimax.io/blog/m4",
+        "checkedAt": "2026-12-05"
+      }
+    ],
+    "independentResults": {
+      "sourceUrl": "https://artificialanalysis.ai/models/minimax-m4",
+      "checkedAt": "2026-12-05"
+    }
+  },
+  {
+    "id": "minimax-m3",
+    "summary": "This page keeps MiniMax M3's own published prices, now listed by MiniMax under legacy models. The successor link points to the newer release without attributing its results to M3.",
+    "successor": {
+      "id": "minimax-m4",
+      "name": "MiniMax M4",
+      "sourceUrl": "https://platform.minimax.io/docs/release-notes/models",
+      "checkedAt": "2026-12-05"
+    },
+    "fields": {
+      "name": {
+        "value": "MiniMax M3",
+        "verification": "verified",
+        "sourceUrl": "https://platform.minimax.io/docs/guides/text-generation",
+        "checkedAt": "2026-12-05"
+      },
+      "providerId": {
+        "value": "minimax",
+        "verification": "verified",
+        "sourceUrl": "https://platform.minimax.io/docs/guides/text-generation",
+        "checkedAt": "2026-12-05"
+      },
+      "contextWindow": {
+        "value": 1000000,
+        "verification": "verified",
+        "sourceUrl": "https://platform.minimax.io/docs/guides/text-generation",
+        "checkedAt": "2026-12-05"
+      },
+      "inputPrice": {
+        "value": 0.3,
+        "verification": "verified",
+        "sourceUrl": "https://platform.minimax.io/docs/pricing/overview",
+        "checkedAt": "2026-12-05",
+        "reason": "Standard tier, up to 512k input tokens, after the permanent 50% discount MiniMax shows (list $0.60)."
+      },
+      "outputPrice": {
+        "value": 1.2,
+        "verification": "verified",
+        "sourceUrl": "https://platform.minimax.io/docs/pricing/overview",
+        "checkedAt": "2026-12-05",
+        "reason": "Standard tier, up to 512k input tokens, after the permanent 50% discount (list $2.40)."
+      },
+      "cachedInputPrice": {
+        "value": 0.06,
+        "verification": "verified",
+        "sourceUrl": "https://platform.minimax.io/docs/pricing/overview",
+        "checkedAt": "2026-12-05",
+        "reason": "Cached reads, same scope (list $0.12)."
+      },
+      "currency": {
+        "value": "USD",
+        "verification": "verified",
+        "sourceUrl": "https://platform.minimax.io/docs/pricing/overview",
+        "checkedAt": "2026-12-05"
+      },
+      "pricingUnit": {
+        "value": "per 1M tokens",
+        "verification": "verified",
+        "sourceUrl": "https://platform.minimax.io/docs/pricing/overview",
+        "checkedAt": "2026-12-05"
+      },
+      "pricingConditions": {
+        "value": "Listed under legacy models. Requests above 512k input tokens cost twice these rates; the Priority tier costs 1.5 times Standard.",
+        "verification": "verified",
+        "sourceUrl": "https://platform.minimax.io/docs/pricing/overview",
+        "checkedAt": "2026-12-05"
+      }
+    },
+    "pageOnly": true
+  },
+  {
+    "id": "kling-4",
+    "summary": "Kling AI’s video generation model supports audio and reference-based creation.",
+    "fields": {
+      "name": {
+        "value": "Kling 4.0",
+        "verification": "verified",
+        "sourceUrl": "https://kuaishou.gcs-web.com/node/11766/pdf",
+        "checkedAt": "2026-12-16"
+      },
+      "providerId": {
+        "value": "kling",
+        "verification": "verified",
+        "sourceUrl": "https://kuaishou.gcs-web.com/node/11766/pdf",
+        "checkedAt": "2026-12-16"
+      },
+      "category": {
+        "value": "video",
+        "verification": "verified",
+        "sourceUrl": "https://kuaishou.gcs-web.com/node/11766/pdf",
+        "checkedAt": "2026-12-16"
+      },
+      "modality": {
+        "value": "video,audio",
+        "verification": "verified",
+        "sourceUrl": "https://kuaishou.gcs-web.com/node/11766/pdf",
+        "checkedAt": "2026-12-16"
+      },
+      "released": {
+        "value": "2026-10-15",
+        "verification": "verified",
+        "sourceUrl": "https://kuaishou.gcs-web.com/node/11766/pdf",
+        "checkedAt": "2026-12-16"
+      },
+      "status": {
+        "value": "active",
+        "verification": "verified",
+        "sourceUrl": "https://kuaishou.gcs-web.com/node/11766/pdf",
+        "checkedAt": "2026-12-16"
+      },
+      "apiId": {
+        "value": null,
+        "verification": "unverified",
+        "sourceUrl": "https://kuaishou.gcs-web.com/node/11766/pdf",
+        "checkedAt": "2026-12-16",
+        "reason": "No official public API model identifier was verified for this exact release."
+      },
+      "apiAvailable": {
+        "value": null,
+        "verification": "unverified",
+        "sourceUrl": "https://kuaishou.gcs-web.com/node/11766/pdf",
+        "checkedAt": "2026-12-16",
+        "reason": "Public API availability was not verified for this exact release."
+      }
+    }
+  },
+  {
+    "id": "seedance-2.5",
+    "summary": "ByteDance Seed’s standard Seedance 2.5 model generates video and audio together and accepts image, video and audio references.",
+    "fields": {
+      "name": {
+        "value": "Seedance 2.5",
+        "verification": "verified",
+        "sourceUrl": "https://seed.bytedance.com/en/blog/one-take-creation-flexible-referencing-introducing-seedance-2-5",
+        "checkedAt": "2026-12-16"
+      },
+      "providerId": {
+        "value": "bytedance",
+        "verification": "verified",
+        "sourceUrl": "https://seed.bytedance.com/en/blog/one-take-creation-flexible-referencing-introducing-seedance-2-5",
+        "checkedAt": "2026-12-16"
+      },
+      "category": {
+        "value": "video",
+        "verification": "verified",
+        "sourceUrl": "https://seed.bytedance.com/en/blog/one-take-creation-flexible-referencing-introducing-seedance-2-5",
+        "checkedAt": "2026-12-16"
+      },
+      "modality": {
+        "value": "video,audio",
+        "verification": "verified",
+        "sourceUrl": "https://seed.bytedance.com/en/blog/one-take-creation-flexible-referencing-introducing-seedance-2-5",
+        "checkedAt": "2026-12-16"
+      },
+      "released": {
+        "value": "2026-07-31",
+        "verification": "verified",
+        "sourceUrl": "https://seed.bytedance.com/en/blog/one-take-creation-flexible-referencing-introducing-seedance-2-5",
+        "checkedAt": "2026-12-16"
+      },
+      "status": {
+        "value": "active",
+        "verification": "verified",
+        "sourceUrl": "https://seed.bytedance.com/en/blog/one-take-creation-flexible-referencing-introducing-seedance-2-5",
+        "checkedAt": "2026-12-16"
+      },
+      "apiId": {
+        "value": "doubao-seedance-2-5-260628",
+        "verification": "verified",
+        "sourceUrl": "https://docs.volcengine.com/docs/lake-ai-service/video-generation-enhanced-edition-basic-edition?lang=en",
+        "checkedAt": "2026-12-16",
+        "reason": "Volcengine (China)."
+      },
+      "apiAvailable": {
+        "value": true,
+        "verification": "verified",
+        "sourceUrl": "https://docs.volcengine.com/docs/lake-ai-service/video-generation-enhanced-edition-basic-edition?lang=en",
+        "checkedAt": "2026-12-16"
+      }
+    }
+  },
+  {
+    "id": "seedance-2.5-flash",
+    "summary": "Volcengine documents joint video and audio generation at 480p or 720p for Seedance 2.5 Flash.",
+    "fields": {
+      "name": {
+        "value": "Seedance 2.5 Flash",
+        "verification": "verified",
+        "sourceUrl": "https://docs.volcengine.com/docs/lake-ai-service/video-generation-enhanced-edition-basic-edition?lang=en",
+        "checkedAt": "2026-12-16"
+      },
+      "providerId": {
+        "value": "bytedance",
+        "verification": "verified",
+        "sourceUrl": "https://docs.volcengine.com/docs/lake-ai-service/video-generation-enhanced-edition-basic-edition?lang=en",
+        "checkedAt": "2026-12-16"
+      },
+      "category": {
+        "value": "video",
+        "verification": "verified",
+        "sourceUrl": "https://docs.volcengine.com/docs/lake-ai-service/video-generation-enhanced-edition-basic-edition?lang=en",
+        "checkedAt": "2026-12-16"
+      },
+      "modality": {
+        "value": "video,audio",
+        "verification": "verified",
+        "sourceUrl": "https://docs.volcengine.com/docs/lake-ai-service/video-generation-enhanced-edition-basic-edition?lang=en",
+        "checkedAt": "2026-12-16"
+      },
+      "released": {
+        "value": null,
+        "verification": "unverified",
+        "sourceUrl": "https://docs.volcengine.com/docs/lake-ai-service/video-generation-enhanced-edition-basic-edition?lang=en",
+        "checkedAt": "2026-12-16",
+        "reason": "The provider documentation does not establish a launch date for Flash."
+      },
+      "status": {
+        "value": "active",
+        "verification": "verified",
+        "sourceUrl": "https://docs.volcengine.com/docs/lake-ai-service/video-generation-enhanced-edition-basic-edition?lang=en",
+        "checkedAt": "2026-12-16"
+      },
+      "apiId": {
+        "value": "doubao-seedance-2-5-flash-261115",
+        "verification": "verified",
+        "sourceUrl": "https://docs.volcengine.com/docs/lake-ai-service/video-generation-enhanced-edition-basic-edition?lang=en",
+        "checkedAt": "2026-12-16",
+        "reason": "Volcengine (China)."
+      },
+      "apiAvailable": {
+        "value": true,
+        "verification": "verified",
+        "sourceUrl": "https://docs.volcengine.com/docs/lake-ai-service/video-generation-enhanced-edition-basic-edition?lang=en",
+        "checkedAt": "2026-12-16"
+      }
+    }
+  },
+  {
+    "id": "seedream-5-pro",
+    "summary": "ByteDance Seed’s image generation and editing model supports multilingual text and edits to selected regions.",
+    "fields": {
+      "name": {
+        "value": "Seedream 5.0 Pro",
+        "verification": "verified",
+        "sourceUrl": "https://seed.bytedance.com/en/blog/beyond-generation-it-understands-design-introducing-seedream-5-0-pro",
+        "checkedAt": "2026-12-16"
+      },
+      "providerId": {
+        "value": "bytedance",
+        "verification": "verified",
+        "sourceUrl": "https://seed.bytedance.com/en/blog/beyond-generation-it-understands-design-introducing-seedream-5-0-pro",
+        "checkedAt": "2026-12-16"
+      },
+      "category": {
+        "value": "image",
+        "verification": "verified",
+        "sourceUrl": "https://seed.bytedance.com/en/blog/beyond-generation-it-understands-design-introducing-seedream-5-0-pro",
+        "checkedAt": "2026-12-16"
+      },
+      "modality": {
+        "value": "image",
+        "verification": "verified",
+        "sourceUrl": "https://seed.bytedance.com/en/blog/beyond-generation-it-understands-design-introducing-seedream-5-0-pro",
+        "checkedAt": "2026-12-16"
+      },
+      "released": {
+        "value": "2026-07-08",
+        "verification": "verified",
+        "sourceUrl": "https://seed.bytedance.com/en/blog/beyond-generation-it-understands-design-introducing-seedream-5-0-pro",
+        "checkedAt": "2026-12-16"
+      },
+      "status": {
+        "value": "active",
+        "verification": "verified",
+        "sourceUrl": "https://seed.bytedance.com/en/blog/beyond-generation-it-understands-design-introducing-seedream-5-0-pro",
+        "checkedAt": "2026-12-16"
+      },
+      "apiId": {
+        "value": "doubao-seedream-5-0-pro-260628",
+        "verification": "verified",
+        "sourceUrl": "https://docs.volcengine.com/docs/ark/seedream-5-0-pro?lang=en",
+        "checkedAt": "2026-12-16",
+        "reason": "Volcengine (China)."
+      },
+      "apiAvailable": {
+        "value": true,
+        "verification": "verified",
+        "sourceUrl": "https://docs.volcengine.com/docs/ark/seedream-5-0-pro?lang=en",
+        "checkedAt": "2026-12-16"
+      }
+    }
+  },
+  {
+    "id": "seedream-5.5",
+    "summary": "ByteDance Seed’s Seedream 5.5 generates images and supports multi-turn editing.",
+    "fields": {
+      "name": {
+        "value": "Seedream 5.5",
+        "verification": "verified",
+        "sourceUrl": "https://seed.bytedance.com/en/blog/more-realistic-images-more-stable-editing-across-100-rounds-introducing-seedream-5-5",
+        "checkedAt": "2026-12-16"
+      },
+      "providerId": {
+        "value": "bytedance",
+        "verification": "verified",
+        "sourceUrl": "https://seed.bytedance.com/en/blog/more-realistic-images-more-stable-editing-across-100-rounds-introducing-seedream-5-5",
+        "checkedAt": "2026-12-16"
+      },
+      "category": {
+        "value": "image",
+        "verification": "verified",
+        "sourceUrl": "https://seed.bytedance.com/en/blog/more-realistic-images-more-stable-editing-across-100-rounds-introducing-seedream-5-5",
+        "checkedAt": "2026-12-16"
+      },
+      "modality": {
+        "value": "image",
+        "verification": "verified",
+        "sourceUrl": "https://seed.bytedance.com/en/blog/more-realistic-images-more-stable-editing-across-100-rounds-introducing-seedream-5-5",
+        "checkedAt": "2026-12-16"
+      },
+      "released": {
+        "value": "2026-11-09",
+        "verification": "verified",
+        "sourceUrl": "https://seed.bytedance.com/en/blog/more-realistic-images-more-stable-editing-across-100-rounds-introducing-seedream-5-5",
+        "checkedAt": "2026-12-16"
+      },
+      "status": {
+        "value": "active",
+        "verification": "verified",
+        "sourceUrl": "https://seed.bytedance.com/en/blog/more-realistic-images-more-stable-editing-across-100-rounds-introducing-seedream-5-5",
+        "checkedAt": "2026-12-16"
+      },
+      "apiId": {
+        "value": "doubao-seedream-5-5-261028",
+        "verification": "verified",
+        "sourceUrl": "https://docs.volcengine.com/docs/ark/image-generation-api?lang=en",
+        "checkedAt": "2026-12-16",
+        "reason": "Volcengine (China)."
+      },
+      "apiAvailable": {
+        "value": true,
+        "verification": "verified",
+        "sourceUrl": "https://docs.volcengine.com/docs/ark/image-generation-api?lang=en",
+        "checkedAt": "2026-12-16"
+      }
+    }
+  },
+  {
+    "id": "ideogram-4",
+    "summary": "Ideogram’s image generation model supports multilingual text and bounding-box layout control.",
+    "fields": {
+      "name": {
+        "value": "Ideogram 4.0",
+        "verification": "verified",
+        "sourceUrl": "https://ideogram.ai/models/4.0",
+        "checkedAt": "2026-12-16"
+      },
+      "providerId": {
+        "value": "ideogram",
+        "verification": "verified",
+        "sourceUrl": "https://ideogram.ai/models/4.0",
+        "checkedAt": "2026-12-16"
+      },
+      "category": {
+        "value": "image",
+        "verification": "verified",
+        "sourceUrl": "https://ideogram.ai/models/4.0",
+        "checkedAt": "2026-12-16"
+      },
+      "modality": {
+        "value": "image",
+        "verification": "verified",
+        "sourceUrl": "https://ideogram.ai/models/4.0",
+        "checkedAt": "2026-12-16"
+      },
+      "released": {
+        "value": null,
+        "verification": "unverified",
+        "sourceUrl": "https://ideogram.ai/models/4.0",
+        "checkedAt": "2026-12-16",
+        "reason": "The provider source does not establish a launch date."
+      },
+      "status": {
+        "value": "active",
+        "verification": "verified",
+        "sourceUrl": "https://ideogram.ai/models/4.0",
+        "checkedAt": "2026-12-16"
+      },
+      "apiId": {
+        "value": "ideogram-v4",
+        "verification": "verified",
+        "sourceUrl": "https://developer.ideogram.ai/v1/api-reference/generate-images/generate-v4",
+        "checkedAt": "2026-12-16"
+      },
+      "apiAvailable": {
+        "value": true,
+        "verification": "verified",
+        "sourceUrl": "https://developer.ideogram.ai/v1/api-reference/generate-images/generate-v4",
+        "checkedAt": "2026-12-16"
+      }
+    }
+  },
+  {
+    "id": "ideogram-4.6",
+    "summary": "Ideogram 4.6 generates and edits images at up to 4K. Its API supports image generation and precise edits.",
+    "fields": {
+      "name": {
+        "value": "Ideogram 4.6",
+        "verification": "verified",
+        "sourceUrl": "https://ideogram.ai/models/4.6",
+        "checkedAt": "2026-12-16"
+      },
+      "providerId": {
+        "value": "ideogram",
+        "verification": "verified",
+        "sourceUrl": "https://ideogram.ai/models/4.6",
+        "checkedAt": "2026-12-16"
+      },
+      "category": {
+        "value": "image",
+        "verification": "verified",
+        "sourceUrl": "https://ideogram.ai/models/4.6",
+        "checkedAt": "2026-12-16"
+      },
+      "modality": {
+        "value": "image",
+        "verification": "verified",
+        "sourceUrl": "https://ideogram.ai/models/4.6",
+        "checkedAt": "2026-12-16"
+      },
+      "released": {
+        "value": "2026-11-19",
+        "verification": "verified",
+        "sourceUrl": "https://ideogram.ai/models/4.6",
+        "checkedAt": "2026-12-16"
+      },
+      "status": {
+        "value": "active",
+        "verification": "verified",
+        "sourceUrl": "https://ideogram.ai/models/4.6",
+        "checkedAt": "2026-12-16"
+      },
+      "apiId": {
+        "value": "ideogram-4-6",
+        "verification": "verified",
+        "sourceUrl": "https://ideogram.ai/models/4.6",
+        "checkedAt": "2026-12-16",
+        "reason": "Ideogram v2 API (Generate and Precise Edit)."
+      },
+      "apiAvailable": {
+        "value": true,
+        "verification": "verified",
+        "sourceUrl": "https://developer.ideogram.ai/v2/ideogram-api/models",
+        "checkedAt": "2026-12-16"
+      }
+    }
+  },
+  {
+    "id": "elevenlabs-v4",
+    "summary": "ElevenLabs’ text-to-speech model supports single-speaker narration and multi-speaker dialogue.",
+    "fields": {
+      "name": {
+        "value": "Eleven v4",
+        "verification": "verified",
+        "sourceUrl": "https://elevenlabs.io/docs/overview/models/#eleven-v4",
+        "checkedAt": "2026-12-16"
+      },
+      "providerId": {
+        "value": "elevenlabs",
+        "verification": "verified",
+        "sourceUrl": "https://elevenlabs.io/docs/overview/models/#eleven-v4",
+        "checkedAt": "2026-12-16"
+      },
+      "category": {
+        "value": "voice",
+        "verification": "verified",
+        "sourceUrl": "https://elevenlabs.io/docs/overview/models/#eleven-v4",
+        "checkedAt": "2026-12-16"
+      },
+      "modality": {
+        "value": "text-to-speech",
+        "verification": "verified",
+        "sourceUrl": "https://elevenlabs.io/docs/overview/models/#eleven-v4",
+        "checkedAt": "2026-12-16"
+      },
+      "released": {
+        "value": null,
+        "verification": "unverified",
+        "sourceUrl": "https://elevenlabs.io/docs/overview/models/#eleven-v4",
+        "checkedAt": "2026-12-16",
+        "reason": "The provider source does not establish a launch date."
+      },
+      "status": {
+        "value": "active",
+        "verification": "verified",
+        "sourceUrl": "https://elevenlabs.io/docs/overview/models/#eleven-v4",
+        "checkedAt": "2026-12-16"
+      },
+      "apiId": {
+        "value": "eleven_v4",
+        "verification": "verified",
+        "sourceUrl": "https://elevenlabs.io/docs/overview/models/#eleven-v4",
+        "checkedAt": "2026-12-16"
+      },
+      "apiAvailable": {
+        "value": true,
+        "verification": "verified",
+        "sourceUrl": "https://elevenlabs.io/docs/overview/models/#eleven-v4",
+        "checkedAt": "2026-12-16"
+      }
+    }
+  },
+  {
+    "id": "suno-v5.5",
+    "summary": "Suno’s music generation model powers Voices, Custom Models and My Taste in the Suno app.",
+    "fields": {
+      "name": {
+        "value": "Suno v5.5",
+        "verification": "verified",
+        "sourceUrl": "https://suno.com/release-notes/introducing-v5-5-voices-custom-models-and-my-taste",
+        "checkedAt": "2026-12-16"
+      },
+      "providerId": {
+        "value": "suno",
+        "verification": "verified",
+        "sourceUrl": "https://suno.com/release-notes/introducing-v5-5-voices-custom-models-and-my-taste",
+        "checkedAt": "2026-12-16"
+      },
+      "category": {
+        "value": "sound",
+        "verification": "verified",
+        "sourceUrl": "https://suno.com/release-notes/introducing-v5-5-voices-custom-models-and-my-taste",
+        "checkedAt": "2026-12-16"
+      },
+      "modality": {
+        "value": "music",
+        "verification": "verified",
+        "sourceUrl": "https://suno.com/release-notes/introducing-v5-5-voices-custom-models-and-my-taste",
+        "checkedAt": "2026-12-16"
+      },
+      "released": {
+        "value": "2026-03-26",
+        "verification": "verified",
+        "sourceUrl": "https://suno.com/release-notes/introducing-v5-5-voices-custom-models-and-my-taste",
+        "checkedAt": "2026-12-16"
+      },
+      "status": {
+        "value": "active",
+        "verification": "verified",
+        "sourceUrl": "https://suno.com/release-notes/introducing-v5-5-voices-custom-models-and-my-taste",
+        "checkedAt": "2026-12-16"
+      },
+      "apiId": {
+        "value": null,
+        "verification": "unverified",
+        "sourceUrl": "https://suno.com/release-notes/introducing-v5-5-voices-custom-models-and-my-taste",
+        "checkedAt": "2026-12-16",
+        "reason": "No official public API model identifier was verified for this exact release."
+      },
+      "apiAvailable": {
+        "value": null,
+        "verification": "unverified",
+        "sourceUrl": "https://suno.com/release-notes/introducing-v5-5-voices-custom-models-and-my-taste",
+        "checkedAt": "2026-12-16",
+        "reason": "Public API availability was not verified for this exact release."
       }
     }
   }
