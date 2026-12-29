@@ -162,7 +162,7 @@ function getTopicGroup(item: NewsItem): string {
   return READER_CATEGORY_ORDER.find((id) => READER_CATEGORY_LABELS[id] === item.category) ?? 'other';
 }
 
-function shouldDisplayItem(item: NewsItem): boolean {
+export function shouldDisplayItem(item: NewsItem): boolean {
   const tags = item.tags ?? [];
   if (tags.some((tag) => DISALLOWED_NEWS_TAGS.has(tag))) {
     return false;
