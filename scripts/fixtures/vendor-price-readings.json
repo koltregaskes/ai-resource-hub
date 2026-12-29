@@ -1,0 +1,40 @@
+{
+  "about": "Prices read from the vendor's own page on the date shown. Each reading names the page, the date it was read and the text that carried the number. The test in scripts/vendor-price-readings.test.mjs fails when the published price for one of these models differs from the reading that applies on the build date. Add a new dated reading when a vendor changes a price; do not edit an old one.",
+  "readings": [
+    {
+      "model_id": "gpt-6.3-astra", "provider_id": "openai",
+      "input": 8, "output": 40, "cached_input": 0.4,
+      "applies_from": "2026-12-29", "applies_to": null,
+      "source_url": "https://developers.openai.com/api/docs/pricing.md", "read_on": "2026-12-29",
+      "quote": "Standard pricing data: | gpt-6.3-astra | $8.00 | $40.00 | $0.40 | (short context input, output, cached input)"
+    },
+    {
+      "model_id": "gpt-5.6-luna", "provider_id": "openai",
+      "input": 0.2, "output": 1.2, "cached_input": 0.02,
+      "applies_from": "2026-12-29", "applies_to": null,
+      "source_url": "https://developers.openai.com/api/docs/pricing.md", "read_on": "2026-12-29",
+      "quote": "Standard pricing data: | gpt-5.6-luna | $0.20 | $1.20 | $0.02 | (short context input, output, cached input)"
+    },
+    {
+      "model_id": "gpt-5.6-terra", "provider_id": "openai",
+      "input": 2, "output": 12, "cached_input": 0.2,
+      "applies_from": "2026-12-29", "applies_to": null,
+      "source_url": "https://developers.openai.com/api/docs/pricing.md", "read_on": "2026-12-29",
+      "quote": "Standard pricing data: | gpt-5.6-terra | $2.00 | $12.00 | $0.20 | (short context input, output, cached input)"
+    },
+    {
+      "model_id": "gemini-3.6-flash", "provider_id": "google",
+      "input": 0.75, "output": 3.75, "cached_input": 0.075,
+      "applies_from": "2026-12-29", "applies_to": "2026-12-31",
+      "source_url": "https://ai.google.dev/gemini-api/docs/pricing", "read_on": "2026-12-29",
+      "quote": "Input price: $0.75 through December 31, 2026. $1.50 starting January 1, 2027. Output price (including thinking tokens): $3.75 through December 31, 2026. $7.50 starting January 1, 2027."
+    },
+    {
+      "model_id": "gemini-3.6-flash", "provider_id": "google",
+      "input": 1.5, "output": 7.5, "cached_input": 0.15,
+      "applies_from": "2027-01-01", "applies_to": null,
+      "source_url": "https://ai.google.dev/gemini-api/docs/pricing", "read_on": "2026-12-29",
+      "quote": "Input price: $0.75 through December 31, 2026. $1.50 starting January 1, 2027. Context caching price: $0.075 through December 31, 2026. $0.15 starting January 1, 2027."
+    }
+  ]
+}

@@ -1,4 +1,6 @@
 import { applyModelFieldEvidence, hasScopedModelFields } from '../../scripts/lib/public-model-fields';
+import type { ModelRetirement } from '../../scripts/lib/public-model-fields';
+import { publishableHandle } from '../data/handle-guard';
 /**
  * Postgres cache reader — replaces SQLite for build-time data access.
  *
@@ -43,6 +45,7 @@ function loadCache<T = Record<string, unknown>>(name: string): T[] {
 interface CachedModel {
   model_verification?: ModelVerification;
   token_price_citation?: TokenPriceCitation | null;
+  retirement?: ModelRetirement | null;
   field_states?: Record<string, 'verified' | 'unverified'>;
   id: string;
   name: string;
@@ -363,8 +366,17 @@ function hasComparablePrices<T extends CachedModel>(model: T): model is T & Pric
   return !hasScopedModelFields(model.id) && model.input_price != null && model.output_price != null;
 }
 
+// A model is current for price-ranked views when the registry marks it active,
+// or when its price is read from the vendor's own page on the official price
+// list. Field-reviewed flagships stay "tracking" in the registry, so a status
+// test alone ranked older models and left out the ones readers look for.
+export function isCurrentlyPricedModel(model: CachedModel): boolean {
+  return model.status === 'active'
+    || (isPubliclyVerifiedModel(model) && Boolean(model.token_price_citation));
+}
+
 export function getModelsByCategory(category: string, models: CachedModel[] = getModels()): PricedModel[] {
-  return models.map(applyModelFieldEvidence).filter(hasComparablePrices).filter(m => m.category === category && m.status === 'active');
+  return models.map(applyModelFieldEvidence).filter(hasComparablePrices).filter(m => m.category === category && isCurrentlyPricedModel(m));
 }
 
 export function getPublicModelsByCategory(category: string, models: CachedModel[] = getModels()): PricedModel[] {
@@ -503,7 +515,7 @@ export function getBenchmarkMatrix() {
 }
 
 export function getPeople(): CachedPerson[] {
-  return loadCache<CachedPerson>('people');
+  return loadCache<CachedPerson>('people').map(person => ({ ...person, twitter: publishableHandle(person.twitter) }));
 }
 
 export function getPeopleByProvider(providerId: string): CachedPerson[] {
@@ -619,7 +631,12 @@ export function getAllGlossaryIds(): string[] {
   return getGlossaryTerms().map((term) => term.id);
 }
 export function getYouTubeCreators() {
-  return loadCache<CachedYouTubeCreator>('youtube_creators');
+  return loadCache<CachedYouTubeCreator>('youtube_creators').map(creator => ({
+    ...creator,
+    youtube_handle: publishableHandle(creator.youtube_handle),
+    youtube_url: publishableHandle(creator.youtube_url),
+    twitter: publishableHandle(creator.twitter),
+  }));
 }
 export function getYouTubeCreatorsByCategory(cat: string) {
   return getYouTubeCreators().filter(c => c.category === cat);
@@ -798,6 +815,19 @@ export function getModelsByProviderGrouped(providerId: string) {
     grouped[m.category].push(m);
   }
   return grouped;
+}
+/**
+ * Catalogue counts by category: every publicly verified model, priced or not.
+ * This is the same set the category directories and model pages are built
+ * from, so site-wide totals agree with the pages a reader can open.
+ */
+export const CATALOGUE_CATEGORIES = ['llm', 'image', 'video', 'voice', 'speech', 'sound'] as const;
+export function getCatalogueModelCounts(models: CachedModel[] = getModels()): { total: number; byCategory: Record<string, number> } {
+  const byCategory: Record<string, number> = Object.fromEntries(CATALOGUE_CATEGORIES.map(category => [category, 0]));
+  for (const model of models) {
+    if (model.category in byCategory && isPubliclyVerifiedModel(model)) byCategory[model.category] += 1;
+  }
+  return { total: Object.values(byCategory).reduce((sum, count) => sum + count, 0), byCategory };
 }
 export function getModelCounts() {
   const models = getModels().filter(m => m.status === 'active');

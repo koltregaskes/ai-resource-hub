@@ -10,6 +10,7 @@ import {
 import { loadNewsItems } from '../../data/news-digests';
 import { shouldDisplayItem } from '../../components/NewsFilter';
 import { getMetaLeaderboard } from '../../data/hub-dashboard';
+import { getCatalogueModelCounts } from '../../db/pg-cache';
 
 const rawBase = import.meta.env.BASE_URL;
 const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
@@ -33,11 +34,13 @@ const categoryCounts: Record<string, number> = {};
 const categoryModels: Record<string, ReturnType<typeof getModelsByCategory>> = {};
 let totalModels = 0;
 
+// Counts come from the catalogue (every published model). The priced subset
+// below is only used for the price and context statistics.
+const catalogue = getCatalogueModelCounts();
 for (const cat of categories) {
-  const models = getModelsByCategory(cat);
-  categoryCounts[cat] = models.length;
-  categoryModels[cat] = models;
-  totalModels += models.length;
+  categoryCounts[cat] = catalogue.byCategory[cat] ?? 0;
+  categoryModels[cat] = getModelsByCategory(cat);
+  totalModels += categoryCounts[cat];
 }
 
 const llmModels = categoryModels['llm'] || [];
@@ -124,8 +127,8 @@ function formatRefreshLabel(value: string | null): string {
     <!-- Key metrics -->
     <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-3 mb-10">
       <a href={`${base}leaderboard/`} class="block p-4 rounded-xl bg-(--color-bg-card) border border-(--color-border) text-center hover:border-(--color-accent)/50 transition-colors">
-        <p class="text-2xl font-bold text-(--color-accent)">{totalModels}</p>
-        <p class="text-xs text-(--color-text-muted)">Active Models</p>
+        <p class="text-2xl font-bold text-(--color-accent)" data-stat="models-total">{totalModels}</p>
+        <p class="text-xs text-(--color-text-muted)">Models in the catalogue</p>
       </a>
       <a href={`${base}labs/`} class="block p-4 rounded-xl bg-(--color-bg-card) border border-(--color-border) text-center hover:border-(--color-accent)/50 transition-colors">
         <p class="text-2xl font-bold text-(--color-text-primary)">{providers.length}</p>
@@ -165,7 +168,7 @@ function formatRefreshLabel(value: string | null): string {
               <a href={`${base}compare/${categoryPath}/`} class="block rounded-lg p-2 -mx-2 hover:bg-(--color-bg-hover) transition-colors">
                 <div class="flex items-center justify-between text-sm mb-1">
                   <span class="text-(--color-text-secondary)">{categoryLabels[cat] || cat}</span>
-                  <span class="font-mono text-(--color-text-primary)">{count} <span class="text-(--color-text-muted)">({pct.toFixed(0)}%)</span></span>
+                  <span class="font-mono text-(--color-text-primary)" data-stat-category={cat} data-stat-count={count}>{count} <span class="text-(--color-text-muted)">({pct.toFixed(0)}%)</span></span>
                 </div>
                 <div class="w-full h-3 bg-(--color-bg-tertiary) rounded-full overflow-hidden">
                   <div class="h-full rounded-full bg-(--color-accent)" style={`width: ${pct}%`}></div>
@@ -181,6 +184,7 @@ function formatRefreshLabel(value: string | null): string {
       <!-- Pricing stats -->
       <div>
         <h2 class="text-xl font-bold text-(--color-text-primary) mb-4">LLM Pricing Stats</h2>
+        <p class="text-xs text-(--color-text-muted) mb-3" data-stat="priced-llms">Across the {paidModels.length} language models with one comparable list price.</p>
         <div class="rounded-xl border border-(--color-border) bg-(--color-bg-card) p-5 space-y-4">
           <div class="flex justify-between items-center">
             <span class="text-sm text-(--color-text-muted)">Avg. Input Price</span>

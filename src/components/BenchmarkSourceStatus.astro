@@ -1,4 +1,5 @@
 ---
+import { BENCHMARK_EVIDENCE_MAX_AGE_DAYS } from '../data/benchmark-provenance';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import {
@@ -40,7 +41,8 @@ const mixed = Astro.props.scores.some((row) => row.source !== 'Epoch AI');
         Epoch AI scores are Epoch’s own test runs, from Epoch AI,{' '}
         <a href="https://epoch.ai/benchmarks" class="underline">Capabilities &amp; benchmarking</a>,
         licensed <a href="https://creativecommons.org/licenses/by/4.0/" class="underline">CC BY 4.0</a>.
-        We show them out of 100. Where Epoch tested a model at more than one effort setting or thinking budget, we show the highest score and its setting.
+        We show them out of 100. Where Epoch tested a model at more than one effort setting or thinking budget, we show the highest score <span data-epoch-window={BENCHMARK_EVIDENCE_MAX_AGE_DAYS}>from runs started in the last {BENCHMARK_EVIDENCE_MAX_AGE_DAYS} days</span>, with its setting.
+        An older run at a higher setting is not shown, so a row marked with a low effort setting can sit well below that model’s best published result.
         ± is one standard error. The test date is the day that run started.
         {mixed && ' Scores from other sources were not run the same way, so compare across sources with care.'}
       </p>

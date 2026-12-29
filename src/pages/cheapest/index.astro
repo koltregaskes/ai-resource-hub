@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getModelsByCategory } from '../../db/queries';
+import ModelPriceCitation from '../../components/ModelPriceCitation';
 
 const rawBase = import.meta.env.BASE_URL;
 const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
@@ -66,6 +67,9 @@ function formatTokens(n: number): string {
       </p>
       <p class="text-xs text-(--color-text-muted) mt-2">
         Prices shown per 1M tokens. Blended price = (input + 3 &times; output) / 4, reflecting typical 3:1 output-heavy usage.
+      </p>
+      <p class="text-xs text-(--color-text-muted) mt-2" data-price-evidence-note>
+        Rows with a dated link use the vendor's own price page, at its base tier where the vendor charges more for long prompts. Other rows come from the model catalogue or the routed price index and carry no dated vendor check here. See the <a class="underline" href={`${base}model-prices/`}>official price list</a>.
       </p>
     </div>
 
@@ -197,7 +201,7 @@ function formatTokens(n: number): string {
       <h2 class="text-xl font-bold text-(--color-text-primary) mb-4">All Paid Models by Price</h2>
       <p class="text-xs text-(--color-text-muted) mb-3">Ranked from cheapest to most expensive. Blended price per 1M tokens.</p>
       <div class="rounded-xl border border-(--color-border) bg-(--color-bg-card) overflow-hidden">
-        <table class="w-full text-sm">
+        <table class="airh-ranked-prices w-full text-sm">
           <thead>
             <tr class="border-b border-(--color-border)">
               <th class="text-center py-3 px-2 text-(--color-text-muted) font-medium w-10">#</th>
@@ -229,6 +233,7 @@ function formatTokens(n: number): string {
                   <span class={`font-mono font-bold ${m.blendedPrice < 0.50 ? 'text-green-400' : m.blendedPrice < 2.00 ? 'text-(--color-accent)' : 'text-(--color-text-secondary)'}`}>
                     ${m.blendedPrice.toFixed(2)}
                   </span>
+                  <ModelPriceCitation citation={m.token_price_citation} />
                 </td>
                 <td class="py-3 px-4 text-right hidden sm:table-cell">
                   <span class="font-mono text-xs text-(--color-text-secondary)">${m.inputPrice.toFixed(2)}</span>

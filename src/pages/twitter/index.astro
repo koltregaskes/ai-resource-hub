@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { isPlaceholderHandle } from '../../data/handle-guard';
 import { getPeople } from '../../db/queries';
 
 const rawBase = import.meta.env.BASE_URL;
@@ -17,7 +18,7 @@ interface XAccount {
   description?: string;
 }
 
-const curatedAccounts: XAccount[] = [
+const seededAccounts: XAccount[] = [
   // AI Company Leaders
   { handle: 'sama', name: 'Sam Altman', role: 'CEO, OpenAI', category: 'leaders', description: 'Leading OpenAI. Key voice on AGI development.' },
   { handle: 'DarioAmodei', name: 'Dario Amodei', role: 'CEO, Anthropic', category: 'leaders', description: 'AI safety pioneer. Creator of Claude.' },
@@ -94,6 +95,9 @@ const curatedAccounts: XAccount[] = [
   { handle: 'lexfridman', name: 'Lex Fridman', role: 'Podcaster & Researcher', category: 'business', description: 'Deep AI conversations. MIT researcher.' },
   { handle: 'dwaboroshii', name: 'Dwarkesh Patel', role: 'Podcaster', category: 'business', description: 'In-depth AI interviews with top researchers.' },
 ];
+
+// Entries whose handle is a placeholder are left out until the real handle is confirmed.
+const curatedAccounts = seededAccounts.filter(account => !isPlaceholderHandle(account.handle));
 
 // Group by category
 const categoryLabels: Record<string, string> = {

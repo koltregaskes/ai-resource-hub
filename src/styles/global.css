@@ -6022,3 +6022,89 @@ pre, pre code { white-space:pre-wrap; overflow-wrap:anywhere; word-break:break-w
   color: var(--color-text-primary);
   text-decoration: underline;
 }
+
+/* In-page links: keep the target clear of the sticky header. */
+html { scroll-padding-top: 4.5rem; }
+
+.airh-table-scroll-hint {
+  margin: 0 0 0.35rem;
+  color: var(--color-text-secondary);
+  font-size: 0.8125rem;
+  line-height: 1.35;
+}
+
+.airh-table-scroll-hint[hidden] { display: none; }
+
+@media (max-width: 480px) {
+  .airh-price-table table tr > :is(th, td):last-child:not([colspan]) {
+    max-width: 36vw !important;
+    overflow-wrap: anywhere !important;
+    white-space: normal !important;
+  }
+  .airh-price-table table tr > :last-child a {
+    overflow-wrap: anywhere !important;
+    white-space: normal !important;
+  }
+  .airh-ranked-prices tr > :is(th, td):nth-child(2) {
+    max-width: 38vw !important;
+    padding-inline: 0.4rem !important;
+  }
+  .airh-ranked-prices td:nth-child(2) a { flex-wrap: wrap; }
+  .airh-ranked-prices tr > :is(th, td):nth-child(6) {
+    max-width: 27vw !important;
+    padding-inline: 0.4rem !important;
+    white-space: normal !important;
+  }
+}
+
+@media (max-width: 760px) {
+  html { scroll-padding-top: 7rem; }
+
+  /* Leave the entire monthly cost cell visible beside the pinned model at 320px. */
+  table:has(> #calc-results) :is(td, th):last-child {
+    padding-inline: 0.35rem !important;
+  }
+
+  table:has(> #calc-results) :is(td, th):first-child {
+    max-width: 39vw !important;
+    padding-inline: 0.5rem !important;
+  }
+
+  /* A table is as wide as its content needs, never forced to 48rem when it would fit. */
+  body.airh-sitewide-system:not(.airh-home-page) main :where(table),
+  body.airh-sitewide-system:not(.airh-home-page) main :where(.desk-table, .hub-home-table) {
+    width: max-content;
+    min-width: 100%;
+    max-width: 48rem;
+  }
+
+  /* Keep the row label in view while the other columns scroll. BaseLayout marks
+     a table data-airh-pin="2" when its first column is only a rank number. */
+  [data-airh-scroll-region] > table > :where(thead, tbody) > tr > :where(th, td):first-child:not([colspan]),
+  [data-airh-scroll-region] > table[data-airh-pin="2"] > :where(thead, tbody) > tr:not(:has(> [colspan])) > :where(th, td):nth-child(2) {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    max-width: 42vw;
+    background-color: var(--color-bg-secondary) !important;
+    background-image: none !important;
+    box-shadow: 1px 0 0 var(--color-text-muted);
+  }
+
+  [data-airh-scroll-region] > table[data-airh-pin="2"] > :where(thead, tbody) > tr:not(:has(> [colspan])) > :where(th, td):nth-child(2) {
+    left: var(--airh-pin-offset, 0px);
+  }
+
+  [data-airh-scroll-region] > table[data-airh-pin="2"] > :where(thead, tbody) > tr > :where(th, td):first-child:not([colspan]) {
+    box-shadow: none;
+  }
+
+  /* A pinned label wraps between words only, so its column cannot collapse to one letter. */
+  [data-airh-scroll-region] > table > :where(thead, tbody) > tr > :where(th, td):first-child:not([colspan]),
+  [data-airh-scroll-region] > table > :where(thead, tbody) > tr > :where(th, td):first-child:not([colspan]) *,
+  [data-airh-scroll-region] > table[data-airh-pin="2"] > :where(thead, tbody) > tr:not(:has(> [colspan])) > :where(th, td):nth-child(2),
+  [data-airh-scroll-region] > table[data-airh-pin="2"] > :where(thead, tbody) > tr:not(:has(> [colspan])) > :where(th, td):nth-child(2) * {
+    overflow-wrap: break-word !important;
+    word-break: normal !important;
+  }
+}
