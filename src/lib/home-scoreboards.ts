@@ -5,6 +5,7 @@
  * published it. Nothing here blends, averages, estimates or carries a score
  * forward: a row is one model, one test, one dated run. A question we hold no
  * current test for is named in one line under the boards, with no score.
+ * A row needs a possible score, a date, and a named source with a link.
  */
 import { effortLabel } from '../data/benchmark-freshness';
 import { COMPOSITE_MEASUREMENT_MAX_AGE_DAYS } from '../data/benchmark-provenance';
@@ -20,7 +21,7 @@ export interface ScoreRow {
   score: number;
   source: string | null;
   source_url: string | null;
-  measured_at: string | null;
+  measured_at?: string | null;
   model_version?: string | null;
 }
 
@@ -30,9 +31,11 @@ export interface ScoreboardDefinition {
   /** The one outside test this board shows. */
   benchmarkId: string;
   test: string;
-  /** What to do with the board. */
+  /** How to read the board. Left off when the board is empty. */
   note: string;
   link: { path: string; label: string };
+  /** Epoch AI's readable page for the test. Its stored links open a data download or a log viewer. */
+  epochPage: string;
 }
 
 export const SCOREBOARDS: ScoreboardDefinition[] = [
@@ -41,8 +44,9 @@ export const SCOREBOARDS: ScoreboardDefinition[] = [
     question: 'Does it get basic facts right?',
     benchmarkId: 'simpleqa-verified',
     test: 'SimpleQA Verified: 1,000 short factual questions. Higher is better, out of 100.',
-    note: 'Start near the top of this list if you ask for facts and won’t check every answer.',
+    note: 'A higher score means more right answers on this test. Still check any fact that matters.',
     link: { path: 'benchmarks/simpleqa-verified/', label: 'About this test' },
+    epochPage: 'https://epoch.ai/benchmarks/simple-qa-verified',
   },
   {
     id: 'hardest',
@@ -52,6 +56,7 @@ export const SCOREBOARDS: ScoreboardDefinition[] = [
     test: 'FrontierMath Tier 4: 41 private research-level maths problems. Higher is better, out of 100.',
     note: 'One answer moves a score by more than two points, so don’t choose between close scores. OpenAI funded this test and has access to part of it.',
     link: { path: 'benchmarks/frontiermath-tier-4-v2/', label: 'About this test' },
+    epochPage: 'https://epoch.ai/benchmarks/frontiermath-tier-4-v2',
   },
 ];
 
@@ -69,31 +74,41 @@ export interface ScoreboardRow {
   providerName: string;
   score: number;
   effort: string | null;
-  sourceUrl: string | null;
+  /** The stored evidence link. */
+  sourceUrl: string;
+  /** Where a reader goes to check the score. */
+  readableUrl: string;
   measuredAt: string;
 }
 
-export interface Scoreboard extends ScoreboardDefinition {
+export interface Scoreboard extends Omit<ScoreboardDefinition, 'note'> {
+  note: string | null;
   rows: ScoreboardRow[];
   /** How many models have a run inside the window, including those not shown. One run per model. */
   measuredCount: number;
   source: string | null;
-  oldestShown: string | null;
-  newestShown: string | null;
 }
 
 /** Scores are printed to one decimal place, so rank them that way too: two rows that look equal share a rank. */
 const shown = (score: number) => Number(score.toFixed(1));
 
-/** The newest run for each model. On the same date the higher score wins. */
+/** One run per model: from its newest date, the best score. The page tells readers this. */
 function newestPerModel(scores: ScoreRow[]): ScoreRow[] {
   const newest = new Map<string, ScoreRow>();
   for (const row of scores) {
     const held = newest.get(row.model_id);
-    const later = held ? Date.parse(row.measured_at!) - Date.parse(held.measured_at!) : 1;
-    if (!held || later > 0 || (later === 0 && row.score > held.score)) newest.set(row.model_id, row);
+    if (!held || compareRuns(row, held) > 0) newest.set(row.model_id, row);
   }
   return [...newest.values()];
+}
+
+const isWebLink = (url: string | null) => URL.canParse(url ?? '') && new URL(url!).protocol === 'https:';
+const day = (row: ScoreRow) => new Date(row.measured_at!).toISOString().slice(0, 10);
+
+/** Later day first, then higher score. The last two only make the pick the same every time. */
+function compareRuns(a: ScoreRow, b: ScoreRow): number {
+  return day(a).localeCompare(day(b)) || a.score - b.score
+    || (a.model_version ?? '').localeCompare(b.model_version ?? '') || a.source_url!.localeCompare(b.source_url!);
 }
 
 /** "effort: xhigh" as a reader would say it. */
@@ -109,7 +124,9 @@ export function buildScoreboards(scores: ScoreRow[], now: Date, definitions = SC
   return definitions.map((definition) => {
     const current = newestPerModel(scores.filter((row) => {
       const measured = Date.parse(row.measured_at ?? '');
-      return row.benchmark_id === definition.benchmarkId && Number.isFinite(row.score)
+      return row.benchmark_id === definition.benchmarkId
+        && Number.isFinite(row.score) && row.score >= 0 && row.score <= 100
+        && Boolean(row.source?.trim()) && isWebLink(row.source_url)
         && measured >= earliest && measured <= now.getTime();
     })).sort((a, b) => shown(b.score) - shown(a.score) || a.model_id.localeCompare(b.model_id));
     const rankOf = (row: ScoreRow) => current.filter((other) => shown(other.score) > shown(row.score)).length + 1;
@@ -123,17 +140,16 @@ export function buildScoreboards(scores: ScoreRow[], now: Date, definitions = SC
       providerName: row.provider_name,
       score: row.score,
       effort: plainEffort(row.model_version),
-      sourceUrl: row.source_url,
+      sourceUrl: row.source_url!,
+      readableUrl: /(^|\.)epoch\.ai$/.test(new URL(row.source_url!).hostname) ? definition.epochPage : row.source_url!,
       measuredAt: row.measured_at!,
     }));
-    const dates = rows.map((row) => row.measuredAt).sort();
     return {
       ...definition,
+      note: rows.length > 0 ? definition.note : null,
       rows,
       measuredCount: current.length,
-      source: [...new Set(top.map((row) => row.source).filter(Boolean))].join(' and ') || null,
-      oldestShown: dates[0] ?? null,
-      newestShown: dates.at(-1) ?? null,
+      source: [...new Set(top.map((row) => row.source))].join(' and ') || null,
     };
   });
 }

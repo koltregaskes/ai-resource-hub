@@ -417,7 +417,8 @@ const tableLinks = [
             <h2 id="airh-scoreboards-title">How the models score</h2>
             <p>
               We have no current scores of our own, so each board shows one outside test.
-              We never blend tests, and a run drops off after {SCOREBOARD_MAX_AGE_DAYS} days.
+              We never blend tests. We show each model’s best score from the latest day it was tested,
+              and drop it after {SCOREBOARD_MAX_AGE_DAYS} days.
               The method we drafted in June 2026 is <a href={`${base}benchmarks/meta/`}>in the archive</a>.
             </p>
           </div>
@@ -441,7 +442,7 @@ const tableLinks = [
                               <a href={`${base}models/${row.modelId}/`}>{row.modelName}</a>
                               <small>Run <time datetime={row.measuredAt}>{pulseDate.format(new Date(row.measuredAt))}</time>{row.effort && ` · ${row.effort}`}</small>
                             </th>
-                            <td>{row.sourceUrl ? <a href={row.sourceUrl} rel="noopener" target="_blank" aria-label={`${row.score.toFixed(1)}, source run for ${row.modelName}`}>{row.score.toFixed(1)}</a> : row.score.toFixed(1)}</td>
+                            <td><a href={row.readableUrl} rel="noopener" target="_blank" aria-label={`${row.score.toFixed(1)}, source for ${row.modelName}`}>{row.score.toFixed(1)}</a></td>
                           </tr>
                         ))}
                       </tbody>
@@ -450,12 +451,12 @@ const tableLinks = [
                 ) : (
                   <>
                     <p class="airh-scoreboard-test">{board.test}</p>
-                    <p class="airh-scoreboard-none">No run in the last {SCOREBOARD_MAX_AGE_DAYS} days</p>
+                    <p class="airh-scoreboard-none">No published score in the last {SCOREBOARD_MAX_AGE_DAYS} days</p>
                   </>
                 )}
-                <p class="airh-scoreboard-note">{board.note}</p>
+                {board.note && <p class="airh-scoreboard-note">{board.note}</p>}
                 <div class="airh-table-foot">
-                  <span>{board.rows.length > 0 ? `${board.source ?? 'Source not recorded'} · top ${board.rows.length} of ${board.measuredCount}` : 'No recent run'}</span>
+                  <span>{board.rows.length > 0 ? `${board.source} · top ${board.rows.length} of ${board.measuredCount}` : 'No recent score'}</span>
                   <a href={`${base}${board.link.path}`}>{board.link.label} &rarr;</a>
                 </div>
               </article>
