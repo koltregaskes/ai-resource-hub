@@ -35,3 +35,10 @@ test('news header counts only stories eligible for the list', () => {
     `Expected built header: ${expectedHeader}\nExcluded by the shared rule: ${excludedTitles.join(' | ') || 'none'}`,
   );
 });
+
+test('the stats page counts the same stories as the news page', () => {
+  const eligible = loadNewsItems().filter((item) => shouldDisplayItem(item)).length;
+  const html = readFileSync('dist/stats/index.html', 'utf8');
+  const shown = html.match(/>(\d+)<\/p>\s*<p[^>]*>News Articles</);
+  assert.equal(Number(shown?.[1]), eligible);
+});

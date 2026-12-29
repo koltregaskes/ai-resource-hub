@@ -33,11 +33,13 @@ interface NewsItem {
   readerCategory?: string;
   tags: string[];
   digestDate: string;
+  publishedAt?: string;
 }
 
 interface Props {
   news: NewsItem[];
   baseUrl: string;
+  initialDateRange?: DateRange;
 }
 
 function getRelativeDateLabel(dateStr: string): string {
@@ -168,6 +170,17 @@ function getTopicGroup(item: NewsItem): string {
   return READER_CATEGORY_ORDER.find((id) => READER_CATEGORY_LABELS[id] === item.category) ?? 'other';
 }
 
+export function inLastDay(item: NewsItem, now: number): boolean {
+  const stamp = item.publishedAt ?? '';
+  // Needs a full, real calendar date and a zone: without one, server and browser disagree.
+  const day = /^(\d{4}-\d{2}-\d{2})T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:?\d{2})$/.exec(stamp)?.[1];
+  const midnight = Date.parse(`${day}T00:00:00Z`);
+  // JavaScript reads 30 February as 2 March, so the day must survive the round trip.
+  if (!day || Number.isNaN(midnight) || !new Date(midnight).toISOString().startsWith(day)) return false;
+  const age = now - Date.parse(stamp);
+  return age >= 0 && age <= 86_400_000;
+}
+
 export function shouldDisplayItem(item: NewsItem): boolean {
   const tags = item.tags ?? [];
   if (tags.some((tag) => DISALLOWED_NEWS_TAGS.has(tag))) {
@@ -183,9 +196,9 @@ export function shouldDisplayItem(item: NewsItem): boolean {
   return true;
 }
 
-export default function NewsFilter({ news }: Props) {
+export default function NewsFilter({ news, initialDateRange = '7d' }: Props) {
   const [searchQuery, setSearchQuery] = useState('');
-  const [dateRange, setDateRange] = useState<DateRange>('7d');
+  const [dateRange, setDateRange] = useState<DateRange>(initialDateRange);
   const [customFrom, setCustomFrom] = useState('');
   const [customTo, setCustomTo] = useState('');
   const [favourites, setFavourites] = useState<Set<string>>(new Set());
@@ -267,8 +280,8 @@ export default function NewsFilter({ news }: Props) {
       if (customFrom) items = items.filter((item) => item.date >= customFrom);
       if (customTo) items = items.filter((item) => item.date <= customTo);
     } else if (dateRange === '24h') {
-      const cutoff = newsDateCutoff(1);
-      items = items.filter((item) => item.date >= cutoff);
+      const now = Date.now();
+      items = items.filter((item) => inLastDay(item, now));
     } else if (dateRange === '7d') {
       const cutoff = newsDateCutoff(7);
       items = items.filter((item) => item.date >= cutoff);
@@ -410,34 +423,36 @@ export default function NewsFilter({ news }: Props) {
             />
           </div>
 
-          <div>
-            <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--color-text-muted)' }}>Topics</h3>
-            <div className="flex flex-wrap gap-1.5">
-              <button
-                onClick={() => setActiveTag('')}
-                className="rounded-full px-2.5 py-1 text-[11px] font-medium"
-                style={{
-                  backgroundColor: activeTag === '' ? 'var(--color-accent)' : 'var(--color-bg-tertiary)',
-                  color: activeTag === '' ? 'var(--color-bg-primary)' : 'var(--color-text-secondary)',
-                }}
-              >
-                All topics
-              </button>
-              {availableTags.map((tag) => (
+          {availableTags.length > 0 && (
+            <div>
+              <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--color-text-muted)' }}>Topics</h3>
+              <div className="flex flex-wrap gap-1.5">
                 <button
-                  key={tag}
-                  onClick={() => setActiveTag((current) => (current === tag ? '' : tag))}
+                  onClick={() => setActiveTag('')}
                   className="rounded-full px-2.5 py-1 text-[11px] font-medium"
                   style={{
-                    backgroundColor: activeTag === tag ? 'var(--color-accent)' : 'var(--color-bg-tertiary)',
-                    color: activeTag === tag ? 'var(--color-bg-primary)' : 'var(--color-text-secondary)',
+                    backgroundColor: activeTag === '' ? 'var(--color-accent)' : 'var(--color-bg-tertiary)',
+                    color: activeTag === '' ? 'var(--color-bg-primary)' : 'var(--color-text-secondary)',
                   }}
                 >
-                  {TOPIC_LABELS[tag] ?? tag}
+                  All topics
                 </button>
-              ))}
+                {availableTags.map((tag) => (
+                  <button
+                    key={tag}
+                    onClick={() => setActiveTag((current) => (current === tag ? '' : tag))}
+                    className="rounded-full px-2.5 py-1 text-[11px] font-medium"
+                    style={{
+                      backgroundColor: activeTag === tag ? 'var(--color-accent)' : 'var(--color-bg-tertiary)',
+                      color: activeTag === tag ? 'var(--color-bg-primary)' : 'var(--color-text-secondary)',
+                    }}
+                  >
+                    {TOPIC_LABELS[tag] ?? tag}
+                  </button>
+                ))}
+              </div>
             </div>
-          </div>
+          )}
 
           <div>
             <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--color-text-muted)' }}>Date Range</h3>
