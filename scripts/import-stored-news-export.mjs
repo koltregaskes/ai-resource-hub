@@ -10,15 +10,21 @@ export const STORED_EXPORT_REPO = 'https://github.com/koltregaskes/website-tools
 export const STORED_EXPORT_BRANCH = 'news-feed';
 export const STORED_EXPORT_PATH = 'pipelines/news/output/ai-resource-hub/news-feed-latest.json';
 
+export function storedExportBasicAuthHeader(token) {
+  if (!token) throw new Error('WEBSITE_TOOLS_READ_TOKEN is required to read the private stored news export.');
+  return `AUTHORIZATION: basic ${Buffer.from(`x-access-token:${token}`, 'utf8').toString('base64')}`;
+}
+
 function redact(text, token) {
-  const value = String(text || '');
-  return token ? value.split(token).join('***') : value;
+  let value = String(text || '');
+  if (!token) return value;
+  const basic = Buffer.from(`x-access-token:${token}`, 'utf8').toString('base64');
+  return value.split(token).join('***').split(basic).join('***');
 }
 
 export function cloneStoredNewsExport({ token, dest }) {
-  if (!token) throw new Error('WEBSITE_TOOLS_READ_TOKEN is required to read the private stored news export.');
   const result = spawnSync('git', [
-    '-c', `http.extraHeader=AUTHORIZATION: bearer ${token}`,
+    '-c', `http.https://github.com/.extraHeader=${storedExportBasicAuthHeader(token)}`,
     'clone', '--depth', '1', '--branch', STORED_EXPORT_BRANCH, '--single-branch',
     STORED_EXPORT_REPO, dest,
   ], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });

@@ -3,7 +3,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
-import { importStoredNewsExport, STORED_EXPORT_BRANCH, STORED_EXPORT_PATH, STORED_EXPORT_REPO } from './import-stored-news-export.mjs';
+import { importStoredNewsExport, storedExportBasicAuthHeader, STORED_EXPORT_BRANCH, STORED_EXPORT_PATH, STORED_EXPORT_REPO } from './import-stored-news-export.mjs';
 
 const workflow = readFileSync(new URL('../.github/workflows/scrape.yml', import.meta.url), 'utf8');
 
@@ -15,6 +15,19 @@ test('hourly scrape imports the private stored export and does not fetch publish
   assert.equal(STORED_EXPORT_REPO, 'https://github.com/koltregaskes/website-tools.git');
   assert.equal(STORED_EXPORT_BRANCH, 'news-feed');
   assert.equal(STORED_EXPORT_PATH, 'pipelines/news/output/ai-resource-hub/news-feed-latest.json');
+});
+
+test('private clone uses URL-scoped GitHub Basic authentication', () => {
+  const source = readFileSync(new URL('./import-stored-news-export.mjs', import.meta.url), 'utf8');
+  assert.match(source, /http\.https:\/\/github\.com\/\.extraHeader=/);
+  assert.match(source, /x-access-token:/);
+  assert.doesNotMatch(source, /AUTHORIZATION: bearer/i);
+  const header = storedExportBasicAuthHeader('fixture-token');
+  assert.match(header, /^AUTHORIZATION: basic /);
+  assert.equal(
+    Buffer.from(header.slice('AUTHORIZATION: basic '.length), 'base64').toString('utf8'),
+    'x-access-token:fixture-token',
+  );
 });
 
 test('stored export import writes central provenance from the gatherer file', () => {
