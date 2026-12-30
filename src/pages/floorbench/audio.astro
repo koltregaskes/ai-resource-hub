@@ -1,0 +1,8 @@
+---
+import Layout from '../../floorbench/Layout.astro';
+import AudioBench from '../../floorbench/components/AudioBench';
+---
+<Layout title="AI sound effects and voices compared: hear every clip | FloorBench" description="Hear every clip from our AI sound effect and voice tests, with names hidden if you like, and see how each was scored." path="audio/">
+  <header class="fb-head"><h1>Audio</h1><p>Same request, different models. Hide the names and judge for yourself.</p></header>
+  <AudioBench client:load />
+</Layout>

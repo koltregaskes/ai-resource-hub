@@ -1,6 +1,6 @@
 # Refresh Matrix
 
-Generated: 29 Dec 2026, 21:07 UTC
+Generated: 30 Dec 2026, 13:00 UTC
 
 This mirrors the public updates page in a repo-readable format so contributors can see what is automated, what is mixed, and where manual review still exists.
 
@@ -12,9 +12,9 @@ This mirrors the public updates page in a repo-readable format so contributors c
 | Regional availability | Manual review with official-source refresh | Mixed | 05 Dec 2026, 23:57 UTC |
 | Models and releases | Hourly automated refresh | Mixed | 19 Nov 2026, 12:00 UTC |
 | Benchmarks and evals | Hourly collection attempts; measurement dates vary | Automated | 29 Dec 2026, 13:33 UTC |
-| Pricing and value | Hourly automated refresh | Automated | 29 Dec 2026, 21:06 UTC |
-| News and release watch | After each central news export | Mixed | 29 Dec 2026, 16:05 UTC |
-| Provider status | Hourly automated refresh | Automated | 29 Dec 2026, 21:06 UTC |
+| Pricing and value | Hourly automated refresh | Automated | 30 Dec 2026, 13:00 UTC |
+| News and release watch | After each central news export | Mixed | 30 Dec 2026, 11:00 UTC |
+| Provider status | Hourly automated refresh | Automated | 30 Dec 2026, 13:00 UTC |
 | Guides and learning | Manual editorial review | Manual | Not yet tracked |
 
 ## AI milestones
@@ -98,7 +98,7 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 - Cadence: Hourly automated refresh
 - Automation: Automated
-- Last refreshed: 29 Dec 2026, 21:06 UTC
+- Last refreshed: 30 Dec 2026, 13:00 UTC
 - Category route: `/compare/llm/`
 
 
@@ -110,13 +110,13 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 ### Last Visible Updates
 
-- 29 Dec 2026, 21:06 UTC: OpenRouter pricing refresh - Pulled live routed endpoint pricing and model discovery data. (`/compare/llm/`)
+- 30 Dec 2026, 13:00 UTC: OpenRouter pricing refresh - Pulled live routed endpoint pricing and model discovery data. (`/compare/llm/`)
 
 ## News and release watch
 
 - Cadence: After each central news export
 - Automation: Mixed
-- Last refreshed: 29 Dec 2026, 16:05 UTC
+- Last refreshed: 30 Dec 2026, 11:00 UTC
 - Category route: `/news/`
 
 
@@ -127,15 +127,15 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 ### Last Visible Updates
 
-- 29 Dec 2026, 16:05 UTC: Nvidia’s biggest startup bets since 2023, from AI labs to robots - TechCrunch AI (Tools) ([source](https://techcrunch.com/2026/12/29/nvidias-ai-empire-a-look-at-its-top-startup-investments/))
-- 29 Dec 2026, 15:45 UTC: AI will get cheaper to use, and pricier to build, in 2027 - TechCrunch AI (Tools) ([source](https://techcrunch.com/2026/12/29/ai-will-get-cheaper-to-use-and-pricier-to-build-in-2027/))
-- 29 Dec 2026, 13:57 UTC: PlayStation has been training AI on your personal data for months - The Verge AI (Tools) ([source](https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training))
+- 30 Dec 2026, 11:00 UTC: Google pulls yet another Pixel AI feature that it hyped at launch - The Verge AI (Tools) ([source](https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature))
+- 30 Dec 2026, 00:02 UTC: Meta has been selling a sunny story about AI, but in private, its chief AI officer painted a different picture - TechCrunch AI (Tools) ([source](https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/))
+- 29 Dec 2026, 22:44 UTC: Meta’s AI chief called humans ‘stupid’ and predicted a post-AI society where humans don’t work - The Verge AI (Research) ([source](https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording))
 
 ## Provider status
 
 - Cadence: Hourly automated refresh
 - Automation: Automated
-- Last refreshed: 29 Dec 2026, 21:06 UTC
+- Last refreshed: 30 Dec 2026, 13:00 UTC
 - Category route: `/status/`
 
 
@@ -146,9 +146,9 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 ### Last Visible Updates
 
-- 29 Dec 2026, 21:06 UTC: Fireworks AI - Partial outage ([source](https://status.fireworks.ai))
-- 29 Dec 2026, 21:06 UTC: Anthropic - All Systems Operational ([source](https://status.claude.com))
-- 29 Dec 2026, 21:06 UTC: Cohere - All systems operational ([source](https://status.cohere.io))
+- 30 Dec 2026, 13:00 UTC: Fireworks AI - Partial outage ([source](https://status.fireworks.ai))
+- 30 Dec 2026, 13:00 UTC: Anthropic - All Systems Operational ([source](https://status.claude.com))
+- 30 Dec 2026, 13:00 UTC: Cohere - All systems operational ([source](https://status.cohere.io))
 
 ## Guides and learning
 
