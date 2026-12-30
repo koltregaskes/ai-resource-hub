@@ -1,12 +1,12 @@
 # Recent Activity Snapshot
 
-Generated: 30 Dec 2026, 21:05 UTC
+Generated: 30 Dec 2026, 22:06 UTC
 
 This is the repo-readable mirror of the latest visible site and data activity.
 
 | Date | Category | Title | Detail | Route / source |
 | --- | --- | --- | --- | --- |
-| 30 Dec 2026, 21:05 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
+| 30 Dec 2026, 22:05 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
 | 30 Dec 2026, 15:27 UTC | digest | How to get the AI pop-ups in your Google Docs to go away | TechCrunch AI featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/30/how-to-turn-off-ai-in-your-google-docs/) |
 | 30 Dec 2026, 15:27 UTC | digest | Published the 2026-12-30 daily digest | 6 stories captured from 2 sources. | `/news/` |
 | 30 Dec 2026, 14:28 UTC | digest | Google’s Gemini AI code breach is being investigated by the FBI | The Verge AI featured in the latest daily brief. | [open](https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi) |
