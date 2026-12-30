@@ -6,7 +6,12 @@ import { fileURLToPath } from "node:url";
 import { test } from "node:test";
 import { alertConnectionOptions } from "./alert-connection-options.mjs";
 import { insertAlertEvent } from "./record-alert-event.mjs";
-import { latestMainRun, missedSchedule } from "./check-missed-schedules.mjs";
+import {
+  latestMainRun,
+  loadWorkflowRuns,
+  missedSchedule,
+  workflowRunsUrl,
+} from "./check-missed-schedules.mjs";
 import {
   ALERT_WORKFLOW_NAMES,
   SCHEDULED_WORKFLOWS,
@@ -162,14 +167,92 @@ test("a recent main schedule is not missed, a stale one is", () => {
   assert.equal(stale.sourceEventId, "missed-schedule:scrape.yml:2026-12-30T10");
   assert.match(stale.title, /missed or stale/);
 
-  const inProgress = missedSchedule(workflow, [{
+  const inProgressRecent = missedSchedule(workflow, [{
     id: 3,
     head_branch: "main",
     event: "schedule",
     status: "in_progress",
-    run_started_at: "2026-12-30T03:28:00Z",
+    run_started_at: "2026-12-30T09:12:00Z",
   }], now);
-  assert.equal(inProgress, null);
+  assert.equal(inProgressRecent, null);
+});
+
+test("a queued run does not hide a stale last start", () => {
+  const workflow = SCHEDULED_WORKFLOWS.find((item) => item.file === "scrape.yml");
+  const now = Date.parse("2026-12-30T10:07:00Z");
+  const stale = missedSchedule(workflow, [
+    {
+      id: 4,
+      head_branch: "main",
+      event: "schedule",
+      status: "queued",
+      created_at: "2026-12-30T10:06:00Z",
+    },
+    {
+      id: 2,
+      head_branch: "main",
+      event: "schedule",
+      status: "completed",
+      run_started_at: "2026-12-29T03:28:00Z",
+      html_url: "https://example.invalid/runs/2",
+    },
+  ], now);
+  assert.ok(stale);
+  assert.match(stale.summary, /Last main start: 2026-12-29T03:28:00.000Z/);
+});
+
+test("workflow run listing asks for main and paginates past push runs", async () => {
+  const workflow = SCHEDULED_WORKFLOWS.find((item) => item.file === "launch-links.yml");
+  const now = Date.parse("2026-12-30T10:07:00Z");
+  const pages = [];
+  const fetchImpl = async (url) => {
+    pages.push(url);
+    const parsed = new URL(url);
+    assert.equal(parsed.searchParams.get("branch"), "main");
+    const page = parsed.searchParams.get("page");
+    if (page === "1") {
+      return {
+        ok: true,
+        async json() {
+          return {
+            workflow_runs: Array.from({ length: 100 }, (_, index) => ({
+              id: 1000 + index,
+              head_branch: "main",
+              event: "push",
+              status: "completed",
+              run_started_at: "2026-12-30T09:00:00Z",
+            })),
+          };
+        },
+      };
+    }
+    return {
+      ok: true,
+      async json() {
+        return {
+          workflow_runs: [{
+            id: 8,
+            head_branch: "main",
+            event: "schedule",
+            status: "completed",
+            run_started_at: "2026-12-29T05:31:00Z",
+            html_url: "https://example.invalid/runs/8",
+          }],
+        };
+      },
+    };
+  };
+  const runs = await loadWorkflowRuns({
+    repository: "fixture/repo",
+    token: "fixture-token",
+    file: workflow.file,
+    workflow,
+    nowMs: now,
+    fetchImpl,
+  });
+  assert.equal(pages.length, 2);
+  assert.equal(workflowRunsUrl({ repository: "fixture/repo", file: workflow.file, page: 1 }).includes("branch=main"), true);
+  assert.equal(missedSchedule(workflow, runs, now), null);
 });
 
 test("pull request runs do not hide a missed main schedule", () => {

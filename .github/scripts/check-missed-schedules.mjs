@@ -8,23 +8,27 @@ import {
 } from "./record-alert-event.mjs";
 
 const MAIN_EVENTS = new Set(["schedule", "workflow_dispatch"]);
+const PAGE_SIZE = 100;
+const MAX_PAGES = 10;
+
+export function actualStartMs(run) {
+  const started = Date.parse(run?.run_started_at || "");
+  return Number.isFinite(started) ? started : NaN;
+}
 
 export function latestMainRun(runs) {
   const eligible = (runs || []).filter((run) => {
     const branch = run.head_branch || "";
     const event = run.event || "";
-    return branch === "main" && MAIN_EVENTS.has(event);
+    return branch === "main" && MAIN_EVENTS.has(event) && Number.isFinite(actualStartMs(run));
   });
-  eligible.sort((a, b) => Date.parse(b.run_started_at || b.created_at || 0) - Date.parse(a.run_started_at || a.created_at || 0));
+  eligible.sort((a, b) => actualStartMs(b) - actualStartMs(a));
   return eligible[0] || null;
 }
 
 export function missedSchedule(workflow, runs, nowMs) {
   const latest = latestMainRun(runs);
-  if (latest && (latest.status === "queued" || latest.status === "in_progress" || latest.status === "waiting")) {
-    return null;
-  }
-  const startedAt = latest ? Date.parse(latest.run_started_at || latest.created_at || "") : NaN;
+  const startedAt = latest ? actualStartMs(latest) : NaN;
   if (Number.isFinite(startedAt) && nowMs - startedAt <= workflow.staleAfterMs) {
     return null;
   }
@@ -46,8 +50,8 @@ export function missedSchedule(workflow, runs, nowMs) {
   };
 }
 
-async function githubJson(url, token) {
-  const response = await fetch(url, {
+async function githubJson(url, token, fetchImpl = fetch) {
+  const response = await fetchImpl(url, {
     headers: {
       Accept: "application/vnd.github+json",
       Authorization: `Bearer ${token}`,
@@ -61,10 +65,39 @@ async function githubJson(url, token) {
   return response.json();
 }
 
-export async function loadWorkflowRuns({ repository, token, file }) {
-  const url = `https://api.github.com/repos/${repository}/actions/workflows/${encodeURIComponent(file)}/runs?per_page=20`;
-  const body = await githubJson(url, token);
-  return body.workflow_runs || [];
+export function workflowRunsUrl({ repository, file, page }) {
+  const params = new URLSearchParams({
+    branch: "main",
+    per_page: String(PAGE_SIZE),
+    page: String(page),
+  });
+  return `https://api.github.com/repos/${repository}/actions/workflows/${encodeURIComponent(file)}/runs?${params}`;
+}
+
+export async function loadWorkflowRuns({
+  repository,
+  token,
+  file,
+  workflow,
+  nowMs,
+  fetchImpl = fetch,
+}) {
+  const runs = [];
+  for (let page = 1; page <= MAX_PAGES; page += 1) {
+    const body = await githubJson(
+      workflowRunsUrl({ repository, file, page }),
+      token,
+      fetchImpl,
+    );
+    const pageRuns = body.workflow_runs || [];
+    runs.push(...pageRuns);
+    if (pageRuns.length < PAGE_SIZE) break;
+    if (workflow && Number.isFinite(nowMs) && latestMainRun(runs)) {
+      const startedAt = actualStartMs(latestMainRun(runs));
+      if (nowMs - startedAt <= workflow.staleAfterMs) break;
+    }
+  }
+  return runs;
 }
 
 function failClosed(reason, extra = []) {
@@ -97,7 +130,13 @@ if (isDirectRun) {
   try {
     const missed = [];
     for (const workflow of SCHEDULED_WORKFLOWS) {
-      const runs = await loadWorkflowRuns({ repository, token, file: workflow.file });
+      const runs = await loadWorkflowRuns({
+        repository,
+        token,
+        file: workflow.file,
+        workflow,
+        nowMs,
+      });
       const finding = missedSchedule(workflow, runs, nowMs);
       if (finding) missed.push(finding);
     }
@@ -130,7 +169,7 @@ if (isDirectRun) {
             cron: finding.workflow.cron,
             lastRunId: finding.latest?.id ? String(finding.latest.id) : "",
             lastEvent: finding.latest?.event || "",
-            lastStartedAt: finding.latest?.run_started_at || finding.latest?.created_at || "",
+            lastStartedAt: finding.latest?.run_started_at || "",
             linearIssue: "KOL-6328",
             route: "rooms_os_alert_events",
             producer: "schedule-watchdog",
