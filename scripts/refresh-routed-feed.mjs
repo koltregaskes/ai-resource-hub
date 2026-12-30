@@ -58,7 +58,11 @@ function cleanText(value) {
         const code = Number.parseInt(lower.slice(1), 10);
         return Number.isNaN(code) ? match : String.fromCodePoint(code);
       }
-      const named = { amp: '&', apos: "'", gt: '>', lt: '<', nbsp: ' ', quot: '"' };
+      const named = {
+        amp: '&', apos: "'", gt: '>', lt: '<', nbsp: ' ', quot: '"',
+        rsquo: '\u2019', lsquo: '\u2018', rdquo: '\u201d', ldquo: '\u201c',
+        mdash: '\u2014', ndash: '\u2013', hellip: '\u2026',
+      };
       return named[lower] ?? match;
     })
     .replace(/\s+/g, ' ')
@@ -106,7 +110,7 @@ function readLink(block) {
   if (/^https?:\/\//i.test(text)) return text;
   let fallback = '';
   for (const link of block.matchAll(/<link\b([^>]*?)\/?>/gi)) {
-    const href = /href=["']([^"']+)["']/i.exec(link[1])?.[1] || '';
+    const href = (/href=["']([^"']+)["']/i.exec(link[1])?.[1] || '').replace(/&amp;/gi, '&');
     if (!href) continue;
     const rel = /rel=["']([^"']+)["']/i.exec(link[1])?.[1] || 'alternate';
     if (rel === 'alternate') return href;
@@ -323,7 +327,7 @@ export function parseHtml(html, source) {
   for (const anchor of anchors) {
     let href = '';
     try {
-      href = new URL(anchor[1], source.url).toString().split('#')[0];
+      href = new URL(anchor[1].replace(/&amp;/gi, '&'), source.url).toString().split('#')[0];
     } catch {
       continue;
     }
@@ -474,15 +478,14 @@ async function fetchDocument(url, fetchImpl, retries) {
         if (response.ok) return { text, url: response.url || url };
         lastError = `HTTP ${response.status}`;
         if (!RETRY_STATUSES.has(response.status) && response.status !== 400) {
-          const failure = new Error(lastError);
-          failure.nonRetryable = true;
-          throw failure;
+          // Try the fallback User-Agent before treating the status as final.
+          continue;
         }
       } catch (error) {
-        if (error?.nonRetryable) throw error;
         lastError = error?.message || lastError;
       }
     }
+    if (/^HTTP (?:401|403|404|406|410)$/.test(lastError)) break;
     if (attempt < attempts) {
       await new Promise((resolve) => setTimeout(resolve, attempt * 2000));
     }
@@ -507,10 +510,13 @@ function advertisedFeedUrls(html, pageUrl) {
   const add = (href) => {
     if (!href) return;
     try {
-      const url = new URL(href, pageUrl).href;
-      if (!/^https?:\/\//i.test(url) || seen.has(url)) return;
-      seen.add(url);
-      found.push(url);
+      const decoded = href.replace(/&amp;/gi, '&');
+      const parsed = new URL(decoded, pageUrl);
+      const listing = new URL(pageUrl);
+      if (parsed.protocol !== 'https:' || seen.has(parsed.href)) return;
+      if (parsed.hostname !== listing.hostname) return;
+      seen.add(parsed.href);
+      found.push(parsed.href);
     } catch {
       // Ignore a malformed alternate link and keep the catalogue listing.
     }
@@ -533,7 +539,7 @@ function advertisedFeedUrls(html, pageUrl) {
     listingPath = '';
   }
   const tokens = listingPath.split('/').filter((token) => token && token !== 'blog' && token !== 'rss');
-  return found.sort((left, right) => feedScore(right, tokens) - feedScore(left, tokens));
+  return found.sort((left, right) => feedScore(right, tokens) - feedScore(left, tokens)).slice(0, 3);
 }
 
 function feedScore(url, tokens) {
@@ -721,8 +727,10 @@ export async function refreshRoutedFeed({
     return { wrote: false, skipped: false, failures, feed: null, requestedUrls };
   }
 
-  const filtered = applySiteFilter(tagged, siteFilter, now);
-  const articles = selectRoutedArticles(filtered, nowMs);
+  const filtered = applySiteFilter(tagged, { ...siteFilter, max_articles_per_run: 0 }, now);
+  const selected = selectRoutedArticles(filtered, nowMs);
+  const maxArticles = Number(siteFilter.max_articles_per_run);
+  const articles = selected.slice(0, Number.isFinite(maxArticles) && maxArticles > 0 ? maxArticles : selected.length);
   if (!articles.length || (nowMs - Date.parse(articles[0].date)) >= MAX_CENTRAL_AGE_MS) {
     throw new Error('refresh-routed-feed: shared gatherer catalogue supplied no recent AI stories; leaving existing file unchanged.');
   }

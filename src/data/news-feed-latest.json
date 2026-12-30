@@ -1,14 +1,14 @@
 {
   "site": "AI Resource Hub",
-  "generated": "2026-12-29T23:14:45.337Z",
+  "generated": "2026-12-30T03:51:01.607Z",
   "provenance": "shared-gatherer-catalogue",
-  "article_count": 8,
+  "article_count": 20,
   "articles": [
     {
-      "title": "Tim Sweeney wants AI degradation warnings, not a guessing game",
-      "url": "https://www.digg.com/ai/8c36blkg",
+      "title": "Suleyman’s 2027 AI predictions meet a skeptical forecasting engine, @rsalakhu says",
+      "url": "https://www.digg.com/ai/r8k5qvnq",
       "source": "Digg AI",
-      "summary": "After reporting faster, incorrect Astra 6.3 answers, Sweeney wants providers to flag degraded performance and explain what’s happening.",
+      "summary": "Mustafa Suleyman’s AI forecasts give 2027 a hefty workload, but @rsalakhu says Sayer disagrees with many of them.",
       "category": "industry-media",
       "tags": [
         "announcement",
@@ -19,13 +19,13 @@
         "industry_move"
       ],
       "importance": 0.5,
-      "date": "2026-12-29T22:25:50.465Z"
+      "date": "2026-12-30T02:45:31.632Z"
     },
     {
-      "title": "NYT: Meta AI chief used ableist slur, told founders AI would replace them",
-      "url": "https://www.digg.com/ai/gphk3uyn",
+      "title": "X article alleges Anthropic sought Claude ethics advice from rabbi who justified killing Palestinian children",
+      "url": "https://www.digg.com/ai/tnjwzppf",
       "source": "Digg AI",
-      "summary": "NYT reports Meta’s AI chief told startup founders AI would replace them at a private retreat.",
+      "summary": "The article says Rabbi Mois Navon reviewed Claude’s constitution, but his influence on revisions remains unclear.",
       "category": "industry-media",
       "tags": [
         "announcement",
@@ -36,13 +36,13 @@
         "industry_move"
       ],
       "importance": 0.5,
-      "date": "2026-12-29T21:54:54.589Z"
+      "date": "2026-12-30T00:55:53.883Z"
     },
     {
-      "title": "Sequence says its AI pitch helped beat buyout rivals to a $7.7 billion Baldwin deal",
-      "url": "https://www.digg.com/ai/td5yn22q",
+      "title": "VictorTaelin says Claude won’t take his research prompts, and Anthropic won’t return $100,000",
+      "url": "https://www.digg.com/ai/6ybj5oqy",
       "source": "Digg AI",
-      "summary": "Michael Dell’s family office committed $4.6 billion to back the AI holding company’s deal to take Baldwin private.",
+      "summary": "He alleges restrictions arrived after he subscribed, but the payment and claimed policy change remain unverified.",
       "category": "industry-media",
       "tags": [
         "announcement",
@@ -53,7 +53,41 @@
         "industry_move"
       ],
       "importance": 0.5,
-      "date": "2026-12-29T20:18:00.534Z"
+      "date": "2026-12-30T00:55:25.383Z"
+    },
+    {
+      "title": "OpenAI says Astra can help give 3D worlds sound—and ask for another take",
+      "url": "https://www.digg.com/ai/kgngb18p",
+      "source": "Digg AI",
+      "summary": "OpenAI’s walkthrough explains generated audio and spatial playback through a pool, an orbital outpost and a panicky wingsuit pilot.",
+      "category": "industry-media",
+      "tags": [
+        "announcement",
+        "model_release",
+        "open_source",
+        "ai_agents",
+        "research_paper",
+        "industry_move"
+      ],
+      "importance": 0.5,
+      "date": "2026-12-30T00:27:02.538Z"
+    },
+    {
+      "title": "OpenAI’s Skydive has Andrew Curran fast-forwarding his robotics forecast",
+      "url": "https://www.digg.com/ai/t83jqgje",
+      "source": "Digg AI",
+      "summary": "Curran predicts some robotics capabilities will start arriving in 2027, while shreyas separately gives Skydive a thumbs-up.",
+      "category": "industry-media",
+      "tags": [
+        "announcement",
+        "model_release",
+        "open_source",
+        "ai_agents",
+        "research_paper",
+        "industry_move"
+      ],
+      "importance": 0.5,
+      "date": "2026-12-30T00:25:23.554Z"
     },
     {
       "title": "Measure the Cheap Classifier First: When Does a Mesh of Small Language Models Pay Off?",
@@ -126,6 +160,156 @@
         "evaluation",
         "reasoning",
         "ai_agents"
+      ],
+      "importance": 0.5,
+      "date": "2026-12-29T05:00:00.000Z"
+    },
+    {
+      "title": "Fire and Forget: Simulating a Spiking GPT-2 Spread Across Unreliable Volunteers",
+      "url": "https://arxiv.org/abs/2612.45097",
+      "source": "arXiv cs.AI",
+      "summary": "arXiv:2612.45097v1 Announce Type: new Abstract: Could a language model too large for any one home computer run on a swarm of volunteers, each hosting a bunch of its neurons and exchanging nothing but spikes? We test the idea in simulation on GPT-2 small, cut into 720 pieces, with machines that die, machines that lie, and messages that get lost. With ordinary activations, three copies and 30% of machines dead, the result depends on what the receiver knows. If it adds what it hears and divides by three, next-token accuracy falls from 35.3% to 17.1%. If we tell it which copies survived, averaging them gives 34.1%. A receiver that knows only how loud each neuron used to be can adjust the volume",
+      "category": "research-feed",
+      "tags": [
+        "research_paper",
+        "evaluation",
+        "reasoning",
+        "ai_agents"
+      ],
+      "importance": 0.5,
+      "date": "2026-12-29T05:00:00.000Z"
+    },
+    {
+      "title": "There's Something Inside Me: Racing Through a Spiking Language Model",
+      "url": "https://arxiv.org/abs/2612.45098",
+      "source": "arXiv cs.AI",
+      "summary": "arXiv:2612.45098v1 Announce Type: new Abstract: The idea is a game in which playing changes the weights of a neural network, while the network resists. The network is a small language model, Gemma 3 270M, converted so that its artificial neurons signal in spikes, short pulses like a brain's. Each player is an intruder, one extra spike racing through the model's layers, and the first across picks the next word of a sentence that starts \"There's something inside me\". Every finished run then teaches the model the word it arrived at, by one step of ordinary training. What pushes back is the model's own traffic: running into one of its spikes slows a racer down. We test in simulation how much tra",
+      "category": "research-feed",
+      "tags": [
+        "research_paper",
+        "evaluation",
+        "reasoning",
+        "ai_agents"
+      ],
+      "importance": 0.5,
+      "date": "2026-12-29T05:00:00.000Z"
+    },
+    {
+      "title": "Is AI the new calculator? Gains with the tool and learning without it",
+      "url": "https://arxiv.org/abs/2612.45142",
+      "source": "arXiv cs.AI",
+      "summary": "arXiv:2612.45142v1 Announce Type: cross Abstract: Generative artificial intelligence (AI) is often called the new calculator: a tool that raises performance in use without weakening what learners can do alone. We tested this claim by separating tests taken with and without the tool. Study 1 synthesized 39 randomized and quasi-experimental studies. AI raised scores on tests that allowed it (Hedges' g = 0.56), but its effect on tests without it was small and uncertain (g = 0.08, 95% CI [-0.11, 0.26]). In nine studies that tested the same learners both ways, the advantage of AI was 0.75 standard deviations larger on tests with the tool than without it. A post hoc analysis of 130 studies found a",
+      "category": "research-feed",
+      "tags": [
+        "research_paper",
+        "evaluation",
+        "reasoning",
+        "ai_agents"
+      ],
+      "importance": 0.5,
+      "date": "2026-12-29T05:00:00.000Z"
+    },
+    {
+      "title": "Evidence for Trust: Verifiable Claims for Private AI Governance via Cryptographic Proofs",
+      "url": "https://arxiv.org/abs/2612.45149",
+      "source": "arXiv cs.AI",
+      "summary": "arXiv:2612.45149v1 Announce Type: new Abstract: This article integrates technical illustrations with governance analysis to examine the role of cryptographic primitives, particularly zero-knowledge proofs, in enabling independent and tamper-proof verification of corporate AI claims without the need to disclose proprietary information. We distinguish between the potential use of such proofs in contexts of public governance, where regulators and state institutions require mechanisms of oversight and compliance, and private governance, where industry stakeholders and users develop trust in AI systems through voluntary mechanisms. Particular attention is given to the latter, exploring how crypto",
+      "category": "research-feed",
+      "tags": [
+        "research_paper",
+        "evaluation",
+        "reasoning",
+        "ai_agents"
+      ],
+      "importance": 0.5,
+      "date": "2026-12-29T05:00:00.000Z"
+    },
+    {
+      "title": "Real Work Takes Time: Durable Event-Driven Continuation for AI Agents",
+      "url": "https://arxiv.org/abs/2612.45175",
+      "source": "arXiv cs.AI",
+      "summary": "arXiv:2612.45175v1 Announce Type: new Abstract: An agent need not run continuously to keep a long-lived objective. We propose TriggerDSL, a restricted contract for future continuation conditions. A conventional control plane owns checkpoints, observations, and wake delivery; the model runs only for bounded reasoning episodes. The implemented core preserves distinct reason occurrences, requires source completeness for absence, and commits sleep through a transactional outbox. We evaluate a single-host prototype with 7,000 differential traces, 14,000 metamorphic checks, a 96-case public-source development slice, and hard process faults. The runtime recovers in all nine stress runs across 96 pr",
+      "category": "research-feed",
+      "tags": [
+        "research_paper",
+        "evaluation",
+        "reasoning",
+        "ai_agents"
+      ],
+      "importance": 0.5,
+      "date": "2026-12-29T05:00:00.000Z"
+    },
+    {
+      "title": "ORA: A Controlled Study of Scaffolding and Action Abstraction for Open Robot-Use Agents",
+      "url": "https://arxiv.org/abs/2612.45193",
+      "source": "arXiv cs.AI",
+      "summary": "arXiv:2612.45193v1 Announce Type: cross Abstract: Robot-use agents let general language models control robots through code and tool calls, without robot-specific training. Their success depends on both the model and the harness around it, yet it remains unclear what open-weight models need from a harness. We present ORA, an open and modular robot-use harness, and study what the harness should provide and at what level of abstraction the model should act. We find that open models need calibrated 3D measurements, but can process them with their own code when perception tools are missing. They act best through short programs over tools, whereas a frontier model performs similarly with every int",
+      "category": "research-feed",
+      "tags": [
+        "research_paper",
+        "evaluation",
+        "reasoning",
+        "ai_agents"
+      ],
+      "importance": 0.5,
+      "date": "2026-12-29T05:00:00.000Z"
+    },
+    {
+      "title": "Bounded AI Agents for Small Security Teams: An Open-Source Agentic SOC on a Basic SIEM",
+      "url": "https://arxiv.org/abs/2612.45199",
+      "source": "arXiv cs.AI",
+      "summary": "arXiv:2612.45199v1 Announce Type: cross Abstract: Security teams protecting Digital Public Infrastructure in resource-constrained regions, such as much of sub-Saharan Africa, face far more SIEM alerts than they can read, with few analysts and little budget for commercial AI products. We present an open-source agentic security operations system built for that setting and running on the free (Basic) license of the Elastic Stack. A triage agent groups new alerts by host every hour, asks a language model for a verdict, and closes routine alerts with a label that keeps them reviewable. An investigation agent takes the hosts judged malicious or inconclusive, runs its own read-only queries through",
+      "category": "research-feed",
+      "tags": [
+        "research_paper",
+        "evaluation",
+        "reasoning",
+        "ai_agents"
+      ],
+      "importance": 0.5,
+      "date": "2026-12-29T05:00:00.000Z"
+    },
+    {
+      "title": "Data-Computed Low-Order Predictors as Inductive Biases for Neural Network Training",
+      "url": "https://arxiv.org/abs/2612.45204",
+      "source": "arXiv cs.AI",
+      "summary": "arXiv:2612.45204v1 Announce Type: cross Abstract: Neural networks are known to learn low-complexity components of a target function preferentially during training. Motivated by this observation, we ask whether such components can instead be estimated directly from labelled training data and supplied to the network before training. We construct a convolutional low-degree Hermite predictor, in which Hermite polynomials act on the principal components of local image patches, their responses are pooled spatially, and the resulting coefficients are fitted to the labelled training data by ridge regression. The predictor is incorporated as a frozen contribution to the logits of a neural network, wh",
+      "category": "research-feed",
+      "tags": [
+        "research_paper",
+        "evaluation",
+        "reasoning",
+        "ai_agents"
+      ],
+      "importance": 0.5,
+      "date": "2026-12-29T05:00:00.000Z"
+    },
+    {
+      "title": "Separating Deterministic and Probabilistic Tool Calls: Enforced Controls for Agentic Systems in Model-Risk-Regulated Environments",
+      "url": "https://arxiv.org/abs/2612.45209",
+      "source": "arXiv cs.AI",
+      "summary": "arXiv:2612.45209v1 Announce Type: cross Abstract: Agent frameworks let large language models (LLMs) write, select and execute code, so a probabilistic component performs work that regulated settings require to be reproducible and validated. Weproposeanarchitectureinwhichthemodelneverperformsregulateddeterministic work: it proposes a plan of registered tool identifiers and references to trusted fields, and code checks the plan and runs approved, hash-pinned tools. Calls are classed deterministic (D), external (E) or probabilistic (P); P outputs carry taint that the gateway refuses to pass into regulated arguments until a registered D validator clears it. In an exploratory 60-episode task eval",
+      "category": "research-feed",
+      "tags": [
+        "research_paper",
+        "evaluation",
+        "reasoning",
+        "ai_agents"
+      ],
+      "importance": 0.5,
+      "date": "2026-12-29T05:00:00.000Z"
+    },
+    {
+      "title": "Does Reasoning Improve Multilingual Factual Accuracy in LLMs? Evidence from Indic Languages",
+      "url": "https://arxiv.org/abs/2612.45210",
+      "source": "arXiv cs.LG",
+      "summary": "arXiv:2612.45210v1 Announce Type: cross Abstract: Large language models (LLMs) are often less accurate on factual questions outside English. We examine whether inference-time reasoning narrows this gap using IndicQuest-v2, a parallel benchmark of 3,471 questions in English and 19 Indic languages. We evaluate 18 models spanning open-weight and closed-source systems. Among closed-source models, Gemini 3.8 Flash achieves the highest Indic accuracy (85.0%), followed by GPT-6 Luna (77.7%); among open-weight models, NemoChonk Flash leads (75.9%), followed by Kimi K3 (75.4%). We rank languages by non-reasoning accuracy and identify three relative score tiers. In within-model comparisons, reasoning",
+      "category": "research-feed",
+      "tags": [
+        "research_paper",
+        "training",
+        "architecture",
+        "evaluation"
       ],
       "importance": 0.5,
       "date": "2026-12-29T05:00:00.000Z"

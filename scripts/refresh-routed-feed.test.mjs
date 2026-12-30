@@ -358,6 +358,98 @@ test('Meta AI listing cards supply a publication date', async () => {
   assert.equal(result.feed.articles[0].date, '2026-07-27T00:00:00.000Z');
 });
 
+test('the public article cap is applied after AI selection', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hub-routed-feed-'));
+  const outputPath = path.join(dir, 'news-feed-latest.json');
+  fs.writeFileSync(outputPath, `${JSON.stringify({
+    provenance: 'automated-rss-fallback',
+    generated: '2026-12-27T00:00:00.000Z',
+    articles: [],
+  }, null, 2)}\n`);
+  const catalogueUrl = 'https://catalogue.example/research.xml';
+  pipeline(dir, [{
+    id: 'catalogue-lab',
+    name: 'Catalogue Lab',
+    adapter: 'rss',
+    url: catalogueUrl,
+    tags: ['research_paper'],
+    sites: ['ai-resource-hub'],
+    maxItems: 3,
+  }]);
+  const filtersPath = path.join(dir, 'site-filters.json');
+  const filters = JSON.parse(fs.readFileSync(filtersPath, 'utf8'));
+  filters.sites['ai-resource-hub'].max_articles_per_run = 2;
+  fs.writeFileSync(filtersPath, JSON.stringify(filters));
+  const items = [
+    ['Office furniture sale', 'https://catalogue.example/chairs', 'Tue, 29 Dec 2026 16:00:00 +0000'],
+    ['Garden tools weekly', 'https://catalogue.example/tools', 'Tue, 29 Dec 2026 15:00:00 +0000'],
+    ['Anthropic publishes an AI evaluation paper', 'https://catalogue.example/eval-paper', 'Tue, 29 Dec 2026 14:00:00 +0000'],
+  ].map(([title, url, date]) => `<item><title>${title}</title><link>${url}</link><pubDate>${date}</pubDate><description>${title}</description></item>`).join('');
+
+  const result = await refreshRoutedFeed({
+    pipelineDir: dir,
+    outputPath,
+    now: new Date('2026-12-29T18:00:00.000Z'),
+    retries: 1,
+    fetchImpl: async (url) => {
+      if (url !== catalogueUrl) throw new Error(`unexpected fetch ${url}`);
+      return {
+        ok: true,
+        status: 200,
+        text: async () => `<rss version="2.0"><channel>${items}</channel></rss>`,
+      };
+    },
+  });
+
+  assert.equal(result.wrote, true);
+  assert.deepEqual(result.feed.articles.map((article) => article.url), ['https://catalogue.example/eval-paper']);
+});
+
+test('a 403 response tries the fallback user agent', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hub-routed-feed-'));
+  const outputPath = path.join(dir, 'news-feed-latest.json');
+  fs.writeFileSync(outputPath, `${JSON.stringify({
+    provenance: 'automated-rss-fallback',
+    generated: '2026-12-27T00:00:00.000Z',
+    articles: [],
+  }, null, 2)}\n`);
+  const catalogueUrl = 'https://catalogue.example/research.xml';
+  pipeline(dir, [{
+    id: 'catalogue-lab',
+    name: 'Catalogue Lab',
+    adapter: 'rss',
+    url: catalogueUrl,
+    tags: ['research_paper'],
+    sites: ['ai-resource-hub'],
+  }]);
+  const agents = [];
+  const result = await refreshRoutedFeed({
+    pipelineDir: dir,
+    outputPath,
+    now: new Date('2026-12-29T18:00:00.000Z'),
+    retries: 1,
+    fetchImpl: async (url, options) => {
+      agents.push(options.headers['user-agent']);
+      if (agents.length === 1) {
+        return { ok: false, status: 403, url, text: async () => 'forbidden' };
+      }
+      return {
+        ok: true,
+        status: 200,
+        url,
+        text: async () => rssItem({
+          title: 'Anthropic publishes an AI evaluation paper',
+          url: 'https://catalogue.example/eval-paper',
+          date: 'Tue, 29 Dec 2026 12:00:00 +0000',
+          summary: 'The research paper reports a new AI benchmark.',
+        }),
+      };
+    },
+  });
+  assert.equal(agents.length, 2);
+  assert.equal(result.wrote, true);
+});
+
 test('the hub site filter drops stories that miss include tags', () => {
   const kept = applySiteFilter([{
     title: 'Open model release',
