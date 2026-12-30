@@ -1,12 +1,12 @@
 # Recent Activity Snapshot
 
-Generated: 30 Dec 2026, 14:02 UTC
+Generated: 30 Dec 2026, 15:00 UTC
 
 This is the repo-readable mirror of the latest visible site and data activity.
 
 | Date | Category | Title | Detail | Route / source |
 | --- | --- | --- | --- | --- |
-| 30 Dec 2026, 14:02 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
+| 30 Dec 2026, 14:59 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
 | 30 Dec 2026, 13:00 UTC | digest | Nvidia funded an explosion of AI companies — now it might leave them hanging | The Verge AI featured in the latest daily brief. | [open](https://www.theverge.com/ai-artificial-intelligence/1063028/nvidia-neocloud-coreweave-financing) |
 | 30 Dec 2026, 13:00 UTC | digest | Published the 2026-12-30 daily digest | 4 stories captured from 2 sources. | `/news/` |
 | 30 Dec 2026, 12:00 UTC | digest | The year AI hacked it all | The Verge AI featured in the latest daily brief. | [open](https://www.theverge.com/ai-artificial-intelligence/1061417/ai-security-hugging-face-openai-anthropic) |
