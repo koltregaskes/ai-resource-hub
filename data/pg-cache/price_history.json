@@ -615098,6 +615098,17 @@
     "provider_colour": "#ff6a00"
   },
   {
+    "id": 408,
+    "model_id": "qwen3-30b-a3b-instruct-2507",
+    "input_price": 0.1,
+    "output_price": 0.32,
+    "recorded_at": "2026-12-30 14:02:12",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "Qwen3 30B A3B Instruct 2507",
+    "provider_name": "Alibaba",
+    "provider_colour": "#ff6a00"
+  },
+  {
     "id": 3804,
     "model_id": "qwen3-30b-a3b-thinking-2507",
     "input_price": 0.08,
@@ -693684,9 +693695,9 @@
   {
     "id": 287,
     "model_id": "qwen4-35b-a3b",
-    "input_price": 0.02,
-    "output_price": 0.15,
-    "recorded_at": "2026-12-30 13:00:38",
+    "input_price": 0.06,
+    "output_price": 0.36,
+    "recorded_at": "2026-12-30 14:02:12",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "Qwen4 35B A3B",
     "provider_name": "Alibaba",
