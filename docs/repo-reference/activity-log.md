@@ -1,16 +1,16 @@
 # Recent Activity Snapshot
 
-Generated: 30 Dec 2026, 16:00 UTC
+Generated: 30 Dec 2026, 17:00 UTC
 
 This is the repo-readable mirror of the latest visible site and data activity.
 
 | Date | Category | Title | Detail | Route / source |
 | --- | --- | --- | --- | --- |
-| 30 Dec 2026, 16:00 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
+| 30 Dec 2026, 16:59 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
+| 30 Dec 2026, 15:27 UTC | digest | How to get the AI pop-ups in your Google Docs to go away | TechCrunch AI featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/30/how-to-turn-off-ai-in-your-google-docs/) |
+| 30 Dec 2026, 15:27 UTC | digest | Published the 2026-12-30 daily digest | 6 stories captured from 2 sources. | `/news/` |
 | 30 Dec 2026, 14:28 UTC | digest | Google’s Gemini AI code breach is being investigated by the FBI | The Verge AI featured in the latest daily brief. | [open](https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi) |
-| 30 Dec 2026, 14:28 UTC | digest | Published the 2026-12-30 daily digest | 5 stories captured from 2 sources. | `/news/` |
 | 30 Dec 2026, 13:00 UTC | digest | Nvidia funded an explosion of AI companies — now it might leave them hanging | The Verge AI featured in the latest daily brief. | [open](https://www.theverge.com/ai-artificial-intelligence/1063028/nvidia-neocloud-coreweave-financing) |
-| 30 Dec 2026, 12:00 UTC | digest | The year AI hacked it all | The Verge AI featured in the latest daily brief. | [open](https://www.theverge.com/ai-artificial-intelligence/1061417/ai-security-hugging-face-openai-anthropic) |
 | 30 Dec 2026, 00:00 UTC | jobs | Jobs market snapshot refreshed | 1,101 open roles across 10 tracked companies. | `/jobs/` |
 | 19 Nov 2026, 12:00 UTC | models | Ideogram 4.6 released | Model from Ideogram. View its catalogue entry. | `/models/ideogram-4.6/` |
 | 14 Nov 2026, 12:00 UTC | blog | An embedding upgrade is an index migration | Explainer · 5 min read. | `/blog/embedding-upgrade-reindex-plan/` |
