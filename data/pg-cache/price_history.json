@@ -115049,6 +115049,17 @@
     "provider_colour": "#2563eb"
   },
   {
+    "id": 356,
+    "model_id": "deepseek-v4-pro",
+    "input_price": 0.89,
+    "output_price": 1.507,
+    "recorded_at": "2026-12-30 01:05:13",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "DeepSeek V4 Pro 0423",
+    "provider_name": "DeepSeek",
+    "provider_colour": "#2563eb"
+  },
+  {
     "id": 338,
     "model_id": "deepseek-v4-pro-0813",
     "input_price": 0.435,
@@ -117969,6 +117980,17 @@
     "input_price": 0.015,
     "output_price": 0.06,
     "recorded_at": "2026-12-29 06:59:08",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "DeepSeek V4.1 Flash 1214",
+    "provider_name": "DeepSeek",
+    "provider_colour": "#2563eb"
+  },
+  {
+    "id": 283,
+    "model_id": "deepseek-v4.1-flash-1214",
+    "input_price": 0.15,
+    "output_price": 0.6,
+    "recorded_at": "2026-12-30 01:05:13",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "DeepSeek V4.1 Flash 1214",
     "provider_name": "DeepSeek",
@@ -199809,6 +199831,17 @@
     "input_price": 0.103,
     "output_price": 0.173,
     "recorded_at": "2026-12-29 21:06:43",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "Gemma 4",
+    "provider_name": "Google",
+    "provider_colour": "#4285f4"
+  },
+  {
+    "id": 213,
+    "model_id": "gemma-4",
+    "input_price": 0.083,
+    "output_price": 0.139,
+    "recorded_at": "2026-12-30 01:05:13",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "Gemma 4",
     "provider_name": "Google",
