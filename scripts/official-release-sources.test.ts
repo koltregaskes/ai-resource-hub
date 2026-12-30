@@ -46,6 +46,22 @@ test('supports only the provider’s publishing namespace on shared hosts', () =
   assert.equal(isOfficialLabUrl('alibaba', 'https://huggingface.co/someone/Qwen4-35B-A3B'), false);
 });
 
+test('retired AutoClaw archive links cannot return from cached lab updates', () => {
+  const retired = [
+    'GLM-5.4', 'fdbcf670-a0a2-4aed-8e9b-7f1ccca63027',
+    'glm-5.3-flash', 'GLM-5.3-flashX-Legal', 'GLM-Legal',
+  ].map(title => ({
+    title, date: '2026-12-03', url: `https://autoclaw.z.ai/en/blog/model/${title}/`,
+  }));
+  const dated = [
+    reviewedReleaseSources.get('glm-5.4')!,
+    { title: 'GLM-5.3-Flash', date: '2026-08-26', url: 'https://docs.z.ai/release-notes/new-released#2026-08-26' },
+  ];
+  assert.deepEqual(selectLabUpdates('zhipu', [...retired, ...dated], '2026-12-29'), dated);
+  assert.equal(providerReleaseFeeds.some(feed => feed.url === 'https://autoclaw.z.ai/en/blog/model/'), false);
+  assert.equal(isOfficialLabUrl('zhipu', 'https://autoclaw.z.ai/en/blog/product/example'), true);
+});
+
 test('official updates retain dated notes and exclude social and future posts', () => {
   const first = { ...launch, url: 'https://developers.openai.com/changelog#november-17' };
   const next = { ...first, url: 'https://developers.openai.com/changelog?utm_source=feed#november-18', date: '2026-11-18' };

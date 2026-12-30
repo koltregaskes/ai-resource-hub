@@ -86,7 +86,7 @@ const attr = (node: HtmlNode | undefined, name: string) =>
 const text = (node: HtmlNode | undefined): string =>
   node ? [...descendants(node)].flatMap(child => 'value' in child ? [child.value] : []).join(' ').trim() : '';
 
-function parseNewsCards(body: string, url: string, provider: 'anthropic' | 'mistral' | 'zhipu'): LabUpdate[] {
+function parseNewsCards(body: string, url: string, provider: 'anthropic' | 'mistral'): LabUpdate[] {
   const html = parse(body);
   const cards = [...descendants(html)].filter(node => node.nodeName === (provider === 'anthropic' ? 'li' : 'article'));
   const updates = cards.flatMap(card => {
@@ -145,7 +145,6 @@ export const providerReleaseFeeds: readonly Source[] = [
   { provider: 'alibaba', url: 'https://docs.qwencloud.com/changelog/models.md', parse: parseQwenChangelog },
   { provider: 'minimax', url: 'https://platform.minimax.io/docs/release-notes/models.md', parse: parseMiniMax },
   { provider: 'zhipu', url: 'https://docs.z.ai/release-notes/new-released.md', parse: parseZaiChangelog },
-  { provider: 'zhipu', url: 'https://autoclaw.z.ai/en/blog/model/', parse: (body, url) => parseNewsCards(body, url, 'zhipu') },
   {
     provider: 'amazon',
     url: 'https://aws.amazon.com/about-aws/whats-new/recent/feed/',

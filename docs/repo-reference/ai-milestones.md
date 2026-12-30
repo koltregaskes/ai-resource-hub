@@ -1,6 +1,6 @@
 # AI Milestones Snapshot
 
-Generated: 25 Dec 2026, 17:45 UTC
+Generated: 30 Dec 2026, 17:58 UTC
 
 Repo-readable mirror of the public AI Milestones page. This is the curated chronology layer for major model launches, lab founding dates, research breakthroughs, and milestone tracking gaps.
 
@@ -8,14 +8,14 @@ Repo-readable mirror of the public AI Milestones page. This is the curated chron
 
 | Metric | Value |
 | --- | --- |
-| Generated | 25 Dec 2026, 17:45 UTC |
-| Reference date | Friday, 25 December 2026 |
+| Generated | 30 Dec 2026, 17:58 UTC |
+| Reference date | Wednesday, 30 December 2026 |
 | Curated milestones | 37 |
 | Verified milestones | 35 |
 | Tracking milestones | 2 |
 | Exact-date anniversaries | 27 |
 | Anniversaries today | 0 |
-| Next exact milestone | DeepSeek-V3 released (26 Dec 2026) |
+| Next exact milestone | DeepSeek-R1 released (20 Jan 2027) |
 
 ## Today in AI
 
@@ -25,14 +25,14 @@ No exact anniversary lands on the current Europe/London date snapshot.
 
 | In | Date | Title | Source |
 | --- | --- | --- | --- |
-| 1d | 26 Dec 2026 | DeepSeek-V3 released | [DeepSeek API docs](https://api-docs.deepseek.com/news/news1226) |
-| 26d | 20 Jan 2027 | DeepSeek-R1 released | [DeepSeek API docs](https://api-docs.deepseek.com/news/news250120) |
-| 51d | 14 Feb 2027 | GPT-2 announced | [OpenAI](https://openai.com/blog/better-language-models/) |
-| 52d | 15 Feb 2027 | Gemini 1.5 introduced | [Google](https://blog.google/innovation-and-ai/products/google-gemini-next-generation-model-february-2024/) |
-| 56d | 19 Feb 2027 | Grok 3 announced | [xAI](https://x.ai/news/grok-3/) |
-| 58d | 21 Feb 2027 | Gemma introduced | [Google](https://blog.google/innovation-and-ai/technology/developers-tools/gemma-open-models/) |
-| 79d | 14 Mar 2027 | Claude introduced | [Anthropic](https://www.anthropic.com/news/introducing-claude) |
-| 79d | 14 Mar 2027 | GPT-4 introduced | [OpenAI](https://openai.com/index/gpt-4-research/) |
+| 21d | 20 Jan 2027 | DeepSeek-R1 released | [DeepSeek API docs](https://api-docs.deepseek.com/news/news250120) |
+| 46d | 14 Feb 2027 | GPT-2 announced | [OpenAI](https://openai.com/blog/better-language-models/) |
+| 47d | 15 Feb 2027 | Gemini 1.5 introduced | [Google](https://blog.google/innovation-and-ai/products/google-gemini-next-generation-model-february-2024/) |
+| 51d | 19 Feb 2027 | Grok 3 announced | [xAI](https://x.ai/news/grok-3/) |
+| 53d | 21 Feb 2027 | Gemma introduced | [Google](https://blog.google/innovation-and-ai/technology/developers-tools/gemma-open-models/) |
+| 74d | 14 Mar 2027 | Claude introduced | [Anthropic](https://www.anthropic.com/news/introducing-claude) |
+| 74d | 14 Mar 2027 | GPT-4 introduced | [OpenAI](https://openai.com/index/gpt-4-research/) |
+| 75d | 15 Mar 2027 | AlphaGo beats Lee Sedol | [Google DeepMind](https://blog.google/innovation-and-ai/products/what-we-learned-in-seoul-with-alphago/) |
 
 ## Recent Flagship Launches
 

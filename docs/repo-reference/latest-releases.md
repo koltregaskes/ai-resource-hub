@@ -1,6 +1,6 @@
 # Latest Releases Snapshot
 
-Generated: 25 Dec 2026, 17:45 UTC
+Generated: 30 Dec 2026, 17:58 UTC
 
 This is the current release-desk view of the newest tracked launches. It is intended for quick repo-side review before editorial work or data promotion.
 
@@ -8,7 +8,7 @@ This is the current release-desk view of the newest tracked launches. It is inte
 
 | Date | Model | Provider | Status | Priority | Editor state | Benchmarks | Stories | Official |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 25 Dec 2026 | Kimi K3.2 Flash | Moonshot AI | tracking | high | watch only | 0 | 0 | n/a |
+| 25 Dec 2026 | Kimi K3.2 Flash | Moonshot AI | tracking | high | watch only | 2 | 0 | n/a |
 | 21 Dec 2026 | Claude Opus 5.6 | Anthropic | tracking | high | watch only | 4 | 0 | n/a |
 | 21 Dec 2026 | Claude Sonnet 5.6 | Anthropic | tracking | high | watch only | 4 | 0 | n/a |
 | 21 Dec 2026 | GPT-6.2 Cyber | OpenAI | tracking | high | watch only | 0 | 0 | n/a |
@@ -17,10 +17,10 @@ This is the current release-desk view of the newest tracked launches. It is inte
 | 17 Dec 2026 | Mistral 5 Flash | Mistral | tracking | high | watch only | 1 | 0 | n/a |
 | 17 Dec 2026 | Mistral 5 Nano | Mistral | tracking | high | watch only | 1 | 0 | n/a |
 | 14 Dec 2026 | DeepSeek V4.1 Flash 1214 | DeepSeek | tracking | high | watch only | 1 | 0 | n/a |
-| 11 Dec 2026 | GPT-6.3 Astra | OpenAI | tracking | high | ready for editor | 5 | 1 | [official](https://openai.com/index/introducing-gpt-6-3-astra) |
-| 8 Dec 2026 | Muse Ember 1.1 | Meta | tracking | high | watch only | 5 | 0 | n/a |
-| 8 Dec 2026 | Nano Banana 3 | Google | tracking | high | watch only | 0 | 0 | n/a |
-| 4 Dec 2026 | Qwen4 35B A3B | Alibaba | tracking | high | ready for editor | 4 | 0 | [official](https://github.com/QwenLM/Qwen4) |
+| 11 Dec 2026 | GPT-6.3 Astra | OpenAI | tracking | high | ready for editor | 5 | 0 | [official](https://openai.com/index/introducing-gpt-6-3-astra) |
+| 8 Dec 2026 | Muse Ember 1.1 | Meta | tracking | watch | watch only | 5 | 0 | n/a |
+| 8 Dec 2026 | Nano Banana 3 | Google | tracking | watch | watch only | 0 | 0 | n/a |
+| 4 Dec 2026 | Qwen4 35B A3B | Alibaba | tracking | watch | ready for editor | 4 | 0 | [official](https://github.com/QwenLM/Qwen4) |
 | 3 Dec 2026 | MiniMax M4 | MiniMax | tracking | watch | ready for editor | 2 | 0 | [official](https://platform.minimax.io/docs/release-notes/models) |
 | 1 Dec 2026 | Amazon Ergo | Amazon | tracking | watch | needs research | 0 | 0 | [official](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html) |
 | 23 Nov 2026 | GLM 5.4 | Zhipu AI | tracking | watch | ready for editor | 5 | 0 | [official](https://z.ai/blog/glm-5.4) |

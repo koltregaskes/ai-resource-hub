@@ -1,0 +1,123 @@
+---
+import { displayRow, sourceFreshnessLabel, sourceFormat } from '../lib/ai-and-jobs.mjs';
+import { pointChange } from '../lib/job-posting-comparisons.mjs';
+
+type Row = { period: string; vintage: string; retrieved_at: string; value: number; kind: string;
+  uncertainty_status: string; source_url: string; series: { id: string }; source: { id: string; refresh_cadence_days: number };
+  version: { definition: string; population: string; methodology_url: string } };
+interface Props {
+  chart: { period: string; yearBefore: string | null; ceiling: number;
+    items: { now: Row; then: Row | null; change: number | null }[] };
+  place: (row: Row) => string;
+  history: Row[];
+}
+const { chart, place, history } = Astro.props;
+const items = [...chart.items].sort((a, b) => b.now.value - a.now.value || place(a.now).localeCompare(place(b.now), 'en'));
+const date = (s: string) => new Date(s).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+const bar = (v: number) => 'width:' + (v * 100 / chart.ceiling) + '%';
+const hasPair = items.some((item) => item.then);
+const first = items[0].now;
+const hasUncertainty = items.some(({ now, then }) => [now, then].some((r) => r && r.uncertainty_status === 'published'));
+---
+<section class="postings" aria-label="Indeed job postings mentioning AI">
+  <header>
+    <p class="label">Measured · Indeed Hiring Lab</p>
+    <h2>How often do job adverts mention AI?</h2>
+    <p>Share of Indeed job adverts that mention AI terms, averaged over the seven days ending on the date shown. It covers adverts on Indeed and cannot tell us how many jobs were lost.</p>
+    <dl class="dates">
+      <div><dt>Figures to</dt><dd><time datetime={chart.period}>{date(chart.period)}</time></dd></div>
+      <div><dt>Indeed release</dt><dd><time datetime={first.vintage}>{date(first.vintage)}</time></dd></div>
+      <div><dt>Fetched</dt><dd><time datetime={first.retrieved_at}>{date(first.retrieved_at)}</time></dd></div>
+    </dl>
+    <p class="vintage" data-release-day={first.vintage} data-cadence={first.source.refresh_cadence_days} data-source-id={first.source.id}>
+      {sourceFreshnessLabel(first,first.source)}
+    </p>
+    <p class="foot">Indeed may revise past figures. The chart, comparisons and download use the same release.</p>
+  </header>
+  <figure>
+    <figcaption>
+      <span class="key"><i aria-hidden="true"></i>{date(chart.period)}</span>
+      {hasPair && chart.yearBefore && <span class="key"><i aria-hidden="true" class="old"></i>{date(chart.yearBefore)}</span>}
+      <span>Scale 0 to {chart.ceiling}%</span>
+    </figcaption>
+    <div class="read-head"><span>Country</span><span>Share</span>{hasPair && <span>Change¹</span>}</div>
+    {items.map(({now, then, change}) => {
+      const d = displayRow(now, 2);
+      const other = history.filter((r) => r.series.id === now.series.id && r.period < now.period && r !== then)
+        .sort((a, b) => b.period.localeCompare(a.period));
+      return <details name="country" id={now.series.id} data-kind={now.kind} data-vintage={now.vintage} data-cadence={now.source.refresh_cadence_days} data-source-id={now.source.id}>
+        <summary>
+          <span class="place">{place(now)}</span>
+          <span class="plot" aria-hidden="true"><span style={bar(now.value)}></span>
+            {then && <span class="old" style={bar(then.value)}></span>}
+          </span>
+          <strong><span class="sr-only"> Share, </span>{d.value_text}</strong>
+          {hasPair && <span class="delta"><span class="sr-only"> Change from a year earlier, </span>{pointChange(change)}{then && <span class="sr-only"> percentage points</span>}</span>}
+        </summary>
+        <div class="receipt">
+          <div class="pair">
+            {[now, ...(then ? [then] : [])].map((r) => <div data-period={r.period}>
+              <time datetime={r.period}>{date(r.period)}</time>
+              <b>{displayRow(r, 2).value_text}</b>
+              <span>Measured</span>
+              {r.uncertainty_status === 'published' && <span>{displayRow(r, 2).uncertainty_text}</span>}
+            </div>)}
+          </div>
+          {then && <p class="maths">Change in percentage points, calculated before rounding
+            <span>{now.value.toFixed(5)} − {then.value.toFixed(5)} ≈ {pointChange(change)}</span>
+          </p>}
+          {!then && <p>This release has no matching figure for the same date a year earlier.</p>}
+          <p>{now.version.population}. {now.version.definition} {now.uncertainty_status === 'not_published' ? d.uncertainty_text + '. ' : ''}The wording used in adverts and the mix of employers on Indeed both affect these figures.</p>
+          <p class="links">
+            <a href={now.source_url}>Source {sourceFormat(now.source_url)}</a>
+            <a href={now.version.methodology_url}>Method</a>
+            <a href={d.licence_url}>{d.licence}</a>
+          </p>
+          <p>{d.credit} Retrieved {now.retrieved_at}. Source release {now.vintage}. <span data-staleness>{sourceFreshnessLabel(now,now.source)}</span></p>
+          {other.length > 0 && <details class="older"><summary>Earlier dates ({other.length})</summary>
+            <ul>{other.map((r) => <li><time datetime={r.period}>{date(r.period)}</time> · {displayRow(r, 2).value_text} · Measured · <a href={r.source_url}>Released {r.vintage}</a> · <a href={r.version.methodology_url}>Method</a></li>)}</ul>
+          </details>}
+        </div>
+      </details>;
+    })}
+    {hasPair && <p class="foot">¹ Change in percentage points from the same date a year earlier. We use the unrounded shares from one release, with the same method for both dates.</p>}
+    <p class="foot">Open a country to check its figures and sources. Indeed covers only part of the job market. {hasUncertainty ? 'Published uncertainty is shown with each figure.' : 'The source publishes no uncertainty range for these shares.'}</p>
+  </figure>
+</section>
+<style>
+.postings{margin:1.6rem 0 3rem;--line:1px solid var(--color-border-strong);--quiet:var(--color-text-secondary)}
+h2{font:clamp(1.6rem,3.5vw,2.4rem)/1.08 var(--font-display);margin:.4rem 0 .85rem}
+p{line-height:1.55;margin:.65rem 0}.label,.read-head{font:600 .74rem/1.4 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--quiet)}
+.dates,.links,figcaption,.key,.pair{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem 1rem}
+.dates{margin:.9rem 0 .4rem;font-size:.88rem}.dates dt{color:var(--quiet)}.dates dd{margin:0;font-weight:600}
+.vintage{font-size:.88rem;color:var(--color-accent);font-weight:600}
+figure{margin:1.2rem 0 0;border-block:var(--line);padding-block:1.2rem}
+figcaption{font-size:.88rem}.key{gap:.45rem;font-weight:600}.key i,.plot>span{display:block;height:.6rem;background:var(--color-accent);border-radius:2px}
+.key i{width:1.5rem}.key .old,.plot .old{background:transparent;border:1.4px solid var(--quiet)}
+.read-head,.postings>figure>details>summary{display:grid;grid-template-columns:minmax(10rem,1.1fr) 3fr 5.2rem 5.2rem;align-items:center;gap:1rem}
+.read-head{margin-top:1.2rem;text-align:right;padding-bottom:.4rem}.read-head span:first-child{text-align:left}.read-head span:nth-child(2){grid-column:3}
+figure>details{border-top:var(--line);scroll-margin-top:8rem}
+figure>details:last-of-type{border-bottom:var(--line);margin-bottom:1rem}
+summary{cursor:pointer;min-height:3.3rem;list-style:none}summary::-webkit-details-marker{display:none}
+summary:focus-visible,a:focus-visible{outline:2px solid var(--color-accent);outline-offset:3px}
+figure>details[open],summary:hover{background:var(--color-bg-card)}
+.place{display:flex;align-items:center;gap:.6rem;font-weight:600}
+.place:before{content:"";width:.5rem;height:.5rem;flex:none;border-right:2px solid;border-bottom:2px solid;transform:rotate(-45deg);color:var(--color-accent)}
+details[open]>summary .place:before{transform:translateY(-2px) rotate(45deg)}
+.plot{display:grid;gap:.25rem}.plot>span{box-sizing:border-box}.plot .old{min-width:0}
+.delta,strong,.pair b{font:600 1rem/1.4 var(--font-mono);text-align:right;font-variant-numeric:tabular-nums}
+.delta{color:var(--quiet);font-weight:500}.foot{font-size:.88rem;color:var(--quiet);margin-block:.5rem 0}
+.receipt{padding:.5rem 1.1rem 1.1rem;font-size:.94rem}
+.receipt p{max-width:72ch}.pair{gap:1.5rem;align-items:flex-start}.pair>div{display:grid;gap:.2rem}
+.pair b{font-size:1.55rem;text-align:left}.pair span,.pair time{font-size:.83rem;color:var(--quiet)}
+.maths{font-size:.88rem;color:var(--quiet)}.maths span{display:block;margin-top:.3rem;color:var(--color-text-primary);font:600 .9rem/1.5 var(--font-mono)}
+a{color:var(--color-accent);text-decoration:underline;text-underline-offset:3px}.links a{padding-block:.4rem}
+.older summary{min-height:0;padding:.75rem 0;text-decoration:underline;list-style:revert}.older li{margin-bottom:.6rem;line-height:1.5}
+@media(max-width:680px){
+ .read-head,.postings>figure>details>summary{grid-template-columns:minmax(0,1fr) 4.1rem 4.1rem;gap:.38rem}
+ .read-head span:nth-child(2){grid-column:2}summary{padding:.7rem 0}.plot{grid-column:1/-1;grid-row:2}
+ figcaption{font-size:.82rem;column-gap:.85rem}.key i{width:1rem}
+ .receipt{padding:.6rem .55rem .9rem}.delta,strong{font-size:.91rem}.place{gap:.4rem;font-size:.92rem}
+ .read-head{font-size:.7rem}.pair{gap:1.1rem}.pair b{font-size:1.35rem}
+}
+</style>

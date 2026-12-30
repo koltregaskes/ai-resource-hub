@@ -1,6 +1,6 @@
 # Refresh Matrix
 
-Generated: 25 Dec 2026, 17:45 UTC
+Generated: 30 Dec 2026, 17:58 UTC
 
 This mirrors the public updates page in a repo-readable format so contributors can see what is automated, what is mixed, and where manual review still exists.
 
@@ -11,10 +11,10 @@ This mirrors the public updates page in a repo-readable format so contributors c
 | AI milestones | Curated updates as research lands | Mixed | Not yet tracked |
 | Regional availability | Manual review with official-source refresh | Mixed | 05 Dec 2026, 23:57 UTC |
 | Models and releases | Hourly automated refresh | Mixed | 19 Nov 2026, 12:00 UTC |
-| Benchmarks and evals | Hourly collection attempts; measurement dates vary | Automated | 22 Dec 2026, 08:56 UTC |
-| Pricing and value | Hourly automated refresh | Automated | 25 Dec 2026, 17:45 UTC |
-| News and release watch | After each central news export | Mixed | 24 Dec 2026, 22:32 UTC |
-| Provider status | Hourly automated refresh | Automated | 25 Dec 2026, 17:45 UTC |
+| Benchmarks and evals | Hourly collection attempts; measurement dates vary | Automated | 29 Dec 2026, 13:33 UTC |
+| Pricing and value | Hourly automated refresh | Automated | 30 Dec 2026, 17:58 UTC |
+| News and release watch | After each central news export | Mixed | 30 Dec 2026, 15:27 UTC |
+| Provider status | Hourly automated refresh | Automated | 30 Dec 2026, 17:58 UTC |
 | Guides and learning | Manual editorial review | Manual | Not yet tracked |
 
 ## AI milestones
@@ -33,7 +33,7 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 ### Last Visible Updates
 
-- 26 Dec 2026, 12:00 UTC: DeepSeek-V3 released - Upcoming anniversary. (`/milestones/`)
+- 20 Jan 2027, 12:00 UTC: DeepSeek-R1 released - Upcoming anniversary. (`/milestones/`)
 
 ## Regional availability
 
@@ -53,7 +53,7 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 - 05 Dec 2026, 23:57 UTC: Sora app and Sora 2 - Model-specific rule for 2 tracked models on Web + App + API. (`/availability/`)
 - 09 Apr 2026, 20:47 UTC: Claude supported locations - Provider baseline rule for 25 tracked models on Web + App. (`/availability/`)
-- 09 Apr 2026, 20:41 UTC: Google AI Studio and Gemini API - Provider baseline rule for 27 tracked models on API + Web. (`/availability/`)
+- 09 Apr 2026, 20:41 UTC: Google AI Studio and Gemini API - Provider baseline rule for 24 tracked models on API + Web. (`/availability/`)
 
 ## Models and releases
 
@@ -79,7 +79,7 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 - Cadence: Hourly collection attempts; measurement dates vary
 - Automation: Automated
-- Last refreshed: 22 Dec 2026, 08:56 UTC
+- Last refreshed: 29 Dec 2026, 13:33 UTC
 - Category route: `/benchmarks/`
 
 
@@ -92,13 +92,13 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 ### Last Visible Updates
 
-- 22 Dec 2026, 08:56 UTC: Latest dated benchmark result - The date the result was measured. (`/benchmarks/`)
+- 29 Dec 2026, 13:33 UTC: Latest dated benchmark result - The date the result was measured. (`/benchmarks/`)
 
 ## Pricing and value
 
 - Cadence: Hourly automated refresh
 - Automation: Automated
-- Last refreshed: 25 Dec 2026, 17:45 UTC
+- Last refreshed: 30 Dec 2026, 17:58 UTC
 - Category route: `/compare/llm/`
 
 
@@ -110,13 +110,13 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 ### Last Visible Updates
 
-- 25 Dec 2026, 17:45 UTC: OpenRouter pricing refresh - Pulled live routed endpoint pricing and model discovery data. (`/compare/llm/`)
+- 30 Dec 2026, 17:58 UTC: OpenRouter pricing refresh - Pulled live routed endpoint pricing and model discovery data. (`/compare/llm/`)
 
 ## News and release watch
 
 - Cadence: After each central news export
 - Automation: Mixed
-- Last refreshed: 24 Dec 2026, 22:32 UTC
+- Last refreshed: 30 Dec 2026, 15:27 UTC
 - Category route: `/news/`
 
 
@@ -127,15 +127,15 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 ### Last Visible Updates
 
-- 24 Dec 2026, 22:32 UTC: In defense of OpenAI’s anti-capitalist poet AI agents - TechCrunch AI (Agents) ([source](https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/))
-- 24 Dec 2026, 15:00 UTC: Popular to-do app Things now works with ChatGPT and Claude - TechCrunch AI (Tools) ([source](https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/))
-- 24 Dec 2026, 13:08 UTC: Meta employees knew AI answers might ‘drive traffic away from publishers’ - The Verge AI (Policy) ([source](https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes))
+- 30 Dec 2026, 15:27 UTC: How to get the AI pop-ups in your Google Docs to go away - TechCrunch AI (Tools) ([source](https://techcrunch.com/2026/12/30/how-to-turn-off-ai-in-your-google-docs/))
+- 30 Dec 2026, 14:28 UTC: Google’s Gemini AI code breach is being investigated by the FBI - The Verge AI (Tools) ([source](https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi))
+- 30 Dec 2026, 13:00 UTC: Nvidia funded an explosion of AI companies — now it might leave them hanging - The Verge AI (Tools) ([source](https://www.theverge.com/ai-artificial-intelligence/1063028/nvidia-neocloud-coreweave-financing))
 
 ## Provider status
 
 - Cadence: Hourly automated refresh
 - Automation: Automated
-- Last refreshed: 25 Dec 2026, 17:45 UTC
+- Last refreshed: 30 Dec 2026, 17:58 UTC
 - Category route: `/status/`
 
 
@@ -146,9 +146,9 @@ This mirrors the public updates page in a repo-readable format so contributors c
 
 ### Last Visible Updates
 
-- 25 Dec 2026, 17:45 UTC: Fireworks AI - Partial outage ([source](https://status.fireworks.ai))
-- 25 Dec 2026, 17:45 UTC: Anthropic - All Systems Operational ([source](https://status.claude.com))
-- 25 Dec 2026, 17:45 UTC: Cohere - All systems operational ([source](https://status.cohere.io))
+- 30 Dec 2026, 17:58 UTC: Fireworks AI - Partial outage ([source](https://status.fireworks.ai))
+- 30 Dec 2026, 17:58 UTC: Anthropic - All Systems Operational ([source](https://status.claude.com))
+- 30 Dec 2026, 17:58 UTC: Cohere - All systems operational ([source](https://status.cohere.io))
 
 ## Guides and learning
 

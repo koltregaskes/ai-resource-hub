@@ -1,17 +1,17 @@
 # Recent Activity Snapshot
 
-Generated: 25 Dec 2026, 17:45 UTC
+Generated: 30 Dec 2026, 17:58 UTC
 
 This is the repo-readable mirror of the latest visible site and data activity.
 
 | Date | Category | Title | Detail | Route / source |
 | --- | --- | --- | --- | --- |
-| 25 Dec 2026, 17:45 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
-| 25 Dec 2026, 00:00 UTC | jobs | Jobs market snapshot refreshed | 1,093 open roles across 10 tracked companies. | `/jobs/` |
-| 24 Dec 2026, 22:32 UTC | digest | In defense of OpenAI’s anti-capitalist poet AI agents | TechCrunch AI featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/) |
-| 24 Dec 2026, 22:32 UTC | digest | Published the 2026-12-24 daily digest | 5 stories captured from 3 sources. | `/news/` |
-| 24 Dec 2026, 15:00 UTC | digest | Popular to-do app Things now works with ChatGPT and Claude | TechCrunch AI featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/) |
-| 24 Dec 2026, 13:08 UTC | digest | Meta employees knew AI answers might ‘drive traffic away from publishers’ | The Verge AI featured in the latest daily brief. | [open](https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes) |
+| 30 Dec 2026, 17:58 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
+| 30 Dec 2026, 15:27 UTC | digest | How to get the AI pop-ups in your Google Docs to go away | TechCrunch AI featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/30/how-to-turn-off-ai-in-your-google-docs/) |
+| 30 Dec 2026, 15:27 UTC | digest | Published the 2026-12-30 daily digest | 6 stories captured from 2 sources. | `/news/` |
+| 30 Dec 2026, 14:28 UTC | digest | Google’s Gemini AI code breach is being investigated by the FBI | The Verge AI featured in the latest daily brief. | [open](https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi) |
+| 30 Dec 2026, 13:00 UTC | digest | Nvidia funded an explosion of AI companies — now it might leave them hanging | The Verge AI featured in the latest daily brief. | [open](https://www.theverge.com/ai-artificial-intelligence/1063028/nvidia-neocloud-coreweave-financing) |
+| 30 Dec 2026, 00:00 UTC | jobs | Jobs market snapshot refreshed | 1,101 open roles across 10 tracked companies. | `/jobs/` |
 | 19 Nov 2026, 12:00 UTC | models | Ideogram 4.6 released | Model from Ideogram. View its catalogue entry. | `/models/ideogram-4.6/` |
 | 14 Nov 2026, 12:00 UTC | blog | An embedding upgrade is an index migration | Explainer · 5 min read. | `/blog/embedding-upgrade-reindex-plan/` |
 | 14 Nov 2026, 12:00 UTC | blog | Find out whether your RAG system found the answer first | Explainer · 5 min read. | `/blog/rag-retrieval-before-answer-quality/` |
