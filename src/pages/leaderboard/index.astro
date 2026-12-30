@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ModelPriceCitation from '../../components/ModelPriceCitation';
-import { getFrontierNow, getMetaLeaderboard } from '../../data/hub-dashboard';
+import { getFrontierNow, getMetaLeaderboard, getWithheldCompositeModels } from '../../data/hub-dashboard';
 import { getReliabilityFloorOverview } from '../../data/reliability-floor';
 
 const rawBase = import.meta.env.BASE_URL;
@@ -16,6 +16,7 @@ function hasPaidPricing<T extends { inputPrice: number | null; outputPrice: numb
 
 const frontierNow = getFrontierNow(18);
 const rankedModels = getMetaLeaderboard(250);
+const withheldModels = getWithheldCompositeModels();
 const reliabilityOverview = getReliabilityFloorOverview();
 const reliabilityRows = [
   ...reliabilityOverview.ranked,
@@ -372,7 +373,59 @@ function formatReleaseDate(value: string | null): string {
       The evaluated composite requires source-backed measurements on at least two distinct benchmarks from the last 60 days.
       Coverage is the share of benchmark weight a model covers among benchmarks with at least one eligible language-model score
       in that window. Coverage and the number of results affect the composite. Best value uses the benchmark score and current blended token price.
+      Models that lack two distinct in-window measurements are withheld from the rank and listed below. They are not given a composite score.
     </p>
+
+    <section class="mt-10" id="withheld-composite" aria-labelledby="withheld-composite-heading">
+      <p class="text-xs font-semibold uppercase tracking-[0.28em] text-(--color-text-muted)">Freshness window</p>
+      <h2 id="withheld-composite-heading" class="mt-2 text-2xl font-bold text-(--color-text-primary)">Withheld from the evaluated composite</h2>
+      <p class="mt-2 max-w-3xl text-sm leading-6 text-(--color-text-secondary)">
+        These models have source-backed measurements on at least two benchmarks, but they do not have two distinct measurements from the last 60 days.
+        They stay visible here as withheld. They are not ranked, and no composite score is shown.
+      </p>
+      {withheldModels.length === 0 ? (
+        <p class="mt-4 text-sm text-(--color-text-secondary)">No models are currently withheld for evidence outside the 60-day window.</p>
+      ) : (
+        <div class="mt-5 rounded-xl border border-(--color-border) bg-(--color-bg-card) overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="border-b border-(--color-border)">
+                <th class="text-left py-3 px-4 text-(--color-text-muted) font-medium">Model</th>
+                <th class="text-left py-3 px-4 text-(--color-text-muted) font-medium">State</th>
+                <th class="text-left py-3 px-4 text-(--color-text-muted) font-medium hidden sm:table-cell">Latest measurement</th>
+                <th class="text-right py-3 px-4 text-(--color-text-muted) font-medium hidden md:table-cell">In-window benchmarks</th>
+              </tr>
+            </thead>
+            <tbody>
+              {withheldModels.map((model) => (
+                <tr class="border-b border-(--color-border)/50" data-withheld-model={model.id}>
+                  <td class="py-3 px-4">
+                    <a href={`${base}models/${model.id}/`} class="flex items-center gap-2 text-(--color-text-primary) hover:text-(--color-accent) transition-colors">
+                      <span class="w-2 h-2 rounded-full shrink-0" style={`background-color: ${model.providerColour}`}></span>
+                      <span class="font-medium">{model.name}</span>
+                    </a>
+                    <span class="text-xs text-(--color-text-muted)">{model.provider}</span>
+                    <p class="mt-1 text-xs text-(--color-text-muted) sm:hidden">
+                      {model.latestMeasurementAt ? <>Latest measurement <time datetime={model.latestMeasurementAt}>{formatReleaseDate(model.latestMeasurementAt)}</time></> : 'Latest measurement undated'}
+                    </p>
+                  </td>
+                  <td class="py-3 px-4">
+                    <span class="font-medium text-(--color-text-primary)">Withheld</span>
+                    <p class="mt-1 text-xs text-(--color-text-muted)">{model.withholdReason}</p>
+                  </td>
+                  <td class="py-3 px-4 hidden sm:table-cell text-(--color-text-secondary)">
+                    {model.latestMeasurementAt ? <time datetime={model.latestMeasurementAt}>{formatReleaseDate(model.latestMeasurementAt)}</time> : 'Undated'}
+                  </td>
+                  <td class="py-3 px-4 text-right hidden md:table-cell text-(--color-text-muted)">
+                    {model.inWindowBenchmarkCount} of {model.benchmarkCount}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </section>
 
     <div class="mt-10 rounded-2xl border border-(--color-border) bg-(--color-bg-card) p-5 sm:p-6">
       <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
