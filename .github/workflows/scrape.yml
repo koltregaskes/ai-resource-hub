@@ -101,9 +101,9 @@ jobs:
         run: npm run verify:publish
         timeout-minutes: 1
 
-      - name: Refresh routed AI news feed (fallback when central Mac export is stale)
-        run: node scripts/refresh-routed-feed.mjs || echo "::warning::Routed news feed fallback failed; keeping the existing feed."
-        timeout-minutes: 2
+      - name: Refresh routed AI news feed (shared catalogue when central Mac export is stale)
+        run: node scripts/refresh-routed-feed.mjs || echo "::warning::Routed news feed catalogue refresh failed; keeping the existing feed."
+        timeout-minutes: 5
 
       - name: Freeze closed daily editions
         run: npm run snapshot:editions

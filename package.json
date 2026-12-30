@@ -47,6 +47,7 @@
     "verify:routes": "tsx scripts/verify-route-smoke.ts",
     "test:news-categories": "tsx --test scripts/news-categories.test.ts",
     "test:news-filter": "tsx --test scripts/news-filter.test.ts",
+    "test:routed-feed": "node --test scripts/refresh-routed-feed.test.mjs",
     "test:editions": "node --test scripts/newsletter-preferences.test.mjs && tsx --test scripts/newsletter-editions.test.ts scripts/news-stories.test.ts scripts/json-ld.test.ts",
     "snapshot:editions": "tsx scripts/snapshot-editions.ts",
     "backfill:news-categories": "tsx scripts/backfill-news-categories.ts",

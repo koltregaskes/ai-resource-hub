@@ -38,6 +38,7 @@ jobs:
           npm run test:news-categories
           npm run test:news-filter
           npx tsx --test scripts/routed-news.test.ts
+          node --test scripts/refresh-routed-feed.test.mjs
 
       - name: Test SEO sitemaps and ping safeguards
         run: npm run test:seo

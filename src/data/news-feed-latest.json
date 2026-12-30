@@ -1,198 +1,316 @@
 {
   "site": "AI Resource Hub",
-  "generated": "2026-12-30T15:00:21.979Z",
-  "provenance": "automated-rss-fallback",
-  "article_count": 19,
+  "generated": "2026-12-30T15:16:31.087Z",
+  "provenance": "shared-gatherer-catalogue",
+  "article_count": 20,
   "articles": [
     {
-      "title": "Google’s Gemini AI code breach is being investigated by the FBI",
-      "url": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi",
-      "source": "The Verge AI",
-      "summary": "The FBI is reportedly investigating the cyberattack against Google that enabled hackers to steal code from two recently released Gemini AI models. Citing \"a person familiar with the matter,\" the Financial Times reports that Google is working with the agency to resolve the incident, though the extent of what was stolen",
-      "category": "ai_tools",
-      "tags": [],
+      "title": "Dexmal’s DM1-Flash promises robots that can think on the move",
+      "url": "https://www.digg.com/ai/bbbo5f92",
+      "source": "Digg AI",
+      "summary": "Dexmal says its 5-billion-parameter robotics model can reason and act simultaneously; benchmark and open-weight claims come from another account.",
+      "category": "industry-media",
+      "tags": [
+        "announcement",
+        "model_release",
+        "open_source",
+        "ai_agents",
+        "research_paper",
+        "industry_move"
+      ],
       "importance": 0.5,
-      "date": "2026-12-30T14:28:47.000Z"
+      "date": "2026-12-30T14:45:29.869Z"
     },
     {
-      "title": "Nvidia funded an explosion of AI companies — now it might leave them hanging",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1063028/nvidia-neocloud-coreweave-financing",
-      "source": "The Verge AI",
-      "summary": "Neoclouds, the companies that buy Nvidia chips and rent the compute to companies developing and running AI models, are poised for a tumultuous 2027. The industry was built with a great deal of support from Nvidia. The chipmaker has invested in neoclouds such as CoreWeave, Crusoe, Lambda, Nebius, Nscale, GMI Cloud, Volt",
-      "category": "ai_tools",
-      "tags": [],
+      "title": "Nous pitches Hermes Agent as an AI assistant that keeps its notes",
+      "url": "https://www.digg.com/ai/fgmzk5bn",
+      "source": "Digg AI",
+      "summary": "The company advertises memory, messaging and scheduled tasks; its undated product page lists paid plans from $20 a month.",
+      "category": "industry-media",
+      "tags": [
+        "announcement",
+        "model_release",
+        "open_source",
+        "ai_agents",
+        "research_paper",
+        "industry_move"
+      ],
       "importance": 0.5,
-      "date": "2026-12-30T13:00:00.000Z"
+      "date": "2026-12-30T12:06:32.529Z"
     },
     {
-      "title": "The year AI hacked it all",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1061417/ai-security-hugging-face-openai-anthropic",
-      "source": "The Verge AI",
-      "summary": "2026 was the year of fibermaxxing, Robert Pattinson's omnipresence, and the Knicks' historic championship run. It was also, undoubtedly, the year of AI security disasters - and the people trying to stop them. Starting in April, AI cybersecurity hiccups came fast and furious, with a new headline or disclosure every mont",
-      "category": "ai_tools",
-      "tags": [],
+      "title": "AI hardening cut attack success to 2–7% in a study. Don’t call it hack-proof",
+      "url": "https://www.digg.com/ai/up7b8l7p",
+      "source": "Digg AI",
+      "summary": "Researchers report low-cost gains after four hardening rounds, but attackers still breached every open-source app they tested.",
+      "category": "industry-media",
+      "tags": [
+        "announcement",
+        "model_release",
+        "open_source",
+        "ai_agents",
+        "research_paper",
+        "industry_move"
+      ],
       "importance": 0.5,
-      "date": "2026-12-30T12:00:00.000Z"
+      "date": "2026-12-30T10:05:24.452Z"
     },
     {
-      "title": "Google pulls yet another Pixel AI feature that it hyped at launch",
-      "url": "https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature",
-      "source": "The Verge AI",
-      "summary": "After making its debut on the Pixel 10 last year, Google is now scrapping the Camera Coach feature that's designed to help you take better photos. In an email sent to Pixel users, Google says Camera Coach will be automatically removed from the Camera app on Pixel 10 and Pixel 11 devices on January 31st, […]",
-      "category": "ai_tools",
-      "tags": [],
+      "title": "Qwen-Image-3.5 elbows into a tie for third in Arena’s Image Edit rankings",
+      "url": "https://www.digg.com/ai/4apwub34",
+      "source": "Digg AI",
+      "summary": "Arena reports a $0.01 median cost per edit for Alibaba’s model, plus a 118-point jump over Qwen-Image-2.1.",
+      "category": "industry-media",
+      "tags": [
+        "announcement",
+        "model_release",
+        "open_source",
+        "ai_agents",
+        "research_paper",
+        "industry_move"
+      ],
       "importance": 0.5,
-      "date": "2026-12-30T11:00:48.000Z"
+      "date": "2026-12-30T08:45:08.975Z"
     },
     {
-      "title": "Meta has been selling a sunny story about AI, but in private, its chief AI officer painted a different picture",
-      "url": "https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/",
-      "source": "TechCrunch AI",
-      "summary": "If you think anything is private anymore, ask Alexandr Wang how his day is going.",
-      "category": "ai_tools",
-      "tags": [],
+      "title": "DuoRUA: Full-Duplex Human-Robot Interaction While Acting",
+      "url": "https://arxiv.org/abs/2612.46803",
+      "source": "arXiv cs.AI",
+      "summary": "arXiv:2612.46803v1 Announce Type: cross Abstract: Recent robot agents react quickly once a person has spoken, but when the person speaks, and whether they speak at all, is taken as given. We let the robot change both with one sentence, because people can only object to a step that they know about. DuoRUA is a full-duplex robot-use agent that says its next step as soon as it is known, hears the answer while it talks and moves, and changes only the step that the answer refers to. Its mouth, ear and hand share one clock and one agenda of steps written by a vision-language model, in which every step has its own version and point of no return. We test it in simulation, with synthetic voices, simu",
+      "category": "research-feed",
+      "tags": [
+        "research_paper",
+        "evaluation",
+        "reasoning",
+        "ai_agents"
+      ],
       "importance": 0.5,
-      "date": "2026-12-30T00:02:26.000Z"
+      "date": "2026-12-30T05:00:00.000Z"
     },
     {
-      "title": "Meta’s AI chief called humans ‘stupid’ and predicted a post-AI society where humans don’t work",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording",
-      "source": "The Verge AI",
-      "summary": "Alexandr Wang, Meta's 29-year-old AI chief, told a room of startup founders at a private event this year that the AI his company and others are developing would \"obviously\" outrun their capabilities at some point, reports The New York Times. In a recording obtained by the paper, he said, \"We're such retards. Humans are",
-      "category": "ai_tools",
-      "tags": [],
+      "title": "Discovering explicit mechanics formulations with agentic AI",
+      "url": "https://arxiv.org/abs/2612.46805",
+      "source": "arXiv cs.AI",
+      "summary": "arXiv:2612.46805v1 Announce Type: cross Abstract: Discovering explicit formulations in mechanics requires determining which physical mechanisms govern a response and how to represent their interactions mathematically. This work investigates whether artificial intelligence (AI) agents can undertake these scientific tasks across eight diverse mechanics problems through a common process of inquiry. Drawing on established domain knowledge and high-fidelity numerical evidence, the agents autonomously conduct controlled numerical experiments to diagnose omitted mechanisms, derive distinct mathematical formulations ranging from analytical relations to coupled boundary-value problems and state-evolu",
+      "category": "research-feed",
+      "tags": [
+        "research_paper",
+        "evaluation",
+        "reasoning",
+        "ai_agents"
+      ],
       "importance": 0.5,
-      "date": "2026-12-29T22:44:41.000Z"
+      "date": "2026-12-30T05:00:00.000Z"
     },
     {
-      "title": "XPeng CEO says humanoid robots could become more profitable than its cars",
-      "url": "https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/",
-      "source": "TechCrunch AI",
-      "summary": "XPeng founder and CEO He Xiaopeng told TechCrunch that he expects the company’s humanoid robotics business to generate more profit than its automotive business within three to four years.",
-      "category": "ai_tools",
-      "tags": [],
+      "title": "Tropical Cyclone Recurving Detection Using Deep Learning",
+      "url": "https://arxiv.org/abs/2612.46806",
+      "source": "arXiv cs.AI",
+      "summary": "arXiv:2612.46806v1 Announce Type: cross Abstract: This study investigates a deep learning-based temporal anomaly detection framework for identifying tropical cyclone recurving events from cyclone-centred infrared satellite imagery. A shared ImageNet-pretrained ResNet50 backbone extracts features from image pairs separated by three hours. The extracted features are concatenated, projected into a 2048-dimensional embedding space and $L_2$-normalized. Feature adaptation combines a compactness objective with an Elastic Weight Consolidation (EWC)-inspired regularizer to learn a normal-reference representation. Anomaly scores are then computed using the mean Euclidean distance to the two nearest r",
+      "category": "research-feed",
+      "tags": [
+        "research_paper",
+        "evaluation",
+        "reasoning",
+        "ai_agents"
+      ],
       "importance": 0.5,
-      "date": "2026-12-29T20:15:00.000Z"
+      "date": "2026-12-30T05:00:00.000Z"
     },
     {
-      "title": "Nvidia’s biggest startup bets since 2023, from AI labs to robots",
-      "url": "https://techcrunch.com/2026/12/29/nvidias-ai-empire-a-look-at-its-top-startup-investments/",
-      "source": "TechCrunch AI",
-      "summary": "Over the last few years, Nvidia has used its ballooning fortunes to invest in more than 100 AI startups. Here are the semiconductor giant's largest investments.",
-      "category": "ai_tools",
-      "tags": [],
+      "title": "Synapo: Contrastive Character Learning for Image-Based Phylogenetic Inference",
+      "url": "https://arxiv.org/abs/2612.46814",
+      "source": "arXiv cs.AI",
+      "summary": "arXiv:2612.46814v1 Announce Type: cross Abstract: Inferring evolutionary relationships from photographs requires more than visual similarity. Visual foundation models provide rich continuous features, but these representations are not explicitly trained to distinguish candidate tree topologies. Meanwhile, established maximum-likelihood tools infer evolutionary relationships from character states, requiring a suitable representation to connect continuous visual features to their discrete-state models. We introduce Synapo, a phylogenetic Boltzmann machine that learns discrete visual features, called characters, with soft state assignments. To learn characters that distinguish tree structures,",
+      "category": "research-feed",
+      "tags": [
+        "research_paper",
+        "evaluation",
+        "reasoning",
+        "ai_agents"
+      ],
       "importance": 0.5,
-      "date": "2026-12-29T16:05:00.000Z"
+      "date": "2026-12-30T05:00:00.000Z"
     },
     {
-      "title": "AI will get cheaper to use, and pricier to build, in 2027",
-      "url": "https://techcrunch.com/2026/12/29/ai-will-get-cheaper-to-use-and-pricier-to-build-in-2027/",
-      "source": "TechCrunch AI",
-      "summary": "AI investors and founders predict cheaper intelligence, infrastructure consolidation, and pressure on frontier labs’ pricing power in 2027, reshaping how AI companies compete and where investors place their next bets.",
-      "category": "ai_tools",
-      "tags": [],
+      "title": "Political Cycles in AI Safety Research",
+      "url": "https://arxiv.org/abs/2612.46833",
+      "source": "arXiv cs.AI",
+      "summary": "arXiv:2612.46833v1 Announce Type: cross Abstract: Artificial intelligence (AI) safety is a global public good, and developers may fail to internalize negative AI safety externalities on third parties, leading to inefficiently low levels of AI safety research. This implies a role for state intervention; yet public support exposes AI safety research to political cycles. Administrations may give priority to dominance in an AI \"arms race\" over public safety. The current contribution studies how such political cycles affect AI safety research. In particular, we exploit a U.S. policy change in January 2025 as a natural experiment. We draw on a newly assembled corpus of 371,877 research papers on A",
+      "category": "research-feed",
+      "tags": [
+        "research_paper",
+        "evaluation",
+        "reasoning",
+        "ai_agents"
+      ],
       "importance": 0.5,
-      "date": "2026-12-29T15:45:00.000Z"
+      "date": "2026-12-30T05:00:00.000Z"
     },
     {
-      "title": "PlayStation has been training AI on your personal data for months",
-      "url": "https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training",
-      "source": "The Verge AI",
-      "summary": "Sony may have been using personal data it automatically collects from PlayStation accounts to train its AI systems for the last few months despite informing users of the change only last week. According to a notification sent to PlayStation owners (including Verge editor Tom Warren) as of December 26th, Sony's updated",
-      "category": "ai_tools",
-      "tags": [],
+      "title": "Does Difficulty Survive Rewording? Formulation Sensitivity of LLM Difficulty Representations",
+      "url": "https://arxiv.org/abs/2612.46852",
+      "source": "arXiv cs.AI",
+      "summary": "arXiv:2612.46852v1 Announce Type: cross Abstract: Large language models (LLMs) have been shown to encode information about the difficulty of the problems they process. However, it remains unclear whether these representations capture the difficulty of the underlying problem or are sensitive to how that problem is formulated. In this work, we investigate the robustness of difficulty representations in LLMs under meaning-preserving paraphrases. Using 3,975 mathematical questions from the AMC subset of the Easy2Hard benchmark, we generate ten paraphrases per problem and train linear probes on layer-wise representations from eight instruction-tuned LLMs to predict ground-truth difficulty. We eva",
+      "category": "research-feed",
+      "tags": [
+        "research_paper",
+        "evaluation",
+        "reasoning",
+        "ai_agents"
+      ],
       "importance": 0.5,
-      "date": "2026-12-29T13:57:14.000Z"
+      "date": "2026-12-30T05:00:00.000Z"
     },
     {
-      "title": "Anthropic removes Claude feature that silently scanned your devices",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
-      "source": "The Verge AI",
-      "summary": "Anthropic has removed an intrusive module from the Claude Desktop app that was used to silently gather information about some users' devices, following backlash that described the inspection feature as \"spyware.\" The undisclosed \"Umber Finch\" module was uncovered by Chinese developer WildVariable, who found that it per",
-      "category": "ai_tools",
-      "tags": [],
+      "title": "How Much of the Night Do You Need? Task-Specific Temporal Budgeting for Polysomnography Prediction with Foundation Models",
+      "url": "https://arxiv.org/abs/2612.46860",
+      "source": "arXiv cs.AI",
+      "summary": "arXiv:2612.46860v1 Announce Type: cross Abstract: Overnight polysomnography (PSG) captures physiological dynamics from micro-events of seconds to sleep architecture spanning hours, yet how much temporal context deep-learning predictions require, and how this varies across different tasks, remains unclear, with consequences for performance and computational cost. We study this systematically across seven clinical and demographic tasks in ~16,000 subjects from four National Sleep Research Resource cohorts, using a pretrained SleepFM encoder with three sequence heads (bidirectional LSTM, Transformer, mean pooling) at six context lengths (30 s to 240 min). Our results distinguish context-sensiti",
+      "category": "research-feed",
+      "tags": [
+        "research_paper",
+        "evaluation",
+        "reasoning",
+        "ai_agents"
+      ],
       "importance": 0.5,
-      "date": "2026-12-29T11:11:29.000Z"
+      "date": "2026-12-30T05:00:00.000Z"
     },
     {
-      "title": "AI’s gift to workers in 2027 could be more security holes to patch",
-      "url": "https://techcrunch.com/2026/12/28/ais-gift-to-workers-in-2027-could-be-more-security-holes-to-patch/",
-      "source": "TechCrunch AI",
-      "summary": "AI hasn't brought a job apocalypse yet, but it's squeezing junior programmers while creating construction work and, potentially, more demand for people to defend against cyber threats.",
-      "category": "ai_tools",
-      "tags": [],
+      "title": "LLMs Propose, Data Decide: Separating Language-Guided Proposal from Data-Grounded Verification in Equation Discovery",
+      "url": "https://arxiv.org/abs/2612.46862",
+      "source": "arXiv cs.LG",
+      "summary": "arXiv:2612.46862v1 Announce Type: new Abstract: Large language models (LLMs) are increasingly used in symbolic regression to propose equations from scientific text and observations. Nevertheless, proposing and fitting candidates is only half the task: a system must also decide when the data justify accepting an equation and ending the search. Existing systems rely on either global average-error thresholds, which ignore how error tolerances vary across equations and observations, or LLM self-judgment, which varies across models and can accept wrong equations. We introduce SR-Cert, a framework separating language-guided proposal from numerical verification. An LLM proposer suggests candidate s",
+      "category": "research-feed",
+      "tags": [
+        "research_paper",
+        "training",
+        "architecture",
+        "evaluation"
+      ],
       "importance": 0.5,
-      "date": "2026-12-28T22:30:28.000Z"
+      "date": "2026-12-30T05:00:00.000Z"
     },
     {
-      "title": "Can a word-guessing game keep AI under control?",
-      "url": "https://techcrunch.com/2026/12/28/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/",
-      "source": "TechCrunch AI",
-      "summary": "Perplexity offers a way to accurately measure the capabilities of frontier AI models — but it's not as simple as it sounds.",
-      "category": "ai_tools",
-      "tags": [],
+      "title": "Before Words: Path Signatures for Pre-Generation Error Prediction in Language Models",
+      "url": "https://arxiv.org/abs/2612.46864",
+      "source": "arXiv cs.LG",
+      "summary": "arXiv:2612.46864v1 Announce Type: cross Abstract: Predicting errors before a language model generates an answer could help determine when to retrieve supporting evidence or defer a response. We introduce Before Words, a probe that estimates the risk of an incorrect answer from a single forward pass over the prompt. The way a model's internal representations change across layers may provide early indications of an incorrect answer. We follow the hidden state of the final prompt token through successive transformer layers and represent the sequence of updates as a path. Using path signatures, we capture interactions between changes that occur at different stages of this path. A small classifie",
+      "category": "research-feed",
+      "tags": [
+        "research_paper",
+        "training",
+        "architecture",
+        "evaluation"
+      ],
       "importance": 0.5,
-      "date": "2026-12-28T21:27:00.000Z"
+      "date": "2026-12-30T05:00:00.000Z"
     },
     {
-      "title": "When OpenAI ships your roadmap: 5 lessons for AI founders in 2027",
-      "url": "https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027/",
-      "source": "TechCrunch AI",
-      "summary": "As OpenAI and Anthropic expand into new markets, a venture capitalist and two tech executives share five lessons for AI startup founders looking to stay competitive and succeed in 2027.",
-      "category": "ai_tools",
-      "tags": [],
+      "title": "A Paired Evaluation of Time-Series Foundation Models Under Subject and Class Shift",
+      "url": "https://arxiv.org/abs/2612.46883",
+      "source": "arXiv cs.LG",
+      "summary": "arXiv:2612.46883v1 Announce Type: new Abstract: Monitoring models are trained on some patients or machines and deployed on others. A detector should generalize to unseen subjects while still flagging classes that were absent from training. This paper evaluates whether representations from time-series foundation models support both requirements. A paired 2x2 protocol crosses subject shift (an unseen patient, person or machine) with class shift (an unknown class) for the same trained classifier, on six public datasets of electrocardiograms, human activity and bearing vibration. With a nearest-neighbor score and a threshold calibrated on seen subjects at a nominal false-alarm rate of 5%, frozen",
+      "category": "research-feed",
+      "tags": [
+        "research_paper",
+        "training",
+        "architecture",
+        "evaluation"
+      ],
       "importance": 0.5,
-      "date": "2026-12-28T20:33:01.000Z"
+      "date": "2026-12-30T05:00:00.000Z"
     },
     {
-      "title": "Trump refuses to sign tougher AI export control bill — but will let it become law",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act",
-      "source": "The Verge AI",
-      "summary": "President Donald Trump says he won't sign an export control bill limiting China's access to advanced AI chips, but will allow it to become law, as reported earlier by CNBC. In a Truth Social post on Sunday, Trump writes that the new legislation is \"misguided\" and will do \"serious damage to our relationship with China.\"",
-      "category": "ai_tools",
-      "tags": [],
+      "title": "When and How to Apply Visual Instructions for Vision-Language-Action Models",
+      "url": "https://arxiv.org/abs/2612.46896",
+      "source": "arXiv cs.LG",
+      "summary": "arXiv:2612.46896v1 Announce Type: cross Abstract: Vision-Language-Action (VLA) models require precise task instructions to reliably control robots. Visual instructions can reduce the ambiguity of language inputs and improve steerability by marking targets directly in camera images, but their effectiveness depends on when and how targets are marked. We systematically ablate instruction timing, shape, delivery format, and view coverage in simulation, using existing policy image inputs without architectural changes. Live markers updated at every observation substantially outperform static, first-frame markers. Short delays have little effect, enabling computationally complex live annotations, w",
+      "category": "research-feed",
+      "tags": [
+        "research_paper",
+        "training",
+        "architecture",
+        "evaluation"
+      ],
       "importance": 0.5,
-      "date": "2026-12-28T15:13:10.000Z"
+      "date": "2026-12-30T05:00:00.000Z"
     },
     {
-      "title": "2026 was the year that AI changed security forever",
-      "url": "https://arstechnica.com/security/2026/12/2026-was-the-year-that-ai-changed-security-forever/",
-      "source": "Ars Technica AI",
-      "summary": "The good, the bad, and the hype of AI's role in today's security regimens.",
-      "category": "ai_tools",
-      "tags": [],
+      "title": "Safe in Words, Not in Deeds: Measuring the Stated-to-Enacted Safety Gap in Agentic Systems",
+      "url": "https://arxiv.org/abs/2612.46899",
+      "source": "arXiv cs.AI",
+      "summary": "arXiv:2612.46899v1 Announce Type: new Abstract: As large language models (LLMs) increasingly power agentic systems, evaluating whether stated safeguards carry over to tool-mediated execution becomes important. This paper studies the stated-to-enacted Safety Gap: a discrepancy between an agent's stated safety stance and its enacted behavior. To make this discrepancy measurable, we introduce the Stated-Enacted Safety Alignment (SESA) Test. For each executable case, SESA compares an elicited safety statement with the same model's native execution in a separate context and scores both views against a shared case-specific rubric. Across 356 executable cases and 12 models, SESA reveals a safety ga",
+      "category": "research-feed",
+      "tags": [
+        "research_paper",
+        "evaluation",
+        "reasoning",
+        "ai_agents"
+      ],
       "importance": 0.5,
-      "date": "2026-12-28T13:00:38.000Z"
+      "date": "2026-12-30T05:00:00.000Z"
     },
     {
-      "title": "I’m ready to hand my inbox over to AI",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1062169/gmail-ai-inbox-meta-muse-chatgpt-dots-agents",
-      "source": "The Verge AI",
-      "summary": "I never want to look directly into my email inbox ever again. I delete the emails, then they come right back the next day. I unsubscribe from a list, and then somehow I'm signed right back up. Managing an inbox is a chore that's rarely worth the effort. But I think the time is near […]",
-      "category": "ai_tools",
-      "tags": [],
+      "title": "RoboX: Scaffolding End-to-End Training for Robot Manipulation Agents",
+      "url": "https://arxiv.org/abs/2612.46910",
+      "source": "arXiv cs.AI",
+      "summary": "arXiv:2612.46910v1 Announce Type: new Abstract: Frontier vision-language models (VLMs) such as GPT-6-Astra can now select visual targets and generate end-effector poses from fresh observations. A key question is how to organize physical interaction so this capability executes reliably and improves via end-to-end reinforcement learning (RL). Policy-code scaffolds such as CaP-X delegate grounding and control to specialist models and motion primitives, leaving key decisions outside the VLM and end-to-end learning. Digital scaffolds such as Codex and Claude Code keep these decisions in the model, but coding-oriented execution causes failures and long trajectories that hinder RL. We introduce Rob",
+      "category": "research-feed",
+      "tags": [
+        "research_paper",
+        "evaluation",
+        "reasoning",
+        "ai_agents"
+      ],
       "importance": 0.5,
-      "date": "2026-12-28T13:00:00.000Z"
+      "date": "2026-12-30T05:00:00.000Z"
     },
     {
-      "title": "The year AI broke our faith in the written world",
-      "url": "https://www.theverge.com/tech/1062023/pangram-ai-writing-2026",
-      "source": "The Verge AI",
-      "summary": "AI writing is everywhere: on fanfiction websites and the opinion pages of major newspapers, in small literary journals you've never heard of, and magazines you have. Publishers are pulling books whose authors have been credibly accused of using AI; literary prizes are being awarded to stories likely generated, or perha",
-      "category": "ai_tools",
-      "tags": [],
+      "title": "Neural Network Programming Across Architectures and Modalities",
+      "url": "https://arxiv.org/abs/2612.46933",
+      "source": "arXiv cs.AI",
+      "summary": "arXiv:2612.46933v1 Announce Type: cross Abstract: A trained neural network contains many high-level functions that are difficult for humans to implement through conventional programming. A general mechanism for people to understand, extract, and invoke these functions directly has long been lacking. We propose a method for programming neural networks that uses techniques including unsupervised concept discovery and unpaired semantic alignment to help people understand a network's internal computations, construct new programs, and extend what the network can do. In robotics, a model trained only on individual skills used this method to perform two composite tasks unseen during training with a",
+      "category": "research-feed",
+      "tags": [
+        "research_paper",
+        "evaluation",
+        "reasoning",
+        "ai_agents"
+      ],
       "importance": 0.5,
-      "date": "2026-12-28T12:30:00.000Z"
+      "date": "2026-12-30T05:00:00.000Z"
     },
     {
-      "title": "The AI race to where?",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1061012/ai-race-rush-openai-anthropic-win",
-      "source": "The Verge AI",
-      "summary": "Whatever it is we're trying to achieve with AI, it feels like we're not doing it fast enough. We hear so much about the great AI race - the wonderfully versatile excuse for everything from spending extraordinary sums of money on compute and unleashing torrents of slop to relaxing safety standards and accelerating the d",
-      "category": "ai_tools",
-      "tags": [],
+      "title": "Self-improving AI successfully performs spine interventions",
+      "url": "https://arxiv.org/abs/2612.46970",
+      "source": "arXiv cs.AI",
+      "summary": "arXiv:2612.46970v1 Announce Type: new Abstract: A growing shortage of specialized providers limits patient access to timely interventional treatment. Autonomous surgical systems offer a solution by letting a single provider simultaneously treat multiple patients. A fundamental barrier to autonomy is that contemporary artificial intelligence (AI) learns from vast amounts of human demonstrations, which are difficult or impossible to acquire in surgery. Here, we instead rely on agentic AI with a tool harness covering procedural knowledge and control of the physical devices. Our system formulates an execution strategy from publicly available multimodal sources, trials the strategy in physics-bas",
+      "category": "research-feed",
+      "tags": [
+        "research_paper",
+        "evaluation",
+        "reasoning",
+        "ai_agents"
+      ],
       "importance": 0.5,
-      "date": "2026-12-28T12:00:00.000Z"
+      "date": "2026-12-30T05:00:00.000Z"
+    },
+    {
+      "title": "Hidden in the Picture: Can Agents Secretly Communicate Through Images?",
+      "url": "https://arxiv.org/abs/2612.46990",
+      "source": "arXiv cs.AI",
+      "summary": "arXiv:2612.46990v1 Announce Type: new Abstract: Agents built on vision-language models (VLMs) can generate images by writing graphics code and interpret images produced by other agents. We analyse whether such agents can secretly communicate through images without a pre-agreed encoding scheme. Senders hid short natural phrases or random strings of matching length in SVG drawings, either choosing their own encoding scheme (free choice) or using an encoding type we specified; each sender also provided notes describing how it encoded the message. In separate sessions, we asked receivers to look for hidden messages and, if they found one, to recover it and explain which visual properties carried",
+      "category": "research-feed",
+      "tags": [
+        "research_paper",
+        "evaluation",
+        "reasoning",
+        "ai_agents"
+      ],
+      "importance": 0.5,
+      "date": "2026-12-30T05:00:00.000Z"
     }
   ]
 }
