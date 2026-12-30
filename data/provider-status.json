@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T05:02:45.702Z",
+  "generatedAt": "2026-12-30T06:04:16.126Z",
   "providers": [
     {
       "id": "fireworks",
@@ -12,7 +12,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-30T05:02:45.698Z",
+      "lastCheckedAt": "2026-12-30T06:04:16.121Z",
       "overallStatus": "major_outage",
       "overallLabel": "Partial outage",
       "summary": "Official provider status page reports: Partial outage.",
@@ -20,7 +20,18 @@
       "components": [],
       "activeIncidents": [
         {
-          "id": "fireworks-feed-0-2026-12-30T04:38:59.000Z",
+          "id": "fireworks-feed-0-2026-12-30T05:41:35.000Z",
+          "title": "Service Degradation for Deepseek V4.1 Flash",
+          "status": "reported",
+          "impact": "unknown",
+          "startedAt": "2026-12-30T05:41:35.000Z",
+          "updatedAt": "2026-12-30T05:41:35.000Z",
+          "resolvedAt": null,
+          "url": "https://status.fireworks.ai//incidents/01MB2G175F9TGRE672H0GWBBCH",
+          "summary": "Status: Resolved We've resolved the incident and the affected service is now operational."
+        },
+        {
+          "id": "fireworks-feed-1-2026-12-30T04:38:59.000Z",
           "title": "Service Degradation for Qwen4 Max",
           "status": "reported",
           "impact": "unknown",
@@ -29,22 +40,22 @@
           "resolvedAt": null,
           "url": "https://status.fireworks.ai//incidents/01MB2KSWBWK6HHM1F19BYTRD7P",
           "summary": "Status: Resolved We've resolved the incident and the affected service is now operational."
-        },
-        {
-          "id": "fireworks-feed-1-2026-12-30T03:31:21.000Z",
-          "title": "Service Degradation for Deepseek V4.1 Flash",
-          "status": "reported",
-          "impact": "unknown",
-          "startedAt": "2026-12-30T03:31:21.000Z",
-          "updatedAt": "2026-12-30T03:31:21.000Z",
-          "resolvedAt": null,
-          "url": "https://status.fireworks.ai//incidents/01MB2G175F9TGRE672H0GWBBCH",
-          "summary": "Status: Investigating We are seeing impacted performance for Deepseek V4.1 Flash. We are actively investigating. Affected components Deepseek V4.1 Flash (Degraded performance)"
         }
       ],
       "recentIncidents": [
         {
-          "id": "fireworks-feed-0-2026-12-30T04:38:59.000Z",
+          "id": "fireworks-feed-0-2026-12-30T05:41:35.000Z",
+          "title": "Service Degradation for Deepseek V4.1 Flash",
+          "status": "reported",
+          "impact": "unknown",
+          "startedAt": "2026-12-30T05:41:35.000Z",
+          "updatedAt": "2026-12-30T05:41:35.000Z",
+          "resolvedAt": null,
+          "url": "https://status.fireworks.ai//incidents/01MB2G175F9TGRE672H0GWBBCH",
+          "summary": "Status: Resolved We've resolved the incident and the affected service is now operational."
+        },
+        {
+          "id": "fireworks-feed-1-2026-12-30T04:38:59.000Z",
           "title": "Service Degradation for Qwen4 Max",
           "status": "reported",
           "impact": "unknown",
@@ -53,17 +64,6 @@
           "resolvedAt": null,
           "url": "https://status.fireworks.ai//incidents/01MB2KSWBWK6HHM1F19BYTRD7P",
           "summary": "Status: Resolved We've resolved the incident and the affected service is now operational."
-        },
-        {
-          "id": "fireworks-feed-1-2026-12-30T03:31:21.000Z",
-          "title": "Service Degradation for Deepseek V4.1 Flash",
-          "status": "reported",
-          "impact": "unknown",
-          "startedAt": "2026-12-30T03:31:21.000Z",
-          "updatedAt": "2026-12-30T03:31:21.000Z",
-          "resolvedAt": null,
-          "url": "https://status.fireworks.ai//incidents/01MB2G175F9TGRE672H0GWBBCH",
-          "summary": "Status: Investigating We are seeing impacted performance for Deepseek V4.1 Flash. We are actively investigating. Affected components Deepseek V4.1 Flash (Degraded performance)"
         },
         {
           "id": "fireworks-feed-2-2026-12-29T02:09:19.000Z",
@@ -100,7 +100,7 @@
       "sourceLabel": "Official status API",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-30T05:02:43.897Z",
+      "lastCheckedAt": "2026-12-30T06:04:14.704Z",
       "overallStatus": "operational",
       "overallLabel": "All Systems Operational",
       "summary": "No active incidents across 10 tracked components.",
@@ -190,7 +190,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-30T05:02:44.441Z",
+      "lastCheckedAt": "2026-12-30T06:04:15.358Z",
       "overallStatus": "operational",
       "overallLabel": "All systems operational",
       "summary": "Official provider status page reports all systems operational.",
@@ -210,7 +210,7 @@
       "sourceLabel": "Official incident feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-30T05:02:43.988Z",
+      "lastCheckedAt": "2026-12-30T06:04:14.748Z",
       "overallStatus": "operational",
       "overallLabel": "No active Gemini or Vertex AI incidents",
       "summary": "Filtered from the official Google Cloud public incident feed.",
@@ -253,7 +253,7 @@
       "sourceLabel": "Official status API",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-30T05:02:43.717Z",
+      "lastCheckedAt": "2026-12-30T06:04:14.690Z",
       "overallStatus": "operational",
       "overallLabel": "All Systems Operational",
       "summary": "No active incidents across 36 tracked components.",
@@ -339,7 +339,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-30T05:02:44.533Z",
+      "lastCheckedAt": "2026-12-30T06:04:15.639Z",
       "overallStatus": "operational",
       "overallLabel": "All systems operational",
       "summary": "Official provider status page reports all systems operational.",
@@ -363,7 +363,7 @@
       "overallStatus": "unknown",
       "overallLabel": "Status unavailable",
       "summary": null,
-      "notes": "HTTP 404 for https://status.deepseek.com/api/v2/summary.json",
+      "notes": "HTTP 404 for https://status.deepseek.com/api/v2/incidents.json",
       "components": [],
       "activeIncidents": [],
       "recentIncidents": []
