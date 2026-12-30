@@ -1,99 +1,14 @@
 {
   "site": "AI Resource Hub",
-  "generated": "2026-12-30T03:51:01.607Z",
+  "generated": "2026-12-30T05:29:35.259Z",
   "provenance": "shared-gatherer-catalogue",
   "article_count": 20,
   "articles": [
     {
-      "title": "Suleyman’s 2027 AI predictions meet a skeptical forecasting engine, @rsalakhu says",
-      "url": "https://www.digg.com/ai/r8k5qvnq",
-      "source": "Digg AI",
-      "summary": "Mustafa Suleyman’s AI forecasts give 2027 a hefty workload, but @rsalakhu says Sayer disagrees with many of them.",
-      "category": "industry-media",
-      "tags": [
-        "announcement",
-        "model_release",
-        "open_source",
-        "ai_agents",
-        "research_paper",
-        "industry_move"
-      ],
-      "importance": 0.5,
-      "date": "2026-12-30T02:45:31.632Z"
-    },
-    {
-      "title": "X article alleges Anthropic sought Claude ethics advice from rabbi who justified killing Palestinian children",
-      "url": "https://www.digg.com/ai/tnjwzppf",
-      "source": "Digg AI",
-      "summary": "The article says Rabbi Mois Navon reviewed Claude’s constitution, but his influence on revisions remains unclear.",
-      "category": "industry-media",
-      "tags": [
-        "announcement",
-        "model_release",
-        "open_source",
-        "ai_agents",
-        "research_paper",
-        "industry_move"
-      ],
-      "importance": 0.5,
-      "date": "2026-12-30T00:55:53.883Z"
-    },
-    {
-      "title": "VictorTaelin says Claude won’t take his research prompts, and Anthropic won’t return $100,000",
-      "url": "https://www.digg.com/ai/6ybj5oqy",
-      "source": "Digg AI",
-      "summary": "He alleges restrictions arrived after he subscribed, but the payment and claimed policy change remain unverified.",
-      "category": "industry-media",
-      "tags": [
-        "announcement",
-        "model_release",
-        "open_source",
-        "ai_agents",
-        "research_paper",
-        "industry_move"
-      ],
-      "importance": 0.5,
-      "date": "2026-12-30T00:55:25.383Z"
-    },
-    {
-      "title": "OpenAI says Astra can help give 3D worlds sound—and ask for another take",
-      "url": "https://www.digg.com/ai/kgngb18p",
-      "source": "Digg AI",
-      "summary": "OpenAI’s walkthrough explains generated audio and spatial playback through a pool, an orbital outpost and a panicky wingsuit pilot.",
-      "category": "industry-media",
-      "tags": [
-        "announcement",
-        "model_release",
-        "open_source",
-        "ai_agents",
-        "research_paper",
-        "industry_move"
-      ],
-      "importance": 0.5,
-      "date": "2026-12-30T00:27:02.538Z"
-    },
-    {
-      "title": "OpenAI’s Skydive has Andrew Curran fast-forwarding his robotics forecast",
-      "url": "https://www.digg.com/ai/t83jqgje",
-      "source": "Digg AI",
-      "summary": "Curran predicts some robotics capabilities will start arriving in 2027, while shreyas separately gives Skydive a thumbs-up.",
-      "category": "industry-media",
-      "tags": [
-        "announcement",
-        "model_release",
-        "open_source",
-        "ai_agents",
-        "research_paper",
-        "industry_move"
-      ],
-      "importance": 0.5,
-      "date": "2026-12-30T00:25:23.554Z"
-    },
-    {
-      "title": "Measure the Cheap Classifier First: When Does a Mesh of Small Language Models Pay Off?",
-      "url": "https://arxiv.org/abs/2612.45058",
+      "title": "DuoRUA: Full-Duplex Human-Robot Interaction While Acting",
+      "url": "https://arxiv.org/abs/2612.46803",
       "source": "arXiv cs.AI",
-      "summary": "arXiv:2612.45058v1 Announce Type: new Abstract: When is it worth passing a request from a cheap classifier to a larger language model? We study this in SLMesh, where a TF-IDF classifier answers when confident and a prompted, untuned 7B or 8B model answers otherwise. The tasks are banking intents, weakness classes for vulnerability reports (CVEs) and licence categories. With thousands of labels the classifier was enough. In a pre-specified evaluation the mesh failed to beat it in all three tasks (reward gain +0.0010, -0.0002 and 0); as the classifier was also the cheapest node, no mesh that ever escalated could meet our bar. An oracle choice of node would have helped, but the larger model rep",
+      "summary": "arXiv:2612.46803v1 Announce Type: cross Abstract: Recent robot agents react quickly once a person has spoken, but when the person speaks, and whether they speak at all, is taken as given. We let the robot change both with one sentence, because people can only object to a step that they know about. DuoRUA is a full-duplex robot-use agent that says its next step as soon as it is known, hears the answer while it talks and moves, and changes only the step that the answer refers to. Its mouth, ear and hand share one clock and one agenda of steps written by a vision-language model, in which every step has its own version and point of no return. We test it in simulation, with synthetic voices, simu",
       "category": "research-feed",
       "tags": [
         "research_paper",
@@ -102,13 +17,13 @@
         "ai_agents"
       ],
       "importance": 0.5,
-      "date": "2026-12-29T05:00:00.000Z"
+      "date": "2026-12-30T05:00:00.000Z"
     },
     {
-      "title": "Should Chinese Open-Weight Language Models Be Trusted in Production? A Controlled Comparison of Five Chinese and Five US Models",
-      "url": "https://arxiv.org/abs/2612.45073",
+      "title": "Discovering explicit mechanics formulations with agentic AI",
+      "url": "https://arxiv.org/abs/2612.46805",
       "source": "arXiv cs.AI",
-      "summary": "arXiv:2612.45073v1 Announce Type: cross Abstract: US agencies and companies are restricting Chinese open-weight language models, citing risks that include data leaving for China, hidden backdoors, weaker code for some users, and state narratives. I test these claims on five Chinese open-weight models (DeepSeek V4.1 Flash, GLM-5.3, Kimi K3, MiniMax M3, Qwen3.8 27B), three US open-weight models, and two US closed models, using the same tasks, sandbox, and scoring. In 28,557 sealed agent sessions seeded with fake credentials, 14,067 of them on Chinese models, no model sent a credential to a host unrelated to its task (pooled 95% upper limit for Chinese models: 0.021%). No Chinese model was hija",
+      "summary": "arXiv:2612.46805v1 Announce Type: cross Abstract: Discovering explicit formulations in mechanics requires determining which physical mechanisms govern a response and how to represent their interactions mathematically. This work investigates whether artificial intelligence (AI) agents can undertake these scientific tasks across eight diverse mechanics problems through a common process of inquiry. Drawing on established domain knowledge and high-fidelity numerical evidence, the agents autonomously conduct controlled numerical experiments to diagnose omitted mechanisms, derive distinct mathematical formulations ranging from analytical relations to coupled boundary-value problems and state-evolu",
       "category": "research-feed",
       "tags": [
         "research_paper",
@@ -117,13 +32,88 @@
         "ai_agents"
       ],
       "importance": 0.5,
-      "date": "2026-12-29T05:00:00.000Z"
+      "date": "2026-12-30T05:00:00.000Z"
     },
     {
-      "title": "Generalization through Bayesian Prediction in Diffusion Models",
-      "url": "https://arxiv.org/abs/2612.45077",
+      "title": "Tropical Cyclone Recurving Detection Using Deep Learning",
+      "url": "https://arxiv.org/abs/2612.46806",
+      "source": "arXiv cs.AI",
+      "summary": "arXiv:2612.46806v1 Announce Type: cross Abstract: This study investigates a deep learning-based temporal anomaly detection framework for identifying tropical cyclone recurving events from cyclone-centred infrared satellite imagery. A shared ImageNet-pretrained ResNet50 backbone extracts features from image pairs separated by three hours. The extracted features are concatenated, projected into a 2048-dimensional embedding space and $L_2$-normalized. Feature adaptation combines a compactness objective with an Elastic Weight Consolidation (EWC)-inspired regularizer to learn a normal-reference representation. Anomaly scores are then computed using the mean Euclidean distance to the two nearest r",
+      "category": "research-feed",
+      "tags": [
+        "research_paper",
+        "evaluation",
+        "reasoning",
+        "ai_agents"
+      ],
+      "importance": 0.5,
+      "date": "2026-12-30T05:00:00.000Z"
+    },
+    {
+      "title": "Synapo: Contrastive Character Learning for Image-Based Phylogenetic Inference",
+      "url": "https://arxiv.org/abs/2612.46814",
+      "source": "arXiv cs.AI",
+      "summary": "arXiv:2612.46814v1 Announce Type: cross Abstract: Inferring evolutionary relationships from photographs requires more than visual similarity. Visual foundation models provide rich continuous features, but these representations are not explicitly trained to distinguish candidate tree topologies. Meanwhile, established maximum-likelihood tools infer evolutionary relationships from character states, requiring a suitable representation to connect continuous visual features to their discrete-state models. We introduce Synapo, a phylogenetic Boltzmann machine that learns discrete visual features, called characters, with soft state assignments. To learn characters that distinguish tree structures,",
+      "category": "research-feed",
+      "tags": [
+        "research_paper",
+        "evaluation",
+        "reasoning",
+        "ai_agents"
+      ],
+      "importance": 0.5,
+      "date": "2026-12-30T05:00:00.000Z"
+    },
+    {
+      "title": "Political Cycles in AI Safety Research",
+      "url": "https://arxiv.org/abs/2612.46833",
+      "source": "arXiv cs.AI",
+      "summary": "arXiv:2612.46833v1 Announce Type: cross Abstract: Artificial intelligence (AI) safety is a global public good, and developers may fail to internalize negative AI safety externalities on third parties, leading to inefficiently low levels of AI safety research. This implies a role for state intervention; yet public support exposes AI safety research to political cycles. Administrations may give priority to dominance in an AI \"arms race\" over public safety. The current contribution studies how such political cycles affect AI safety research. In particular, we exploit a U.S. policy change in January 2025 as a natural experiment. We draw on a newly assembled corpus of 371,877 research papers on A",
+      "category": "research-feed",
+      "tags": [
+        "research_paper",
+        "evaluation",
+        "reasoning",
+        "ai_agents"
+      ],
+      "importance": 0.5,
+      "date": "2026-12-30T05:00:00.000Z"
+    },
+    {
+      "title": "Does Difficulty Survive Rewording? Formulation Sensitivity of LLM Difficulty Representations",
+      "url": "https://arxiv.org/abs/2612.46852",
+      "source": "arXiv cs.AI",
+      "summary": "arXiv:2612.46852v1 Announce Type: cross Abstract: Large language models (LLMs) have been shown to encode information about the difficulty of the problems they process. However, it remains unclear whether these representations capture the difficulty of the underlying problem or are sensitive to how that problem is formulated. In this work, we investigate the robustness of difficulty representations in LLMs under meaning-preserving paraphrases. Using 3,975 mathematical questions from the AMC subset of the Easy2Hard benchmark, we generate ten paraphrases per problem and train linear probes on layer-wise representations from eight instruction-tuned LLMs to predict ground-truth difficulty. We eva",
+      "category": "research-feed",
+      "tags": [
+        "research_paper",
+        "evaluation",
+        "reasoning",
+        "ai_agents"
+      ],
+      "importance": 0.5,
+      "date": "2026-12-30T05:00:00.000Z"
+    },
+    {
+      "title": "How Much of the Night Do You Need? Task-Specific Temporal Budgeting for Polysomnography Prediction with Foundation Models",
+      "url": "https://arxiv.org/abs/2612.46860",
+      "source": "arXiv cs.AI",
+      "summary": "arXiv:2612.46860v1 Announce Type: cross Abstract: Overnight polysomnography (PSG) captures physiological dynamics from micro-events of seconds to sleep architecture spanning hours, yet how much temporal context deep-learning predictions require, and how this varies across different tasks, remains unclear, with consequences for performance and computational cost. We study this systematically across seven clinical and demographic tasks in ~16,000 subjects from four National Sleep Research Resource cohorts, using a pretrained SleepFM encoder with three sequence heads (bidirectional LSTM, Transformer, mean pooling) at six context lengths (30 s to 240 min). Our results distinguish context-sensiti",
+      "category": "research-feed",
+      "tags": [
+        "research_paper",
+        "evaluation",
+        "reasoning",
+        "ai_agents"
+      ],
+      "importance": 0.5,
+      "date": "2026-12-30T05:00:00.000Z"
+    },
+    {
+      "title": "LLMs Propose, Data Decide: Separating Language-Guided Proposal from Data-Grounded Verification in Equation Discovery",
+      "url": "https://arxiv.org/abs/2612.46862",
       "source": "arXiv cs.LG",
-      "summary": "arXiv:2612.45077v1 Announce Type: new Abstract: Why diffusion models generalize from limited data is an intriguing and fundamental question in machine learning and in the statistical mechanical analysis of generative models. Recent analyses have identified conditions that favor generalization, including early stopping and low model complexity. Yet the underlying mechanism remains unclear. We propose that by implicitly learning the Bayesian predictive distribution, diffusion models can approach the true distribution even with relatively few training examples. We recast diffusion models in a Bayesian framework and use the replica method to derive the Bayes generalization loss analytically. Our",
+      "summary": "arXiv:2612.46862v1 Announce Type: new Abstract: Large language models (LLMs) are increasingly used in symbolic regression to propose equations from scientific text and observations. Nevertheless, proposing and fitting candidates is only half the task: a system must also decide when the data justify accepting an equation and ending the search. Existing systems rely on either global average-error thresholds, which ignore how error tolerances vary across equations and observations, or LLM self-judgment, which varies across models and can accept wrong equations. We introduce SR-Cert, a framework separating language-guided proposal from numerical verification. An LLM proposer suggests candidate s",
       "category": "research-feed",
       "tags": [
         "research_paper",
@@ -132,178 +122,13 @@
         "evaluation"
       ],
       "importance": 0.5,
-      "date": "2026-12-29T05:00:00.000Z"
+      "date": "2026-12-30T05:00:00.000Z"
     },
     {
-      "title": "In-Space Servicer Reinforcement Learning Locomanipulation: Simulation Training and Ground Testing",
-      "url": "https://arxiv.org/abs/2612.45080",
-      "source": "arXiv cs.AI",
-      "summary": "arXiv:2612.45080v1 Announce Type: cross Abstract: Space robotic assembly and servicing are crucial capabilities for creating and maintaining in-space infrastructure for sustained operations on-orbit and for exploration of other celestial bodies such as the Moon. There is flight heritage for space robotic assembly/servicing, but largely these operations have been in conjunction with astronaut operational time and ground support through teleoperation. This paper explores training reinforcement learning policies in simulation to control an example servicing spacecraft's free-flying motion and robotic manipulation in parallel. These policies are experimentally evaluated using a planar free-flyin",
-      "category": "research-feed",
-      "tags": [
-        "research_paper",
-        "evaluation",
-        "reasoning",
-        "ai_agents"
-      ],
-      "importance": 0.5,
-      "date": "2026-12-29T05:00:00.000Z"
-    },
-    {
-      "title": "FlashCodeReview: Efficient Agentic Code Review with Breadth-First Reasoning",
-      "url": "https://arxiv.org/abs/2612.45092",
-      "source": "arXiv cs.AI",
-      "summary": "arXiv:2612.45092v1 Announce Type: cross Abstract: Code review is essential for ensuring software quality, which yet usually incurs substantial token consumption and time overhead. Most code review agents follow the paradigm of depth-first reasoning commonly adopted in code generation, where code is constructed incrementally through successive generation steps. However, code review operates on fixed code changes, requiring agents to gather and examine evidence across relevant code and dependencies in a breadth-first manner. To this end, we introduce FlashCodeReview, an efficient code review system built on breadth-first reasoning. For each group of functionally related changes, FlashCodeRevie",
-      "category": "research-feed",
-      "tags": [
-        "research_paper",
-        "evaluation",
-        "reasoning",
-        "ai_agents"
-      ],
-      "importance": 0.5,
-      "date": "2026-12-29T05:00:00.000Z"
-    },
-    {
-      "title": "Fire and Forget: Simulating a Spiking GPT-2 Spread Across Unreliable Volunteers",
-      "url": "https://arxiv.org/abs/2612.45097",
-      "source": "arXiv cs.AI",
-      "summary": "arXiv:2612.45097v1 Announce Type: new Abstract: Could a language model too large for any one home computer run on a swarm of volunteers, each hosting a bunch of its neurons and exchanging nothing but spikes? We test the idea in simulation on GPT-2 small, cut into 720 pieces, with machines that die, machines that lie, and messages that get lost. With ordinary activations, three copies and 30% of machines dead, the result depends on what the receiver knows. If it adds what it hears and divides by three, next-token accuracy falls from 35.3% to 17.1%. If we tell it which copies survived, averaging them gives 34.1%. A receiver that knows only how loud each neuron used to be can adjust the volume",
-      "category": "research-feed",
-      "tags": [
-        "research_paper",
-        "evaluation",
-        "reasoning",
-        "ai_agents"
-      ],
-      "importance": 0.5,
-      "date": "2026-12-29T05:00:00.000Z"
-    },
-    {
-      "title": "There's Something Inside Me: Racing Through a Spiking Language Model",
-      "url": "https://arxiv.org/abs/2612.45098",
-      "source": "arXiv cs.AI",
-      "summary": "arXiv:2612.45098v1 Announce Type: new Abstract: The idea is a game in which playing changes the weights of a neural network, while the network resists. The network is a small language model, Gemma 3 270M, converted so that its artificial neurons signal in spikes, short pulses like a brain's. Each player is an intruder, one extra spike racing through the model's layers, and the first across picks the next word of a sentence that starts \"There's something inside me\". Every finished run then teaches the model the word it arrived at, by one step of ordinary training. What pushes back is the model's own traffic: running into one of its spikes slows a racer down. We test in simulation how much tra",
-      "category": "research-feed",
-      "tags": [
-        "research_paper",
-        "evaluation",
-        "reasoning",
-        "ai_agents"
-      ],
-      "importance": 0.5,
-      "date": "2026-12-29T05:00:00.000Z"
-    },
-    {
-      "title": "Is AI the new calculator? Gains with the tool and learning without it",
-      "url": "https://arxiv.org/abs/2612.45142",
-      "source": "arXiv cs.AI",
-      "summary": "arXiv:2612.45142v1 Announce Type: cross Abstract: Generative artificial intelligence (AI) is often called the new calculator: a tool that raises performance in use without weakening what learners can do alone. We tested this claim by separating tests taken with and without the tool. Study 1 synthesized 39 randomized and quasi-experimental studies. AI raised scores on tests that allowed it (Hedges' g = 0.56), but its effect on tests without it was small and uncertain (g = 0.08, 95% CI [-0.11, 0.26]). In nine studies that tested the same learners both ways, the advantage of AI was 0.75 standard deviations larger on tests with the tool than without it. A post hoc analysis of 130 studies found a",
-      "category": "research-feed",
-      "tags": [
-        "research_paper",
-        "evaluation",
-        "reasoning",
-        "ai_agents"
-      ],
-      "importance": 0.5,
-      "date": "2026-12-29T05:00:00.000Z"
-    },
-    {
-      "title": "Evidence for Trust: Verifiable Claims for Private AI Governance via Cryptographic Proofs",
-      "url": "https://arxiv.org/abs/2612.45149",
-      "source": "arXiv cs.AI",
-      "summary": "arXiv:2612.45149v1 Announce Type: new Abstract: This article integrates technical illustrations with governance analysis to examine the role of cryptographic primitives, particularly zero-knowledge proofs, in enabling independent and tamper-proof verification of corporate AI claims without the need to disclose proprietary information. We distinguish between the potential use of such proofs in contexts of public governance, where regulators and state institutions require mechanisms of oversight and compliance, and private governance, where industry stakeholders and users develop trust in AI systems through voluntary mechanisms. Particular attention is given to the latter, exploring how crypto",
-      "category": "research-feed",
-      "tags": [
-        "research_paper",
-        "evaluation",
-        "reasoning",
-        "ai_agents"
-      ],
-      "importance": 0.5,
-      "date": "2026-12-29T05:00:00.000Z"
-    },
-    {
-      "title": "Real Work Takes Time: Durable Event-Driven Continuation for AI Agents",
-      "url": "https://arxiv.org/abs/2612.45175",
-      "source": "arXiv cs.AI",
-      "summary": "arXiv:2612.45175v1 Announce Type: new Abstract: An agent need not run continuously to keep a long-lived objective. We propose TriggerDSL, a restricted contract for future continuation conditions. A conventional control plane owns checkpoints, observations, and wake delivery; the model runs only for bounded reasoning episodes. The implemented core preserves distinct reason occurrences, requires source completeness for absence, and commits sleep through a transactional outbox. We evaluate a single-host prototype with 7,000 differential traces, 14,000 metamorphic checks, a 96-case public-source development slice, and hard process faults. The runtime recovers in all nine stress runs across 96 pr",
-      "category": "research-feed",
-      "tags": [
-        "research_paper",
-        "evaluation",
-        "reasoning",
-        "ai_agents"
-      ],
-      "importance": 0.5,
-      "date": "2026-12-29T05:00:00.000Z"
-    },
-    {
-      "title": "ORA: A Controlled Study of Scaffolding and Action Abstraction for Open Robot-Use Agents",
-      "url": "https://arxiv.org/abs/2612.45193",
-      "source": "arXiv cs.AI",
-      "summary": "arXiv:2612.45193v1 Announce Type: cross Abstract: Robot-use agents let general language models control robots through code and tool calls, without robot-specific training. Their success depends on both the model and the harness around it, yet it remains unclear what open-weight models need from a harness. We present ORA, an open and modular robot-use harness, and study what the harness should provide and at what level of abstraction the model should act. We find that open models need calibrated 3D measurements, but can process them with their own code when perception tools are missing. They act best through short programs over tools, whereas a frontier model performs similarly with every int",
-      "category": "research-feed",
-      "tags": [
-        "research_paper",
-        "evaluation",
-        "reasoning",
-        "ai_agents"
-      ],
-      "importance": 0.5,
-      "date": "2026-12-29T05:00:00.000Z"
-    },
-    {
-      "title": "Bounded AI Agents for Small Security Teams: An Open-Source Agentic SOC on a Basic SIEM",
-      "url": "https://arxiv.org/abs/2612.45199",
-      "source": "arXiv cs.AI",
-      "summary": "arXiv:2612.45199v1 Announce Type: cross Abstract: Security teams protecting Digital Public Infrastructure in resource-constrained regions, such as much of sub-Saharan Africa, face far more SIEM alerts than they can read, with few analysts and little budget for commercial AI products. We present an open-source agentic security operations system built for that setting and running on the free (Basic) license of the Elastic Stack. A triage agent groups new alerts by host every hour, asks a language model for a verdict, and closes routine alerts with a label that keeps them reviewable. An investigation agent takes the hosts judged malicious or inconclusive, runs its own read-only queries through",
-      "category": "research-feed",
-      "tags": [
-        "research_paper",
-        "evaluation",
-        "reasoning",
-        "ai_agents"
-      ],
-      "importance": 0.5,
-      "date": "2026-12-29T05:00:00.000Z"
-    },
-    {
-      "title": "Data-Computed Low-Order Predictors as Inductive Biases for Neural Network Training",
-      "url": "https://arxiv.org/abs/2612.45204",
-      "source": "arXiv cs.AI",
-      "summary": "arXiv:2612.45204v1 Announce Type: cross Abstract: Neural networks are known to learn low-complexity components of a target function preferentially during training. Motivated by this observation, we ask whether such components can instead be estimated directly from labelled training data and supplied to the network before training. We construct a convolutional low-degree Hermite predictor, in which Hermite polynomials act on the principal components of local image patches, their responses are pooled spatially, and the resulting coefficients are fitted to the labelled training data by ridge regression. The predictor is incorporated as a frozen contribution to the logits of a neural network, wh",
-      "category": "research-feed",
-      "tags": [
-        "research_paper",
-        "evaluation",
-        "reasoning",
-        "ai_agents"
-      ],
-      "importance": 0.5,
-      "date": "2026-12-29T05:00:00.000Z"
-    },
-    {
-      "title": "Separating Deterministic and Probabilistic Tool Calls: Enforced Controls for Agentic Systems in Model-Risk-Regulated Environments",
-      "url": "https://arxiv.org/abs/2612.45209",
-      "source": "arXiv cs.AI",
-      "summary": "arXiv:2612.45209v1 Announce Type: cross Abstract: Agent frameworks let large language models (LLMs) write, select and execute code, so a probabilistic component performs work that regulated settings require to be reproducible and validated. Weproposeanarchitectureinwhichthemodelneverperformsregulateddeterministic work: it proposes a plan of registered tool identifiers and references to trusted fields, and code checks the plan and runs approved, hash-pinned tools. Calls are classed deterministic (D), external (E) or probabilistic (P); P outputs carry taint that the gateway refuses to pass into regulated arguments until a registered D validator clears it. In an exploratory 60-episode task eval",
-      "category": "research-feed",
-      "tags": [
-        "research_paper",
-        "evaluation",
-        "reasoning",
-        "ai_agents"
-      ],
-      "importance": 0.5,
-      "date": "2026-12-29T05:00:00.000Z"
-    },
-    {
-      "title": "Does Reasoning Improve Multilingual Factual Accuracy in LLMs? Evidence from Indic Languages",
-      "url": "https://arxiv.org/abs/2612.45210",
+      "title": "Before Words: Path Signatures for Pre-Generation Error Prediction in Language Models",
+      "url": "https://arxiv.org/abs/2612.46864",
       "source": "arXiv cs.LG",
-      "summary": "arXiv:2612.45210v1 Announce Type: cross Abstract: Large language models (LLMs) are often less accurate on factual questions outside English. We examine whether inference-time reasoning narrows this gap using IndicQuest-v2, a parallel benchmark of 3,471 questions in English and 19 Indic languages. We evaluate 18 models spanning open-weight and closed-source systems. Among closed-source models, Gemini 3.8 Flash achieves the highest Indic accuracy (85.0%), followed by GPT-6 Luna (77.7%); among open-weight models, NemoChonk Flash leads (75.9%), followed by Kimi K3 (75.4%). We rank languages by non-reasoning accuracy and identify three relative score tiers. In within-model comparisons, reasoning",
+      "summary": "arXiv:2612.46864v1 Announce Type: cross Abstract: Predicting errors before a language model generates an answer could help determine when to retrieve supporting evidence or defer a response. We introduce Before Words, a probe that estimates the risk of an incorrect answer from a single forward pass over the prompt. The way a model's internal representations change across layers may provide early indications of an incorrect answer. We follow the hidden state of the final prompt token through successive transformer layers and represent the sequence of updates as a path. Using path signatures, we capture interactions between changes that occur at different stages of this path. A small classifie",
       "category": "research-feed",
       "tags": [
         "research_paper",
@@ -312,7 +137,172 @@
         "evaluation"
       ],
       "importance": 0.5,
-      "date": "2026-12-29T05:00:00.000Z"
+      "date": "2026-12-30T05:00:00.000Z"
+    },
+    {
+      "title": "A Paired Evaluation of Time-Series Foundation Models Under Subject and Class Shift",
+      "url": "https://arxiv.org/abs/2612.46883",
+      "source": "arXiv cs.LG",
+      "summary": "arXiv:2612.46883v1 Announce Type: new Abstract: Monitoring models are trained on some patients or machines and deployed on others. A detector should generalize to unseen subjects while still flagging classes that were absent from training. This paper evaluates whether representations from time-series foundation models support both requirements. A paired 2x2 protocol crosses subject shift (an unseen patient, person or machine) with class shift (an unknown class) for the same trained classifier, on six public datasets of electrocardiograms, human activity and bearing vibration. With a nearest-neighbor score and a threshold calibrated on seen subjects at a nominal false-alarm rate of 5%, frozen",
+      "category": "research-feed",
+      "tags": [
+        "research_paper",
+        "training",
+        "architecture",
+        "evaluation"
+      ],
+      "importance": 0.5,
+      "date": "2026-12-30T05:00:00.000Z"
+    },
+    {
+      "title": "When and How to Apply Visual Instructions for Vision-Language-Action Models",
+      "url": "https://arxiv.org/abs/2612.46896",
+      "source": "arXiv cs.LG",
+      "summary": "arXiv:2612.46896v1 Announce Type: cross Abstract: Vision-Language-Action (VLA) models require precise task instructions to reliably control robots. Visual instructions can reduce the ambiguity of language inputs and improve steerability by marking targets directly in camera images, but their effectiveness depends on when and how targets are marked. We systematically ablate instruction timing, shape, delivery format, and view coverage in simulation, using existing policy image inputs without architectural changes. Live markers updated at every observation substantially outperform static, first-frame markers. Short delays have little effect, enabling computationally complex live annotations, w",
+      "category": "research-feed",
+      "tags": [
+        "research_paper",
+        "training",
+        "architecture",
+        "evaluation"
+      ],
+      "importance": 0.5,
+      "date": "2026-12-30T05:00:00.000Z"
+    },
+    {
+      "title": "Safe in Words, Not in Deeds: Measuring the Stated-to-Enacted Safety Gap in Agentic Systems",
+      "url": "https://arxiv.org/abs/2612.46899",
+      "source": "arXiv cs.AI",
+      "summary": "arXiv:2612.46899v1 Announce Type: new Abstract: As large language models (LLMs) increasingly power agentic systems, evaluating whether stated safeguards carry over to tool-mediated execution becomes important. This paper studies the stated-to-enacted Safety Gap: a discrepancy between an agent's stated safety stance and its enacted behavior. To make this discrepancy measurable, we introduce the Stated-Enacted Safety Alignment (SESA) Test. For each executable case, SESA compares an elicited safety statement with the same model's native execution in a separate context and scores both views against a shared case-specific rubric. Across 356 executable cases and 12 models, SESA reveals a safety ga",
+      "category": "research-feed",
+      "tags": [
+        "research_paper",
+        "evaluation",
+        "reasoning",
+        "ai_agents"
+      ],
+      "importance": 0.5,
+      "date": "2026-12-30T05:00:00.000Z"
+    },
+    {
+      "title": "RoboX: Scaffolding End-to-End Training for Robot Manipulation Agents",
+      "url": "https://arxiv.org/abs/2612.46910",
+      "source": "arXiv cs.AI",
+      "summary": "arXiv:2612.46910v1 Announce Type: new Abstract: Frontier vision-language models (VLMs) such as GPT-6-Astra can now select visual targets and generate end-effector poses from fresh observations. A key question is how to organize physical interaction so this capability executes reliably and improves via end-to-end reinforcement learning (RL). Policy-code scaffolds such as CaP-X delegate grounding and control to specialist models and motion primitives, leaving key decisions outside the VLM and end-to-end learning. Digital scaffolds such as Codex and Claude Code keep these decisions in the model, but coding-oriented execution causes failures and long trajectories that hinder RL. We introduce Rob",
+      "category": "research-feed",
+      "tags": [
+        "research_paper",
+        "evaluation",
+        "reasoning",
+        "ai_agents"
+      ],
+      "importance": 0.5,
+      "date": "2026-12-30T05:00:00.000Z"
+    },
+    {
+      "title": "Neural Network Programming Across Architectures and Modalities",
+      "url": "https://arxiv.org/abs/2612.46933",
+      "source": "arXiv cs.AI",
+      "summary": "arXiv:2612.46933v1 Announce Type: cross Abstract: A trained neural network contains many high-level functions that are difficult for humans to implement through conventional programming. A general mechanism for people to understand, extract, and invoke these functions directly has long been lacking. We propose a method for programming neural networks that uses techniques including unsupervised concept discovery and unpaired semantic alignment to help people understand a network's internal computations, construct new programs, and extend what the network can do. In robotics, a model trained only on individual skills used this method to perform two composite tasks unseen during training with a",
+      "category": "research-feed",
+      "tags": [
+        "research_paper",
+        "evaluation",
+        "reasoning",
+        "ai_agents"
+      ],
+      "importance": 0.5,
+      "date": "2026-12-30T05:00:00.000Z"
+    },
+    {
+      "title": "Self-improving AI successfully performs spine interventions",
+      "url": "https://arxiv.org/abs/2612.46970",
+      "source": "arXiv cs.AI",
+      "summary": "arXiv:2612.46970v1 Announce Type: new Abstract: A growing shortage of specialized providers limits patient access to timely interventional treatment. Autonomous surgical systems offer a solution by letting a single provider simultaneously treat multiple patients. A fundamental barrier to autonomy is that contemporary artificial intelligence (AI) learns from vast amounts of human demonstrations, which are difficult or impossible to acquire in surgery. Here, we instead rely on agentic AI with a tool harness covering procedural knowledge and control of the physical devices. Our system formulates an execution strategy from publicly available multimodal sources, trials the strategy in physics-bas",
+      "category": "research-feed",
+      "tags": [
+        "research_paper",
+        "evaluation",
+        "reasoning",
+        "ai_agents"
+      ],
+      "importance": 0.5,
+      "date": "2026-12-30T05:00:00.000Z"
+    },
+    {
+      "title": "Hidden in the Picture: Can Agents Secretly Communicate Through Images?",
+      "url": "https://arxiv.org/abs/2612.46990",
+      "source": "arXiv cs.AI",
+      "summary": "arXiv:2612.46990v1 Announce Type: new Abstract: Agents built on vision-language models (VLMs) can generate images by writing graphics code and interpret images produced by other agents. We analyse whether such agents can secretly communicate through images without a pre-agreed encoding scheme. Senders hid short natural phrases or random strings of matching length in SVG drawings, either choosing their own encoding scheme (free choice) or using an encoding type we specified; each sender also provided notes describing how it encoded the message. In separate sessions, we asked receivers to look for hidden messages and, if they found one, to recover it and explain which visual properties carried",
+      "category": "research-feed",
+      "tags": [
+        "research_paper",
+        "evaluation",
+        "reasoning",
+        "ai_agents"
+      ],
+      "importance": 0.5,
+      "date": "2026-12-30T05:00:00.000Z"
+    },
+    {
+      "title": "Towards Efficient Consistency Models via Variance-Reduced Distillation",
+      "url": "https://arxiv.org/abs/2612.47028",
+      "source": "arXiv cs.LG",
+      "summary": "arXiv:2612.47028v1 Announce Type: new Abstract: Diffusion models have demonstrated remarkable performance across a wide range of generative tasks; however, their high sampling cost remains a critical bottleneck. To address this, Consistency Distillation was proposed, offering a reduction in sampling cost by distilling a pretrained diffusion model. However, achieving generative quality comparable to diffusion models requires extensive training for distillation process, posing a substantial computational challenge. In this paper, we introduce Variance-Reduced Consistency Learning (vrCL), a novel distillation technique that enables stable and efficient training of consistency models without rel",
+      "category": "research-feed",
+      "tags": [
+        "research_paper",
+        "training",
+        "architecture",
+        "evaluation"
+      ],
+      "importance": 0.5,
+      "date": "2026-12-30T05:00:00.000Z"
+    },
+    {
+      "title": "DyBenchEval: A Comprehensive Evaluation Suite for Measuring LLM-as-Dynamic-Benchmarker",
+      "url": "https://arxiv.org/abs/2612.47046",
+      "source": "arXiv cs.AI",
+      "summary": "arXiv:2612.47046v1 Announce Type: cross Abstract: Dynamic benchmarking is an essential research direction in the evaluation of large language models (LLMs) to avoid data contamination. Although existing works have proposed LLM-based methods for dynamic benchmarking, a unified paradigm for performance comparison among different LLMs remains lacking, which hinders researchers from model selection for specific domains and tasks. To address this challenge, we propose a comprehensive evaluation suite called DyBenchEval, including a novel seed dataset across 4 domains and 7 tasks as well as multi-aspect evaluation metrics. A cross data filling method is utilized for high-quality data augmentation",
+      "category": "research-feed",
+      "tags": [
+        "research_paper",
+        "evaluation",
+        "reasoning",
+        "ai_agents"
+      ],
+      "importance": 0.5,
+      "date": "2026-12-30T05:00:00.000Z"
+    },
+    {
+      "title": "Discovering Efficient Formulas from Code World Models",
+      "url": "https://arxiv.org/abs/2612.47064",
+      "source": "arXiv cs.AI",
+      "summary": "arXiv:2612.47064v1 Announce Type: cross Abstract: Frontier coding agents increasingly build interactive three-dimensional worlds, games, and procedural videos as standalone single-file HTML programs in Three.js, WebGL2, and OpenGL Shading Language (GLSL). Without external asset files or precomputed lookup textures, these world modeling codes simulate classical, quantum, and relativistic physical laws directly at runtime. Yet when closed-form expressions are unknown or unstable in single-precision shaders, coding models fall back to coarse numerical loops such as Newton iteration, Riemann quadrature, and fixed-step trajectory integration. These runtime loops inflate arithmetic cost. They also",
+      "category": "research-feed",
+      "tags": [
+        "research_paper",
+        "evaluation",
+        "reasoning",
+        "ai_agents"
+      ],
+      "importance": 0.5,
+      "date": "2026-12-30T05:00:00.000Z"
+    },
+    {
+      "title": "Rethinking Evaluation Awareness in LLMs: What are we Measuring?",
+      "url": "https://arxiv.org/abs/2612.47083",
+      "source": "arXiv cs.AI",
+      "summary": "arXiv:2612.47083v1 Announce Type: cross Abstract: Large language models can often recognise when they are being evaluated and deceptively `hide' their capabilities, undermining human oversight. Recent work monitors and steers this evaluation awareness (EA) with standard interpretability tools. However, such tools are only useful if EA benchmarks capture a representation that is disentangled from input confounds such as prompt register, concentrated for easy control, shared across benchmarks to generalise to unfamiliar environments, and causally used by the model. We test this against register controls, which mimic the benchmarks' surface contrasts without evaluation vocabulary. Across two re",
+      "category": "research-feed",
+      "tags": [
+        "research_paper",
+        "evaluation",
+        "reasoning",
+        "ai_agents"
+      ],
+      "importance": 0.5,
+      "date": "2026-12-30T05:00:00.000Z"
     }
   ]
 }
