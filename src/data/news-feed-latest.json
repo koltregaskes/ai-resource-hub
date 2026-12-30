@@ -1,9 +1,26 @@
 {
   "site": "AI Resource Hub",
-  "generated": "2026-12-30T12:05:48.110Z",
+  "generated": "2026-12-30T13:51:37.002Z",
   "provenance": "shared-gatherer-catalogue",
   "article_count": 20,
   "articles": [
+    {
+      "title": "Nous pitches Hermes Agent as an AI assistant that keeps its notes",
+      "url": "https://www.digg.com/ai/fgmzk5bn",
+      "source": "Digg AI",
+      "summary": "The company advertises memory, messaging and scheduled tasks; its undated product page lists paid plans from $20 a month.",
+      "category": "industry-media",
+      "tags": [
+        "announcement",
+        "model_release",
+        "open_source",
+        "ai_agents",
+        "research_paper",
+        "industry_move"
+      ],
+      "importance": 0.5,
+      "date": "2026-12-30T12:06:32.529Z"
+    },
     {
       "title": "AI hardening cut attack success to 2–7% in a study. Don’t call it hack-proof",
       "url": "https://www.digg.com/ai/up7b8l7p",
@@ -37,23 +54,6 @@
       ],
       "importance": 0.5,
       "date": "2026-12-30T08:45:08.975Z"
-    },
-    {
-      "title": "Sakana AI CEO wants a ‘foundation model factory,’ not a one-off model",
-      "url": "https://www.digg.com/ai/bapvbc7h",
-      "source": "Digg AI",
-      "summary": "Sakana AI says its 2027 plans pair cheaper, continuous model development with manufacturing and cybersecurity expansion.",
-      "category": "industry-media",
-      "tags": [
-        "announcement",
-        "model_release",
-        "open_source",
-        "ai_agents",
-        "research_paper",
-        "industry_move"
-      ],
-      "importance": 0.5,
-      "date": "2026-12-30T06:56:24.812Z"
     },
     {
       "title": "Hassam Gani says small weight edits can tank LLM math scores while sparing trivia",
