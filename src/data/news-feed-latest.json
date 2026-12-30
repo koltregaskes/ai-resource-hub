@@ -1,9 +1,77 @@
 {
   "site": "AI Resource Hub",
-  "generated": "2026-12-30T08:32:52.215Z",
+  "generated": "2026-12-30T12:05:48.110Z",
   "provenance": "shared-gatherer-catalogue",
   "article_count": 20,
   "articles": [
+    {
+      "title": "AI hardening cut attack success to 2–7% in a study. Don’t call it hack-proof",
+      "url": "https://www.digg.com/ai/up7b8l7p",
+      "source": "Digg AI",
+      "summary": "Researchers report low-cost gains after four hardening rounds, but attackers still breached every open-source app they tested.",
+      "category": "industry-media",
+      "tags": [
+        "announcement",
+        "model_release",
+        "open_source",
+        "ai_agents",
+        "research_paper",
+        "industry_move"
+      ],
+      "importance": 0.5,
+      "date": "2026-12-30T10:05:24.452Z"
+    },
+    {
+      "title": "Qwen-Image-3.5 elbows into a tie for third in Arena’s Image Edit rankings",
+      "url": "https://www.digg.com/ai/4apwub34",
+      "source": "Digg AI",
+      "summary": "Arena reports a $0.01 median cost per edit for Alibaba’s model, plus a 118-point jump over Qwen-Image-2.1.",
+      "category": "industry-media",
+      "tags": [
+        "announcement",
+        "model_release",
+        "open_source",
+        "ai_agents",
+        "research_paper",
+        "industry_move"
+      ],
+      "importance": 0.5,
+      "date": "2026-12-30T08:45:08.975Z"
+    },
+    {
+      "title": "Sakana AI CEO wants a ‘foundation model factory,’ not a one-off model",
+      "url": "https://www.digg.com/ai/bapvbc7h",
+      "source": "Digg AI",
+      "summary": "Sakana AI says its 2027 plans pair cheaper, continuous model development with manufacturing and cybersecurity expansion.",
+      "category": "industry-media",
+      "tags": [
+        "announcement",
+        "model_release",
+        "open_source",
+        "ai_agents",
+        "research_paper",
+        "industry_move"
+      ],
+      "importance": 0.5,
+      "date": "2026-12-30T06:56:24.812Z"
+    },
+    {
+      "title": "Hassam Gani says small weight edits can tank LLM math scores while sparing trivia",
+      "url": "https://www.digg.com/ai/8iy1jmih",
+      "source": "Digg AI",
+      "summary": "Gani reports selectively disrupting factual recall or math in four open-weight models, without retraining them.",
+      "category": "industry-media",
+      "tags": [
+        "announcement",
+        "model_release",
+        "open_source",
+        "ai_agents",
+        "research_paper",
+        "industry_move"
+      ],
+      "importance": 0.5,
+      "date": "2026-12-30T05:45:34.914Z"
+    },
     {
       "title": "DuoRUA: Full-Duplex Human-Robot Interaction While Acting",
       "url": "https://arxiv.org/abs/2612.46803",
@@ -234,66 +302,6 @@
       "url": "https://arxiv.org/abs/2612.46990",
       "source": "arXiv cs.AI",
       "summary": "arXiv:2612.46990v1 Announce Type: new Abstract: Agents built on vision-language models (VLMs) can generate images by writing graphics code and interpret images produced by other agents. We analyse whether such agents can secretly communicate through images without a pre-agreed encoding scheme. Senders hid short natural phrases or random strings of matching length in SVG drawings, either choosing their own encoding scheme (free choice) or using an encoding type we specified; each sender also provided notes describing how it encoded the message. In separate sessions, we asked receivers to look for hidden messages and, if they found one, to recover it and explain which visual properties carried",
-      "category": "research-feed",
-      "tags": [
-        "research_paper",
-        "evaluation",
-        "reasoning",
-        "ai_agents"
-      ],
-      "importance": 0.5,
-      "date": "2026-12-30T05:00:00.000Z"
-    },
-    {
-      "title": "Towards Efficient Consistency Models via Variance-Reduced Distillation",
-      "url": "https://arxiv.org/abs/2612.47028",
-      "source": "arXiv cs.LG",
-      "summary": "arXiv:2612.47028v1 Announce Type: new Abstract: Diffusion models have demonstrated remarkable performance across a wide range of generative tasks; however, their high sampling cost remains a critical bottleneck. To address this, Consistency Distillation was proposed, offering a reduction in sampling cost by distilling a pretrained diffusion model. However, achieving generative quality comparable to diffusion models requires extensive training for distillation process, posing a substantial computational challenge. In this paper, we introduce Variance-Reduced Consistency Learning (vrCL), a novel distillation technique that enables stable and efficient training of consistency models without rel",
-      "category": "research-feed",
-      "tags": [
-        "research_paper",
-        "training",
-        "architecture",
-        "evaluation"
-      ],
-      "importance": 0.5,
-      "date": "2026-12-30T05:00:00.000Z"
-    },
-    {
-      "title": "DyBenchEval: A Comprehensive Evaluation Suite for Measuring LLM-as-Dynamic-Benchmarker",
-      "url": "https://arxiv.org/abs/2612.47046",
-      "source": "arXiv cs.AI",
-      "summary": "arXiv:2612.47046v1 Announce Type: cross Abstract: Dynamic benchmarking is an essential research direction in the evaluation of large language models (LLMs) to avoid data contamination. Although existing works have proposed LLM-based methods for dynamic benchmarking, a unified paradigm for performance comparison among different LLMs remains lacking, which hinders researchers from model selection for specific domains and tasks. To address this challenge, we propose a comprehensive evaluation suite called DyBenchEval, including a novel seed dataset across 4 domains and 7 tasks as well as multi-aspect evaluation metrics. A cross data filling method is utilized for high-quality data augmentation",
-      "category": "research-feed",
-      "tags": [
-        "research_paper",
-        "evaluation",
-        "reasoning",
-        "ai_agents"
-      ],
-      "importance": 0.5,
-      "date": "2026-12-30T05:00:00.000Z"
-    },
-    {
-      "title": "Discovering Efficient Formulas from Code World Models",
-      "url": "https://arxiv.org/abs/2612.47064",
-      "source": "arXiv cs.AI",
-      "summary": "arXiv:2612.47064v1 Announce Type: cross Abstract: Frontier coding agents increasingly build interactive three-dimensional worlds, games, and procedural videos as standalone single-file HTML programs in Three.js, WebGL2, and OpenGL Shading Language (GLSL). Without external asset files or precomputed lookup textures, these world modeling codes simulate classical, quantum, and relativistic physical laws directly at runtime. Yet when closed-form expressions are unknown or unstable in single-precision shaders, coding models fall back to coarse numerical loops such as Newton iteration, Riemann quadrature, and fixed-step trajectory integration. These runtime loops inflate arithmetic cost. They also",
-      "category": "research-feed",
-      "tags": [
-        "research_paper",
-        "evaluation",
-        "reasoning",
-        "ai_agents"
-      ],
-      "importance": 0.5,
-      "date": "2026-12-30T05:00:00.000Z"
-    },
-    {
-      "title": "Rethinking Evaluation Awareness in LLMs: What are we Measuring?",
-      "url": "https://arxiv.org/abs/2612.47083",
-      "source": "arXiv cs.AI",
-      "summary": "arXiv:2612.47083v1 Announce Type: cross Abstract: Large language models can often recognise when they are being evaluated and deceptively `hide' their capabilities, undermining human oversight. Recent work monitors and steers this evaluation awareness (EA) with standard interpretability tools. However, such tools are only useful if EA benchmarks capture a representation that is disentangled from input confounds such as prompt register, concentrated for easy control, shared across benchmarks to generalise to unfamiliar environments, and causally used by the model. We test this against register controls, which mimic the benchmarks' surface contrasts without evaluation vocabulary. Across two re",
       "category": "research-feed",
       "tags": [
         "research_paper",
