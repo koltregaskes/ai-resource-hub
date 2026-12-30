@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T10:10:46.375Z",
+  "generatedAt": "2026-12-30T11:05:15.115Z",
   "providers": [
     {
       "id": "fireworks",
@@ -12,7 +12,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-30T10:10:46.369Z",
+      "lastCheckedAt": "2026-12-30T11:05:15.109Z",
       "overallStatus": "major_outage",
       "overallLabel": "Partial outage",
       "summary": "Official provider status page reports: Partial outage.",
@@ -20,7 +20,18 @@
       "components": [],
       "activeIncidents": [
         {
-          "id": "fireworks-feed-0-2026-12-30T09:52:00.000Z",
+          "id": "fireworks-feed-0-2026-12-30T10:45:14.000Z",
+          "title": "Service Degradation for Kimi K3",
+          "status": "reported",
+          "impact": "unknown",
+          "startedAt": "2026-12-30T10:45:14.000Z",
+          "updatedAt": "2026-12-30T10:45:14.000Z",
+          "resolvedAt": null,
+          "url": "https://status.fireworks.ai//incidents/01MB38B85YBK3D6DCPMX9GA50A",
+          "summary": "Status: Resolved We've resolved the incident and the affected service is now operational."
+        },
+        {
+          "id": "fireworks-feed-1-2026-12-30T09:52:00.000Z",
           "title": "Service Degradation for GLM 5.3 Flash",
           "status": "reported",
           "impact": "unknown",
@@ -28,23 +39,23 @@
           "updatedAt": "2026-12-30T09:52:00.000Z",
           "resolvedAt": null,
           "url": "https://status.fireworks.ai//incidents/01MB35K3G3DYKC3CQSF3SPAJDK",
-          "summary": "Status: Resolved We've resolved the incident and the affected service is now operational."
-        },
-        {
-          "id": "fireworks-feed-1-2026-12-30T05:41:35.000Z",
-          "title": "Service Degradation for Deepseek V4.1 Flash",
-          "status": "reported",
-          "impact": "unknown",
-          "startedAt": "2026-12-30T05:41:35.000Z",
-          "updatedAt": "2026-12-30T05:41:35.000Z",
-          "resolvedAt": null,
-          "url": "https://status.fireworks.ai//incidents/01MB2G175F9TGRE672H0GWBBCH",
           "summary": "Status: Resolved We've resolved the incident and the affected service is now operational."
         }
       ],
       "recentIncidents": [
         {
-          "id": "fireworks-feed-0-2026-12-30T09:52:00.000Z",
+          "id": "fireworks-feed-0-2026-12-30T10:45:14.000Z",
+          "title": "Service Degradation for Kimi K3",
+          "status": "reported",
+          "impact": "unknown",
+          "startedAt": "2026-12-30T10:45:14.000Z",
+          "updatedAt": "2026-12-30T10:45:14.000Z",
+          "resolvedAt": null,
+          "url": "https://status.fireworks.ai//incidents/01MB38B85YBK3D6DCPMX9GA50A",
+          "summary": "Status: Resolved We've resolved the incident and the affected service is now operational."
+        },
+        {
+          "id": "fireworks-feed-1-2026-12-30T09:52:00.000Z",
           "title": "Service Degradation for GLM 5.3 Flash",
           "status": "reported",
           "impact": "unknown",
@@ -55,7 +66,7 @@
           "summary": "Status: Resolved We've resolved the incident and the affected service is now operational."
         },
         {
-          "id": "fireworks-feed-1-2026-12-30T05:41:35.000Z",
+          "id": "fireworks-feed-2-2026-12-30T05:41:35.000Z",
           "title": "Service Degradation for Deepseek V4.1 Flash",
           "status": "reported",
           "impact": "unknown",
@@ -66,7 +77,7 @@
           "summary": "Status: Resolved We've resolved the incident and the affected service is now operational."
         },
         {
-          "id": "fireworks-feed-2-2026-12-30T04:38:59.000Z",
+          "id": "fireworks-feed-3-2026-12-30T04:38:59.000Z",
           "title": "Service Degradation for Qwen4 Max",
           "status": "reported",
           "impact": "unknown",
@@ -74,17 +85,6 @@
           "updatedAt": "2026-12-30T04:38:59.000Z",
           "resolvedAt": null,
           "url": "https://status.fireworks.ai//incidents/01MB2KSWBWK6HHM1F19BYTRD7P",
-          "summary": "Status: Resolved We've resolved the incident and the affected service is now operational."
-        },
-        {
-          "id": "fireworks-feed-3-2026-12-29T02:09:19.000Z",
-          "title": "Service Degradation for GLM-5.4",
-          "status": "reported",
-          "impact": "unknown",
-          "startedAt": "2026-12-29T02:09:19.000Z",
-          "updatedAt": "2026-12-29T02:09:19.000Z",
-          "resolvedAt": null,
-          "url": "https://status.fireworks.ai//incidents/01MAZN8ZSK3RFMF3S07SQQP738",
           "summary": "Status: Resolved We've resolved the incident and the affected service is now operational."
         }
       ]
@@ -100,7 +100,7 @@
       "sourceLabel": "Official status API",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-30T10:10:45.328Z",
+      "lastCheckedAt": "2026-12-30T11:05:13.256Z",
       "overallStatus": "operational",
       "overallLabel": "All Systems Operational",
       "summary": "No active incidents across 10 tracked components.",
@@ -190,7 +190,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-30T10:10:46.040Z",
+      "lastCheckedAt": "2026-12-30T11:05:14.172Z",
       "overallStatus": "operational",
       "overallLabel": "All systems operational",
       "summary": "Official provider status page reports all systems operational.",
@@ -210,7 +210,7 @@
       "sourceLabel": "Official incident feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-30T10:10:45.574Z",
+      "lastCheckedAt": "2026-12-30T11:05:13.544Z",
       "overallStatus": "operational",
       "overallLabel": "No active Gemini or Vertex AI incidents",
       "summary": "Filtered from the official Google Cloud public incident feed.",
@@ -253,7 +253,7 @@
       "sourceLabel": "Official status API",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-30T10:10:45.347Z",
+      "lastCheckedAt": "2026-12-30T11:05:13.244Z",
       "overallStatus": "operational",
       "overallLabel": "All Systems Operational",
       "summary": "No active incidents across 36 tracked components.",
@@ -339,7 +339,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-30T10:10:46.144Z",
+      "lastCheckedAt": "2026-12-30T11:05:14.129Z",
       "overallStatus": "operational",
       "overallLabel": "All systems operational",
       "summary": "Official provider status page reports all systems operational.",
