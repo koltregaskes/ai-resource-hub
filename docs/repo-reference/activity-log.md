@@ -1,12 +1,12 @@
 # Recent Activity Snapshot
 
-Generated: 31 Dec 2026, 01:59 UTC
+Generated: 31 Dec 2026, 03:00 UTC
 
 This is the repo-readable mirror of the latest visible site and data activity.
 
 | Date | Category | Title | Detail | Route / source |
 | --- | --- | --- | --- | --- |
-| 31 Dec 2026, 01:59 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
+| 31 Dec 2026, 02:59 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
 | 31 Dec 2026, 00:00 UTC | jobs | Jobs market snapshot refreshed | 1,102 open roles across 10 tracked companies. | `/jobs/` |
 | 30 Dec 2026, 15:27 UTC | digest | How to get the AI pop-ups in your Google Docs to go away | TechCrunch AI featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/30/how-to-turn-off-ai-in-your-google-docs/) |
 | 30 Dec 2026, 15:27 UTC | digest | Published the 2026-12-30 daily digest | 6 stories captured from 2 sources. | `/news/` |
