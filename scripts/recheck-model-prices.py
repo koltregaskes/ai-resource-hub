@@ -77,6 +77,8 @@ def recheck(snapshot, rules, previous, now, sources, emit=print):
         emit(f'{provider}: {result["confirmed"]} confirmed, {result["changed"]} changed, '
              f'{result["failed"]} failed, {result["skipped"]} skipped')
 
+    if counts['confirmed'] or counts['changed']:
+        snapshot['generated_at'] = stamp
     pending = [row for row in snapshot['rows'] if review_key in row]
     return {
         'lastRunAt': stamp,
@@ -130,7 +132,7 @@ def main():
     now = datetime.now(timezone.utc)
 
     def validate(phase):
-        errors, _, _ = checker.check(snapshot, rules, now.date())
+        errors, _, _ = checker.check(snapshot, rules, now)
         if errors:
             parser.exit(1, f'Invalid price list {phase} re-check:\n' + '\n'.join(errors) + '\n')
 

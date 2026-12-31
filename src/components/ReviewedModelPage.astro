@@ -80,10 +80,10 @@ function display(key: string, value: FieldEvidence['value']) {
         {specs.map(([key, field]) => <div class="py-2 sm:grid sm:grid-cols-[minmax(10rem,1fr)_2fr]" data-model-field={key} data-verification={field.verification}>
           <dt class="font-medium">{labels[key] ?? key}</dt>
           <dd class="break-words">
-            {display(key, field.value)}
-            {key === 'apiId' && review.snapshotStatus && <span class="block text-sm">Snapshot guarantee: {review.snapshotStatus}</span>}
-            {field.reason && <span class="block text-sm">{field.reason}</span>}
-            {!matchesSource(field, specSource) && <span class="block text-sm"><a href={field.sourceUrl}>Vendor page</a> (checked <time datetime={field.checkedAt}>{field.checkedAt}</time>)</span>}
+            <span data-model-value>{display(key, field.value)}</span>
+            {key === 'apiId' && review.snapshotStatus && <span class="block text-sm" data-model-snapshot-status>Snapshot guarantee: {review.snapshotStatus}</span>}
+            {field.reason && <span class="block text-sm" data-model-reason>{field.reason}</span>}
+            {!matchesSource(field, specSource) && <span class="block text-sm" data-model-inline-source><a href={field.sourceUrl}>Vendor page</a> (checked <time datetime={field.checkedAt}>{field.checkedAt}</time>)</span>}
           </dd>
         </div>)}
       </dl>
@@ -99,9 +99,9 @@ function display(key: string, value: FieldEvidence['value']) {
           {pricing.filter(([key]) => rateKeys.has(key)).map(([key, field]) => <tr data-model-field={key} data-verification={field.verification}>
             <th scope="row" class="py-2 pr-3 font-medium">{labels[key] ?? key}</th>
             <td class="py-2">
-              {display(key, field.value)}
-              {field.reason && <span class="block text-sm">{field.reason}</span>}
-              {!matchesSource(field, priceSource) && <span class="block text-sm"><a href={field.sourceUrl}>Vendor page</a> (checked <time datetime={field.checkedAt}>{field.checkedAt}</time>)</span>}
+              <span data-model-value>{display(key, field.value)}</span>
+              {field.reason && <span class="block text-sm" data-model-reason>{field.reason}</span>}
+              {!matchesSource(field, priceSource) && <span class="block text-sm" data-model-inline-source><a href={field.sourceUrl}>Vendor page</a> (checked <time datetime={field.checkedAt}>{field.checkedAt}</time>)</span>}
             </td>
           </tr>)}
         </tbody>
@@ -110,9 +110,9 @@ function display(key: string, value: FieldEvidence['value']) {
         {pricing.filter(([key]) => !rateKeys.has(key)).map(([key, field]) => <div data-model-field={key} data-verification={field.verification}>
           <dt class="inline font-medium">{labels[key] ?? key}</dt>{' '}
           <dd class="inline">
-            {display(key, field.value)}
-            {field.reason && <span class="block text-sm">{field.reason}</span>}
-            {!matchesSource(field, priceSource) && <span class="block text-sm"><a href={field.sourceUrl}>Vendor page</a> (checked <time datetime={field.checkedAt}>{field.checkedAt}</time>)</span>}
+            <span data-model-value>{display(key, field.value)}</span>
+            {field.reason && <span class="block text-sm" data-model-reason>{field.reason}</span>}
+            {!matchesSource(field, priceSource) && <span class="block text-sm" data-model-inline-source><a href={field.sourceUrl}>Vendor page</a> (checked <time datetime={field.checkedAt}>{field.checkedAt}</time>)</span>}
           </dd>
         </div>)}
       </dl>
