@@ -1,54 +1,14 @@
 ---
 import '../../styles/landing.css';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { guideExplainers, guides } from '../../data/guides';
+import { blogPosts } from '../../data/blog-posts';
 
 const rawBase = import.meta.env.BASE_URL;
 const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
 
-const guides = [
-  {
-    slug: 'prompting-basics',
-    title: 'Prompting Basics: How to Talk to AI',
-    description: 'Learn the fundamentals of writing effective prompts. No technical background needed — just clear thinking and these simple techniques.',
-    category: 'Beginner',
-    readTime: '8 min read',
-  },
-  {
-    slug: 'choosing-an-ai-model',
-    title: 'How to Choose the Right AI Model',
-    description: 'ChatGPT, Claude, Gemini, Copilot — which one is right for you? A practical guide to picking the best AI for your needs and budget.',
-    category: 'Beginner',
-    readTime: '10 min read',
-  },
-  {
-    slug: 'advanced-prompting',
-    title: 'Advanced Prompting Techniques',
-    description: 'Chain-of-thought, few-shot learning, role prompting, and more. Level up your AI interactions with these proven techniques.',
-    category: 'Intermediate',
-    readTime: '12 min read',
-  },
-  {
-    slug: 'ai-for-writing',
-    title: 'Using AI for Writing & Content Creation',
-    description: 'From blog posts to emails to creative fiction — how to use AI as a writing partner without losing your voice.',
-    category: 'Practical',
-    readTime: '10 min read',
-  },
-  {
-    slug: 'ai-for-research',
-    title: 'Using AI for Research & Analysis',
-    description: 'How to use AI to research topics, summarise documents, analyse data, and fact-check — plus pitfalls to avoid.',
-    category: 'Practical',
-    readTime: '10 min read',
-  },
-  {
-    slug: 'understanding-ai-pricing',
-    title: 'Understanding AI Pricing: Tokens, Tiers & Value',
-    description: 'What are tokens? Why does AI cost money? Free vs paid tiers explained. How to estimate your costs and find the best value.',
-    category: 'Beginner',
-    readTime: '7 min read',
-  },
-];
+const explainers = guideExplainers.map((entry) => ({ ...entry, post: blogPosts.find((post) => post.slug === entry.slug)! }));
+const postDate = new Intl.DateTimeFormat('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' });
 
 const categoryColours: Record<string, string> = {
   Beginner: 'bg-green-500/10 text-(--color-text-primary)',
@@ -59,7 +19,7 @@ const categoryColours: Record<string, string> = {
 ---
 
 <BaseLayout
-  title="AI Guides & Tutorials — The AI Resource Hub"
+  title="AI Guides & Tutorials - The AI Resource Hub"
   description="Learn to use AI effectively. Beginner-friendly guides on prompting, choosing models, writing with AI, and understanding pricing."
 >
   <section class="airh-landing max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -72,7 +32,7 @@ const categoryColours: Record<string, string> = {
     <header class="airh-landing-head">
       <div>
         <h1>AI Guides &amp; Tutorials</h1>
-        <p>Get started with prompting, choosing a model and understanding what it costs to use.</p>
+        <p>Choose a model, write better prompts and work out what it will cost.</p>
       </div>
     </header>
 
@@ -99,5 +59,18 @@ const categoryColours: Record<string, string> = {
         </a>
       ))}
     </div>
+
+    <section class="mt-10" aria-labelledby="explainers-title">
+      <h2 id="explainers-title" class="font-display text-2xl font-semibold text-(--color-text-primary)">New to the terms?</h2>
+      <p class="mt-1 text-sm text-(--color-text-secondary)">These blog explainers cover the basics. Some name older models, so check the date.</p>
+      <ul class="mt-4 grid sm:grid-cols-2 lg:grid-cols-3 gap-x-(--airh-panel-gap)">
+        {explainers.map(({ question, post }) => (
+          <li class="border-t border-(--color-border) py-3">
+            <a class="inline-flex min-h-6 items-center font-semibold text-(--color-accent) hover:underline" href={`${base}blog/${post.slug}/`}>{question}</a>
+            <span class="block text-xs text-(--color-text-secondary)">{postDate.format(new Date(post.date))} &middot; {post.readTime} read</span>
+          </li>
+        ))}
+      </ul>
+    </section>
   </section>
 </BaseLayout>

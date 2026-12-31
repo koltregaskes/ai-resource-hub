@@ -1,0 +1,64 @@
+---
+import GuideArticle from '../../components/GuideArticle.astro';
+import GuidePrices from '../../components/GuidePrices.astro';
+const rawBase = import.meta.env.BASE_URL;
+const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
+const sources = [
+  { label: 'Hugging Face Diffusers: video generation', url: 'https://github.com/huggingface/diffusers/blob/main/docs/source/en/using-diffusers/text-img2vid.md' },
+  { label: 'Lightricks: LTX-Video README (older versions, clip length, 8 GB version)', url: 'https://github.com/Lightricks/LTX-Video/blob/main/README.md' },
+  { label: 'Lightricks: LTX-2.5 README (prompts, memory settings, licences)', url: 'https://github.com/Lightricks/LTX-2/blob/main/README.md' },
+  { label: 'Wan 2.2: README (sizes and memory)', url: 'https://github.com/Wan-Video/Wan2.2/blob/main/README.md' },
+  { label: 'xAI: Grok Imagine Video 1.5 prices by resolution', url: 'https://docs.grok.com/developers/models/grok-imagine-video-1.5' },
+  { label: 'HunyuanVideo: README (memory)', url: 'https://github.com/Tencent-Hunyuan/HunyuanVideo/blob/main/README.md' },
+];
+---
+<GuideArticle
+  slug="video-models"
+  intro="AI video works best as a set of short clips you edit together. Plan each shot, start from a still picture, and pay for the clips you can use rather than the ones you make."
+  checked="2026-12-29"
+  sources={sources}
+>
+  <p class="note"><strong>Short answer:</strong> use an online service for your first project. Pick one that can start from your own still picture. Run one yourself only if you have a strong graphics card and don’t mind setting it up.</p>
+
+  <h2>Why clips are short</h2>
+  <p>A video model has to keep faces, objects and movement consistent from one frame to the next. Hugging Face’s documentation calls this a big challenge for long, high-resolution video. So plan short shots, and cut between them the way a film does.</p>
+  <p>Check the length limit of the exact version you’ll use, because it varies a lot. In July 2025 Lightricks quoted up to 60 seconds for one version of its LTX model. In October it announced LTX-2, with clips of up to 10 seconds with sound. LTX-2.5 replaced both in August 2026.</p>
+
+  <h2>What to test before you pay</h2>
+  <ol>
+    <li><strong>Start from a still.</strong> Give it a picture you’ve already approved. This fixes the look before you spend money on movement.</li>
+    <li><strong>One clear action.</strong> Someone picks up a cup and drinks. Watch the hand, the cup and the face.</li>
+    <li><strong>Camera moves.</strong> Ask for a slow pan, then for a fixed camera. See whether it does as it’s told.</li>
+    <li><strong>Sound.</strong> Some models, including LTX-2.5, make sound with the picture. If yours doesn’t, allow time to add it.</li>
+    <li><strong>The same shot three times.</strong> You’ll learn how many tries a usable clip takes.</li>
+  </ol>
+
+  <h2>How to write a shot</h2>
+  <p>Lightricks’ advice for its own model is a good starting point for others. Write one paragraph of up to 200 words. Start with the action. Then describe the movement, the people or objects, the background, the camera and the light, in the order things happen. Be literal: say what the camera would see, not what the scene means.</p>
+  <p>For example: “A woman in a yellow raincoat opens a garden gate and walks through. She turns to close it. Wet grass, a brick wall behind. The camera stays still at waist height. Grey morning light.”</p>
+
+  <h2>What it costs</h2>
+  <GuidePrices
+    ids={['xai:grok-imagine-video-1.5', 'google:veo-gemini-api']}
+    caption="From our checked price list. Services with no confirmed price are left out. An old date means the price may have changed."
+    notes={{ 'xai:grok-imagine-video-1.5': 'The lowest rate, for 480p. It’s $0.14 at 720p and $0.25 at 1080p. Each picture you send in costs $0.01, and video you send in costs extra too.' }}
+  />
+  <p>Work out the cost of a finished second, at the resolution you need. At $0.08 a second, keeping one clip in four costs $0.32 for each second you use. At $0.25 a second, the same success rate costs $1, so a one-minute film costs $60 rather than $19.20. If you trim clips, divide the whole bill by the seconds that end up in your film. The <a href={`${base}model-prices/`}>full price list</a> shows other services, including those that sell credits.</p>
+
+  <h2>Can you run one yourself?</h2>
+  <p>Yes, but it takes a powerful graphics card. Check how much of the card’s own memory each version needs:</p>
+  <ul>
+    <li>Wan 2.2’s small 5B model makes 720p video. Its makers’ example command runs on a card with at least 24 GB, such as an RTX 4090. Other setups may differ.</li>
+    <li>Wan 2.2’s larger models need at least 80 GB with the standard single-card command.</li>
+    <li>The original HunyuanVideo model needs at least 60 GB for a 720p clip of 129 frames. Its makers recommend 80 GB.</li>
+  </ul>
+  <p>There are lighter options, but they can be out of date. A community version of the old LTX-Video model makes small 720 by 480 clips on an 8 GB card. Lightricks now recommends LTX-2.5 for all new projects. Its page has settings that use less memory, but it doesn’t name a minimum card, so find that out before you buy one. If that isn’t for you, use an online service. Check the licence too. The LTX code is open source, but the models have their own licences with their own terms.</p>
+
+  <h2>Before you publish</h2>
+  <ul>
+    <li>Watch each clip once at half speed, looking only at hands and faces.</li>
+    <li>Get permission before you show or imitate a real person.</li>
+    <li>Leave any built-in label or watermark in place, and tell viewers the video is AI-made.</li>
+  </ul>
+  <p>For the stills, see <a href={`${base}guides/image-models/`}>How to Choose an AI Image Model</a>.</p>
+</GuideArticle>

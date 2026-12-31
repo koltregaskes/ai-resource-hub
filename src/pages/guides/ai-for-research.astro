@@ -45,23 +45,23 @@ const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
       </section>
 
       <section>
-        <h2 class="text-2xl font-bold text-(--color-text-primary) mb-4">Best Tools for Research</h2>
+        <h2 class="text-2xl font-bold text-(--color-text-primary) mb-4">Tools to Try for Research</h2>
         <div class="space-y-3">
           <div class="p-4 rounded-xl bg-(--color-bg-card) border border-(--color-border)">
             <h3 class="font-semibold text-(--color-text-primary) mb-1">Perplexity AI</h3>
-            <p class="text-sm text-(--color-text-secondary)">Purpose-built for research. Always cites sources. Best for fact-checking and quick research.</p>
+            <p class="text-sm text-(--color-text-secondary)">A search tool that links to its sources. Good for a quick first look. Open the links before you rely on an answer.</p>
           </div>
           <div class="p-4 rounded-xl bg-(--color-bg-card) border border-(--color-border)">
             <h3 class="font-semibold text-(--color-text-primary) mb-1">Gemini Deep Research</h3>
-            <p class="text-sm text-(--color-text-secondary)">Browses hundreds of websites and produces multi-page reports with citations. Best for comprehensive research.</p>
+            <p class="text-sm text-(--color-text-secondary)">Searches the web and writes a longer report with sources. Use it to map a subject, then read the key sources yourself.</p>
           </div>
           <div class="p-4 rounded-xl bg-(--color-bg-card) border border-(--color-border)">
-            <h3 class="font-semibold text-(--color-text-primary) mb-1">Claude (Long Context)</h3>
-            <p class="text-sm text-(--color-text-secondary)">Excellent at analysing long documents — upload a PDF and ask detailed questions. Best for document analysis.</p>
+            <h3 class="font-semibold text-(--color-text-primary) mb-1">Claude</h3>
+            <p class="text-sm text-(--color-text-secondary)">Upload a document and ask questions about it. Ask for the page or quote behind each answer.</p>
           </div>
           <div class="p-4 rounded-xl bg-(--color-bg-card) border border-(--color-border)">
-            <h3 class="font-semibold text-(--color-text-primary) mb-1">ChatGPT with Browse</h3>
-            <p class="text-sm text-(--color-text-secondary)">Can search the web in real-time. Good for general research with current information.</p>
+            <h3 class="font-semibold text-(--color-text-primary) mb-1">ChatGPT with search</h3>
+            <p class="text-sm text-(--color-text-secondary)">Can search the web for recent information. Check that it searched, and didn't answer from memory.</p>
           </div>
         </div>
       </section>
@@ -72,6 +72,7 @@ const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
         <h3 class="text-lg font-semibold text-(--color-text-primary) mb-3">Summarising a Long Document</h3>
         <div class="p-4 rounded-lg bg-(--color-bg-card) border border-(--color-border) mb-4">
           <ol class="text-sm text-(--color-text-secondary) space-y-2 list-decimal list-inside">
+            <li>Check you're allowed to share the document, and take out private or identifying details</li>
             <li>Upload the document (PDF, paste text, or share a link)</li>
             <li>Ask for a high-level summary first: "Summarise the key points of this document in 5 bullet points"</li>
             <li>Then drill into specific sections: "What does section 3 say about [topic]?"</li>
@@ -94,9 +95,13 @@ const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
         <div class="p-4 rounded-lg bg-(--color-bg-card) border border-(--color-border) mb-4">
           <p class="text-sm text-(--color-text-secondary) italic">
             "I run a [type of business] in [location]. My main competitors are [list them].
-            Analyse their strengths and weaknesses compared to us. Present as a comparison table
-            with columns for: Company, Strengths, Weaknesses, Pricing, and Unique Selling Point.
-            Use information you know about these companies — and clearly flag anything you're not sure about."
+            Search their own websites and current price pages. Compare them with us in a table with columns for:
+            Company, Strengths, Weaknesses, Pricing, What Makes Them Different, Source Link, and Date Checked.
+            Mark which points are facts from a source and which are your own view. Write 'not verified' where you
+            can't find a source. Don't fill gaps from memory."
+          </p>
+          <p class="text-sm text-(--color-text-secondary) mt-3">
+            Use a tool that can search the web for this one, then open the links and check the prices yourself.
           </p>
         </div>
       </section>

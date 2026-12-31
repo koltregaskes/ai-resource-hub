@@ -1,0 +1,58 @@
+---
+import GuideArticle from '../../components/GuideArticle.astro';
+import exported from '../../../public/data/models-latest.json';
+import priceList from '../../../data/model-prices.json';
+import { SPEED_PROBE_MAX_AGE_MS } from '../../data/speed-provenance';
+const rawBase = import.meta.env.BASE_URL;
+const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
+
+// Counted from the same files the tables use, so this page can't drift from them.
+const policy = exported.benchmark_policy;
+const withoutQuality = exported.models.filter((model) => model.quality_score === null).length;
+const day = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/London' });
+const sources = [
+  { label: 'Our model export (the data behind the tables)', url: 'https://theairesourcehub.com/data/models-latest.json' },
+  { label: 'Our methodology', url: 'https://theairesourcehub.com/methodology/' },
+  { label: 'Our official price list', url: 'https://theairesourcehub.com/model-prices/' },
+  { label: 'Our speed readings', url: 'https://theairesourcehub.com/speed/' },
+  { label: 'Open Source Initiative: what counts as open source AI', url: 'https://opensource.org/ai/open-source-ai-definition' },
+];
+---
+<GuideArticle
+  slug="reading-hub-tables"
+  intro="A number in a table is only useful if you know how old it is and where it came from. Here’s how to tell, and what to do when you can’t."
+  checked="2026-12-29"
+  sources={sources}
+>
+  <p class="note"><strong>Short answer:</strong> look for the date, then the source, then the number. Before you spend money, check the price on the seller’s own page. A blank means we don’t know, not that the model is bad.</p>
+
+  <h2>Two dates that aren’t the same</h2>
+  <p>We rebuild the site many times a day. A page built this morning can still hold a price that was checked weeks ago. So ignore “updated today” and look for the date beside the number: “checked” for a price, or “run” or “measured” for a test score.</p>
+  <p>For prices, start with the <a href={`${base}model-prices/`}>official price list</a>. Every row has a source and a check date, and a price checked more than {priceList.stale_after_days} days ago counts as old. If a price elsewhere on the site has no date, treat it as a rough guide.</p>
+
+  <h2>What the columns mean</h2>
+  <ul>
+    <li><strong>Input and output price.</strong> US dollars for a million tokens. Input is what you send and output is what the model writes. Output often costs several times more, so compare both. Discounts for reused text or overnight jobs may not be shown.</li>
+    <li><strong>Context.</strong> The most text a model can take in at once. A bigger number isn’t always better. See <a href={`${base}blog/context-windows-explained/`}>context windows explained</a>.</li>
+    <li><strong>Speed.</strong> How fast the words arrive. The readings come from an outside project called llm-bench, which times each model through a service called OpenRouter. We only show a reading for {SPEED_PROBE_MAX_AGE_MS / 3_600_000} hours, and each comes from one very short request, so don’t choose on speed alone.</li>
+    <li><strong>Quality and value.</strong> In the export built on {day.format(new Date(exported.generated))}, {withoutQuality === exported.model_count ? `none of our ${exported.model_count} models has a` : `${withoutQuality} of our ${exported.model_count} models have no`} quality score. We withhold a score when we can’t trace it to reviewed evidence.</li>
+    <li><strong>Open source.</strong> Our tables use this label for models you can download, which many people call “open weights”. That’s looser than the Open Source Initiative’s definition, which says you must also be free to use, study, change and share the system for any purpose. So our label doesn’t mean you may use a model for business. Read its licence.</li>
+    <li><strong>Status.</strong> “Active” is a model we list as current. “Tracking” is one we list but haven’t confirmed as current. “Preview” is an early version from its maker that may change.</li>
+  </ul>
+  <p>Picture, video and voice tables use other units, such as dollars per image, per second or per million characters. Don’t compare a number in one table with a number in another.</p>
+
+  <h2>Why some test scores are missing</h2>
+  <p>We hold {policy.raw_score_count.toLocaleString('en-GB')} benchmark scores and rank {policy.rankable_score_count.toLocaleString('en-GB')} of them. The other {policy.quarantined_score_count.toLocaleString('en-GB')} are held back because we can’t match them to an exact, reviewed result from a named source. A gap is more honest than a number nobody can check.</p>
+  <p>When you do see a score, click it. You should land on the source. Then ask three things: what did the test measure, when was it run, and is that anything like your job?</p>
+
+  <h2>A worked example</h2>
+  <p>Say you’re choosing between two models for customer emails.</p>
+  <ol>
+    <li>Find both on the <a href={`${base}model-prices/`}>price list</a> and note the check dates.</li>
+    <li>Open each source link and confirm the price still stands.</li>
+    <li>Look for a test close to the job. If there isn’t one, a high maths score won’t help you.</li>
+    <li>Try both on ten real emails with the private details removed.</li>
+    <li>Pick the one whose replies you’d send with the least editing. If they tie, take the cheaper one.</li>
+  </ol>
+  <p>Found a mistake? <a href="https://github.com/koltregaskes/ai-resource-hub/issues" rel="noopener">Tell us</a>, and include the page and a link to the correct source.</p>
+</GuideArticle>

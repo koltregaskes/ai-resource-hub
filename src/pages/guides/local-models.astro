@@ -1,0 +1,58 @@
+---
+import GuideArticle from '../../components/GuideArticle.astro';
+const rawBase = import.meta.env.BASE_URL;
+const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
+const sources = [
+  { label: 'Ollama: frequently asked questions', url: 'https://github.com/ollama/ollama/blob/main/docs/faq.mdx' },
+  { label: 'Ollama: context length', url: 'https://github.com/ollama/ollama/blob/main/docs/context-length.mdx' },
+  { label: 'Ollama: README (installing and first run)', url: 'https://github.com/ollama/ollama/blob/main/README.md' },
+  { label: 'LM Studio: system requirements', url: 'https://github.com/lmstudio-ai/docs/blob/main/0_app/0_root/system-requirements.md' },
+  { label: 'llama.cpp: README', url: 'https://github.com/ggml-org/llama.cpp/blob/master/README.md' },
+  { label: 'llama.cpp: quantize tool (file sizes and memory)', url: 'https://github.com/ggml-org/llama.cpp/blob/master/tools/quantize/README.md' },
+  { label: 'Hugging Face: GGUF files', url: 'https://github.com/huggingface/hub-docs/blob/main/docs/hub/gguf.md' },
+];
+---
+<GuideArticle
+  slug="local-models"
+  intro="A local model runs on your own computer instead of a company’s servers. It’s worth trying if privacy, working offline or avoiding per-use charges matters to you."
+  checked="2026-12-29"
+  sources={sources}
+>
+  <p class="note"><strong>Short answer:</strong> start with Ollama or LM Studio and one small model. Aim for a computer with at least 16 GB of memory. If you need the strongest answers and privacy isn’t a concern, use a hosted model instead.</p>
+
+  <h2>Which app to pick</h2>
+  <ul>
+    <li><strong><a href="https://ollama.com/download" rel="noopener">Ollama</a></strong> if you’re happy to type one command. It runs on Mac, Windows and Linux. After installing it, open Terminal (PowerShell on Windows), type <code>ollama run gemma4</code> and press Enter. That starts a chat with the Gemma 4 model.</li>
+    <li><strong><a href="https://lmstudio.ai/download" rel="noopener">LM Studio</a></strong> if you want an app that spells out what your computer needs. It also covers Mac, Windows and Linux. On a Mac you need macOS 14 or newer and an Apple chip (M1 or later), so Intel Macs won’t work. On most Windows PCs, the processor must support something called AVX2, so check that first if yours is old.</li>
+    <li><strong><a href="https://github.com/ggml-org/llama.cpp" rel="noopener">llama.cpp</a></strong> if you want more control. It comes with a chat app and a server that other software can talk to.</li>
+  </ul>
+  <p>Many local models are shared as GGUF files, a format created by the developer of llama.cpp. If an app says it supports GGUF, it can use that wide choice of models.</p>
+
+  <h2>Will it run on your computer?</h2>
+  <p>Check memory first. LM Studio recommends 16 GB or more. It says 8 GB Macs may still work if you stick to smaller models and shorter chats. On Windows it also suggests a graphics card with at least 4 GB of its own memory.</p>
+  <p>Most people run a compressed copy of a model, which is called quantising. It saves a lot of space. These are llama.cpp’s own figures for one model family, Llama 3.1, at a common setting called Q4_K_M. Other settings give bigger or smaller files:</p>
+  <ul>
+    <li>The 8-billion size drops from 32.1 GB to 4.9 GB.</li>
+    <li>The 70-billion size drops from 280.9 GB to 43.1 GB.</li>
+  </ul>
+  <p>llama.cpp says you need about as much memory as the file takes on disk. So compare the download size with your <em>free</em> memory, not the total, and leave room to spare. Longer chats need more memory on top.</p>
+  <p>To see what’s happening, load a model and run <code>ollama ps</code>. “100% GPU” means it fits on your graphics card. A split between CPU and GPU means it doesn’t. Ollama advises avoiding that split for the best performance, so try a smaller model.</p>
+
+  <h2>Is it really private?</h2>
+  <p>It can be, but check the settings. Ollama says it doesn’t see your prompts when a model runs on your computer. It also offers cloud models, and those do process your prompts on its servers. To rule that out, turn the cloud features off: <a href="https://github.com/ollama/ollama/blob/main/docs/faq.mdx" rel="noopener">Ollama’s FAQ</a> shows how to set <code>disable_ollama_cloud</code> to <code>true</code>. Restart Ollama afterwards, or the change won’t take effect. You lose its web search as well.</p>
+
+  <h2>Two limits to expect</h2>
+  <ul>
+    <li><strong>Short memory by default.</strong> On a graphics card with less than about 24 GB, Ollama starts with room for about 4,000 tokens, roughly 3,000 words. That’s its starting setting, not the most the model can handle. Long documents may not fit until you raise it, and raising it uses more memory. Our explainer covers <a href={`${base}blog/context-windows-explained/`}>context windows</a>.</li>
+    <li><strong>Licences differ.</strong> A model you can download isn’t always free for business use. Read the licence on its download page before you use it at work.</li>
+  </ul>
+
+  <h2>Try it in four steps</h2>
+  <ol>
+    <li>Note how much memory is free with your usual apps open.</li>
+    <li>Install one app and download one model whose file is well below that figure.</li>
+    <li>Give it a real job with no private details, such as summarising a page you know well.</li>
+    <li>Check every claim against the page. If it’s good enough and quick enough, keep it. If not, try one size up or go back to a hosted model.</li>
+  </ol>
+  <p>We haven’t timed these apps ourselves. To see which models can be downloaded, use our <a href={`${base}open-source/`}>open-weights table</a>.</p>
+</GuideArticle>

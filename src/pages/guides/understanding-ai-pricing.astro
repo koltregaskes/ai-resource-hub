@@ -1,8 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getLLMModels } from '../../data/llm-models';
+import { getModelPrices } from '../../data/model-prices';
 
-const models = getLLMModels();
 const rawBase = import.meta.env.BASE_URL;
 const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
 
@@ -13,21 +12,44 @@ function formatPrice(price: number): string {
   return `$${price.toFixed(2)}`;
 }
 
-// Get a range of prices for examples
-const priceRange = models
-  .filter(m => m.inputPrice > 0)
-  .sort((a, b) => {
-    const aCost = (a.inputPrice + 3 * a.outputPrice) / 4;
-    const bCost = (b.inputPrice + 3 * b.outputPrice) / 4;
-    return aCost - bCost;
-  });
-const cheapest = priceRange[0];
-const mostExpensive = priceRange[priceRange.length - 1];
+// Only prices we have checked at the vendor, and only rates in force today.
+const today = new Date().toISOString().slice(0, 10);
+const checked = getModelPrices().rows.filter((row) => row.category === 'text' && row.unit === 'usd_per_1m_tokens' && row.status === 'verified'
+  && row.prices.input && row.prices.output && (!row.effective_from || row.effective_from <= today) && (!row.effective_to || row.effective_to >= today))
+  .sort((a, b) => a.prices.output! - b.prices.output! || a.prices.input! - b.prices.input! || b.checked_at.localeCompare(a.checked_at));
+// Examples use flat rates only: some models charge more once a prompt gets long, which would make one sum wrong.
+const flat = checked.filter((row) => row.variant === 'standard');
+const low = flat[0];
+// On a tie for the highest price, show the row we checked most recently.
+const newestOf = (rows: typeof flat, pick: (row: typeof low) => number) => rows.filter((row) => pick(row) === Math.max(...rows.map(pick)))
+  .sort((a, b) => b.checked_at.localeCompare(a.checked_at))[0];
+const high = newestOf(flat, (row) => row.prices.output!);
+// The model with the cheapest output isn't always the one with the cheapest input, so find each on its own.
+const lowInput = newestOf(flat, (row) => -row.prices.input!);
+const highInput = newestOf(flat, (row) => row.prices.input!);
+// Round outwards, so "between X and Y" always covers every row. The first rounding clears floating-point dust.
+const ratios = checked.map((row) => Number((row.prices.output! / row.prices.input!).toFixed(3)));
+const ratioLow = Math.floor(Math.min(...ratios));
+const ratioHigh = Math.ceil(Math.max(...ratios));
+const day = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+
+// Our own round-number assumptions about size, at about four tokens for every three words.
+const examples = [
+  { task: 'Short question and answer', input: 100, output: 300 },
+  { task: 'Email draft from notes', input: 300, output: 400 },
+  { task: '1,000-word article from an outline', input: 500, output: 1_300 },
+  { task: 'One-page summary of 5,000 words', input: 6_700, output: 700 },
+  { task: 'One-page summary of a 100,000-word book', input: 133_000, output: 700 },
+];
+function cost(job: { input: number; output: number }, row: typeof low): string {
+  const dollars = (job.input * row.prices.input! + job.output * row.prices.output!) / 1_000_000;
+  return dollars < 0.01 ? 'Under 1 cent' : `$${dollars.toFixed(2)}`;
+}
 ---
 
 <BaseLayout
-  title="Understanding AI Pricing: Tokens, Tiers & Value — The AI Resource Hub"
-  description="What are tokens? Why does AI cost money? Free vs paid tiers explained. How to estimate your costs and find the best value."
+  title="Understanding AI Pricing - The AI Resource Hub"
+  description="What tokens are, why input and output are priced separately, and how to estimate what a job will cost."
 >
   <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
     <nav class="text-xs text-(--color-text-muted) mb-4" aria-label="Breadcrumb">
@@ -43,12 +65,12 @@ const mostExpensive = priceRange[priceRange.length - 1];
         <span class="text-xs px-2 py-0.5 rounded-full bg-green-500/10 text-green-400">Beginner</span>
         <span class="text-xs text-(--color-text-muted)">7 min read</span>
       </div>
-      <h1 class="text-3xl sm:text-4xl font-extrabold text-(--color-text-primary) mb-4">
+      <h1 id="guide-title" class="text-3xl sm:text-4xl font-extrabold text-(--color-text-primary) mb-4">
         Understanding AI Pricing
       </h1>
       <p class="text-lg text-(--color-text-secondary)">
-        Tokens, tiers, input vs output — AI pricing can seem confusing.
-        Here's everything you need to understand how much AI costs and how to get the best value.
+        The two most common ways to pay for text AI are a monthly plan and a charge for each piece of text.
+        This guide shows how to estimate a bill before you get one.
       </p>
     </header>
 
@@ -56,8 +78,8 @@ const mostExpensive = priceRange[priceRange.length - 1];
       <section>
         <h2 class="text-2xl font-bold text-(--color-text-primary) mb-4">What Are Tokens?</h2>
         <p class="text-(--color-text-secondary) leading-relaxed mb-4">
-          AI models don't read words — they read <strong class="text-(--color-text-primary)">tokens</strong>.
-          A token is roughly 3-4 characters, or about 75% of a word in English. Here's what that means in practice:
+          AI models read text in small units called <strong class="text-(--color-text-primary)">tokens</strong>. A token can be a whole word, part of a word or a punctuation mark.
+          In English, a token averages about four characters, or three-quarters of a word. The exact count depends on the model. As a rough guide:
         </p>
 
         <div class="grid sm:grid-cols-3 gap-3 mb-4">
@@ -66,8 +88,8 @@ const mostExpensive = priceRange[priceRange.length - 1];
             <p class="text-sm text-(--color-text-muted)">words per 1,000 tokens</p>
           </div>
           <div class="p-4 rounded-xl bg-(--color-bg-card) border border-(--color-border) text-center">
-            <p class="text-2xl font-bold text-(--color-accent)">~4</p>
-            <p class="text-sm text-(--color-text-muted)">pages per 1,000 tokens</p>
+            <p class="text-2xl font-bold text-(--color-accent)">~1.5</p>
+            <p class="text-sm text-(--color-text-muted)">pages per 1,000 tokens, at 500 words a page</p>
           </div>
           <div class="p-4 rounded-xl bg-(--color-bg-card) border border-(--color-border) text-center">
             <p class="text-2xl font-bold text-(--color-accent)">~1.3</p>
@@ -85,94 +107,69 @@ const mostExpensive = priceRange[priceRange.length - 1];
         <h2 class="text-2xl font-bold text-(--color-text-primary) mb-4">Why Input and Output Are Priced Differently</h2>
         <p class="text-(--color-text-secondary) leading-relaxed mb-4">
           Most AI APIs charge separately for input tokens (what you send) and output tokens (what the AI writes back).
-          Output tokens are almost always more expensive because generating new text requires more computation than reading it.
+          Output usually costs more.{ratios.length > 0 && ` Every text price in our checked list charges ${ratioLow === ratioHigh ? ratioLow : `between ${ratioLow} and ${ratioHigh}`} times as much for output as for input.`}
         </p>
 
         <div class="p-4 rounded-xl bg-(--color-accent-glow) border border-(--color-accent)/20 mb-4">
           <p class="text-sm text-(--color-text-primary)">
-            <strong>Think of it like a consultant:</strong> Reading your brief (input) takes less effort than writing
-            the deliverable (output). AI pricing reflects this same dynamic.
+            <strong>What to do:</strong> compare output prices first if you ask for long answers. Compare input prices
+            first if you feed in long documents.
           </p>
         </div>
 
-        {cheapest && mostExpensive && (
-          <p class="text-(--color-text-secondary) leading-relaxed">
-            Currently, prices range from <strong class="text-(--color-success)">{formatPrice(cheapest.inputPrice)}</strong> per
-            million input tokens ({cheapest.name}) to <strong class="text-(--color-danger)">{formatPrice(mostExpensive.inputPrice)}</strong> per
-            million input tokens ({mostExpensive.name}). That's a {Math.round(mostExpensive.inputPrice / cheapest.inputPrice)}x
-            difference — so choosing the right model matters.
-          </p>
-        )}
+        <p class="text-(--color-text-secondary) leading-relaxed">
+          {flat.length > 1 && `Among the models we've checked that charge one flat rate, a million input tokens costs from ${formatPrice(lowInput.prices.input!)} with ${lowInput.product} (checked ${day.format(new Date(lowInput.checked_at))}) to ${formatPrice(highInput.prices.input!)} with ${highInput.product} (checked ${day.format(new Date(highInput.checked_at))}). `}
+          Some models cost less for short prompts and more for long ones, so read the seller's page before you send anything big.
+        </p>
       </section>
 
-      <section>
+      {flat.length > 1 && <section>
         <h2 class="text-2xl font-bold text-(--color-text-primary) mb-4">How Much Does Typical Usage Cost?</h2>
         <p class="text-(--color-text-secondary) leading-relaxed mb-4">
-          For most individual users, the costs are remarkably low. Here are some real-world examples:
+          For short jobs, very little. These sums use the flat-rate models with the lowest and highest output prices in our checked list. The token counts are our own round estimates.
         </p>
 
         <div class="overflow-x-auto">
-          <table class="w-full text-sm">
+          <table class="guide-costs w-full text-sm">
             <thead>
               <tr class="border-b border-(--color-border)">
                 <th class="text-left py-3 px-3 text-(--color-text-muted) font-medium">Task</th>
-                <th class="text-right py-3 px-3 text-(--color-text-muted) font-medium">~Tokens</th>
-                <th class="text-right py-3 px-3 text-(--color-text-muted) font-medium">Cost (cheap)</th>
-                <th class="text-right py-3 px-3 text-(--color-text-muted) font-medium">Cost (premium)</th>
+                <th class="text-right py-3 px-3 text-(--color-text-muted) font-medium">{low.product}</th>
+                <th class="text-right py-3 px-3 text-(--color-text-muted) font-medium">{high.product}</th>
               </tr>
             </thead>
             <tbody>
-              <tr class="border-b border-(--color-border)/50">
-                <td class="py-3 px-3 text-(--color-text-primary)">Quick question & answer</td>
-                <td class="py-3 px-3 text-right text-(--color-text-secondary)">500</td>
-                <td class="py-3 px-3 text-right text-(--color-success)">{'< $0.001'}</td>
-                <td class="py-3 px-3 text-right text-(--color-text-primary)">$0.01</td>
-              </tr>
-              <tr class="border-b border-(--color-border)/50">
-                <td class="py-3 px-3 text-(--color-text-primary)">Email draft</td>
-                <td class="py-3 px-3 text-right text-(--color-text-secondary)">1,500</td>
-                <td class="py-3 px-3 text-right text-(--color-success)">{'< $0.01'}</td>
-                <td class="py-3 px-3 text-right text-(--color-text-primary)">$0.03</td>
-              </tr>
-              <tr class="border-b border-(--color-border)/50">
-                <td class="py-3 px-3 text-(--color-text-primary)">Blog post (1,000 words)</td>
-                <td class="py-3 px-3 text-right text-(--color-text-secondary)">3,000</td>
-                <td class="py-3 px-3 text-right text-(--color-success)">$0.01</td>
-                <td class="py-3 px-3 text-right text-(--color-text-primary)">$0.06</td>
-              </tr>
-              <tr class="border-b border-(--color-border)/50">
-                <td class="py-3 px-3 text-(--color-text-primary)">Summarise a 10-page document</td>
-                <td class="py-3 px-3 text-right text-(--color-text-secondary)">5,000</td>
-                <td class="py-3 px-3 text-right text-(--color-success)">$0.01</td>
-                <td class="py-3 px-3 text-right text-(--color-text-primary)">$0.08</td>
-              </tr>
-              <tr>
-                <td class="py-3 px-3 text-(--color-text-primary)">Analyse a full book</td>
-                <td class="py-3 px-3 text-right text-(--color-text-secondary)">100,000</td>
-                <td class="py-3 px-3 text-right text-(--color-success)">$0.10</td>
-                <td class="py-3 px-3 text-right text-(--color-text-primary)">$1.50</td>
-              </tr>
+              {examples.map((job) => (
+                <tr class="border-b border-(--color-border)/50">
+                  <td class="py-3 px-3 text-(--color-text-primary)">
+                    {job.task}
+                    <span class="block text-xs text-(--color-text-secondary)">{job.input.toLocaleString('en-GB')} tokens in, {job.output.toLocaleString('en-GB')} out</span>
+                  </td>
+                  <td class="py-3 px-3 text-right text-(--color-text-primary)">{cost(job, low)}</td>
+                  <td class="py-3 px-3 text-right text-(--color-text-primary)">{cost(job, high)}</td>
+                </tr>
+              ))}
             </tbody>
           </table>
         </div>
-      </section>
+      </section>}
 
       <section>
         <h2 class="text-2xl font-bold text-(--color-text-primary) mb-4">Consumer Subscriptions vs API Pricing</h2>
         <p class="text-(--color-text-secondary) leading-relaxed mb-4">
-          There are two ways to pay for AI:
+          These are the two common ways to pay for text AI. Pictures, audio, video and extras such as web search can have their own charges.
         </p>
 
         <div class="grid sm:grid-cols-2 gap-4 mb-4">
           <div class="p-5 rounded-xl bg-(--color-bg-card) border border-(--color-border)">
             <h3 class="font-semibold text-(--color-text-primary) mb-3">Subscription (Consumer)</h3>
             <ul class="text-sm text-(--color-text-secondary) space-y-2">
-              <li><strong>ChatGPT Plus:</strong> $20/month</li>
-              <li><strong>Claude Pro:</strong> $20/month</li>
-              <li><strong>Gemini AI Ultra:</strong> $20/month</li>
+              <li><a href="https://openai.com/chatgpt/pricing/" class="text-(--color-accent) underline underline-offset-2" rel="noopener">ChatGPT plans</a></li>
+              <li><a href="https://claude.com/pricing" class="text-(--color-accent) underline underline-offset-2" rel="noopener">Claude plans</a></li>
+              <li><a href="https://gemini.google/subscriptions/" class="text-(--color-accent) underline underline-offset-2" rel="noopener">Gemini plans</a></li>
             </ul>
             <p class="text-xs text-(--color-text-muted) mt-3">
-              Fixed monthly fee, unlimited (or high-limit) usage. Best for individual users who want a simple chat interface.
+              A fixed monthly fee with usage limits. Best if you want a simple chat app and a predictable bill. Prices and limits change, so check the page before you pay.
             </p>
           </div>
           <div class="p-5 rounded-xl bg-(--color-bg-card) border border-(--color-border)">
@@ -189,7 +186,7 @@ const mostExpensive = priceRange[priceRange.length - 1];
         </div>
 
         <p class="text-sm text-(--color-text-muted)">
-          See all current API prices: <a href={`${base}compare/llm/`} class="text-(--color-accent) hover:text-(--color-accent-hover) transition-colors">LLM Comparison Table</a>
+          See every price we've checked, with its date: <a href={`${base}model-prices/`} class="text-(--color-accent) hover:text-(--color-accent-hover) transition-colors">official price list</a>
         </p>
       </section>
 
@@ -198,15 +195,15 @@ const mostExpensive = priceRange[priceRange.length - 1];
         <div class="space-y-3">
           <div class="p-4 rounded-lg bg-(--color-bg-card) border border-(--color-border)">
             <h3 class="font-semibold text-(--color-text-primary) text-sm mb-1">1. Use the right model for the job</h3>
-            <p class="text-sm text-(--color-text-secondary)">Don't use a $15/1M token model for simple tasks. Use a cheap model for routine work and reserve premium models for hard problems.</p>
+            <p class="text-sm text-(--color-text-secondary)">Use a cheap model for routine work and keep the expensive one for problems the cheap one gets wrong.</p>
           </div>
           <div class="p-4 rounded-lg bg-(--color-bg-card) border border-(--color-border)">
             <h3 class="font-semibold text-(--color-text-primary) text-sm mb-1">2. Write concise prompts</h3>
             <p class="text-sm text-(--color-text-secondary)">Every word in your prompt costs tokens. Be specific but not repetitive. Remove filler text.</p>
           </div>
           <div class="p-4 rounded-lg bg-(--color-bg-card) border border-(--color-border)">
-            <h3 class="font-semibold text-(--color-text-primary) text-sm mb-1">3. Set max output limits</h3>
-            <p class="text-sm text-(--color-text-secondary)">Tell the AI to keep responses concise. "In 3 sentences..." saves tokens compared to getting a 5-paragraph essay.</p>
+            <h3 class="font-semibold text-(--color-text-primary) text-sm mb-1">3. Ask for short answers, and set a limit</h3>
+            <p class="text-sm text-(--color-text-secondary)">Asking for "three sentences" usually saves tokens, but it's a request, not a cap. If you use an API, set its maximum output tokens as well. Set it too low and the answer will be cut off.</p>
           </div>
           <div class="p-4 rounded-lg bg-(--color-bg-card) border border-(--color-border)">
             <h3 class="font-semibold text-(--color-text-primary) text-sm mb-1">4. Check benchmark value</h3>
@@ -229,3 +226,10 @@ const mostExpensive = priceRange[priceRange.length - 1];
     </div>
   </article>
 </BaseLayout>
+
+<style>
+  /* Three short columns fit a phone, so skip the site-wide 768px table minimum. */
+  .guide-costs { min-width: 0 !important; }
+  /* At the site-wide phone size, "Understanding" is a hair too wide and breaks mid-word. */
+  @media (max-width: 480px) { :global(html body) h1#guide-title#guide-title { font-size: 2.1rem !important; } }
+</style>
