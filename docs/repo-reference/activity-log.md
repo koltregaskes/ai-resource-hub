@@ -1,12 +1,12 @@
 # Recent Activity Snapshot
 
-Generated: 31 Dec 2026, 16:02 UTC
+Generated: 31 Dec 2026, 16:25 UTC
 
 This is the repo-readable mirror of the latest visible site and data activity.
 
 | Date | Category | Title | Detail | Route / source |
 | --- | --- | --- | --- | --- |
-| 31 Dec 2026, 16:02 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
+| 31 Dec 2026, 16:25 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
 | 31 Dec 2026, 12:00 UTC | blog | Weekly letter: Opus 5.6 beats Opus 5.5 by 17 points on a facts test | News · 7 min read. | `/blog/weekly-letter-21-to-27-december-2026/` |
 | 31 Dec 2026, 00:00 UTC | jobs | Jobs market snapshot refreshed | 1,102 open roles across 10 tracked companies. | `/jobs/` |
 | 30 Dec 2026, 15:27 UTC | digest | How to get the AI pop-ups in your Google Docs to go away | TechCrunch AI featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/30/how-to-turn-off-ai-in-your-google-docs/) |
