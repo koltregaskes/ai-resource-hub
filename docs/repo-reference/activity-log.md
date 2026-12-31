@@ -1,16 +1,17 @@
 # Recent Activity Snapshot
 
-Generated: 31 Dec 2026, 20:04 UTC
+Generated: 31 Dec 2026, 21:02 UTC
 
 This is the repo-readable mirror of the latest visible site and data activity.
 
 | Date | Category | Title | Detail | Route / source |
 | --- | --- | --- | --- | --- |
-| 31 Dec 2026, 20:03 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
-| 31 Dec 2026, 18:30 UTC | digest | Published the 2026-12-31 daily digest | 1 stories captured from 1 sources. | `/news/` |
+| 31 Dec 2026, 21:01 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
+| 31 Dec 2026, 19:27 UTC | digest | AI is coming up with math that even experts find strange | TechCrunch AI featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/) |
+| 31 Dec 2026, 19:27 UTC | digest | Published the 2026-12-31 daily digest | 2 stories captured from 1 sources. | `/news/` |
 | 31 Dec 2026, 18:30 UTC | digest | The AI graveyard: a running list of projects and startups that didn’t make it | TechCrunch AI featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/) |
 | 31 Dec 2026, 12:00 UTC | blog | Weekly letter: Opus 5.6 beats Opus 5.5 by 17 points on a facts test | News · 7 min read. | `/blog/weekly-letter-21-to-27-december-2026/` |
-| 31 Dec 2026, 00:00 UTC | jobs | Jobs market snapshot refreshed | 1,102 open roles across 10 tracked companies. | `/jobs/` |
+| 31 Dec 2026, 00:00 UTC | jobs | Jobs market snapshot refreshed | 1,103 open roles across 10 tracked companies. | `/jobs/` |
 | 19 Nov 2026, 12:00 UTC | models | Ideogram 4.6 released | Model from Ideogram. View its catalogue entry. | `/models/ideogram-4.6/` |
 | 14 Nov 2026, 12:00 UTC | blog | Find out whether your RAG system found the answer first | Explainer · 5 min read. | `/blog/rag-retrieval-before-answer-quality/` |
 | 14 Nov 2026, 12:00 UTC | blog | Overlapping document chunks has a bill you can count | Analysis · 5 min read. | `/blog/rag-chunk-overlap-budget/` |
@@ -25,4 +26,3 @@ This is the repo-readable mirror of the latest visible site and data activity.
 | 02 Apr 2026, 16:33 UTC | data | AAAI-26 appears in the events watchlist | Tracked as a conference signal date in the hub calendar. | `/events/` |
 | 02 Apr 2026, 16:33 UTC | data | The State of AI is tracked in the reports index | McKinsey is now part of the recurring reports watchlist. | `/reports/` |
 | 02 Apr 2026, 16:33 UTC | data | AI Index is tracked in the reports index | Stanford HAI is now part of the recurring reports watchlist. | `/reports/` |
-| 24 Feb 2026, 10:00 UTC | site | Shipped specialist leaderboards and provider comparison routes | Added fastest, cheapest, best value, multimodal, context, reasoning, and provider comparison pages. | `/leaderboard/` |
