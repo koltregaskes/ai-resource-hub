@@ -1,8 +1,8 @@
 {
   "site": "AI Resource Hub",
-  "generated": "2026-12-31T12:59:25.284Z",
+  "generated": "2026-12-31T14:01:44.896Z",
   "provenance": "automated-rss-fallback",
-  "article_count": 18,
+  "article_count": 16,
   "articles": [
     {
       "title": "How to get the AI pop-ups in your Google Docs to go away",
@@ -163,26 +163,6 @@
       "tags": [],
       "importance": 0.5,
       "date": "2026-12-28T15:13:10.000Z"
-    },
-    {
-      "title": "2026 was the year that AI changed security forever",
-      "url": "https://arstechnica.com/security/2026/12/2026-was-the-year-that-ai-changed-security-forever/",
-      "source": "Ars Technica AI",
-      "summary": "The good, the bad, and the hype of AI's role in today's security regimens.",
-      "category": "ai_tools",
-      "tags": [],
-      "importance": 0.5,
-      "date": "2026-12-28T13:00:38.000Z"
-    },
-    {
-      "title": "I’m ready to hand my inbox over to AI",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1062169/gmail-ai-inbox-meta-muse-chatgpt-dots-agents",
-      "source": "The Verge AI",
-      "summary": "I never want to look directly into my email inbox ever again. I delete the emails, then they come right back the next day. I unsubscribe from a list, and then somehow I'm signed right back up. Managing an inbox is a chore that's rarely worth the effort. But I think the time is near […]",
-      "category": "ai_tools",
-      "tags": [],
-      "importance": 0.5,
-      "date": "2026-12-28T13:00:00.000Z"
     }
   ]
 }

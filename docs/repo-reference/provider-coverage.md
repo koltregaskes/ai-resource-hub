@@ -1,6 +1,6 @@
 # Provider Coverage Snapshot
 
-Generated: 31 Dec 2026, 12:59 UTC
+Generated: 31 Dec 2026, 14:01 UTC
 
 This table shows how much of each provider's public model surface is currently represented in the site cache.
 
@@ -32,7 +32,6 @@ This table shows how much of each provider's public model surface is currently r
 | Pika | 2 | 0 | 0 | n/a | n/a | n/a |
 | Udio | 2 | 0 | 0 | n/a | n/a | n/a |
 | Zhipu AI | 1 | 9 | 0 | GLM 5.4 (23 Nov 2026) | n/a | [docs](https://docs.bigmodel.cn/cn/guide/models/text/glm-5) |
-| Microsoft | 1 | 2 | 0 | n/a | n/a | [docs](https://learn.microsoft.com/azure/ai-foundry/model-inference/concepts/models) |
 | Perplexity | 1 | 1 | 0 | n/a | n/a | [docs](https://docs.perplexity.ai) |
 | Hailuo AI | 1 | 0 | 0 | n/a | n/a | n/a |
 | Leonardo AI | 1 | 0 | 0 | n/a | n/a | n/a |
@@ -41,6 +40,7 @@ This table shows how much of each provider's public model surface is currently r
 | xAI | 0 | 9 | 0 | Grok 4.7 (21 Sept 2026) | [status](https://status.x.ai) | [docs](https://docs.x.ai/developers/models) |
 | MiniMax | 0 | 4 | 0 | MiniMax M4 (3 Dec 2026) | n/a | [docs](https://platform.minimaxi.com/docs/api-reference/api-overview) |
 | 01.AI | 0 | 3 | 0 | n/a | n/a | n/a |
+| Microsoft | 0 | 3 | 0 | n/a | n/a | [docs](https://learn.microsoft.com/azure/ai-foundry/model-inference/concepts/models) |
 | AI21 Labs | 0 | 2 | 0 | n/a | n/a | [docs](https://docs.ai21.com) |
 | NVIDIA | 0 | 2 | 0 | Nemotron 3.5 Super VL (15 Oct 2026) | n/a | [docs](https://docs.api.nvidia.com) |
 | Moonshot AI | 0 | 1 | 0 | Kimi K3.2 Flash (25 Dec 2026) | n/a | [docs](https://platform.moonshot.ai/docs/pricing/tools.en-US) |
