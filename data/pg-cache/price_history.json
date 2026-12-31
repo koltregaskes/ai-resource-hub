@@ -196141,11 +196141,11 @@
     "provider_colour": "#4285f4"
   },
   {
-    "id": 413,
+    "id": 411,
     "model_id": "gemma-3-4b-it",
-    "input_price": 0.04,
-    "output_price": 0.05,
-    "recorded_at": "2026-12-31 01:04:00",
+    "input_price": 0.05,
+    "output_price": 0.1,
+    "recorded_at": "2026-12-31 16:02:27",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "Gemma 3 4B",
     "provider_name": "Google",
@@ -467524,9 +467524,9 @@
   {
     "id": 180,
     "model_id": "minimax-m3.1-flash",
-    "input_price": 0.15,
-    "output_price": 0.6,
-    "recorded_at": "2026-12-31 01:59:17",
+    "input_price": 0.075,
+    "output_price": 0.3,
+    "recorded_at": "2026-12-31 16:02:27",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "MiniMax M3.1 Flash",
     "provider_name": "MiniMax",
