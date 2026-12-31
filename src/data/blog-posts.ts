@@ -16,6 +16,15 @@ export interface BlogPost {
 
 /** Editorial posts, newest first. The blog index, search, RSS, and tickers share this list. */
 export const blogPosts: BlogPost[] = [
+  {
+    slug: 'weekly-letter-21-to-27-december-2026',
+    title: 'Weekly letter: Opus 5.6 beats Opus 5.5 by 17 points on a facts test',
+    description:
+      'The AI week of 21 to 27 December 2026, then a closer look at which models to try first for facts and for hard problems, using dated test results.',
+    date: '2026-12-31',
+    type: 'News',
+    readTime: '7 min',
+  },
   ...additionalPractitioner.map(p => ({ slug: p.slug, title: p.title, description: p.description, date: '2026-11-14', type: p.type as BlogType, readTime: '5 min' })),
   ...practitionerB3.map(p => ({ slug: p.slug, title: p.title, description: p.description, date: '2026-11-14', type: (p.slug === 'model-upgrade-regression-register' ? 'Explainer' : 'Analysis') as BlogType, readTime: '5 min' })),
   ...practitionerB2.map(p => ({ slug: p.slug, title: p.title, description: p.description, date: '2026-11-14', type: (p.slug === 'structured-output-is-not-a-correct-answer' ? 'Explainer' : 'Analysis') as BlogType, readTime: '5 min' })),
