@@ -8,7 +8,7 @@ These files exist for people who prefer reading GitHub directly. They are rebuil
 
 | Metric | Value |
 | --- | --- |
-| Generated | 30 Dec 2026, 23:04 UTC |
+| Generated | 31 Dec 2026, 00:05 UTC |
 | Providers tracked | 41 |
 | Public models | 228 |
 | Active models | 130 |
@@ -16,10 +16,10 @@ These files exist for people who prefer reading GitHub directly. They are rebuil
 | Preview models | 3 |
 | Benchmarks | 40 |
 | Stories in central routed export | 20 |
-| Release-desk entries | 79 |
+| Release-desk entries | 78 |
 | Configured news sources | 14 |
 | Availability rules | 4 |
-| Latest visible refresh | 30 Dec 2026, 23:04 UTC |
+| Latest visible refresh | 31 Dec 2026, 00:05 UTC |
 | Current evaluated composite leader | Claude Fable 5.2 (95.0) |
 | Latest tracked release | Kimi K3.2 Flash (25 Dec 2026) |
 
