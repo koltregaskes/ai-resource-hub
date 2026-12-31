@@ -118008,6 +118008,17 @@
     "provider_colour": "#2563eb"
   },
   {
+    "id": 283,
+    "model_id": "deepseek-v4.1-flash-1214",
+    "input_price": 0.3,
+    "output_price": 1.2,
+    "recorded_at": "2026-12-31 01:59:17",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "DeepSeek V4.1 Flash 1214",
+    "provider_name": "DeepSeek",
+    "provider_colour": "#2563eb"
+  },
+  {
     "id": 3749,
     "model_id": "devstral-2512",
     "input_price": 0.4,
@@ -467483,6 +467494,17 @@
     "input_price": 0.075,
     "output_price": 0.3,
     "recorded_at": "2026-12-30 16:00:24",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "MiniMax M3.1 Flash",
+    "provider_name": "MiniMax",
+    "provider_colour": "#e040fb"
+  },
+  {
+    "id": 180,
+    "model_id": "minimax-m3.1-flash",
+    "input_price": 0.15,
+    "output_price": 0.6,
+    "recorded_at": "2026-12-31 01:59:17",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "MiniMax M3.1 Flash",
     "provider_name": "MiniMax",
