@@ -1,5 +1,5 @@
 export const modelReleaseDesk = {
-  "generatedAt": "2026-12-31T14:01:39.344Z",
+  "generatedAt": "2026-12-31T15:02:01.425Z",
   "releaseWindowDays": 120,
   "relatedStoryWindowDays": 30,
   "newestVerifiedRelease": "2026-12-11",
@@ -3566,10 +3566,10 @@ export const modelReleaseDesk = {
       "outputPrice": 40,
       "outputPriceState": "verified",
       "pricingSource": "https://platform.claude.com/docs/en/about-claude/pricing",
-      "pricingUpdated": "2026-12-30",
+      "pricingUpdated": "2026-12-31",
       "tokenPriceCitation": {
         "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
-        "checkedAt": "2026-12-30",
+        "checkedAt": "2026-12-31",
         "tier": "standard",
         "stale": false
       },
@@ -4286,10 +4286,10 @@ export const modelReleaseDesk = {
       "outputPrice": 5,
       "outputPriceState": "verified",
       "pricingSource": "https://developers.openai.com/api/docs/pricing.md",
-      "pricingUpdated": "2026-12-30",
+      "pricingUpdated": "2026-12-31",
       "tokenPriceCitation": {
         "sourceUrl": "https://developers.openai.com/api/docs/pricing.md",
-        "checkedAt": "2026-12-30",
+        "checkedAt": "2026-12-31",
         "tier": "short context",
         "stale": false
       },
@@ -5203,10 +5203,10 @@ export const modelReleaseDesk = {
       "outputPrice": 0.5,
       "outputPriceState": "verified",
       "pricingSource": "https://platform.claude.com/docs/en/about-claude/pricing",
-      "pricingUpdated": "2026-12-30",
+      "pricingUpdated": "2026-12-31",
       "tokenPriceCitation": {
         "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
-        "checkedAt": "2026-12-30",
+        "checkedAt": "2026-12-31",
         "tier": "prompts up to 100,000 tokens",
         "stale": false
       },
@@ -5579,10 +5579,10 @@ export const modelReleaseDesk = {
       "outputPrice": 10,
       "outputPriceState": "verified",
       "pricingSource": "https://platform.claude.com/docs/en/about-claude/pricing",
-      "pricingUpdated": "2026-12-30",
+      "pricingUpdated": "2026-12-31",
       "tokenPriceCitation": {
         "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
-        "checkedAt": "2026-12-30",
+        "checkedAt": "2026-12-31",
         "tier": "standard",
         "stale": false
       },
@@ -5881,10 +5881,10 @@ export const modelReleaseDesk = {
       "outputPrice": 20,
       "outputPriceState": "verified",
       "pricingSource": "https://platform.claude.com/docs/en/about-claude/pricing",
-      "pricingUpdated": "2026-12-30",
+      "pricingUpdated": "2026-12-31",
       "tokenPriceCitation": {
         "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
-        "checkedAt": "2026-12-30",
+        "checkedAt": "2026-12-31",
         "tier": "standard",
         "stale": false
       },
@@ -6023,10 +6023,10 @@ export const modelReleaseDesk = {
       "outputPrice": 0.5,
       "outputPriceState": "verified",
       "pricingSource": "https://developers.openai.com/api/docs/pricing.md",
-      "pricingUpdated": "2026-12-30",
+      "pricingUpdated": "2026-12-31",
       "tokenPriceCitation": {
         "sourceUrl": "https://developers.openai.com/api/docs/pricing.md",
-        "checkedAt": "2026-12-30",
+        "checkedAt": "2026-12-31",
         "tier": "short context",
         "stale": false
       },
@@ -6466,10 +6466,10 @@ export const modelReleaseDesk = {
       "outputPrice": 6,
       "outputPriceState": "verified",
       "pricingSource": "https://docs.x.ai/developers/models",
-      "pricingUpdated": "2026-12-30",
+      "pricingUpdated": "2026-12-31",
       "tokenPriceCitation": {
         "sourceUrl": "https://docs.x.ai/developers/models",
-        "checkedAt": "2026-12-30",
+        "checkedAt": "2026-12-31",
         "tier": "prompts under 200k tokens",
         "stale": false
       },
