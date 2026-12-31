@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T16:25:07.432Z",
+  "generatedAt": "2026-12-31T18:00:19.113Z",
   "providers": [
     {
       "id": "fireworks",
@@ -12,7 +12,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-31T16:25:07.425Z",
+      "lastCheckedAt": "2026-12-31T18:00:19.109Z",
       "overallStatus": "major_outage",
       "overallLabel": "Partial outage",
       "summary": "Official provider status page reports: Partial outage.",
@@ -100,15 +100,15 @@
       "sourceLabel": "Official status API",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-31T16:25:05.656Z",
-      "overallStatus": "operational",
-      "overallLabel": "All Systems Operational",
-      "summary": "No active incidents across 10 tracked components.",
+      "lastCheckedAt": "2026-12-31T18:00:17.921Z",
+      "overallStatus": "degraded",
+      "overallLabel": "Partially Degraded Service",
+      "summary": "1 active incident across 10 tracked components.",
       "notes": null,
       "components": [
         {
           "name": "claude.ai",
-          "status": "operational"
+          "status": "degraded_performance"
         },
         {
           "name": "Claude Platform on AWS",
@@ -131,8 +131,31 @@
           "status": "operational"
         }
       ],
-      "activeIncidents": [],
+      "activeIncidents": [
+        {
+          "id": "69zc2j27fhhf",
+          "title": "Some purchases in the Claude iOS app failed or were delayed",
+          "status": "monitoring",
+          "impact": "minor",
+          "startedAt": "2026-12-31T17:31:41.659Z",
+          "updatedAt": "2026-12-31T17:31:41.781Z",
+          "resolvedAt": null,
+          "url": "https://stspg.io/zl2sv0ql20c3",
+          "summary": "From about 7:10am PT / 15:10 UTC to 9:10am PT / 17:10 UTC, some purchases in the Claude iOS app failed or were delayed. New purchases have recovered, but some customers who were c..."
+        }
+      ],
       "recentIncidents": [
+        {
+          "id": "69zc2j27fhhf",
+          "title": "Some purchases in the Claude iOS app failed or were delayed",
+          "status": "monitoring",
+          "impact": "minor",
+          "startedAt": "2026-12-31T17:31:41.659Z",
+          "updatedAt": "2026-12-31T17:31:41.781Z",
+          "resolvedAt": null,
+          "url": "https://stspg.io/zl2sv0ql20c3",
+          "summary": "From about 7:10am PT / 15:10 UTC to 9:10am PT / 17:10 UTC, some purchases in the Claude iOS app failed or were delayed. New purchases have recovered, but some customers who were c..."
+        },
         {
           "id": "vvbkfxvwkx5m",
           "title": "Some Claude Code on the web and Claude Cowork sessions unresponsive",
@@ -165,17 +188,6 @@
           "resolvedAt": "2026-12-18T15:59:24.811Z",
           "url": "https://stspg.io/k6r9sjm5jcsg",
           "summary": "The issue affecting Claude Fable 5.2 and Claude Mythos 5.2 has been resolved. Impact occurred from 07:08 PT / 15:08 UTC to 07:27 PT / 15:27 UTC."
-        },
-        {
-          "id": "ny2cxjf1b0hr",
-          "title": "Elevated errors for Claude Fable 5.2, Claude Mythos 5.2 and Claude Opus 5.5 fast mode",
-          "status": "resolved",
-          "impact": "major",
-          "startedAt": "2026-12-11T00:49:32.191Z",
-          "updatedAt": "2026-12-11T01:17:31.820Z",
-          "resolvedAt": "2026-12-11T01:17:31.795Z",
-          "url": "https://stspg.io/pdz23zjf7lbg",
-          "summary": "The issue affecting Claude Mythos 5.2 and Claude Fable 5.2 has been resolved. Impact occurred from December 10 4:26pm PT / December 11 00:26 UTC to December 10 4:48pm PT / Decembe..."
         }
       ]
     },
@@ -190,7 +202,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-31T16:25:06.456Z",
+      "lastCheckedAt": "2026-12-31T18:00:18.840Z",
       "overallStatus": "operational",
       "overallLabel": "All systems operational",
       "summary": "Official provider status page reports all systems operational.",
@@ -210,7 +222,7 @@
       "sourceLabel": "Official incident feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-31T16:25:05.837Z",
+      "lastCheckedAt": "2026-12-31T18:00:18.311Z",
       "overallStatus": "operational",
       "overallLabel": "No active Gemini or Vertex AI incidents",
       "summary": "Filtered from the official Google Cloud public incident feed.",
@@ -253,7 +265,7 @@
       "sourceLabel": "Official status API",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-31T16:25:05.644Z",
+      "lastCheckedAt": "2026-12-31T18:00:17.814Z",
       "overallStatus": "operational",
       "overallLabel": "All Systems Operational",
       "summary": "No active incidents across 36 tracked components.",
@@ -339,7 +351,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-31T16:25:06.653Z",
+      "lastCheckedAt": "2026-12-31T18:00:18.853Z",
       "overallStatus": "operational",
       "overallLabel": "All systems operational",
       "summary": "Official provider status page reports all systems operational.",
@@ -363,7 +375,7 @@
       "overallStatus": "unknown",
       "overallLabel": "Status unavailable",
       "summary": null,
-      "notes": "HTTP 404 for https://status.deepseek.com/api/v2/summary.json",
+      "notes": "HTTP 404 for https://status.deepseek.com/api/v2/incidents.json",
       "components": [],
       "activeIncidents": [],
       "recentIncidents": []
