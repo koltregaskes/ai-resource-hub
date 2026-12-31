@@ -1,9 +1,19 @@
 {
   "site": "AI Resource Hub",
-  "generated": "2026-12-31T19:03:46.755Z",
+  "generated": "2026-12-31T20:04:07.513Z",
   "provenance": "automated-rss-fallback",
-  "article_count": 16,
+  "article_count": 18,
   "articles": [
+    {
+      "title": "AI is coming up with math that even experts find strange",
+      "url": "https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/",
+      "source": "TechCrunch AI",
+      "summary": "AI may be coming up with ideas of its own now, including a strange new kind of math.",
+      "category": "ai_tools",
+      "tags": [],
+      "importance": 0.5,
+      "date": "2026-12-31T19:27:58.000Z"
+    },
     {
       "title": "The AI graveyard: a running list of projects and startups that didn’t make it",
       "url": "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/",
@@ -73,6 +83,16 @@
       "tags": [],
       "importance": 0.5,
       "date": "2026-12-30T00:02:26.000Z"
+    },
+    {
+      "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+      "url": "https://huggingface.co/blog/agentic-resource-discovery",
+      "source": "Hugging Face Blog",
+      "summary": "",
+      "category": "ai_research",
+      "tags": [],
+      "importance": 0.5,
+      "date": "2026-12-30T00:00:00.000Z"
     },
     {
       "title": "Meta’s AI chief called humans ‘stupid’ and predicted a post-AI society where humans don’t work",
