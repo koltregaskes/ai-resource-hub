@@ -1,8 +1,8 @@
 {
   "site": "AI Resource Hub",
-  "generated": "2026-12-31T21:02:02.865Z",
+  "generated": "2026-12-31T22:04:42.604Z",
   "provenance": "automated-rss-fallback",
-  "article_count": 17,
+  "article_count": 16,
   "articles": [
     {
       "title": "AI is coming up with math that even experts find strange",
@@ -163,16 +163,6 @@
       "tags": [],
       "importance": 0.5,
       "date": "2026-12-28T22:30:28.000Z"
-    },
-    {
-      "title": "Can a word-guessing game keep AI under control?",
-      "url": "https://techcrunch.com/2026/12/28/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/",
-      "source": "TechCrunch AI",
-      "summary": "Perplexity offers a way to accurately measure the capabilities of frontier AI models — but it's not as simple as it sounds.",
-      "category": "ai_tools",
-      "tags": [],
-      "importance": 0.5,
-      "date": "2026-12-28T21:27:00.000Z"
     }
   ]
 }
