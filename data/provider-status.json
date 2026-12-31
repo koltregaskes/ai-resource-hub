@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T18:00:19.113Z",
+  "generatedAt": "2026-12-31T19:03:31.894Z",
   "providers": [
     {
       "id": "fireworks",
@@ -12,7 +12,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-31T18:00:19.109Z",
+      "lastCheckedAt": "2026-12-31T19:03:31.887Z",
       "overallStatus": "major_outage",
       "overallLabel": "Partial outage",
       "summary": "Official provider status page reports: Partial outage.",
@@ -100,7 +100,7 @@
       "sourceLabel": "Official status API",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-31T18:00:17.921Z",
+      "lastCheckedAt": "2026-12-31T19:03:30.101Z",
       "overallStatus": "degraded",
       "overallLabel": "Partially Degraded Service",
       "summary": "1 active incident across 10 tracked components.",
@@ -138,10 +138,10 @@
           "status": "monitoring",
           "impact": "minor",
           "startedAt": "2026-12-31T17:31:41.659Z",
-          "updatedAt": "2026-12-31T17:31:41.781Z",
+          "updatedAt": "2026-12-31T18:21:26.341Z",
           "resolvedAt": null,
           "url": "https://stspg.io/zl2sv0ql20c3",
-          "summary": "From about 7:10am PT / 15:10 UTC to 9:10am PT / 17:10 UTC, some purchases in the Claude iOS app failed or were delayed. New purchases have recovered, but some customers who were c..."
+          "summary": "Purchase failures in the Claude iOS app have stopped, but a small share of new purchases are still delayed, and some customers who were charged are still waiting for their plan. I..."
         }
       ],
       "recentIncidents": [
@@ -151,10 +151,10 @@
           "status": "monitoring",
           "impact": "minor",
           "startedAt": "2026-12-31T17:31:41.659Z",
-          "updatedAt": "2026-12-31T17:31:41.781Z",
+          "updatedAt": "2026-12-31T18:21:26.341Z",
           "resolvedAt": null,
           "url": "https://stspg.io/zl2sv0ql20c3",
-          "summary": "From about 7:10am PT / 15:10 UTC to 9:10am PT / 17:10 UTC, some purchases in the Claude iOS app failed or were delayed. New purchases have recovered, but some customers who were c..."
+          "summary": "Purchase failures in the Claude iOS app have stopped, but a small share of new purchases are still delayed, and some customers who were charged are still waiting for their plan. I..."
         },
         {
           "id": "vvbkfxvwkx5m",
@@ -202,7 +202,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-31T18:00:18.840Z",
+      "lastCheckedAt": "2026-12-31T19:03:31.098Z",
       "overallStatus": "operational",
       "overallLabel": "All systems operational",
       "summary": "Official provider status page reports all systems operational.",
@@ -222,7 +222,7 @@
       "sourceLabel": "Official incident feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-31T18:00:18.311Z",
+      "lastCheckedAt": "2026-12-31T19:03:30.424Z",
       "overallStatus": "operational",
       "overallLabel": "No active Gemini or Vertex AI incidents",
       "summary": "Filtered from the official Google Cloud public incident feed.",
@@ -265,7 +265,7 @@
       "sourceLabel": "Official status API",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-31T18:00:17.814Z",
+      "lastCheckedAt": "2026-12-31T19:03:30.115Z",
       "overallStatus": "operational",
       "overallLabel": "All Systems Operational",
       "summary": "No active incidents across 36 tracked components.",
@@ -351,7 +351,7 @@
       "sourceLabel": "Official status page and RSS feed",
       "monitored": true,
       "fetchState": "live",
-      "lastCheckedAt": "2026-12-31T18:00:18.853Z",
+      "lastCheckedAt": "2026-12-31T19:03:31.007Z",
       "overallStatus": "operational",
       "overallLabel": "All systems operational",
       "summary": "Official provider status page reports all systems operational.",
@@ -375,7 +375,7 @@
       "overallStatus": "unknown",
       "overallLabel": "Status unavailable",
       "summary": null,
-      "notes": "HTTP 404 for https://status.deepseek.com/api/v2/incidents.json",
+      "notes": "HTTP 404 for https://status.deepseek.com/api/v2/summary.json",
       "components": [],
       "activeIncidents": [],
       "recentIncidents": []
