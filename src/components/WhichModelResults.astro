@@ -1,0 +1,76 @@
+---
+import { heldAbove, heldWarning, PRICE_CEILING, shownRows, VALUE_MINIMUM_SCORE, type ModelFilter, type RouterTask, type TaskRanking } from '../lib/which-model';
+import Evidence from './WhichModelEvidence.astro';
+
+interface Props {
+  ranking: TaskRanking;
+  task: RouterTask;
+  filter: ModelFilter;
+  /** Models with a result for this task with no filter applied. */
+  allCount: number;
+  nearestName?: string;
+}
+const { ranking, task, filter, allCount, nearestName } = Astro.props;
+const { benchmarks, populated, limit } = ranking;
+const pool = limit === 'open-weight' ? 'verified open-weight models'
+  : limit === 'value pick' ? `verified value picks (open weights, or under $${PRICE_CEILING}/1M and scoring ${VALUE_MINIMUM_SCORE}+)`
+    : limit ? `verified models ${limit}` : 'verified models';
+const withResults = benchmarks.filter(({ count }) => count > 0);
+const withoutResults = benchmarks.filter(({ count }) => count === 0);
+const closest = task.benchmarks[0];
+// Say so when the test the list opens on is not the one closest to the task.
+const closestMissing = task.id !== 'value' && withResults[0]?.benchmark.id !== closest.id;
+const filterNeeds = filter === 'budget' ? 'a cached blended API rate under $5 per million tokens' : 'open weights';
+---
+{populated === 0 ? (
+  <section class="router-empty" aria-label="No results">
+    {allCount === 0 ? <>
+      <h3>We can’t pick a model for this yet</h3>
+      <p>None of the {task.benchmarks.length} tests we follow for this task has a score we accept: dated, linked to its source, and either an independent run we are licensed to reuse or a reviewed report from the model’s maker. So we name no winner.</p>
+      <h4>Check the tests yourself</h4>
+      <ul class="router-homes">
+        {task.benchmarks.map(({ name, about, home }) => (
+          <li>
+            {home ? <a href={home}>{name}</a> : <strong>{name}</strong>}
+            {about && <span>{about}</span>}
+          </li>
+        ))}
+      </ul>
+      <p class="router-note">Links go to the test owners’ own pages or papers. We have not checked the figures shown there.</p>
+      {task.nearest && <>
+        <p><strong>Closest we can answer: {nearestName}.</strong> {task.nearest.why}</p>
+        <button type="button" class="router-jump" data-router-task={task.nearest.id}>See {nearestName}</button>
+      </>}
+    </> : <>
+      <h3>No model passes this filter</h3>
+      <p>No eligible result for this task comes from a model with {filterNeeds}. {allCount === 1 ? '1 model has' : `${allCount} models have`} results without the filter.</p>
+      <button type="button" class="router-jump" data-router-filter="all">Show all models</button>
+    </>}
+  </section>
+) : <>
+  <p class="router-caution">Each test is ranked on its own. Scores from different tests do not compare.</p>
+  {closestMissing && <p class="router-warning">No score on {closest.name}, the closest test to this task, {filter === 'all' ? 'yet' : 'passes this filter'}.</p>}
+  <div class="router-tests">
+    {withResults.map((test, position) => {
+      const { benchmark, reported, count } = test;
+      const held = limit ? 0 : heldAbove(test);
+      return <section class="router-test" aria-label={benchmark.name}>
+        <h3>{benchmark.name}</h3>
+        <p class="router-about">{task.id !== 'value' && benchmark.id === closest.id && <strong>Closest to this task. </strong>}{benchmark.about}</p>
+        <p class="router-about">{count === 1 ? 'Only one eligible result.' : `Ranked among ${count - reported.length} ${pool}.`}</p>
+        {held > 0 && <p class="router-warning">{heldWarning(held)} We leave {held === 1 ? 'it' : 'them'} out until checked with the maker.</p>}
+        <ol class="router-ranked" data-benchmark={benchmark.id}>
+          {shownRows(test, position).map(({ result, rank }) => <Evidence {benchmark} {result} {rank} />)}
+        </ol>
+        {reported.length > 0 && <details class="router-receipts">
+          <summary>Maker reports, not ranked ({reported.length})<span class="sr-only"> for {benchmark.name}</span></summary>
+          <ul class="router-ranked">{reported.map((result) => <Evidence {benchmark} {result} />)}</ul>
+        </details>}
+      </section>;
+    })}
+  </div>
+  {withoutResults.length > 0 && <div class="router-gaps">
+    <h3>Tests with no eligible scores</h3>
+    <ul>{withoutResults.map(({ benchmark }) => <li>{benchmark.name}</li>)}</ul>
+  </div>}
+</>}

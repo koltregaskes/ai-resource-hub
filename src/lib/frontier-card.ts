@@ -11,7 +11,7 @@ export function svgText(x: number, y: number, value: string | number, size = 30,
   return `<text x="${x}" y="${y}" font-size="${size}" fill="${fill}" ${attributes}>${escaped}</text>`;
 }
 
-export function cardFrame(section: string, headline: string, subtitle: string, content: string, source: string) {
+export function cardFrame(section: string, headline: string, subtitle: string, content: string, source: string, address = 'theairesourcehub.com/frontier/') {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${CARD_WIDTH} ${CARD_HEIGHT}"
     width="${CARD_WIDTH}" height="${CARD_HEIGHT}" font-family="Arial, sans-serif" role="img">
     <title>${headline.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</title>
@@ -27,7 +27,7 @@ export function cardFrame(section: string, headline: string, subtitle: string, c
     <path d="M70 791H1530" stroke="#6c5344"/>
     ${svgText(70, 829, source, 23, muted)}
     ${svgText(70, 866, 'THE AI RESOURCE HUB', 22, orange, 'font-weight="700" letter-spacing="2"')}
-    ${svgText(1530, 866, 'theairesourcehub.com/frontier/', 22, muted, 'text-anchor="end"')}
+    ${svgText(1530, 866, address, 22, muted, 'text-anchor="end"')}
   </svg>`;
 }
 

@@ -546,14 +546,119 @@ const VERIFIED_BENCHMARK_SCORE_EVIDENCE_BY_KEY = new Map(
   ]),
 );
 
+export type LiveBenchmarkEvidenceStatus = 'available' | 'partial' | 'unavailable';
+
+export interface CollectedBenchmarkEvidenceResult {
+  rows: VerifiedBenchmarkScoreEvidence[];
+  error: string | null;
+  status: LiveBenchmarkEvidenceStatus;
+  skippedCount: number;
+}
+
+function isNonEmptyEvidenceString(value: unknown): value is string {
+  return typeof value === 'string' && value.trim().length > 0;
+}
+
+function isPublicEvidenceHttpUrl(value: unknown): value is string {
+  if (!isNonEmptyEvidenceString(value)) return false;
+  try {
+    const parsed = new URL(value.trim());
+    return (parsed.protocol === 'http:' || parsed.protocol === 'https:')
+      && Boolean(parsed.hostname)
+      && !parsed.username
+      && !parsed.password;
+  } catch {
+    return false;
+  }
+}
+
+function isValidEvidenceMeasuredAt(value: unknown): value is string {
+  if (!isNonEmptyEvidenceString(value)) return false;
+  const trimmed = value.trim();
+  const match = /^(\d{4})-(\d{2})-(\d{2})(?:$|T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:\d{2})?)$/.exec(trimmed);
+  if (!match) return false;
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  const calendarDate = new Date(Date.UTC(year, month - 1, day));
+  if (
+    calendarDate.getUTCFullYear() !== year
+    || calendarDate.getUTCMonth() !== month - 1
+    || calendarDate.getUTCDate() !== day
+  ) {
+    return false;
+  }
+  return Number.isFinite(Date.parse(trimmed));
+}
+
+export function isVerifiedBenchmarkScoreEvidence(
+  row: unknown,
+): row is VerifiedBenchmarkScoreEvidence {
+  if (!row || typeof row !== 'object' || Array.isArray(row)) return false;
+  const candidate = row as Record<string, unknown>;
+  return isNonEmptyEvidenceString(candidate.modelId)
+    && isNonEmptyEvidenceString(candidate.benchmarkId)
+    && typeof candidate.score === 'number'
+    && Number.isFinite(candidate.score)
+    && isNonEmptyEvidenceString(candidate.source)
+    && isPublicEvidenceHttpUrl(candidate.sourceUrl)
+    && isValidEvidenceMeasuredAt(candidate.measuredAt)
+    && isNonEmptyEvidenceString(candidate.evidenceNote)
+    && (candidate.modelVersion === undefined || isNonEmptyEvidenceString(candidate.modelVersion))
+    && (
+      candidate.stderr === undefined
+      || (typeof candidate.stderr === 'number' && Number.isFinite(candidate.stderr) && candidate.stderr >= 0)
+    );
+}
+
+export function readCollectedBenchmarkEvidence(
+  file = 'data/pg-cache/benchmark_live_evidence.json',
+): CollectedBenchmarkEvidenceResult {
+  if (!existsSync(file)) {
+    return {
+      rows: [],
+      error: `Missing live benchmark evidence file: ${file}`,
+      status: 'unavailable',
+      skippedCount: 0,
+    };
+  }
+  try {
+    const parsed: unknown = JSON.parse(readFileSync(file, 'utf8'));
+    if (!Array.isArray(parsed)) {
+      return {
+        rows: [],
+        error: `Malformed live benchmark evidence in ${file}: expected a JSON array`,
+        status: 'unavailable',
+        skippedCount: 0,
+      };
+    }
+    const rows = parsed.filter(isVerifiedBenchmarkScoreEvidence);
+    const skippedCount = parsed.length - rows.length;
+    if (skippedCount > 0) {
+      return {
+        rows,
+        error: `Malformed live benchmark evidence in ${file}: skipped ${skippedCount} invalid row(s)`,
+        status: rows.length > 0 ? 'partial' : 'unavailable',
+        skippedCount,
+      };
+    }
+    return { rows, error: null, status: 'available', skippedCount: 0 };
+  } catch (cause) {
+    const detail = cause instanceof Error ? cause.message : String(cause);
+    return {
+      rows: [],
+      error: `Malformed live benchmark evidence in ${file}: ${detail}`,
+      status: 'unavailable',
+      skippedCount: 0,
+    };
+  }
+}
+
 let collectedEvidence: Map<string, VerifiedBenchmarkScoreEvidence> | undefined;
 
 function getCollectedEvidence() {
   if (collectedEvidence) return collectedEvidence;
-  const file = 'data/pg-cache/benchmark_live_evidence.json';
-  const rows: VerifiedBenchmarkScoreEvidence[] = existsSync(file)
-    ? JSON.parse(readFileSync(file, 'utf8'))
-    : [];
+  const { rows } = readCollectedBenchmarkEvidence();
   collectedEvidence = new Map(rows.map((row) => [benchmarkScoreKey(row.modelId, row.benchmarkId), row]));
   return collectedEvidence;
 }
@@ -569,6 +674,7 @@ function exactEvidenceText(value: unknown): string | null {
  */
 export function findVerifiedBenchmarkScoreEvidence(
   candidate: BenchmarkScoreEvidenceCandidate,
+  collectedByKey?: ReadonlyMap<string, VerifiedBenchmarkScoreEvidence>,
 ): VerifiedBenchmarkScoreEvidence | null {
   if (
     typeof candidate.model_id !== 'string'
@@ -580,7 +686,8 @@ export function findVerifiedBenchmarkScoreEvidence(
   }
 
   const key = benchmarkScoreKey(candidate.model_id, candidate.benchmark_id);
-  return [VERIFIED_BENCHMARK_SCORE_EVIDENCE_BY_KEY.get(key), getCollectedEvidence().get(key)].find((evidence) =>
+  const collected = collectedByKey ?? getCollectedEvidence();
+  return [VERIFIED_BENCHMARK_SCORE_EVIDENCE_BY_KEY.get(key), collected.get(key)].find((evidence) =>
     evidence && candidate.score === evidence.score
     && exactEvidenceText(candidate.source) === evidence.source
     && exactEvidenceText(candidate.source_url) === evidence.sourceUrl
