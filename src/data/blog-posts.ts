@@ -21,7 +21,7 @@ export const blogPosts: BlogPost[] = [
     title: 'Weekly letter: Opus 5.6 beats Opus 5.5 by 17 points on a facts test',
     description:
       'The AI week of 21 to 27 December 2026, then a closer look at which models to try first for facts and for hard problems, using dated test results.',
-    date: '2026-12-29',
+    date: '2026-12-31',
     type: 'News',
     readTime: '7 min',
   },
