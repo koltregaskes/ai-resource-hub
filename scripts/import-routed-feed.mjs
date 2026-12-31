@@ -1,7 +1,7 @@
 import { readFileSync, renameSync, writeFileSync, rmSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { ROUTED_FEED_FILE, ROUTED_FEED_SITE, selectRoutedArticles } from '../src/data/routed-news-input.mjs';
+import { auditRoutedArticles, holdFields, ROUTED_FEED_FILE, ROUTED_FEED_SITE, selectRoutedArticles } from '../src/data/routed-news-input.mjs';
 
 export function prepareRoutedFeed(input, previous, now = new Date()) {
   const generated = Date.parse(input?.generated);
@@ -28,6 +28,8 @@ export function prepareRoutedFeed(input, previous, now = new Date()) {
     generated: new Date(generated).toISOString(),
     provenance: 'central-routed-export',
     article_count: articles.length,
+    // Bad rows are dropped above, so record them here or nothing later can hold for them.
+    ...holdFields(auditRoutedArticles(input.articles, generated)),
     articles,
   };
 }
@@ -51,6 +53,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     } finally {
       rmSync(temp, { force: true });
     }
+    if (feed.unplaced) console.warn(`::warning::${feed.unplaced.length} row(s) can't be placed on a site; the daily edition is on hold.`);
     console.log(`Imported ${feed.article_count} central AI stories from ${feed.generated}.`);
   } catch (error) {
     console.error(error.message);

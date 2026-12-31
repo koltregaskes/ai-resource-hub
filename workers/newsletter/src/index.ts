@@ -14,6 +14,7 @@
  * Resend and Cloudflare accounts and the sending-domain DNS all wait for Kol.
  */
 import categoriesConfig from '../../../shared/news-categories.json';
+import { editionHoldReasons } from '../../../shared/edition-gate.mjs';
 import { buildConfirmEmail, buildDailyEmail, type EditionPayload } from './email';
 import { safeSendError, ProviderRejection, ResendClient, type OutgoingEmail } from './resend';
 import { memorySeed, memoryStore, memorySnapshot, neonStore, type Store, type Subscriber, type SendBatch } from './store';
@@ -352,6 +353,9 @@ export async function sendDaily(env: Env, store: Store, options: { force?: boole
   const response = await fetch(source, { headers: { Accept: 'application/json' } });
   if (!response.ok) throw new Error(`Edition fetch failed: HTTP ${response.status} from ${source}`);
   const edition = (await response.json()) as EditionPayload;
+  // Checked before the date and never skipped by force: one bad row stops the whole send.
+  const hold = editionHoldReasons(edition, CATEGORY_IDS);
+  if (hold.length) return { edition: edition.date, sent, skipped, recoveryFailures, batchFailures, hold, reason: 'edition is on hold; nothing sent' };
   if (!options.force && edition.date !== ukYesterday()) {
     return { edition: edition.date, sent, skipped, recoveryFailures, batchFailures, reason: "latest complete edition is not yesterday's; nothing sent" };
   }

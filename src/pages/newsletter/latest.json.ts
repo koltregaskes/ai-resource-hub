@@ -5,18 +5,20 @@
  * Shape matches EditionPayload in workers/newsletter/src/email.ts.
  */
 import type { APIRoute } from 'astro';
-import { getEditions, ukDate } from '../../data/newsletter-editions';
+import { getEditionHold, getEditions, ukDate } from '../../data/newsletter-editions';
 
 export const GET: APIRoute = ({ site }) => {
   const base = new URL(import.meta.env.BASE_URL, site ?? 'https://theairesourcehub.com');
   const today = ukDate(new Date());
   const latest = getEditions().find((edition) => edition.date < today);
   const stories = latest ? [latest.lead, ...latest.stories] : [];
+  const hold = getEditionHold();
   const body = latest
     ? {
         date: latest.date,
         dateLabel: latest.dateLabel,
         complete: true,
+        hold, // the writer and the Worker do nothing while this has a reason in it
         url: new URL(`newsletter/${latest.date}/`, base).href,
         sixtySeconds: latest.sixtySeconds.text,
         hasEditorialNotes: latest.hasEditorialNotes,
@@ -35,6 +37,6 @@ export const GET: APIRoute = ({ site }) => {
           whyItMatters: story.whyItMatters,
         })),
       }
-    : { date: null, complete: false, generatedAt: new Date().toISOString(), stories: [] };
+    : { date: null, complete: false, hold, generatedAt: new Date().toISOString(), stories: [] };
   return new Response(JSON.stringify(body, null, 2), { headers: { 'Content-Type': 'application/json; charset=utf-8' } });
 };

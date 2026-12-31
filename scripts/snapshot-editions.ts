@@ -14,7 +14,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { ARCHIVE_DIR, isArchivedDay, settledLiveDays, type ArchivedDay } from '../src/data/newsletter-editions';
+import { ARCHIVE_DIR, getEditionHold, isArchivedDay, settledLiveDays, type ArchivedDay } from '../src/data/newsletter-editions';
 import { STORY_ARCHIVE_DIR, settledLiveStoryDays, type ArchivedStoryDay } from '../src/data/news-stories';
 
 const dryRun = process.argv.includes('--dry-run');
@@ -41,6 +41,9 @@ function freeze(dir: string, label: string, days: Array<[string, unknown]>, buil
   }
   console.log(`snapshot-editions: ${label}: ${written} new snapshot(s)${dryRun ? ' (dry run)' : ''}; ${kept} already frozen`);
 }
+
+const hold = getEditionHold();
+if (hold.length) console.warn(`::warning::snapshot-editions: editions on hold, none frozen. ${hold.join('; ')}`);
 
 freeze(ARCHIVE_DIR, 'editions', settledLiveDays(now), (date, day) => {
   const snapshot: ArchivedDay = { version: 1, date, snapshotAt: now.toISOString(), totalAvailable: day.totalAvailable, stories: day.picked };

@@ -67,7 +67,7 @@ test('stories are grouped by UK day', () => {
 });
 
 const now = new Date('2026-11-12T06:30:00Z');
-const edition = (date, newest) => ({ date, newestStoryAt: newest, stories: [{ url: A, publishedAt: newest }] });
+const edition = (date, newest) => ({ date, newestStoryAt: newest, stories: [{ url: A, category: 'models', publishedAt: newest }] });
 const never = (path) => path.startsWith('src/data/newsletter-archive/'); // archive frozen, notes not written
 
 test('precheck: ready for yesterday with a fresh feed', () => {
@@ -89,6 +89,17 @@ test('precheck: skips when the file exists, the edition is not yesterday, or the
   assert.equal(decide(edition('2026-11-10', '2026-11-11T20:00:00Z'), now, never).reason, 'not-yesterday');
   assert.equal(decide(null, now, never).reason, 'fetch-failed');
   assert.equal(decide({ date: null, stories: [] }, now, never).reason, 'no-edition');
+});
+
+test('precheck: a held, damaged or gappy edition gets no notes', () => {
+  const good = edition('2026-11-11', '2026-11-11T23:50:00Z');
+  const reason = (change) => decide({ ...good, ...change }, now, never).reason;
+  assert.equal(reason({}), 'ready');
+  assert.equal(reason({ hold: ['row 3: unknown site'] }), 'held');
+  assert.equal(reason({ stories: [...good.stories, { ...good.stories[0], site: 'Al Resource Hub', category: 'tools' }] }), 'held');
+  const gap = [good.stories[0], , { ...good.stories[0], url: B }];
+  assert.equal(reason({ stories: gap }), 'held', 'a gap in memory');
+  assert.equal(reason({ stories: JSON.parse(JSON.stringify(gap)) }), 'held', 'a gap after JSON turned it into null');
 });
 
 test('precheck: yesterday is right across the clock change', () => {

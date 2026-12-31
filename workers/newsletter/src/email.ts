@@ -20,6 +20,8 @@ export interface EditionPayload {
   dateLabel: string;
   url: string;
   sixtySeconds: string;
+  /** Reasons the site is holding the edition; any entry stops the send. */
+  hold?: string[];
   stories: EditionStory[];
 }
 

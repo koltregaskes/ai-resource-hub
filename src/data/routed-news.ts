@@ -1,7 +1,8 @@
 /** The shared gatherer's routed feed, mapped to reader-facing news cards. */
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { ROUTED_FEED_FILE, ROUTED_FEED_SITE, selectRoutedArticles } from './routed-news-input.mjs';
+import { describeUnplaced } from '../../shared/edition-gate.mjs';
+import { auditRoutedArticles, ROUTED_FEED_FILE, ROUTED_FEED_SITE, selectRoutedArticles } from './routed-news-input.mjs';
 import { classifyNewsItem, getNewsCategory } from './news-categories';
 import type { NewsItem } from './news-digests';
 
@@ -24,7 +25,20 @@ export function readRoutedNewsSnapshot(feedPath = resolve(ROUTED_FEED_FILE), now
     throw new Error('Invalid central AI Resource Hub news snapshot.');
   }
 
-  return { generated: new Date(generated).toISOString(), articles: selectRoutedArticles(feed.articles, generated) };
+  // Rows the importer dropped, plus anything wrong in the stored file itself.
+  const audit = auditRoutedArticles(feed.articles, generated);
+  return {
+    generated: new Date(generated).toISOString(),
+    articles: selectRoutedArticles(feed.articles, generated),
+    held: [...new Set<string>([...(feed.held ?? []), ...audit.held])],
+    unplaced: [...(feed.unplaced ?? []), ...audit.unplaced],
+  };
+}
+
+/** What the daily edition must wait for or leave out. */
+export function loadRoutedHold(feedPath?: string, now?: Date): { hold: string[]; held: string[] } {
+  const snapshot = readRoutedNewsSnapshot(feedPath, now);
+  return { hold: describeUnplaced(snapshot?.unplaced ?? []), held: snapshot?.held ?? [] };
 }
 
 export function loadRoutedNewsCards(feedPath?: string, now?: Date): NewsItem[] {

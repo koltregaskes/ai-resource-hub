@@ -6,6 +6,7 @@
  *   node scripts/editorial-precheck.mjs [--url https://theairesourcehub.com/newsletter/latest.json] [--file local.json] [--now ISO]
  *
  * Prints one JSON object and exits 0. The writer only proceeds when "ok" is true.
+ *   ok: false, reason: "held"             a story can't be placed, or the list has a gap or a conflict; see "hold"
  *   ok: false, reason: "stale"            newest story more than 36 hours old: write nothing, log it
  *   ok: false, reason: "not-yesterday"    latest complete edition is not yesterday (UK)
  *   ok: false, reason: "already-written"  src/data/newsletter-editorial/<date>.json exists
@@ -16,6 +17,10 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import categoriesConfig from '../shared/news-categories.json' with { type: 'json' };
+import { editionHoldReasons } from '../shared/edition-gate.mjs';
+
+const CATEGORY_IDS = categoriesConfig.categories.map(({ id }) => id);
 
 export const DEFAULT_URL = 'https://theairesourcehub.com/newsletter/latest.json';
 export const MAX_AGE_HOURS = 36;
@@ -31,6 +36,8 @@ export function ukYesterday(now) {
 /** Pure decision. `edition` is the parsed latest.json or null; `exists` tells whether the file is already there. */
 export function decide(edition, now, exists) {
   if (!edition) return { ok: false, reason: 'fetch-failed' };
+  const hold = editionHoldReasons(edition, CATEGORY_IDS);
+  if (hold.length && Array.isArray(edition.stories)) return { ok: false, reason: 'held', date: edition.date ?? null, hold };
   if (!edition.date || !Array.isArray(edition.stories) || edition.stories.length === 0) return { ok: false, reason: 'no-edition' };
   const newest = edition.newestStoryAt ?? edition.stories.map((s) => s.publishedAt).filter(Boolean).sort().at(-1);
   const ageHours = newest ? (now.getTime() - Date.parse(newest)) / 3_600_000 : Infinity;
