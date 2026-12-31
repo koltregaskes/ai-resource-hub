@@ -38192,6 +38192,16 @@
   {
     "id": 1,
     "model_id": "claude-haiku-5.5",
+    "speed": 171,
+    "ttft": 762,
+    "provider_endpoint": "OpenRouter",
+    "recorded_at": "2026-12-31T09:00:00.000Z",
+    "source": "llm-bench (OpenRouter)",
+    "model_name": "Claude Haiku 5.5"
+  },
+  {
+    "id": 1,
+    "model_id": "claude-haiku-5.5",
     "speed": 213,
     "ttft": 732,
     "provider_endpoint": "OpenRouter",
@@ -117922,6 +117932,16 @@
   {
     "id": 2,
     "model_id": "claude-opus-5.5",
+    "speed": 68,
+    "ttft": 1589,
+    "provider_endpoint": "OpenRouter",
+    "recorded_at": "2026-12-31T09:00:01.000Z",
+    "source": "llm-bench (OpenRouter)",
+    "model_name": "Claude Opus 5.5"
+  },
+  {
+    "id": 2,
+    "model_id": "claude-opus-5.5",
     "speed": 88,
     "ttft": 1614,
     "provider_endpoint": "OpenRouter",
@@ -121218,6 +121238,16 @@
     "recorded_at": "2026-12-06T22:00:01.000Z",
     "source": "llm-bench (OpenRouter)",
     "model_name": "Claude Opus 5.5"
+  },
+  {
+    "id": 3,
+    "model_id": "claude-opus-5.6",
+    "speed": 33,
+    "ttft": 1163,
+    "provider_endpoint": "OpenRouter",
+    "recorded_at": "2026-12-31T09:00:02.000Z",
+    "source": "llm-bench (OpenRouter)",
+    "model_name": "Claude Opus 5.6"
   },
   {
     "id": 3,
@@ -471880,6 +471910,16 @@
     "model_name": "Gemini 4 Hydrogen"
   },
   {
+    "id": 6,
+    "model_id": "gemini-4-neon",
+    "speed": 5965,
+    "ttft": 2045,
+    "provider_endpoint": "OpenRouter",
+    "recorded_at": "2026-12-31T09:00:03.000Z",
+    "source": "llm-bench (OpenRouter)",
+    "model_name": "Gemini 4 Neon"
+  },
+  {
     "id": 5,
     "model_id": "gemini-4-neon",
     "speed": 587,
@@ -740730,6 +740770,16 @@
     "model_name": "GPT-5.6 Luna"
   },
   {
+    "id": 7,
+    "model_id": "gpt-6-luna",
+    "speed": 110,
+    "ttft": 700,
+    "provider_endpoint": "OpenRouter",
+    "recorded_at": "2026-12-31T09:00:00.000Z",
+    "source": "llm-bench (OpenRouter)",
+    "model_name": "GPT-6 Luna"
+  },
+  {
     "id": 6,
     "model_id": "gpt-6-luna",
     "speed": 171,
@@ -746110,6 +746160,16 @@
     "model_name": "GPT-6.1 Sol"
   },
   {
+    "id": 8,
+    "model_id": "gpt-6.2-sol",
+    "speed": 136,
+    "ttft": 1046,
+    "provider_endpoint": "OpenRouter",
+    "recorded_at": "2026-12-31T09:00:01.000Z",
+    "source": "llm-bench (OpenRouter)",
+    "model_name": "GPT-6.2 Sol"
+  },
+  {
     "id": 7,
     "model_id": "gpt-6.2-sol",
     "speed": 146,
@@ -749408,6 +749468,16 @@
     "recorded_at": "2026-12-06T22:00:01.000Z",
     "source": "llm-bench (OpenRouter)",
     "model_name": "GPT-6.2 Sol"
+  },
+  {
+    "id": 9,
+    "model_id": "gpt-6.3-astra",
+    "speed": 76,
+    "ttft": 2060,
+    "provider_endpoint": "OpenRouter",
+    "recorded_at": "2026-12-31T09:00:02.000Z",
+    "source": "llm-bench (OpenRouter)",
+    "model_name": "GPT-6.3 Astra"
   },
   {
     "id": 8,
@@ -826530,6 +826600,16 @@
     "model_name": "Grok 4"
   },
   {
+    "id": 10,
+    "model_id": "grok-4.3",
+    "speed": 1460,
+    "ttft": 2392,
+    "provider_endpoint": "OpenRouter",
+    "recorded_at": "2026-12-31T09:00:05.000Z",
+    "source": "llm-bench (OpenRouter)",
+    "model_name": "Grok 4.3"
+  },
+  {
     "id": 9,
     "model_id": "grok-4.3",
     "speed": 1341,
@@ -830140,6 +830220,16 @@
     "model_name": "Grok 4.3"
   },
   {
+    "id": 11,
+    "model_id": "grok-4.5",
+    "speed": 165,
+    "ttft": 969,
+    "provider_endpoint": "OpenRouter",
+    "recorded_at": "2026-12-31T09:00:04.000Z",
+    "source": "llm-bench (OpenRouter)",
+    "model_name": "Grok 4.5"
+  },
+  {
     "id": 10,
     "model_id": "grok-4.5",
     "speed": 211,
@@ -833748,6 +833838,16 @@
     "recorded_at": "2026-12-06T22:00:04.000Z",
     "source": "llm-bench (OpenRouter)",
     "model_name": "Grok 4.5"
+  },
+  {
+    "id": 12,
+    "model_id": "grok-4.7",
+    "speed": 288,
+    "ttft": 1061,
+    "provider_endpoint": "OpenRouter",
+    "recorded_at": "2026-12-31T09:00:04.000Z",
+    "source": "llm-bench (OpenRouter)",
+    "model_name": "Grok 4.7"
   },
   {
     "id": 11,
