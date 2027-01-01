@@ -118043,9 +118043,9 @@
   {
     "id": 281,
     "model_id": "deepseek-v4.1-flash-1214",
-    "input_price": 0.03,
-    "output_price": 0.12,
-    "recorded_at": "2027-01-01 08:04:06",
+    "input_price": 0.15,
+    "output_price": 0.6,
+    "recorded_at": "2027-01-01 09:02:26",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "DeepSeek V4.1 Flash 1214",
     "provider_name": "DeepSeek",
@@ -181291,6 +181291,17 @@
     "provider_colour": "#4285f4"
   },
   {
+    "id": 199,
+    "model_id": "gemini-3.6-flash",
+    "input_price": 1.5,
+    "output_price": 7.5,
+    "recorded_at": "2027-01-01 09:02:26",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "Gemini 3.6 Flash",
+    "provider_name": "Google",
+    "provider_colour": "#4285f4"
+  },
+  {
     "id": 338,
     "model_id": "gemini-3.7-flash",
     "input_price": 0.375,
@@ -182336,6 +182347,17 @@
     "provider_colour": "#4285f4"
   },
   {
+    "id": 328,
+    "model_id": "gemini-3.7-flash",
+    "input_price": 1.5,
+    "output_price": 7.5,
+    "recorded_at": "2027-01-01 09:02:26",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "Gemini 3.7 Flash",
+    "provider_name": "Google",
+    "provider_colour": "#4285f4"
+  },
+  {
     "id": 343,
     "model_id": "gemini-3.8-flash",
     "input_price": 0.75,
@@ -183155,6 +183177,17 @@
     "input_price": 0.825,
     "output_price": 4.125,
     "recorded_at": "2026-11-18 08:58:04",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "Gemini 3.8 Flash",
+    "provider_name": "Google",
+    "provider_colour": "#4285f4"
+  },
+  {
+    "id": 323,
+    "model_id": "gemini-3.8-flash",
+    "input_price": 1.65,
+    "output_price": 8.25,
+    "recorded_at": "2027-01-01 09:02:26",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "Gemini 3.8 Flash",
     "provider_name": "Google",
@@ -199938,9 +199971,9 @@
   {
     "id": 213,
     "model_id": "gemma-4",
-    "input_price": 0.079,
-    "output_price": 0.132,
-    "recorded_at": "2027-01-01 01:00:38",
+    "input_price": 0.059,
+    "output_price": 0.098,
+    "recorded_at": "2027-01-01 09:02:26",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "Gemma 4",
     "provider_name": "Google",

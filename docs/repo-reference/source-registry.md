@@ -1,14 +1,14 @@
 # Source Registry Snapshot
 
-Document built: 2027-01-01T08:04:24.191Z
+Document built: 2027-01-01T09:02:41.078Z
 
 Sync status: fresh
 
-Last sync attempted: 2027-01-01T08:04:23.053Z
+Last sync attempted: 2027-01-01T09:02:40.346Z
 
-Source edition generated: 2027-01-01T08:04:23.053Z
+Source edition generated: 2027-01-01T09:02:40.346Z
 
-Canonical configuration last verified: 2027-01-01T08:04:23.053Z
+Canonical configuration last verified: 2027-01-01T09:02:40.346Z
 
 Canonical source edition (SHA-256): {"siteFiltersSha256":"bad10f90faa07d54f4ce690f38214e0e06b7b46dbc1710c466d53bc45e7f5768","sourcesSha256":"3beeccf3a16e9aef10b0755eb8aea0523cf504a0896ffc11e1c1403761eec10f","estateManifestSha256":"a0aaffd48032be4a810d6152fecef37730130d3b2d1e3d655ede268b63f3b63f"}
 
@@ -25,7 +25,7 @@ Canonical config:
 
 | Metric | Value |
 | --- | --- |
-| Source edition generated | 01 Jan 2027, 08:04 UTC |
+| Source edition generated | 01 Jan 2027, 09:02 UTC |
 | Configured sources | 14 |
 | AI Resource Hub routed sources | 14 |
 | Automated sources | 14 |
