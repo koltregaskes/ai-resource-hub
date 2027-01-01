@@ -1,8 +1,8 @@
 {
   "site": "AI Resource Hub",
-  "generated": "2027-01-01T20:06:44.918Z",
+  "generated": "2027-01-01T20:54:39.271Z",
   "provenance": "automated-rss-fallback",
-  "article_count": 12,
+  "article_count": 11,
   "articles": [
     {
       "title": "Anthropic says it ‘unintentionally’ sent chat and location data to a third party",
@@ -113,16 +113,6 @@
       "tags": [],
       "importance": 0.5,
       "date": "2026-12-29T22:44:41.000Z"
-    },
-    {
-      "title": "XPeng CEO says humanoid robots could become more profitable than its cars",
-      "url": "https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/",
-      "source": "TechCrunch AI",
-      "summary": "XPeng founder and CEO He Xiaopeng told TechCrunch that he expects the company’s humanoid robotics business to generate more profit than its automotive business within three to four years.",
-      "category": "ai_tools",
-      "tags": [],
-      "importance": 0.5,
-      "date": "2026-12-29T20:15:00.000Z"
     }
   ]
 }
