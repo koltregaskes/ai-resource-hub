@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "date": "2026-12-31",
+  "snapshotAt": "2027-01-01T06:02:38.592Z",
+  "totalAvailable": 2,
+  "stories": [
+    {
+      "id": "https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/",
+      "title": "AI is coming up with math that even experts find strange",
+      "url": "https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/",
+      "source": "TechCrunch AI",
+      "summary": "AI may be coming up with ideas of its own now, including a strange new kind of math.",
+      "publishedAt": "2026-12-31T19:27:58.000Z",
+      "category": "tools",
+      "tags": [],
+      "importance": 0.5
+    },
+    {
+      "id": "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/",
+      "title": "The AI graveyard: a running list of projects and startups that didn’t make it",
+      "url": "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/",
+      "source": "TechCrunch AI",
+      "summary": "From Apple's repeatedly delayed Siri AI to OpenAI's messy \"super app\" launch, here's a look at the AI projects that shut down or missed expectations.",
+      "publishedAt": "2026-12-31T18:30:00.000Z",
+      "category": "tools",
+      "tags": [],
+      "importance": 0.5
+    }
+  ]
+}
