@@ -430861,9 +430861,9 @@
   {
     "id": 267,
     "model_id": "llama-3.1-8b",
-    "input_price": 0.05,
-    "output_price": 0.08,
-    "recorded_at": "2027-01-01 01:00:38",
+    "input_price": 0.02,
+    "output_price": 0.04,
+    "recorded_at": "2027-01-01 10:01:14",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "Llama 3.1 8B Instruct",
     "provider_name": "Meta",

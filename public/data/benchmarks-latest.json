@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T09:02:27.411Z",
+  "generatedAt": "2027-01-01T10:01:16.652Z",
   "newestMeasuredAt": "2026-12-29T13:33:21.000Z",
   "sources": [
     {
@@ -25,21 +25,21 @@
       "status": "live",
       "rows": 434,
       "newestMeasuredAt": "2026-12-29T13:33:21.000Z",
-      "lastLiveAt": "2027-01-01T09:02:27.411Z"
+      "lastLiveAt": "2027-01-01T10:01:16.652Z"
     },
     {
       "id": "duellab",
       "status": "live",
       "rows": 72,
       "newestMeasuredAt": "2026-12-27T00:05:56.000Z",
-      "lastLiveAt": "2027-01-01T09:02:27.411Z"
+      "lastLiveAt": "2027-01-01T10:01:16.652Z"
     },
     {
       "id": "ship-sense",
       "status": "live",
       "rows": 71,
       "newestMeasuredAt": "2026-12-18T00:00:00.000Z",
-      "lastLiveAt": "2027-01-01T09:02:27.411Z"
+      "lastLiveAt": "2027-01-01T10:01:16.652Z"
     }
   ]
 }
