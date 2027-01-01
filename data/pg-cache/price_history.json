@@ -359304,6 +359304,17 @@
     "provider_colour": "#10a37f"
   },
   {
+    "id": 390,
+    "model_id": "gpt-oss-safeguard-20b",
+    "input_price": 0.07,
+    "output_price": 0.2,
+    "recorded_at": "2027-01-01 07:03:22",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "gpt-oss-safeguard-20b",
+    "provider_name": "OpenAI",
+    "provider_colour": "#10a37f"
+  },
+  {
     "id": 84,
     "model_id": "grok-2",
     "input_price": 2,
