@@ -1,16 +1,15 @@
 # Recent Activity Snapshot
 
-Generated: 01 Jan 2027, 18:03 UTC
+Generated: 01 Jan 2027, 19:03 UTC
 
 This is the repo-readable mirror of the latest visible site and data activity.
 
 | Date | Category | Title | Detail | Route / source |
 | --- | --- | --- | --- | --- |
-| 01 Jan 2027, 18:03 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
+| 01 Jan 2027, 19:03 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
+| 01 Jan 2027, 16:56 UTC | digest | Anthropic says it ‘unintentionally’ sent chat and location data to a third party | The Verge AI featured in the latest daily brief. | [open](https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift) |
+| 01 Jan 2027, 16:56 UTC | digest | Published the 2027-01-01 daily digest | 1 stories captured from 1 sources. | `/news/` |
 | 01 Jan 2027, 00:00 UTC | jobs | Jobs market snapshot refreshed | 1,103 open roles across 10 tracked companies. | `/jobs/` |
-| 31 Dec 2026, 19:27 UTC | digest | AI is coming up with math that even experts find strange | TechCrunch AI featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/) |
-| 31 Dec 2026, 19:27 UTC | digest | Published the 2026-12-31 daily digest | 2 stories captured from 1 sources. | `/news/` |
-| 31 Dec 2026, 18:30 UTC | digest | The AI graveyard: a running list of projects and startups that didn’t make it | TechCrunch AI featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/) |
 | 31 Dec 2026, 12:00 UTC | blog | Weekly letter: Opus 5.6 beats Opus 5.5 by 17 points on a facts test | News · 7 min read. | `/blog/weekly-letter-21-to-27-december-2026/` |
 | 19 Nov 2026, 12:00 UTC | models | Ideogram 4.6 released | Model from Ideogram. View its catalogue entry. | `/models/ideogram-4.6/` |
 | 14 Nov 2026, 12:00 UTC | blog | Find out whether your RAG system found the answer first | Explainer · 5 min read. | `/blog/rag-retrieval-before-answer-quality/` |
@@ -26,3 +25,4 @@ This is the repo-readable mirror of the latest visible site and data activity.
 | 02 Apr 2026, 16:33 UTC | data | AAAI-26 appears in the events watchlist | Tracked as a conference signal date in the hub calendar. | `/events/` |
 | 02 Apr 2026, 16:33 UTC | data | The State of AI is tracked in the reports index | McKinsey is now part of the recurring reports watchlist. | `/reports/` |
 | 02 Apr 2026, 16:33 UTC | data | AI Index is tracked in the reports index | Stanford HAI is now part of the recurring reports watchlist. | `/reports/` |
+| 24 Feb 2026, 10:00 UTC | site | Shipped specialist leaderboards and provider comparison routes | Added fastest, cheapest, best value, multimodal, context, reasoning, and provider comparison pages. | `/leaderboard/` |
