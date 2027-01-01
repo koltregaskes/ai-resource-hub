@@ -1,17 +1,17 @@
 # Recent Activity Snapshot
 
-Generated: 31 Dec 2026, 22:40 UTC
+Generated: 01 Jan 2027, 00:00 UTC
 
 This is the repo-readable mirror of the latest visible site and data activity.
 
 | Date | Category | Title | Detail | Route / source |
 | --- | --- | --- | --- | --- |
-| 31 Dec 2026, 22:40 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
+| 01 Jan 2027, 00:00 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
+| 01 Jan 2027, 00:00 UTC | jobs | Jobs market snapshot refreshed | 1,103 open roles across 10 tracked companies. | `/jobs/` |
 | 31 Dec 2026, 19:27 UTC | digest | AI is coming up with math that even experts find strange | TechCrunch AI featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/) |
 | 31 Dec 2026, 19:27 UTC | digest | Published the 2026-12-31 daily digest | 2 stories captured from 1 sources. | `/news/` |
 | 31 Dec 2026, 18:30 UTC | digest | The AI graveyard: a running list of projects and startups that didn’t make it | TechCrunch AI featured in the latest daily brief. | [open](https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/) |
 | 31 Dec 2026, 12:00 UTC | blog | Weekly letter: Opus 5.6 beats Opus 5.5 by 17 points on a facts test | News · 7 min read. | `/blog/weekly-letter-21-to-27-december-2026/` |
-| 31 Dec 2026, 00:00 UTC | jobs | Jobs market snapshot refreshed | 1,103 open roles across 10 tracked companies. | `/jobs/` |
 | 19 Nov 2026, 12:00 UTC | models | Ideogram 4.6 released | Model from Ideogram. View its catalogue entry. | `/models/ideogram-4.6/` |
 | 14 Nov 2026, 12:00 UTC | blog | Find out whether your RAG system found the answer first | Explainer · 5 min read. | `/blog/rag-retrieval-before-answer-quality/` |
 | 14 Nov 2026, 12:00 UTC | blog | Overlapping document chunks has a bill you can count | Analysis · 5 min read. | `/blog/rag-chunk-overlap-budget/` |
