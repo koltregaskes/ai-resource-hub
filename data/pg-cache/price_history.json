@@ -467566,6 +467566,17 @@
     "provider_colour": "#e040fb"
   },
   {
+    "id": 180,
+    "model_id": "minimax-m3.1-flash",
+    "input_price": 0.15,
+    "output_price": 0.6,
+    "recorded_at": "2027-01-01 01:59:33",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "MiniMax M3.1 Flash",
+    "provider_name": "MiniMax",
+    "provider_colour": "#e040fb"
+  },
+  {
     "id": 288,
     "model_id": "minimax-m4",
     "input_price": 0.8,
@@ -658289,6 +658300,17 @@
     "input_price": 0.26,
     "output_price": 2.6,
     "recorded_at": "2026-11-22 00:59:30",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "Qwen3.5-27B",
+    "provider_name": "Alibaba",
+    "provider_colour": "#ff6a00"
+  },
+  {
+    "id": 365,
+    "model_id": "qwen3.5-27b",
+    "input_price": 0.195,
+    "output_price": 1.56,
+    "recorded_at": "2027-01-01 01:59:33",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "Qwen3.5-27B",
     "provider_name": "Alibaba",
