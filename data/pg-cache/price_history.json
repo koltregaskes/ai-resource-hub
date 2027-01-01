@@ -196152,6 +196152,17 @@
     "provider_colour": "#4285f4"
   },
   {
+    "id": 411,
+    "model_id": "gemma-3-4b-it",
+    "input_price": 0.04,
+    "output_price": 0.05,
+    "recorded_at": "2027-01-01 01:00:38",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "Gemma 3 4B",
+    "provider_name": "Google",
+    "provider_colour": "#4285f4"
+  },
+  {
     "id": 3843,
     "model_id": "gemma-3n-e4b-it",
     "input_price": 0.02,
@@ -199897,6 +199908,17 @@
     "input_price": 0.059,
     "output_price": 0.098,
     "recorded_at": "2026-12-31 22:40:19",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "Gemma 4",
+    "provider_name": "Google",
+    "provider_colour": "#4285f4"
+  },
+  {
+    "id": 213,
+    "model_id": "gemma-4",
+    "input_price": 0.079,
+    "output_price": 0.132,
+    "recorded_at": "2027-01-01 01:00:38",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "Gemma 4",
     "provider_name": "Google",
@@ -430765,6 +430787,17 @@
     "input_price": 0.02,
     "output_price": 0.04,
     "recorded_at": "2026-12-24 09:00:49",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "Llama 3.1 8B Instruct",
+    "provider_name": "Meta",
+    "provider_colour": "#0a66ff"
+  },
+  {
+    "id": 267,
+    "model_id": "llama-3.1-8b",
+    "input_price": 0.05,
+    "output_price": 0.08,
+    "recorded_at": "2027-01-01 01:00:38",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "Llama 3.1 8B Instruct",
     "provider_name": "Meta",
@@ -674481,6 +674514,17 @@
     "input_price": 0.45,
     "output_price": 3.2,
     "recorded_at": "2026-12-18 10:06:45",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "Qwen3.6 27B",
+    "provider_name": "Alibaba",
+    "provider_colour": "#ff6a00"
+  },
+  {
+    "id": 353,
+    "model_id": "qwen3.6-27b",
+    "input_price": 0.32,
+    "output_price": 3.2,
+    "recorded_at": "2027-01-01 01:00:38",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "Qwen3.6 27B",
     "provider_name": "Alibaba",
