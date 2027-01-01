@@ -117306,9 +117306,9 @@
   {
     "id": 319,
     "model_id": "deepseek-v4.1-flash",
-    "input_price": 0.13,
-    "output_price": 0.59,
-    "recorded_at": "2027-01-01 03:49:43",
+    "input_price": 0.05,
+    "output_price": 0.24,
+    "recorded_at": "2027-01-01 18:03:37",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "DeepSeek V4.1 Flash",
     "provider_name": "DeepSeek",
@@ -199971,9 +199971,9 @@
   {
     "id": 213,
     "model_id": "gemma-4",
-    "input_price": 0.041,
-    "output_price": 0.069,
-    "recorded_at": "2027-01-01 16:01:19",
+    "input_price": 0.059,
+    "output_price": 0.098,
+    "recorded_at": "2027-01-01 18:03:37",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "Gemma 4",
     "provider_name": "Google",
@@ -474595,6 +474595,17 @@
     "provider_colour": "#111827"
   },
   {
+    "id": 279,
+    "model_id": "mistral-5-flash",
+    "input_price": 0.168,
+    "output_price": 0.48,
+    "recorded_at": "2027-01-01 18:03:37",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "Mistral 5 Flash",
+    "provider_name": "Mistral",
+    "provider_colour": "#111827"
+  },
+  {
     "id": 283,
     "model_id": "mistral-5-nano",
     "input_price": 0.053,
@@ -474611,6 +474622,17 @@
     "input_price": 0.042,
     "output_price": 0.12,
     "recorded_at": "2026-12-18 03:27:27",
+    "source": "openrouter.ai/api/v1/models",
+    "model_name": "Mistral 5 Nano",
+    "provider_name": "Mistral",
+    "provider_colour": "#111827"
+  },
+  {
+    "id": 280,
+    "model_id": "mistral-5-nano",
+    "input_price": 0.084,
+    "output_price": 0.24,
+    "recorded_at": "2027-01-01 18:03:37",
     "source": "openrouter.ai/api/v1/models",
     "model_name": "Mistral 5 Nano",
     "provider_name": "Mistral",
