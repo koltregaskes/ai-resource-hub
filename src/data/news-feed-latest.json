@@ -1,9 +1,19 @@
 {
   "site": "AI Resource Hub",
-  "generated": "2027-01-01T16:01:41.203Z",
+  "generated": "2027-01-01T18:03:58.889Z",
   "provenance": "automated-rss-fallback",
   "article_count": 12,
   "articles": [
+    {
+      "title": "Anthropic says it ‘unintentionally’ sent chat and location data to a third party",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift",
+      "source": "The Verge AI",
+      "summary": "Anthropic said it \"unintentionally\" sent Claude chat titles and location data to the third-party fraud prevention platform, Sift, for more than two years. In an update on Friday, Anthropic wrote that \"Sift doesn't need all this data, and we shouldn't have sent it,\" as reported earlier by Axios and Business Insider. Sif",
+      "category": "ai_tools",
+      "tags": [],
+      "importance": 0.5,
+      "date": "2027-01-01T16:56:47.000Z"
+    },
     {
       "title": "AI is coming up with math that even experts find strange",
       "url": "https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/",
@@ -23,6 +33,16 @@
       "tags": [],
       "importance": 0.5,
       "date": "2026-12-31T18:30:00.000Z"
+    },
+    {
+      "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+      "url": "https://huggingface.co/blog/agentic-resource-discovery",
+      "source": "Hugging Face Blog",
+      "summary": "",
+      "category": "ai_research",
+      "tags": [],
+      "importance": 0.5,
+      "date": "2026-12-31T00:00:00.000Z"
     },
     {
       "title": "How to get the AI pop-ups in your Google Docs to go away",
@@ -85,16 +105,6 @@
       "date": "2026-12-30T00:02:26.000Z"
     },
     {
-      "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
-      "url": "https://huggingface.co/blog/agentic-resource-discovery",
-      "source": "Hugging Face Blog",
-      "summary": "",
-      "category": "ai_research",
-      "tags": [],
-      "importance": 0.5,
-      "date": "2026-12-30T00:00:00.000Z"
-    },
-    {
       "title": "Meta’s AI chief called humans ‘stupid’ and predicted a post-AI society where humans don’t work",
       "url": "https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording",
       "source": "The Verge AI",
@@ -113,16 +123,6 @@
       "tags": [],
       "importance": 0.5,
       "date": "2026-12-29T20:15:00.000Z"
-    },
-    {
-      "title": "Nvidia’s biggest startup bets since 2023, from AI labs to robots",
-      "url": "https://techcrunch.com/2026/12/29/nvidias-ai-empire-a-look-at-its-top-startup-investments/",
-      "source": "TechCrunch AI",
-      "summary": "Over the last few years, Nvidia has used its ballooning fortunes to invest in more than 100 AI startups. Here are the semiconductor giant's largest investments.",
-      "category": "ai_tools",
-      "tags": [],
-      "importance": 0.5,
-      "date": "2026-12-29T16:05:00.000Z"
     }
   ]
 }
