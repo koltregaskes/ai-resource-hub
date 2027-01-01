@@ -25,6 +25,8 @@ export type BlockedDataSource = {
   domains: readonly string[];
   /** Host + path prefixes for services hosted on shared platforms. */
   pathPrefixes?: readonly string[];
+  /** One dataset the publisher licenses separately. Only this exact address is exempt from the block. */
+  licensedDataset?: { url: string; licence: string; licenceUrl: string; recordedOn: string };
   reason: string;
   termsUrl: string;
   termsCheckedOn: string;
@@ -72,6 +74,12 @@ export const BLOCKED_DATA_SOURCES: readonly BlockedDataSource[] = [
       'huggingface.co/datasets/lmarena-ai/',
       'huggingface.co/datasets/lmarena/',
     ],
+    licensedDataset: {
+      url: 'https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset',
+      licence: 'CC BY 4.0',
+      licenceUrl: 'https://creativecommons.org/licenses/by/4.0/',
+      recordedOn: '2026-12-23',
+    },
     reason:
       'Terms of Use (updated 23 Feb 2026) bar programmatic access, manual or automated extraction of data, '
       + 'and reproduction or commercial use of the service output.',
@@ -110,6 +118,7 @@ function matchOne(label: string): BlockedDataSource | null {
   if (url) {
     const full = `${url.host}${url.path}`;
     for (const source of BLOCKED_DATA_SOURCES) {
+      if (source.licensedDataset && label.trim() === source.licensedDataset.url) continue;
       if (source.domains.some((domain) => url.host === domain || url.host.endsWith(`.${domain}`))) return source;
       if (source.pathPrefixes?.some((prefix) => full.startsWith(prefix))) return source;
     }

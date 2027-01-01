@@ -145,6 +145,7 @@ export function getSearchIndex(base: string): SearchItem[] {
     { id: 'model-prices', title: 'Official AI Model Pricing', description: 'Vendor list prices, billing units and verification dates' },
     { id: 'models', title: 'AI Model Directory', description: 'Search and filter tracked AI models by provider, category, status, release date, pricing, and benchmark coverage' },
     { id: 'benchmarks', title: 'AI Benchmark Library', description: 'Benchmark matrix, external benchmark sources, and reliability-eval references' },
+    { id: 'benchmarks/categories', title: 'AI Model Ranks by Category', description: 'Where each AI model is strong or weak: coding, maths, science and facts, with sources and dates' },
     { id: 'reliability-floor', title: 'Reliability Floor', description: 'Everyday trust benchmark for factuality, grounding, retrieval, memory, abstention, and instruction following' },
     { id: 'reports', title: 'AI Reports', description: 'Recurring AI reports, indexes, and research dashboards worth tracking' },
     { id: 'events', title: 'AI Events', description: 'Recurring AI conferences and industry events worth watching' },

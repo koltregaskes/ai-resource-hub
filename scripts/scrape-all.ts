@@ -37,6 +37,7 @@ async function main() {
     { name: 'Curated Catalogue Pricing (no live fetch)', script: 'scripts/scrapers/official-pricing.ts' },
     { name: 'Multi-Source Validator', script: 'scripts/scrapers/pricing.ts' },
     { name: 'Public Benchmarks', script: 'scripts/scrapers/benchmarks.ts' },
+    { name: 'Arena Category Ranks (Hugging Face dataset)', script: 'scripts/scrapers/arena-categories.ts' },
     { name: 'Speed & TTFT', script: 'scripts/scrapers/speed.ts' },
     { name: 'Creative Benchmarks', script: 'scripts/scrapers/creative-benchmarks.ts' },
     { name: 'Quality Score Calculator', script: 'scripts/scrapers/quality-scores.ts' },

@@ -1,0 +1,64 @@
+---
+import '../../../styles/landing.css';
+import { existsSync, readFileSync } from 'node:fs';
+import path from 'node:path';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import BenchmarkSourceStatus from '../../../components/BenchmarkSourceStatus.astro';
+import CategoryRanks from '../../../components/CategoryRanks';
+import { ARENA_DATASET_URL, ARENA_LICENCE_URL, ARENA_TERMS_URL, checkArenaSnapshot } from '../../../data/arena-categories';
+import { getEpochCategories } from '../../../data/category-ranks';
+
+const rawBase = import.meta.env.BASE_URL;
+const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
+const epoch = getEpochCategories();
+
+// The build stops here if the Arena file is a sample or has lost its licence or credit.
+const arenaFile = path.join(process.cwd(), 'public', 'data', 'arena-categories.json');
+const hasArena = existsSync(arenaFile);
+if (hasArena) checkArenaSnapshot(JSON.parse(readFileSync(arenaFile, 'utf8')));
+
+// Only the development server can show the made-up sample. A build never reads it.
+const samplePath = path.join(process.cwd(), 'scripts', 'fixtures', 'arena-categories.sample.json');
+const arenaSample = import.meta.env.DEV && process.env.AIRH_ARENA_SAMPLE === '1'
+  ? checkArenaSnapshot(JSON.parse(readFileSync(samplePath, 'utf8')), true)
+  : null;
+---
+
+<BaseLayout
+  title="AI Model Ranks by Category — The AI Resource Hub"
+  description="See where each AI model is strong or weak: its rank in coding, maths, science and facts, with a source and date on every result."
+>
+  <section class="airh-landing max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <nav class="text-xs text-(--color-text-muted) mb-4" aria-label="Breadcrumb">
+      <a href={base} class="hover:text-(--color-text-secondary) transition-colors">Home</a>
+      <span class="mx-2">/</span>
+      <a href={`${base}benchmarks/`} class="hover:text-(--color-text-secondary) transition-colors">Benchmarks</a>
+      <span class="mx-2">/</span>
+      <span class="text-(--color-text-secondary)">By category</span>
+    </nav>
+
+    <header class="airh-landing-head">
+      <div>
+        <h1>Ranks by category</h1>
+        <p>A model can lead at coding and trail at science. Pick a category, or read across one model.</p>
+      </div>
+    </header>
+
+    <CategoryRanks client:load epoch={epoch} arenaUrl={hasArena ? `${base}data/arena-categories.json` : null} arenaSample={arenaSample} modelsBase={`${base}models/`} />
+
+    <div class="mt-8 border-t border-(--color-border-strong) pt-5">
+      <h2 class="text-xl font-bold text-(--color-text-primary)">Where the ranks come from</h2>
+      <ul class="mt-3 max-w-3xl list-disc space-y-2 pl-5 text-sm text-(--color-text-secondary)">
+        <li>Epoch AI publishes scores, not ranks. We rank the models on this site that Epoch has tested. Equal scores share a place.</li>
+        <li>Each Epoch category is one test: {epoch.map((entry, index) => <>{index > 0 && ', '}{entry.label} is <a href={`${base}benchmarks/${entry.id}/`} class="underline">{entry.test}</a></>)}. We have no Epoch vision test, so vision is unknown there.</li>
+        <li>Arena ranks and ratings are Arena’s own, from people’s votes. We never mix them with Epoch’s scores or work out a new place for them.</li>
+        <li>
+          Arena data comes only from its <a href={ARENA_DATASET_URL} class="underline">dataset on Hugging Face</a>, marked <a href={ARENA_LICENCE_URL} class="underline">CC BY 4.0</a>.
+          We take nothing from the Arena website, which has <a href={ARENA_TERMS_URL} class="underline">separate terms</a>.
+        </li>
+        <li>“Unknown” means the source has no result we can match to the model. It doesn’t mean the model came last.</li>
+      </ul>
+      <BenchmarkSourceStatus scores={epoch.flatMap((entry) => entry.results.map((result) => ({ source: 'Epoch AI', measuredAt: result.date })))} />
+    </div>
+  </section>
+</BaseLayout>
