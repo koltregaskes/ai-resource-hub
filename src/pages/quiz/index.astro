@@ -492,7 +492,7 @@ const baseJSON = safeJson(base);
                   </div>
                   <div class="text-right shrink-0">
                     <div class="text-lg font-bold text-(--color-accent)">${pct}%</div>
-                    <div class="text-[10px] text-(--color-text-muted) uppercase tracking-wide">match</div>
+                    <div class="text-[12px] text-(--color-text-muted) uppercase tracking-wide">match</div>
                   </div>
                 </div>
 
@@ -504,28 +504,28 @@ const baseJSON = safeJson(base);
                 <!-- Key stats -->
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
                   <div class="p-2 rounded-lg bg-(--color-bg-secondary)">
-                    <div class="text-[10px] text-(--color-text-muted) uppercase tracking-wide mb-0.5">Evaluated composite</div>
+                    <div class="text-[12px] text-(--color-text-muted) uppercase tracking-wide mb-0.5">Evaluated composite</div>
                     <div class="text-sm font-semibold text-(--color-text-primary)">${model.evaluatedComposite}/100</div>
                   </div>
                   <div class="p-2 rounded-lg bg-(--color-bg-secondary)">
-                    <div class="text-[10px] text-(--color-text-muted) uppercase tracking-wide mb-0.5">Speed</div>
+                    <div class="text-[12px] text-(--color-text-muted) uppercase tracking-wide mb-0.5">Speed</div>
                     <div class="text-sm font-semibold text-(--color-text-primary)">${model.speed}/100</div>
                   </div>
                   <div class="p-2 rounded-lg bg-(--color-bg-secondary)">
-                    <div class="text-[10px] text-(--color-text-muted) uppercase tracking-wide mb-0.5">Context</div>
+                    <div class="text-[12px] text-(--color-text-muted) uppercase tracking-wide mb-0.5">Context</div>
                     <div class="text-sm font-semibold text-(--color-text-primary)">${formatContext(model.contextWindow)}</div>
                   </div>
                   <div class="p-2 rounded-lg bg-(--color-bg-secondary)">
-                    <div class="text-[10px] text-(--color-text-muted) uppercase tracking-wide mb-0.5">Input Price</div>
+                    <div class="text-[12px] text-(--color-text-muted) uppercase tracking-wide mb-0.5">Input Price</div>
                     <div class="text-sm font-semibold text-(--color-text-primary)">${formatPrice(model.inputPrice)}/M</div>
                   </div>
                 </div>
 
                 <!-- Tags -->
                 <div class="flex flex-wrap gap-1.5 mt-3">
-                  ${model.openSource ? '<span class="px-2 py-0.5 text-[10px] rounded-full bg-(--color-bg-tertiary) text-(--color-text-muted)">Open Source</span>' : ''}
-                  ${model.apiAvailable ? '<span class="px-2 py-0.5 text-[10px] rounded-full bg-(--color-bg-tertiary) text-(--color-text-muted)">API Available</span>' : ''}
-                  ${model.modality && model.modality !== 'text' ? '<span class="px-2 py-0.5 text-[10px] rounded-full bg-(--color-bg-tertiary) text-(--color-text-muted)">Multimodal</span>' : ''}
+                  ${model.openSource ? '<span class="px-2 py-0.5 text-[12px] rounded-full bg-(--color-bg-tertiary) text-(--color-text-muted)">Open Source</span>' : ''}
+                  ${model.apiAvailable ? '<span class="px-2 py-0.5 text-[12px] rounded-full bg-(--color-bg-tertiary) text-(--color-text-muted)">API Available</span>' : ''}
+                  ${model.modality && model.modality !== 'text' ? '<span class="px-2 py-0.5 text-[12px] rounded-full bg-(--color-bg-tertiary) text-(--color-text-muted)">Multimodal</span>' : ''}
                 </div>
 
                 <a href="${base}models/${model.id}/" class="inline-flex items-center gap-1 mt-3 text-sm font-medium text-(--color-accent) hover:underline">

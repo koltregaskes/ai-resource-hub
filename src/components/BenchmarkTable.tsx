@@ -289,9 +289,9 @@ export default function BenchmarkTable({ benchmarks, models }: Props) {
                           }}
                         >
                           {formatScore(score, b.id)}
-                          {isBest && <span className="ml-1 text-[0.6rem]" title="Best score">&#9733;</span>}
+                          {isBest && <span className="ml-1 text-[12px]" title="Best score">&#9733;</span>}
                         </span>
-                        <div className="font-sans text-[10px] text-[var(--color-text-muted)]">
+                        <div className="font-sans text-[12px] text-[var(--color-text-muted)]">
                           {evidence?.sourceUrl && <a href={evidence.sourceUrl} className="underline">{evidence.source ?? 'Source'}</a>}
                           {evidence?.measuredAt && <time className="block" dateTime={evidence.measuredAt}>{evidence.measuredAt.slice(0, 10)}</time>}
                         </div>

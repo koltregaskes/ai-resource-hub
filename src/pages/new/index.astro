@@ -89,7 +89,7 @@ function formatCountLabel(value: number, singular: string, pluralForm = `${singu
       <div class="editorial-burst editorial-burst-right"></div>
       <div class="relative grid gap-8 px-6 py-8 sm:px-8 lg:grid-cols-[minmax(0,1.45fr)_minmax(19rem,0.92fr)] lg:items-end lg:px-10 lg:py-10">
         <div class="max-w-3xl">
-          <p class="mb-3 text-[11px] uppercase tracking-[0.3em] text-(--color-accent-muted)">Release Coverage Desk</p>
+          <p class="mb-3 text-[12px] uppercase tracking-[0.3em] text-(--color-accent-muted)">Release Coverage Desk</p>
           <h1 class="max-w-3xl text-3xl font-black leading-[1.02] text-(--color-text-primary) sm:text-4xl lg:text-5xl">
             Model Release Desk
           </h1>
@@ -112,22 +112,22 @@ function formatCountLabel(value: number, singular: string, pluralForm = `${singu
 
     <div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4 mb-10">
       <div class="glass-panel rounded-[24px] p-5">
-        <p class="text-[11px] uppercase tracking-[0.24em] text-(--color-text-muted)">Tracked releases</p>
+        <p class="text-[12px] uppercase tracking-[0.24em] text-(--color-text-muted)">Tracked releases</p>
         <div class="mt-3 text-3xl font-black text-(--color-text-primary)">{modelReleaseDesk.stats.totalReleases}</div>
         <p class="mt-2 text-xs text-(--color-text-muted)">Model releases in the current editorial window.</p>
       </div>
       <div class="glass-panel rounded-[24px] p-5">
-        <p class="text-[11px] uppercase tracking-[0.24em] text-(--color-text-muted)">High priority</p>
+        <p class="text-[12px] uppercase tracking-[0.24em] text-(--color-text-muted)">High priority</p>
         <div class="mt-3 text-3xl font-black text-(--color-text-primary)">{modelReleaseDesk.stats.highPriority}</div>
         <p class="mt-2 text-xs text-(--color-text-muted)">Recent or especially urgent launches that deserve quick coverage.</p>
       </div>
       <div class="glass-panel rounded-[24px] p-5">
-        <p class="text-[11px] uppercase tracking-[0.24em] text-(--color-text-muted)">Ready for editor</p>
+        <p class="text-[12px] uppercase tracking-[0.24em] text-(--color-text-muted)">Ready for editor</p>
         <div class="mt-3 text-3xl font-black text-(--color-text-primary)">{modelReleaseDesk.stats.readyForEditor}</div>
         <p class="mt-2 text-xs text-(--color-text-muted)">Briefs with enough source signal to hand over immediately.</p>
       </div>
       <div class="glass-panel rounded-[24px] p-5">
-        <p class="text-[11px] uppercase tracking-[0.24em] text-(--color-text-muted)">Open / local angle</p>
+        <p class="text-[12px] uppercase tracking-[0.24em] text-(--color-text-muted)">Open / local angle</p>
         <div class="mt-3 text-3xl font-black text-(--color-text-primary)">{modelReleaseDesk.stats.openSource}</div>
         <p class="mt-2 text-xs text-(--color-text-muted)">Tracked releases that matter for open-weight or local-model coverage.</p>
       </div>
@@ -137,7 +137,7 @@ function formatCountLabel(value: number, singular: string, pluralForm = `${singu
       <div class="rounded-[28px] border border-(--color-border) bg-(--color-bg-card) p-6">
         <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between mb-5">
           <div>
-            <p class="text-[11px] uppercase tracking-[0.28em] text-(--color-text-muted)">Editor Queue</p>
+            <p class="text-[12px] uppercase tracking-[0.28em] text-(--color-text-muted)">Editor Queue</p>
             <h2 class="mt-2 text-2xl font-black text-(--color-text-primary)">Briefs that are ready to turn into posts</h2>
           </div>
           <span class="badge">{readyForEditor.length} ready now</span>
@@ -149,10 +149,10 @@ function formatCountLabel(value: number, singular: string, pluralForm = `${singu
               <div class="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
                 <div class="min-w-0 flex-1">
                   <div class="flex flex-wrap items-center gap-2">
-                    <span class={`rounded-full border px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] ${priorityMeta[release.priority].classes}`}>
+                    <span class={`rounded-full border px-3 py-1 text-[12px] font-semibold uppercase tracking-[0.16em] ${priorityMeta[release.priority].classes}`}>
                       {priorityMeta[release.priority].label}
                     </span>
-                    <span class={`rounded-full border px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] ${draftStatusMeta[release.draftStatus].classes}`}>
+                    <span class={`rounded-full border px-3 py-1 text-[12px] font-semibold uppercase tracking-[0.16em] ${draftStatusMeta[release.draftStatus].classes}`}>
                       {draftStatusMeta[release.draftStatus].label}
                     </span>
                     <span class="badge">{release.releaseDateLabel}</span>
@@ -167,29 +167,29 @@ function formatCountLabel(value: number, singular: string, pluralForm = `${singu
 
                   <div class="mt-4 flex flex-wrap gap-2">
                     {release.benchmarkHighlights.slice(0, 3).map((benchmark) => (
-                      <span class="rounded-full border border-(--color-border) bg-(--color-bg-primary)/70 px-3 py-1 text-[11px] text-(--color-text-secondary)">
+                      <span class="rounded-full border border-(--color-border) bg-(--color-bg-primary)/70 px-3 py-1 text-[12px] text-(--color-text-secondary)">
                         {benchmark.benchmark_name}: {benchmark.score}{benchmark.scale_max > 0 ? `/${benchmark.scale_max}` : ''}
                       </span>
                     ))}
                     {release.openSource && (
-                      <span class="rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3 py-1 text-[11px] text-emerald-100">Open / local angle</span>
+                      <span class="rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3 py-1 text-[12px] text-emerald-100">Open / local angle</span>
                     )}
                     {!release.apiAvailable && (
-                      <span class="rounded-full border border-amber-500/25 bg-amber-500/10 px-3 py-1 text-[11px] text-amber-100">{release.apiAvailable == null ? 'API unverified' : 'Limited access'}</span>
+                      <span class="rounded-full border border-amber-500/25 bg-amber-500/10 px-3 py-1 text-[12px] text-amber-100">{release.apiAvailable == null ? 'API unverified' : 'Limited access'}</span>
                     )}
                   </div>
                 </div>
 
                 <div class="w-full rounded-[22px] border border-(--color-border) bg-(--color-bg-primary)/70 p-4 lg:max-w-[18rem]">
-                  <p class="text-[11px] uppercase tracking-[0.22em] text-(--color-text-muted)">Draft handoff</p>
+                  <p class="text-[12px] uppercase tracking-[0.22em] text-(--color-text-muted)">Draft handoff</p>
                   <div class="mt-3 space-y-2 text-sm text-(--color-text-secondary)">
                     <p>{formatCountLabel(Number(release.storyCount), 'related story', 'related stories')} routed in</p>
                     <p>{formatCountLabel(Number(release.benchmarkCount), 'benchmark signal')} tracked</p>
                     <p>{formatCountLabel(Number(release.sourceCount), 'source')} attached</p>
                   </div>
                   <div class="mt-4 rounded-2xl border border-(--color-border) bg-(--color-bg-card) px-3 py-2">
-                    <p class="text-[11px] uppercase tracking-[0.18em] text-(--color-text-muted)">Draft file</p>
-                    <p class="mt-1 break-all font-mono text-[11px] text-(--color-text-secondary)">{release.draftPath}</p>
+                    <p class="text-[12px] uppercase tracking-[0.18em] text-(--color-text-muted)">Draft file</p>
+                    <p class="mt-1 break-all font-mono text-[12px] text-(--color-text-secondary)">{release.draftPath}</p>
                   </div>
                 </div>
               </div>
@@ -209,7 +209,7 @@ function formatCountLabel(value: number, singular: string, pluralForm = `${singu
       </div>
 
       <div class="rounded-[28px] border border-(--color-border-accent) bg-(--color-accent-glow) p-6">
-        <p class="text-[11px] uppercase tracking-[0.28em] text-(--color-accent)">Coverage rules</p>
+        <p class="text-[12px] uppercase tracking-[0.28em] text-(--color-accent)">Coverage rules</p>
         <h2 class="mt-2 text-xl font-black text-(--color-text-primary)">How we keep release posts clean</h2>
         <div class="mt-4 space-y-3 text-sm leading-relaxed text-(--color-text-secondary)">
           <p>Official launch posts and provider docs come first. If we cannot point to the primary source, it should not be treated as a finished release brief.</p>
@@ -219,7 +219,7 @@ function formatCountLabel(value: number, singular: string, pluralForm = `${singu
         </div>
 
         <div class="mt-6 rounded-[22px] border border-(--color-border) bg-(--color-bg-primary)/65 p-4">
-          <p class="text-[11px] uppercase tracking-[0.18em] text-(--color-text-muted)">Good launch post checklist</p>
+          <p class="text-[12px] uppercase tracking-[0.18em] text-(--color-text-muted)">Good launch post checklist</p>
           <ul class="mt-3 space-y-2 text-sm text-(--color-text-secondary)">
             <li>Explain what actually launched, not just the marketing line.</li>
             <li>State what changed versus the previous model family.</li>
@@ -233,7 +233,7 @@ function formatCountLabel(value: number, singular: string, pluralForm = `${singu
     <div class="rounded-[28px] border border-(--color-border) bg-(--color-bg-card) p-6 mb-10">
       <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between mb-5">
         <div>
-          <p class="text-[11px] uppercase tracking-[0.28em] text-(--color-text-muted)">Release Radar</p>
+          <p class="text-[12px] uppercase tracking-[0.28em] text-(--color-text-muted)">Release Radar</p>
           <h2 class="mt-2 text-2xl font-black text-(--color-text-primary)">Everything currently in the release window</h2>
         </div>
         <span class="badge">{releases.length} total</span>
@@ -245,10 +245,10 @@ function formatCountLabel(value: number, singular: string, pluralForm = `${singu
             <div class="flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between">
               <div class="min-w-0 flex-1">
                 <div class="flex flex-wrap items-center gap-2">
-                  <span class={`rounded-full border px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] ${priorityMeta[release.priority].classes}`}>
+                  <span class={`rounded-full border px-3 py-1 text-[12px] font-semibold uppercase tracking-[0.16em] ${priorityMeta[release.priority].classes}`}>
                     {priorityMeta[release.priority].label}
                   </span>
-                  <span class={`rounded-full border px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] ${draftStatusMeta[release.draftStatus].classes}`}>
+                  <span class={`rounded-full border px-3 py-1 text-[12px] font-semibold uppercase tracking-[0.16em] ${draftStatusMeta[release.draftStatus].classes}`}>
                     {release.officialUrl ? 'Provider confirmed' : 'Awaiting official source'}
                   </span>
                   <span class="badge">{release.officialUrl ? '' : 'Catalogue date · '}{formatDate(release.releaseDate)}</span>
@@ -269,19 +269,19 @@ function formatCountLabel(value: number, singular: string, pluralForm = `${singu
 
                 <div class="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
                   <div class="rounded-2xl border border-(--color-border) bg-(--color-bg-primary)/70 px-3 py-3">
-                    <p class="text-[11px] uppercase tracking-[0.16em] text-(--color-text-muted)">Context</p>
+                    <p class="text-[12px] uppercase tracking-[0.16em] text-(--color-text-muted)">Context</p>
                     <p class="mt-2 text-sm font-semibold text-(--color-text-primary)">{formatTokens(release.contextWindow)}</p>
                   </div>
                   <div class="rounded-2xl border border-(--color-border) bg-(--color-bg-primary)/70 px-3 py-3">
-                    <p class="text-[11px] uppercase tracking-[0.16em] text-(--color-text-muted)">Pricing</p>
+                    <p class="text-[12px] uppercase tracking-[0.16em] text-(--color-text-muted)">Pricing</p>
                     <p class="mt-2 text-sm font-semibold text-(--color-text-primary)">{release.category === 'llm' ? formatPrice(release.inputPrice, release.outputPrice) : 'See model page'}</p>
                   </div>
                   <div class="rounded-2xl border border-(--color-border) bg-(--color-bg-primary)/70 px-3 py-3">
-                    <p class="text-[11px] uppercase tracking-[0.16em] text-(--color-text-muted)">Benchmarks</p>
+                    <p class="text-[12px] uppercase tracking-[0.16em] text-(--color-text-muted)">Benchmarks</p>
                     <p class="mt-2 text-sm font-semibold text-(--color-text-primary)">{release.benchmarkCount}</p>
                   </div>
                   <div class="rounded-2xl border border-(--color-border) bg-(--color-bg-primary)/70 px-3 py-3">
-                    <p class="text-[11px] uppercase tracking-[0.16em] text-(--color-text-muted)">Coverage</p>
+                    <p class="text-[12px] uppercase tracking-[0.16em] text-(--color-text-muted)">Coverage</p>
                     <p class="mt-2 text-sm font-semibold text-(--color-text-primary)">{formatCountLabel(Number(release.storyCount), 'story', 'stories')}</p>
                   </div>
                 </div>
@@ -293,7 +293,7 @@ function formatCountLabel(value: number, singular: string, pluralForm = `${singu
                         href={story.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="rounded-full border border-(--color-border) bg-(--color-bg-card) px-3 py-1 text-[11px] text-(--color-text-secondary) transition-colors hover:text-(--color-text-primary)"
+                        class="rounded-full border border-(--color-border) bg-(--color-bg-card) px-3 py-1 text-[12px] text-(--color-text-secondary) transition-colors hover:text-(--color-text-primary)"
                       >
                         {story.source}
                       </a>
@@ -303,7 +303,7 @@ function formatCountLabel(value: number, singular: string, pluralForm = `${singu
               </div>
 
               <div class="w-full rounded-[22px] border border-(--color-border) bg-(--color-bg-primary)/65 p-4 xl:max-w-[20rem]">
-                <p class="text-[11px] uppercase tracking-[0.18em] text-(--color-text-muted)">What to cover</p>
+                <p class="text-[12px] uppercase tracking-[0.18em] text-(--color-text-muted)">What to cover</p>
                 <ul class="mt-3 space-y-2 text-sm text-(--color-text-secondary)">
                   {release.checklist.slice(0, 4).map((item) => (
                     <li>{item}</li>
@@ -318,7 +318,7 @@ function formatCountLabel(value: number, singular: string, pluralForm = `${singu
 
     <div class="grid gap-4 lg:grid-cols-2">
       <div class="rounded-[28px] border border-(--color-border) bg-(--color-bg-card) p-6">
-        <p class="text-[11px] uppercase tracking-[0.28em] text-(--color-text-muted)">Open / Local Radar</p>
+        <p class="text-[12px] uppercase tracking-[0.28em] text-(--color-text-muted)">Open / Local Radar</p>
         <h2 class="mt-2 text-xl font-black text-(--color-text-primary)">Releases that matter for local model guides</h2>
         <div class="mt-4 space-y-3">
           {openSourceReleases.slice(0, 6).map((release) => (
@@ -334,7 +334,7 @@ function formatCountLabel(value: number, singular: string, pluralForm = `${singu
       </div>
 
       <div class="rounded-[28px] border border-(--color-border) bg-(--color-bg-card) p-6">
-        <p class="text-[11px] uppercase tracking-[0.28em] text-(--color-text-muted)">Next step</p>
+        <p class="text-[12px] uppercase tracking-[0.28em] text-(--color-text-muted)">Next step</p>
         <h2 class="mt-2 text-xl font-black text-(--color-text-primary)">Turn the best briefs into public posts</h2>
         <p class="mt-4 text-sm leading-relaxed text-(--color-text-secondary)">
           The release desk is the intake layer. Once a brief is editor-ready, the next move is to turn it into a proper blog post with a clear angle: what launched, how the evidence looks so far, and why people should care.

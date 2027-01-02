@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   Chart as ChartJS,
   CategoryScale,
@@ -27,13 +27,32 @@ interface Props {
   providerColour: string;
 }
 
+function readThemePalette() {
+  if (typeof document === 'undefined') {
+    return {
+      textPrimary: '#f1f5f9',
+      textSecondary: '#94a3b8',
+      textMuted: '#64748b',
+      grid: 'rgba(255, 241, 224, 0.12)',
+    };
+  }
+  const styles = getComputedStyle(document.documentElement);
+  return {
+    textPrimary: styles.getPropertyValue('--color-text-primary').trim() || '#f1f5f9',
+    textSecondary: styles.getPropertyValue('--color-text-secondary').trim() || '#94a3b8',
+    textMuted: styles.getPropertyValue('--color-text-muted').trim() || '#64748b',
+    grid: styles.getPropertyValue('--color-border').trim() || 'rgba(255, 241, 224, 0.12)',
+  };
+}
+
 export default function PriceTrendChart({ data, modelName, providerColour }: Props) {
   const chartRef = useRef<ChartJS<'line'> | null>(null);
+  const [palette, setPalette] = useState(readThemePalette);
 
   useEffect(() => {
-    // Re-render chart when theme changes
+    setPalette(readThemePalette());
     const observer = new MutationObserver(() => {
-      chartRef.current?.update();
+      setPalette(readThemePalette());
     });
     observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     return () => observer.disconnect();
@@ -63,7 +82,7 @@ export default function PriceTrendChart({ data, modelName, providerColour }: Pro
       {
         label: 'Output $/M',
         data: data.map(d => d.outputPrice),
-        borderColor: '#94a3b8',
+        borderColor: palette.textSecondary,
         backgroundColor: '#94a3b820',
         borderWidth: 2,
         pointRadius: 3,
@@ -86,8 +105,8 @@ export default function PriceTrendChart({ data, modelName, providerColour }: Pro
       legend: {
         position: 'top',
         labels: {
-          color: '#94a3b8',
-          font: { size: 11, family: 'Inter, system-ui, sans-serif' },
+          color: palette.textSecondary,
+          font: { size: 12, family: 'Inter, system-ui, sans-serif' },
           usePointStyle: true,
           pointStyle: 'circle',
           padding: 16,
@@ -96,7 +115,7 @@ export default function PriceTrendChart({ data, modelName, providerColour }: Pro
       title: {
         display: true,
         text: `${modelName} — Price History`,
-        color: '#f1f5f9',
+        color: palette.textPrimary,
         font: { size: 14, weight: 'bold', family: 'Inter, system-ui, sans-serif' },
         padding: { bottom: 12 },
       },
@@ -108,6 +127,9 @@ export default function PriceTrendChart({ data, modelName, providerColour }: Pro
         borderWidth: 1,
         padding: 10,
         displayColors: true,
+        titleFont: { size: 12, weight: 'bold', family: 'Inter, system-ui, sans-serif' },
+        bodyFont: { size: 12, family: 'Inter, system-ui, sans-serif' },
+        footerFont: { size: 12, family: 'Inter, system-ui, sans-serif' },
         callbacks: {
           label: (ctx) => {
             const y = ctx.parsed.y;
@@ -119,19 +141,19 @@ export default function PriceTrendChart({ data, modelName, providerColour }: Pro
     scales: {
       x: {
         ticks: {
-          color: '#64748b',
-          font: { size: 10, family: 'Inter, system-ui, sans-serif' },
+          color: palette.textMuted,
+          font: { size: 12, family: 'Inter, system-ui, sans-serif' },
         },
-        grid: { color: '#1e1e3a' },
+        grid: { color: palette.grid },
       },
       y: {
         beginAtZero: true,
         ticks: {
-          color: '#64748b',
-          font: { size: 10, family: 'Inter, system-ui, sans-serif' },
+          color: palette.textMuted,
+          font: { size: 12, family: 'Inter, system-ui, sans-serif' },
           callback: (value) => `$${value}`,
         },
-        grid: { color: '#1e1e3a' },
+        grid: { color: palette.grid },
       },
     },
   };

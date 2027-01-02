@@ -118,7 +118,7 @@ const moderate = speedModels.filter(m => m.speed >= 20 && m.speed < 50);
                         <span class="w-2 h-2 rounded-full shrink-0" style={`background-color: ${m.provider_colour}`}></span>
                         <span class="font-medium">{m.name}</span>
                       </a>
-                      <span class="text-[10px] text-(--color-text-muted)">{m.provider}</span>
+                      <span class="text-[12px] text-(--color-text-muted)">{m.provider}</span>
                     </td>
                     <td class="py-3 px-4 text-right">
                       <span class={`font-mono font-bold ${m.ttft < 200 ? 'text-(--color-success)' : m.ttft < 300 ? 'text-(--color-accent)' : 'text-(--color-text-secondary)'}`}>

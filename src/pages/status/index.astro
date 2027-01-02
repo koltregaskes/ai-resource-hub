@@ -155,7 +155,7 @@ function getProviderHref(provider: ProviderStatusEntry): string | null {
       <div class="relative p-6 sm:p-8 lg:p-10">
         <div class="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <div class="max-w-3xl">
-            <p class="text-[11px] uppercase tracking-[0.3em] text-orange-200/70 mb-3">AI Operations Board</p>
+            <p class="text-[12px] uppercase tracking-[0.3em] text-orange-200/70 mb-3">AI Operations Board</p>
             <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black text-white leading-[1.02] mb-4">
               AI provider status
             </h1>
@@ -173,22 +173,22 @@ function getProviderHref(provider: ProviderStatusEntry): string | null {
 
         {monitoredProviders.length > 0 && <div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4 mt-8">
           <div class="rounded-2xl border border-white/10 bg-white/[0.04] p-4 backdrop-blur-sm">
-            <p class="text-[11px] uppercase tracking-[0.26em] text-slate-400 mb-2">Monitored Labs</p>
+            <p class="text-[12px] uppercase tracking-[0.26em] text-slate-400 mb-2">Monitored Labs</p>
             <div class="text-3xl font-black text-white">{monitoredProviders.length}</div>
             <p class="text-xs text-slate-400 mt-2">Providers included in this snapshot.</p>
           </div>
           <div class="rounded-2xl border border-white/10 bg-white/[0.04] p-4 backdrop-blur-sm">
-            <p class="text-[11px] uppercase tracking-[0.26em] text-slate-400 mb-2">Open at last check</p>
+            <p class="text-[12px] uppercase tracking-[0.26em] text-slate-400 mb-2">Open at last check</p>
             <div class="text-3xl font-black text-white">{totalActiveIncidents}</div>
             <p class="text-xs text-slate-400 mt-2">Incidents the providers reported as open.</p>
           </div>
           <div class="rounded-2xl border border-white/10 bg-white/[0.04] p-4 backdrop-blur-sm">
-            <p class="text-[11px] uppercase tracking-[0.26em] text-slate-400 mb-2">Labs reporting issues</p>
+            <p class="text-[12px] uppercase tracking-[0.26em] text-slate-400 mb-2">Labs reporting issues</p>
             <div class="text-3xl font-black text-white">{impactedProviders}</div>
             <p class="text-xs text-slate-400 mt-2">Providers reporting an issue or maintenance at the last check.</p>
           </div>
           <div class="rounded-2xl border border-white/10 bg-white/[0.04] p-4 backdrop-blur-sm">
-            <p class="text-[11px] uppercase tracking-[0.26em] text-slate-400 mb-2">Direct Link Only</p>
+            <p class="text-[12px] uppercase tracking-[0.26em] text-slate-400 mb-2">Direct Link Only</p>
             <div class="text-3xl font-black text-white">{linkOnlyProviders.length}</div>
             <p class="text-xs text-slate-400 mt-2">Providers whose current status is available from their official pages.</p>
           </div>
@@ -210,7 +210,7 @@ function getProviderHref(provider: ProviderStatusEntry): string | null {
                   <span class={`h-3 w-3 rounded-full shrink-0 ${dotClasses(provider.overallStatus)}`}></span>
                   <h3 class="text-lg font-black text-(--color-text-primary)">{provider.name}</h3>
                 </div>
-                <span class={`inline-block max-w-full rounded-xl border px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] wrap-anywhere ${statusClasses(provider.overallStatus)}`}>
+                <span class={`inline-block max-w-full rounded-xl border px-2.5 py-1 text-[12px] font-semibold uppercase tracking-[0.18em] wrap-anywhere ${statusClasses(provider.overallStatus)}`}>
                   {provider.overallLabel}
                 </span>
                 <p class="text-sm text-(--color-text-secondary)">{provider.summary ?? provider.overallLabel}</p>
@@ -229,10 +229,10 @@ function getProviderHref(provider: ProviderStatusEntry): string | null {
 
               {provider.components.length > 0 && (
                 <div class="mb-4">
-                  <p class="text-[11px] uppercase tracking-[0.2em] text-(--color-text-muted) mb-2">Component watch</p>
+                  <p class="text-[12px] uppercase tracking-[0.2em] text-(--color-text-muted) mb-2">Component watch</p>
                   <div class="flex flex-wrap gap-2">
                     {provider.components.slice(0, 6).map((component) => (
-                      <span class={`inline-flex items-center gap-2 rounded-full border px-2.5 py-1 text-[11px] ${componentStatusClasses(component.status)}`}>
+                      <span class={`inline-flex items-center gap-2 rounded-full border px-2.5 py-1 text-[12px] ${componentStatusClasses(component.status)}`}>
                         <span class="truncate max-w-[10rem]">{component.name}</span>
                       </span>
                     ))}
@@ -242,7 +242,7 @@ function getProviderHref(provider: ProviderStatusEntry): string | null {
 
               {incidents.length > 0 && (
                 <div class="mb-4 rounded-2xl border border-(--color-border) bg-(--color-bg-tertiary) p-4">
-                  <p class="text-[11px] uppercase tracking-[0.2em] text-(--color-text-muted) mb-3">{incidentLabel}</p>
+                  <p class="text-[12px] uppercase tracking-[0.2em] text-(--color-text-muted) mb-3">{incidentLabel}</p>
                   <div class="space-y-3">
                     {incidents.slice(0, 3).map((incident) => (
                       <div class="border-b border-(--color-border)/70 pb-3 last:border-b-0 last:pb-0">
@@ -253,7 +253,7 @@ function getProviderHref(provider: ProviderStatusEntry): string | null {
                               : <p class="text-sm font-semibold text-(--color-text-primary)">{incident.title}</p>}
                           </div>
                           {(incident.updatedAt || incident.startedAt) && formatUkTime(incident.updatedAt || incident.startedAt) && (
-                            <time datetime={incident.updatedAt || incident.startedAt} class="text-right text-[11px] text-(--color-text-muted)">
+                            <time datetime={incident.updatedAt || incident.startedAt} class="text-right text-[12px] text-(--color-text-muted)">
                               {formatUkTime(incident.updatedAt || incident.startedAt)}
                             </time>
                           )}
@@ -309,7 +309,7 @@ function getProviderHref(provider: ProviderStatusEntry): string | null {
       <div class="rounded-3xl border border-(--color-border) bg-(--color-bg-card) p-6 mb-10">
         <div class="flex items-center justify-between gap-4 mb-4">
           <div>
-            <p class="text-[11px] uppercase tracking-[0.28em] text-(--color-text-muted) mb-2">Direct Links</p>
+            <p class="text-[12px] uppercase tracking-[0.28em] text-(--color-text-muted) mb-2">Direct Links</p>
             <h2 class="text-xl font-black text-(--color-text-primary)">Official status pages</h2>
           </div>
           <span class="rounded-full border border-(--color-border) bg-(--color-bg-tertiary) px-3 py-1 text-xs text-(--color-text-secondary)">
@@ -342,7 +342,7 @@ function getProviderHref(provider: ProviderStatusEntry): string | null {
 
     <div class="rounded-3xl border border-(--color-border) bg-(--color-bg-card) overflow-hidden mb-10">
       <div class="px-6 py-5 border-b border-(--color-border)">
-        <p class="text-[11px] uppercase tracking-[0.28em] text-(--color-text-muted) mb-2">Official Directory</p>
+        <p class="text-[12px] uppercase tracking-[0.28em] text-(--color-text-muted) mb-2">Official Directory</p>
         <h2 class="text-2xl font-black text-(--color-text-primary)">Tracked providers with known status pages</h2>
         <p class="text-sm text-(--color-text-secondary) mt-2 max-w-3xl">
           Use the official pages below for current status across more providers.
@@ -385,7 +385,7 @@ function getProviderHref(provider: ProviderStatusEntry): string | null {
                   </td>
                   <td class="py-3 px-4">
                     {liveEntry ? (
-                      <span class={`inline-flex items-center gap-2 rounded-full border px-2.5 py-1 text-[11px] ${statusClasses(liveEntry.overallStatus)}`}>
+                      <span class={`inline-flex items-center gap-2 rounded-full border px-2.5 py-1 text-[12px] ${statusClasses(liveEntry.overallStatus)}`}>
                         <span class={`h-2 w-2 rounded-full ${dotClasses(liveEntry.overallStatus)}`}></span>
                         {monitoredIds.has(liveEntry.id) ? 'In snapshot' : 'Link only'}
                       </span>

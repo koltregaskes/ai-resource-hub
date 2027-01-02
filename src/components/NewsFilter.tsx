@@ -429,7 +429,7 @@ export default function NewsFilter({ news, initialDateRange = '7d' }: Props) {
               <div className="flex flex-wrap gap-1.5">
                 <button
                   onClick={() => setActiveTag('')}
-                  className="rounded-full px-2.5 py-1 text-[11px] font-medium"
+                  className="px-2.5 py-1 rounded-full text-[12px] font-medium transition-colors"
                   style={{
                     backgroundColor: activeTag === '' ? 'var(--color-accent)' : 'var(--color-bg-tertiary)',
                     color: activeTag === '' ? 'var(--color-bg-primary)' : 'var(--color-text-secondary)',
@@ -441,7 +441,7 @@ export default function NewsFilter({ news, initialDateRange = '7d' }: Props) {
                   <button
                     key={tag}
                     onClick={() => setActiveTag((current) => (current === tag ? '' : tag))}
-                    className="rounded-full px-2.5 py-1 text-[11px] font-medium"
+                    className="px-2.5 py-1 rounded-full text-[12px] font-medium transition-colors"
                     style={{
                       backgroundColor: activeTag === tag ? 'var(--color-accent)' : 'var(--color-bg-tertiary)',
                       color: activeTag === tag ? 'var(--color-bg-primary)' : 'var(--color-text-secondary)',

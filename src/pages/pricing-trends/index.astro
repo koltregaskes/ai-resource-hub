@@ -135,7 +135,7 @@ const scatterRangeY = Math.max(...scatterData.map(point => point.y)) - minScatte
       <div class="p-4 rounded-xl bg-(--color-bg-card) border border-(--color-border) text-center">
         <p class="text-2xl font-bold text-green-400">${byInputCheapest[0]?.inputPrice.toFixed(3)}</p>
         <p class="text-xs text-(--color-text-muted)">Cheapest Input $/M</p>
-        <p class="text-[10px] text-(--color-text-muted) mt-1">{byInputCheapest[0]?.name}</p>
+        <p class="text-[12px] text-(--color-text-muted) mt-1">{byInputCheapest[0]?.name}</p>
       </div>
       <div class="p-4 rounded-xl bg-(--color-bg-card) border border-(--color-border) text-center">
         <p class="text-2xl font-bold text-(--color-text-primary)">${(paidModels.reduce((s, m) => s + m.inputPrice, 0) / paidModels.length).toFixed(2)}</p>
@@ -148,7 +148,7 @@ const scatterRangeY = Math.max(...scatterData.map(point => point.y)) - minScatte
       <div class="p-4 rounded-xl bg-(--color-bg-card) border border-(--color-border) text-center">
         <p class="text-2xl font-bold text-red-400">${byInputExpensive[0]?.inputPrice.toFixed(2)}</p>
         <p class="text-xs text-(--color-text-muted)">Most Expensive $/M</p>
-        <p class="text-[10px] text-(--color-text-muted) mt-1">{byInputExpensive[0]?.name}</p>
+        <p class="text-[12px] text-(--color-text-muted) mt-1">{byInputExpensive[0]?.name}</p>
       </div>
     </div>
 
@@ -168,7 +168,7 @@ const scatterRangeY = Math.max(...scatterData.map(point => point.y)) - minScatte
                   class="h-full rounded-full bg-(--color-accent) flex items-center justify-end pr-2"
                   style={`width: ${maxCount > 0 ? (d.count / maxCount * 100) : 0}%`}
                 >
-                  {d.count > 0 && <span class="text-[10px] font-bold text-black">{d.count}</span>}
+                  {d.count > 0 && <span class="text-[12px] font-bold text-black">{d.count}</span>}
                 </div>
               </div>
             </div>
@@ -233,7 +233,7 @@ const scatterRangeY = Math.max(...scatterData.map(point => point.y)) - minScatte
                 <span class="text-sm text-(--color-text-secondary) w-28 truncate">{p.provider}</span>
                 <div class="flex-1 min-w-[6rem] h-6 bg-(--color-bg-tertiary) rounded-full relative">
                   <div class="h-full rounded-full" style={`width: ${pct}%; background-color: ${p.colour}; opacity: 0.7`}></div>
-                  <span class="absolute right-2 top-1/2 -translate-y-1/2 whitespace-nowrap text-[10px] font-mono text-(--color-text-primary)">${p.avgInput.toFixed(2)}/M</span>
+                  <span class="absolute right-2 top-1/2 -translate-y-1/2 whitespace-nowrap text-[12px] font-mono text-(--color-text-primary)">${p.avgInput.toFixed(2)}/M</span>
                 </div>
                 <span class="text-xs text-(--color-text-muted) w-10 text-right">{p.count}</span>
               </div>
@@ -254,10 +254,10 @@ const scatterRangeY = Math.max(...scatterData.map(point => point.y)) - minScatte
               <div class="border-b border-r border-(--color-border)/20"></div>
             ))}
           </div>
-          <div class="absolute bottom-0 left-0 text-[10px] text-(--color-text-muted)">Cheap</div>
-          <div class="absolute bottom-0 right-0 text-[10px] text-(--color-text-muted)">Expensive</div>
-          <div class="absolute top-0 left-0 text-[10px] text-(--color-text-muted)">High composite</div>
-          <div class="absolute bottom-0 left-0 text-[10px] text-(--color-text-muted) mb-3">Low composite</div>
+          <div class="absolute bottom-0 left-0 text-[12px] text-(--color-text-muted)">Cheap</div>
+          <div class="absolute bottom-0 right-0 text-[12px] text-(--color-text-muted)">Expensive</div>
+          <div class="absolute top-0 left-0 text-[12px] text-(--color-text-muted)">High composite</div>
+          <div class="absolute bottom-0 left-0 text-[12px] text-(--color-text-muted) mb-3">Low composite</div>
           {scatterData.map(point => {
             const left = (point.x - minScatterX) / scatterRangeX * 90 + 5;
             const bottom = (point.y - minScatterY) / scatterRangeY * 85 + 5;
@@ -310,7 +310,7 @@ const scatterRangeY = Math.max(...scatterData.map(point => point.y)) - minScatte
                   <a href={`${base}models/${m.id}/`} class="text-(--color-text-primary) hover:text-(--color-accent) transition-colors">
                     <span class="font-medium">{m.name}</span>
                   </a>
-                  <span class="text-[10px] text-(--color-text-muted) ml-1">{m.provider}</span>
+                  <span class="text-[12px] text-(--color-text-muted) ml-1">{m.provider}</span>
                 </td>
                 <td class="py-3 px-4 text-right font-mono text-sm text-green-400 font-medium">${m.inputPrice.toFixed(3)}</td>
                 <td class="py-3 px-4 text-right font-mono text-sm text-(--color-text-secondary)">${m.outputPrice.toFixed(3)}</td>

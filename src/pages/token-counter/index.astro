@@ -118,12 +118,12 @@ const officialTokenTools = OFFICIAL_TOKEN_TOOLS;
           >
             <div class="flex items-start justify-between gap-3">
               <div>
-                <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-(--color-text-muted)">{tool.lab}</p>
+                <p class="text-[12px] font-semibold uppercase tracking-[0.22em] text-(--color-text-muted)">{tool.lab}</p>
                 <h3 class="mt-2 text-sm font-semibold text-(--color-text-primary) group-hover:text-(--color-accent) transition-colors">
                   {tool.name}
                 </h3>
               </div>
-              <span class="shrink-0 rounded-full bg-(--color-bg-tertiary) px-2 py-1 text-[10px] text-(--color-text-muted)">
+              <span class="shrink-0 rounded-full bg-(--color-bg-tertiary) px-2 py-1 text-[12px] text-(--color-text-muted)">
                 {tool.access}
               </span>
             </div>
@@ -131,7 +131,7 @@ const officialTokenTools = OFFICIAL_TOKEN_TOOLS;
               {tool.description}
             </p>
             {tool.notes && (
-              <p class="mt-3 text-[11px] text-(--color-text-muted)">
+              <p class="mt-3 text-[12px] text-(--color-text-muted)">
                 {tool.notes}
               </p>
             )}
@@ -311,7 +311,7 @@ const officialTokenTools = OFFICIAL_TOKEN_TOOLS;
               <span class="w-2 h-2 rounded-full shrink-0" style="background-color: ${model.colour}"></span>
               <span class="text-[var(--color-text-primary)]">${model.name}</span>
             </span>
-            <span class="text-[10px] text-[var(--color-text-muted)]">${model.provider}</span>
+            <span class="text-[12px] text-[var(--color-text-muted)]">${model.provider}</span>
           </td>
           <td class="py-2 px-4 text-right font-mono text-xs text-[var(--color-text-secondary)]">$${model.inputPrice.toFixed(2)}</td>
           <td class="py-2 px-4 text-right font-mono text-xs ${tokens > 0 ? 'text-[var(--color-accent)]' : 'text-[var(--color-text-muted)]'}">${visibleValue}</td>
@@ -329,7 +329,7 @@ const officialTokenTools = OFFICIAL_TOKEN_TOOLS;
           <div class="mt-2 h-1.5 bg-[var(--color-bg-tertiary)] rounded-full overflow-hidden">
             <div class="h-full rounded-full transition-all" style="width: ${pct}%; background-color: ${fits ? 'var(--color-success)' : '#ef4444'}"></div>
           </div>
-          <p class="text-[10px] mt-1 ${fits ? 'text-[var(--color-success)]' : 'text-red-400'}">${fits ? `Fits (${pct.toFixed(1)}% used)` : 'Exceeds limit'}</p>
+          <p class="text-[12px] mt-1 ${fits ? 'text-[var(--color-success)]' : 'text-red-400'}">${fits ? `Fits (${pct.toFixed(1)}% used)` : 'Exceeds limit'}</p>
         </div>`;
       }).join('');
     }

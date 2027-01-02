@@ -124,7 +124,7 @@ const functionLabels: Record<string, string> = {
                 style={`height: ${Math.max((point.open_role_count / maxOpenCount) * 100, 6)}%`}
                 title={`${point.snapshot_date}: ${point.open_role_count} open roles`}
               ></div>
-              <span class="mt-2 origin-top-left rotate-[-45deg] text-[10px] text-(--color-text-muted)">
+              <span class="mt-2 origin-top-left rotate-[-45deg] text-[12px] text-(--color-text-muted)">
                 {new Date(point.snapshot_date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'Europe/London' })}
               </span>
             </div>

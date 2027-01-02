@@ -110,7 +110,7 @@ const bestOSS = ranked.filter(m => m.openSource)[0];
       <div class="grid sm:grid-cols-3 gap-3 mb-8">
         {bestOverall && (
           <a href={`${base}models/${bestOverall.id}/`} class="p-4 rounded-xl bg-(--color-accent)/10 border border-(--color-accent)/20 hover:border-(--color-accent)/40 transition-colors group">
-            <p class="text-[10px] uppercase tracking-wider text-(--color-accent) mb-1">Best Overall</p>
+            <p class="text-[12px] uppercase tracking-wider text-(--color-accent) mb-1">Best Overall</p>
             <div class="flex items-center gap-2 mb-1">
               <span class="w-2 h-2 rounded-full" style={`background-color: ${bestOverall.colour}`}></span>
               <h3 class="font-bold text-(--color-text-primary) group-hover:text-(--color-accent) transition-colors">{bestOverall.name}</h3>
@@ -120,7 +120,7 @@ const bestOSS = ranked.filter(m => m.openSource)[0];
         )}
         {bestBudget && (
           <a href={`${base}models/${bestBudget.id}/`} class="p-4 rounded-xl bg-green-500/10 border border-green-500/20 hover:border-green-500/40 transition-colors group">
-            <p class="text-[10px] uppercase tracking-wider text-green-400 mb-1">Best Value</p>
+            <p class="text-[12px] uppercase tracking-wider text-green-400 mb-1">Best Value</p>
             <div class="flex items-center gap-2 mb-1">
               <span class="w-2 h-2 rounded-full" style={`background-color: ${bestBudget.colour}`}></span>
               <h3 class="font-bold text-(--color-text-primary) group-hover:text-green-400 transition-colors">{bestBudget.name}</h3>
@@ -130,7 +130,7 @@ const bestOSS = ranked.filter(m => m.openSource)[0];
         )}
         {bestOSS && (
           <a href={`${base}models/${bestOSS.id}/`} class="p-4 rounded-xl bg-purple-500/10 border border-purple-500/20 hover:border-purple-500/40 transition-colors group">
-            <p class="text-[10px] uppercase tracking-wider text-purple-400 mb-1">Best Open Source</p>
+            <p class="text-[12px] uppercase tracking-wider text-purple-400 mb-1">Best Open Source</p>
             <div class="flex items-center gap-2 mb-1">
               <span class="w-2 h-2 rounded-full" style={`background-color: ${bestOSS.colour}`}></span>
               <h3 class="font-bold text-(--color-text-primary) group-hover:text-purple-400 transition-colors">{bestOSS.name}</h3>
@@ -169,9 +169,9 @@ const bestOSS = ranked.filter(m => m.openSource)[0];
                     <a href={`${base}models/${m.id}/`} class="flex items-center gap-2 text-(--color-text-primary) hover:text-(--color-accent) transition-colors">
                       <span class="w-2 h-2 rounded-full shrink-0" style={`background-color: ${m.colour}`}></span>
                       <span class="font-medium">{m.name}</span>
-                      {m.openSource && <span class="text-[9px] px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-400">OSS</span>}
+                      {m.openSource && <span class="text-[12px] px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-400">OSS</span>}
                     </a>
-                    <span class="text-[10px] text-(--color-text-muted)">{m.provider}</span>
+                    <span class="text-[12px] text-(--color-text-muted)">{m.provider}</span>
                   </td>
                   <td class="py-3 px-4 text-right">
                     <span class="font-mono font-bold text-(--color-accent)">{m.domainAvg.toFixed(1)}</span>
@@ -230,7 +230,7 @@ const bestOSS = ranked.filter(m => m.openSource)[0];
               <span class="w-2 h-2 rounded-full shrink-0" style={`background-color: ${m.colour}`}></span>
               <div class="flex-1 min-w-0">
                 <p class="text-sm font-medium text-(--color-text-primary) group-hover:text-(--color-accent) transition-colors truncate">{m.name}</p>
-                <p class="text-[10px] text-(--color-text-muted)">{m.provider} &middot; Awaiting agent benchmark evidence</p>
+                <p class="text-[12px] text-(--color-text-muted)">{m.provider} &middot; Awaiting agent benchmark evidence</p>
               </div>
             </a>
           ))}

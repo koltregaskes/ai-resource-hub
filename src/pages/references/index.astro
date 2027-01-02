@@ -190,11 +190,11 @@ const papers = [
                 <div class="px-4 py-3">
                   <div class="flex items-start gap-2">
                     {source.url ? (
-                      <a href={source.url} target="_blank" rel="noopener noreferrer" class="text-sm font-medium text-(--color-accent) hover:text-(--color-accent-hover) transition-colors shrink-0">
+                      <a href={source.url} target="_blank" rel="noopener noreferrer" class="text-sm font-medium text-(--color-accent) hover:text-(--color-accent-hover) transition-colors min-w-0 wrap-anywhere">
                         {source.name}
                       </a>
                     ) : (
-                      <span class="text-sm font-medium text-(--color-text-primary) shrink-0">{source.name}</span>
+                      <span class="text-sm font-medium text-(--color-text-primary) min-w-0 wrap-anywhere">{source.name}</span>
                     )}
                   </div>
                   <p class="text-xs text-(--color-text-muted) mt-0.5">{source.description}</p>
