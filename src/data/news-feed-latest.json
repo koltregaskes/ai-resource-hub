@@ -1,8 +1,8 @@
 {
   "site": "AI Resource Hub",
-  "generated": "2027-01-02T00:00:20.637Z",
+  "generated": "2027-01-02T01:00:44.338Z",
   "provenance": "automated-rss-fallback",
-  "article_count": 10,
+  "article_count": 9,
   "articles": [
     {
       "title": "Anthropic says it ‘unintentionally’ sent chat and location data to a third party",
@@ -93,16 +93,6 @@
       "tags": [],
       "importance": 0.5,
       "date": "2026-12-30T11:00:48.000Z"
-    },
-    {
-      "title": "Meta has been selling a sunny story about AI, but in private, its chief AI officer painted a different picture",
-      "url": "https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/",
-      "source": "TechCrunch AI",
-      "summary": "If you think anything is private anymore, ask Alexandr Wang how his day is going.",
-      "category": "ai_tools",
-      "tags": [],
-      "importance": 0.5,
-      "date": "2026-12-30T00:02:26.000Z"
     }
   ]
 }
