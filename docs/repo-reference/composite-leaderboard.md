@@ -1,6 +1,6 @@
 # Composite Leaderboard Snapshot
 
-Generated: 01 Jan 2027, 23:02 UTC
+Generated: 02 Jan 2027, 00:00 UTC
 
 This is the repo-readable top slice of the current benchmark-weighted leaderboard used on the website.
 
@@ -11,9 +11,9 @@ This is the repo-readable top slice of the current benchmark-weighted leaderboar
 | 1 | Claude Fable 5.2 | Anthropic | 95.0 | 95.0 / 7 | 100% | Reasoning | $8.00 / $40.00 | 09 Nov 2026 |
 | 2 | GPT-6.3 Astra | OpenAI | 94.0 | 94.0 / 7 | 100% | Reasoning | Unverified | 11 Dec 2026 |
 | 3 | Gemini 4 Neon | Google | 92.4 | 92.4 / 7 | 100% | Reasoning | $3.00 / $15.00 | 18 Nov 2026 |
-| 4 | Gemini 4 Carbon | Google | 90.4 | 90.4 / 7 | 100% | Reasoning | $4.00 / $20.00 | 10 Nov 2026 |
-| 5 | GPT-6.2 Sol | OpenAI | 87.2 | 87.2 / 7 | 100% | Coding | $2.00 / $10.00 | 17 Nov 2026 |
-| 6 | Gemini 4 Hydrogen | Google | 84.5 | 84.5 / 7 | 100% | Reasoning | $1.50 / $7.50 | 12 Nov 2026 |
+| 4 | GPT-6.2 Sol | OpenAI | 87.2 | 87.2 / 7 | 100% | Coding | $2.00 / $10.00 | 17 Nov 2026 |
+| 5 | Gemini 4 Hydrogen | Google | 84.5 | 84.5 / 7 | 100% | Reasoning | $1.50 / $7.50 | 12 Nov 2026 |
+| 6 | Gemini 4 Carbon | Google | 72.7 | 89.9 / 3 | 40% | Coding | $4.00 / $20.00 | 10 Nov 2026 |
 | 7 | Qwen4 Max | Alibaba | 70.4 | 70.4 / 7 | 100% | Reasoning | Unverified | 16 Nov 2026 |
 | 8 | GLM 5.4 | Zhipu AI | 64.9 | 66.2 / 6 | 87% | Reasoning | Unverified | 02 Dec 2026 |
 | 9 | GPT-6.2 Astra | OpenAI | 64.8 | 93.4 / 2 | 27% | Coding | $8.00 / $40.00 | 17 Nov 2026 |

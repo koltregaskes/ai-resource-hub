@@ -1,15 +1,15 @@
 # Recent Activity Snapshot
 
-Generated: 01 Jan 2027, 23:02 UTC
+Generated: 02 Jan 2027, 00:00 UTC
 
 This is the repo-readable mirror of the latest visible site and data activity.
 
 | Date | Category | Title | Detail | Route / source |
 | --- | --- | --- | --- | --- |
-| 01 Jan 2027, 23:01 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
+| 02 Jan 2027, 00:00 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
+| 02 Jan 2027, 00:00 UTC | jobs | Jobs market snapshot refreshed | 1,103 open roles across 10 tracked companies. | `/jobs/` |
 | 01 Jan 2027, 16:56 UTC | digest | Anthropic says it ‘unintentionally’ sent chat and location data to a third party | The Verge AI featured in the latest daily brief. | [open](https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift) |
 | 01 Jan 2027, 16:56 UTC | digest | Published the 2027-01-01 daily digest | 1 stories captured from 1 sources. | `/news/` |
-| 01 Jan 2027, 00:00 UTC | jobs | Jobs market snapshot refreshed | 1,103 open roles across 10 tracked companies. | `/jobs/` |
 | 31 Dec 2026, 12:00 UTC | blog | Weekly letter: Opus 5.6 beats Opus 5.5 by 17 points on a facts test | News · 7 min read. | `/blog/weekly-letter-21-to-27-december-2026/` |
 | 19 Nov 2026, 12:00 UTC | models | Ideogram 4.6 released | Model from Ideogram. View its catalogue entry. | `/models/ideogram-4.6/` |
 | 14 Nov 2026, 12:00 UTC | blog | Find out whether your RAG system found the answer first | Explainer · 5 min read. | `/blog/rag-retrieval-before-answer-quality/` |
