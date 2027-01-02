@@ -43,7 +43,7 @@ function shell(body: string, footer: string): string {
 <div style="max-width:620px;margin:0 auto;padding:24px 20px;font-family:Arial,Helvetica,sans-serif;color:#1d1915;line-height:1.5;">
 <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 16px;"><tr>
 <td style="padding:0 10px 0 0;vertical-align:middle;"><img src="https://theairesourcehub.com/logo-email.png" width="36" height="36" alt="" style="display:block;border:0;border-radius:8px;"></td>
-<td style="vertical-align:middle;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#b4561f;font-weight:bold;">The AI Resource Hub</td>
+<td style="vertical-align:middle;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#ab521d;font-weight:bold;">The AI Resource Hub</td>
 </tr></table>
 ${body}
 <hr style="border:none;border-top:1px solid #d9cfbd;margin:28px 0 16px;">
@@ -94,7 +94,7 @@ export function buildDailyEmail(edition: EditionPayload, categories: string[], l
 <p style="margin:4px 0;font-size:17px;font-weight:bold;"><a href="${esc(story.url)}" style="color:#1d1915;">${esc(story.title)}</a></p>
 ${story.summary ? `<p style="margin:4px 0;font-size:14px;color:#3b342d;">${esc(story.summary)}</p>` : ''}
 ${story.whyItMatters ? `<p style="margin:4px 0;font-size:14px;"><strong>Why it matters:</strong> ${esc(story.whyItMatters)}</p>` : ''}
-<p style="margin:4px 0;font-size:13px;"><a href="${esc(story.url)}" style="color:#b4561f;">Read it at ${esc(story.source)}</a></p>
+<p style="margin:4px 0;font-size:13px;"><a href="${esc(story.url)}" style="color:#ab521d;">Read it at ${esc(story.source)}</a></p>
 </div>`;
     })
     .join('\n');
