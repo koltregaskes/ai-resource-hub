@@ -1,12 +1,12 @@
 # Recent Activity Snapshot
 
-Generated: 02 Jan 2027, 08:59 UTC
+Generated: 02 Jan 2027, 09:12 UTC
 
 This is the repo-readable mirror of the latest visible site and data activity.
 
 | Date | Category | Title | Detail | Route / source |
 | --- | --- | --- | --- | --- |
-| 02 Jan 2027, 08:59 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
+| 02 Jan 2027, 09:11 UTC | data | Pulled latest OpenRouter price index | Updated comparison data for providers and routed model endpoints. | `/compare/llm/` |
 | 02 Jan 2027, 00:00 UTC | jobs | Jobs market snapshot refreshed | 1,104 open roles across 10 tracked companies. | `/jobs/` |
 | 01 Jan 2027, 16:56 UTC | digest | Anthropic says it ‘unintentionally’ sent chat and location data to a third party | The Verge AI featured in the latest daily brief. | [open](https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift) |
 | 01 Jan 2027, 16:56 UTC | digest | Published the 2027-01-01 daily digest | 1 stories captured from 1 sources. | `/news/` |
