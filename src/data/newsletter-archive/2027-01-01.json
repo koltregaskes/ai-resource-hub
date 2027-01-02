@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "date": "2027-01-01",
+  "snapshotAt": "2027-01-02T06:04:38.004Z",
+  "totalAvailable": 1,
+  "stories": [
+    {
+      "id": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift",
+      "title": "Anthropic says it ‘unintentionally’ sent chat and location data to a third party",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift",
+      "source": "The Verge AI",
+      "summary": "Anthropic said it \"unintentionally\" sent Claude chat titles and location data to the third-party fraud prevention platform, Sift, for more than two years. In an update on Friday, Anthropic wrote that \"Sift doesn't need all this data, and we shouldn't have sent it,\" as reported earlier by Axios and Business Insider. Sif",
+      "publishedAt": "2027-01-01T16:56:47.000Z",
+      "category": "tools",
+      "tags": [],
+      "importance": 0.5
+    }
+  ]
+}
