@@ -1,5 +1,6 @@
 #!/usr/bin/env npx tsx
 import { applyModelFieldEvidence } from './lib/public-model-fields';
+import { modelUnits } from '../src/lib/model-units';
 /**
  * Generates a downloadable CSV/TSV spreadsheet of all model data.
  * Like Alan D. Thompson's model table — filterable, sortable, comprehensive.
@@ -314,7 +315,7 @@ function main() {
 
   // CSV headers
   const headers = [
-    'Model', 'Provider', 'Category', 'Status', 'Model Quality (not published)', 'Input Price ($/M tokens)', 'Output Price ($/M tokens)',
+    'Model', 'Provider', 'Category', 'Status', 'Model Quality (not published)', 'Input or unit price (USD)', 'Output price (USD)', 'Price unit',
     'Context Window', 'Max Output', 'Speed (tok/s)', 'TTFT (ms)',
     'Open Source', 'Modality', 'API Available', 'Released',
     ...benchmarkIds.map(b => b.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase())),
@@ -330,8 +331,11 @@ function main() {
     const scores = scoreMap.get(m.id) || {};
     const evidence = evidenceMap.get(m.id) || {};
     const speed = speedMap.get(m.id);
-    const inputPrice = toNumber(m.input_price);
-    const outputPrice = toNumber(m.output_price);
+    // A retired or redirected model is not on sale, so the downloads carry no
+    // price for it. Its own page keeps the last recorded price as history.
+    const offered = !m.retirement;
+    const inputPrice = offered ? toNumber(m.input_price) : null;
+    const outputPrice = offered ? toNumber(m.output_price) : null;
 
     const row = [
       m.name || '',
@@ -339,8 +343,9 @@ function main() {
       m.category || '',
       m.status || '',
       '',
-      String(m.input_price ?? ''),
-      String(m.output_price ?? ''),
+      offered ? String(m.input_price ?? '') : '',
+      offered ? String(m.output_price ?? '') : '',
+      modelUnits(m.category, m.modality).priceUnit,
       String(m.context_window ?? ''),
       String(m.max_output ?? ''),
       speed?.tps ? String(Math.round(speed.tps)) : '',
@@ -354,8 +359,8 @@ function main() {
       '',
       m.pricing_source || '',
       m.pricing_updated || '',
-      m.token_price_citation?.tier ?? '',
-      m.token_price_citation ? (m.token_price_citation.stale ? 'Stale' : 'Current') : '',
+      offered ? m.token_price_citation?.tier ?? '' : '',
+      offered && m.token_price_citation ? (m.token_price_citation.stale ? 'Stale' : 'Current') : '',
     ];
 
     rows.push(row);
@@ -367,6 +372,8 @@ function main() {
       provider: m.provider_name || m.provider_id,
       category: m.category || null,
       status: m.status || null,
+      price_unit: modelUnits(m.category, m.modality).priceUnit,
+      lifecycle: m.retirement,
       quality_score: null,
       quality_score_state: 'suppressed_untraceable',
       input_price: inputPrice,
@@ -402,7 +409,7 @@ function main() {
   }
 
   // Write CSV
-  const outputDir = path.join(process.cwd(), 'public', 'data');
+  const outputDir = path.join(process.cwd(), process.argv.includes('--dist') ? 'dist' : 'public', 'data');
   if (!fs.existsSync(outputDir)) fs.mkdirSync(outputDir, { recursive: true });
 
   const escapeCsv = (val: string) => {
@@ -425,8 +432,8 @@ function main() {
   const jsonData = {
     generated: new Date().toISOString(),
     model_count: models.length,
-    active_model_count: models.filter((model) => publicStatus(model.status) === 'active').length,
-    tracking_model_count: models.filter((model) => publicStatus(model.status) === 'tracking').length,
+    active_model_count: jsonRows.filter(model => model.status === 'active').length,
+    tracking_model_count: jsonRows.filter(model => model.status === 'tracking').length,
     benchmark_types: benchmarkIds,
     benchmark_policy: {
       evidence_state: 'exact-reviewed-row',

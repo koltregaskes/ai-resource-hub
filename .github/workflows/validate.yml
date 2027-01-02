@@ -107,6 +107,11 @@ jobs:
       - name: Verify catalogue fields and rendered pages
         run: npm run test:model-fields
 
+      - name: Check vendor fixtures, published pages and phone interactions
+        run: |
+          npx playwright install --with-deps chromium
+          npm run test:trust
+
   newsletter-worker:
     runs-on: ubuntu-latest
     defaults:

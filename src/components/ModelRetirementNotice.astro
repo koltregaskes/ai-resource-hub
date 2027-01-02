@@ -1,0 +1,19 @@
+---
+import type { ModelRetirement } from '../../scripts/lib/public-model-fields';
+interface Props { retirement?: ModelRetirement | null; }
+const { retirement } = Astro.props;
+const day = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+{retirement && (
+  <div class="mb-8 rounded-xl border border-(--color-border) bg-(--color-bg-card) p-4" role="note" data-model-retired={retirement.routedTo ? undefined : retirement.retiredOn ?? ''} data-routed-to={retirement.routedTo}>
+    <p class="text-sm font-semibold text-(--color-text-primary)">
+      {retirement.routedTo ? 'Deprecated: requests rerouted' : 'Retired by the vendor'}
+      {retirement.routedOn && <> since <time datetime={retirement.routedOn}>{day(retirement.routedOn)}</time></>}
+      {retirement.retiredOn && <> on <time datetime={retirement.retiredOn}>{day(retirement.retiredOn)}</time></>}
+    </p>
+    <p class="mt-2 text-sm leading-relaxed text-(--color-text-secondary)">
+      {retirement.notes} Prices and specifications on this page are the last ones recorded and are kept as history; they are not current offers, and this model is left out of rankings, the calculator and comparison tables.
+      {' '}<a class="underline" href={retirement.sourceUrl}>Vendor notice</a>{retirement.checkedAt && <> (read <time datetime={retirement.checkedAt}>{day(retirement.checkedAt)}</time>)</>}.
+    </p>
+  </div>
+)}

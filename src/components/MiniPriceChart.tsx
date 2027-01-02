@@ -20,9 +20,10 @@ interface PricePoint {
 interface Props {
   data: PricePoint[];
   colour: string;
+  unit?: string;
 }
 
-export default function MiniPriceChart({ data, colour: _colour }: Props) {
+export default function MiniPriceChart({ data, colour: _colour, unit = 'per 1M tokens' }: Props) {
   if (data.length < 2) return null;
 
   const firstPrice = data[0].price;
@@ -67,7 +68,7 @@ export default function MiniPriceChart({ data, colour: _colour }: Props) {
         callbacks: {
           label: (ctx) => {
             const y = ctx.parsed.y;
-            return y == null ? '$0.00/M tokens' : `$${y.toFixed(2)}/M tokens`;
+            return y == null ? 'Unavailable' : `$${y.toFixed(2)} ${unit}`;
           },
         },
       },
@@ -88,7 +89,8 @@ export default function MiniPriceChart({ data, colour: _colour }: Props) {
           ${firstPrice.toFixed(2)} → ${lastPrice.toFixed(2)}
         </div>
         <div style={{ color: lineColour, fontWeight: 600 }}>
-          {decreased ? '↓' : '↑'} {Math.abs(((lastPrice - firstPrice) / firstPrice) * 100).toFixed(0)}%
+          {firstPrice === lastPrice ? 'No change' : firstPrice === 0 ? 'No percentage from zero'
+            : `${decreased ? '↓' : '↑'} ${Math.abs(((lastPrice - firstPrice) / firstPrice) * 100).toFixed(0)}%`}
         </div>
       </div>
     </div>

@@ -6,8 +6,10 @@ import BenchmarkSourceStatus from './BenchmarkSourceStatus.astro';
 import { getProviderById } from '../db/pg-cache';
 import { getModelBenchmarks } from '../db/queries';
 import type { FieldEvidence, ModelFieldReview } from '../../scripts/lib/model-field-reviews';
-interface Props { review: ModelFieldReview; discoveryName: string; }
-const { review, discoveryName } = Astro.props;
+import type { ModelRetirement } from '../../scripts/lib/public-model-fields';
+import ModelRetirementNotice from './ModelRetirementNotice.astro';
+interface Props { review: ModelFieldReview; discoveryName: string; retirement?: ModelRetirement | null; }
+const { review, discoveryName, retirement = null } = Astro.props;
 const benchmarks = getModelBenchmarks(review.id);
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const confirmed = review.fields.name.verification === 'verified';
@@ -38,7 +40,13 @@ const labels: Record<string, string> = {
 };
 const rateKeys = new Set(['inputPrice', 'outputPrice', 'cachedInputPrice', 'cacheWritePrice']);
 const pricingKeys = new Set([...rateKeys, 'currency', 'pricingUnit', 'pricingConditions']);
-const fields = Object.entries(review.fields);
+const fields = Object.entries(review.fields).map(([key, field]): [string, FieldEvidence] => {
+  if (!retirement || (key !== 'status' && key !== 'apiAvailable')) return [key, field];
+  const value = key === 'status' ? (retirement.routedTo ? 'deprecated' : 'retired') : false;
+  return [key, { ...field, value, sourceUrl: retirement.sourceUrl,
+    checkedAt: retirement.checkedAt ?? field.checkedAt, verification: 'verified',
+    reason: retirement.routedTo ? retirement.notes : undefined }];
+});
 const specs = fields.filter(([key]) => !pricingKeys.has(key));
 const pricing = fields.filter(([key]) => pricingKeys.has(key));
 function matchesSource(field: FieldEvidence, source: FieldEvidence) {
@@ -68,6 +76,7 @@ function display(key: string, value: FieldEvidence['value']) {
   <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
     <a href={import.meta.env.BASE_URL + 'models/'}>All models</a>
     <h1 class="text-3xl font-bold mt-4 mb-4">{name}</h1>
+    <ModelRetirementNotice retirement={retirement} />
     {review.summary && <p class="mb-4">{review.summary}</p>}
     {review.successor && <p class="mb-4" data-model-successor>Successor: <a href={import.meta.env.BASE_URL + 'models/' + review.successor.id + '/'}>{review.successor.name}</a>. <a href={review.successor.sourceUrl}>{vendor} announcement</a> (checked <time datetime={review.successor.checkedAt}>{review.successor.checkedAt}</time>). Retirement status is separate.</p>}
     <p class="mb-4">{confirmed ? 'Vendor-confirmed model.' : 'Discovery only. This exact model has not been verified from a readable vendor page.'}

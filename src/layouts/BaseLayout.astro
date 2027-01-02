@@ -1060,6 +1060,14 @@ const routeTerminalStatusItems = routeTemplateTickerItems.slice(0, 4);
   <script>
  const markTables=()=>{document.querySelectorAll('table').forEach(table=>{if(table.parentElement?.hasAttribute('data-airh-scroll-region'))return;const region=document.createElement('div');region.className='airh-table-scroll';region.tabIndex=0;region.setAttribute('role','region');region.setAttribute('aria-label','Scrollable data table');region.dataset.airhScrollRegion='true';table.before(region);region.append(table);});};
  markTables();new MutationObserver(markTables).observe(document.body,{childList:true,subtree:true});
+ // A wide table says so: readers on a phone otherwise see no sign of the hidden columns.
+ const cueTables=()=>{document.querySelectorAll<HTMLElement>('[data-airh-scroll-region]').forEach(region=>{const table=region.querySelector<HTMLTableElement>(':scope > table');if(!table)return;const lead=table.querySelector<HTMLElement>('tbody tr > :first-child:not([colspan])');if(!table.dataset.airhPin)table.dataset.airhPin=lead&&/^(#?\d{1,4}\.?|🥇|🥈|🥉)?$/u.test((lead.textContent??'').trim())?'2':'1';if(table.dataset.airhPin==='2')table.style.setProperty('--airh-pin-offset',`${lead?.offsetWidth??0}px`);let hint=region.previousElementSibling as HTMLElement|null;if(!hint?.classList.contains('airh-table-scroll-hint')){hint=document.createElement('p');hint.className='airh-table-scroll-hint';hint.textContent='Scroll sideways for more columns. The row label stays in view.';hint.hidden=true;region.before(hint);}const wide=region.scrollWidth>region.clientWidth+1;if(hint.hidden===wide)hint.hidden=!wide;});};
+ cueTables();new MutationObserver(cueTables).observe(document.body,{childList:true,subtree:true});window.addEventListener('resize',cueTables);window.addEventListener('load',cueTables);
+ // Header menus (site sections, colour palette): Escape, a tap outside, or focus moving on closes them.
+ const openMenus=()=>[...document.querySelectorAll<HTMLDetailsElement>('details.airh-compact-menu[open],details.airh-theme-menu[open]')];
+ document.addEventListener('keydown',event=>{if(event.key!=='Escape')return;openMenus().forEach(menu=>{menu.open=false;menu.querySelector('summary')?.focus();});});
+ document.addEventListener('click',event=>{const target=event.target as Element;const outside=openMenus().filter(menu=>!menu.contains(target));if(!outside.length)return;outside.forEach(menu=>{menu.open=false;});if(!target.closest('summary')){event.preventDefault();event.stopPropagation();}},true);
+ document.addEventListener('focusin',event=>{openMenus().filter(menu=>!menu.contains(event.target as Node)).forEach(menu=>{menu.open=false;});});
 </script>
 </body>
 </html>

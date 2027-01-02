@@ -17,14 +17,23 @@ import { NEWS_CATEGORIES } from '../../../data/news-categories';
 import { editionFor, getHubStories, modelsNamedIn, type HubStory } from '../../../data/news-stories';
 
 export function getStaticPaths() {
-  return getHubStories().map((story) => ({ params: { date: story.date, slug: story.slug }, props: { story } }));
+  // Resolve the same public catalogue once for the entire edition archive.
+  const catalogue = getAllModelIds().flatMap(id => {
+    const model = getModelById(id);
+    return model ? [{ id, name: model.name }] : [];
+  });
+  return getHubStories().map(story => ({
+    params: { date: story.date, slug: story.slug },
+    props: { story, models: modelsNamedIn(story.title + ' ' + story.summary, catalogue) },
+  }));
 }
 
 interface Props {
   story: HubStory;
+  models: Array<{ id: string; name: string }>;
 }
 
-const { story } = Astro.props;
+const { story, models } = Astro.props;
 const rawBase = import.meta.env.BASE_URL;
 const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
 const all = getHubStories();
@@ -34,12 +43,6 @@ const tagLabel: Record<string, string> = { benchmark: 'Benchmark', pricing_chang
 const when = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' })
   .format(new Date(story.publishedAt))
   .replace(' at ', ', ');
-
-// Verified model pages named in the story's own title or summary.
-const publicModels = getAllModelIds()
-  .map((id) => getModelById(id))
-  .filter((model): model is NonNullable<typeof model> => Boolean(model));
-const models = modelsNamedIn(`${story.title} ${story.summary}`, publicModels);
 
 const sameDay = all.filter((other) => other.date === story.date && other.path !== story.path).slice(0, 5);
 const sameCompany = story.company

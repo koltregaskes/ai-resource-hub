@@ -3,11 +3,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import {
   getBenchmarks,
   getGlossaryTerms,
-  getModelsByCategory,
   getPeople,
   getProvidersWithCounts,
   getYouTubeCreators,
 } from '../../db/queries';
+import { getCatalogueModelCounts } from '../../db/pg-cache';
 import { filterAIYouTubeCreators, getRenderableGlossaryTerms } from '../../data/content-curation';
 import { loadNewsItems } from '../../data/news-digests';
 
@@ -21,11 +21,8 @@ const glossary = getRenderableGlossaryTerms(getGlossaryTerms());
 const news = loadNewsItems();
 const ytCreators = filterAIYouTubeCreators(getYouTubeCreators());
 
-const categories = ['llm', 'image', 'video', 'voice', 'speech', 'sound'];
-let totalModels = 0;
-for (const category of categories) {
-  totalModels += getModelsByCategory(category).length;
-}
+// Same catalogue count as /stats/ and the category directories.
+const totalModels = getCatalogueModelCounts().total;
 ---
 
 <BaseLayout
@@ -61,13 +58,13 @@ for (const category of categories) {
         <div class="rounded-xl border border-(--color-border) bg-(--color-bg-card) p-4">
           <h3 class="mb-2 font-semibold text-(--color-text-primary)">Model Comparisons</h3>
           <p class="text-sm text-(--color-text-secondary)">
-            Side-by-side comparisons of {totalModels} AI models across 6 categories: language models, image generation, video generation, voice synthesis, speech recognition, and music or sound. Each model is scored on quality, value, and capabilities.
+            Side-by-side comparisons of {totalModels} AI models across 6 categories: language models, image generation, video generation, voice synthesis, speech recognition, and music or sound. Benchmark results are shown only where a current, dated and sourced result exists; the Hub does not publish its own quality score.
           </p>
         </div>
         <div class="rounded-xl border border-(--color-border) bg-(--color-bg-card) p-4">
           <h3 class="mb-2 font-semibold text-(--color-text-primary)">Pricing Data</h3>
           <p class="text-sm text-(--color-text-secondary)">
-            Real-time API pricing from {providers.length} providers, refreshed hourly from the OpenRouter API and cross-referenced with official documentation. Track price changes over time and calculate costs with our pricing calculator.
+            Vendor list prices read from each vendor's own pricing page, each shown with the date it was checked, on the <a class="underline" href={`${base}model-prices/`}>official price list</a>. Older catalogue rows that still rely on a routed price index name that source on the model page. The site is rebuilt from stored data, so no price is real-time.
           </p>
         </div>
         <div class="rounded-xl border border-(--color-border) bg-(--color-bg-card) p-4">
@@ -89,7 +86,7 @@ for (const category of categories) {
       <h2 class="mb-4 text-xl font-bold text-(--color-text-primary)">By the Numbers</h2>
       <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
         <div class="rounded-xl border border-(--color-border) bg-(--color-bg-card) p-4 text-center">
-          <p class="text-2xl font-bold text-(--color-accent)">{totalModels}</p>
+          <p class="text-2xl font-bold text-(--color-accent)" data-stat="models-total">{totalModels}</p>
           <p class="text-xs text-(--color-text-muted)">AI Models</p>
         </div>
         <div class="rounded-xl border border-(--color-border) bg-(--color-bg-card) p-4 text-center">

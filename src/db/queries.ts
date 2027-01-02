@@ -297,6 +297,7 @@ export interface CategoryModel {
 }
 
 type CompatModel = DBModelDetail & CategoryModel & {
+  retirement?: ReturnType<typeof applyModelFieldEvidence>['retirement'];
   field_states: ReturnType<typeof applyModelFieldEvidence>['field_states'];
   model_verification?: ModelVerification;
   token_price_citation?: TokenPriceCitation | null;

@@ -66,10 +66,16 @@ export interface FrontierModelRequirement {
 export interface ModelLifecycleOverride {
   canonicalId: string;
   aliases: readonly string[];
-  status: 'retired';
+  status: 'retired' | 'deprecated';
+  routedTo?: string;
+  routedOn?: string;
   apiAvailable: false;
   notes: string;
   sourceUrl: string;
+  /** Date (YYYY-MM-DD) the vendor's page gives for the shutdown or removal. */
+  retiredOn?: string;
+  /** Date (YYYY-MM-DD) the vendor page was read. */
+  checkedAt?: string;
 }
 
 export const MODEL_LIFECYCLE_OVERRIDES = [
@@ -90,6 +96,365 @@ export const MODEL_LIFECYCLE_OVERRIDES = [
     sourceUrl: 'https://ai.google.dev/gemini-api/docs/deprecations',
   },
 ] as const satisfies readonly ModelLifecycleOverride[];
+
+/**
+ * Vendor retirements read from each vendor's own page on the checkedAt date.
+ * Applied where data is published (scripts/lib/public-model-fields.ts), so a
+ * retired model leaves ranked and priced views without waiting for a database
+ * sync. The seed and sync jobs keep using MODEL_LIFECYCLE_OVERRIDES above.
+ */
+export const VENDOR_RETIREMENTS: readonly ModelLifecycleOverride[] = [
+  ...[
+    ['mistral-nemo', 'open-mistral-nemo-2407', '2026-07-31'],
+    ['mistral-small-3.1', 'mistral-small-2503', '2025-11-30'],
+    ['pixtral-large', 'pixtral-large-2411', '2026-05-31'],
+    ['mistral-medium-3', 'mistral-medium-2505', '2026-08-31'],
+    ['mistral-large-2', 'mistral-large-2407', '2025-03-30'],
+  ].map(([canonicalId, apiId, retiredOn]): ModelLifecycleOverride => ({
+    canonicalId, aliases: [], status: 'retired', apiAvailable: false,
+    notes: `Mistral retired ${apiId} on its API. This does not determine availability on other hosts.`,
+    sourceUrl: 'https://docs.mistral.ai/models',
+    retiredOn, checkedAt: '2026-12-29',
+  })),
+  {
+    canonicalId: 'claude-opus-4.8-fast',
+    aliases: [], status: 'retired', apiAvailable: false,
+    notes: 'Anthropic removed fast mode for Claude Opus 4.8. This notice applies to fast mode only.',
+    sourceUrl: 'https://platform.claude.com/docs/en/release-notes/overview',
+    retiredOn: '2026-11-30', checkedAt: '2026-12-29',
+  },
+  {
+    canonicalId: 'gpt-5',
+    aliases: [],
+    status: 'retired',
+    apiAvailable: false,
+    notes: "Shut down by OpenAI on 11 December 2026; OpenAI's listed replacement is gpt-6.2-sol.",
+    sourceUrl: 'https://developers.openai.com/api/docs/deprecations',
+    retiredOn: '2026-12-11',
+    checkedAt: '2026-12-29',
+  },
+  {
+    canonicalId: 'gpt-5-mini',
+    aliases: [],
+    status: 'retired',
+    apiAvailable: false,
+    notes: "Shut down by OpenAI on 11 December 2026; OpenAI's listed replacement is gpt-6.1-terra.",
+    sourceUrl: 'https://developers.openai.com/api/docs/deprecations',
+    retiredOn: '2026-12-11',
+    checkedAt: '2026-12-29',
+  },
+  {
+    canonicalId: 'gpt-5-nano',
+    aliases: [],
+    status: 'retired',
+    apiAvailable: false,
+    notes: "Shut down by OpenAI on 11 December 2026; OpenAI's listed replacement is gpt-6-luna.",
+    sourceUrl: 'https://developers.openai.com/api/docs/deprecations',
+    retiredOn: '2026-12-11',
+    checkedAt: '2026-12-29',
+  },
+  {
+    canonicalId: 'gpt-5-pro',
+    aliases: [],
+    status: 'retired',
+    apiAvailable: false,
+    notes: "Shut down by OpenAI on 11 December 2026; OpenAI's listed replacement is gpt-6.2-sol.",
+    sourceUrl: 'https://developers.openai.com/api/docs/deprecations',
+    retiredOn: '2026-12-11',
+    checkedAt: '2026-12-29',
+  },
+  {
+    canonicalId: 'o3',
+    aliases: [],
+    status: 'retired',
+    apiAvailable: false,
+    notes: "Shut down by OpenAI on 11 December 2026; OpenAI's listed replacement is gpt-6.2-sol.",
+    sourceUrl: 'https://developers.openai.com/api/docs/deprecations',
+    retiredOn: '2026-12-11',
+    checkedAt: '2026-12-29',
+  },
+  {
+    canonicalId: 'o3-pro',
+    aliases: [],
+    status: 'retired',
+    apiAvailable: false,
+    notes: "Shut down by OpenAI on 11 December 2026; OpenAI's listed replacement is gpt-6.2-sol.",
+    sourceUrl: 'https://developers.openai.com/api/docs/deprecations',
+    retiredOn: '2026-12-11',
+    checkedAt: '2026-12-29',
+  },
+  {
+    canonicalId: 'gpt-4.1-nano',
+    aliases: [],
+    status: 'retired',
+    apiAvailable: false,
+    notes: "Shut down by OpenAI on 23 October 2026; OpenAI's listed replacement is gpt-5.6-luna.",
+    sourceUrl: 'https://developers.openai.com/api/docs/deprecations',
+    retiredOn: '2026-10-23',
+    checkedAt: '2026-12-29',
+  },
+  {
+    canonicalId: 'gpt-image-1',
+    aliases: [],
+    status: 'retired',
+    apiAvailable: false,
+    notes: "Shut down by OpenAI on 23 October 2026; OpenAI's listed replacement is gpt-image-2.5-sunburst or gpt-image-2.5-flare.",
+    sourceUrl: 'https://developers.openai.com/api/docs/deprecations',
+    retiredOn: '2026-10-23',
+    checkedAt: '2026-12-29',
+  },
+  {
+    canonicalId: 'o1',
+    aliases: [],
+    status: 'retired',
+    apiAvailable: false,
+    notes: "Shut down by OpenAI on 23 October 2026; OpenAI's listed replacement is gpt-5.6-sol.",
+    sourceUrl: 'https://developers.openai.com/api/docs/deprecations',
+    retiredOn: '2026-10-23',
+    checkedAt: '2026-12-29',
+  },
+  {
+    canonicalId: 'o3-mini',
+    aliases: [],
+    status: 'retired',
+    apiAvailable: false,
+    notes: "Shut down by OpenAI on 23 October 2026; OpenAI's listed replacement is gpt-5.6-sol.",
+    sourceUrl: 'https://developers.openai.com/api/docs/deprecations',
+    retiredOn: '2026-10-23',
+    checkedAt: '2026-12-29',
+  },
+  {
+    canonicalId: 'o4-mini',
+    aliases: [],
+    status: 'retired',
+    apiAvailable: false,
+    notes: "Shut down by OpenAI on 23 October 2026; OpenAI's listed replacement is gpt-5.6-terra.",
+    sourceUrl: 'https://developers.openai.com/api/docs/deprecations',
+    retiredOn: '2026-10-23',
+    checkedAt: '2026-12-29',
+  },
+  {
+    canonicalId: 'dall-e-3',
+    aliases: ['dall-e-3-hd'],
+    status: 'retired',
+    apiAvailable: false,
+    notes: "Shut down by OpenAI on 12 May 2026; OpenAI points to its image generation guide for replacements.",
+    sourceUrl: 'https://developers.openai.com/api/docs/deprecations',
+    retiredOn: '2026-05-12',
+    checkedAt: '2026-12-29',
+  },
+  {
+    canonicalId: 'o1-mini',
+    aliases: [],
+    status: 'retired',
+    apiAvailable: false,
+    notes: "Shut down by OpenAI on 27 October 2025; OpenAI's listed replacement was o4-mini, itself since shut down.",
+    sourceUrl: 'https://developers.openai.com/api/docs/deprecations',
+    retiredOn: '2025-10-27',
+    checkedAt: '2026-12-29',
+  },
+  {
+    canonicalId: 'gpt-4.5',
+    aliases: [],
+    status: 'retired',
+    apiAvailable: false,
+    notes: "The gpt-4.5-preview model was shut down by OpenAI on 14 July 2025; OpenAI's listed replacement was gpt-4.1.",
+    sourceUrl: 'https://developers.openai.com/api/docs/deprecations',
+    retiredOn: '2025-07-14',
+    checkedAt: '2026-12-29',
+  },
+  {
+    canonicalId: 'gpt-4o',
+    aliases: [],
+    status: 'retired',
+    apiAvailable: false,
+    notes: 'This record is the gpt-4o-2024-05-13 snapshot, not the rolling gpt-4o alias.',
+    sourceUrl: 'https://developers.openai.com/api/docs/deprecations',
+    retiredOn: '2026-10-23',
+    checkedAt: '2026-12-29',
+  },
+  {
+    canonicalId: 'sora',
+    aliases: ['sora-turbo'],
+    status: 'retired',
+    apiAvailable: false,
+    notes: 'OpenAI discontinued the Sora web and app experiences on 26 April 2026. The separate Sora API ended on 24 September. These catalogue names do not identify Sora 2 API snapshots.',
+    sourceUrl: 'https://help.openai.com/en/articles/20001152-what-to-know-about-the-sora-discontinuation',
+    retiredOn: '2026-04-26',
+    checkedAt: '2026-12-29',
+  },
+  {
+    canonicalId: 'claude-sonnet-4.5',
+    aliases: [],
+    status: 'retired',
+    apiAvailable: false,
+    notes: "Retired by Anthropic on 30 November 2026; requests to it fail. Anthropic's recommended replacement is claude-sonnet-5-6.",
+    sourceUrl: 'https://platform.claude.com/docs/en/about-claude/model-deprecations',
+    retiredOn: '2026-11-30',
+    checkedAt: '2026-12-29',
+  },
+  {
+    canonicalId: 'claude-opus-4.1',
+    aliases: [],
+    status: 'retired',
+    apiAvailable: false,
+    notes: "Retired by Anthropic on 5 August 2026; requests to it fail. Anthropic's recommended replacement is claude-opus-4-8.",
+    sourceUrl: 'https://platform.claude.com/docs/en/about-claude/model-deprecations',
+    retiredOn: '2026-08-05',
+    checkedAt: '2026-12-29',
+  },
+  {
+    canonicalId: 'claude-opus-4',
+    aliases: [],
+    status: 'retired',
+    apiAvailable: false,
+    notes: "Retired by Anthropic on 15 June 2026; requests to it fail. Anthropic's recommended replacement is claude-opus-4-8.",
+    sourceUrl: 'https://platform.claude.com/docs/en/about-claude/model-deprecations',
+    retiredOn: '2026-06-15',
+    checkedAt: '2026-12-29',
+  },
+  {
+    canonicalId: 'claude-sonnet-4',
+    aliases: [],
+    status: 'retired',
+    apiAvailable: false,
+    notes: "Retired by Anthropic on 15 June 2026; requests to it fail. Anthropic's recommended replacement is claude-sonnet-5-5.",
+    sourceUrl: 'https://platform.claude.com/docs/en/about-claude/model-deprecations',
+    retiredOn: '2026-06-15',
+    checkedAt: '2026-12-29',
+  },
+  {
+    canonicalId: 'claude-3.7-sonnet',
+    aliases: [],
+    status: 'retired',
+    apiAvailable: false,
+    notes: "Retired by Anthropic on 19 February 2026; requests to it fail. Anthropic's recommended replacement is claude-sonnet-5-5.",
+    sourceUrl: 'https://platform.claude.com/docs/en/about-claude/model-deprecations',
+    retiredOn: '2026-02-19',
+    checkedAt: '2026-12-29',
+  },
+  {
+    canonicalId: 'claude-haiku-3.5',
+    aliases: [],
+    status: 'retired',
+    apiAvailable: false,
+    notes: "Retired by Anthropic on 19 February 2026; requests to it fail. Anthropic's recommended replacement is claude-haiku-4-5.",
+    sourceUrl: 'https://platform.claude.com/docs/en/about-claude/model-deprecations',
+    retiredOn: '2026-02-19',
+    checkedAt: '2026-12-29',
+  },
+  {
+    canonicalId: 'claude-3-opus',
+    aliases: [],
+    status: 'retired',
+    apiAvailable: false,
+    notes: "Retired by Anthropic on 5 January 2026; requests to it fail. Anthropic's recommended replacement is claude-opus-4-8.",
+    sourceUrl: 'https://platform.claude.com/docs/en/about-claude/model-deprecations',
+    retiredOn: '2026-01-05',
+    checkedAt: '2026-12-29',
+  },
+  {
+    canonicalId: 'claude-3.5-sonnet',
+    aliases: [],
+    status: 'retired',
+    apiAvailable: false,
+    notes: "Retired by Anthropic on 28 October 2025; requests to it fail. Anthropic's recommended replacement is claude-sonnet-5-5.",
+    sourceUrl: 'https://platform.claude.com/docs/en/about-claude/model-deprecations',
+    retiredOn: '2025-10-28',
+    checkedAt: '2026-12-29',
+  },
+  ...[
+    ['gemini-4-argon', 'gemini-4-carbon', '2026-12-15'],
+    ['gemini-omni-1.1-flash', 'gemini-omni-1.2-flash', '2026-12-10'],
+    ['gemini-2.5-pro', 'gemini-3.8-flash', '2026-12-01'],
+    ['gemini-2.5-flash', 'gemini-3.5-flash-lite', '2026-12-01'],
+    ['gemini-3.5-flash', 'gemini-3.6-flash'],
+  ].map(([canonicalId, routedTo, routedOn]): ModelLifecycleOverride => ({
+    canonicalId, aliases: [], status: 'deprecated', apiAvailable: false,
+    routedTo, routedOn,
+    notes: canonicalId === 'gemini-4-argon'
+      ? 'Existing projects are routed to gemini-4-carbon. New projects cannot call this ID.'
+      : `Google routes requests for this ID to ${routedTo}, not to the original model.`,
+    sourceUrl: 'https://ai.google.dev/gemini-api/docs/deprecations',
+    checkedAt: '2026-12-29',
+  })),
+  {
+    canonicalId: 'imagen-4',
+    aliases: [],
+    status: 'retired',
+    apiAvailable: false,
+    notes: "Shut down by Google on 17 August 2026; Google's listed replacement is gemini-nano-banana-3.",
+    sourceUrl: 'https://ai.google.dev/gemini-api/docs/deprecations',
+    retiredOn: '2026-08-17',
+    checkedAt: '2026-12-29',
+  },
+  {
+    canonicalId: 'veo-3',
+    aliases: [],
+    status: 'retired',
+    apiAvailable: false,
+    notes: "Shut down on the Gemini API by Google on 30 June 2026; Google's listed replacement is gemini-omni-1.2-flash.",
+    sourceUrl: 'https://ai.google.dev/gemini-api/docs/deprecations',
+    retiredOn: '2026-06-30',
+    checkedAt: '2026-12-29',
+  },
+  {
+    canonicalId: 'veo-2',
+    aliases: [],
+    status: 'retired',
+    apiAvailable: false,
+    notes: "Shut down on the Gemini API by Google on 30 June 2026; Google's listed replacement is gemini-omni-1.2-flash.",
+    sourceUrl: 'https://ai.google.dev/gemini-api/docs/deprecations',
+    retiredOn: '2026-06-30',
+    checkedAt: '2026-12-29',
+  },
+  {
+    canonicalId: 'gemini-3-pro',
+    aliases: [],
+    status: 'retired',
+    apiAvailable: false,
+    notes: "The gemini-3-pro-preview model was shut down by Google on 9 March 2026.",
+    sourceUrl: 'https://ai.google.dev/gemini-api/docs/deprecations',
+    retiredOn: '2026-03-09',
+    checkedAt: '2026-12-29',
+  },
+  {
+    canonicalId: 'imagen-3',
+    aliases: [],
+    status: 'retired',
+    apiAvailable: false,
+    notes: "Shut down by Google on 10 November 2025; Google's listed replacement is gemini-nano-banana-3.",
+    sourceUrl: 'https://ai.google.dev/gemini-api/docs/deprecations',
+    retiredOn: '2025-11-10',
+    checkedAt: '2026-12-29',
+  },
+  {
+    canonicalId: 'muse-spark-1.3-contributor',
+    aliases: [],
+    status: 'retired',
+    apiAvailable: false,
+    notes: "Removed by Meta from the Model API and Muse Code pay-as-you-go on 16 December 2026; requests to it fail. Use muse-spark-1.3.",
+    sourceUrl: 'https://dev.meta.ai/docs/pricing-rate-limits',
+    retiredOn: '2026-12-16',
+    checkedAt: '2026-12-29',
+  },
+  {
+    canonicalId: 'muse-spark-1.2-contributor',
+    aliases: [],
+    status: 'retired',
+    apiAvailable: false,
+    notes: "Removed by Meta from the Model API and Muse Code pay-as-you-go on 16 December 2026; requests to it fail. Use muse-spark-1.2.",
+    sourceUrl: 'https://dev.meta.ai/docs/pricing-rate-limits',
+    retiredOn: '2026-12-16',
+    checkedAt: '2026-12-29',
+  },
+];
+
+/** The vendor retirement recorded for a model id or one of its aliases, if any. */
+export function getModelLifecycleOverride(id: string): ModelLifecycleOverride | undefined {
+  return [...MODEL_LIFECYCLE_OVERRIDES, ...VENDOR_RETIREMENTS]
+    .find(override => override.canonicalId === id || (override.aliases as readonly string[]).includes(id));
+}
 
 export const PROVIDER_CATALOG: ProviderCatalogEntry[] = [
   {

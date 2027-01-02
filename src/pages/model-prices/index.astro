@@ -91,7 +91,7 @@ function formatDate(value: string): string {
 
 function windowLabels(row: ModelPriceRow) {
   return {
-    current: row.effective_from ? `From ${formatDate(row.effective_from)}` : row.effective_to ? `Until ${formatDate(row.effective_to)}` : 'Current',
+    current: row.effective_from ? `From ${formatDate(row.effective_from)}` : row.effective_to ? `Until ${formatDate(row.effective_to)} (scheduled end)` : 'Current',
     scheduled: row.effective_from ? `From ${formatDate(row.effective_from)} (scheduled)` : 'Scheduled',
   };
 }

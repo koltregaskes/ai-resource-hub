@@ -135,6 +135,58 @@
       "notes": "The whole request is billed at these rates once the prompt passes 100,000 tokens. Cache writes: $0.625 (5 min), $1 (1 hour)."
     },
     {
+      "id": "openai:gpt-6.3-astra:short-context",
+      "provider": "OpenAI",
+      "product": "GPT-6.3 Astra",
+      "model_id": "gpt-6.3-astra",
+      "category": "text",
+      "unit": "usd_per_1m_tokens",
+      "variant": "short context",
+      "effective_from": null,
+      "effective_to": null,
+      "prices": {
+        "input": 8,
+        "cached_input": 0.4,
+        "output": 40
+      },
+      "rate_status": {
+        "input": "verified",
+        "cached_input": "verified",
+        "output": "verified"
+      },
+      "currency": "USD",
+      "source_url": "https://developers.openai.com/api/docs/pricing.md",
+      "checked_at": "2026-12-29",
+      "status": "verified",
+      "notes": "Standard service, up to 272,000 input tokens including cached input."
+    },
+    {
+      "id": "openai:gpt-6.3-astra:long-context",
+      "provider": "OpenAI",
+      "product": "GPT-6.3 Astra",
+      "model_id": "gpt-6.3-astra",
+      "category": "text",
+      "unit": "usd_per_1m_tokens",
+      "variant": "long context",
+      "effective_from": null,
+      "effective_to": null,
+      "prices": {
+        "input": 16,
+        "cached_input": 0.8,
+        "output": 60
+      },
+      "rate_status": {
+        "input": "verified",
+        "cached_input": "verified",
+        "output": "verified"
+      },
+      "currency": "USD",
+      "source_url": "https://developers.openai.com/api/docs/pricing.md",
+      "checked_at": "2026-12-29",
+      "status": "verified",
+      "notes": "Above 272,000 input tokens, including cached input. Long rates apply to the full request."
+    },
+    {
       "id": "openai:gpt-6.2-astra",
       "provider": "OpenAI",
       "product": "GPT-6.2 Astra",
@@ -289,6 +341,110 @@
       "checked_at": "2027-01-01",
       "status": "verified",
       "notes": "The token threshold for long context was not stated in the rows read today. Cache writes: $0.25 (30 min), $0.50 (12 hours)."
+    },
+    {
+      "id": "openai:gpt-5.6-terra:short-context",
+      "provider": "OpenAI",
+      "product": "GPT-5.6 Terra",
+      "model_id": "gpt-5.6-terra",
+      "category": "text",
+      "unit": "usd_per_1m_tokens",
+      "variant": "short context",
+      "effective_from": null,
+      "effective_to": null,
+      "prices": {
+        "input": 2,
+        "cached_input": 0.2,
+        "output": 12
+      },
+      "rate_status": {
+        "input": "verified",
+        "cached_input": "verified",
+        "output": "verified"
+      },
+      "currency": "USD",
+      "source_url": "https://developers.openai.com/api/docs/pricing.md",
+      "checked_at": "2026-12-29",
+      "status": "verified",
+      "notes": "Standard pricing table, short context: requests with up to 272,000 input tokens. Cache writes: $2.50 (30 min), $5 (12 hours)."
+    },
+    {
+      "id": "openai:gpt-5.6-terra:long-context",
+      "provider": "OpenAI",
+      "product": "GPT-5.6 Terra",
+      "model_id": "gpt-5.6-terra",
+      "category": "text",
+      "unit": "usd_per_1m_tokens",
+      "variant": "long context",
+      "effective_from": null,
+      "effective_to": null,
+      "prices": {
+        "input": 4,
+        "cached_input": 0.4,
+        "output": 18
+      },
+      "rate_status": {
+        "input": "verified",
+        "cached_input": "verified",
+        "output": "verified"
+      },
+      "currency": "USD",
+      "source_url": "https://developers.openai.com/api/docs/pricing.md",
+      "checked_at": "2026-12-29",
+      "status": "verified",
+      "notes": "Standard pricing table, long context: above 272,000 input tokens the long rates apply to the whole request. Cache writes: $5 (30 min), $10 (12 hours)."
+    },
+    {
+      "id": "openai:gpt-5.6-luna:short-context",
+      "provider": "OpenAI",
+      "product": "GPT-5.6 Luna",
+      "model_id": "gpt-5.6-luna",
+      "category": "text",
+      "unit": "usd_per_1m_tokens",
+      "variant": "short context",
+      "effective_from": null,
+      "effective_to": null,
+      "prices": {
+        "input": 0.2,
+        "cached_input": 0.02,
+        "output": 1.2
+      },
+      "rate_status": {
+        "input": "verified",
+        "cached_input": "verified",
+        "output": "verified"
+      },
+      "currency": "USD",
+      "source_url": "https://developers.openai.com/api/docs/pricing.md",
+      "checked_at": "2026-12-29",
+      "status": "verified",
+      "notes": "Standard pricing table, short context: requests with up to 272,000 input tokens. Cache writes: $0.25 (30 min), $0.50 (12 hours)."
+    },
+    {
+      "id": "openai:gpt-5.6-luna:long-context",
+      "provider": "OpenAI",
+      "product": "GPT-5.6 Luna",
+      "model_id": "gpt-5.6-luna",
+      "category": "text",
+      "unit": "usd_per_1m_tokens",
+      "variant": "long context",
+      "effective_from": null,
+      "effective_to": null,
+      "prices": {
+        "input": 0.4,
+        "cached_input": 0.04,
+        "output": 1.8
+      },
+      "rate_status": {
+        "input": "verified",
+        "cached_input": "verified",
+        "output": "verified"
+      },
+      "currency": "USD",
+      "source_url": "https://developers.openai.com/api/docs/pricing.md",
+      "checked_at": "2026-12-29",
+      "status": "verified",
+      "notes": "Standard pricing table, long context: above 272,000 input tokens the long rates apply to the whole request. Cache writes: $0.50 (30 min), $1 (12 hours)."
     },
     {
       "id": "openai:gpt-image-2.6-sunburst",
@@ -497,6 +653,58 @@
       "checked_at": "2026-12-15",
       "status": "verified",
       "notes": "Rate published on the pricing page, starting 1 Dec 2026. Output includes thinking tokens. Implicit caching only."
+    },
+    {
+      "id": "google:gemini-3.6-flash:to-2026-12-31",
+      "provider": "Google",
+      "product": "Gemini 3.6 Flash",
+      "model_id": "gemini-3.6-flash",
+      "category": "text",
+      "unit": "usd_per_1m_tokens",
+      "variant": "paid tier",
+      "effective_from": null,
+      "effective_to": "2026-12-31",
+      "prices": {
+        "input": 0.75,
+        "cached_input": 0.075,
+        "output": 3.75
+      },
+      "rate_status": {
+        "input": "verified",
+        "cached_input": "verified",
+        "output": "verified"
+      },
+      "currency": "USD",
+      "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
+      "checked_at": "2026-12-29",
+      "status": "verified",
+      "notes": "Scheduled change on the vendor page: this rate applies through 31 Dec 2026. Output includes thinking tokens. Google describes this as its previous generation Flash model."
+    },
+    {
+      "id": "google:gemini-3.6-flash:from-2027-01-01",
+      "provider": "Google",
+      "product": "Gemini 3.6 Flash",
+      "model_id": "gemini-3.6-flash",
+      "category": "text",
+      "unit": "usd_per_1m_tokens",
+      "variant": "paid tier",
+      "effective_from": "2027-01-01",
+      "effective_to": null,
+      "prices": {
+        "input": 1.5,
+        "cached_input": 0.15,
+        "output": 7.5
+      },
+      "rate_status": {
+        "input": "verified",
+        "cached_input": "verified",
+        "output": "verified"
+      },
+      "currency": "USD",
+      "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
+      "checked_at": "2026-12-29",
+      "status": "verified",
+      "notes": "Scheduled rate published on the pricing page; it takes effect on 1 Jan 2027. Output includes thinking tokens."
     },
     {
       "id": "google:gemini-nano-banana-2.1",

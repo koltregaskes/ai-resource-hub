@@ -36,7 +36,7 @@ const modelData = models.map(m => ({
         AI API Pricing Calculator
       </h1>
       <p class="text-(--color-text-secondary) max-w-2xl">
-        Estimate your monthly AI API costs. Enter your usage and instantly see what each model would cost. All prices in USD per million tokens.
+        Estimate monthly API costs at base rates in USD per million tokens. Long-context surcharges, caching and special service tiers are not included.
       </p>
     </div>
 
@@ -155,7 +155,7 @@ const modelData = models.map(m => ({
                   <td class="py-3 px-4">
                     <a href={`${base}models/${m.id}/`} class="flex items-center gap-2 text-(--color-text-primary) hover:text-(--color-accent) transition-colors">
                       <span class="w-2 h-2 rounded-full shrink-0" style={`background-color: ${m.colour}`}></span>
-                      <span class="truncate">{m.name}</span>
+                      <span class="min-w-0 whitespace-normal">{m.name}</span>
                     </a>
                     <span class="text-[10px] text-(--color-text-muted)">{m.provider}</span>
                   </td>

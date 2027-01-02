@@ -1,5 +1,5 @@
 import { isDiscoveryOnlyModel, type ModelVerification } from '../../src/data/model-verification';
-import { getCatalogModelsById } from '../model-catalog';
+import { getCatalogModelsById, getModelLifecycleOverride } from '../model-catalog';
 import { getModelFieldReview, MODEL_PAGE_REVIEWS } from './model-field-reviews';
 import { getOfficialTokenPrice, type TokenPriceCitation } from '../../src/data/model-prices';
 
@@ -13,6 +13,9 @@ const fieldNames = {
 
 type FieldState = 'verified' | 'unverified';
 
+/** A vendor retirement, with the vendor page and the date it was read. */
+export type ModelRetirement = { retiredOn: string | null; routedTo?: string; routedOn?: string; sourceUrl: string; checkedAt: string | null; notes: string };
+
 // Raw caches remain evidence for remediation. Apply this at public boundaries,
 // before deriving prose, flags, comparisons or machine-readable exports.
 export function applyModelFieldEvidence<T extends {
@@ -20,8 +23,8 @@ export function applyModelFieldEvidence<T extends {
   provider_id?: string | null;
   notes?: string | null;
   model_verification?: ModelVerification;
-}>(model: T): T & { field_states: Record<string, FieldState>; token_price_citation: TokenPriceCitation | null } {
-  const result = { ...model, field_states: {} as Record<string, FieldState>, token_price_citation: null as TokenPriceCitation | null };
+}>(model: T): T & { field_states: Record<string, FieldState>; token_price_citation: TokenPriceCitation | null; retirement: ModelRetirement | null } {
+  const result = { ...model, field_states: {} as Record<string, FieldState>, token_price_citation: null as TokenPriceCitation | null, retirement: null as ModelRetirement | null };
   const values = result as Record<string, unknown>;
   const review = getModelFieldReview(model.id);
   const entry = catalog.get(model.id);
@@ -90,6 +93,32 @@ export function applyModelFieldEvidence<T extends {
       values[column] = null;
       result.field_states[column] = 'unverified';
     }
+  }
+  // The ElevenAPI list quotes $0.08 per thousand characters, not per token.
+  if (model.id === 'elevenlabs-multilingual-v2' && model.provider_id === 'elevenlabs') {
+    values.input_price = 80;
+    values.pricing_source = 'https://elevenlabs.io/pricing/api';
+    values.pricing_updated = '2026-12-29';
+    result.field_states.input_price = 'verified';
+  }
+  // A model the vendor has shut down is never current, whatever the cache,
+  // catalogue or price list still says. Its last recorded figures stay on its
+  // own page as history; status keeps it out of ranked and priced views.
+  const retirement = getModelLifecycleOverride(model.id);
+  if (retirement) {
+    values.status = retirement.status;
+    values.api_available = false;
+    values.notes = retirement.notes;
+    result.field_states.status = 'verified';
+    result.field_states.api_available = 'verified';
+    result.retirement = {
+      routedTo: retirement.routedTo,
+      routedOn: retirement.routedOn,
+      retiredOn: retirement.retiredOn ?? null,
+      sourceUrl: retirement.sourceUrl,
+      checkedAt: retirement.checkedAt ?? null,
+      notes: retirement.notes,
+    };
   }
   return result;
 }

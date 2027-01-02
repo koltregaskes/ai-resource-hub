@@ -7,6 +7,8 @@
     "dev": "node scripts/run-astro.mjs dev",
     "prebuild": "node scripts/run-model-price-check.mjs",
     "build": "node scripts/run-astro.mjs build",
+    "postbuild": "tsx scripts/generate-spreadsheet.ts --dist",
+    "test:trust": "node --test scripts/benchmark-caption.test.mjs scripts/model-units.test.mjs scripts/price-ranking-coverage.test.mjs scripts/social-handles.test.mjs scripts/vendor-price-readings.test.mjs scripts/vendor-retirements.test.mjs scripts/reader-trust-built.test.mjs scripts/site-counts-built.test.mjs scripts/phone-keyboard-built.test.mjs",
     "check:model-prices": "node scripts/run-model-price-check.mjs",
     "preview": "node scripts/run-astro.mjs preview",
     "check": "node scripts/run-astro.mjs check",

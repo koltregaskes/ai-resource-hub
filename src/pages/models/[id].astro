@@ -1,6 +1,9 @@
 ---
 import { serializeJsonLd } from '../../lib/json-ld';
 import ReviewedModelPage from '../../components/ReviewedModelPage.astro';
+import ModelRetirementNotice from '../../components/ModelRetirementNotice.astro';
+import { VENDOR_RETIREMENTS } from '../../../scripts/model-catalog';
+import { modelUnits, formatFlag, formatPlainSize } from '../../lib/model-units';
 import { MODEL_PAGE_REVIEWS } from '../../../scripts/lib/model-field-reviews';
 import { modelReleaseDesk } from '../../data/model-release-desk.generated';
 import { formatReleaseDay } from '../../data/release-desk';
@@ -13,7 +16,10 @@ import { getAllModelIds, getModelById, getModelBenchmarks, getModelPriceHistory,
 import { getAvailabilityForModel, formatAvailabilityDate } from '../../data/model-availability';
 
 export function getStaticPaths() {
-  const ids = [...new Set([...getAllModelIds(), ...MODEL_PAGE_REVIEWS.map(row => row.id), ...modelReleaseDesk.releases.map(row => row.id)])];
+  // A retired model keeps its page, marked as retired, so links to it still
+  // resolve and readers learn what replaced it.
+  const retiredIds = VENDOR_RETIREMENTS.flatMap(row => [row.canonicalId, ...row.aliases]).filter(id => getModelById(id));
+  const ids = [...new Set([...getAllModelIds(), ...MODEL_PAGE_REVIEWS.map(row => row.id), ...modelReleaseDesk.releases.map(row => row.id), ...retiredIds])];
   return ids.map((id) => ({ params: { id } }));
 }
 
@@ -22,14 +28,16 @@ const { id } = Astro.params;
 const model = getModelById(id);
 const review = MODEL_PAGE_REVIEWS.find(row => row.id === id);
 const release = modelReleaseDesk.releases.find(row => row.id === id);
-const useReleasePage = release && !getAllModelIds().includes(id);
+const retirement = model?.retirement ?? null;
+const useReleasePage = release && !retirement && !getAllModelIds().includes(id);
 
 if (!model) {
   return Astro.redirect(`${import.meta.env.BASE_URL}404.html`);
 }
 
 const benchmarks = getModelBenchmarks(id);
-const priceHistory = getModelPriceHistory(id);
+// Old Multilingual v2 samples have no verified character denominator.
+const priceHistory = id === 'elevenlabs-multilingual-v2' ? [] : getModelPriceHistory(id);
 const providerEndpoints = getProviderEndpoints(id);
 const messageLimits = getModelMessageLimits(id);
 const availabilityEntries = getAvailabilityForModel(model);
@@ -61,6 +69,9 @@ const statusLabel = model.status === 'preview'
         : null;
 
 // Computed values
+const units = modelUnits(model.category, model.modality);
+const pricePrefix = retirement ? 'Last Recorded ' : '';
+const formatSize = (n: number | null) => units.tokenPriced ? formatTokens(n) : formatPlainSize(n);
 const inputPrice = model.input_price;
 const outputPrice = model.output_price;
 const blendedCostPer1M = inputPrice == null || outputPrice == null ? null : (inputPrice + 3 * outputPrice) / 4;
@@ -93,11 +104,13 @@ const structuredData = {
   name: model.name,
   applicationCategory: 'AI Language Model',
   operatingSystem: 'Cloud',
-  ...(blendedCostPer1M == null ? {} : { offers: {
+  ...(retirement || !units.tokenPriced || blendedCostPer1M == null ? {} : { offers: {
     '@type': 'Offer',
     price: blendedCostPer1M.toFixed(2),
     priceCurrency: 'USD',
-    description: `Input: ${formatPrice(inputPrice, model.field_states?.input_price)}/1M tokens, Output: ${formatPrice(outputPrice, model.field_states?.output_price)}/1M tokens`,
+    description: units.tokenPriced
+      ? `Input: ${formatPrice(inputPrice, model.field_states?.input_price)}/1M tokens, Output: ${formatPrice(outputPrice, model.field_states?.output_price)}/1M tokens`
+      : `${formatPrice(inputPrice, model.field_states?.input_price)} ${units.priceUnit}`,
   } }),
   author: {
     '@type': 'Organization',
@@ -106,7 +119,7 @@ const structuredData = {
 };
 ---
 
-{review ? <ReviewedModelPage review={review} discoveryName={model.name} /> : useReleasePage ? (
+{review ? <ReviewedModelPage review={review} discoveryName={model.name} retirement={retirement} /> : useReleasePage ? (
   <BaseLayout title={`${model.name} - The AI Resource Hub`} description={`${model.name} by ${model.provider_name}, with release date and source information.`}>
     <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
       <nav class="mb-4 text-sm" aria-label="Breadcrumb">
@@ -145,9 +158,11 @@ const structuredData = {
   </BaseLayout>
 ) : <BaseLayout
   title={`${model.name} - The AI Resource Hub`}
-  description={isTrackedModel
+  description={retirement ? model.name + ': ' + retirement.notes + ' Historical prices only.' : isTrackedModel
     ? `${model.name} by ${model.provider_name}. Tracked release page with pricing, context window, availability, and source notes while benchmark coverage is still being collected.`
-    : `${model.name} by ${model.provider_name}. Pricing: ${formatPrice(inputPrice, model.field_states?.input_price)}/${formatPrice(outputPrice, model.field_states?.output_price)} per 1M tokens. Context: ${formatTokens(model.context_window)} tokens. Benchmark evidence is shown only when it has a current row-level source.`}
+    : units.tokenPriced
+      ? `${model.name} by ${model.provider_name}. Pricing: ${formatPrice(inputPrice, model.field_states?.input_price)}/${formatPrice(outputPrice, model.field_states?.output_price)} per 1M tokens. Context: ${formatTokens(model.context_window)} tokens. Benchmark evidence is shown only when it has a current row-level source.`
+      : `${model.name} by ${model.provider_name}. Price: ${formatPrice(inputPrice, model.field_states?.input_price)} ${units.priceUnit}. Benchmark evidence is shown only when it has a current row-level source.`}
 >
   <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
     <!-- Breadcrumb -->
@@ -206,7 +221,9 @@ const structuredData = {
       </div>
     </div>
 
-    {(isTrackedModel || benchmarkCoveragePending) && (
+    <ModelRetirementNotice retirement={retirement} />
+
+    {!retirement && (isTrackedModel || benchmarkCoveragePending) && (
       <div class="mb-8 rounded-xl border border-(--color-accent)/20 bg-(--color-accent)/10 p-4">
         <p class="text-sm font-semibold text-(--color-text-primary)">
           {statusLabel ? `${statusLabel} release` : 'Coverage still building'}
@@ -220,25 +237,27 @@ const structuredData = {
 
     <!-- Stats grid -->
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-8">
-      <div class="p-4 rounded-xl bg-(--color-bg-card) border border-(--color-border)">
-        <p class="text-xs text-(--color-text-muted) mb-1">Input Price</p>
+      <div class="p-4 rounded-xl bg-(--color-bg-card) border border-(--color-border)" data-price-card data-price-unit={units.priceUnit}>
+        <p class="text-xs text-(--color-text-muted) mb-1">{pricePrefix}{units.priceLabel}</p>
         <p class="text-xl font-bold text-(--color-text-primary)">{formatPrice(inputPrice, model.field_states?.input_price)}</p>
-        <p class="text-xs text-(--color-text-muted)">per 1M tokens</p>
+        <p class="text-xs text-(--color-text-muted)">{units.priceUnit}</p>
+      </div>
+      {units.tokenPriced && (
+        <div class="p-4 rounded-xl bg-(--color-bg-card) border border-(--color-border)">
+          <p class="text-xs text-(--color-text-muted) mb-1">{pricePrefix}Output Price</p>
+          <p class="text-xl font-bold text-(--color-text-primary)">{formatPrice(outputPrice, model.field_states?.output_price)}</p>
+          <p class="text-xs text-(--color-text-muted)">{units.priceUnit}</p>
+        </div>
+      )}
+      <div class="p-4 rounded-xl bg-(--color-bg-card) border border-(--color-border)">
+        <p class="text-xs text-(--color-text-muted) mb-1">{units.contextLabel}</p>
+        <p class="text-xl font-bold text-(--color-text-primary)">{formatSize(model.context_window)}</p>
+        <p class="text-xs text-(--color-text-muted)">{units.contextUnit}</p>
       </div>
       <div class="p-4 rounded-xl bg-(--color-bg-card) border border-(--color-border)">
-        <p class="text-xs text-(--color-text-muted) mb-1">Output Price</p>
-        <p class="text-xl font-bold text-(--color-text-primary)">{formatPrice(outputPrice, model.field_states?.output_price)}</p>
-        <p class="text-xs text-(--color-text-muted)">per 1M tokens</p>
-      </div>
-      <div class="p-4 rounded-xl bg-(--color-bg-card) border border-(--color-border)">
-        <p class="text-xs text-(--color-text-muted) mb-1">Context Window</p>
-        <p class="text-xl font-bold text-(--color-text-primary)">{formatTokens(model.context_window)}</p>
-        <p class="text-xs text-(--color-text-muted)">tokens</p>
-      </div>
-      <div class="p-4 rounded-xl bg-(--color-bg-card) border border-(--color-border)">
-        <p class="text-xs text-(--color-text-muted) mb-1">Max Output</p>
-        <p class="text-xl font-bold text-(--color-text-primary)">{formatTokens(model.max_output)}</p>
-        <p class="text-xs text-(--color-text-muted)">tokens</p>
+        <p class="text-xs text-(--color-text-muted) mb-1">{units.maxOutputLabel}</p>
+        <p class="text-xl font-bold text-(--color-text-primary)">{formatSize(model.max_output)}</p>
+        <p class="text-xs text-(--color-text-muted)">{units.maxOutputUnit}</p>
       </div>
     </div>
 
@@ -261,7 +280,7 @@ const structuredData = {
           </div>
           <div class="flex justify-between">
             <dt class="text-sm text-(--color-text-muted)">Speed</dt>
-            <dd class="text-sm text-(--color-text-primary)">{model.speed > 0 ? `${model.speed} tok/s` : 'N/A'}</dd>
+            <dd class="text-sm text-(--color-text-primary)">{model.speed > 0 && units.speedUnit ? `${model.speed} ${units.speedUnit}` : 'N/A'}</dd>
           </div>
           {model.ttft > 0 && (
             <div class="flex justify-between">
@@ -271,11 +290,11 @@ const structuredData = {
           )}
           <div class="flex justify-between">
             <dt class="text-sm text-(--color-text-muted)">Open Source</dt>
-            <dd class="text-sm text-(--color-text-primary)">{model.open_source ? 'Yes' : 'No'}</dd>
+            <dd class="text-sm text-(--color-text-primary)">{formatFlag(model.open_source, model.field_states?.open_source)}</dd>
           </div>
           <div class="flex justify-between">
             <dt class="text-sm text-(--color-text-muted)">API Available</dt>
-            <dd class="text-sm text-(--color-text-primary)">{model.api_available ? 'Yes' : 'No'}</dd>
+            <dd class="text-sm text-(--color-text-primary)">{retirement?.routedTo ? 'Rerouted to ' + retirement.routedTo : formatFlag(model.api_available, model.field_states?.api_available)}</dd>
           </div>
           {model.token_price_citation ? (
             <div class="flex justify-between">
@@ -288,7 +307,7 @@ const structuredData = {
               <dd class="text-sm text-(--color-text-primary)">{model.pricing_source}</dd>
             </div>
           )}
-          {model.pricing_updated && !model.token_price_citation && (
+          {model.pricing_updated && !model.token_price_citation && !retirement && (
             <div class="flex justify-between">
               <dt class="text-sm text-(--color-text-muted)">Price Updated</dt>
               <dd class="text-sm text-(--color-text-primary)">
@@ -418,7 +437,7 @@ const structuredData = {
     )}
 
     <!-- Subscription Message Limits -->
-    {messageLimits.length > 0 && (
+    {messageLimits.length > 0 && !retirement && (
       <div class="mb-8">
         <h2 class="text-xl font-bold text-(--color-text-primary) mb-4">Messages Per Plan</h2>
         <div class="overflow-x-auto">
@@ -500,7 +519,7 @@ const structuredData = {
     )}
 
     <!-- Provider Endpoints -->
-    {providerEndpoints.length > 0 && (
+    {!retirement && providerEndpoints.length > 0 && (
       <div class="mb-8">
         <h2 class="text-xl font-bold text-(--color-text-primary) mb-4">Available Providers</h2>
         <p class="text-sm text-(--color-text-muted) mb-3">This model is available through multiple providers with different pricing and performance.</p>
@@ -542,12 +561,13 @@ const structuredData = {
 
         {priceHistory.length >= 2 && (
           <div class="mb-4 p-3 rounded-lg bg-(--color-bg-card) border border-(--color-border)">
-            <p class="text-xs text-(--color-text-muted) mb-2">Blended price trend (input + 3×output / 4)</p>
+            <p class="text-xs text-(--color-text-muted) mb-2">{units.tokenPriced ? 'Blended price trend (input + 3×output / 4)' : `Price trend (${units.priceUnit})`}</p>
             <MiniPriceChart
               client:visible
+              unit={units.priceUnit}
               data={priceHistory.map(ph => ({
                 date: ph.recorded_at,
-                price: (ph.input_price + 3 * ph.output_price) / 4,
+                price: units.tokenPriced ? (ph.input_price + 3 * ph.output_price) / 4 : ph.input_price,
               }))}
               colour={model.provider_colour}
             />
@@ -559,17 +579,17 @@ const structuredData = {
             <thead>
               <tr class="border-b border-(--color-border)">
                 <th class="text-left py-2 px-3 text-(--color-text-muted) font-medium">Date</th>
-                <th class="text-right py-2 px-3 text-(--color-text-muted) font-medium">Input $/1M</th>
-                <th class="text-right py-2 px-3 text-(--color-text-muted) font-medium">Output $/1M</th>
+                <th class="text-right py-2 px-3 text-(--color-text-muted) font-medium">{units.tokenPriced ? 'Input $/1M' : units.priceUnitShort}</th>
+                {units.tokenPriced && <th class="text-right py-2 px-3 text-(--color-text-muted) font-medium">Output $/1M</th>}
                 <th class="text-right py-2 px-3 text-(--color-text-muted) font-medium">Change</th>
               </tr>
             </thead>
             <tbody>
               {priceHistory.map((ph, i) => {
-                const prevBlended = i > 0
-                  ? (priceHistory[i - 1].input_price + 3 * priceHistory[i - 1].output_price) / 4
-                  : null;
-                const currBlended = (ph.input_price + 3 * ph.output_price) / 4;
+                const historyPrice = (point: typeof ph) => units.tokenPriced
+                  ? (point.input_price + 3 * point.output_price) / 4 : point.input_price;
+                const prevBlended = i > 0 ? historyPrice(priceHistory[i - 1]) : null;
+                const currBlended = historyPrice(ph);
                 const pctChange = prevBlended
                   ? ((currBlended - prevBlended) / prevBlended * 100)
                   : null;
@@ -580,7 +600,7 @@ const structuredData = {
                       {new Date(ph.recorded_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Europe/London' })}
                     </td>
                     <td class="py-2 px-3 text-right text-(--color-text-primary)">{formatPrice(ph.input_price)}</td>
-                    <td class="py-2 px-3 text-right text-(--color-text-primary)">{formatPrice(ph.output_price)}</td>
+                    {units.tokenPriced && <td class="py-2 px-3 text-right text-(--color-text-primary)">{formatPrice(ph.output_price)}</td>}
                     <td class="py-2 px-3 text-right">
                       {pctChange !== null ? (
                         <span class={pctChange < 0 ? 'text-(--color-success)' : pctChange > 0 ? 'text-(--color-danger)' : 'text-(--color-text-muted)'}>
