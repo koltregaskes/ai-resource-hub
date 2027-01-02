@@ -1,10 +1,10 @@
 # AI Resource Hub — Agent Readiness
 
 **Status:** DRAFT — awaiting Kol's sign-off. Not yet committed.
-**Last updated:** 2026-05-16
+**Last updated:** 2026-05-16 (domain line corrected 2026-12-29)
 **Estate-wide policy:** the private estate-wide readiness policy (kept off GitHub)
 **Repo:** this repository (`koltregaskes/ai-resource-hub`)
-**Domain:** TBD (no CNAME at repo root — per memory `airesourcehub.com` or `theairesourcehub.com`; Codex confirms before shipping)
+**Domain:** `theairesourcehub.com` (site address in `astro.config.mjs`; the live domain is set in the repository's GitHub Pages settings)
 **Stack:** Astro (`astro.config.mjs`, build via `scripts/run-astro.mjs`)
 
 ---
